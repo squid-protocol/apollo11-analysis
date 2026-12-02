@@ -30,3 +30,14 @@ The Apollo 11 source is the Virtual AGC transcription of Comanche055 and Luminar
 4. Article HTML: `pandoc article.md -s --embed-resources --css tools/article.css -o article.html`
 
 All numbers in the article and viewers are from scans at engine d8f2a8175d (pre-merge of gitgalaxy#9977); re-run on the merged engine is open.
+
+## License
+
+The analysis, scripts, viewers and write-up in this repository are licensed under the
+[PolyForm Noncommercial License 1.0.0](LICENSE).
+
+Required Notice: Copyright Joe Esquibel (https://github.com/squid-protocol/apollo11-analysis)
+
+The Apollo 11 flight software excerpts shown in the viewers and article (Comanche055 and Luminary099, via the
+Virtual AGC project and chrislgarry/Apollo-11) are in the public domain and are not covered by this license.
+This project is not affiliated with or endorsed by NASA or MIT.
