@@ -9,7 +9,7 @@ Apollo 11 flew two computers running two programs: Comanche055 in the command mo
 
 **Read the pairs yourself:** the [twin viewer](viewer/index.html) puts any routine from one program beside its twin in the other, with the measurements first and both source listings below.
 
-**The people in the code:** the [Easter egg viewer](eggs/index.html) clicks through 35 famous lines, jokes and funny routine names (BURN, BABY, BURN; the real 1202 alarm entry; OFF TO SEE THE WIZARD; ENEMA, KLEENEX, WHIMPER, CURTAINS), each shown in the source with its line highlighted. Many are in both spacecraft: the two teams shared the jokes along with the code.
+**The people in the code:** the [Easter egg viewer](eggs/index.html) clicks through 51 famous lines, jokes, funny routine names and lines where the weight of the job comes through (the commander taking over the landing, P68 landing confirmation, the 4,869.9 kg that must lift off the Moon; and BURN, BABY, BURN; the real 1202 alarm entry; OFF TO SEE THE WIZARD; ENEMA, KLEENEX, WHIMPER, CURTAINS), each shown in the source with its line highlighted. Many are in both spacecraft: the two teams shared the jokes along with the code.
 
 **What "symmetry" means in this article** (a working definition to keep or sharpen):
 

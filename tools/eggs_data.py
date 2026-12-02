@@ -4,7 +4,7 @@ import json, sys
 from pathlib import Path
 SYM = Path(sys.argv[1]); OUT = sys.argv[2]
 L, C = 'Luminary099', 'Comanche055'
-F, J, N = 'Famous lines', 'Jokes and asides', 'Funny names'
+F, J, N, W = 'Famous lines', 'Jokes and asides', 'Funny names', 'The weight of it'
 E = [
  (F, 'Burn, baby, burn', L, 'BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc', 45, 'BURN, BABY, BURN',
   "The lunar module's master ignition routine, the code that lights the engines, is titled with the slogan of the 1965 Watts riots, which began as Los Angeles DJ Magnificent Montague's on-air catchphrase.", None),
@@ -76,6 +76,39 @@ E = [
   "Not a function but a flag: 'this vehicle is orbiting the Moon'. AVETOMID, the routine that hands over from a burn to coasting, branches on it (BON MOONTHIS). In Luminary MOONTHIS EQUALS LMOONFLG; in Comanche it is CMOONFLG.", None),
  (N, 'MOONGON', L, 'R30.agc', 296, 'MOONGON',
   "A label in the orbit-parameter display, R30. Moon gone? Moon go? Readers disagree.", (C, 'R30.agc', 307)),
+ # The weight of it: launch to splashdown, in mission order
+ (W, 'Flying the Saturn by hand', C, 'P11.agc', 790, 'SATURN TAKEOVER',
+  "While the command module still rides on the rocket, the astronaut's hand controller can send steering commands to the Saturn itself.", None),
+ (W, 'Below 25,000 feet', L, 'SERVICER.agc', 653, 'LESS THAN 25,000 FT',
+  "In the lunar module's descent, below this altitude the landing radar starts measuring the real distance to the surface of the Moon.", None),
+ (W, 'The philosophy of Guildenstern', L, 'LUNAR_LANDING_GUIDANCE_EQUATIONS.agc', 130, 'PHILOSOPHY OF GUILDENSTERN',
+  "A routine (named after a Hamlet character) that watches the commander's hands: each time he takes or gives back the throttle or attitude control during the descent, it switches the landing program to match.", None),
+ (W, 'Computer or human lands it', L, 'LUNAR_LANDING_GUIDANCE_EQUATIONS.agc', 207, 'CONTINUE WITH AUTOMATIC LANDING',
+  "Has the commander clicked his rate-of-descent switch? No: the computer keeps landing. Yes: it hands the descent to him (P66). Armstrong flew the end of Apollo 11's landing in this mode, steering past a field of boulders.", None),
+ (W, 'Is an abort commanded?', L, 'P70-P71.agc', 96, 'IS AN ABORT COMMANDED?',
+  "Throughout the descent the computer keeps checking whether the crew has hit ABORT; a few lines up it checks ABORT STAGE, which drops the descent stage and fires the ascent engine.", None),
+ (W, 'Abort: make sure an engine is burning', L, 'P70-P71.agc', 156, 'INSURE THAT THE ENGINE IS ON',
+  "Inside the landing-abort programs (P70 on the descent engine, P71 on the ascent engine), the first job is to make sure an engine is firing.", None),
+ (W, 'P68: landing confirmation', L, 'THE_LUNAR_LANDING.agc', 277, 'P68: LANDING CONFIRMATION',
+  "A whole program for one event: the spacecraft is standing on another world. It goes on to set the on-the-surface flag.", None),
+ (W, 'Time is not critical', L, 'THE_LUNAR_LANDING.agc', 296, 'TIME IS NOT CRITICAL',
+  "Everything before touchdown ran against the clock. In the landing confirmation, for the first time, the code notes that time no longer matters.", None),
+ (W, 'Remember where we landed', L, 'THE_LUNAR_LANDING.agc', 308, 'COMPUTE RLS AND STORE IT AWAY',
+  "RLS is the landing site's position. Right after touchdown the computer works out where on the Moon they actually are, and keeps it for the trip home.", None),
+ (W, 'Are we on the surface?', L, 'SERVICER.agc', 199, 'ARE WE ON THE SURFACE?',
+  "A single flag test, and the question it asks is whether the spacecraft is standing on the Moon.", None),
+ (W, 'The weight leaving the Moon', L, 'CONTROLLED_CONSTANTS.agc', 70, 'LIFTOFF MASS OF',
+  "The ascent guidance is built on one number: the ascent stage weighs 4,869.9 kg as it lifts off the Moon (next line), a figure the comment sources to a document dated 7/11/68.", None),
+ (W, 'If the ascent engine fails', L, 'ASCENT_GUIDANCE.agc', 364, 'ENGINE FAILURE IS',
+  "The guidance that lifts the crew off the Moon has a branch for the engine failing. The ascent engine was the only way home from the surface.", None),
+ (W, 'P37: return to Earth', C, 'P37_P70.agc', 42, 'RETURN TO EARTH',
+  "The command module's program for computing the burn that brings the crew home from wherever they are.", None),
+ (W, 'Entry at 18,000 feet per second', C, 'P61-P67.agc', 351, '18000 FPS',
+  "During re-entry the computer chooses its guidance phase at speeds in the tens of thousands of feet per second; the same block uses 27,000.", None),
+ (W, 'Distance to splashdown', C, 'P61-P67.agc', 53, 'RANGE ANGLE TO SPLASH',
+  "Entry guidance tracks the angle still to go to the splash point in the ocean.", None),
+ (W, 'The computer lets go', C, 'P61-P67.agc', 448, '1000 FT/SEC',
+  "Near the end of entry, at 1,000 feet per second, the guidance stops steering; the rest of the way down belongs to the parachutes.", None),
 ]
 def src(prog, f): return (SYM / f'src_{prog}' / prog / f)
 eggs = []
@@ -94,4 +127,4 @@ for n, (cat, title, prog, f, line, needle, blurb, also) in enumerate(E, 1):
     eggs.append(dict(n=n, cat=cat, title=title, program=prog, file=f, line=line, blurb=blurb, also=al,
                      first=lo + 1, code=lines[lo:hi]))
 json.dump(eggs, open(OUT, 'w'), indent=0)
-print(len(eggs), 'eggs;', {c: sum(e['cat'] == c for e in eggs) for c in (F, J, N)})
+print(len(eggs), 'eggs;', {c: sum(e['cat'] == c for e in eggs) for c in (F, J, N, W)})

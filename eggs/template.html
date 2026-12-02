@@ -67,7 +67,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 <body>
 <header>
   <h1>Easter eggs in the Apollo 11 flight code</h1>
-  <p class="lede">The software that landed on the Moon was written by people, and it shows: famous lines, jokes to the crew, and routines named ENEMA, KLEENEX and BURNBABY. Click through them; each opens the real source with the line lit up.</p>
+  <p class="lede">The software that landed on the Moon was written by people, and it shows: famous lines, jokes to the crew, routines named ENEMA, KLEENEX and BURNBABY, and plain lines where the weight of the job comes through, from launch to splashdown. Click through them; each opens the real source with the line lit up.</p>
   <div class="cats" id="cats" role="group" aria-label="Show category"></div>
 </header>
 <main>
@@ -92,7 +92,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 <script>window.EGGS = __DATA__;</script>
 <script>
 {
-const E = window.EGGS, CATS = ['All', 'Famous lines', 'Jokes and asides', 'Funny names'];
+const E = window.EGGS, CATS = ['All', 'Famous lines', 'Jokes and asides', 'Funny names', 'The weight of it'];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const two = n => String(n).padStart(2, '0');
@@ -125,7 +125,9 @@ function show(n) {
   const hit = $('code').querySelector('.hit'); const box = $('code').parentElement;
   if (hit) box.scrollTop = 0;
   drawList();
-  const a = $('list').querySelector('[aria-current=true]'); if (a) a.scrollIntoView({block: 'nearest'});
+  const a = $('list').querySelector('[aria-current=true]'), r = $('list').parentElement;
+  if (a && r.clientHeight) { const d = a.getBoundingClientRect().top - r.getBoundingClientRect().top;
+    if (d < 0 || d > r.clientHeight - a.offsetHeight) r.scrollTop += d - r.clientHeight / 3; }
   if (location.hash !== '#egg-' + e.n) history.replaceState(null, '', '#egg-' + e.n);
 }
 function step(d) { const s = shown(); const k = s.findIndex(e => e.n === cur); show(s[(k + d + s.length) % s.length].n); }
