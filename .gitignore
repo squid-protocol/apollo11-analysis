@@ -1,0 +1,6 @@
+# regenerable inputs (see README)
+src_*/
+scan_*/
+*.log
+viewer/viewer_local.html
+__pycache__/

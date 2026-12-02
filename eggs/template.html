@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apollo 11 Easter Eggs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* VOICE everyday: a guided tour of the jokes in Apollo 11's flight code
+   IDEA the DSKY: grey panel, glowing green PROG/VERB/NOUN digits; the code as a printed listing
+   PICTURE the egg's number lit like a DSKY register beside its source excerpt, the line lit amber
+   COLOUR DSKY grey #2b2f2d, EL green #8dffa8, listing paper, amber highlight #ffb020
+   TYPE IBM Plex Sans + IBM Plex Mono
+   LAYOUT numbered list rail left, egg card right; under 820px the rail becomes a dropdown above the card */
+:root{color-scheme:light dark;--bg:light-dark(#eef1ec,#0f1210);--ink:light-dark(#141814,#e4ebe4);--mute:light-dark(#5b665c,#9aa79b);--panel:#2b2f2d;--panel2:#1d201f;--el:#8dffa8;--elmute:#b7c9bb;--paper:light-dark(#fdfefb,#151b17);--line:light-dark(#cfd8cc,#2b352d);--hl:light-dark(#ffe08a,#5a4510);--amber:#ffb020}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--panel);color:var(--elmute);padding:22px max(4vw,16px) 18px}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;color:#fff;text-wrap:balance}
+.lede{margin:8px 0 0;max-width:72ch}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cats button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #4a514d;background:var(--panel2);color:var(--elmute);cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--el);color:#10220f;border-color:var(--el);font-weight:600}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;padding:20px max(4vw,16px) 32px;max-width:1400px}
+.rail{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.rail ol{list-style:none;margin:0;padding:4px}
+.rail a{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:6px;align-items:baseline;padding:7px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px}
+.rail a:hover{background:color-mix(in srgb,var(--el) 18%,transparent)}
+.rail a[aria-current=true]{background:var(--panel);color:#fff}
+.rail a[aria-current=true] b{color:var(--el)}
+.rail b{font:600 15px "IBM Plex Mono",monospace;color:var(--mute);text-align:right}
+.rail small{display:block;font-size:13px;color:var(--mute)}
+.rail a[aria-current=true] small{color:var(--elmute)}
+.pick{display:none}
+.pick select{font:inherit;font-size:16px;min-height:44px;width:100%;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:0 10px}
+.card{display:grid;gap:14px}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--panel);border-radius:10px;padding:16px 18px;color:var(--elmute)}
+.reg{background:#121513;border-radius:8px;padding:8px 14px 10px;text-align:center;box-shadow:inset 0 0 0 2px #3a403c}
+.reg span{display:block;font:600 12px "IBM Plex Sans",sans-serif;color:#10220f;background:var(--el);border-radius:3px;padding:1px 6px;margin-bottom:4px}
+.reg b{display:block;font:600 clamp(44px,6vw,64px)/1 "IBM Plex Mono",monospace;color:var(--el);text-shadow:0 0 12px rgba(141,255,168,.55);letter-spacing:.04em}
+.cat{font-size:14px;color:var(--elmute)}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.01em;margin:2px 0 6px;color:#fff;text-wrap:balance}
+.blurb{margin:0;color:#e4ebe4;max-width:75ch}
+.where{font-size:14px;color:var(--mute);margin:0;overflow-wrap:anywhere}
+.where b{color:var(--ink);font-weight:600}
+.listing{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.listing pre{margin:0;padding:6px 0;font:14px/1.6 "IBM Plex Mono",monospace;min-width:max-content}
+.ln{display:grid;grid-template-columns:4.2em auto;padding-right:16px}
+.ln em{font-style:normal;color:var(--mute);text-align:right;padding-right:12px;user-select:none}
+.ln .c{color:var(--mute)}
+.ln.hit{background:var(--hl);box-shadow:inset 5px 0 0 var(--amber)}
+.ln.hit em{color:var(--ink);font-weight:600}
+.ln.hit .c{color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nav button{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.nav button:hover{border-color:var(--ink)}
+.nav .key{font-size:13px;color:var(--mute)}
+footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:95ch}
+@media(prefers-reduced-motion:no-preference){.ln.hit{animation:glow 1.2s ease-out 1}@keyframes glow{from{background:var(--amber)}}}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.rail{display:none}.pick{display:block}.top{grid-template-columns:minmax(0,1fr)}.reg{justify-self:start}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Easter eggs in the Apollo 11 flight code</h1>
+  <p class="lede">The software that landed on the Moon was written by people, and it shows: famous lines, jokes to the crew, and routines named ENEMA, KLEENEX and BURNBABY. Click through them; each opens the real source with the line lit up.</p>
+  <div class="cats" id="cats" role="group" aria-label="Show category"></div>
+</header>
+<main>
+  <nav class="rail" aria-label="All easter eggs"><ol id="list"></ol></nav>
+  <div class="card">
+    <div class="pick"><label for="sel" class="where">Jump to an egg</label><select id="sel"></select></div>
+    <div class="top">
+      <div class="reg"><span>EGG</span><b id="num">00</b></div>
+      <div><div class="cat" id="cat"></div><h2 id="title"></h2><p class="blurb" id="blurb"></p></div>
+    </div>
+    <p class="where" id="where"></p>
+    <div class="listing"><pre id="code"></pre></div>
+    <div class="nav">
+      <button id="prev" type="button">‹ Prev</button>
+      <button id="next" type="button">Next ›</button>
+      <button id="rand" type="button">Surprise me</button>
+      <span class="key">or use the ← → keys</span>
+    </div>
+  </div>
+</main>
+<footer>Source: the Virtual AGC transcriptions of Comanche055 (command module) and Luminary099 (lunar module) as flown on Apollo 11, from the chrislgarry/Apollo-11 repository. Line numbers are those files' lines. Every quoted line was checked against the source when this page was built.</footer>
+<script>window.EGGS = __DATA__;</script>
+<script>
+{
+const E = window.EGGS, CATS = ['All', 'Famous lines', 'Jokes and asides', 'Funny names'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const two = n => String(n).padStart(2, '0');
+const prog = p => p === 'Luminary099' ? 'Luminary099 (lunar module)' : 'Comanche055 (command module)';
+let cat = 'All', cur = 0;
+
+function shown() { return E.filter(e => cat === 'All' || e.cat === cat); }
+
+function drawCats() {
+  $('cats').innerHTML = CATS.map(c => {
+    const n = c === 'All' ? E.length : E.filter(e => e.cat === c).length;
+    return '<button type="button" data-c="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + ' (' + n + ')</button>';
+  }).join('');
+}
+function drawList() {
+  const s = shown();
+  $('list').innerHTML = s.map(e => '<li><a href="#egg-' + e.n + '" data-n="' + e.n + '"' + (e.n === cur ? ' aria-current="true"' : '') + '><b>' + two(e.n) + '</b><span>' + esc(e.title) + '<small>' + esc(e.cat) + '</small></span></a></li>').join('');
+  $('sel').innerHTML = s.map(e => '<option value="' + e.n + '"' + (e.n === cur ? ' selected' : '') + '>' + two(e.n) + '  ' + esc(e.title) + '</option>').join('');
+}
+function show(n) {
+  const e = E.find(x => x.n === n) || shown()[0]; cur = e.n;
+  $('num').textContent = two(e.n); $('cat').textContent = e.cat; $('title').textContent = e.title; $('blurb').textContent = e.blurb;
+  let w = '<b>' + esc(prog(e.program)) + '</b>, ' + esc(e.file) + ', line ' + e.line;
+  if (e.also) w += ' · also in ' + esc(e.also.program) + ', ' + esc(e.also.file) + ', line ' + e.also.line;
+  $('where').innerHTML = w;
+  $('code').innerHTML = e.code.map((t, k) => {
+    const h = t.indexOf('#'), code = h < 0 ? t : t.slice(0, h), com = h < 0 ? '' : t.slice(h), no = e.first + k;
+    return '<span class="ln' + (no === e.line ? ' hit' : '') + '"><em>' + no + '</em><span>' + esc(code) + '<span class="c">' + esc(com) + '</span></span></span>';
+  }).join('');
+  const hit = $('code').querySelector('.hit'); const box = $('code').parentElement;
+  if (hit) box.scrollTop = 0;
+  drawList();
+  const a = $('list').querySelector('[aria-current=true]'); if (a) a.scrollIntoView({block: 'nearest'});
+  if (location.hash !== '#egg-' + e.n) history.replaceState(null, '', '#egg-' + e.n);
+}
+function step(d) { const s = shown(); const k = s.findIndex(e => e.n === cur); show(s[(k + d + s.length) % s.length].n); }
+function fromHash() { const m = /^#egg-(\d+)$/.exec(location.hash); if (m && E.some(e => e.n === +m[1])) { show(+m[1]); return true; } return false; }
+
+$('cats').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; cat = b.dataset.c; drawCats();
+  const s = shown(); show(s.some(e => e.n === cur) ? cur : s[0].n); });
+$('list').addEventListener('click', ev => { const a = ev.target.closest('a'); if (!a) return; ev.preventDefault(); show(+a.dataset.n); });
+$('sel').addEventListener('change', ev => show(+ev.target.value));
+$('prev').addEventListener('click', () => step(-1));
+$('next').addEventListener('click', () => step(1));
+$('rand').addEventListener('click', () => { const s = shown().filter(e => e.n !== cur); show(s[Math.floor(Math.random() * s.length)].n); });
+document.addEventListener('keydown', ev => { if (/INPUT|SELECT/.test(ev.target.tagName)) return; if (ev.key === 'ArrowLeft') step(-1); if (ev.key === 'ArrowRight') step(1); });
+window.addEventListener('hashchange', fromHash);
+drawCats();
+if (!fromHash()) show(1);
+}
+</script>
+</body>
+</html>

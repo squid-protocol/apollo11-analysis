@@ -1,0 +1,50 @@
+{
+ "Luminary099 on Comanche055 layout (sfs)": {
+  "matched": 1169,
+  "links_both_ends_matched": 3288,
+  "mean_real": 0.1281,
+  "median_real": 0.1082,
+  "mean_shuffled": 0.3629,
+  "shuffled_min": 0.339,
+  "ratio": 0.353,
+  "p_shuffle_le_real": 0.0,
+  "reference_own_links_mean": 0.0929,
+  "z": 24.9
+ },
+ "Comanche055 on Luminary099 layout (sfs)": {
+  "matched": 1166,
+  "links_both_ends_matched": 3055,
+  "mean_real": 0.124,
+  "median_real": 0.109,
+  "mean_shuffled": 0.378,
+  "shuffled_min": 0.3494,
+  "ratio": 0.328,
+  "p_shuffle_le_real": 0.0,
+  "reference_own_links_mean": 0.0997,
+  "z": 24.1
+ },
+ "Luminary099 on Comanche055 layout (name)": {
+  "matched": 967,
+  "links_both_ends_matched": 2072,
+  "mean_real": 0.1021,
+  "median_real": 0.0935,
+  "mean_shuffled": 0.4183,
+  "shuffled_min": 0.3923,
+  "ratio": 0.244,
+  "p_shuffle_le_real": 0.0,
+  "reference_own_links_mean": 0.0929,
+  "z": 39.7
+ },
+ "Comanche055 on Luminary099 layout (name)": {
+  "matched": 967,
+  "links_both_ends_matched": 2055,
+  "mean_real": 0.1095,
+  "median_real": 0.1001,
+  "mean_shuffled": 0.4426,
+  "shuffled_min": 0.4204,
+  "ratio": 0.247,
+  "p_shuffle_le_real": 0.0,
+  "reference_own_links_mean": 0.0997,
+  "z": 42.1
+ }
+}

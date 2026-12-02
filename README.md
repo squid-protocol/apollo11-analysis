@@ -1,0 +1,32 @@
+# apollo11-analysis
+
+How alike are the two computers' programs that flew Apollo 11? Comanche055 (command module) vs Luminary099 (lunar module), measured routine by routine.
+
+Exploratory analysis behind the article "Two Spacecraft, One Program"
+(`article.md`, rendered as `article.html`).
+Built with [GitGalaxy](https://github.com/squid-protocol/gitgalaxy) (AGC support: gitgalaxy#9972) and sfs, the structural fingerprint scanner.
+The Apollo 11 source is the Virtual AGC transcription of Comanche055 and Luminary099 from [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11) (public domain).
+
+## What is here
+- `article.md`, `article.html`, `figures/` : the article's local copy and its images.
+- `twins/` : twin-layer study (DOOM-dna E22 method), `FINDING.md`, `twin_layers.csv`, summary JSON. `twins_v1_literals_offsets/` = the run before the literals fix.
+- `file_pairs.json` : same-name file pairs plus the 11 renamed counterparts, with name and code overlap.
+- `link_length_vs_random.json`, `sfs_*.json` : link-length test and sfs name-blind matches.
+- `viewer/` : twin viewer (`index.html` + `data.json`; serve the folder over HTTP, e.g. `python3 -m http.server`, since it fetches `data.json`).
+- `eggs/` : Easter-egg viewer (`index.html` is self-contained; `eggs.json`, `template.html`).
+- `tools/` : every script.
+
+## Rebuild (inputs are git-ignored)
+1. Sources: copy `Comanche055/` and `Luminary099/` from chrislgarry/Apollo-11 into `src_Comanche055/` and `src_Luminary099/`.
+2. Scans: run GitGalaxy (galaxyscope) on each program into `scan_<prog>/`. Set `SFS_SRC` to the sfs `src/` directory for the scripts that use sfs.
+3. Then, in order (paths are this folder):
+   - `python3 tools/sfs_match.py ...` (sfs pairs; see its docstring)
+   - `python3 -I tools/twin_layers.py . twins` (needs numpy and sfs)
+   - `python3 tools/pair_files.py . file_pairs.json`
+   - `python3 tools/viewer_data.py . viewer/data.json`
+   - `python3 tools/eggs_data.py . eggs/eggs.json`, then inline it: replace `__DATA__` in `eggs/template.html` -> `eggs/index.html`
+   - `python3 tools/link_length.py`, `tools/render_graphs.py` (figures), `tools/chart_gen.py`
+   - local twin viewer: inline `viewer/data.json` into `viewer/index.html` as `window.TWIN_DATA` -> `viewer/viewer_local.html`
+4. Article HTML: `pandoc article.md -s --embed-resources --css tools/article.css -o article.html`
+
+All numbers in the article and viewers are from scans at engine d8f2a8175d (pre-merge of gitgalaxy#9977); re-run on the merged engine is open.
