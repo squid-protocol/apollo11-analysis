@@ -185,6 +185,87 @@ The same store-then-continue written two ways: Comanche's `STCALL` also leaves a
 
 **Story beat:** the differences are where the jobs differed (landing vs re-entry), plus a few fingerprints of two teams' habits.
 
+## Leaving the Moon: how long is the unhappy path?
+
+The way down had an exit. If anything went wrong in the descent, the crew could press ABORT or ABORT STAGE, and two whole programs, P70 and P71 (439 lines, 319 of them instructions), flew them back to orbit. Once the lunar module was down, the code switched that exit off: landing confirmation sets the on-the-surface flag and clears LETABORT, the "abort programs allowed" flag (Luminary099 `THE_LUNAR_LANDING.agc:297-299`). From the surface there was nothing to abort to.
+
+The ascent engine was the way home, and there was no second one. Its backup was its design: pressure-fed, with propellants that ignite on contact, and no pumps. The guidance had a backup computer (the Abort Guidance System); the engine did not.
+
+So what does the software plan for if that engine fails on the way up? Count the lines:
+
+- **Ascent guidance's own failure handling: two lines.** `ASCENT_GUIDANCE.agc:364-365`, "BYPASS DISPLAYS IF ENGINE FAILURE IS INDICATED."
+- **The thrust check (DVMON, in `SERVICER.agc`), shared by every burn:** about 41 instructions. P12, the liftoff program, arms it (`P12.agc:55`, "INITIALIZE DVMON"). On each pass it compares the speed actually gained with a threshold. After two weak passes, it starts COMFAIL.
+- **COMFAIL, the engine-failure routine (`BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc:595-645`): 44 instructions.**
+
+**Before you read it, a question for you.** You have about 44 instructions. The engine is the only way off the Moon, and the computer has just seen it lose thrust. What would you write?
+
+Here is what MIT wrote:
+
+```
+COMFAIL		TC	UPFLAG		# (15)
+		ADRES	IDLEFLAG
+		TC	UPFLAG		# SET FLAG TO SUPPRESS CONFLICTING DISPLAY
+		ADRES	FLUNDISP
+		CAF	FOUR		# RESET DVMON
+		TS	DVCNTR
+		CCS	PHASE6		# CLOCKTASK ACTIVE?
+		TCF	+3		# YES
+		TC	BANKCALL	# OTHERWISE, START IT UP
+		CADR	STCLOK1
+ +3		CS	VB97DEX
+ 		TS	DISPDEX
+		TC	PHASCHNG	# TURN OFF GROUP 4.
+		OCT	00004
+		TCF	ENDOFJOB
+
+COMFAIL1	INDEX	WHICH
+		TCF	2
+
+COMFAIL3	CA	Z		# (15)	KILL CLOKTASK USING Z
+		TCF	+2
+
+COMFAIL4	CS	CNTDNDEX
+		TS	DISPDEX
+
+		TC	DOWNFLAG	# RECONNECT DV MONITOR
+		ADRES	IDLEFLAG
+		TC	DOWNFLAG	# PERMIT GUIDANCE LOOP DISPLAYS
+		ADRES	FLUNDISP
+		TCF	ENDOFJOB
+
+COMFAIL2	TC	PHASCHNG	# KILL ZOOM RESTART PROTECTION
+		OCT	00003
+
+		INHINT
+		TC	KILLTASK	# KILL ZOOM IN CASE IT'S STILL TO COME
+		CADR	ZOOM
+		TC	IBNKCALL	# COMMAND ENGINE OFF
+		CADR	ENGINOF4
+		TC	UPFLAG		# SET THE DRIFT BIT FOR THE DAP.
+		ADRES	DRIFTDFL
+# Page 743
+		TC	INVFLAG		# USE OTHER RCS SYSTEM
+		ADRES	AORBTFLG
+		TC	UPFLAG		# TURN ON ULLAGE
+		ADRES	ULLAGFLG
+		CAF	BIT1
+		INHINT
+		TC	TWIDDLE
+		ADRES	TIG-5
+		TCF	ENDOFJOB
+```
+
+In plain words:
+
+1. Stop the thrust check from firing again, and stop the guidance displays so they don't talk over what comes next.
+2. Flash Verb 97 to the crew, "PERFORM ENGINE FAIL PROCEDURE" (`ASSEMBLY_AND_OPERATION_INFORMATION.agc:267`). The computer does not decide. It asks.
+3. The crew has three answers:
+   - **Terminate:** end the burn program.
+   - **Proceed:** a false alarm, so carry on: reconnect the thrust check and give the displays back.
+   - **Enter (COMFAIL2):** it really failed. The computer commands the engine off, lets the autopilot drift, switches to the other set of thruster jets, fires the small ullage thrusters that settle the propellant, and starts the ignition countdown again from five seconds before ignition (TIG-5).
+
+That is the whole plan: notice quickly, get out of the way, ask the humans, and offer to try lighting it once more. Software cannot fix an engine. The rest of the plan was in the hardware's simplicity and in the crew.
+
 ## In which layers are the twins twins?
 
 A shared name is only one kind of evidence. Following the layer method from the DOOM-dna study, each of the 967 shared-name routine pairs was checked layer by layer:
