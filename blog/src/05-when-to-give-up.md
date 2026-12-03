@@ -135,7 +135,7 @@ The same happens if a restart interrupted the computer's test of its own memory 
 
 {{snip FRESH_START_AND_RESTART.agc 234 247}}
 
-**What it does.** This is the deepest fall. The alarm table gives 1107 as "PHASE TABLE FAILURE.  ASSUME ERASABLE MEMORY IS SUSPECT." ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:973-974](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L973-L974)). The computer does a fresh start. It clears every restart group, so no job will resume. It turns off the thruster jets and the throttle drive. It sets the program to none, and resets its flags to their launch values, except a few it is told never to forget, among them whether the lunar module is on the surface and whether it is near the Moon.
+**What it does.** This is the deepest fall. The alarm table gives 1107 as "PHASE TABLE FAILURE.  ASSUME ... ERASABLE MEMORY IS SUSPECT." ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:973-974](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L973-L974)). The computer does a fresh start. It clears every restart group, so no job will resume. It turns off the thruster jets and the throttle drive. It sets the program to none, and resets its flags to their launch values, except a few it is told never to forget, among them whether the lunar module is on the surface and whether it is near the Moon.
 
 It does not turn off the engine. A full fresh start, the kind the crew commands with Verb 36 ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:1036](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1036)), begins with one line:
 

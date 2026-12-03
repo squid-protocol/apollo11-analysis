@@ -40,7 +40,7 @@ NEXTCORE	CAF	COREINC
 		OCT	1202
 ```
 
-<small>[EXECUTIVE.agc:206\-213](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L206-L213)</small>
+<small>[EXECUTIVE.agc:206-213](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L206-L213)</small>
 
 The program's own alarm table lists 1202 as "EXECUTIVE OVERFLOW - NO CORE SETS", marked with a single star: "AN ABORT CODE THAT RESULTS IN A SOFTWARE RESTART" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:976, 1023](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L1023)). BAILOUT records the code, lights the alarm, and falls into WHIMPER, which jumps to the software restart, ENEMA:
 
@@ -64,7 +64,7 @@ WHIMPER		CA	TWO
 		CADR	ENEMA
 ```
 
-<small>[ALARM\_AND\_ABORT.agc:138\-154](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L138-L154)</small>
+<small>[ALARM_AND_ABORT.agc:138-154](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L138-L154)</small>
 
 **What it does.** The restart does not try to find out which job caused the overload. It throws every job away and rebuilds only the ones that left a checkpoint, a note saying "if we restart, resume here". The programmers wrote **131** of those notes, spread over **21** of the program's 89 source files. Every author of a critical program had to write them in, line by line, or their program would not survive a restart.
 
@@ -88,7 +88,7 @@ The hardware could force a restart too: on a memory parity failure, a failing cl
 		TCF	GOPROG3
 ```
 
-<small>[FRESH\_START\_AND\_RESTART.agc:274\-288](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L274-L288)</small>
+<small>[FRESH_START_AND_RESTART.agc:274-288](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L274-L288)</small>
 
 This is the failure that happened. During the Apollo 11 descent the computer raised five of these alarms in four and a half minutes, restarted each time in a fraction of a second, and kept flying. The landing, alarm by alarm, is in [Program Alarm](04-program-alarm.md); how the restart works is in [Math in Slices](03-math-in-slices.md).
 
@@ -108,7 +108,7 @@ This is the failure that happened. During the Apollo 11 descent the computer rai
 BADROOT		TC	RETROOT
 ```
 
-<small>[LUNAR\_LANDING\_GUIDANCE\_EQUATIONS.agc:1358\-1364](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1358-L1364)</small>
+<small>[LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1358-1364](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1358-L1364)</small>
 
 What happens next depends on when the failure comes. The program jumps through a table with one entry per phase:
 
@@ -120,7 +120,7 @@ WHATALM		TCF	1406ALM		# BRAKQUAD
 		TCF	1406ALM		# APPRQUAD
 ```
 
-<small>[LUNAR\_LANDING\_GUIDANCE\_EQUATIONS.agc:99\-103](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L99-L103)</small>
+<small>[LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:99-103](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L99-L103)</small>
 
 ```
 1406POO		TC	POODOO
@@ -130,7 +130,7 @@ WHATALM		TCF	1406ALM		# BRAKQUAD
 		TCF	RATESTOP
 ```
 
-<small>[LUNAR\_LANDING\_GUIDANCE\_EQUATIONS.agc:1422\-1426](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1422-L1426)</small>
+<small>[LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1422-1426](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1422-L1426)</small>
 
 The program's alarm table says it plainly: "1406 IS A POODOO DURING THE IGNITION ALGORITHM AND AN ALARM DURING THE ACTUAL GUIDANCE PHASE." ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:987-991](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L987-L991))
 
@@ -166,7 +166,7 @@ RATESTOP	CAF	BIT13		# ARE WE IN ATTITUDE-HOLD?
 		TCF	DISPEXIT
 ```
 
-<small>[LUNAR\_LANDING\_GUIDANCE\_EQUATIONS.agc:814\-830](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L814-L830)</small>
+<small>[LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:814-830](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L814-L830)</small>
 
 **What it does.** If an overflow happened anywhere in the guidance, the program does not call THROTTLE or FINDCDUW, the routines that command the engine and the steering. It sounds the alarm "NON-ABORTIVELY". Unless the crew already has attitude hold on, it stops any rotation (STOPRATE). For two seconds the spacecraft flies on its last good commands, holding still, and the next pass tries again. No command is better than a wrong one.
 
@@ -189,7 +189,7 @@ P63IGN		EXTEND			# (13)	INITIATE BURN DISPLAYS
 		ADS	FLAGWRD9
 ```
 
-<small>[BURN,\_BABY,\_BURN\_\-\-\_MASTER\_IGNITION\_ROUTINE.agc:451\-460](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L451-L460)</small>
+<small>[`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:451-460`](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L451-L460)</small>
 
 From then on, the landing-display routine (R10, R11) reads the two abort switches on the panel each time it runs:
 
@@ -225,7 +225,7 @@ P70NOW?		CS	MODREG		# NO. ARE WE IN P70 NOW?
 		TCF	LANDISP		# NO.  PROCEED TO R10.
 ```
 
-<small>[P70\-P71.agc:78\-106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L78-L106)</small>
+<small>[P70-P71.agc:78-106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L78-L106)</small>
 
 When the landing is confirmed, the program sets the surface flag and clears the abort flag:
 
@@ -246,7 +246,7 @@ LANDJUNK	TC	PHASCHNG
 			LETABORT
 ```
 
-<small>[THE\_LUNAR\_LANDING.agc:292\-305](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L292-L305)</small>
+<small>[THE_LUNAR_LANDING.agc:292-305](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L292-L305)</small>
 
 **What it does.** The computer never decides to abort. The crew does, by turning a switch. The program's only job is to be ready from the first second of the burn, and to notice the switch whatever else it is doing.
 
@@ -281,7 +281,7 @@ COMFAIL2	TC	PHASCHNG	# KILL ZOOM RESTART PROTECTION
 		TCF	ENDOFJOB
 ```
 
-<small>[BURN,\_BABY,\_BURN\_\-\-\_MASTER\_IGNITION\_ROUTINE.agc:635\-654](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L635-L654)</small>
+<small>[`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:635-654`](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L635-L654)</small>
 
 **What it does.** It commands the engine off and lets the autopilot drift. It switches to the other set of thruster jets, fires the small ullage thrusters that push the fuel back to the bottom of the tanks, and starts the ignition countdown again from five seconds before ignition (`TIG-5`). It tries once more.
 
@@ -305,7 +305,7 @@ That is all of it. The whole engine-failure routine is 44 instructions; it is pr
 # THE MISINTERPRETED SWITCH IS REVERSED AND THEN RESTORED TO ITS CORRECT POSITION (SLOWLY).
 ```
 
-<small>[RCS\_FAILURE\_MONITOR.agc:48\-56](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RCS_FAILURE_MONITOR.agc#L48-L56)</small>
+<small>[RCS_FAILURE_MONITOR.agc:48-56](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RCS_FAILURE_MONITOR.agc#L48-L56)</small>
 
 **What it does.** The authors found one sequence of events that would fool their monitor: a restart at exactly the wrong moment, while a crewman was flipping a valve switch quickly back and forth. They judged it "QUITE REMOTE, BUT NOT IMPOSSIBLE". They did not close it. They wrote down how the crew could cure it: reverse the switch and put it back, slowly.
 
@@ -330,7 +330,7 @@ PCLOOP		TS	MPAC +5
 		TCF	PTBAD		# RESTART FAILURE.
 ```
 
-<small>[FRESH\_START\_AND\_RESTART.agc:299\-308](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L299-L308)</small>
+<small>[FRESH_START_AND_RESTART.agc:299-308](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L299-L308)</small>
 
 If any pair disagrees:
 
@@ -341,7 +341,7 @@ PTBAD		TC	ALARM		# SET ALARM TO SHOW PHASE TABLE FAILURE.
 		TCF	DOFSTRT1
 ```
 
-<small>[FRESH\_START\_AND\_RESTART.agc:356\-359](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L356-L359)</small>
+<small>[FRESH_START_AND_RESTART.agc:356-359](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L356-L359)</small>
 
 The same happens if a restart interrupted the computer's test of its own memory and the memory cannot be put back:
 
@@ -362,9 +362,9 @@ The same happens if a restart interrupted the computer's test of its own memory 
 		TCF	NONAVKEY +3	# DO FRESH START - E MEMORY MIGHT BE BAD
 ```
 
-<small>[FRESH\_START\_AND\_RESTART.agc:234\-247](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L234-L247)</small>
+<small>[FRESH_START_AND_RESTART.agc:234-247](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L234-L247)</small>
 
-**What it does.** This is the deepest fall. The alarm table gives 1107 as "PHASE TABLE FAILURE.  ASSUME ERASABLE MEMORY IS SUSPECT." ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:973-974](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L973-L974)). The computer does a fresh start. It clears every restart group, so no job will resume. It turns off the thruster jets and the throttle drive. It sets the program to none, and resets its flags to their launch values, except a few it is told never to forget, among them whether the lunar module is on the surface and whether it is near the Moon.
+**What it does.** This is the deepest fall. The alarm table gives 1107 as "PHASE TABLE FAILURE.  ASSUME ... ERASABLE MEMORY IS SUSPECT." ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:973-974](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L973-L974)). The computer does a fresh start. It clears every restart group, so no job will resume. It turns off the thruster jets and the throttle drive. It sets the program to none, and resets its flags to their launch values, except a few it is told never to forget, among them whether the lunar module is on the surface and whether it is near the Moon.
 
 It does not turn off the engine. A full fresh start, the kind the crew commands with Verb 36 ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:1036](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1036)), begins with one line:
 
@@ -376,7 +376,7 @@ DOFSTART	CAF	BIT14		# INSURE ENGINE IS OFF.
 		TS	THRUST
 ```
 
-<small>[FRESH\_START\_AND\_RESTART.agc:74\-78](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L74-L78)</small>
+<small>[FRESH_START_AND_RESTART.agc:74-78](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L74-L78)</small>
 
 Both automatic paths (the damaged checkpoints above, and the memory that cannot be put back) jump in just below that line, at DOFSTRT1. The programmers said why, in the branch that chooses between them:
 
@@ -400,7 +400,7 @@ NONAVKEY	TC	Q
 		TCF	DOFSTRT1	# DO FRESH START BUT DON'T TOUCH ENGINE
 ```
 
-<small>[FRESH\_START\_AND\_RESTART.agc:376\-392](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L376-L392)</small>
+<small>[FRESH_START_AND_RESTART.agc:376-392](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L376-L392)</small>
 
 During a restart, the computer checks the keys. If a crewman is holding MARK REJECT and pressing ERROR RESET, it does the full fresh start, engine off. Otherwise it takes the last line: `DO FRESH START BUT DON'T TOUCH ENGINE`.
 
@@ -420,7 +420,7 @@ ZONE3		CCS	EDOT		# CHECK IF EDOT IS ZERO.
 		TCF	RETURNTJ	# TJET = +0.
 ```
 
-<small>[TJET\_LAW.agc:361\-365](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/TJET_LAW.agc#L361-L365)</small>
+<small>[TJET_LAW.agc:361-365](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/TJET_LAW.agc#L361-L365)</small>
 
 CCSHOLE raises alarm 1103, "UNUSED CCS BRANCH EXECUTED" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:969](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L969)), and gives up the program:
 
@@ -431,7 +431,7 @@ CCSHOLE		INHINT
 OCT1103		OCT	1103
 ```
 
-<small>[ALARM\_AND\_ABORT.agc:183\-186](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L183-L186)</small>
+<small>[ALARM_AND_ABORT.agc:183-186](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L183-L186)</small>
 
 **What it does.** There are **22** of these traps in the program, most in its central machinery: ten in the Executive, three in the interpreter, five in the display code. The programmers trusted their reasoning, and they checked it anyway.
 
@@ -472,7 +472,7 @@ STRTIDLE	CAF	BBSERVDL
 		CADR	SERVIDLE	# AND PROCEED TO GOTOPOOH.
 ```
 
-<small>[ALARM\_AND\_ABORT.agc:155\-182](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L155-L182)</small>
+<small>[ALARM_AND_ABORT.agc:155-182](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L155-L182)</small>
 
 If the navigation job, SERVICER, is running, it is not killed. It is put into its "ground" state first, and the restart goes on around it:
 
@@ -489,7 +489,7 @@ If the navigation job, SERVICER, is running, it is not killed. It is put into it
 					# ARE MAINTAINED.
 ```
 
-<small>[SERVICER.agc:430\-439](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L430-L439)</small>
+<small>[SERVICER.agc:430-439](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L430-L439)</small>
 
 **What it does.** The program clears its state, kills its restart groups and falls back to P00, the idle program. Navigation keeps running. The computer stops what it was doing, but it does not stop knowing where the spacecraft is.
 

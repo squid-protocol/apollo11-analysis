@@ -250,7 +250,7 @@ Some combinations the flight software put up itself:
 | V16 N68 | keyed by the crew in descent: slant range, time to go, radar check | [THE_LUNAR_LANDING.agc:111](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L111) ("INITIALIZE DELTAH FOR V16N68 DISPLAY") |
 | V05 N09 | the alarm codes, shown by the priority alarm routine | [ALARM_AND_ABORT.agc:106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L106) |
 | V06 N43 | after touchdown: latitude, longitude, altitude | [THE_LUNAR_LANDING.agc:323](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L323) ("ASTRONAUT: NOW LOOK WHERE YOU ENDED UP") |
-| V50 N25 | flashing "please perform" checklist item, e.g. R1 = 203 | [BURN,\_BABY,\_BURN\_\-\-\_MASTER\_IGNITION\_ROUTINE.agc:926](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L926) |
+| V50 N25 | flashing "please perform" checklist item, e.g. R1 = 203 | [`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:926`](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L926) |
 | V06 N33 | time of ignition | [P30,P37.agc:94](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P30,P37.agc#L94) |
 | V37 E 63 E | change program to P63 (start the landing) | verb list, [ASSEMBLY_AND_OPERATION_INFORMATION.agc:211](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L211) |
 

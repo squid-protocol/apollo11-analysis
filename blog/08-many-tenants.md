@@ -63,10 +63,10 @@ The memory-assignment file opens with a page of conventions. Two lines carry the
 
 ```
 #	EQUALS	OFTEN IMPLIES THE SHARING OF REGISTERS (DIFFERENT NAMES
-#		AND DIFFERENT DATA).
+#		AND DIFFERENT DATA).  EXAMPLE.
 ...
 #	=	MEANS THAT MULTIPLE NAMES HAVE BEEN GIVEN TO THE SAME DATA.
-#		(THIS IS LOGICAL EQUIVALENCE, NOT SHARING)
+#		(THIS IS LOGICAL EQUIVALENCE, NOT SHARING)  EXAMPLE.
 ```
 
 (lines 57-63). So `TLAND EQUALS W` is a tenancy agreement, not a nickname.
@@ -86,7 +86,7 @@ The second is a label on each variable saying whether it may be shared at all:
 
 (lines 82-92). The last line is the entire safety rule: share only with code that never runs at the same time. Everything else in the file is bookkeeping that makes the rule checkable. The lunar module file tags 77 names PRM and 152 TMP; the command module file, 99 and 356.
 
-Under the conventions come the sections, each a small agreement with its terms written in the heading: "KALCMANU STORAGE. CAN OVERLAY GSAV." "CONIC INTEGRATION STORAGE. -MAY NOT SHARE WITH SERVICER-" (Comanche 055, line 2365). "R31(V83) STORAGE. -SHARES WITH INTEGRATION STORAGE-".
+Under the conventions come the sections, each a small agreement with its terms written in the heading: "KALCMANU STORAGE. CAN OVERLAY GSAV." (Luminary 099, `ERASABLE_ASSIGNMENTS.agc`, line 1147). "CONIC INTEGRATION STORAGE. -MAY NOT SHARE WITH SERVICER-" (Comanche 055, line 2365). "R31(V83) STORAGE. -SHARES WITH INTEGRATION STORAGE-" (Luminary 099, `ERASABLE_ASSIGNMENTS.agc`, line 1092).
 
 ## 3. Who lives where
 

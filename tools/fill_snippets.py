@@ -24,8 +24,10 @@ def block(m):
     lines = (src / f).read_text(errors='replace').splitlines()[a - 1:b]
     if len(lines) != b - a + 1 or not lines[0].strip() or not lines[-1].strip():
         sys.exit(f'bad range {f}:{a}-{b} (past the end, or starts/ends on a blank line)')
-    # escape _ and - in the link text, or pandoc reads _BURN_ as emphasis and -- as a dash
-    label = re.sub(r'([_-])', r'\\\1', f'{f}:{a}-{b}')
+    # a name like BURN,_BABY,_BURN_--_... would render as emphasis and a dash: show it as code
+    label = f'{f}:{a}-{b}'
+    if ',' in f or '--' in f:
+        label = f'`{label}`'
     return '```\n' + '\n'.join(lines) + f'\n```\n\n<small>[{label}]({GH}{f}#L{a}-L{b})</small>'
 
 
