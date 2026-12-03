@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routine finder: one AGC routine across Apollo 8 to Skylab</title>
+<style>
+:root{--ink:#222;--muted:#666;--line:#e3e3e3;--accent:#2a6db0;--bg:#fff;--soft:#f6f7f9;--miss:#fde7c7;--missink:#7a4a00}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 Georgia,serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 30px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:12px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}
+.controls label{font-size:12px;color:var(--muted);display:block}
+select,input{font:14px Georgia,serif;padding:5px 6px;border:1px solid #bbb;border-radius:4px;background:#fff}
+#q{width:260px}
+.presets{font-size:13px;margin:6px 0 10px}
+.presets button,.btn{font:12px Georgia,serif;margin:2px 3px 2px 0;padding:3px 8px;border:1px solid #c9ccd1;border-radius:12px;background:var(--soft);cursor:pointer}
+.presets button:hover,.btn:hover{border-color:var(--accent)}
+#hits{display:none;position:absolute;z-index:5;background:#fff;border:1px solid #bbb;border-radius:4px;max-height:300px;overflow:auto;width:420px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+#hits div{padding:4px 8px;cursor:pointer;font-size:13px}
+#hits div:hover,#hits div.sel{background:#eef3fa}
+#hits small{color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0;background:#fff}
+#log{font-size:15px}
+#log b{font-size:17px}
+.grid{display:grid;grid-template-columns:70px repeat(9,1fr);gap:4px;font-size:12px;margin-top:6px}
+.gh{color:var(--muted);text-align:center;padding:2px 0;font-size:11.5px}
+.gh.a11{color:var(--ink);font-weight:bold}
+.rl{color:var(--muted);align-self:center;font-size:12px}
+.cell{border:1px solid var(--line);border-radius:5px;padding:5px 6px;min-height:74px;cursor:pointer;position:relative;background:#fff}
+.cell:hover{border-color:var(--accent)}
+.cell.cur{outline:2px solid var(--accent)}
+.cell.na{cursor:default;color:#aaa;background:repeating-linear-gradient(45deg,#fafafa,#fafafa 6px,#f2f2f2 6px,#f2f2f2 12px)}
+.cell .pn{font-weight:bold;font-size:12px}
+.cell .pct{font-size:18px;font-weight:bold;margin-top:2px}
+.cell .as{color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell .bar{height:5px;border-radius:3px;background:#eceff3;margin-top:4px;overflow:hidden}
+.cell .bar i{display:block;height:100%;border-radius:3px}
+.cell .moon{position:absolute;top:4px;right:6px;font-size:11px;color:#8a6d00}
+.cell.self{background:#f3f7fc}
+.legend{font-size:12px;color:var(--muted);margin-top:6px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.sw{display:inline-block;width:28px;height:8px;border-radius:3px;vertical-align:middle;margin-right:4px}
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.twin>div{min-width:0}
+.twin h3{font-size:14px;margin:0 0 4px}
+.twin .meta{font-size:12px;color:var(--muted);margin-bottom:4px}
+pre{margin:0;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;tab-size:8;-moz-tab-size:8;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:6px 0;max-height:520px;overflow:auto}
+pre span{display:block;padding:0 8px;white-space:pre}
+pre .c{color:#7b7f86}
+pre .x{background:var(--miss);color:var(--missink)}
+pre .n{color:#aaa;display:inline-block;width:3.2em;text-align:right;margin-right:8px;user-select:none}
+.note{font-size:12px;color:var(--muted)}
+a{color:var(--accent)}
+@media (max-width:820px){.grid{grid-template-columns:44px repeat(9,minmax(64px,1fr));overflow-x:auto}.twin{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Where did this routine fly?</h1>
+<div class="sub">Pick any routine from any of 15 Apollo Guidance Computer programs, from Apollo 8 (1968) to Skylab and Apollo-Soyuz (1973-75). The grid shows the best match in every other program; click a cell to compare the two side by side.</div>
+
+<div class="controls">
+ <div><label for="prog">Program</label><select id="prog"></select></div>
+ <div style="position:relative"><label for="q">Routine (type to search)</label><input id="q" autocomplete="off" placeholder="e.g. CALCTFF, FLESHPOT, BURNBABY"><div id="hits"></div></div>
+</div>
+<div class="presets">Try:
+ <button data-r="Comanche055/ROUND">ROUND (interpreter)</button>
+ <button data-r="Luminary099/CALCTFF">CALCTFF</button>
+ <button data-r="Comanche055/CSINEXT3">CSINEXT3 (CM rendezvous, from the LM)</button>
+ <button data-r="Luminary099/FLESHPOT">FLESHPOT (new for Apollo 11)</button>
+ <button data-r="Comanche055/CONCAUL">CONCAUL (dropped by Apollo 15)</button>
+ <button data-r="Comanche055/PRECOMP">PRECOMP (TVC autopilot)</button>
+ <button data-r="Luminary099/BURNBABY">BURNBABY</button>
+ <button data-r="Luminary210/STARTP66">STARTP66 (new for the J missions)</button>
+</div>
+
+<div class="card" id="log">Loading the 15 programs…</div>
+<div class="card">
+ <div class="grid" id="grid"></div>
+ <div class="legend"><span><span class="sw" style="background:linear-gradient(90deg,#d6e4f2,#2a6db0)"></span>share of the chosen routine's code lines present, in order</span><span>☾ flew to the Moon</span><span style="color:#b0b0b0">grey: under 30%, a chance match on common instructions</span><span>hatched: no program survives</span></div>
+</div>
+<div class="card" id="twinbox" style="display:none">
+ <div class="twin"><div id="tl"></div><div id="tr"></div></div>
+ <div class="legend" style="margin-top:8px"><span><span class="sw" style="background:var(--miss)"></span>code line with no partner in the other routine</span><span style="color:#7b7f86">grey: comment</span></div>
+</div>
+<p class="note">How the match is found: a routine's code is its source lines with comments removed and spacing collapsed. In each other program the candidates are the routine with the same name plus the three routines that share the most of its code lines; each is scored by the share of the chosen routine's code lines it contains in the same order (longest common subsequence). Routine boundaries are GitGalaxy's. Sources: Virtual AGC transcriptions at commit <span id="vagc"></span>; six of the 15 are reconstructions (named under each program). Built by <code>tools/lineage_data.py</code> for blog post 07.</p>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+var L=window.LIN, $=function(i){return document.getElementById(i)};
+if(!L){$('log').textContent='data.js did not load.';return}
+$('vagc').textContent=L.vagc;
+var P=L.programs, S=L.lines;
+var COLS=['Apollo 8','Apollo 9','Apollo 10','Apollo 11','Apollo 12','Apollo 13','Apollo 14','Apollo 15-17','Skylab, ASTP'];
+var LANDED={'Apollo 11':1,'Apollo 12':1,'Apollo 14':1,'Apollo 15':1,'Apollo 16':1,'Apollo 17':1};
+function col(p){var m=p.flights[0][0];if(/Skylab/.test(m))return 8;if(/Apollo 1[567]/.test(m))return 7;return COLS.indexOf(m)}
+var pidx={};P.forEach(function(p,i){pidx[p.id]=i});
+function nice(id){return id.replace('306ish',' 306').replace(/(\D)(\d)/,'$1 $2')}
+function missions(p){return p.flights.map(function(f){return f[0]}).join(', ')}
+// program select
+P.forEach(function(p,i){var o=document.createElement('option');o.value=i;o.textContent=nice(p.id)+' ('+p.craft+', '+missions(p)+')';$('prog').appendChild(o)});
+function norm(s){return s.split('#')[0].replace(/\s+/g,' ').trim()}
+var codeC={};
+function code(p,i){var k=p+':'+i;if(!codeC[k]){var out=[],ids=P[p].routines[i][3];for(var t=0;t<ids.length;t++){var c=norm(S[ids[t]]);if(c)out.push(c)}codeC[k]=out}return codeC[k]}
+var inv={};
+function index(q){if(inv[q])return inv[q];var d=new Map(),byname={},R=P[q].routines;
+ for(var i=0;i<R.length;i++){var seen=new Set(code(q,i));seen.forEach(function(c){var a=d.get(c);if(!a){a=[];d.set(c,a)}a.push(i)});if(!(R[i][0] in byname))byname[R[i][0]]=i}
+ return inv[q]={d:d,byname:byname}}
+function lcsLen(a,b){var prev=new Int32Array(b.length+1),cur=new Int32Array(b.length+1);
+ for(var i=0;i<a.length;i++){cur[0]=0;for(var j=0;j<b.length;j++){cur[j+1]=a[i]===b[j]?prev[j]+1:Math.max(prev[j+1],cur[j])}var t=prev;prev=cur;cur=t}return prev[b.length]}
+function best(p,i,q){var c=code(p,i);if(!c.length)return null;var ix=index(q),votes=new Map();
+ new Set(c).forEach(function(x){var a=ix.d.get(x)||[];if(a.length<=30)a.forEach(function(j){votes.set(j,(votes.get(j)||0)+1)})});
+ var cands=Array.from(votes.entries()).sort(function(a,b){return b[1]-a[1]||a[0]-b[0]}).slice(0,3).map(function(e){return e[0]});
+ var name=P[p].routines[i][0],same=ix.byname[name];if(same!==undefined&&cands.indexOf(same)<0)cands.push(same);
+ var bk=null,bj=-1,bs=0;
+ cands.forEach(function(j){var s=lcsLen(c,code(q,j))/c.length,key=[s,P[q].routines[j][0]===name?1:0,-j];
+  if(!bk||key[0]>bk[0]||(key[0]===bk[0]&&(key[1]>bk[1]||(key[1]===bk[1]&&key[2]>bk[2])))){bk=key;bj=j;bs=s}});
+ return bj<0?null:{j:bj,s:bs}}
+function color(s){var a=[214,228,242],b=[42,109,176];return 'rgb('+a.map(function(v,k){return Math.round(v+(b[k]-v)*s)}).join(',')+')'}
+var cur={p:0,i:0,res:[]},open=-1,WEAK=0.3;
+function pct(s){return s===1?'100%':(Math.floor(s*1000)/10).toFixed(1)+'%'}
+function select(p,i,keepOpen){cur={p:p,i:i,res:[]};$('prog').value=p;var r=P[p].routines[i];$('q').value=r[0];
+ location.replace('#'+P[p].id+'/'+encodeURIComponent(r[0]));
+ var c=code(p,i),flights=0,moon=0,landed=0,progs=0;
+ P.forEach(function(pr,q){var m=q===p?{j:i,s:1}:best(p,i,q);cur.res[q]=m;
+  if(m&&m.s===1&&c.length){progs++;pr.flights.forEach(function(f){flights++;if(f[1])moon++;if(pr.craft==='LM'&&LANDED[f[0]])landed++})}});
+ var file=P[p].files[r[1]];
+ $('log').innerHTML=c.length?('<b>'+esc(r[0])+'</b> <span class="note">('+nice(P[p].id)+', '+esc(file)+', '+c.length+' code lines)</span><br>Every one of its code lines flew on <b>'+flights+'</b> of 22 flights, including <b>'+moon+'</b> of 16 trips to the Moon we can check'+(landed?', and touched down on the Moon <b>'+landed+'</b> time'+(landed>1?'s':'')+' in the lunar module':'')+'. Found whole in '+progs+' of 15 programs.'):
+  ('<b>'+esc(r[0])+'</b>: this span has no code lines (comments or data labels only). Pick another routine.');
+ drawGrid();if(keepOpen&&open>=0&&cur.res[open])twin(open);else{open=-1;$('twinbox').style.display='none'}}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function drawGrid(){var g=$('grid'),h='<div></div>';
+ COLS.forEach(function(c){h+='<div class="gh'+(c==='Apollo 11'?' a11':'')+'">'+c+'</div>'});
+ ['CM','LM'].forEach(function(cr){h+='<div class="rl">'+(cr==='CM'?'Command module':'Lunar module')+'</div>';
+  for(var k=0;k<COLS.length;k++){var q=-1;P.forEach(function(p,ii){if(p.craft===cr&&col(p)===k)q=ii});
+   if(q<0){var why=cr==='CM'&&k===6?'Comanche 108: no source survives':(cr==='LM'&&(k===0||k===8)?'no lunar module':'');h+='<div class="cell na"><div class="pn">'+why+'</div></div>';continue}
+   var m=cur.res[q],p=P[q],moonN=p.flights.filter(function(f){return f[1]}).length;
+   h+='<div class="cell'+(q===cur.p?' self':'')+(q===open?' cur':'')+'" data-q="'+q+'" title="'+esc(nice(p.id)+' — '+missions(p)+' — '+p.source)+'">'+(moonN?'<span class="moon">☾'+(moonN>1?'×'+moonN:'')+'</span>':'')+'<div class="pn">'+nice(p.id)+'</div>';
+   if(!m){h+='<div class="pct" style="color:#aaa">–</div><div class="as">no match</div>'}
+   else{var nm=p.routines[m.j][0],weak=m.s<WEAK&&q!==cur.p;h+='<div class="pct"'+(weak?' style="color:#b0b0b0"':'')+'>'+(q===cur.p?'chosen':pct(m.s))+'</div><div class="as">'+(weak?'no real counterpart':(nm===P[cur.p].routines[cur.i][0]?'same name':'as '+esc(nm)))+'</div><div class="bar"><i style="width:'+(m.s*100)+'%;background:'+(weak?'#d5d5d5':color(m.s))+'"></i></div>'}
+   h+='</div>'}});
+ g.innerHTML=h;
+ Array.prototype.forEach.call(g.querySelectorAll('.cell[data-q]'),function(el){el.onclick=function(){var q=+el.dataset.q;if(q===cur.p||!cur.res[q])return;open=q;drawGrid();twin(q);location.replace('#'+P[cur.p].id+'/'+encodeURIComponent(P[cur.p].routines[cur.i][0])+'@'+P[q].id)}})}
+function srcUrl(p,i){var r=P[p].routines[i];return 'https://github.com/virtualagc/virtualagc/blob/'+L.vagc+'/'+P[p].id+'/'+encodeURIComponent(P[p].files[r[1]]+'.agc')+'#L'+r[2]}
+function twin(q){var m=cur.res[q],a=P[cur.p].routines[cur.i],b=P[q].routines[m.j];
+ var A=a[3].map(function(x){return S[x]}),B=b[3].map(function(x){return S[x]});
+ var ca=[],cb=[];A.forEach(function(s,k){var c=norm(s);if(c)ca.push([c,k])});B.forEach(function(s,k){var c=norm(s);if(c)cb.push([c,k])});
+ // LCS alignment on code lines
+ var n=ca.length,mm=cb.length,T=[];for(var i=0;i<=n;i++)T.push(new Int32Array(mm+1));
+ for(i=n-1;i>=0;i--)for(var j=mm-1;j>=0;j--)T[i][j]=ca[i][0]===cb[j][0]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+ var okA=new Set(),okB=new Set();i=0;j=0;while(i<n&&j<mm){if(ca[i][0]===cb[j][0]){okA.add(ca[i][1]);okB.add(cb[j][1]);i++;j++}else if(T[i+1][j]>=T[i][j+1])i++;else j++}
+ function render(lines,ok,start){return '<pre>'+lines.map(function(s,k){var c=norm(s),cls=!c?'c':(ok.has(k)?'':'x');return '<span class="'+cls+'"><span class="n">'+(start+k)+'</span>'+esc(s)+'</span>'}).join('')+'</pre>'}
+ var onlyA=ca.length-okA.size,onlyB=cb.length-okB.size;
+ $('tl').innerHTML='<h3>'+esc(a[0])+' — '+nice(P[cur.p].id)+'</h3><div class="meta">'+esc(missions(P[cur.p]))+' · '+esc(P[cur.p].files[a[1]])+' · <a href="'+srcUrl(cur.p,cur.i)+'" target="_blank" rel="noopener">source</a> · '+ca.length+' code lines, '+onlyA+' without a partner</div>'+render(A,okA,a[2]);
+ $('tr').innerHTML='<h3>'+esc(b[0])+' — '+nice(P[q].id)+'</h3><div class="meta">'+esc(missions(P[q]))+' · '+esc(P[q].files[b[1]])+' · <a href="'+srcUrl(q,m.j)+'" target="_blank" rel="noopener">source</a> · '+cb.length+' code lines, '+onlyB+' without a partner · '+esc(P[q].source)+'</div>'+render(B,okB,b[2]);
+ $('twinbox').style.display='block';
+ ['tl','tr'].forEach(function(id){var pre=$(id).querySelector('pre'),f=pre.querySelector('span:not(.x):not(.c)');if(f&&f.offsetTop-pre.offsetTop>pre.clientHeight*0.6)pre.scrollTop=f.offsetTop-pre.offsetTop-40})}
+// search
+var hits=$('hits'),hl=[],hs=0;
+function search(){var t=$('q').value.trim().toUpperCase(),p=+$('prog').value,R=P[p].routines;hl=[];
+ if(!t){hits.style.display='none';return}
+ for(var i=0;i<R.length&&hl.length<60;i++)if(R[i][0].toUpperCase().indexOf(t)===0)hl.push(i);
+ for(i=0;i<R.length&&hl.length<60;i++)if(R[i][0].toUpperCase().indexOf(t)>0)hl.push(i);
+ hs=0;hits.innerHTML=hl.length?hl.map(function(i,k){return '<div data-i="'+i+'"'+(k===0?' class="sel"':'')+'>'+esc(R[i][0])+' <small>'+esc(P[p].files[R[i][1]])+' · '+code(p,i).length+' lines</small></div>'}).join(''):'<div><small>no routine by that name in '+nice(P[p].id)+'</small></div>';
+ hits.style.display='block';Array.prototype.forEach.call(hits.children,function(el){el.onmousedown=function(){if(el.dataset.i){hits.style.display='none';select(p,+el.dataset.i)}}})}
+$('q').oninput=search;$('q').onfocus=search;$('q').onblur=function(){setTimeout(function(){hits.style.display='none'},150)};
+$('q').onkeydown=function(e){if(hits.style.display!=='block'||!hl.length)return;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){hs=(hs+(e.key==='ArrowDown'?1:hl.length-1))%hl.length;Array.prototype.forEach.call(hits.children,function(el,k){el.className=k===hs?'sel':''});e.preventDefault()}
+ if(e.key==='Enter'){hits.style.display='none';select(+$('prog').value,hl[hs])}};
+$('prog').onchange=function(){var p=+$('prog').value,name=P[cur.p].routines[cur.i][0],ix=index(p),j=ix.byname[name];
+ if(j===undefined&&cur.res[p])j=cur.res[p].j;select(p,j===undefined?0:j)};
+function go(spec){var tw=null,at=spec.lastIndexOf('@');if(at>0){tw=spec.slice(at+1);spec=spec.slice(0,at)}
+ var s=spec.split('/'),p=pidx[s[0]];if(p===undefined)return false;var name=decodeURIComponent(s.slice(1).join('/')),j=index(p).byname[name];if(j===undefined)return false;select(p,j);
+ if(tw&&pidx[tw]!==undefined&&pidx[tw]!==p&&cur.res[pidx[tw]]){open=pidx[tw];drawGrid();twin(open)}return true}
+Array.prototype.forEach.call(document.querySelectorAll('.presets button'),function(b){b.onclick=function(){go(b.dataset.r)}});
+if(!(location.hash.length>1&&go(location.hash.slice(1))))go('Comanche055/ROUND');
+})();
+</script>
+</body>
+</html>

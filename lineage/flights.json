@@ -1,0 +1,442 @@
+{
+ "max_moon_trips_measurable": 16,
+ "routines": 2993,
+ "moon_trips_hist": {
+  "1": 62,
+  "2": 82,
+  "3": 87,
+  "4": 184,
+  "5": 342,
+  "6": 17,
+  "7": 201,
+  "8": 577,
+  "9": 38,
+  "10": 30,
+  "11": 11,
+  "12": 24,
+  "13": 415,
+  "14": 9,
+  "15": 21,
+  "16": 893
+ },
+ "code_lines_by_moon_trips": {
+  "1": 4799,
+  "2": 4221,
+  "3": 4114,
+  "4": 8279,
+  "5": 9419,
+  "6": 338,
+  "7": 7117,
+  "8": 9580,
+  "9": 1065,
+  "10": 667,
+  "11": 498,
+  "12": 494,
+  "13": 5612,
+  "14": 63,
+  "15": 479,
+  "16": 10640
+ },
+ "top": [
+  {
+   "program": "Comanche055",
+   "routine": "S33/34.1",
+   "file": "P34-P35,_P74-P75",
+   "code_lines": 200,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "S33/34.1",
+   "file": "P34-P35,_P74-P75",
+   "code_lines": 200,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "CALCTFF",
+   "file": "TIME_OF_FREE_FALL",
+   "code_lines": 165,
+   "flights": 21,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "CALCTFF",
+   "file": "TIME_OF_FREE_FALL",
+   "code_lines": 165,
+   "flights": 21,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "GETX",
+   "file": "CONIC_SUBROUTINES",
+   "code_lines": 140,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "GETX",
+   "file": "CONIC_SUBROUTINES",
+   "code_lines": 140,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "ROUND",
+   "file": "INTERPRETER",
+   "code_lines": 108,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "ROUND",
+   "file": "INTERPRETER",
+   "code_lines": 108,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "DIFEQ+2",
+   "file": "ORBITAL_INTEGRATION",
+   "code_lines": 99,
+   "flights": 17,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "DIFEQ+2",
+   "file": "ORBITAL_INTEGRATION",
+   "code_lines": 99,
+   "flights": 17,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "UNIT",
+   "file": "INTERPRETER",
+   "code_lines": 86,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "UNIT",
+   "file": "INTERPRETER",
+   "code_lines": 86,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "FINALDV",
+   "file": "INTERPRETER",
+   "code_lines": 83,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "FINALDV",
+   "file": "INTERPRETER",
+   "code_lines": 83,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "DXCOMP",
+   "file": "CONIC_SUBROUTINES",
+   "code_lines": 74,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "ERASLOOP",
+   "file": "AGC_BLOCK_TWO_SELF-CHECK",
+   "code_lines": 64,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "ERASLOOP",
+   "file": "AGC_BLOCK_TWO_SELF-CHECK",
+   "code_lines": 64,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "AXISGEN",
+   "file": "INFLIGHT_ALIGNMENT_ROUTINES",
+   "code_lines": 58,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "AXISGEN",
+   "file": "INFLIGHT_ALIGNMENT_ROUTINES",
+   "code_lines": 58,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "DELTIME",
+   "file": "CONIC_SUBROUTINES",
+   "code_lines": 57,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "DELTIME",
+   "file": "CONIC_SUBROUTINES",
+   "code_lines": 57,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "PHSCHNG2",
+   "file": "PHASE_TABLE_MAINTENANCE",
+   "code_lines": 54,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "PHSCHNG2",
+   "file": "PHASE_TABLE_MAINTENANCE",
+   "code_lines": 54,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "DIFEQCOM",
+   "file": "ORBITAL_INTEGRATION",
+   "code_lines": 53,
+   "flights": 17,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "AX*SR*T",
+   "file": "POWERED_FLIGHT_SUBROUTINES",
+   "code_lines": 53,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "SR30.1",
+   "file": "R30",
+   "code_lines": 53,
+   "flights": 17,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "DIFEQCOM",
+   "file": "ORBITAL_INTEGRATION",
+   "code_lines": 53,
+   "flights": 17,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "AX*SR*T",
+   "file": "POWERED_FLIGHT_SUBROUTINES",
+   "code_lines": 53,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "SR30.1",
+   "file": "R30",
+   "code_lines": 53,
+   "flights": 17,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "DANZIG",
+   "file": "INTERPRETER",
+   "code_lines": 51,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "DANZIG",
+   "file": "INTERPRETER",
+   "code_lines": 51,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "DNPHASE2",
+   "file": "DOWN-TELEMETRY_PROGRAM",
+   "code_lines": 50,
+   "flights": 21,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "DNPHASE2",
+   "file": "DOWN-TELEMETRY_PROGRAM",
+   "code_lines": 50,
+   "flights": 21,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "CCALL",
+   "file": "INTERPRETER",
+   "code_lines": 46,
+   "flights": 21,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "CCALL",
+   "file": "INTERPRETER",
+   "code_lines": 46,
+   "flights": 21,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "TESTLOOP",
+   "file": "INTEGRATION_INITIALIZATION",
+   "code_lines": 45,
+   "flights": 18,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "TESTLOOP",
+   "file": "INTEGRATION_INITIALIZATION",
+   "code_lines": 45,
+   "flights": 18,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "GENSCR",
+   "file": "INTERPRETER",
+   "code_lines": 44,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Comanche055",
+   "routine": "VXV",
+   "file": "INTERPRETER",
+   "code_lines": 42,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  },
+  {
+   "program": "Luminary099",
+   "routine": "VXV",
+   "file": "INTERPRETER",
+   "code_lines": 42,
+   "flights": 22,
+   "moon_trips": 16,
+   "lm_landings": 6,
+   "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
+  }
+ ]
+}
