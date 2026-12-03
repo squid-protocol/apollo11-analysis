@@ -232,26 +232,74 @@ def _(d, u):
     draw_csm(d, x, y, math.pi * 0.7 + u * 2.0)
 
 
-@phase('9. Rendezvous and docking', met(128, 3), 'P20  tracking  ·  P72-P75 standing by', 'P20 radar  ·  P32 CSI  ·  P33 CDH  ·  P34 TPI  ·  P35', n=32, scene='moon')
-def _(d, u):
-    ang = math.pi * 1.0 + u * 1.6
-    gap = (1 - u) * 0.6
-    x, y = orbit(MOON, M_ORB, ang)
-    draw_csm(d, x, y, ang + math.pi / 2)
-    x2, y2 = orbit(MOON, M_ORB - 10 * (1 - u), ang - gap)
-    draw_lm(d, x2, y2, ang + math.pi / 2, ascent_only=True)
+def smooth(a, b, u):
+    t = min(1.0, max(0.0, (u - a) / (b - a)))
+    return t * t * (3 - 2 * t)
 
 
-@phase('10. Heading home (TEI)', met(135, 23, 42), 'P40  service engine burn, behind the Moon again', 'left behind in lunar orbit with the ascent stage', n=30)
+A8 = math.pi * 0.2 + 2.0          # where phase 8 leaves the CSM (orbit angle)
+A9 = A8 + 1.7                      # where phase 9 leaves the docked pair
+A10 = math.pi * 0.3 + 2 * math.pi  # matches RET_START, where the wide-view return path begins
+
+
+def docked_lm_pos(x, y, h):
+    return x + 19 * SC * math.cos(h), y + 19 * SC * math.sin(h)
+
+
+@phase('9. Rendezvous and docking', met(128, 3), 'P20  tracking  ·  P72-P75 standing by', 'P20 radar  ·  P32 CSI  ·  P33 CDH  ·  P34 TPI  ·  P35', n=40, scene='moon')
 def _(d, u):
-    if u < 0.35:
-        x, y = p_lunar(u / 0.35, start=math.pi * -0.3, turns=0.3)
+    c = A8 + 1.7 * u
+    x, y = orbit(MOON, M_ORB, c)
+    h = c + math.pi / 2
+    e = smooth(0, 0.8, u)
+    lx, ly = orbit(MOON, M_ORB - 10 * (1 - e), lerp(math.pi, A9 + 19 * SC / M_ORB, e))
+    dx, dy = docked_lm_pos(x, y, h)
+    k = smooth(0.55, 0.8, u)
+    lx, ly = lerp(lx, dx, k), lerp(ly, dy, k)
+    end_ang = A9 + math.pi / 2 + math.pi - 4 * math.pi       # docked: nose to nose with the CSM
+    draw_csm(d, x, y, h)
+    draw_lm(d, lx, ly, lerp(-math.pi / 2 - 1.2, end_ang, e), ascent_only=True)
+    if u > 0.85:
+        d.text((x, y - 34), 'docked', fill=GOLD, font=F(13, True), anchor='mm')
+
+
+def scene10(u):
+    return 'moon' if u < 0.5 else 'wide'
+
+
+@phase('10. Heading home (TEI)', met(135, 23, 42), 'P40  service engine burn, behind the Moon again', 'ascent stage cast off; left in lunar orbit', n=44, scene=scene10)
+def _(d, u):
+    if u < 0.5:
+        v = u / 0.5
+        c = lerp(A9, A10, v)
+        r = M_ORB + 90 * smooth(0.6, 1.0, v) ** 2
+        x, y = orbit(MOON, r, c)
+        h = c + math.pi / 2 - 0.5 * smooth(0.6, 1.0, v)
+        draw_csm(d, x, y, h)
+        dx, dy = docked_lm_pos(x, y, h)
+        sep = smooth(0.2, 0.55, v)
+        out = c   # drift outward/backward from the CSM after jettison
+        lx = dx + sep * (-60 * math.cos(h) + 25 * math.cos(out))
+        ly = dy + sep * (-60 * math.sin(h) + 25 * math.sin(out))
+        if v < 0.2:
+            draw_lm(d, dx, dy, h + math.pi, ascent_only=True)
+        else:
+            la = A9 + 0.6 * (v - 0.2)
+            lx2, ly2 = orbit(MOON, M_ORB - 6, la + 0.2)
+            q = smooth(0.2, 0.6, v)
+            draw_lm(d, lerp(dx, lx2, q), lerp(dy, ly2, q), h + math.pi + q * 0.8, ascent_only=True)
+            if v < 0.6:
+                d.text((lerp(dx, lx2, q), lerp(dy, ly2, q) + 30), 'ascent stage cast off', fill=GREY, font=F(12), anchor='mm')
+        if v > 0.6:
+            cs, sn = math.cos(h) * SC, math.sin(h) * SC
+            d.polygon([(x - 15 * cs, y - 15 * sn), (x - 28 * cs - 3 * sn, y - 28 * sn + 3 * cs), (x - 28 * cs + 3 * sn, y - 28 * sn - 3 * cs)], fill=(255, 160, 60))
     else:
-        uu = (u - 0.35) / 0.65 * 0.25
+        w = (u - 0.5) / 0.5
+        uu = 0.25 * w
         x, y = p_return(uu)
-    draw_csm(d, x, y, heading(p_return, max(0.001, (u - 0.35) / 0.65 * 0.25)) if u >= 0.35 else math.pi / 2)
-    xm, ym = p_lunar(u, start=math.pi * 1.2, turns=0.5, r=M_ORB - 12)
-    draw_lm(d, xm, ym, 0, ascent_only=True)
+        draw_csm(d, x, y, heading(p_return, max(0.001, uu)))
+        xm, ym = p_lunar(w, start=A10 + 0.6, turns=0.3, r=M_ORB - 8)
+        draw_lm(d, xm, ym, A10 + 0.6 + w * 0.6 * math.pi + math.pi / 2, ascent_only=True)
 
 
 @phase('11. Coasting home', met(150, 0), 'P23 star sightings  ·  P52 realign  ·  one small P40 correction', '—', n=36, clock=('coasting', 'days 6-8 (timeline position approximate)'))
@@ -368,7 +416,7 @@ for i, ph in enumerate(PH):
     n = ph['n']
     for f in range(n):
         u = f / (n - 1)
-        set_scene(ph['scene'])
+        set_scene(ph['scene'](u) if callable(ph['scene']) else ph['scene'])
         im, d = background(frame)
         ph['draw'](d, u)
         panel(d, i, ph, u, frame)
