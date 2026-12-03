@@ -8,7 +8,7 @@ Article shells: prose, facts, factoids, data tables and the interactive pages, k
 | 02 | [Mathematics Against the Clock](../math-against-the-clock.md) | Fixed-point scales, short approximations, iteration budgets and the two-second beat (lives at the repo root) | none |
 | 03 | [Math in Slices](03-math-in-slices.md) | How the AGC shared one processor: priorities, the 2-second beat, job slots, Kepler math in slices, what 1201 and 1202 mean, the restart, and the priority-versus-timetable design choice | [scheduler emulator](../emulator/index.html) |
 | 04 | [Program Alarm](04-program-alarm.md) | The Apollo 11 landing second by second: the radar switch and the power flaw, Noun 68, the five alarms, the restarts, P64 to P66, model versus flight | [landing replay](../emulator/landing.html) |
-| 05 | [When to Give Up](05-when-to-give-up.md) | Contingency planning in the lunar module program: the ladder from "keep flying" to "ask the crew", restart, give up and fresh start; which failures made it quit and why timing decided it; the abort buttons, backup computer, crew and ground; a reader exercise on calling failures and splitting a team's time | none (quiz in the page) |
+| 05 | [When to Give Up](05-when-to-give-up.md) | The worst cases the lunar module computer was written to face, in mission order (overload, guidance with no answer, overflow mid-burn, abort, ascent-engine failure, a missed thruster failure, damaged checkpoints, the impossible, giving up), each told plainly and then shown in the code that flew; the alarm ladder; a reader exercise on deciding failures and dividing a team's time | none (quiz in the page) |
 
 ## Rules for these drafts
 
