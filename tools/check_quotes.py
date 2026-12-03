@@ -79,7 +79,7 @@ def prog_hint(text):
 
 
 LINK = re.compile(r'https?://github\.com/virtualagc/virtualagc/blob/([0-9a-f]+)/([A-Za-z0-9]+)/([^#)\s]+\.agc)(?:#L(\d+)(?:-L(\d+))?)?')
-MIRROR = re.compile(r'chrislgarry/Apollo-11')
+MIRROR = re.compile(r'github\.com/chrislgarry/Apollo-11')
 PLAIN = re.compile(r'`?([A-Za-z0-9_,.\-]+\.agc)`?(?:\s*\(?(?:line|lines)?\s*|:|,\s*lines?\s+)(\d+)(?:\s*[-–]\s*(\d+))?')
 BARE = re.compile(r'\blines?\s+(\d+)(?:\s*[-–]\s*(\d+))?')
 QUOTE = re.compile(r'"([^"\n]{4,400})"|“([^”\n]{4,400})”|`([^`\n]{4,200})`')
@@ -187,7 +187,7 @@ for doc in DOCS:
             if 'http' in q or q.endswith('.agc') or not is_agc_quote(q) or ' ' not in q.strip():
                 continue
             ln = start + block[:m.start()].count('\n')
-            frags = [f for f in re.split(r'\s*(?:\.\.\.|…)\s*', q.replace(' / ', ' ').replace('[sic]', '')) if len(norm(f)) >= 3]
+            frags = [norm(f).lstrip('# ') for f in re.split(r'\s*(?:\.\.\.|…)\s*', q.replace(' / ', ' ').replace('[sic]', '')) if len(norm(f).lstrip('# ')) >= 3]
             ok = True; where = []
             for frag in frags:
                 hit = False
