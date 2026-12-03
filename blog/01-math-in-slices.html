@@ -428,6 +428,19 @@ design, because it doesn’t throw away half-finished copies.</li>
 orbit math’s slice, so the long calculation still finishes under the
 drain (30 solves), while both priority designs starve it to zero.</li>
 </ul>
+<p><strong>How far to trust these runs:</strong></p>
+<ul>
+<li>The boxcar is our sketch, not a design anyone proposed for this
+computer. Its result depends on our rule that late work is cut off; a
+timetable that let a late frame run on would fail more gently.</li>
+<li>Variable SERVICER looks free here, and it would not have been. The
+model counts finished passes, not how well the lander was steered, and a
+guidance period of 2.1 to 3.4 seconds means slower steering
+updates.</li>
+<li>Each cell is one run of a deterministic model with estimated job
+costs, and small changes move the counts. Read the ranking, not the
+exact numbers.</li>
+</ul>
 <p>So the debate has an Apollo 11 answer, at least in this model. A
 strict timetable would have stopped producing guidance outright. A
 stretchable beat would have landed without alarms. The design that flew
@@ -520,8 +533,7 @@ href="https://github.com/chrislgarry/Apollo-11">chrislgarry/Apollo-11</a>
 (public domain). Line links above point to its master branch.</li>
 <li>Don Eyles, <a href="https://www.doneyles.com/LM/Tales.html">“Tales
 from the Lunar Module Guidance Computer”</a> (2004): Laning’s Executive
-and the boxcar comparison, Klumpp’s fix, variable SERVICER, the descent
-job list.</li>
+and the boxcar comparison, variable SERVICER, the descent job list.</li>
 <li>This site’s companion pieces: <a
 href="../math-against-the-clock.html">Mathematics Against the Clock</a>
 and <a href="02-program-alarm.html">Program Alarm</a>.</li>

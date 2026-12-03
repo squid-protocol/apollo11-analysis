@@ -138,6 +138,12 @@ What the runs show:
 - **Variable SERVICER rides it out.** It never alarms. Guidance just runs a little slower, about every 2.1 seconds under the Apollo 11 drain. It also completes more guidance passes than the flown design, because it doesn't throw away half-finished copies.
 - **One thing the boxcar does better:** it protects the orbit math's slice, so the long calculation still finishes under the drain (30 solves), while both priority designs starve it to zero.
 
+**How far to trust these runs:**
+
+- The boxcar is our sketch, not a design anyone proposed for this computer. Its result depends on our rule that late work is cut off; a timetable that let a late frame run on would fail more gently.
+- Variable SERVICER looks free here, and it would not have been. The model counts finished passes, not how well the lander was steered, and a guidance period of 2.1 to 3.4 seconds means slower steering updates.
+- Each cell is one run of a deterministic model with estimated job costs, and small changes move the counts. Read the ranking, not the exact numbers.
+
 So the debate has an Apollo 11 answer, at least in this model. A strict timetable would have stopped producing guidance outright. A stretchable beat would have landed without alarms. The design that flew sat in between: it alarmed, then recovered.
 
 <!-- EDITOR: a short modern paragraph could go here (how today's flight software splits time: fixed partitions vs rate-monotonic priorities). Cite a real source before adding it; nothing in this draft supports it yet. -->
@@ -169,5 +175,5 @@ The code gives the Kepler and Lambert timings, priorities, slot counts and the r
 ## Sources
 
 - Luminary099 and Comanche055 source, Virtual AGC transcription, via [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11) (public domain). Line links above point to its master branch.
-- Don Eyles, ["Tales from the Lunar Module Guidance Computer"](https://www.doneyles.com/LM/Tales.html) (2004): Laning's Executive and the boxcar comparison, Klumpp's fix, variable SERVICER, the descent job list.
+- Don Eyles, ["Tales from the Lunar Module Guidance Computer"](https://www.doneyles.com/LM/Tales.html) (2004): Laning's Executive and the boxcar comparison, variable SERVICER, the descent job list.
 - This site's companion pieces: [Mathematics Against the Clock](../math-against-the-clock.md) and [Program Alarm](02-program-alarm.md).
