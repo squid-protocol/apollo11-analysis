@@ -20,8 +20,12 @@ Article shells: prose, facts, factoids, data tables and the interactive pages, k
 
 ```
 python3 -I tools/emulator_data.py .     # emulator/index.html and emulator/landing.html
+python3 -I tools/fill_snippets.py .     # blog/src/NN-*.md templates -> blog/NN-*.md (code blocks copied from the AGC source)
 python3 -I tools/build_blog.py .        # blog/NN-*.md -> blog/*.html (needs pandoc)
+python3 -I tools/alarm_ladder.py .      # the counts in "When to Give Up" (add --sites for every alarm call)
 ```
+
+Drafts with a template in `blog/src/` (05) are generated: edit the template, then run fill_snippets before build_blog.
 
 The HTML pages embed the emulator by relative iframe, so open them from a checkout (or serve the repo folder with `python3 -m http.server`).
 

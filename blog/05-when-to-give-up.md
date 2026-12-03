@@ -9,15 +9,15 @@ Tone (owner, 2026-12-02): somber. Each section describes the worst case as the c
 Companions: 03-math-in-slices.md (the scheduler and the restart), 04-program-alarm.md (the landing alarms),
 and "Leaving the Moon" in ../article.md (the full engine-failure routine). Link to them; don't repeat them.
 Conventions: every AGC quote is copied exactly from the Virtual AGC transcription (typos kept, marked [sic]);
-code blocks are filled from the source by a script, never retyped; anything not from the code says where it came from;
+code blocks are filled from the source by tools/fill_snippets.py from blog/src/05-when-to-give-up.md (edit that template, not this file); anything not from the code says where it came from;
 "EDITOR" notes are for us and come out before publishing.
 -->
 
-> **Draft.** Code blocks are copied line for line from Luminary 1A, build 099, the program that flew in Apollo 11's lunar module, and link to their lines. Stories from people who were there name their source and are listed under "Before publishing" until a second source is checked.
+> Code blocks are copied line for line from Luminary 1A, build 099, the program that flew in Apollo 11's lunar module, and link to their lines. Everything else names its source; the sources are listed at the end.
 
 ## Before the landing
 
-On 18 July 1969, two days before the landing, the White House speechwriter William Safire wrote a statement for President Nixon to read if Neil Armstrong and Buzz Aldrin could not leave the Moon. It begins: "Fate has ordained that the men who went to the moon to explore in peace will stay on the moon to rest in peace." It was never read. (Safire, "In Event of Moon Disaster", memo to H. R. Haldeman; U.S. National Archives.)
+On 18 July 1969, two days before the landing, the White House speechwriter William Safire wrote a statement for President Nixon to read if Neil Armstrong and Buzz Aldrin could not leave the Moon. It begins: "Fate has ordained that the men who went to the moon to explore in peace will stay on the moon to rest in peace." It was never read. (Safire, ["In Event of Moon Disaster"](https://www.archives.gov/files/presidential-libraries/events/centennials/nixon/images/exhibit/rn100-6-1-2.pdf), memo to H. R. Haldeman, 18 July 1969; U.S. National Archives.)
 
 The programmers at MIT were writing the same kind of document, in a different language. For every failure they could imagine, they had to decide in advance what the computer would do: carry on, ask the crew, start over, or stop. Their decisions were woven into rope memory months before launch. Nothing in it could be changed in flight.
 
@@ -25,7 +25,7 @@ Each section below starts with a failure as the crew would have met it. Then com
 
 ## 1. The computer is drowning in work
 
-**The worst case.** Powered descent lasts about twelve minutes. The descent engine is burning, the lunar module is falling toward the surface, and the computer is the only thing that knows how to throttle the engine and point it. It has one processor and a fixed number of places to hold the jobs it is working on. If more work arrives than it can hold, and it simply stops, the crew has seconds to decide whether to abort, with no guidance computer to fly the abort.
+**The worst case.** Powered descent lasts about twelve and a half minutes (756 seconds on Apollo 11, [Mission Report](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf)). The descent engine is burning, the lunar module is falling toward the surface, and the computer is the only thing that knows how to throttle the engine and point it. It has one processor and a fixed number of places to hold the jobs it is working on. If more work arrives than it can hold, and it simply stops, the crew has seconds to decide whether to abort, with no guidance computer to fly the abort.
 
 **The code.** When a new job asks for a place and every one of the eight is taken, the Executive gives up looking and raises alarm 1202:
 
@@ -42,7 +42,7 @@ NEXTCORE	CAF	COREINC
 
 <small>[EXECUTIVE.agc:201-208](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L201-L208)</small>
 
-BAILOUT records the code, lights the alarm, and falls into WHIMPER, which jumps to the software restart, ENEMA:
+The program's own alarm table lists 1202 as "EXECUTIVE OVERFLOW - NO CORE SETS", marked with a single star: "AN ABORT CODE THAT RESULTS IN A SOFTWARE RESTART" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:967, 1014](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L1014)). BAILOUT records the code, lights the alarm, and falls into WHIMPER, which jumps to the software restart, ENEMA:
 
 ```
 BAILOUT		INHINT
@@ -68,7 +68,7 @@ WHIMPER		CA	TWO
 
 **What it does.** The restart does not try to find out which job caused the overload. It throws every job away and rebuilds only the ones that left a checkpoint, a note saying "if we restart, resume here". The programmers wrote **131** of those notes, spread over **21** of the program's 90 source files. Every author of a critical program had to write them in, line by line, or their program would not survive a restart.
 
-The restart was also written to keep the engine burning. After a hardware restart, the code checks whether the engine is supposed to be on, and if so commands it on again:
+The hardware could force a restart too: on a memory parity failure, a failing clock, a voltage failure, a program stuck in a loop, or a program that stopped checking in with the hardware's watchdog (MIT Instrumentation Laboratory, [LUMINARY Memo #225](https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf), 1971, lists eight conditions). The restart was written to keep the engine burning. After a hardware restart, the code checks whether the engine is supposed to be on, and if so commands it on again:
 
 ```
 		CA	BIT4		# TURN ON THROTTLE COUNTER
@@ -131,6 +131,8 @@ WHATALM		TCF	1406ALM		# BRAKQUAD
 ```
 
 <small>[LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1412-1416](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1412-L1416)</small>
+
+The program's alarm table says it plainly: "1406 IS A POODOO DURING THE IGNITION ALGORITHM AND AN ALARM DURING THE ACTUAL GUIDANCE PHASE." ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:978-982](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L978-L982))
 
 **What it does.** IGNALG is the ignition algorithm, which runs **before the engine is lit**. A failure there goes to `1406P00`, then `TC POODOO`: the program gives up before the engine is lit. There is time for the crew and the ground to work out what went wrong.
 
@@ -252,7 +254,7 @@ Then, on the surface, the program switches the exit off. From the surface there 
 
 ## 5. The only engine fails on the way up
 
-**The worst case.** Two men are on the Moon with one ascent engine. There is no second engine and no rescue: the command module in orbit cannot land, and no other spacecraft can reach them. The ascent engine has to burn for about seven minutes to reach orbit. If it stops, nothing in any program can bring it back.
+**The worst case.** Two men are on the Moon with one ascent engine. There is no second engine and no rescue: the command module in orbit cannot land, and no other spacecraft can reach them. The ascent engine has to burn for about seven minutes to reach orbit (435 seconds on Apollo 11, [Mission Report](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf)). If it stops, nothing in any program can bring it back.
 
 **The code.** A shared thrust check watches every burn. If the spacecraft stops gaining speed, it starts COMFAIL, which flashes Verb 97 to the crew, "PERFORM ENGINE FAIL PROCEDURE" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:267](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L267)), and waits. If the crew confirms the failure, this is what the computer does:
 
@@ -287,7 +289,7 @@ That is all of it. The whole engine-failure routine is 44 instructions; it is pr
 
 ## 6. A thruster fails, and the program misses it
 
-**The worst case.** The lunar module steers with sixteen small thrusters. When one fails, the crew closes its valves with a switch, and the computer must stop trying to use it. If the computer misses the change, the autopilot keeps firing a thruster that is not there, or stops using one that is.
+**The worst case.** The lunar module steers with sixteen small thrusters, in four clusters of four ([Engine History](https://enginehistory.org/Rockets/RPE09.45/RPE09.45.shtml)). When one fails, the crew closes its valves with a switch, and the computer must stop trying to use it. If the computer misses the change, the autopilot keeps firing a thruster that is not there, or stops using one that is.
 
 **The code.** This hole is not in the instructions. It is in the comment above them, where the authors wrote it down:
 
@@ -362,7 +364,9 @@ The same happens if a restart interrupted the computer's test of its own memory 
 
 <small>[FRESH_START_AND_RESTART.agc:225-238](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L225-L238)</small>
 
-**What it does.** This is the deepest fall. The computer raises 1107 and does a fresh start: it forgets the mission programs it was running and begins again from idle. A full fresh start begins with one line:
+**What it does.** This is the deepest fall. The alarm table gives 1107 as "PHASE TABLE FAILURE.  ASSUME ERASABLE MEMORY IS SUSPECT." ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:964-965](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L964-L965)). The computer does a fresh start. It clears every restart group, so no job will resume. It turns off the thruster jets and the throttle drive. It sets the program to none, and resets its flags to their launch values, except a few it is told never to forget, among them whether the lunar module is on the surface and whether it is near the Moon.
+
+It does not turn off the engine. A full fresh start, the kind the crew commands with Verb 36 ([PINBALL_GAME_BUTTONS_AND_LIGHTS.agc:1024](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L1024)), begins with one line:
 
 ```
 DOFSTART	CAF	BIT14		# INSURE ENGINE IS OFF.
@@ -374,7 +378,33 @@ DOFSTART	CAF	BIT14		# INSURE ENGINE IS OFF.
 
 <small>[FRESH_START_AND_RESTART.agc:65-69](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L65-L69)</small>
 
-<!-- EDITOR: PTBAD (1107) enters at DOFSTRT1, the line after the engine-off write, so a checkpoint-table failure does not itself command the engine off. Work out what that meant in flight (and whether it was deliberate) before saying anything on the page. -->
+Both automatic paths (the damaged checkpoints above, and the memory that cannot be put back) jump in just below that line, at DOFSTRT1. The programmers said why, in the branch that chooses between them:
+
+```
+LIGHTSET	CAF	BIT5		# CHECK FOR MARK REJECT AND ERROR RESET
+		EXTEND
+		RAND	NAVKEYIN
+		EXTEND
+		BZF	NONAVKEY	# NO MARK REJECT
+		EXTEND
+		READ	MNKEYIN		# CHECK IF KEYS 2M AND 5M ON
+		AD	-ELR		# MAIN DSKY KEYCODE (BITS 1-5)
+		EXTEND
+		BZF	+2
+
+NONAVKEY	TC	Q
+
+		TC	STARTSUB
+		TCF	DOFSTART
+ +3		TC	STARTSUB
+		TCF	DOFSTRT1	# DO FRESH START BUT DON'T TOUCH ENGINE
+```
+
+<small>[FRESH_START_AND_RESTART.agc:367-383](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L367-L383)</small>
+
+During a restart, the computer checks the keys. If a crewman is holding MARK REJECT and pressing ERROR RESET, it does the full fresh start, engine off. Otherwise it takes the last line: `DO FRESH START BUT DON'T TOUCH ENGINE`.
+
+The computer may forget its programs, its checkpoints and its targets, but it will not decide on its own to shut down a burning engine. Only the crew can make it do that.
 
 ## 8. Something impossible happens
 
@@ -392,7 +422,7 @@ ZONE3		CCS	EDOT		# CHECK IF EDOT IS ZERO.
 
 <small>[TJET_LAW.agc:354-358](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/TJET_LAW.agc#L354-L358)</small>
 
-CCSHOLE raises alarm 1103 and gives up the program:
+CCSHOLE raises alarm 1103, "UNUSED CCS BRANCH EXECUTED" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:960](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L960)), and gives up the program:
 
 ```
 CCSHOLE		INHINT
@@ -463,19 +493,21 @@ If the navigation job, SERVICER, is running, it is not killed. It is put into it
 
 **What it does.** The program clears its state, kills its restart groups and falls back to P00, the idle program. Navigation keeps running. The computer stops what it was doing, but it does not stop knowing where the spacecraft is.
 
-There are nine places where a programmer chose this:
+The program's alarm table marks these with two stars: "A MORE SERIOUS ABORT CODE THAT RESULTS IN THE PROGRAM GOING TO R00" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:1016-1017](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L1016-L1017)). There are nine places where a programmer chose this:
 
-| Code | Where | What went wrong | Code link |
+| Code | The program's own words (alarm table) | Where | Code link |
 |---|---|---|---|
-| 1406 | landing guidance, **before ignition** | the time-to-go solver didn't converge in 8 tries | [LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:91, 1412](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1412-L1416) |
-| 607 | orbit (conic) math | a conic routine hit an impossible case | [CONIC_SUBROUTINES.agc:1728-1730](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L1728-L1730) |
-| 430 | orbit integration | the integration aborted | [ORBITAL_INTEGRATION.agc:326-328](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ORBITAL_INTEGRATION.agc#L326-L328) |
-| 1302 | the interpreter | square root of a clearly negative number | [INTERPRETER.agc:2521-2534](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/INTERPRETER.agc#L2521-L2534) |
-| 105 | telescope marks | the mark system is already busy | [AOTMARK.agc:38-42](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/AOTMARK.agc#L38-L42) |
-| 1206, 1501, 1502 | display code | two programs contending for the display | [PINBALL_GAME_BUTTONS_AND_LIGHTS.agc:3167-3168](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L3158-L3168), [:2746-2747](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L2746-L2747), [DISPLAY_INTERFACE_ROUTINES.agc:773-774](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/DISPLAY_INTERFACE_ROUTINES.agc#L773-L774) |
-| 1210 | attitude maneuver | the maneuver routine is already in use (`2 TRYING TO USE SAME DEVICE`) | [IMU_MODE_SWITCHING_ROUTINES.agc:843-849](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L843-L849) |
+| 1406 | BAD RETURN FROM ROOTPSRS (ignition algorithm only) | landing guidance, **before ignition** | [LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:91, 1412](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1412-L1416) |
+| 607 | NO SOLN FROM TIME-THETA OR TIME-RADIUS | orbit (conic) math | [CONIC_SUBROUTINES.agc:1728-1730](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L1728-L1730) |
+| 430 | ACCELERATION OVERFLOW IN INTEGRATION | orbit integration | [ORBITAL_INTEGRATION.agc:326-328](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ORBITAL_INTEGRATION.agc#L326-L328) |
+| 1302 | SQRT CALLED WITH NEGATIVE ARGUMENT | the interpreter | [INTERPRETER.agc:2521-2534](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/INTERPRETER.agc#L2521-L2534) |
+| 105 | AOTMARK SYSTEM IN USE | telescope marks | [AOTMARK.agc:38-42](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/AOTMARK.agc#L38-L42) |
+| 1206 | SECOND JOB ATTEMPTS TO GO TO SLEEP VIA KYBD AND DISPLAY PROGRAM | display code | [PINBALL_GAME_BUTTONS_AND_LIGHTS.agc:3167-3168](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L3158-L3168) |
+| 1501 | KEYBOARD AND DISPLAY ALARM DURING INTERNAL USE (NVSUB). ABORT | display code | [PINBALL_GAME_BUTTONS_AND_LIGHTS.agc:2746-2747](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L2746-L2747) |
+| 1502 | ILLEGAL FLASHING DISPLAY | display code | [DISPLAY_INTERFACE_ROUTINES.agc:773-774](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/DISPLAY_INTERFACE_ROUTINES.agc#L773-L774) |
+| 1210 | TWO PROGRAMS USING DEVICE AT SAME TIME | attitude maneuver (`2 TRYING TO USE SAME DEVICE`) | [IMU_MODE_SWITCHING_ROUTINES.agc:843-849](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L843-L849) |
 
-<!-- EDITOR: one-line meanings for 607, 430, 1501 and 1502 are from the code around the calls. Check them against the Luminary alarm-code list in the GSOP or the crew checklist before publishing. -->
+The table itself is at [ASSEMBLY_AND_OPERATION_INFORMATION.agc:896-1021](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L896-L1021). It lists 1210 with one star, a restart, and one of its two call sites does restart; the other, in the attitude-maneuver code, gives up instead.
 
 Even here the code gives way where it can. The square root gives up only on a clearly negative number. A tiny negative one, the kind rounding produces (smaller than 10<sup>−4</sup> in the routine's scaling), is treated as zero: "IF SO, CALL ANSWER ZERO." ([INTERPRETER.agc:2524-2527](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/INTERPRETER.agc#L2521-L2534)).
 
@@ -494,7 +526,7 @@ Every alarm in the program goes through one of a dozen small routines in [ALARM_
 
 The 115th call is WHIMPER, the last step of the give-up path itself.
 
-Most answers are "carry on". The program quits in nine places of its own choosing. The worst failures of all, a dead engine or a dead computer, are not on this ladder: they belong to the abort switches, to a second computer (the Abort Guidance System, built by a different company, TRW, on different hardware), and to the crew.
+Most answers are "carry on". The program quits in nine places of its own choosing. The worst failures of all, a dead engine or a dead computer, are not on this ladder: they belong to the abort switches, to a second computer (the Abort Guidance System, built by a different company, TRW, on different hardware; [NASA, *Computers in Spaceflight*](https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch2-8.html)), and to the crew.
 
 ## What it says about hope
 
@@ -506,13 +538,13 @@ Most answers are "carry on". The program quits in nine places of its own choosin
 
 **Some holes were left open, and written down.** The thruster monitor's authors judged their case remote, documented the cure, and moved on.
 
-**Some hopes were wrong.** Margaret Hamilton, who led the software effort at MIT, has told how her young daughter crashed a simulation by selecting the prelaunch program, P01, in mid-flight. Hamilton wanted the program to guard against it; she was told astronauts were trained never to do that, and a warning went into the program notes instead. On Apollo 8, Jim Lovell selected P01 on the way home from the Moon, wiping navigation data that the crew and the ground then had to rebuild (Hamilton's account). Every team draws a line between "protect against it in code" and "train people not to". That line is a guess about people under stress.
+**Some hopes were wrong.** Margaret Hamilton, who led the software effort at MIT, told how her four-year-old daughter, Lauren, crashed a simulation by selecting the prelaunch program, P01, in mid-mission ([MIT Technology Review, 2019](https://www.technologyreview.com/2019/08/16/579/margaret-hamilton/)). Hamilton wanted the program to guard against it. "Never would happen, they said," she recalled in 2001; the protection was not allowed, and a note went into the documentation instead: "Do not select PO1 mid course." (her spelling) ([AGC History Project conference](https://wayback.archive-it.org/9060/20230418124557/https://authors.library.caltech.edu/5456/1/hrst.mit.edu/hrs/apollo/public/conference1/hamilton-intro.htm)). "It happened." On Apollo 8, on the way home from the Moon, Jim Lovell keyed a star number where a program number belonged, and the computer went into P01. The command module lost its platform alignment, its record of which way it was pointing; the crew realigned on the stars over the next twenty minutes ([Apollo 8 Flight Journal](https://apollojournals.org/afj/ap08fj/24day5_green.html), 106:27:28). Every team draws a line between "protect against it in code" and "train people not to". That line is a guess about people under stress.
 
-**And the plan for what nobody foresaw was people.** On Apollo 14, a loose fleck of solder kept triggering the ABORT switch before the descent. The rope could not change, but erasable memory could: Don Eyles worked out a sequence of keystrokes that made the computer ignore the switch, and the crew entered it in lunar orbit (Eyles, "Tales from the Lunar Module Guidance Computer").
+**And the plan for what nobody foresaw was people.** On Apollo 14, a stray piece of solder floating inside the ABORT switch kept sending the abort signal before the descent ([Apollo Lunar Surface Journal](https://apollojournals.org/alsj/a14/a14.landing.html)). Had it fired after ignition, the computer would have aborted the landing. The rope could not change, but erasable memory could. Don Eyles, who had written the code that watched that switch, worked out a procedure that made the program believe an abort was already in progress, so it would ignore the switch: 61 keystrokes ([Eyles, "Tales"](https://www.doneyles.com/LM/Tales.html)). The crew keyed the first entry just before ignition and the rest in the first minute of the descent, with the engine burning.
 
 ## Your turn: plan for the worst
 
-You lead the team. The program must fit in about 36,000 words of memory that cannot be changed once it is woven. Every hour spent on failure code is an hour not spent on the guidance that has to work every time. People's lives depend on both.
+You lead the team. The program must fit in 36,864 words of memory that cannot be changed once it is woven, and work in 2,048 words that can ([Virtual AGC](https://www.ibiblio.org/apollo/ForDummies.html)). Every hour spent on failure code is an hour not spent on the guidance that has to work every time. People's lives depend on both.
 
 **First, decide.** For each failure, what should the computer do: carry on, ask the crew, restart, give up the program, or wipe and start fresh? Then open the answer.
 
@@ -553,10 +585,10 @@ You lead the team. The program must fit in about 36,000 words of memory that can
 
 | Work | Your points | Share of the flown program |
 |---|---|---|
-| Guidance, navigation, steering, displays: the path that has to work | | about 92-93% |
-| Restart machinery and checkpoint tables | | about 3.6% |
+| Guidance, navigation, steering, displays: the path that has to work | | about 93% |
+| Restart machinery and checkpoint tables | | about 3.4% |
 | Checkpoint calls written into every critical program | | about 0.7% |
-| Alarm routines, and the alarm checks scattered through the programs | | about 1.0% |
+| Alarm routines, and the alarm checks scattered through the programs | | about 0.9% |
 | Failure monitors (the RCS jet monitor) | | about 0.2% |
 | Abort programs (P70, P71) | | about 0.8% |
 | Feeding the backup computer | | about 0.3% |
@@ -575,44 +607,36 @@ Lines of code are not hours. The restart code is small, but every author had to 
 
 ## How much of the program is for failure?
 
-A plain count over the 90 files of Luminary099. A "code line" is a line that is not blank, not a comment, and not an assembler directive (SETLOC, BANK, BLOCK, EBANK=, COUNT*). There are **39,169** of them.
+A plain count over the 90 files of Luminary099. A "code line" is a line that is not blank, not a comment, and not an assembler directive (SETLOC, BANK, BLOCK, EBANK=, COUNT*). There are **38,675** of them.
 
 | Files whose whole job is failure | Code lines | Share |
 |---|---|---|
-| ALARM_AND_ABORT | 143 | 0.4% |
-| FRESH_START_AND_RESTART (also holds the normal program-change verb, V37, so this overstates) | 873 | 2.2% |
-| RESTART_TABLES, RESTARTS_ROUTINE, PHASE_TABLE_MAINTENANCE | 523 | 1.3% |
-| P70-P71 (abort programs) | 304 | 0.8% |
-| RCS_FAILURE_MONITOR | 75 | 0.2% |
-| AGS_INITIALIZATION (feeding the backup computer) | 135 | 0.3% |
-| **Subtotal** | **2,053** | **5.2%** |
+| ALARM_AND_ABORT | 137 | 0.4% |
+| FRESH_START_AND_RESTART (also holds the normal program-change verb, V37, so this overstates) | 861 | 2.2% |
+| RESTART_TABLES, RESTARTS_ROUTINE, PHASE_TABLE_MAINTENANCE | 467 | 1.2% |
+| P70-P71 (abort programs) | 294 | 0.8% |
+| RCS_FAILURE_MONITOR | 72 | 0.2% |
+| AGS_INITIALIZATION (feeding the backup computer) | 133 | 0.3% |
+| **Subtotal** | **1,964** | **5.1%** |
 | AGC_BLOCK_TWO_SELF_CHECK (self-test) | 349 | 0.9% |
-| **With self-test** | **2,402** | **6.1%** |
+| **With self-test** | **2,313** | **6.0%** |
 
-Scattered through the rest: 131 checkpoint calls and 115 alarm calls, each two lines (the call and its code word), about 490 lines more. All told, roughly **one code line in 14** is about failure (6.5% to 7.4%, without and with the self-test). This undercounts: many checks live inside the main path (the engine thrust check, DVMON, is part of SERVICER) and are not counted here.
+Scattered through the rest: 131 checkpoint calls and 115 alarm calls, each two lines (the call and its code word), about 490 lines more. All told, roughly **one code line in 15** is about failure (6.4% to 7.3%, without and with the self-test). This undercounts: many checks live inside the main path (the engine thrust check, DVMON, is part of SERVICER) and are not counted here.
 
-The symmetry article counts P70-P71 as 319 instructions. This count is 304 because it also leaves out assembler directives.
+The symmetry article counts P70-P71 as 319 instructions. This count is 294 because it also leaves out assembler directives.
 
-<!-- EDITOR: add the alarm scan and line count to tools/ (alarm_ladder.py) before publishing so the numbers can be re-run. -->
-
-## Before publishing
-
-- [ ] Safire memo: check the quoted line and date against the National Archives scan; link it.
-- [ ] "About twelve minutes" of powered descent and "about seven minutes" of ascent burn: check against the Mission Report and cite.
-- [ ] Check the meaning of each alarm code in the give-up table against the Luminary 1A alarm list (GSOP or crew checklist); 607, 430, 1501, 1502 are described from the surrounding code only.
-- [ ] Hamilton / P01 / Apollo 8: find Hamilton's own account in print, and a second source for Lovell's P01 selection and when the protection was added.
-- [ ] Apollo 14 abort switch: confirm details against Eyles's "Tales" and the Apollo 14 Mission Report.
-- [ ] AGS built by TRW: cite (Virtual AGC AGS page or the LM AGS documentation).
-- [ ] "About 36,000 words" of fixed memory: cite.
-- [ ] Sixteen RCS thrusters: cite.
-- [ ] Resolve the EDITOR note on PTBAD entering at DOFSTRT1.
-- [ ] Put the alarm scan and line count in `tools/` so the numbers can be re-run.
-- [ ] Decide whether the quiz becomes an interactive page.
+The counts come from `tools/alarm_ladder.py` (add `--sites` to list every alarm call).
 
 ## Sources
 
-- Luminary099 source (Virtual AGC transcription), via [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11).
-- William Safire, "In Event of Moon Disaster", memo to H. R. Haldeman, 18 July 1969 (U.S. National Archives).
-- Don Eyles, ["Tales from the Lunar Module Guidance Computer"](https://www.doneyles.com/LM/Tales.html), 2004.
-- Virtual AGC project, [AGC hardware and Abort Guidance System pages](https://www.ibiblio.org/apollo/).
-- Companion drafts: [Math in Slices](03-math-in-slices.md), [Program Alarm](04-program-alarm.md), and "Leaving the Moon" in [Two Spacecraft, One Program](../article.md#leaving-the-moon-how-long-is-the-unhappy-path).
+- Luminary099 source (Virtual AGC transcription), via [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11), including its alarm table, "ALARM CODES FOR LUMINARY" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:896-1021](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L896-L1021)).
+- William Safire, ["In Event of Moon Disaster"](https://www.archives.gov/files/presidential-libraries/events/centennials/nixon/images/exhibit/rn100-6-1-2.pdf), memo to H. R. Haldeman, 18 July 1969, U.S. National Archives ([exhibit page](https://www.archives.gov/presidential-libraries/events/centennials/nixon/exhibit/nixon-online-exhibit-disaster.html)).
+- [*Apollo 11 Mission Report*](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf), MSC-00171, NASA, 1969: descent firing 756.3 s, ascent firing 435 s.
+- MIT Instrumentation Laboratory, [LUMINARY Memo #225](https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf) (P. Volante, 1971): causes of a hardware restart.
+- Virtual AGC project, [AGC for dummies](https://www.ibiblio.org/apollo/ForDummies.html): memory sizes, the Abort Guidance System.
+- NASA History Office, [*Computers in Spaceflight*, ch. 2](https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch2-8.html): the Abort Guidance System and TRW.
+- [Engine History: the LM reaction control system](https://enginehistory.org/Rockets/RPE09.45/RPE09.45.shtml): sixteen thrusters in four clusters.
+- Margaret Hamilton, [remarks at the AGC History Project conference](https://wayback.archive-it.org/9060/20230418124557/https://authors.library.caltech.edu/5456/1/hrst.mit.edu/hrs/apollo/public/conference1/hamilton-intro.htm), MIT, 27 July 2001; [MIT Technology Review](https://www.technologyreview.com/2019/08/16/579/margaret-hamilton/), 16 August 2019.
+- [Apollo 8 Flight Journal, day 5](https://apollojournals.org/afj/ap08fj/24day5_green.html): the P01 selection at 106:27:28 and the realignment.
+- Don Eyles, ["Tales from the Lunar Module Guidance Computer"](https://www.doneyles.com/LM/Tales.html), 2004; [Apollo Lunar Surface Journal, Apollo 14 landing](https://apollojournals.org/alsj/a14/a14.landing.html): the abort-switch workaround.
+- Companion articles: [Math in Slices](03-math-in-slices.md), [Program Alarm](04-program-alarm.md), and "Leaving the Moon" in [Two Spacecraft, One Program](../article.md#leaving-the-moon-how-long-is-the-unhappy-path).
