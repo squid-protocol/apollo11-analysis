@@ -31,6 +31,10 @@ The Apollo 11 source is the Virtual AGC transcription of Comanche055 and Luminar
 
 All numbers in the article and viewers are from scans at engine d8f2a8175d (pre-merge of gitgalaxy#9977); re-run on the merged engine is open.
 
+## Mini articles
+
+- [Mathematics Against the Clock](math-against-the-clock.md): how the AGC computed orbits with fixed-point scales, short approximations, iteration budgets, a two-second beat, and math that pauses before every interpretive instruction. Every code fact is quoted with file and line.
+
 ## License
 
 The analysis, scripts, viewers and write-up in this repository are licensed under the
