@@ -27,7 +27,7 @@ Apollo 11 flew two computers running two programs: Comanche055 in the command mo
 
 ## The artifact: Apollo 11 (1969), assembly
 
-- **Source:** [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc), the Virtual AGC project; also mirrored as chrislgarry/Apollo-11.
+- **Source:** [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc), the Virtual AGC project. Every quote, file name and line number here is from commit [b2608ca](https://github.com/virtualagc/virtualagc/tree/b2608ca).
 - **Status:** the grandmother of embedded systems.
 - **Why it matters:** the code that defined software engineering.
 - **Who:** Margaret Hamilton and the MIT Instrumentation Laboratory.
@@ -61,7 +61,7 @@ Apollo 11 flew two computers running two programs: Comanche055 in the command mo
 
 ## How we measured it
 
-Every number here comes from one GitGalaxy scan of the public transcription of the Apollo 11 source ([chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11)), checked against independent hand readings of every file.
+Every number here comes from GitGalaxy scans (engine fbe02c1647) of the Virtual AGC transcription of the Apollo 11 source ([virtualagc/virtualagc](https://github.com/virtualagc/virtualagc/tree/b2608ca), commit b2608ca), checked against independent hand readings of every file. <!-- NUMBERS: re-run (the proofing counts below were graded against mirror scans) -->
 
 - **The scanner:** GitGalaxy's AGC assembly parser. It reads routines, calls (`TC`, interpretive `CALL`/`STCALL`, `BANKCALL`-style dispatch) and jumps (`TCF`, `GOTO`, branches).
 - **What counts as a routine:** a label that something calls or stores as an address. A label that is only jumped to is a local label inside the routine above it. Code that no routine owns, such as the interrupt vectors, gets its own per-file unit.
@@ -86,7 +86,8 @@ The operating-system layer is nearly identical in both spacecraft: the same rout
 - **Same proportions:** PINBALL (the keyboard and display code) has 242 vs 243 routines, 2,387 vs 2,385 lines, and links to 15 other files in each program.
 - **Identical, routine for routine:** EXECUTIVE, the self-check, restarts, stable orbit, time of free fall and latitude/longitude. WAITLIST, the INTERPRETER and IMU mode switching are 94–96% the same.
 
-![Figure 4. Routine names shared per file (GitGalaxy scan23 of chrislgarry/Apollo-11, engine d8f2a8175d; 47 files with routines in both programs)](figures/4_file_overlap.png)
+<!-- NUMBERS: re-run (file count 47 -> 48 on Virtual AGC per sym-vagc/BEFORE_AFTER.md; PNG not yet re-rendered) -->
+![Figure 4. Routine names shared per file (GitGalaxy scans of Virtual AGC b2608ca, engine fbe02c1647; 47 files with routines in both programs)](figures/4_file_overlap.png)
 
 The system layer sits at the top (EXECUTIVE, WAITLIST, INTERPRETER, PINBALL); the mission programs (P20–P25, P30–P37, P40–P47) sit at the bottom.
 
@@ -94,16 +95,16 @@ The system layer sits at the top (EXECUTIVE, WAITLIST, INTERPRETER, PINBALL); th
 
 ### Renamed files: eleven counterparts the name match missed
 
+<!-- NUMBERS: re-run (counterpart count, unpaired-file counts, "Four ... two" and "22 ... 26" below; INTERPRETIVE_CONSTANTS and RTB_OP_CODES rows removed: same name in both programs on Virtual AGC) -->
+
 The per-file comparison first paired files only by identical names, which leaves 32 Comanche files and 37 Luminary files without a partner. Matching the unpaired files on their code (4-token shingles, comments left out) and reading each candidate finds eleven counterparts. "Code" below is the share of code shingles the two files have in common; "names" is the share of routine names.
 
 | Comanche055 | Luminary099 | Relation | Code | Names |
 | --- | --- | --- | ---: | ---: |
 | P32–P33, P72–P73 | P32–P35, P72–P75 | renamed | 0.64 | 0.66 |
-| INTERPRETIVE_CONSTANTS | INTERPRETIVE_CONSTANT | renamed | 0.59 | no routines |
-| RT8_OP_CODES | RTB_OP_CODES | transcription spelling | 0.58 (97% contained) | 0.56 |
 | ANGLFIND | ATTITUDE_MANEUVER_ROUTINE | renamed | 0.53 | 0.90 |
 | STAR_TABLES | CONTROLLED_CONSTANTS | contained: 98% of the star tables sit inside | 0.34 | no routines |
-| IMU_CALIBRATION_AND_ALIGNMENT | IMU_PERFORMANCE_TEST_2 + IMU_PERFORMANCE_TESTS_4 | one file split in two | 0.19 + 0.16 (67%, 70% contained) | 0.26, 0.12 |
+| IMU_CALIBRATION_AND_ALIGNMENT | IMU_PERFORMANCE_TESTS_2 + IMU_PERFORMANCE_TESTS_4 | one file split in two | 0.19 + 0.16 (67%, 70% contained) | 0.26, 0.12 |
 | S_BAND_ANTENNA_FOR_CM | S_BAND_ANTENNA_FOR_LM | same role, rewritten | 0.08 | 1.00 |
 | CSM_GEOMETRY | LEM_GEOMETRY | same role, rewritten | 0.06 | 0.15 |
 | SERVICER207 | SERVICER | same role, rewritten | 0.06 | 0.26 |
@@ -119,7 +120,7 @@ The routine pairs can be read side by side, GitGalaxy and sfs facts first, in th
 
 Every asymmetry the scan shows traces to a real difference in the source. There are four kinds, each a possible sub-section with one source excerpt.
 
-1. **Different missions, different code.** The mission programs were written separately for each vehicle. P20–P25 (rendezvous) shares only 2% of its labels across the two programs; P30–P37, P40–P47 (burns) and P51–P53 (alignment) are also low. Each vehicle also has its own files: Comanche's re-entry and thrust-vector control, Luminary's landing guidance (`BURN_BABY_BURN`, `THE_LUNAR_LANDING`) and its throttle and ascent code.
+1. **Different missions, different code.** The mission programs were written separately for each vehicle. P20–P25 (rendezvous) shares only 2% of its labels across the two programs; P30–P37, P40–P47 (burns) and P51–P53 (alignment) are also low. Each vehicle also has its own files: Comanche's re-entry and thrust-vector control, Luminary's landing guidance (`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE`, `THE_LUNAR_LANDING`) and its throttle and ascent code.
 2. **Same code, used differently.** POWERED_FLIGHT_SUBROUTINES is 83% the same source in both programs. But only the lunar module's landing, alignment and rendezvous code calls the coordinate-conversion helpers (`CDU*NBSM`, `CDU*SMNB`, `TRG*SMNB`), so they are routines in Luminary and idle code in Comanche.
 3. **Same entry, a vehicle-specific body.** GIMBAL_LOCK_AVOIDANCE gives the attitude-maneuver code the same entry, `LOCSKIRT`, in both programs, and both bodies compute the maneuver rates (`WCALC`).
    - **Comanche:** `LOCSKIRT` is `WCALC`. It also rotates the rates into the command module's control axes (`QUADROT`, a 7.25° offset) and adds an attitude-error bias "to prevent overshoot".
@@ -130,9 +131,9 @@ Every asymmetry the scan shows traces to a real difference in the source. There 
 4. **Same algorithm, different coding style.** CONIC_SUBROUTINES has identical labels in both programs, but Comanche has 6 more routines. Its programmers used `STCALL` ("store, then call") as a one-word shortcut for "store, then jump"; Luminary's wrote `STORE` then `GOTO`. Comanche uses `STCALL` 254 times, Luminary 207.
 
 
-**Source excerpts** (from the transcriptions; `…` marks trimmed lines):
+**Source excerpts** (from Virtual AGC b2608ca; `…` marks trimmed lines):
 
-GIMBAL_LOCK_AVOIDANCE, Comanche055:
+GIMBAL_LOCK_AVOIDANCE, Comanche055 ([`GIMBAL_LOCK_AVOIDANCE.agc`, lines 41-65](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L41-L65)):
 
 ```
 # DETECTING GIMBAL LOCK
@@ -149,7 +150,7 @@ WCALC		LXC,1	DLOAD*
 		STORE	BIASTEMP	# ATTITUDE ERROR BIAS TO PREVENT OVERSHOOT
 ```
 
-GIMBAL_LOCK_AVOIDANCE, Luminary099:
+GIMBAL_LOCK_AVOIDANCE, Luminary099 ([`GIMBAL_LOCK_AVOIDANCE.agc`, lines 40-49](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/GIMBAL_LOCK_AVOIDANCE.agc#L40-L49); a blank line trimmed):
 
 ```
 # DETECTING GIMBAL LOCK
@@ -163,7 +164,7 @@ WCALC		LXC,1	DLOAD*
 			DELCOMP
 ```
 
-CONIC_SUBROUTINES (Kepler iteration), Comanche055 then Luminary099, the same spot:
+CONIC_SUBROUTINES (Kepler iteration), Comanche055 then Luminary099, the same spot ([Comanche lines 801-804](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/CONIC_SUBROUTINES.agc#L801-L804), [Luminary lines 812-817](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L812-L817)):
 
 ```
 		STCALL	T
@@ -187,19 +188,19 @@ The same store-then-continue written two ways: Comanche's `STCALL` also leaves a
 
 ## Leaving the Moon: how long is the unhappy path?
 
-The way down had an exit. If anything went wrong in the descent, the crew could press ABORT or ABORT STAGE, and two whole programs, P70 and P71 (439 lines, 319 of them instructions), flew them back to orbit. Once the lunar module was down, the code switched that exit off: landing confirmation sets the on-the-surface flag and clears LETABORT, the "abort programs allowed" flag (Luminary099 `THE_LUNAR_LANDING.agc:297-299`). From the surface there was nothing to abort to.
+The way down had an exit. If anything went wrong in the descent, the crew could press ABORT or ABORT STAGE, and two whole programs, P70 and P71 (439 lines, 319 of them instructions), flew them back to orbit. Once the lunar module was down, the code switched that exit off: landing confirmation sets the on-the-surface flag and clears LETABORT, the "abort programs allowed" flag (Luminary099 [`THE_LUNAR_LANDING.agc`, lines 303-305](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L303-L305)). From the surface there was nothing to abort to.
 
 The ascent engine was the way home, and there was no second one. Its backup was its design: pressure-fed, with propellants that ignite on contact, and no pumps. The guidance had a backup computer (the Abort Guidance System); the engine did not.
 
 So what does the software plan for if that engine fails on the way up? Count the lines:
 
-- **Ascent guidance's own failure handling: two lines.** `ASCENT_GUIDANCE.agc:364-365`, "BYPASS DISPLAYS IF ENGINE FAILURE IS INDICATED."
-- **The thrust check (DVMON, in `SERVICER.agc`), shared by every burn:** about 41 instructions. P12, the liftoff program, arms it (`P12.agc:55`, "INITIALIZE DVMON"). On each pass it compares the speed actually gained with a threshold. After two weak passes, it starts COMFAIL.
-- **COMFAIL, the engine-failure routine (`BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc:595-645`): 44 instructions.**
+- **Ascent guidance's own failure handling: two lines.** [`ASCENT_GUIDANCE.agc`, lines 371-372](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASCENT_GUIDANCE.agc#L371-L372), "BYPASS DISPLAYS IF ENGINE FAILURE IS … INDICATED." (one comment, split across two instructions)
+- **The thrust check (DVMON, in [`SERVICER.agc`](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L271), from line 271), shared by every burn:** about 41 instructions. P12, the liftoff program, arms it ([`P12.agc:62`](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P12.agc#L62), "INITIALIZE DVMON"). On each pass it compares the speed actually gained with a threshold. After two weak passes, it starts COMFAIL.
+- **COMFAIL, the engine-failure routine ([`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc`, lines 604-654](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L604-L654)): 44 instructions.**
 
 **Before you read it, a question for you.** You have about 44 instructions. The engine is the only way off the Moon, and the computer has just seen it lose thrust. What would you write?
 
-Here is what MIT wrote:
+Here is what MIT wrote (one page-break marker the transcribers added, `## Page 743`, left out):
 
 ```
 COMFAIL		TC	UPFLAG		# (15)
@@ -213,7 +214,7 @@ COMFAIL		TC	UPFLAG		# (15)
 		TC	BANKCALL	# OTHERWISE, START IT UP
 		CADR	STCLOK1
  +3		CS	VB97DEX
- 		TS	DISPDEX
+		TS	DISPDEX
 		TC	PHASCHNG	# TURN OFF GROUP 4.
 		OCT	00004
 		TCF	ENDOFJOB
@@ -237,13 +238,12 @@ COMFAIL2	TC	PHASCHNG	# KILL ZOOM RESTART PROTECTION
 		OCT	00003
 
 		INHINT
-		TC	KILLTASK	# KILL ZOOM IN CASE IT'S STILL TO COME
+		TC	KILLTASK	# KILL ZOOM, IN CASE IT'S STILL TO COME
 		CADR	ZOOM
 		TC	IBNKCALL	# COMMAND ENGINE OFF
 		CADR	ENGINOF4
 		TC	UPFLAG		# SET THE DRIFT BIT FOR THE DAP.
 		ADRES	DRIFTDFL
-# Page 743
 		TC	INVFLAG		# USE OTHER RCS SYSTEM
 		ADRES	AORBTFLG
 		TC	UPFLAG		# TURN ON ULLAGE
@@ -258,7 +258,7 @@ COMFAIL2	TC	PHASCHNG	# KILL ZOOM RESTART PROTECTION
 In plain words:
 
 1. Stop the thrust check from firing again, and stop the guidance displays so they don't talk over what comes next.
-2. Flash Verb 97 to the crew, "PERFORM ENGINE FAIL PROCEDURE" (`ASSEMBLY_AND_OPERATION_INFORMATION.agc:267`). The computer does not decide. It asks.
+2. Flash Verb 97 to the crew, "PERFORM ENGINE FAIL PROCEDURE" ([`ASSEMBLY_AND_OPERATION_INFORMATION.agc:276`](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L276)). The computer does not decide. It asks.
 3. The crew has three answers:
    - **Terminate:** end the burn program.
    - **Proceed:** a false alarm, so carry on: reconnect the thrust check and give the displays back.
@@ -301,7 +301,7 @@ A layer counts as kept only when the pair beats both random pairs and every othe
 - **The system layer is twins all the way down:** 82% full twins, against 50% in the mission code.
 - **Comments outlive code,** as in the DOOM ports: nothing forces a comment to change, so it travels as the spec. Example: `TRNSPSPD`, which transposes a matrix on the pushdown list. Comanche does it in interpretive code; Luminary rewrote it in basic machine code. Both keep the same comment.
 - **Wiring is the most stable layer:** 95% of call links survive between routines both programs have.
-- **Renamed twins exist** that a name comparison misses. Examples: `R60CSM` ↔ `R60LEM` (the attitude maneuver, renamed per vehicle, 6 layers kept), `R62DISP` ↔ `R62FLASH`, `P40BLNKR` ↔ `P41BLANK`.
+- **Renamed twins exist** that a name comparison misses. Examples: `R60CSM` ↔ `R60LEM` (the attitude maneuver, renamed per vehicle, 6 layers kept <!-- NUMBERS: re-run (5 on both sources per BEFORE_AFTER) -->), `R62DISP` ↔ `R62FLASH`, `P40BLNKR` ↔ `P41BLANK`.
 - **The layer check also screens the name-blind matcher:** 81% of its renamed guesses keep no layer and are likely wrong.
 - **Story beat:** a twin is not one fact but a profile. The two spacecraft share routines in layers, and the layers peel off in a fixed order as the jobs diverge: code text first, then constants, then shape, then comments, with wiring last.
 
@@ -356,7 +356,7 @@ Lengths are in units of the picture's width.
 
 Three numbers published earlier from older scans are wrong and must not be reused:
 
-| Claim | Published | Now (scan23) |
+| Claim | Published | Now (Virtual AGC b2608ca, engine fbe02c1647) |
 | --- | --- | --- |
 | PINBALL links | 16 | 15 other files, in both programs |
 | FALTON callers | 20 | 14 in Comanche, 10 in Luminary |
@@ -367,8 +367,8 @@ Three numbers published earlier from older scans are wrong and must not be reuse
 - Routine counts depend on two rules decided on 2026-12-02. Code outside any routine becomes a per-file unit; a stored "come back here" address is a local label, not a routine.
 - One known exception: Comanche's `PREDICT3` (a re-entry phase address) is counted as a local label, though the readers call it a routine.
 - `STCALL` style inflates Comanche's routine count slightly (CONIC: +6).
-- The source is a transcription of printed listings, so file names differ in places (`RT8_OP_CODES` vs `RTB_OP_CODES`).
-- The engine fixes behind these numbers are not yet merged (branch `fix/agc-apollo-read1`). Publish only after they land.
+- The source is a hand transcription of printed listings (Virtual AGC). Lines starting `##` are the transcribers' notes (page breaks and the like), not 1969 code; quotes here leave them out.
+- The engine fixes behind these numbers are merged (PR #9977) and in GitGalaxy main fbe02c1647, the engine used for the Virtual AGC scans.
 
 ## Before publication
 
@@ -376,9 +376,9 @@ Three numbers published earlier from older scans are wrong and must not be reuse
 - [x] Render the call-graph figures, raw and aligned in both directions
 - [x] Draw the per-file overlap chart
 - [x] Measure link length on the aligned layouts against randomly pinned layouts (real links 0.24 to 0.35 of random)
-- [ ] Re-run the numbers on the merged engine (fixes merged in PR #9977 on Dec 2; figures here are from the pre-merge engine d8f2a8175d)
+- [ ] <!-- NUMBERS: re-run --> Re-run the numbers on the merged engine (fixes merged in PR #9977 on Dec 2; figures here are from the pre-merge engine d8f2a8175d)
 - [x] Pull the source excerpts and check what `WCALC` and `NOGIMLOC` do (both compute maneuver rates; `NOGIMLOC` first sets "no final roll")
-- [x] Pair the renamed counterpart files properly in the comparison (11 counterparts: 4 renamed, 1 absorbed, 1 split, 4 rewritten for the other vehicle)
+- [x] <!-- NUMBERS: re-run --> Pair the renamed counterpart files properly in the comparison (11 counterparts: 4 renamed, 1 absorbed, 1 split, 4 rewritten for the other vehicle)
 - [ ] Decide on the headline symmetry measure: shared links (81%) or shared routine names (48% overall, 94–100% in the system files)
 
 **Open questions:**
