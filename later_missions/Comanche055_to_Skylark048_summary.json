@@ -1,0 +1,98 @@
+{
+ "a": "Comanche055",
+ "b": "Skylark048",
+ "routines_a": 1533,
+ "routines_b": 1462,
+ "loc_a": 38579,
+ "names_shared": 1239,
+ "unique_name_anchors": 1239,
+ "sfs_pairs": 1175,
+ "cutoffs_p99_random": {
+  "T": 0.6,
+  "B": 0.786,
+  "C": 0.145,
+  "L": 0.0,
+  "D": 0.2,
+  "W": 0.333,
+  "P": 0.5
+ },
+ "verdicts": {
+  "unchanged": {
+   "n": 610,
+   "loc": 9319,
+   "share_n": 0.3979,
+   "share_loc": 0.2416
+  },
+  "edited": {
+   "n": 310,
+   "loc": 14712,
+   "share_n": 0.2022,
+   "share_loc": 0.3813
+  },
+  "recoded": {
+   "n": 319,
+   "loc": 6105,
+   "share_n": 0.2081,
+   "share_loc": 0.1582
+  },
+  "renamed copy": {
+   "n": 21,
+   "loc": 784,
+   "share_n": 0.0137,
+   "share_loc": 0.0203
+  },
+  "weak match": {
+   "n": 159,
+   "loc": 5442,
+   "share_n": 0.1037,
+   "share_loc": 0.1411
+  },
+  "gone": {
+   "n": 114,
+   "loc": 2217,
+   "share_n": 0.0744,
+   "share_loc": 0.0575
+  }
+ },
+ "layer_kept_of_observable": {
+  "T": {
+   "kept": 709,
+   "tie": 0,
+   "observable": 1194
+  },
+  "B": {
+   "kept": 495,
+   "tie": 187,
+   "observable": 879
+  },
+  "C": {
+   "kept": 972,
+   "tie": 23,
+   "observable": 1098
+  },
+  "L": {
+   "kept": 183,
+   "tie": 25,
+   "observable": 309
+  },
+  "D": {
+   "kept": 973,
+   "tie": 70,
+   "observable": 1192
+  },
+  "W": {
+   "kept": 653,
+   "tie": 57,
+   "observable": 754
+  },
+  "P": {
+   "kept": 1001,
+   "tie": 104,
+   "observable": 1239
+  }
+ },
+ "new_in_b": {
+  "n": 67,
+  "loc": 1153
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "a": "Comanche055",
+ "b": "Artemis072",
+ "routines_a": 1533,
+ "routines_b": 1523,
+ "loc_a": 38579,
+ "names_shared": 1345,
+ "unique_name_anchors": 1345,
+ "sfs_pairs": 1246,
+ "cutoffs_p99_random": {
+  "T": 0.6,
+  "B": 0.793,
+  "C": 0.16,
+  "L": 0.0,
+  "D": 0.182,
+  "W": 0.333,
+  "P": 0.5
+ },
+ "verdicts": {
+  "unchanged": {
+   "n": 711,
+   "loc": 11965,
+   "share_n": 0.4638,
+   "share_loc": 0.3101
+  },
+  "edited": {
+   "n": 323,
+   "loc": 16289,
+   "share_n": 0.2107,
+   "share_loc": 0.4222
+  },
+  "recoded": {
+   "n": 311,
+   "loc": 6130,
+   "share_n": 0.2029,
+   "share_loc": 0.1589
+  },
+  "renamed copy": {
+   "n": 19,
+   "loc": 626,
+   "share_n": 0.0124,
+   "share_loc": 0.0162
+  },
+  "weak match": {
+   "n": 102,
+   "loc": 2431,
+   "share_n": 0.0665,
+   "share_loc": 0.063
+  },
+  "gone": {
+   "n": 67,
+   "loc": 1138,
+   "share_n": 0.0437,
+   "share_loc": 0.0295
+  }
+ },
+ "layer_kept_of_observable": {
+  "T": {
+   "kept": 831,
+   "tie": 0,
+   "observable": 1299
+  },
+  "B": {
+   "kept": 571,
+   "tie": 204,
+   "observable": 963
+  },
+  "C": {
+   "kept": 1064,
+   "tie": 38,
+   "observable": 1207
+  },
+  "L": {
+   "kept": 211,
+   "tie": 29,
+   "observable": 337
+  },
+  "D": {
+   "kept": 1076,
+   "tie": 72,
+   "observable": 1286
+  },
+  "W": {
+   "kept": 724,
+   "tie": 62,
+   "observable": 839
+  },
+  "P": {
+   "kept": 1121,
+   "tie": 109,
+   "observable": 1345
+  }
+ },
+ "new_in_b": {
+  "n": 56,
+  "loc": 669
+ }
+}
