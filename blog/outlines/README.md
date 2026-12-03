@@ -59,11 +59,11 @@ Each post's outline has the same nine parts: title, message and reader takeaway,
    - Done so far: the egg viewer (all eggs re-located and re-verified; egg 1 now cites the program's table of contents, because the "BURN, BABY, BURN" heading line is not in Virtual AGC's file).
    - Posts 2, 3 and 11 already cite b2608ca. Still to move: the outlines' citations for posts 1, 4 and 10, and drafts 03-06.
 2. **DECIDED (owner, 2026-12-03): the 81% vs 54% explanation lives in post 10.** Post 11 keeps a one-line pointer.
-3. **One definition of "code line": recommendation pending the owner's OK.** On Virtual AGC, Apollo 11 lunar module:
+3. **DECIDED (owner, 2026-12-03): "code line" = definition A** for every whole-program number. The options, on Virtual AGC, Apollo 11 lunar module:
    - A. Not blank and not only a comment, whole program: **40,039** (command module 39,787).
    - B. A minus assembler directives (BANK, SETLOC, BLOCK, EBANK=, COUNT): 38,483 (post 7's rule; 38,675 was the mirror).
    - C. Lines inside routines the engine found (post 11's survival counts): 33,967, i.e. only 85% of A.
-   - Recommendation: **A** for every whole-program number. Anyone can reproduce it with a text editor, it needs no engine and no directive list, and percentages then mean "of the program".
+   - Chosen: **A**. Anyone can reproduce it with a text editor, it needs no engine and no directive list, and percentages then mean "of the program".
    - Studies that work routine by routine say "code lines inside routines" and give the 85% coverage once, on the methods page.
 4. **Re-scan on one engine and one source: scans done 2026-12-03.**
    - All 15 programs were scanned on Virtual AGC b2608ca with GitGalaxy main fbe02c1647 (includes the AGC merge, #9977), into `live/rescan-fbe02c/` (see PROVENANCE.txt there).
