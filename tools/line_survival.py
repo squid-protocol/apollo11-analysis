@@ -15,7 +15,13 @@ whitespace normalised, blank lines dropped (the same normalisation as tools/apol
 
 Output: <OUT>/<A>_to_<B>_lines.csv (one row per Apollo 11 routine: lines, kept) and a summary printed as JSON.
 usage: python -I line_survival.py SYM_DIR A B OUT_DIR
+
+Robustness knobs (environment; defaults reproduce the published numbers):
+  LS_MIN_BLOCK=k     credit only runs of at least k consecutive matching lines (default 1)
+  LS_SHUFFLE=seed    chance control: pair each A file with a randomly chosen *wrong* B file and skip the successor pass
+  LS_NO_WRITE=1      print the summary only; do not write the per-routine CSV
 """
+import os, random
 import csv, json, re, sqlite3, sys
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
@@ -57,6 +63,11 @@ for r in ra:
     b = succ.get((Path(r['file']).stem, r['name']))
     if b in bfile: votes[r['file']][bfile[b]] += len(r['idx'])
 partner = {f: (votes[f].most_common(1)[0][0] if votes[f] else (f if f in fb else None)) for f in fa}
+MINBLK = int(os.environ.get('LS_MIN_BLOCK', '1'))
+SHUF = os.environ.get('LS_SHUFFLE')
+if SHUF is not None:
+    rng = random.Random(int(SHUF)); names_b = sorted(fb)
+    partner = {f: rng.choice([x for x in names_b if x != partner[f]]) for f in fa}
 
 # 1. file pass
 owner = {}   # (file, line index) -> routine index in ra
@@ -70,13 +81,14 @@ for fname, lines in fa.items():
     ib = [k for k in range(len(fb[pf])) if norm(fb[pf][k])]
     sa, sb = [norm(lines[k]) for k in ia], [norm(fb[pf][k]) for k in ib]
     for blk in SequenceMatcher(None, sa, sb, autojunk=False).get_matching_blocks():
+        if blk.size < MINBLK: continue
         for t in range(blk.size):
             kept[owner[(fname, ia[blk.a + t])]] += 1
 
 # 2. successor pass
 for n, r in enumerate(ra):
     total = len(r['idx'])
-    if kept[n] >= total: continue
+    if kept[n] >= total or SHUF is not None: continue
     b = succ.get((Path(r['file']).stem, r['name']))
     if b and b in code_b:
         mine = [norm(fa[r['file']][k]) for k in r['idx']]
@@ -86,14 +98,15 @@ for n, r in enumerate(ra):
             mine = [pat.sub('SELF', x) for x in mine]; other = [patb.sub('SELF', x) for x in code_b[b]]
         else:
             other = code_b[b]
-        m = sum(x.size for x in SequenceMatcher(None, mine, other, autojunk=False).get_matching_blocks())
+        m = sum(x.size for x in SequenceMatcher(None, mine, other, autojunk=False).get_matching_blocks() if x.size >= MINBLK)
         kept[n] = max(kept[n], m)
 
 out = []
 for n, r in enumerate(ra):
     out.append(dict(a=r['name'], file_a=Path(r['file']).stem, lines=len(r['idx']), kept=min(kept[n], len(r['idx']))))
-with open(OUT / f'{A}_to_{B}_lines.csv', 'w', newline='') as fh:
-    w = csv.DictWriter(fh, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
+if not os.environ.get('LS_NO_WRITE'):
+    with open(OUT / f'{A}_to_{B}_lines.csv', 'w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
 
 L = sum(x['lines'] for x in out); K = sum(x['kept'] for x in out)
 buckets = {'all lines': 0, '90-99%': 0, '50-89%': 0, '1-49%': 0, 'none': 0}

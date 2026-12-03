@@ -1,0 +1,8172 @@
+{
+ "summary": {
+  "a": "Luminary116",
+  "b": "Comanche067",
+  "n_a": 1330,
+  "n_b": 1416,
+  "matched": 1165,
+  "coverage": 0.8759398496240601,
+  "seeds": 138,
+  "keyed": 801,
+  "right_by_name": 677,
+  "shared_names_total": 951,
+  "secs": 25.6
+ },
+ "pairs": [
+  {
+   "a": "SETUPDSP",
+   "b": "SETUPDSP",
+   "tier": 0,
+   "fa": "Luminary116/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Comanche067/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "SYNCT4",
+   "b": "SYNCT4",
+   "tier": 0,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "TESTBIT",
+   "b": "TESTBIT",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CCALL",
+   "b": "CCALL",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DNDUMP1",
+   "b": "DNDUMP1",
+   "tier": 0,
+   "fa": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Comanche067/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "T4RUPT",
+   "b": "T4RUPT",
+   "tier": 0,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "DSPDCGET",
+   "b": "DSPDCGET",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DODLOAD*",
+   "b": "DODLOAD*",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "CHANG2",
+   "b": "CHANG2",
+   "tier": 0,
+   "fa": "Luminary116/EXECUTIVE.agc",
+   "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "PHSCHNG2",
+   "b": "PHSCHNG2",
+   "tier": 0,
+   "fa": "Luminary116/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Comanche067/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "TPAGREE",
+   "b": "TPAGREE",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DEBIT",
+   "b": "DEBIT",
+   "tier": 0,
+   "fa": "Luminary116/SERVICE_ROUTINES.agc",
+   "fb": "Comanche067/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "FETCH2WD",
+   "b": "FETCH2WD",
+   "tier": 0,
+   "fa": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Comanche067/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "TMFAIL2",
+   "b": "TMFAIL2",
+   "tier": 0,
+   "fa": "Luminary116/KEYRUPT,_UPRUPT.agc",
+   "fb": "Comanche067/KEYRUPT,_UPRUPT.agc"
+  },
+  {
+   "a": "TASKOVER",
+   "b": "TASKOVER",
+   "tier": 0,
+   "fa": "Luminary116/WAITLIST.agc",
+   "fb": "Comanche067/WAITLIST.agc"
+  },
+  {
+   "a": "DSPCOM3",
+   "b": "DSPCOM3",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ERCOM",
+   "b": "ERCOM",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPCOM2",
+   "b": "DSPCOM2",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "NVSUBSY1",
+   "b": "NVSUBSY1",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DNDUMP",
+   "b": "DNDUMP",
+   "tier": 0,
+   "fa": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Comanche067/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "DOWNFLAG",
+   "b": "DOWNFLAG",
+   "tier": 0,
+   "fa": "Luminary116/SERVICE_ROUTINES.agc",
+   "fb": "Comanche067/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "PRERRORS",
+   "b": "PRERRORS",
+   "tier": 0,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "ERPLUS",
+   "b": "ERPLUS",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ADRSCHK",
+   "b": "ADRSCHK",
+   "tier": 0,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "VBRQEXEC",
+   "b": "VBRQEXEC",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "-1CHK",
+   "b": "-1CHK",
+   "tier": 0,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "E/BKCALL",
+   "b": "E/BKCALL",
+   "tier": 0,
+   "fa": "Luminary116/SYSTEM_TEST_STANDARD_LEAD_INS.agc",
+   "fb": "Comanche067/SYSTEM_TEST_STANDARD_LEAD_INS.agc"
+  },
+  {
+   "a": "CHARIN2",
+   "b": "CHARIN2",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ENDIDLE",
+   "b": "ENDIDLE",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DIFEQCOM",
+   "b": "DIFEQCOM",
+   "tier": 0,
+   "fa": "Luminary116/ORBITAL_INTEGRATION.agc",
+   "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "NOUNTEST",
+   "b": "NOUNTEST",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "LINUSCHR",
+   "b": "LINUSCHR",
+   "tier": 0,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "DSPOUTSB",
+   "b": "DSPOUTSB",
+   "tier": 0,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "ERASLOOP",
+   "b": "ERASLOOP",
+   "tier": 0,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "DIFEQ+0",
+   "b": "DIFEQ+0",
+   "tier": 0,
+   "fa": "Luminary116/ORBITAL_INTEGRATION.agc",
+   "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "MONITOR",
+   "b": "MONITOR",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "XSTORE",
+   "b": "XSTORE",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "COPYPACS",
+   "b": "COPYPACS",
+   "tier": 0,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "SLEFT5",
+   "b": "SLEFT5",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MORNUM",
+   "b": "MORNUM",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "COMPOS",
+   "b": "COMPOS",
+   "tier": 0,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "ENDOFJOB",
+   "b": "ENDOFJOB",
+   "tier": 0,
+   "fa": "Luminary116/EXECUTIVE.agc",
+   "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "NEG",
+   "b": "NEG",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "P34/P74A",
+   "b": "P34/P74A",
+   "tier": 0,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "VBRELDSP",
+   "b": "VBRELDSP",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PINBRNCH",
+   "b": "PINBRNCH",
+   "tier": 0,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "POSTJUMP",
+   "b": "POSTJUMP",
+   "tier": 0,
+   "fa": "Luminary116/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "CHKLINUS",
+   "b": "CHKLINUS",
+   "tier": 0,
+   "fa": "Luminary116/R60,R62.agc",
+   "fb": "Comanche067/R60,R62.agc"
+  },
+  {
+   "a": "SIGNMPAC",
+   "b": "SIGNMPAC",
+   "tier": 0,
+   "fa": "Luminary116/RTB_OP_CODES.agc",
+   "fb": "Comanche067/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "DPTEST",
+   "b": "DPTEST",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "BLANKSUB",
+   "b": "BLANKSUB",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TAD",
+   "b": "TAD",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "TAGSUB",
+   "b": "TAGSUB",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "VBFANDIR",
+   "b": "VBFANDIR",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TSTAB",
+   "b": "TSTAB",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "EJ1",
+   "b": "EJ1",
+   "tier": 0,
+   "fa": "Luminary116/EXECUTIVE.agc",
+   "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "UPOUT",
+   "b": "UPOUT",
+   "tier": 0,
+   "fa": "Luminary116/UPDATE_PROGRAM.agc",
+   "fb": "Comanche067/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "V/SC",
+   "b": "V/SC",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "LEFTNCOM",
+   "b": "LEFTNCOM",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "FLASHOFF",
+   "b": "FLASHOFF",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ALARM",
+   "b": "ALARM",
+   "tier": 0,
+   "fa": "Luminary116/ALARM_AND_ABORT.agc",
+   "fb": "Comanche067/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "FINETIME",
+   "b": "FINETIME",
+   "tier": 0,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "UPRUPT",
+   "b": "UPRUPT",
+   "tier": 0,
+   "fa": "Luminary116/KEYRUPT,_UPRUPT.agc",
+   "fb": "Comanche067/KEYRUPT,_UPRUPT.agc"
+  },
+  {
+   "a": "GETPART2",
+   "b": "GETPART2",
+   "tier": 0,
+   "fa": "Luminary116/RESTARTS_ROUTINE.agc",
+   "fb": "Comanche067/RESTARTS_ROUTINE.agc"
+  },
+  {
+   "a": "GOFLASH",
+   "b": "GOFLASH",
+   "tier": 0,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "RECAL1",
+   "b": "RECAL1",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DPINCOM",
+   "b": "DPINCOM",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "RECAL2",
+   "b": "RECAL2",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SGNTST1",
+   "b": "SGNTST1",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "NEXTCDU",
+   "b": "NEXTCDU",
+   "tier": 0,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "OVERFLOW",
+   "b": "OVERFLOW",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "VAD",
+   "b": "VAD",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "MAXTEST",
+   "b": "MAXTEST",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DANZIG",
+   "b": "DANZIG",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DNPHASE2",
+   "b": "DNPHASE2",
+   "tier": 0,
+   "fa": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Comanche067/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "GTSFOUT",
+   "b": "GTSFOUT",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_NOUN_TABLES.agc",
+   "fb": "Comanche067/PINBALL_NOUN_TABLES.agc"
+  },
+  {
+   "a": "CON2",
+   "b": "CON2",
+   "tier": 0,
+   "fa": "Luminary116/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Comanche067/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "COARS2",
+   "b": "COARS2",
+   "tier": 0,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "R61TEST",
+   "b": "R61TEST",
+   "tier": 0,
+   "fa": "Luminary116/R60,R62.agc",
+   "fb": "Comanche067/R60,R62.agc"
+  },
+  {
+   "a": "T3RUPT",
+   "b": "T3RUPT",
+   "tier": 0,
+   "fa": "Luminary116/WAITLIST.agc",
+   "fb": "Comanche067/WAITLIST.agc"
+  },
+  {
+   "a": "NVMONOPT",
+   "b": "NVMONOPT",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "15ADRERS",
+   "b": "15ADRERS",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "UPJOB",
+   "b": "UPJOB",
+   "tier": 0,
+   "fa": "Luminary116/UPDATE_PROGRAM.agc",
+   "fb": "Comanche067/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "PIPFREE",
+   "b": "PIPFREE",
+   "tier": 0,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "GWAKE",
+   "b": "GWAKE",
+   "tier": 0,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "RECALTST",
+   "b": "RECALTST",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SAVELOCS",
+   "b": "SAVELOCS",
+   "tier": 0,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "BOTHSGN",
+   "b": "BOTHSGN",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPOUT",
+   "b": "DSPOUT",
+   "tier": 0,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "CNTRLOOP",
+   "b": "CNTRLOOP",
+   "tier": 0,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "2BLANK",
+   "b": "2BLANK",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "FINDVAC",
+   "b": "FINDVAC",
+   "tier": 0,
+   "fa": "Luminary116/EXECUTIVE.agc",
+   "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "RTRNCADR",
+   "b": "RTRNCADR",
+   "tier": 0,
+   "fa": "Luminary116/RESTARTS_ROUTINE.agc",
+   "fb": "Comanche067/RESTARTS_ROUTINE.agc"
+  },
+  {
+   "a": "SIGNTEST",
+   "b": "SIGNTEST",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "STORE",
+   "b": "STORE",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DIFEQ+1",
+   "b": "DIFEQ+1",
+   "tier": 0,
+   "fa": "Luminary116/ORBITAL_INTEGRATION.agc",
+   "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "ALL3DEC",
+   "b": "ALL3DEC",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "FINALDV",
+   "b": "FINALDV",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DSPMM",
+   "b": "DSPMM",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MAKEPLAY",
+   "b": "MAKEPLAY",
+   "tier": 0,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "ADVAN",
+   "b": "ADVAN",
+   "tier": 0,
+   "fa": "Luminary116/EXECUTIVE.agc",
+   "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "SOPTION1",
+   "b": "SOPTION1",
+   "tier": 0,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "READLO1",
+   "b": "READLO1",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CGOTO",
+   "b": "CGOTO",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "GETCOMP",
+   "b": "GETCOMP",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "BRANCH",
+   "b": "BRANCH",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "FXADRS",
+   "b": "FXADRS",
+   "tier": 0,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "SOPTIONS",
+   "b": "SOPTIONS",
+   "tier": 0,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "SCALPREP",
+   "b": "SCALPREP",
+   "tier": 0,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "CAGETEST",
+   "b": "CAGETEST",
+   "tier": 0,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "DOT",
+   "b": "DOT",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "VARALARM",
+   "b": "VARALARM",
+   "tier": 0,
+   "fa": "Luminary116/ALARM_AND_ABORT.agc",
+   "fb": "Comanche067/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "GONXTBNK",
+   "b": "GONXTBNK",
+   "tier": 0,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "XCHSLEEP",
+   "b": "XCHSLEEP",
+   "tier": 0,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "TIMEDIDR",
+   "b": "TIMEDIDR",
+   "tier": 0,
+   "fa": "Luminary116/UPDATE_PROGRAM.agc",
+   "fb": "Comanche067/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "R60LEM",
+   "b": "R60CSM",
+   "tier": 0,
+   "fa": "Luminary116/R60,R62.agc",
+   "fb": "Comanche067/R60,R62.agc"
+  },
+  {
+   "a": "TSTFORDP",
+   "b": "TSTFORDP",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ALARM2",
+   "b": "ALARM2",
+   "tier": 0,
+   "fa": "Luminary116/ALARM_AND_ABORT.agc",
+   "fb": "Comanche067/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "STADR",
+   "b": "STADR",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DOTSUB",
+   "b": "DOTSUB",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "SIGN",
+   "b": "SIGN",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "V/SCDV",
+   "b": "V/SCDV",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "COARS1",
+   "b": "COARS1",
+   "tier": 0,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "DCTSTCYC",
+   "b": "DCTSTCYC",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "COMADRS",
+   "b": "COMADRS",
+   "tier": 0,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "SETISSW",
+   "b": "SETISSW",
+   "tier": 0,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "GSELECT",
+   "b": "GSELECT",
+   "tier": 0,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "CLEAR1",
+   "b": "CLEAR1",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "<INTERRUPT_LEAD_INS>",
+   "b": "<INTERRUPT_LEAD_INS>",
+   "tier": 0,
+   "fa": "Luminary116/INTERRUPT_LEAD_INS.agc",
+   "fb": "Comanche067/INTERRUPT_LEAD_INS.agc"
+  },
+  {
+   "a": "LODNNTAB",
+   "b": "LODNNTAB",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_NOUN_TABLES.agc",
+   "fb": "Comanche067/PINBALL_NOUN_TABLES.agc"
+  },
+  {
+   "a": "CAGESUB2",
+   "b": "CAGESUB2",
+   "tier": 0,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "USEMAXDT",
+   "b": "USEMAXDT",
+   "tier": 0,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "XCHNYLOC",
+   "b": "XCHNYLOC",
+   "tier": 0,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "DECDSP",
+   "b": "DECDSP",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPA",
+   "b": "DSPA",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "BLNKSUB1",
+   "b": "BLNKSUB1",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPOCTIN",
+   "b": "DSPOCTIN",
+   "tier": 0,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SSP",
+   "b": "SSP",
+   "tier": 0,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "INTPRET",
+   "b": "INTPRET",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "ROUND",
+   "b": "ROUND",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "JOBWAKE",
+   "b": "JOBWAKE",
+   "tier": 1,
+   "fa": "Luminary116/EXECUTIVE.agc",
+   "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "NOVAC",
+   "b": "NOVAC",
+   "tier": 1,
+   "fa": "Luminary116/EXECUTIVE.agc",
+   "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "CK4V32",
+   "b": "CK4V32",
+   "tier": 1,
+   "fa": "Luminary116/UPDATE_PROGRAM.agc",
+   "fb": "Comanche067/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "DDV/BDDV",
+   "b": "GENSCR",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "V37",
+   "b": "V37",
+   "tier": 1,
+   "fa": "Luminary116/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "CONTINU",
+   "b": "CONTINU",
+   "tier": 1,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "BANKJUMP",
+   "b": "BANKJUMP",
+   "tier": 1,
+   "fa": "Luminary116/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "SXA",
+   "b": "SXA",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "CHECKNJ",
+   "b": "CHECKNJ",
+   "tier": 1,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "JOBSLEEP",
+   "b": "JOBSLEEP",
+   "tier": 1,
+   "fa": "Luminary116/EXECUTIVE.agc",
+   "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "BZE/GOTO",
+   "b": "BZE/GOTO",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "XAD",
+   "b": "XAD",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "AXC",
+   "b": "AXC",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DSPMMJB",
+   "b": "DSPMMJB",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "POSGN",
+   "b": "POSGN",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TIX",
+   "b": "TIX",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "LXA",
+   "b": "LXA",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "LXC",
+   "b": "LXC",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "TSTLTS4",
+   "b": "TSTLTS4",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "HMSIN",
+   "b": "HMSIN",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TSTLTS3",
+   "b": "TSTLTS3",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "VXM",
+   "b": "VXM",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "COMP",
+   "b": "COMP",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "ARCCOS",
+   "b": "ARCCOS",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "BPL/BMN",
+   "b": "BPL/BMN",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "FINDVAC2",
+   "b": "FINDVAC2",
+   "tier": 1,
+   "fa": "Luminary116/EXECUTIVE.agc",
+   "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "DAD",
+   "b": "DAD",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "UNZ2",
+   "b": "UNZ2",
+   "tier": 1,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "MARKRUPT",
+   "b": "MARKRUPT",
+   "tier": 1,
+   "fa": "Luminary116/AOTMARK.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "V89RECL",
+   "b": "V89RECL",
+   "tier": 1,
+   "fa": "Luminary116/R63.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "UPFLAG",
+   "b": "UPFLAG",
+   "tier": 1,
+   "fa": "Luminary116/SERVICE_ROUTINES.agc",
+   "fb": "Comanche067/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "GOTOPOOH",
+   "b": "GOTOPOOH",
+   "tier": 1,
+   "fa": "Luminary116/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "CALL/ITA",
+   "b": "CALL/ITA",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "WDAGAIN",
+   "b": "WDAGAIN",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ADSUM",
+   "b": "ADSUM",
+   "tier": 1,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "WITCHONE",
+   "b": "WITCHONE",
+   "tier": 1,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "MARKPLAY",
+   "b": "MARKPLAY",
+   "tier": 1,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "V47TXACT",
+   "b": "V90PERF",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "VB64",
+   "b": "V67",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "GOLOADLV",
+   "b": "GOLOADLV",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "IFAILOK",
+   "b": "IFAILOK",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "IMUZERO2",
+   "b": "IMUZERO2",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "PDDL",
+   "b": "PDDL",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "RTB/BHIZ",
+   "b": "RTB/BHIZ",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "BOV(B)",
+   "b": "BOV(B)",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "XCHX",
+   "b": "XCHX",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "UPDTCALL",
+   "b": "UPDTCALL",
+   "tier": 1,
+   "fa": "Luminary116/KALCMANU_STEERING.agc",
+   "fb": "Comanche067/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "DISPLAYE",
+   "b": "DISPLAYE",
+   "tier": 1,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "VERBFAN",
+   "b": "VERBFAN",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DECTEST",
+   "b": "DECTEST",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ALMCYCLE",
+   "b": "ALMCYCLE",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SMODECHK",
+   "b": "SMODECHK",
+   "tier": 1,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "ERASCHK",
+   "b": "ERASCHK",
+   "tier": 1,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "PLAYJUM1",
+   "b": "PLAYJUM1",
+   "tier": 1,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "PRIOCHNG",
+   "b": "PRIOCHNG",
+   "tier": 1,
+   "fa": "Luminary116/EXECUTIVE.agc",
+   "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "CREWMANU",
+   "b": "CREWMANU",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "PRESTAND",
+   "b": "PRESTAND",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "COMNEG",
+   "b": "COMNEG",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "PIPATASK",
+   "b": "PIPATASK",
+   "tier": 1,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "STATEINT",
+   "b": "STATEINT",
+   "tier": 1,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "BANKCALL",
+   "b": "BANKCALL",
+   "tier": 1,
+   "fa": "Luminary116/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "PDVL",
+   "b": "PDVL",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "PUSH",
+   "b": "PUSH",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "COSINE",
+   "b": "COSINE",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DMPR",
+   "b": "DMPR",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "INCR",
+   "b": "INCR",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "ABCLOAD",
+   "b": "ABCLOAD",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPIN",
+   "b": "DSPIN",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CLEAR",
+   "b": "CLEAR",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MMCHANG",
+   "b": "MMCHANG",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ABLOAD",
+   "b": "ABLOAD",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ISCADR+0",
+   "b": "ISCADR+0",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ISLIST+0",
+   "b": "ISLIST+0",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "NVCOM",
+   "b": "NVCOM",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "LOADLV",
+   "b": "LOADLV",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CHARALRM",
+   "b": "CHARALRM",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "VBPROC",
+   "b": "VBPROC",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "NEGSGN",
+   "b": "NEGSGN",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "R62FLASH",
+   "b": "R62DISP",
+   "tier": 1,
+   "fa": "Luminary116/R60,R62.agc",
+   "fb": "Comanche067/R60,R62.agc"
+  },
+  {
+   "a": "PIPFAIL",
+   "b": "PIPFAIL",
+   "tier": 1,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "UPERROUT",
+   "b": "UPERROUT",
+   "tier": 1,
+   "fa": "Luminary116/UPDATE_PROGRAM.agc",
+   "fb": "Comanche067/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "SUPDXCHZ",
+   "b": "SUPDXCHZ",
+   "tier": 1,
+   "fa": "Luminary116/EXECUTIVE.agc",
+   "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "POSTCOM",
+   "b": "POSTCOM",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "VXSC",
+   "b": "VXSC",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "XSU",
+   "b": "XSU",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "89TEST",
+   "b": "89TEST",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "UNSUSPEN",
+   "b": "UNSUSPEN",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PASTEOPT",
+   "b": "PASTEOPT",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "STRTGYRO",
+   "b": "STRTGYRO",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "8192AUG",
+   "b": "8192AUG",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "JAMTERM",
+   "b": "JAMTERM",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ALSIGNAG",
+   "b": "ALSIGNAG",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "NUM",
+   "b": "NUM",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "POSTAND",
+   "b": "POSTAND",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "SOPTION",
+   "b": "SOPTION",
+   "tier": 1,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "5BLANK",
+   "b": "5BLANK",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SETIFLGS",
+   "b": "SETIFLGS",
+   "tier": 1,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "SINE",
+   "b": "SINE",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "HANG20",
+   "b": "HANG20",
+   "tier": 1,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "PUTNORM",
+   "b": "PUTNORM",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "V90PERF",
+   "b": "ATTACHED",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "V67",
+   "b": "LMTOCMSV",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "PUTCOM",
+   "b": "PUTCOM",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "GOFLASHR",
+   "b": "GOFLASHR",
+   "tier": 1,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "REDO5.5",
+   "b": "CLOKTASK",
+   "tier": 1,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "TPERTICK",
+   "b": "TPERTICK",
+   "tier": 1,
+   "fa": "Luminary116/R30.agc",
+   "fb": "Comanche067/R30.agc"
+  },
+  {
+   "a": "ENDTNON",
+   "b": "ENDTNON",
+   "tier": 1,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "P32STRT",
+   "b": "P32STRT",
+   "tier": 1,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "SQRT",
+   "b": "SQRT",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "V89PERF",
+   "b": "V89PERF",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "VARDELAY",
+   "b": "VARDELAY",
+   "tier": 1,
+   "fa": "Luminary116/WAITLIST.agc",
+   "fb": "Comanche067/WAITLIST.agc"
+  },
+  {
+   "a": "REDOMANC",
+   "b": "REDOMANC",
+   "tier": 1,
+   "fa": "Luminary116/R60,R62.agc",
+   "fb": "Comanche067/R60,R62.agc"
+  },
+  {
+   "a": "DORSAMP",
+   "b": "GOTOR23",
+   "tier": 1,
+   "fa": "Luminary116/RADAR_LEADIN_ROUTINES.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "ENGOFF1",
+   "b": "TIG-5",
+   "tier": 1,
+   "fa": "Luminary116/ASCENT_GUIDANCE.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "R21LEM4",
+   "b": "PROG22",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "R51I",
+   "b": "P52I",
+   "tier": 1,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "DUMMYAD",
+   "b": "DUMMYAD",
+   "tier": 1,
+   "fa": "Luminary116/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "R21LEM9",
+   "b": "SPECSTS",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "RODTASK",
+   "b": "PREREAD",
+   "tier": 1,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/SERVICER207.agc"
+  },
+  {
+   "a": "SLAP1",
+   "b": "SLAP1",
+   "tier": 1,
+   "fa": "Luminary116/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "TIGTASK1",
+   "b": "TTG/0",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "GRABGRAV",
+   "b": "ATERTASK",
+   "tier": 1,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "CUTOFF",
+   "b": "AZMTHCG1",
+   "tier": 1,
+   "fa": "Luminary116/ASCENT_GUIDANCE.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "STEERING",
+   "b": "SERVXT",
+   "tier": 1,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "UPTEST",
+   "b": "UPTEST",
+   "tier": 1,
+   "fa": "Luminary116/KEYRUPT,_UPRUPT.agc",
+   "fb": "Comanche067/KEYRUPT,_UPRUPT.agc"
+  },
+  {
+   "a": "P20LEMD1",
+   "b": "CHEKAVEG",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/SERVICER207.agc"
+  },
+  {
+   "a": "VNPOOH",
+   "b": "VNPOOH",
+   "tier": 1,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "P12RET",
+   "b": "CM/DAPON",
+   "tier": 1,
+   "fa": "Luminary116/P12.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "P33/P73A",
+   "b": "P33/P73A",
+   "tier": 1,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "R29RDJOB",
+   "b": "S22DSPPA",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "REDO4.2",
+   "b": "PRECHECK",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "ENDPOS",
+   "b": "GCOMP5",
+   "tier": 1,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "NULLCLOK",
+   "b": "R52J",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "TRMTRAK1",
+   "b": "AVGEND",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/SERVICER207.agc"
+  },
+  {
+   "a": "TIG-5",
+   "b": "V97E40.6",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "DSPRRLOS",
+   "b": "VB64",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "R61C+L02",
+   "b": "P40CSM",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "P40ALM",
+   "b": "VNCOMP17",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/TPI_SEARCH.agc"
+  },
+  {
+   "a": "P40SXT4",
+   "b": "R61CSM",
+   "tier": 1,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "P57",
+   "b": "S22BOX12",
+   "tier": 1,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "DAPDATA1",
+   "b": "INCRDCDU",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "GOPOOFIX",
+   "b": "V89CALL",
+   "tier": 1,
+   "fa": "Luminary116/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "WAITLIST",
+   "b": "WAITLIST",
+   "tier": 1,
+   "fa": "Luminary116/WAITLIST.agc",
+   "fb": "Comanche067/WAITLIST.agc"
+  },
+  {
+   "a": "UPENT2",
+   "b": "DOWNENT2",
+   "tier": 1,
+   "fa": "Luminary116/SERVICE_ROUTINES.agc",
+   "fb": "Comanche067/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "IMPLBURN",
+   "b": "R40ENABL",
+   "tier": 1,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "TRMTRACK",
+   "b": "DAPFIG",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "STDESIG",
+   "b": "PROG20",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "P41BLANK",
+   "b": "P40BLNKR",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "GOESTIMS",
+   "b": "GOESTIMS",
+   "tier": 1,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "BDSU",
+   "b": "BDSU",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "STORE,1",
+   "b": "STORE,1",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "BLANKDSP",
+   "b": "BLANKDSP",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MONREQ",
+   "b": "MONREQ",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TIG-30.1",
+   "b": "WAKEP62",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "INITDSP",
+   "b": "INITDSP",
+   "tier": 1,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "ENDINT",
+   "b": "ENDINT",
+   "tier": 1,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "UNITDV",
+   "b": "UNITDV",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DLOAD",
+   "b": "DLOAD",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "GOTOV56",
+   "b": "GOTOV56",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "SELECTMU",
+   "b": "SELECTMU",
+   "tier": 1,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "ENDNMTST",
+   "b": "ENDNMTST",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "UPDATNN",
+   "b": "UPDATNN",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "LEGALTST",
+   "b": "LEGALTST",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "REQMM",
+   "b": "REQMM",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TSTLTS2",
+   "b": "TSTLTS2",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "LODSAMPT",
+   "b": "LODSAMPT",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DOTICK",
+   "b": "DOTICK",
+   "tier": 1,
+   "fa": "Luminary116/R30.agc",
+   "fb": "Comanche067/R30.agc"
+  },
+  {
+   "a": "PULSEIMU",
+   "b": "PULSEIMU",
+   "tier": 1,
+   "fa": "Luminary116/RTB_OP_CODES.agc",
+   "fb": "Comanche067/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "COMMFX",
+   "b": "COMMFX",
+   "tier": 1,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "CURTAINS",
+   "b": "CURTAINS",
+   "tier": 1,
+   "fa": "Luminary116/ALARM_AND_ABORT.agc",
+   "fb": "Comanche067/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "CHECKCTR",
+   "b": "CHECKCTR",
+   "tier": 1,
+   "fa": "Luminary116/CONIC_SUBROUTINES.agc",
+   "fb": "Comanche067/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "GOPERF2R",
+   "b": "GOPERF2R",
+   "tier": 1,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "SENDID",
+   "b": "SENDID",
+   "tier": 1,
+   "fa": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Comanche067/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "DNPHASE1",
+   "b": "DNPHASE1",
+   "tier": 1,
+   "fa": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Comanche067/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "TOTATTER",
+   "b": "ENATMA",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "LEMVEC",
+   "b": "LEMVEC",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "LRP2ALM",
+   "b": "RETRN3",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "DAPATTER",
+   "b": "V61",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "LROFF",
+   "b": "GOTOR21",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "ALINTIME",
+   "b": "UPDAT1",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "OUTSNUFF",
+   "b": "RESETPRF",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "VERB85",
+   "b": "GOVNUPDT",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "COARS",
+   "b": "COARS",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "CA+ECE",
+   "b": "CA+ECE",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "MOVEPCSM",
+   "b": "MOVEACSM",
+   "tier": 1,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "MOVEALEM",
+   "b": "MOVEPCSM",
+   "tier": 1,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "SUPDACAL",
+   "b": "SUPDACAL",
+   "tier": 1,
+   "fa": "Luminary116/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "SWCALL",
+   "b": "SWCALL",
+   "tier": 1,
+   "fa": "Luminary116/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "SWRETURN",
+   "b": "SWRETURN",
+   "tier": 1,
+   "fa": "Luminary116/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "BVSU",
+   "b": "BVSU",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "ABVALABS",
+   "b": "ABVALABS",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "VDEF",
+   "b": "VDEF",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "OVERFLWZ",
+   "b": "OVERFLWZ",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "OVERFLWY",
+   "b": "OVERFLWY",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "BDDV",
+   "b": "BDDV",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "SLOAD",
+   "b": "SLOAD",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "STORE,2",
+   "b": "STORE,2",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DODLOAD",
+   "b": "DODLOAD",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DOVLOAD",
+   "b": "DOVLOAD",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "MXV",
+   "b": "MXV",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "TSLC",
+   "b": "TSLC",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "GSHIFT",
+   "b": "GSHIFT",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "1406ALM",
+   "b": "GTSOPTCS",
+   "tier": 1,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "NBRANCH",
+   "b": "NBRANCH",
+   "tier": 1,
+   "fa": "Luminary116/ORBITAL_INTEGRATION.agc",
+   "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "R23LEM2",
+   "b": "RESTSRF",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "P20FLGON",
+   "b": "P20FLGON",
+   "tier": 1,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P30,P37.agc"
+  },
+  {
+   "a": "PRECSET",
+   "b": "PRECSET",
+   "tier": 1,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "GET45",
+   "b": "GET45",
+   "tier": 1,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "R55",
+   "b": "R55",
+   "tier": 1,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "RDCDUS",
+   "b": "RDCDUS",
+   "tier": 1,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "BLOAD",
+   "b": "BLOAD",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CLOAD",
+   "b": "CLOAD",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "USEADD",
+   "b": "USEADD",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SFRUTNOR",
+   "b": "SFRUTNOR",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MIXNN1",
+   "b": "MIXNN1",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "KILLMON",
+   "b": "KILLMON",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "KILMONON",
+   "b": "KILMONON",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "RELDSPON",
+   "b": "RELDSPON",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "FLASHON",
+   "b": "FLASHON",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "FORCEV25",
+   "b": "FORCEV25",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "B5OFF",
+   "b": "B5OFF",
+   "tier": 1,
+   "fa": "Luminary116/SERVICE_ROUTINES.agc",
+   "fb": "Comanche067/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "DNTMFAST",
+   "b": "DNTMFAST",
+   "tier": 1,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "UPTMFAST",
+   "b": "UPTMFAST",
+   "tier": 1,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "TIMEDIDL",
+   "b": "TIMEDIDL",
+   "tier": 1,
+   "fa": "Luminary116/UPDATE_PROGRAM.agc",
+   "fb": "Comanche067/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "UPACTOFF",
+   "b": "UPACTOFF",
+   "tier": 1,
+   "fa": "Luminary116/UPDATE_PROGRAM.agc",
+   "fb": "Comanche067/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "CHKSUPR",
+   "b": "CHKSUPR",
+   "tier": 1,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "FXFX",
+   "b": "FXFX",
+   "tier": 1,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "NXTBNK",
+   "b": "NXTBNK",
+   "tier": 1,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "E134567B",
+   "b": "E134567B",
+   "tier": 1,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "NOEBANK",
+   "b": "NOEBANK",
+   "tier": 1,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "IMUPULSE",
+   "b": "IMUPULSE",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "PFAILOK",
+   "b": "PFAILOK",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "TESTLOOP",
+   "b": "TESTLOOP",
+   "tier": 1,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "MAKECADR",
+   "b": "MAKECADR",
+   "tier": 1,
+   "fa": "Luminary116/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "SUPERSW",
+   "b": "SUPERSW",
+   "tier": 1,
+   "fa": "Luminary116/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "VPROJ",
+   "b": "VPROJ",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DMPSUB",
+   "b": "DMPSUB",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "VECAGREE",
+   "b": "VECAGREE",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DSU",
+   "b": "DSU",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DDV",
+   "b": "DDV",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "GOODMANU",
+   "b": "ENDMANU",
+   "tier": 1,
+   "fa": "Luminary116/KALCMANU_STEERING.agc",
+   "fb": "Comanche067/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "NEWMODEX",
+   "b": "NEWMODEX",
+   "tier": 1,
+   "fa": "Luminary116/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Comanche067/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "CHARIN",
+   "b": "CHARIN",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TESTNN",
+   "b": "TESTNN",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPDPDEC",
+   "b": "DSPDPDEC",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPFMEM",
+   "b": "DSPFMEM",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPOCTWD",
+   "b": "DSPOCTWD",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "2INTOUT",
+   "b": "2INTOUT",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TPSL1",
+   "b": "TPSL1",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "NOUN",
+   "b": "NOUN",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ACCEPTWD",
+   "b": "ACCEPTWD",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "VERB",
+   "b": "VERB",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TICKTEST",
+   "b": "TICKTEST",
+   "tier": 1,
+   "fa": "Luminary116/R30.agc",
+   "fb": "Comanche067/R30.agc"
+  },
+  {
+   "a": "SERVEXIT",
+   "b": "SERVEXIT",
+   "tier": 1,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/SERVICER207.agc"
+  },
+  {
+   "a": "NORMLIZ2",
+   "b": "WTLISTNT",
+   "tier": 1,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "TNONTEST",
+   "b": "TNONTEST",
+   "tier": 1,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "FIXDELAY",
+   "b": "FIXDELAY",
+   "tier": 1,
+   "fa": "Luminary116/WAITLIST.agc",
+   "fb": "Comanche067/WAITLIST.agc"
+  },
+  {
+   "a": "SOMERR2",
+   "b": "37BLANK",
+   "tier": 1,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_4.agc",
+   "fb": "Comanche067/P37,P70.agc"
+  },
+  {
+   "a": "RVQ",
+   "b": "RVQ",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "ACCEPTUP",
+   "b": "ACCEPTUP",
+   "tier": 1,
+   "fa": "Luminary116/KEYRUPT,_UPRUPT.agc",
+   "fb": "Comanche067/KEYRUPT,_UPRUPT.agc"
+  },
+  {
+   "a": "DPOUT",
+   "b": "DPOUT",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DELCOMP",
+   "b": "DELCOMP",
+   "tier": 1,
+   "fa": "Luminary116/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Comanche067/ANGLFIND.agc"
+  },
+  {
+   "a": "VECPOINT",
+   "b": "VECPOINT",
+   "tier": 1,
+   "fa": "Luminary116/R60,R62.agc",
+   "fb": "Comanche067/R60,R62.agc"
+  },
+  {
+   "a": "CALCTFF",
+   "b": "CALCTFF",
+   "tier": 1,
+   "fa": "Luminary116/TIME_OF_FREE_FALL.agc",
+   "fb": "Comanche067/TIME_OF_FREE_FALL.agc"
+  },
+  {
+   "a": "CALCGA",
+   "b": "CALCGA",
+   "tier": 1,
+   "fa": "Luminary116/INFLIGHT_ALIGNMENT_ROUTINES.agc",
+   "fb": "Comanche067/INFLIGHT_ALIGNMENT_ROUTINES.agc"
+  },
+  {
+   "a": "S33/34.1",
+   "b": "S33/34.1",
+   "tier": 1,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "P34/P74E",
+   "b": "P34/P74E",
+   "tier": 1,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "INTWAKEU",
+   "b": "INTWAKEU",
+   "tier": 1,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "MOVEPLEM",
+   "b": "MOVEPLEM",
+   "tier": 1,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "DOW..1",
+   "b": "DOW..1",
+   "tier": 1,
+   "fa": "Luminary116/ORBITAL_INTEGRATION.agc",
+   "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "ERROR",
+   "b": "ERROR",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "IMUZERO",
+   "b": "IMUZERO",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "PRIODSP",
+   "b": "PRIODSP",
+   "tier": 1,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "VXV",
+   "b": "VXV",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "HMSOUT",
+   "b": "HMSOUT",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "P21PROG1",
+   "b": "P21PROG1",
+   "tier": 1,
+   "fa": "Luminary116/GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21.agc",
+   "fb": "Comanche067/GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21.agc"
+  },
+  {
+   "a": "UNIT",
+   "b": "UNIT",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "SWITCHES",
+   "b": "SWITCHES",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "1/GYRO",
+   "b": "1/GYRO",
+   "tier": 1,
+   "fa": "Luminary116/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Comanche067/IMU_COMPENSATION_PACKAGE.agc"
+  },
+  {
+   "a": "P76",
+   "b": "P76",
+   "tier": 1,
+   "fa": "Luminary116/P76.agc",
+   "fb": "Comanche067/P76.agc"
+  },
+  {
+   "a": "KALCMAN3",
+   "b": "KALCMAN3",
+   "tier": 1,
+   "fa": "Luminary116/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Comanche067/ANGLFIND.agc"
+  },
+  {
+   "a": "M/SNORM",
+   "b": "M/SNORM",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "WOZERO",
+   "b": "WOZERO",
+   "tier": 1,
+   "fa": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Comanche067/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "PIPACHK",
+   "b": "PIPACHK",
+   "tier": 1,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "CHECKG",
+   "b": "CHECKG",
+   "tier": 1,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "DODOWNTM",
+   "b": "DODOWNTM",
+   "tier": 1,
+   "fa": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Comanche067/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "OCTBACK",
+   "b": "OCTBACK",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MONIT2",
+   "b": "MONIT2",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ITURNON",
+   "b": "ITURNON",
+   "tier": 1,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "PRIOENT",
+   "b": "PRIOENT",
+   "tier": 1,
+   "fa": "Luminary116/ALARM_AND_ABORT.agc",
+   "fb": "Comanche067/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "CHKSDATA",
+   "b": "CHKSDATA",
+   "tier": 1,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "ATTACHIT",
+   "b": "ATTACHIT",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "R33",
+   "b": "ALINTIME",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "M/SOUT",
+   "b": "M/SOUT",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MONDO",
+   "b": "MONDO",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MIDTOAV1",
+   "b": "ENTMID2",
+   "tier": 1,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "V73UPDAT",
+   "b": "V73UPDAT",
+   "tier": 1,
+   "fa": "Luminary116/UPDATE_PROGRAM.agc",
+   "fb": "Comanche067/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "SVCT3",
+   "b": "SVCT3",
+   "tier": 1,
+   "fa": "Luminary116/WAITLIST.agc",
+   "fb": "Comanche067/WAITLIST.agc"
+  },
+  {
+   "a": "TSTLTS1",
+   "b": "TSTLTS1",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPDCPUT",
+   "b": "DSPDCPUT",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "P00HCHK",
+   "b": "P00HCHK",
+   "tier": 1,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "IMUOP",
+   "b": "IMUOP",
+   "tier": 1,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "COPIES2",
+   "b": "COPIES2",
+   "tier": 1,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "GOMANUR",
+   "b": "GOMANUR",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "V89CALL",
+   "b": "SHOW",
+   "tier": 1,
+   "fa": "Luminary116/R63.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "DCMTOCDU",
+   "b": "DCMTOCDU",
+   "tier": 1,
+   "fa": "Luminary116/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Comanche067/ANGLFIND.agc"
+  },
+  {
+   "a": "PIPJOBB",
+   "b": "PIPJOBB",
+   "tier": 1,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "R02BOTH",
+   "b": "R02BOTH",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "R21DISP",
+   "b": "R57A",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "SHOW",
+   "b": "R56",
+   "tier": 1,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "LASTBIAS",
+   "b": "LASTBIAS",
+   "tier": 1,
+   "fa": "Luminary116/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Comanche067/IMU_COMPENSATION_PACKAGE.agc"
+  },
+  {
+   "a": "V67WW",
+   "b": "V67WW",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "PROG20A",
+   "b": "P65.1",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "TRIMDONE",
+   "b": "DISP45",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/P30,P37.agc"
+  },
+  {
+   "a": "P52B",
+   "b": "P52T",
+   "tier": 1,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "V82GOFLP",
+   "b": "V82GOFLP",
+   "tier": 1,
+   "fa": "Luminary116/R30.agc",
+   "fb": "Comanche067/R30.agc"
+  },
+  {
+   "a": "SBANDANT",
+   "b": "SBANDANT",
+   "tier": 1,
+   "fa": "Luminary116/S-BAND_ANTENNA_FOR_LM.agc",
+   "fb": "Comanche067/S-BAND_ANTENNA_FOR_CM.agc"
+  },
+  {
+   "a": "STARTDES",
+   "b": "V99T",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "MOVEACSM",
+   "b": "MOVEALEM",
+   "tier": 1,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "DORREPOS",
+   "b": "MARKCONT",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "FLAGON",
+   "b": "PLANET",
+   "tier": 1,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "RRDESNB",
+   "b": "R51DSP",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "NOGO",
+   "b": "NOGO",
+   "tier": 1,
+   "fa": "Luminary116/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Comanche067/ANGLFIND.agc"
+  },
+  {
+   "a": "R21LEM2",
+   "b": "S22ABDE",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "RELDSP",
+   "b": "RELDSP",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "V34TON49",
+   "b": "RELINUS",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/R60,R62.agc"
+  },
+  {
+   "a": "P20LEM1",
+   "b": "NORMLIZE",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/SERVICER207.agc"
+  },
+  {
+   "a": "P64DISPS",
+   "b": "TRACKTRM",
+   "tier": 1,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "R21LEM7",
+   "b": "P40S/SV",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "POSTBURN",
+   "b": "P52B",
+   "tier": 1,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "BAILOUT",
+   "b": "POODOO",
+   "tier": 1,
+   "fa": "Luminary116/ALARM_AND_ABORT.agc",
+   "fb": "Comanche067/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "LRON",
+   "b": "GOMARKFR",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "VLOAD",
+   "b": "VLOAD",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "RELINUS",
+   "b": "PIKUP20",
+   "tier": 1,
+   "fa": "Luminary116/R60,R62.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "NORMUNIT",
+   "b": "STABLISH",
+   "tier": 1,
+   "fa": "Luminary116/RTB_OP_CODES.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "PIPUSE1",
+   "b": "PIPUSE",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "P20LEMC1",
+   "b": "R31CALL",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/R31.agc"
+  },
+  {
+   "a": "V83PERF",
+   "b": "V83PERF",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "DATGDCHK",
+   "b": "AMBGUPDT",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/RCS-CSM_DAP_EXECUTIVE_PROGRAMS.agc"
+  },
+  {
+   "a": "AURLOKON",
+   "b": "ENDPLAC",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "LANDJUNK",
+   "b": "P61.1",
+   "tier": 1,
+   "fa": "Luminary116/THE_LUNAR_LANDING.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "CONTABRT",
+   "b": "CM/DAPIC",
+   "tier": 1,
+   "fa": "Luminary116/P70-P71.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "REDO",
+   "b": "NBPOSPL",
+   "tier": 1,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "MUNRETRN",
+   "b": "ENEMA",
+   "tier": 1,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "DDUMCALC",
+   "b": "S40.9",
+   "tier": 1,
+   "fa": "Luminary116/THE_LUNAR_LANDING.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "VERB96",
+   "b": "VERB96",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "N49DSP",
+   "b": "RENDISP2",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "ULLAGOFF",
+   "b": "ATTCK1",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "GOPROG",
+   "b": "GOPROG",
+   "tier": 1,
+   "fa": "Luminary116/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "R22LEM",
+   "b": "REP11",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "ALOAD",
+   "b": "ALOAD",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "COMPTST1",
+   "b": "COMPTST1",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PHASCHNG",
+   "b": "PHASCHNG",
+   "tier": 1,
+   "fa": "Luminary116/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Comanche067/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "STARTP47",
+   "b": "CHAZFOGC",
+   "tier": 1,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "TRIMGIMB",
+   "b": "READGYMB",
+   "tier": 1,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "SELCTSUB",
+   "b": "SERVICER",
+   "tier": 1,
+   "fa": "Luminary116/Q,R-AXES_RCS_AUTOPILOT.agc",
+   "fb": "Comanche067/SERVICER207.agc"
+  },
+  {
+   "a": "N89DISP",
+   "b": "CONTIN33",
+   "tier": 1,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "RADSAMP",
+   "b": "DOBRATE1",
+   "tier": 1,
+   "fa": "Luminary116/RADAR_LEADIN_ROUTINES.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "R21LEM6",
+   "b": "ENDTEST1",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "SET57",
+   "b": "P31",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/P30,P37.agc"
+  },
+  {
+   "a": "DISPEXIT",
+   "b": "STRKTSTI",
+   "tier": 1,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/TVCSTROKETEST.agc"
+  },
+  {
+   "a": "DNDUMPI",
+   "b": "DNDUMPI",
+   "tier": 1,
+   "fa": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Comanche067/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "RGOODEND",
+   "b": "BYPASS",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "INTLZE",
+   "b": "ROLLDAP",
+   "tier": 1,
+   "fa": "Luminary116/LANDING_ANALOG_DISPLAYS.agc",
+   "fb": "Comanche067/TVCROLLDAP.agc"
+  },
+  {
+   "a": "RRDESNBK",
+   "b": "S61.1C",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "R31CALL",
+   "b": "SYSTEST",
+   "tier": 1,
+   "fa": "Luminary116/R31.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "LRVJOB",
+   "b": "NBDONLY",
+   "tier": 1,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/IMU_COMPENSATION_PACKAGE.agc"
+  },
+  {
+   "a": "EXGSUB",
+   "b": "DPMODE",
+   "tier": 1,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "VN0611",
+   "b": "P32/P72A",
+   "tier": 1,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "FAZAB5",
+   "b": "FAZAB5",
+   "tier": 1,
+   "fa": "Luminary116/MEASUREMENT_INCORPORATION.agc",
+   "fb": "Comanche067/MEASUREMENT_INCORPORATION.agc"
+  },
+  {
+   "a": "R29REMOJ",
+   "b": "V97EJOB",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "LEGAL?",
+   "b": "CKMDMORE",
+   "tier": 1,
+   "fa": "Luminary116/P70-P71.agc",
+   "fb": "Comanche067/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "STARTP64",
+   "b": "P30",
+   "tier": 1,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/P30,P37.agc"
+  },
+  {
+   "a": "DISINDAT",
+   "b": "DIFCHK",
+   "tier": 1,
+   "fa": "Luminary116/LANDING_ANALOG_DISPLAYS.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "CUTOFF2",
+   "b": "P370ALRM",
+   "tier": 1,
+   "fa": "Luminary116/ASCENT_GUIDANCE.agc",
+   "fb": "Comanche067/P37,P70.agc"
+  },
+  {
+   "a": "CALCN85",
+   "b": "P62.2",
+   "tier": 1,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "DYNMDISP",
+   "b": "CLOCKJOB",
+   "tier": 1,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "R21-503",
+   "b": "MARKDISP",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "R61C+L2",
+   "b": "V97TRCS",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "ZOOM",
+   "b": "OUTPUT",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "SYSTEST",
+   "b": "CKOPTVB",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "CDULOGIC",
+   "b": "CDULOGIC",
+   "tier": 1,
+   "fa": "Luminary116/RTB_OP_CODES.agc",
+   "fb": "Comanche067/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "LEFT5",
+   "b": "LEFT5",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "B*RNB*B*",
+   "b": "POINTAXS",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "DOWNENT2",
+   "b": "UPENT2",
+   "tier": 1,
+   "fa": "Luminary116/SERVICE_ROUTINES.agc",
+   "fb": "Comanche067/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "NOMINIMP",
+   "b": "R21END",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "R61C+L01",
+   "b": "ABORT2",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "KEYRUPT1",
+   "b": "KEYRUPT1",
+   "tier": 1,
+   "fa": "Luminary116/KEYRUPT,_UPRUPT.agc",
+   "fb": "Comanche067/KEYRUPT,_UPRUPT.agc"
+  },
+  {
+   "a": "OUTOFLIM",
+   "b": "S40.134",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "TLOAD",
+   "b": "TLOAD",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "NOUPDOWN",
+   "b": "V63",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "V82GOFF1",
+   "b": "V82GOFF1",
+   "tier": 1,
+   "fa": "Luminary116/R30.agc",
+   "fb": "Comanche067/R30.agc"
+  },
+  {
+   "a": "LUNG",
+   "b": "P78",
+   "tier": 1,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "LANDISP",
+   "b": "REREADAC",
+   "tier": 1,
+   "fa": "Luminary116/LANDING_ANALOG_DISPLAYS.agc",
+   "fb": "Comanche067/SERVICER207.agc"
+  },
+  {
+   "a": "V37XEQ",
+   "b": "S61.1",
+   "tier": 1,
+   "fa": "Luminary116/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "P30",
+   "b": "P23",
+   "tier": 1,
+   "fa": "Luminary116/P30,P37.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "RRTURNON",
+   "b": "CNTRCOPY",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/TVCEXECUTIVE.agc"
+  },
+  {
+   "a": "ORBCHG2",
+   "b": "PROG22A",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "CALLDGCH",
+   "b": "DOSTRULL",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "GOODEND",
+   "b": "NOGAMDUT",
+   "tier": 1,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "P20LEMB3",
+   "b": "VERB94",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "R52",
+   "b": "R60CALL",
+   "tier": 1,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "1/ACCJOB",
+   "b": "P61.3",
+   "tier": 1,
+   "fa": "Luminary116/AOSTASK_AND_AOSJOB.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "WAKER",
+   "b": "WAKER",
+   "tier": 1,
+   "fa": "Luminary116/SERVICE_ROUTINES.agc",
+   "fb": "Comanche067/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "P65START",
+   "b": "WMATRXNG",
+   "tier": 1,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "P52W",
+   "b": "LSDISP",
+   "tier": 1,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "ATTACHED",
+   "b": "CONTMANU",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "UPDATEVG",
+   "b": "UPDATEVG",
+   "tier": 1,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "S40.13",
+   "b": "S40.13",
+   "tier": 1,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "LRHJOB",
+   "b": "RANGERD",
+   "tier": 1,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "BEGDES29",
+   "b": "MARK2",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "R21LEM11",
+   "b": "V97TJOB",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "RDGIMS",
+   "b": "ENDZOPT",
+   "tier": 1,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "DAPDISP",
+   "b": "V82PERF",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "P41TABLE",
+   "b": "DOTVCRCS",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "LIMALARM",
+   "b": "V97PJOB",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "<BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE>:69",
+   "b": "TIGBLNK",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "P12LM",
+   "b": "LATAZCHK",
+   "tier": 1,
+   "fa": "Luminary116/P12.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "STEER?",
+   "b": "OPTCOARK",
+   "tier": 1,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "P57D",
+   "b": "OPTDRIVE",
+   "tier": 1,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "NOTIME",
+   "b": "NOTIME",
+   "tier": 1,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "SLEEPIE",
+   "b": "MKREJECT",
+   "tier": 1,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_4.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "P25LEM1",
+   "b": "ATERJOB",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "SELECTP",
+   "b": "REJECT2",
+   "tier": 1,
+   "fa": "Luminary116/P-AXIS_RCS_AUTOPILOT.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "PITCHOFF",
+   "b": "SETJTAG",
+   "tier": 1,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "SIDLOOP",
+   "b": "SIDLOOP",
+   "tier": 1,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "AVEIT",
+   "b": "S40.8",
+   "tier": 1,
+   "fa": "Luminary116/AOTMARK.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "DODES",
+   "b": "P23.152",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "AVGEND",
+   "b": "MKVB51",
+   "tier": 1,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "SURFLINE",
+   "b": "P62.1",
+   "tier": 1,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "RADAREAD",
+   "b": "VHFREAD",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "COMFAIL",
+   "b": "DONOUN46",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "PROG25",
+   "b": "V94ENTER",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "RRZERO",
+   "b": "P51",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "R10,R11",
+   "b": "QUIKREAD",
+   "tier": 1,
+   "fa": "Luminary116/P70-P71.agc",
+   "fb": "Comanche067/SERVICER207.agc"
+  },
+  {
+   "a": "WHIMPER",
+   "b": "WHIMPER",
+   "tier": 1,
+   "fa": "Luminary116/ALARM_AND_ABORT.agc",
+   "fb": "Comanche067/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "S40.8",
+   "b": "SETUPER1",
+   "tier": 1,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "CLOKJOB",
+   "b": "V37XEQ",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "PLANET",
+   "b": "GCOMPVER",
+   "tier": 1,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "NORMLIZE",
+   "b": "SERVNOUT",
+   "tier": 1,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "RDBADEND",
+   "b": "PRESWTCH",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/TVCINITIALIZE.agc"
+  },
+  {
+   "a": "UPDAT1",
+   "b": "CLEANOUT",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "RRDESK2",
+   "b": "P47CSM",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "TIG-35",
+   "b": "GOODEND",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "RRDESEND",
+   "b": "PROG52",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "VERTDISP",
+   "b": "P30/P31",
+   "tier": 1,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/P30,P37.agc"
+  },
+  {
+   "a": "GENSCR",
+   "b": "RLTST",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "P63SPOT2",
+   "b": "CMDSOUT",
+   "tier": 1,
+   "fa": "Luminary116/THE_LUNAR_LANDING.agc",
+   "fb": "Comanche067/TVCRESTARTS.agc"
+  },
+  {
+   "a": "P47LM",
+   "b": "P17.1",
+   "tier": 1,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/TPI_SEARCH.agc"
+  },
+  {
+   "a": "R77END",
+   "b": "AVFLAGA",
+   "tier": 1,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/P30,P37.agc"
+  },
+  {
+   "a": "ABS",
+   "b": "SET1/PDT",
+   "tier": 1,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "VERTGUID",
+   "b": "MATRXJOB",
+   "tier": 1,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "TERMASC",
+   "b": "ENDR57",
+   "tier": 1,
+   "fa": "Luminary116/ASCENT_GUIDANCE.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "ORBCHG1",
+   "b": "P22SUBRB",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "INTSTALL",
+   "b": "INTSTALL",
+   "tier": 1,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "VECSGNAG",
+   "b": "KILLGRP4",
+   "tier": 1,
+   "fa": "Luminary116/RTB_OP_CODES.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "R61C+L4",
+   "b": "CHKCOMED",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "CALCN83",
+   "b": "R36",
+   "tier": 1,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "CLOKTASK",
+   "b": "PRE40.6",
+   "tier": 1,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "MASSMULT",
+   "b": "SGNAGREE",
+   "tier": 1,
+   "fa": "Luminary116/THROTTLE_CONTROL_ROUTINES.agc",
+   "fb": "Comanche067/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "ONESTO2S",
+   "b": "RETRN2",
+   "tier": 1,
+   "fa": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "P20LEMWT",
+   "b": "P63.1",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "ALLOOP",
+   "b": "JETACTN",
+   "tier": 1,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_4.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "IMUCHK",
+   "b": "ZTOMAN",
+   "tier": 1,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "PREPOS29",
+   "b": "TIG-0",
+   "tier": 1,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "AGSINIT",
+   "b": "ZTOCSC",
+   "tier": 1,
+   "fa": "Luminary116/AGS_INITIALIZATION.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "PITFALL",
+   "b": "T5RUPT",
+   "tier": 1,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/INTERRUPT_LEAD_INS.agc"
+  },
+  {
+   "a": "GOPROG2",
+   "b": "SOMERR2",
+   "tier": 1,
+   "fa": "Luminary116/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "GOVNUPDT",
+   "b": "TIMECHK",
+   "tier": 1,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "IBNKCALL",
+   "b": "IBNKCALL",
+   "tier": 2,
+   "fa": "Luminary116/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "LST2FAN",
+   "b": "LST2FAN",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "VERB69",
+   "b": "VERB69",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "TESTXACT",
+   "b": "TESTXACT",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "LOADTIME",
+   "b": "LOADTIME",
+   "tier": 2,
+   "fa": "Luminary116/RTB_OP_CODES.agc",
+   "fb": "Comanche067/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "VN1645",
+   "b": "VN1645",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "R55.2",
+   "b": "R55.2",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "REQDATZ",
+   "b": "REQDATZ",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "FALTON",
+   "b": "FALTON",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "UPPART2",
+   "b": "UPPART2",
+   "tier": 2,
+   "fa": "Luminary116/UPDATE_PROGRAM.agc",
+   "fb": "Comanche067/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "GYCOARS",
+   "b": "COARSTYP",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "A-PCHK",
+   "b": "A-PCHK",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "CCSHOLE",
+   "b": "CCSHOLE",
+   "tier": 2,
+   "fa": "Luminary116/ALARM_AND_ABORT.agc",
+   "fb": "Comanche067/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "REQADD",
+   "b": "REQADD",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPDCEND",
+   "b": "DSPDCEND",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "INTWAKE",
+   "b": "INTWAKE",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "SETBANK",
+   "b": "SETBANK",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "P35/P75A",
+   "b": "P35/P75A",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "READLO",
+   "b": "READLO",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SETNCADR",
+   "b": "SETNCADR",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DIFEQ+2",
+   "b": "DIFEQ+2",
+   "tier": 2,
+   "fa": "Luminary116/ORBITAL_INTEGRATION.agc",
+   "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "FAZA",
+   "b": "FAZA",
+   "tier": 2,
+   "fa": "Luminary116/MEASUREMENT_INCORPORATION.agc",
+   "fb": "Comanche067/MEASUREMENT_INCORPORATION.agc"
+  },
+  {
+   "a": "STATINT1",
+   "b": "STATINT1",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "V82CALL",
+   "b": "V82CALL",
+   "tier": 2,
+   "fa": "Luminary116/R30.agc",
+   "fb": "Comanche067/R30.agc"
+  },
+  {
+   "a": "R51C",
+   "b": "P52C",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "P51",
+   "b": "P51B",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "R22LEM3",
+   "b": "LMPOS",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "UPDATVB",
+   "b": "UPDATVB",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ADDGRAV",
+   "b": "REP11A",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "GOABORT",
+   "b": "P47BODY",
+   "tier": 2,
+   "fa": "Luminary116/P70-P71.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "CAGETSTQ",
+   "b": "CAGETSTQ",
+   "tier": 2,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "DMP",
+   "b": "DMP",
+   "tier": 2,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DISDVLVC",
+   "b": "DISDVLVC",
+   "tier": 2,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "ADVANCE",
+   "b": "ADVANCE",
+   "tier": 2,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "CLUPDATE",
+   "b": "CLUPDATE",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "DSPALARM",
+   "b": "DSPALARM",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CLPASHI",
+   "b": "CLPASHI",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "FLAGGON",
+   "b": "FLAGGON",
+   "tier": 2,
+   "fa": "Luminary116/R30.agc",
+   "fb": "Comanche067/R30.agc"
+  },
+  {
+   "a": "C33JMP",
+   "b": "C33JMP",
+   "tier": 2,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "CHANG1",
+   "b": "CHANG1",
+   "tier": 2,
+   "fa": "Luminary116/EXECUTIVE.agc",
+   "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "IMUCOARS",
+   "b": "IMUCOARS",
+   "tier": 2,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "ZEROICDU",
+   "b": "ZEROICDU",
+   "tier": 2,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "N45PROC",
+   "b": "N45PROC",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "PASSIVE",
+   "b": "PASSIVE",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "PUTCOM2",
+   "b": "PUTCOM2",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "INTMCTBS",
+   "b": "INTMCTBS",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CD*TR*GS",
+   "b": "CD*TR*GS",
+   "tier": 2,
+   "fa": "Luminary116/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Comanche067/POWERED_FLIGHT_SUBROUTINES.agc"
+  },
+  {
+   "a": "CDUTODCM",
+   "b": "CDUTODCM",
+   "tier": 2,
+   "fa": "Luminary116/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Comanche067/ANGLFIND.agc"
+  },
+  {
+   "a": "SQRTSUB",
+   "b": "SQRTSUB",
+   "tier": 2,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "STATEUP",
+   "b": "STATEUP",
+   "tier": 2,
+   "fa": "Luminary116/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "AVETOMID",
+   "b": "AVETOMID",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "CAL53A",
+   "b": "CAL53A",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "CHEKAXIS",
+   "b": "CHEKAXIS",
+   "tier": 2,
+   "fa": "Luminary116/R60,R62.agc",
+   "fb": "Comanche067/R60,R62.agc"
+  },
+  {
+   "a": "ALLDC/OC",
+   "b": "ALLDC/OC",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "POLY",
+   "b": "POLY",
+   "tier": 2,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "LONGCALL",
+   "b": "LONGCALL",
+   "tier": 2,
+   "fa": "Luminary116/WAITLIST.agc",
+   "fb": "Comanche067/WAITLIST.agc"
+  },
+  {
+   "a": "1/PIPA",
+   "b": "1/PIPA",
+   "tier": 2,
+   "fa": "Luminary116/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Comanche067/IMU_COMPENSATION_PACKAGE.agc"
+  },
+  {
+   "a": "SFRUTMIX",
+   "b": "SFRUTMIX",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "R51E",
+   "b": "R51ST",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "P47BOD",
+   "b": "P61",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "LSR22.3",
+   "b": "S22.1",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "EARTHR*",
+   "b": "EARTHR*",
+   "tier": 2,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "READCDUK",
+   "b": "READCDUK",
+   "tier": 2,
+   "fa": "Luminary116/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Comanche067/ANGLFIND.agc"
+  },
+  {
+   "a": "GYROTRIM",
+   "b": "P63",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "R02ZERO",
+   "b": "R02ZERO",
+   "tier": 2,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "P40LM",
+   "b": "R52F",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "INTWAKE1",
+   "b": "INTWAKE1",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "R51P63",
+   "b": "LOWMEMRY",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "V37RET",
+   "b": "S22I=N",
+   "tier": 2,
+   "fa": "Luminary116/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "LUNLAND",
+   "b": "RSTGTS1",
+   "tier": 2,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "P63LM",
+   "b": "VHHDOT",
+   "tier": 2,
+   "fa": "Luminary116/THE_LUNAR_LANDING.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "NOATTOFF",
+   "b": "NOATTOFF",
+   "tier": 2,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "SAVELOCR",
+   "b": "SAVELOCR",
+   "tier": 2,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "SPVAC",
+   "b": "SPVAC",
+   "tier": 2,
+   "fa": "Luminary116/EXECUTIVE.agc",
+   "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "IMUFINEK",
+   "b": "IMUFINEK",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "INTEGRVS",
+   "b": "INTEGRVS",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "GRP2PC",
+   "b": "GRP2PC",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "VSQSUB",
+   "b": "VSQSUB",
+   "tier": 2,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "INTINT",
+   "b": "INTINT",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "ENTER",
+   "b": "ENTER",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MIXNOUN",
+   "b": "MIXNOUN",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PUTDECSF",
+   "b": "PUTDECSF",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPDECVN",
+   "b": "DSPDECVN",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DUMMYJOB",
+   "b": "DUMMYJOB",
+   "tier": 2,
+   "fa": "Luminary116/EXECUTIVE.agc",
+   "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "CHKPOOH",
+   "b": "CHKPOOH",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "IMUZEROK",
+   "b": "IMUZEROK",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "PROG21",
+   "b": "PROG21",
+   "tier": 2,
+   "fa": "Luminary116/GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21.agc",
+   "fb": "Comanche067/GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21.agc"
+  },
+  {
+   "a": "IMUFINE",
+   "b": "IMUFINE",
+   "tier": 2,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "RNDREFDR",
+   "b": "RNDREFDR",
+   "tier": 2,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "GYROBUSY",
+   "b": "GYROBUSY",
+   "tier": 2,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "CSMPREC",
+   "b": "CSMPREC",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "LEMPREC",
+   "b": "LEMPREC",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "VROUND",
+   "b": "VROUND",
+   "tier": 2,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "MPACVBUF",
+   "b": "MPACVBUF",
+   "tier": 2,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "R55RET",
+   "b": "R55RET",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "SIZETST",
+   "b": "SIZETST",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MIXNN2",
+   "b": "MIXNN2",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PROCKEY",
+   "b": "PROCKEY",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "RELDSP1",
+   "b": "RELDSP1",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MPACTST",
+   "b": "MPACTST",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SEPSECNR",
+   "b": "SEPSECNR",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "GETINREL",
+   "b": "GETINREL",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "+ON",
+   "b": "+ON",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DECTOBIN",
+   "b": "DECTOBIN",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TCGETCAD",
+   "b": "TCGETCAD",
+   "tier": 2,
+   "fa": "Luminary116/SERVICE_ROUTINES.agc",
+   "fb": "Comanche067/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "IFAILJMP",
+   "b": "IFAILJMP",
+   "tier": 2,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "TWIDDLE",
+   "b": "TWIDDLE",
+   "tier": 2,
+   "fa": "Luminary116/WAITLIST.agc",
+   "fb": "Comanche067/WAITLIST.agc"
+  },
+  {
+   "a": "INTEGRV",
+   "b": "INTEGRV",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "ACTIVE",
+   "b": "ACTIVE",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "DCOMPTST",
+   "b": "DCOMPTST",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "C33TEST",
+   "b": "C33TEST",
+   "tier": 2,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "DECDSP3",
+   "b": "DECDSP3",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SR30.1",
+   "b": "SR30.1",
+   "tier": 2,
+   "fa": "Luminary116/R30.agc",
+   "fb": "Comanche067/R30.agc"
+  },
+  {
+   "a": "GAMCOMP",
+   "b": "GAMCOMP",
+   "tier": 2,
+   "fa": "Luminary116/ORBITAL_INTEGRATION.agc",
+   "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "GLOCKMON",
+   "b": "GLOCKMON",
+   "tier": 2,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "IMUMON",
+   "b": "IMUMON",
+   "tier": 2,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "VSHRRND",
+   "b": "VSHRRND",
+   "tier": 2,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "ATOPCSM",
+   "b": "ATOPLEM",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "STALL",
+   "b": "STALL",
+   "tier": 2,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "SEPMIN",
+   "b": "SEPMIN",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PICAPAR",
+   "b": "PICAPAR",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "2PHSCHNG",
+   "b": "2PHSCHNG",
+   "tier": 2,
+   "fa": "Luminary116/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Comanche067/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "NOKILL",
+   "b": "NOKILL",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "SFCONUM",
+   "b": "SFCONUM",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "COARSE",
+   "b": "STALLOOP",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "RODCOMP",
+   "b": "R36A",
+   "tier": 2,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "LEMCONIC",
+   "b": "CSMCONIC",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "V83CALL",
+   "b": "R22",
+   "tier": 2,
+   "fa": "Luminary116/R31.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "ORBCHGO",
+   "b": "VNDSPLY",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "SVDWN1",
+   "b": "SVDWN1",
+   "tier": 2,
+   "fa": "Luminary116/LEM_GEOMETRY.agc",
+   "fb": "Comanche067/CSM_GEOMETRY.agc"
+  },
+  {
+   "a": "R24LEM2",
+   "b": "P51AA",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "HIGATJOB",
+   "b": "DONOUN48",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "SERVICER",
+   "b": "TIGNOW",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "CAGETSTJ",
+   "b": "CAGETSTJ",
+   "tier": 2,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "ATMAG",
+   "b": "RESTEST3",
+   "tier": 2,
+   "fa": "Luminary116/ASCENT_GUIDANCE.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "P42STAGE",
+   "b": "R56A",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "IMUZERR",
+   "b": "GEOIMUTT",
+   "tier": 2,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "BALLANGS",
+   "b": "SR52.1",
+   "tier": 2,
+   "fa": "Luminary116/R60,R62.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "V82REDSP",
+   "b": "V82REDSP",
+   "tier": 2,
+   "fa": "Luminary116/R30.agc",
+   "fb": "Comanche067/R30.agc"
+  },
+  {
+   "a": "COMPTGO",
+   "b": "COMPTGO",
+   "tier": 2,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P30,P37.agc"
+  },
+  {
+   "a": "STARTSUB",
+   "b": "STARTSUB",
+   "tier": 2,
+   "fa": "Luminary116/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "CALCSMSC",
+   "b": "WAITONE",
+   "tier": 2,
+   "fa": "Luminary116/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "SETUPER1",
+   "b": "P23.30",
+   "tier": 2,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_4.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "IMUATTCK",
+   "b": "IMUATTCK",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "PASTIT",
+   "b": "TARGDRVE",
+   "tier": 2,
+   "fa": "Luminary116/AOTMARK.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "R29",
+   "b": "TVCEXEC",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/TVCEXECUTIVE.agc"
+  },
+  {
+   "a": "CKMID2",
+   "b": "CKMID2",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "R24LEM3",
+   "b": "RESCHNG",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "FINDCDUW",
+   "b": "NORMLOP",
+   "tier": 2,
+   "fa": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "COAALIGN",
+   "b": "COAALIGN",
+   "tier": 2,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "AGSVCALC",
+   "b": "PARAM30",
+   "tier": 2,
+   "fa": "Luminary116/AGS_INITIALIZATION.agc",
+   "fb": "Comanche067/P30,P37.agc"
+  },
+  {
+   "a": "MXM3",
+   "b": "MXM3",
+   "tier": 2,
+   "fa": "Luminary116/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Comanche067/ANGLFIND.agc"
+  },
+  {
+   "a": "LRS22.1",
+   "b": "R36TAG2",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "IGNITION",
+   "b": "2D/SDZ",
+   "tier": 2,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "R04",
+   "b": "INITSUB",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "P41IN",
+   "b": "R53C",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "REFMF",
+   "b": "AGIN,MON",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "V82GON1",
+   "b": "V82GON1",
+   "tier": 2,
+   "fa": "Luminary116/R30.agc",
+   "fb": "Comanche067/R30.agc"
+  },
+  {
+   "a": "S40.9",
+   "b": "HUNTEST",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "CDUTRIG",
+   "b": "CDUTRIG",
+   "tier": 2,
+   "fa": "Luminary116/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Comanche067/POWERED_FLIGHT_SUBROUTINES.agc"
+  },
+  {
+   "a": "KILCLOCK",
+   "b": "KILCLOCK",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "GETABVAL",
+   "b": "PIPLOOP",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/SERVICER207.agc"
+  },
+  {
+   "a": "ASCTERM",
+   "b": "P37",
+   "tier": 2,
+   "fa": "Luminary116/ASCENT_GUIDANCE.agc",
+   "fb": "Comanche067/P37,P70.agc"
+  },
+  {
+   "a": "SHORTMP",
+   "b": "SHORTMP",
+   "tier": 2,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "NEWANGL",
+   "b": "P41/DSP",
+   "tier": 2,
+   "fa": "Luminary116/KALCMANU_STEERING.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "UPPSV",
+   "b": "MIDTOAV1",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "CHKSDA",
+   "b": "CHKSDA",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "LRS24.1",
+   "b": "ULAGEOFF",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "V67CALL",
+   "b": "P41CSM",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "ENGINOF2",
+   "b": "TIGAVEG",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "NEWDELHI",
+   "b": "NEWDELHI",
+   "tier": 2,
+   "fa": "Luminary116/KALCMANU_STEERING.agc",
+   "fb": "Comanche067/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "ASTNRET",
+   "b": "R53JOB",
+   "tier": 2,
+   "fa": "Luminary116/THE_LUNAR_LANDING.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "P40AUTO",
+   "b": "P67.1",
+   "tier": 2,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "ZEROING",
+   "b": "ZEROING",
+   "tier": 2,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "PERIAPO1",
+   "b": "PERIAPO1",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "PRIOLARM",
+   "b": "PRIOLARM",
+   "tier": 2,
+   "fa": "Luminary116/ALARM_AND_ABORT.agc",
+   "fb": "Comanche067/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "BLANKET",
+   "b": "BLANKET",
+   "tier": 2,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "ARCTRIG",
+   "b": "ARCTRIG",
+   "tier": 2,
+   "fa": "Luminary116/INFLIGHT_ALIGNMENT_ROUTINES.agc",
+   "fb": "Comanche067/INFLIGHT_ALIGNMENT_ROUTINES.agc"
+  },
+  {
+   "a": "NVSUB1",
+   "b": "NVSUB1",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ARTHINSF",
+   "b": "ARTHINSF",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "M/SLIMIT",
+   "b": "M/SLIMIT",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PASTEVB",
+   "b": "PASTEVB",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSP2DEC",
+   "b": "DSP2DEC",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "-ON",
+   "b": "-ON",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "RND/TST",
+   "b": "RND/TST",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "REQUESTC",
+   "b": "REQUESTC",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "RELDSP2",
+   "b": "RELDSP2",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CAGESUB",
+   "b": "CAGESUB",
+   "tier": 2,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "TRANSPOS",
+   "b": "TRANSPOS",
+   "tier": 2,
+   "fa": "Luminary116/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Comanche067/ANGLFIND.agc"
+  },
+  {
+   "a": "TIG-30A",
+   "b": "R53C1",
+   "tier": 2,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "UPDATOFF",
+   "b": "CSMVEC",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "RATEDISP",
+   "b": "LFTFLGON",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "MINIMP",
+   "b": "SETPRFLG",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "SNUFFOUT",
+   "b": "SETSURF",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "MR.KLEAN",
+   "b": "MR.KLEAN",
+   "tier": 2,
+   "fa": "Luminary116/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "EARTHR",
+   "b": "EARTHR",
+   "tier": 2,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "IMUSLLLG",
+   "b": "IMUSTLLG",
+   "tier": 2,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "ATOPLEM",
+   "b": "ATOPCSM",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "DSQSUB",
+   "b": "DSQSUB",
+   "tier": 2,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "SETROUND",
+   "b": "SETROUND",
+   "tier": 2,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "INCORP2",
+   "b": "INCORP2",
+   "tier": 2,
+   "fa": "Luminary116/MEASUREMENT_INCORPORATION.agc",
+   "fb": "Comanche067/MEASUREMENT_INCORPORATION.agc"
+  },
+  {
+   "a": "S32/33.1",
+   "b": "S32/33.1",
+   "tier": 2,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "AVFLAGA",
+   "b": "AVFLAGP",
+   "tier": 2,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P30,P37.agc"
+  },
+  {
+   "a": "S34/35.1",
+   "b": "S34/35.1",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "GOINT",
+   "b": "GOINT",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "LEMSTORE",
+   "b": "CSMSTORE",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "CSMSTORE",
+   "b": "LEMSTORE",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "MMDSPLAY",
+   "b": "MMDSPLAY",
+   "tier": 2,
+   "fa": "Luminary116/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Comanche067/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "PRSHRTMP",
+   "b": "PRSHRTMP",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TESTOFUF",
+   "b": "TESTOFUF",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPDECWD",
+   "b": "DSPDECWD",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPDC2NR",
+   "b": "DSPDC2NR",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PUTDPCOM",
+   "b": "PUTDPCOM",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "RIGHT5",
+   "b": "RIGHT5",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DP3OUTSF",
+   "b": "DP3OUTSF",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DISPN5X",
+   "b": "P23.06",
+   "tier": 2,
+   "fa": "Luminary116/R31.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "GENTRAN",
+   "b": "GENTRAN",
+   "tier": 2,
+   "fa": "Luminary116/SERVICE_ROUTINES.agc",
+   "fb": "Comanche067/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "TIMETHET",
+   "b": "TIMETHET",
+   "tier": 2,
+   "fa": "Luminary116/CONIC_SUBROUTINES.agc",
+   "fb": "Comanche067/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "GOPERF1",
+   "b": "GOPERF1",
+   "tier": 2,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "GODSPR",
+   "b": "GODSPR",
+   "tier": 2,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "ENDSUMS",
+   "b": "ENDSUMS",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "IMUCOARK",
+   "b": "IMUCOARK",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "OVERFFIX",
+   "b": "OVERFFIX",
+   "tier": 2,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "SETMOON",
+   "b": "CLRMOON",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "MPACSRND",
+   "b": "MPACSRND",
+   "tier": 2,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "RECTIFY",
+   "b": "RECTIFY",
+   "tier": 2,
+   "fa": "Luminary116/ORBITAL_INTEGRATION.agc",
+   "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "MINIRECT",
+   "b": "MINIRECT",
+   "tier": 2,
+   "fa": "Luminary116/ORBITAL_INTEGRATION.agc",
+   "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "INTINT3P",
+   "b": "INTINT3P",
+   "tier": 2,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "SHIFTR1",
+   "b": "SHIFTR1",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "DSPIN1",
+   "b": "DSPIN1",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ENTPAS0",
+   "b": "ENTPAS0",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SEPSEC",
+   "b": "SEPSEC",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CALCGTA",
+   "b": "CALCGTA",
+   "tier": 2,
+   "fa": "Luminary116/INFLIGHT_ALIGNMENT_ROUTINES.agc",
+   "fb": "Comanche067/INFLIGHT_ALIGNMENT_ROUTINES.agc"
+  },
+  {
+   "a": "CDHMVR",
+   "b": "CDHMVR",
+   "tier": 2,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "GETX",
+   "b": "GETX",
+   "tier": 2,
+   "fa": "Luminary116/CONIC_SUBROUTINES.agc",
+   "fb": "Comanche067/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "LAT-LONG",
+   "b": "LAT-LONG",
+   "tier": 2,
+   "fa": "Luminary116/LATITUDE_LONGITUDE_SUBROUTINES.agc",
+   "fb": "Comanche067/LATITUDE_LONGITUDE_SUBROUTINES.agc"
+  },
+  {
+   "a": "AX*SR*T",
+   "b": "AX*SR*T",
+   "tier": 2,
+   "fa": "Luminary116/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Comanche067/POWERED_FLIGHT_SUBROUTINES.agc"
+  },
+  {
+   "a": "S52.2",
+   "b": "S52.2",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "HAVEGUES",
+   "b": "HAVEGUES",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "RP-TO-R",
+   "b": "RP-TO-R",
+   "tier": 2,
+   "fa": "Luminary116/PLANETARY_INERTIAL_ORIENTATION.agc",
+   "fb": "Comanche067/PLANETARY_INERTIAL_ORIENTATION.agc"
+  },
+  {
+   "a": "FAZAB3",
+   "b": "FAZAB3",
+   "tier": 2,
+   "fa": "Luminary116/MEASUREMENT_INCORPORATION.agc",
+   "fb": "Comanche067/MEASUREMENT_INCORPORATION.agc"
+  },
+  {
+   "a": "LONGCYCL",
+   "b": "LONGCYCL",
+   "tier": 2,
+   "fa": "Luminary116/WAITLIST.agc",
+   "fb": "Comanche067/WAITLIST.agc"
+  },
+  {
+   "a": "DSPDCWD1",
+   "b": "DSPDCWD1",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CSI/A",
+   "b": "CSI/A",
+   "tier": 2,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "VBTSTLTS",
+   "b": "VBTSTLTS",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DELAYJOB",
+   "b": "DELAYJOB",
+   "tier": 2,
+   "fa": "Luminary116/SERVICE_ROUTINES.agc",
+   "fb": "Comanche067/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "NVSUB2",
+   "b": "NVSUB2",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TIMESTEP",
+   "b": "TIMESTEP",
+   "tier": 2,
+   "fa": "Luminary116/ORBITAL_INTEGRATION.agc",
+   "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "DECEND",
+   "b": "DECEND",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "LOGSUB",
+   "b": "IMUTEST",
+   "tier": 2,
+   "fa": "Luminary116/ASCENT_GUIDANCE.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "NOGIMLOC",
+   "b": "WCALC",
+   "tier": 2,
+   "fa": "Luminary116/GIMBAL_LOCK_AVOIDANCE.agc",
+   "fb": "Comanche067/GIMBAL_LOCK_AVOIDANCE.agc"
+  },
+  {
+   "a": "V1STO2S",
+   "b": "V1STO2S",
+   "tier": 2,
+   "fa": "Luminary116/RTB_OP_CODES.agc",
+   "fb": "Comanche067/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "RRNB",
+   "b": "SXTNB",
+   "tier": 2,
+   "fa": "Luminary116/LEM_GEOMETRY.agc",
+   "fb": "Comanche067/CSM_GEOMETRY.agc"
+  },
+  {
+   "a": "DELTIME",
+   "b": "DELTIME",
+   "tier": 2,
+   "fa": "Luminary116/CONIC_SUBROUTINES.agc",
+   "fb": "Comanche067/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "LRPOS2K",
+   "b": "SATOUT",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "KEPLERN",
+   "b": "LAMBLOOP",
+   "tier": 2,
+   "fa": "Luminary116/CONIC_SUBROUTINES.agc",
+   "fb": "Comanche067/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "LPS20.1",
+   "b": "STARTENT",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "REDSPTEM",
+   "b": "ATRESET",
+   "tier": 2,
+   "fa": "Luminary116/AGS_INITIALIZATION.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "P76SUB1",
+   "b": "P76SUB1",
+   "tier": 2,
+   "fa": "Luminary116/P76.agc",
+   "fb": "Comanche067/P76.agc"
+  },
+  {
+   "a": "LALOTORV",
+   "b": "TAR/EREF",
+   "tier": 2,
+   "fa": "Luminary116/LATITUDE_LONGITUDE_SUBROUTINES.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "READCDUD",
+   "b": "SETMINDB",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "LRPOS2",
+   "b": "S40.6",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "REDESIG",
+   "b": "P33/P73C",
+   "tier": 2,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "R29DODES",
+   "b": "GETON2",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "R22LEM1",
+   "b": "GOPOOFIX",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "RGVGCALC",
+   "b": "V83CALL",
+   "tier": 2,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/R31.agc"
+  },
+  {
+   "a": "RRLOSDSP",
+   "b": "PREFINAL",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "R51.4",
+   "b": "NEWANGL",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "TIGNOW",
+   "b": "POSTBURN",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "MUNGRAV",
+   "b": "RCSATT",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/RCS-CSM_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "CSMCONIC",
+   "b": "RTENCK2",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/P37,P70.agc"
+  },
+  {
+   "a": "SCALEVEC",
+   "b": "DCONSTD",
+   "tier": 2,
+   "fa": "Luminary116/AGS_INITIALIZATION.agc",
+   "fb": "Comanche067/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "P20LEMB5",
+   "b": "DONOUN47",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "V82STALL",
+   "b": "V82STALL",
+   "tier": 2,
+   "fa": "Luminary116/R30.agc",
+   "fb": "Comanche067/R30.agc"
+  },
+  {
+   "a": "TTFINCR",
+   "b": "SR52E1",
+   "tier": 2,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "P41LM",
+   "b": "P39/P79A",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "DAPIDLER",
+   "b": "REINIT",
+   "tier": 2,
+   "fa": "Luminary116/DAPIDLER_PROGRAM.agc",
+   "fb": "Comanche067/RCS-CSM_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "GETDAT",
+   "b": "RTEVN",
+   "tier": 2,
+   "fa": "Luminary116/AOTMARK.agc",
+   "fb": "Comanche067/P37,P70.agc"
+  },
+  {
+   "a": "NOR29NOW",
+   "b": "STEP3CK",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "R29READ",
+   "b": "REJECT3",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "R22RSTRT",
+   "b": "P370GOF",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P37,P70.agc"
+  },
+  {
+   "a": "ALIGNCOA",
+   "b": "R52D",
+   "tier": 2,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "R36",
+   "b": "ATTDISP",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "NB2CDUSP",
+   "b": "S34/35.5",
+   "tier": 2,
+   "fa": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "BURNBABY",
+   "b": "V97TTASK",
+   "tier": 2,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "LIGHTSET",
+   "b": "LIGHTSET",
+   "tier": 2,
+   "fa": "Luminary116/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "CALCRVG",
+   "b": "DVTOTUP",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/SERVICER207.agc"
+  },
+  {
+   "a": "WLINIT",
+   "b": "R52",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "DLY2",
+   "b": "DLY2",
+   "tier": 2,
+   "fa": "Luminary116/WAITLIST.agc",
+   "fb": "Comanche067/WAITLIST.agc"
+  },
+  {
+   "a": "NCOARSE",
+   "b": "R34LOS",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/R31.agc"
+  },
+  {
+   "a": "SLOAD2",
+   "b": "SLOAD2",
+   "tier": 2,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "R21LEM10",
+   "b": "P66END",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "R22LEM2",
+   "b": "R23CSM",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "SCALCHNG",
+   "b": "V97PTASK",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "TIMECHK",
+   "b": "REDOTVC",
+   "tier": 2,
+   "fa": "Luminary116/KALCMANU_STEERING.agc",
+   "fb": "Comanche067/TVCRESTARTS.agc"
+  },
+  {
+   "a": "REDO6.7",
+   "b": "V79",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "EXBRAK",
+   "b": "RANGERD3",
+   "tier": 2,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "INTEGRV2",
+   "b": "INTEGRV2",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "TIG-0",
+   "b": "TERMP03",
+   "tier": 2,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "P20LEMA",
+   "b": "REDOR22",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "RRZEROK",
+   "b": "P370GOFR",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/P37,P70.agc"
+  },
+  {
+   "a": "G+N,AUTO",
+   "b": "P41/P40",
+   "tier": 2,
+   "fa": "Luminary116/R60,R62.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "NORMLOP",
+   "b": "CM/POSE",
+   "tier": 2,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_4.agc",
+   "fb": "Comanche067/CM_BODY_ATTITUDE.agc"
+  },
+  {
+   "a": "FINIMUDD",
+   "b": "V06N99DS",
+   "tier": 2,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "R23LEM1",
+   "b": "OPTC1",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "SHOWSUM",
+   "b": "DAPDISP1",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "CHANGEVB",
+   "b": "R53",
+   "tier": 2,
+   "fa": "Luminary116/AOTMARK.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "S52.3",
+   "b": "LALOTORV",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/LATITUDE_LONGITUDE_SUBROUTINES.agc"
+  },
+  {
+   "a": "INITCDUW",
+   "b": "INITIALW",
+   "tier": 2,
+   "fa": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "P47BODY",
+   "b": "STEERSAT",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "ALLCOAST",
+   "b": "POOKLEAN",
+   "tier": 2,
+   "fa": "Luminary116/DAP_INTERFACE_SUBROUTINES.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "LRS22.2",
+   "b": "LIGHTON",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "DEGINSF",
+   "b": "DEGINSF2",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CLRADMOD",
+   "b": "CANV37",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "SETPOS",
+   "b": "AVERAGEG",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/SERVICER207.agc"
+  },
+  {
+   "a": "LRPOSCAN",
+   "b": "SWICHOVR",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/TVCINITIALIZE.agc"
+  },
+  {
+   "a": "P20LEMC3",
+   "b": "RANGERD4",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "CALCRGVG",
+   "b": "RESTAIER",
+   "tier": 2,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "ULLGTASK",
+   "b": "ALFLT",
+   "tier": 2,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "MATMOVE",
+   "b": "LLASRD",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "STCLOK2",
+   "b": "TPMODE",
+   "tier": 2,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "ALFLT",
+   "b": "V82GON3",
+   "tier": 2,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_4.agc",
+   "fb": "Comanche067/R30.agc"
+  },
+  {
+   "a": "SETRRECR",
+   "b": "IGNITION",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "REFLASH",
+   "b": "STOPRATE",
+   "tier": 2,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "ENGINOF1",
+   "b": "CLEARMRK",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "QUIKFAZ5",
+   "b": "S22DSPP",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "TERM40",
+   "b": "CNTNUP30",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P30,P37.agc"
+  },
+  {
+   "a": "PROG52",
+   "b": "R52JA",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "S34/35.5",
+   "b": "S34/35.2",
+   "tier": 2,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "ENGINOF3",
+   "b": "P23.65",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "P20LEMC",
+   "b": "RESTEST1",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "PUTDCSF2",
+   "b": "PUTDCSF2",
+   "tier": 2,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "LRHTASK",
+   "b": "REDO5.5",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/SERVICER207.agc"
+  },
+  {
+   "a": "PAXIS",
+   "b": "APSIDES",
+   "tier": 2,
+   "fa": "Luminary116/P-AXIS_RCS_AUTOPILOT.agc",
+   "fb": "Comanche067/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "STOPRATE",
+   "b": "ENGINOFF",
+   "tier": 2,
+   "fa": "Luminary116/DAP_INTERFACE_SUBROUTINES.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "R22LEM42",
+   "b": "GOMARKF",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "AGSEND",
+   "b": "STEP2CK",
+   "tier": 2,
+   "fa": "Luminary116/AGS_INITIALIZATION.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "GOMARKFR",
+   "b": "TERM52",
+   "tier": 2,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "R21SRCH",
+   "b": "REFAZE10",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "ESTIMS",
+   "b": "JETCALL",
+   "tier": 2,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_4.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "RESTORDB",
+   "b": "STROKON",
+   "tier": 2,
+   "fa": "Luminary116/DAP_INTERFACE_SUBROUTINES.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "P66VERTA",
+   "b": "SPSOFF97",
+   "tier": 2,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "INTPRETX",
+   "b": "S22EXEX",
+   "tier": 2,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "PREREAD",
+   "b": "TIGON",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "COPYCYC",
+   "b": "SETGWLST",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "GOPERF4R",
+   "b": "S22GTP",
+   "tier": 2,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "R24LEM",
+   "b": "V62",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "FLESHPOT",
+   "b": "MKRLEES",
+   "tier": 2,
+   "fa": "Luminary116/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "RRANGLES",
+   "b": "V06N9933",
+   "tier": 2,
+   "fa": "Luminary116/LEM_GEOMETRY.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "LAMPTEST",
+   "b": "1SHOTCHK",
+   "tier": 2,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/TVCEXECUTIVE.agc"
+  },
+  {
+   "a": "ABTKLEAN",
+   "b": "P62",
+   "tier": 2,
+   "fa": "Luminary116/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "EXNORM",
+   "b": "P65",
+   "tier": 2,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "RRZEROSB",
+   "b": "DOTVCON",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "NEWPHASE",
+   "b": "S30.1",
+   "tier": 2,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/P30,P37.agc"
+  },
+  {
+   "a": "DESCBITS",
+   "b": "MARKIT",
+   "tier": 2,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "GOPOODOO",
+   "b": "BAILOUT",
+   "tier": 2,
+   "fa": "Luminary116/ALARM_AND_ABORT.agc",
+   "fb": "Comanche067/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "MARKTYPE",
+   "b": "MKVACFND",
+   "tier": 2,
+   "fa": "Luminary116/AOTMARK.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "GOODRAD",
+   "b": "BADEND",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "STIKLOAD",
+   "b": "TVCINIT4",
+   "tier": 2,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/TVCINITIALIZE.agc"
+  },
+  {
+   "a": "TRNSPSPD",
+   "b": "ASET",
+   "tier": 2,
+   "fa": "Luminary116/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "RRSONLY",
+   "b": "MARKDIF",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "LPS20.2",
+   "b": "CALCGRAV",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/SERVICER207.agc"
+  },
+  {
+   "a": "CALCGRAV",
+   "b": "L355",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "LAMBERT",
+   "b": "BRNCHCTR",
+   "tier": 2,
+   "fa": "Luminary116/CONIC_SUBROUTINES.agc",
+   "fb": "Comanche067/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "EXTVBCHK",
+   "b": "VAC5STOR",
+   "tier": 2,
+   "fa": "Luminary116/AOTMARK.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "R-TO-RP",
+   "b": "S61.2",
+   "tier": 2,
+   "fa": "Luminary116/PLANETARY_INERTIAL_ORIENTATION.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "S41.1",
+   "b": "GOPERF1R",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "TIG-30",
+   "b": "RCSDAPON",
+   "tier": 2,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "RRDESSM",
+   "b": "ADVORB",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "R61C+L06",
+   "b": "ALFLT1",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "ZATTEROR",
+   "b": "ZEROEROR",
+   "tier": 2,
+   "fa": "Luminary116/DAP_INTERFACE_SUBROUTINES.agc",
+   "fb": "Comanche067/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "GETDT",
+   "b": "E7SETTER",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "LSORIENT",
+   "b": "LLASRDA",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "PFLITEDB",
+   "b": "FLUSHJET",
+   "tier": 2,
+   "fa": "Luminary116/DAP_INTERFACE_SUBROUTINES.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "P42LM",
+   "b": "V97ETASK",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "RRLIMNB",
+   "b": "CHKSCODE",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "VECPNT1",
+   "b": "S40.1",
+   "tier": 2,
+   "fa": "Luminary116/R60,R62.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "GCOMPZER",
+   "b": "INTRPVP",
+   "tier": 2,
+   "fa": "Luminary116/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "ENDMANU1",
+   "b": "DECRM61",
+   "tier": 2,
+   "fa": "Luminary116/R60,R62.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "PTOALEM",
+   "b": "SVDWN2",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/CSM_GEOMETRY.agc"
+  },
+  {
+   "a": "MKRELEAS",
+   "b": "BODYRATE",
+   "tier": 2,
+   "fa": "Luminary116/AOTMARK.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "POOKLEAN",
+   "b": "V37KLEAN",
+   "tier": 2,
+   "fa": "Luminary116/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "TRG*SMNB",
+   "b": "NOPOLY",
+   "tier": 2,
+   "fa": "Luminary116/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "RROUT",
+   "b": "P23.15",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "POSTST",
+   "b": "STARTSB2",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "ARCTRGSP",
+   "b": "S61.1A",
+   "tier": 2,
+   "fa": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "AOTMARK",
+   "b": "R57",
+   "tier": 2,
+   "fa": "Luminary116/AOTMARK.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "P20LEMB",
+   "b": "CALCN83",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "TORQUE",
+   "b": "R51.4",
+   "tier": 2,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "LRVEL",
+   "b": "FBIASSUB",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/IMU_COMPENSATION_PACKAGE.agc"
+  },
+  {
+   "a": "R24END",
+   "b": "STEERULL",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "REMODE",
+   "b": "SETINTG",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "ENGINOFF",
+   "b": "GOPERF4R",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "SETPOS1",
+   "b": "ISWCALL",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "BEGDES",
+   "b": "TVCZAP",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "R22LEM45",
+   "b": "DAPDISP",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "BIBIBIAS",
+   "b": "P67.2",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "1STO2S",
+   "b": "CHECKMM",
+   "tier": 2,
+   "fa": "Luminary116/RTB_OP_CODES.agc",
+   "fb": "Comanche067/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "MIDTOAV2",
+   "b": "S17.1",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/TPI_SEARCH.agc"
+  },
+  {
+   "a": "CD*TR*G",
+   "b": "S22.981X",
+   "tier": 2,
+   "fa": "Luminary116/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "GOMARK3R",
+   "b": "END45",
+   "tier": 2,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/P30,P37.agc"
+  },
+  {
+   "a": "CHECKMM",
+   "b": "R23.7",
+   "tier": 2,
+   "fa": "Luminary116/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "THROTTLE",
+   "b": "CKMODCAD",
+   "tier": 2,
+   "fa": "Luminary116/THROTTLE_CONTROL_ROUTINES.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "YCOMP",
+   "b": "1STO2S",
+   "tier": 2,
+   "fa": "Luminary116/ASCENT_GUIDANCE.agc",
+   "fb": "Comanche067/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "INTWAKE0",
+   "b": "S22N7071",
+   "tier": 2,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "R22LEM46",
+   "b": "R23CSM1",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "GNUTFAZ5",
+   "b": "DYNDISP",
+   "tier": 2,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "R21LEM",
+   "b": "MKRELEAS",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "R23LEM3",
+   "b": "ENDEXIT",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "NOULLAGE",
+   "b": "NEEDLES",
+   "tier": 2,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/RCS-CSM_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "R21LEM13",
+   "b": "P40SNEWM",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "LOCSAM",
+   "b": "GODSPRET",
+   "tier": 2,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "R61LEM",
+   "b": "S40.2,3",
+   "tier": 2,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "ENGOFTSK",
+   "b": "CALCN85",
+   "tier": 2,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "REDESMON",
+   "b": "NOQBRSM",
+   "tier": 2,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/WAITLIST.agc"
+  },
+  {
+   "a": "DSPSIGN",
+   "b": "DSPSIGN",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CSI/B2",
+   "b": "CSI/B23",
+   "tier": 3,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "RECTOUT",
+   "b": "RECTOUT",
+   "tier": 3,
+   "fa": "Luminary116/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "IMUCAGE",
+   "b": "IMUCAGE",
+   "tier": 3,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "SETCOARS",
+   "b": "SETCOARS",
+   "tier": 3,
+   "fa": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "SETEBANK",
+   "b": "SETEBANK",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "EXDSPRET",
+   "b": "EXDSPRET",
+   "tier": 3,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "VBZERO",
+   "b": "VBZERO",
+   "tier": 3,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "VBCOARK",
+   "b": "VBCOARK",
+   "tier": 3,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "S32/33.X",
+   "b": "S32/33.X",
+   "tier": 3,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "11DSPIN",
+   "b": "11DSPIN",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TRG*NBSM",
+   "b": "TRG*NBSM",
+   "tier": 3,
+   "fa": "Luminary116/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Comanche067/POWERED_FLIGHT_SUBROUTINES.agc"
+  },
+  {
+   "a": "AXISGEN",
+   "b": "AXISGEN",
+   "tier": 3,
+   "fa": "Luminary116/INFLIGHT_ALIGNMENT_ROUTINES.agc",
+   "fb": "Comanche067/INFLIGHT_ALIGNMENT_ROUTINES.agc"
+  },
+  {
+   "a": "SIGNFIX",
+   "b": "SIGNFIX",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ORIGCHNG",
+   "b": "ORIGCHNG",
+   "tier": 3,
+   "fa": "Luminary116/ORBITAL_INTEGRATION.agc",
+   "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "S30.1",
+   "b": "JUNCTN2",
+   "tier": 3,
+   "fa": "Luminary116/P30,P37.agc",
+   "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "DPINSF",
+   "b": "DPINSF",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "BINROUND",
+   "b": "BINROUND",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ARCTAN",
+   "b": "SETRE",
+   "tier": 3,
+   "fa": "Luminary116/LATITUDE_LONGITUDE_SUBROUTINES.agc",
+   "fb": "Comanche067/LATITUDE_LONGITUDE_SUBROUTINES.agc"
+  },
+  {
+   "a": "V82PERF",
+   "b": "V85PERF",
+   "tier": 3,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "VECSHIFT",
+   "b": "VECSHIFT",
+   "tier": 3,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "DSPB",
+   "b": "DSPB",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPC",
+   "b": "DSPC",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ARTOUTSF",
+   "b": "ARTOUTSF",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DRIFTSUB",
+   "b": "DRIFTSUB",
+   "tier": 3,
+   "fa": "Luminary116/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Comanche067/IMU_COMPENSATION_PACKAGE.agc"
+  },
+  {
+   "a": "ERTHRVSE",
+   "b": "ERTHRVSE",
+   "tier": 3,
+   "fa": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "USPRCADR",
+   "b": "USPRCADR",
+   "tier": 3,
+   "fa": "Luminary116/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "SETGAMMA",
+   "b": "SETGAMMA",
+   "tier": 3,
+   "fa": "Luminary116/LATITUDE_LONGITUDE_SUBROUTINES.agc",
+   "fb": "Comanche067/LATITUDE_LONGITUDE_SUBROUTINES.agc"
+  },
+  {
+   "a": "TPLEFTN",
+   "b": "TPLEFTN",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TFFRP/RA",
+   "b": "TFFRP/RA",
+   "tier": 3,
+   "fa": "Luminary116/TIME_OF_FREE_FALL.agc",
+   "fb": "Comanche067/TIME_OF_FREE_FALL.agc"
+  },
+  {
+   "a": "STSHOSUM",
+   "b": "STSHOSUM",
+   "tier": 3,
+   "fa": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "REFLASHR",
+   "b": "REFLASH",
+   "tier": 3,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "PRIODSPR",
+   "b": "PRIODSPR",
+   "tier": 3,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "GOPERF4",
+   "b": "GOPERF4",
+   "tier": 3,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "DNEDUMP",
+   "b": "DNEDUMP",
+   "tier": 3,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "MATRIX",
+   "b": "MATRIX",
+   "tier": 3,
+   "fa": "Luminary116/ORBITAL_INTEGRATION.agc",
+   "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "P35",
+   "b": "P35",
+   "tier": 3,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "DSPRND",
+   "b": "DSPRND",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "AROUT1SF",
+   "b": "AROUT1SF",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CONUMNOR",
+   "b": "CONUMNOR",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DPINSF2",
+   "b": "DPINSF4",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DPINSF4",
+   "b": "DPINSF2",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SCALELO",
+   "b": "ARTIN1SF",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "LIMITCOM",
+   "b": "LIMITCOM",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "+LIMIT",
+   "b": "+LIMIT",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "GTSFIN",
+   "b": "GTSFIN",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_NOUN_TABLES.agc",
+   "fb": "Comanche067/PINBALL_NOUN_TABLES.agc"
+  },
+  {
+   "a": "EARTHMX",
+   "b": "EARTHMX",
+   "tier": 3,
+   "fa": "Luminary116/PLANETARY_INERTIAL_ORIENTATION.agc",
+   "fb": "Comanche067/PLANETARY_INERTIAL_ORIENTATION.agc"
+  },
+  {
+   "a": "EARTHL",
+   "b": "EARTHL",
+   "tier": 3,
+   "fa": "Luminary116/PLANETARY_INERTIAL_ORIENTATION.agc",
+   "fb": "Comanche067/PLANETARY_INERTIAL_ORIENTATION.agc"
+  },
+  {
+   "a": "MAXCHK",
+   "b": "MAXCHK",
+   "tier": 3,
+   "fa": "Luminary116/R30.agc",
+   "fb": "Comanche067/R30.agc"
+  },
+  {
+   "a": "TLIM",
+   "b": "TLIM",
+   "tier": 3,
+   "fa": "Luminary116/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "CALCTPER",
+   "b": "CALCTPER",
+   "tier": 3,
+   "fa": "Luminary116/TIME_OF_FREE_FALL.agc",
+   "fb": "Comanche067/TIME_OF_FREE_FALL.agc"
+  },
+  {
+   "a": "TIMERAD",
+   "b": "TIMERAD",
+   "tier": 3,
+   "fa": "Luminary116/CONIC_SUBROUTINES.agc",
+   "fb": "Comanche067/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "ROTATE",
+   "b": "ROTATE",
+   "tier": 3,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "INTINT2C",
+   "b": "INTINT2C",
+   "tier": 3,
+   "fa": "Luminary116/P32-P35,_P72-P75.agc",
+   "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "P3XORP7X",
+   "b": "P3XORP7X",
+   "tier": 3,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "S34/35.3",
+   "b": "S34/35.3",
+   "tier": 3,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "+DECSGN",
+   "b": "+DECSGN",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "VBRQWAIT",
+   "b": "VBRQWAIT",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "NEWSTATE",
+   "b": "NEWSTATE",
+   "tier": 3,
+   "fa": "Luminary116/CONIC_SUBROUTINES.agc",
+   "fb": "Comanche067/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "TFFCONMU",
+   "b": "TFFCONMU",
+   "tier": 3,
+   "fa": "Luminary116/TIME_OF_FREE_FALL.agc",
+   "fb": "Comanche067/TIME_OF_FREE_FALL.agc"
+  },
+  {
+   "a": "KEPPREP",
+   "b": "KEPPREP",
+   "tier": 3,
+   "fa": "Luminary116/ORBITAL_INTEGRATION.agc",
+   "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "WAIT2",
+   "b": "WAIT2",
+   "tier": 3,
+   "fa": "Luminary116/WAITLIST.agc",
+   "fb": "Comanche067/WAITLIST.agc"
+  },
+  {
+   "a": "PARAM",
+   "b": "PARAM",
+   "tier": 3,
+   "fa": "Luminary116/CONIC_SUBROUTINES.agc",
+   "fb": "Comanche067/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "MOONMX",
+   "b": "VRCALC",
+   "tier": 3,
+   "fa": "Luminary116/PLANETARY_INERTIAL_ORIENTATION.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "MFREF",
+   "b": "P52LS",
+   "tier": 3,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "GOMARKF",
+   "b": "TAKEON",
+   "tier": 3,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "SGNCOM",
+   "b": "SGNCOM",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DEGCOM",
+   "b": "DEGCOM",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CALCPERR",
+   "b": "S40.14",
+   "tier": 3,
+   "fa": "Luminary116/P-AXIS_RCS_AUTOPILOT.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "OCCULT",
+   "b": "OCCULT",
+   "tier": 3,
+   "fa": "Luminary116/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "R23LEM11",
+   "b": "MANUSTOP",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "NBDONLY",
+   "b": "TVCINIT1",
+   "tier": 3,
+   "fa": "Luminary116/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Comanche067/TVCINITIALIZE.agc"
+  },
+  {
+   "a": "ASCENT",
+   "b": "POSN17C",
+   "tier": 3,
+   "fa": "Luminary116/ASCENT_GUIDANCE.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "CDUTRIGS",
+   "b": "CDUTRIGS",
+   "tier": 3,
+   "fa": "Luminary116/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Comanche067/POWERED_FLIGHT_SUBROUTINES.agc"
+  },
+  {
+   "a": "SETRE",
+   "b": "R-TO-RP",
+   "tier": 3,
+   "fa": "Luminary116/LATITUDE_LONGITUDE_SUBROUTINES.agc",
+   "fb": "Comanche067/PLANETARY_INERTIAL_ORIENTATION.agc"
+  },
+  {
+   "a": "GUIDINIT",
+   "b": "MOONMX",
+   "tier": 3,
+   "fa": "Luminary116/P12.agc",
+   "fb": "Comanche067/PLANETARY_INERTIAL_ORIENTATION.agc"
+  },
+  {
+   "a": "GODSP",
+   "b": "P37GFRB1",
+   "tier": 3,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/P37,P70.agc"
+  },
+  {
+   "a": "OANB",
+   "b": "RTEDISP",
+   "tier": 3,
+   "fa": "Luminary116/AOTMARK.agc",
+   "fb": "Comanche067/P37,P70.agc"
+  },
+  {
+   "a": "GET+MGA",
+   "b": "GET+MGA",
+   "tier": 3,
+   "fa": "Luminary116/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "INTGRCAL",
+   "b": "S2231X13",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "GETULC",
+   "b": "S22F2410",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "BACKHAND",
+   "b": "VARGAINS",
+   "tier": 3,
+   "fa": "Luminary116/Q,R-AXES_RCS_AUTOPILOT.agc",
+   "fb": "Comanche067/TVCEXECUTIVE.agc"
+  },
+  {
+   "a": "PROG20",
+   "b": "DSPLY81",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "GOMARK4",
+   "b": "SETMAXDB",
+   "tier": 3,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "QUICTRIG",
+   "b": "REDORCS",
+   "tier": 3,
+   "fa": "Luminary116/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Comanche067/RCS-CSM_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "ITERATOR",
+   "b": "CMNTOVFL",
+   "tier": 3,
+   "fa": "Luminary116/CONIC_SUBROUTINES.agc",
+   "fb": "Comanche067/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "GNURVST",
+   "b": "SMALLMP",
+   "tier": 3,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/MYSUBS.agc"
+  },
+  {
+   "a": "RADARANG",
+   "b": "S22CALRC",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "WMATRXNG",
+   "b": "V86PERF",
+   "tier": 3,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "?GUIDSUB",
+   "b": "REGODSP",
+   "tier": 3,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "1TO2SUB",
+   "b": "1TO2SUB",
+   "tier": 3,
+   "fa": "Luminary116/RTB_OP_CODES.agc",
+   "fb": "Comanche067/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "MAINLINE",
+   "b": "INVC100",
+   "tier": 3,
+   "fa": "Luminary116/ASCENT_GUIDANCE.agc",
+   "fb": "Comanche067/P37,P70.agc"
+  },
+  {
+   "a": "CHEKBITS",
+   "b": "S41.2",
+   "tier": 3,
+   "fa": "Luminary116/DAPIDLER_PROGRAM.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "PURGENCY",
+   "b": "CM/FDAIR",
+   "tier": 3,
+   "fa": "Luminary116/P-AXIS_RCS_AUTOPILOT.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "R23LEM",
+   "b": "SATSTKON",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "ATTCK2",
+   "b": "CKLFTBTS",
+   "tier": 3,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "RRNBMPAC",
+   "b": "GONEGLAD",
+   "tier": 3,
+   "fa": "Luminary116/LEM_GEOMETRY.agc",
+   "fb": "Comanche067/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "S40.1",
+   "b": "R34ANG",
+   "tier": 3,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/R31.agc"
+  },
+  {
+   "a": "IRIGX",
+   "b": "GCOMPSUB",
+   "tier": 3,
+   "fa": "Luminary116/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Comanche067/IMU_COMPENSATION_PACKAGE.agc"
+  },
+  {
+   "a": "SETTRKF",
+   "b": "NEWPHASE",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/RESTART_TABLES.agc"
+  },
+  {
+   "a": "DIFEQ0",
+   "b": "DIFEQ0",
+   "tier": 3,
+   "fa": "Luminary116/ORBITAL_INTEGRATION.agc",
+   "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "TGOCOMP",
+   "b": "CRS61.1",
+   "tier": 3,
+   "fa": "Luminary116/P70-P71.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "DPMODE",
+   "b": "DELSTOR",
+   "tier": 3,
+   "fa": "Luminary116/RTB_OP_CODES.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "LSPOS",
+   "b": "CHKSWTCH",
+   "tier": 3,
+   "fa": "Luminary116/LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc",
+   "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "ABORT2",
+   "b": "NEGOPT",
+   "tier": 3,
+   "fa": "Luminary116/ALARM_AND_ABORT.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "RDRUSECK",
+   "b": "NEEDLER",
+   "tier": 3,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/RCS-CSM_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "2ROUND",
+   "b": "OPTDEGIN",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TTF/8CL",
+   "b": "LOMAT",
+   "tier": 3,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "LGCUPDTE",
+   "b": "GETUM",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "RESAMPLE",
+   "b": "ENDMARKS",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "ONULLAGE",
+   "b": "STOREDTA",
+   "tier": 3,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "RRLIMCHK",
+   "b": "CORSETUP",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/TVCEXECUTIVE.agc"
+  },
+  {
+   "a": "SPSIN",
+   "b": "GETON1",
+   "tier": 3,
+   "fa": "Luminary116/SINGLE_PRECISION_SUBROUTINES.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "R61C+L04",
+   "b": "LOADSTDT",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "GEOM",
+   "b": "STORBNDS",
+   "tier": 3,
+   "fa": "Luminary116/CONIC_SUBROUTINES.agc",
+   "fb": "Comanche067/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "MANUSTOP",
+   "b": "P40CNV85",
+   "tier": 3,
+   "fa": "Luminary116/KALCMANU_STEERING.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "R77",
+   "b": "SETVHFLG",
+   "tier": 3,
+   "fa": "Luminary116/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "QERRCALC",
+   "b": "AHFNOROT",
+   "tier": 3,
+   "fa": "Luminary116/Q,R-AXES_RCS_AUTOPILOT.agc",
+   "fb": "Comanche067/AUTOMATIC_MANEUVERS.agc"
+  },
+  {
+   "a": "LIMITSUB",
+   "b": "SLEEPIE",
+   "tier": 3,
+   "fa": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "ROOTPSRS",
+   "b": "LOG",
+   "tier": 3,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/CSM_GEOMETRY.agc"
+  },
+  {
+   "a": "INITREAD",
+   "b": "SATSTICK",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "FASTCHNG",
+   "b": "ANNNNNN",
+   "tier": 3,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "ARTIN1SF",
+   "b": "DEGINSF",
+   "tier": 3,
+   "fa": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "R21LEM5",
+   "b": "P66",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P61-P67.agc"
+  },
+  {
+   "a": "DVBYCOSM",
+   "b": "S34/35.4",
+   "tier": 3,
+   "fa": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "TDISPSET",
+   "b": "ROTA",
+   "tier": 3,
+   "fa": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "TIMEGMBL",
+   "b": "REDOSAT",
+   "tier": 3,
+   "fa": "Luminary116/TRIM_GIMBAL_CONTROL_SYSTEM.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
+   "a": "PURRS4",
+   "b": "9DWTO6DW",
+   "tier": 3,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "DVOVSUB",
+   "b": "LMTOCM",
+   "tier": 3,
+   "fa": "Luminary116/AOSTASK_AND_AOSJOB.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "SERVIDLE",
+   "b": "MARKOK",
+   "tier": 3,
+   "fa": "Luminary116/SERVICER.agc",
+   "fb": "Comanche067/SXTMARK.agc"
+  },
+  {
+   "a": "PHSCHNGA",
+   "b": "S22FLGS",
+   "tier": 3,
+   "fa": "Luminary116/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "GODSPRET",
+   "b": "MATMOVE",
+   "tier": 3,
+   "fa": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "P20LEMB1",
+   "b": "S41.1",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "S40.2,3",
+   "b": "R52E",
+   "tier": 3,
+   "fa": "Luminary116/P40-P47.agc",
+   "fb": "Comanche067/P51-P53.agc"
+  },
+  {
+   "a": "SHORTMP2",
+   "b": "DPADD",
+   "tier": 3,
+   "fa": "Luminary116/INTERPRETER.agc",
+   "fb": "Comanche067/MYSUBS.agc"
+  },
+  {
+   "a": "LUNSFCHK",
+   "b": "MASSPROP",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/TVCMASSPROP.agc"
+  },
+  {
+   "a": "R65LEM",
+   "b": "GETTF",
+   "tier": 3,
+   "fa": "Luminary116/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "1STOTWOS",
+   "b": "PERIAPO",
+   "tier": 3,
+   "fa": "Luminary116/P-AXIS_RCS_AUTOPILOT.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "CDU*NBSM",
+   "b": "CMPOS",
+   "tier": 3,
+   "fa": "Luminary116/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Comanche067/P20-P25.agc"
+  },
+  {
+   "a": "KILLTASK",
+   "b": "STARTEN1",
+   "tier": 3,
+   "fa": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Comanche067/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "1/ACCSET",
+   "b": "ZEROJET",
+   "tier": 3,
+   "fa": "Luminary116/AOSTASK_AND_AOSJOB.agc",
+   "fb": "Comanche067/RCS-CSM_DIGITAL_AUTOPILOT.agc"
+  }
+ ]
+}

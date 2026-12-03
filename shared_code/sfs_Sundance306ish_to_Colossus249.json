@@ -1,0 +1,8032 @@
+{
+ "summary": {
+  "a": "Sundance306ish",
+  "b": "Colossus249",
+  "n_a": 1271,
+  "n_b": 1380,
+  "matched": 1145,
+  "coverage": 0.9008654602675059,
+  "seeds": 139,
+  "keyed": 810,
+  "right_by_name": 686,
+  "shared_names_total": 948,
+  "secs": 30.5
+ },
+ "pairs": [
+  {
+   "a": "SETUPDSP",
+   "b": "SETUPDSP",
+   "tier": 0,
+   "fa": "Sundance306ish/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Colossus249/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "SYNCT4",
+   "b": "SYNCT4",
+   "tier": 0,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "CCALL",
+   "b": "CCALL",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "TESTBIT",
+   "b": "TESTBIT",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "VBRQEXEC",
+   "b": "VBRQEXEC",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPDCGET",
+   "b": "DSPDCGET",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DNDUMP1",
+   "b": "DNDUMP1",
+   "tier": 0,
+   "fa": "Sundance306ish/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Colossus249/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "CHANG2",
+   "b": "CHANG2",
+   "tier": 0,
+   "fa": "Sundance306ish/EXECUTIVE.agc",
+   "fb": "Colossus249/EXECUTIVE.agc"
+  },
+  {
+   "a": "DODLOAD*",
+   "b": "DODLOAD*",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "GOTOPOOH",
+   "b": "GOTOPOOH",
+   "tier": 0,
+   "fa": "Sundance306ish/FRESH_START_AND_RESTART.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "T4RUPT",
+   "b": "T4RUPT",
+   "tier": 0,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "LONGCYCL",
+   "b": "LONGCYCL",
+   "tier": 0,
+   "fa": "Sundance306ish/WAITLIST.agc",
+   "fb": "Colossus249/WAITLIST.agc"
+  },
+  {
+   "a": "PHASCHNG",
+   "b": "PHASCHNG",
+   "tier": 0,
+   "fa": "Sundance306ish/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Colossus249/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "TPAGREE",
+   "b": "TPAGREE",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "DSPCOM3",
+   "b": "DSPCOM3",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TASKOVER",
+   "b": "TASKOVER",
+   "tier": 0,
+   "fa": "Sundance306ish/WAITLIST.agc",
+   "fb": "Colossus249/WAITLIST.agc"
+  },
+  {
+   "a": "FETCH2WD",
+   "b": "FETCH2WD",
+   "tier": 0,
+   "fa": "Sundance306ish/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Colossus249/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "DOWNENT2",
+   "b": "DOWNENT2",
+   "tier": 0,
+   "fa": "Sundance306ish/SERVICE_ROUTINES.agc",
+   "fb": "Colossus249/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "TMFAIL2",
+   "b": "TMFAIL2",
+   "tier": 0,
+   "fa": "Sundance306ish/KEYRUPT,_UPRUPT.agc",
+   "fb": "Colossus249/KEYRUPT,_UPRUPT.agc"
+  },
+  {
+   "a": "DNDUMP",
+   "b": "DNDUMP",
+   "tier": 0,
+   "fa": "Sundance306ish/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Colossus249/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "NVSUBSY1",
+   "b": "NVSUBSY1",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "P34/P74A",
+   "b": "P34/P74A",
+   "tier": 0,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "PHSCHNG2",
+   "b": "PHSCHNG2",
+   "tier": 0,
+   "fa": "Sundance306ish/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Colossus249/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "ERCOM",
+   "b": "ERCOM",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPCOM2",
+   "b": "DSPCOM2",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "NOUNTEST",
+   "b": "NOUNTEST",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ERPLUS",
+   "b": "ERPLUS",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SAVELOCS",
+   "b": "SAVELOCS",
+   "tier": 0,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "DELAYJOB",
+   "b": "DELAYJOB",
+   "tier": 0,
+   "fa": "Sundance306ish/SERVICE_ROUTINES.agc",
+   "fb": "Colossus249/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "FINDVAC2",
+   "b": "FINDVAC2",
+   "tier": 0,
+   "fa": "Sundance306ish/EXECUTIVE.agc",
+   "fb": "Colossus249/EXECUTIVE.agc"
+  },
+  {
+   "a": "ENDIDLE",
+   "b": "ENDIDLE",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DOWNFLAG",
+   "b": "DOWNFLAG",
+   "tier": 0,
+   "fa": "Sundance306ish/SERVICE_ROUTINES.agc",
+   "fb": "Colossus249/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "SETXTACT",
+   "b": "SETXTACT",
+   "tier": 0,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "UPRUPT",
+   "b": "UPRUPT",
+   "tier": 0,
+   "fa": "Sundance306ish/KEYRUPT,_UPRUPT.agc",
+   "fb": "Colossus249/KEYRUPT,_UPRUPT.agc"
+  },
+  {
+   "a": "E/BKCALL",
+   "b": "E/BKCALL",
+   "tier": 0,
+   "fa": "Sundance306ish/SYSTEM_TEST_STANDARD_LEAD_INS.agc",
+   "fb": "Colossus249/SYSTEM_TEST_STANDARD_LEAD_INS.agc"
+  },
+  {
+   "a": "POSTJUMP",
+   "b": "POSTJUMP",
+   "tier": 0,
+   "fa": "Sundance306ish/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Colossus249/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "CHARIN2",
+   "b": "CHARIN2",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DIFEQ+0",
+   "b": "DIFEQ+0",
+   "tier": 0,
+   "fa": "Sundance306ish/ORBITAL_INTEGRATION.agc",
+   "fb": "Colossus249/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "SLEFT5",
+   "b": "SLEFT5",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DIFEQCOM",
+   "b": "DIFEQCOM",
+   "tier": 0,
+   "fa": "Sundance306ish/ORBITAL_INTEGRATION.agc",
+   "fb": "Colossus249/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "ENDOFJOB",
+   "b": "ENDOFJOB",
+   "tier": 0,
+   "fa": "Sundance306ish/EXECUTIVE.agc",
+   "fb": "Colossus249/EXECUTIVE.agc"
+  },
+  {
+   "a": "DNPHASE2",
+   "b": "DNPHASE2",
+   "tier": 0,
+   "fa": "Sundance306ish/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Colossus249/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "CDUINC",
+   "b": "CDUINC",
+   "tier": 0,
+   "fa": "Sundance306ish/RTB_OP_CODES.agc",
+   "fb": "Colossus249/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "COARS1",
+   "b": "COARS1",
+   "tier": 0,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "T3RUPT",
+   "b": "T3RUPT",
+   "tier": 0,
+   "fa": "Sundance306ish/WAITLIST.agc",
+   "fb": "Colossus249/WAITLIST.agc"
+  },
+  {
+   "a": "LINUSCHR",
+   "b": "LINUSCHR",
+   "tier": 0,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "WOZERO",
+   "b": "WOZERO",
+   "tier": 0,
+   "fa": "Sundance306ish/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Colossus249/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "DSPOUTSB",
+   "b": "DSPOUTSB",
+   "tier": 0,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "EJ1",
+   "b": "EJ1",
+   "tier": 0,
+   "fa": "Sundance306ish/EXECUTIVE.agc",
+   "fb": "Colossus249/EXECUTIVE.agc"
+  },
+  {
+   "a": "DPTEST",
+   "b": "DPTEST",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MAXTEST",
+   "b": "MAXTEST",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "ADRSCHK",
+   "b": "ADRSCHK",
+   "tier": 0,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "RECAL1",
+   "b": "RECAL1",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CON2",
+   "b": "CON2",
+   "tier": 0,
+   "fa": "Sundance306ish/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Colossus249/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "ERASLOOP",
+   "b": "ERASLOOP",
+   "tier": 0,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "COPYPACS",
+   "b": "COPYPACS",
+   "tier": 0,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "WTLST2",
+   "b": "WTLST2",
+   "tier": 0,
+   "fa": "Sundance306ish/WAITLIST.agc",
+   "fb": "Colossus249/WAITLIST.agc"
+  },
+  {
+   "a": "WAIT2",
+   "b": "WAIT2",
+   "tier": 0,
+   "fa": "Sundance306ish/WAITLIST.agc",
+   "fb": "Colossus249/WAITLIST.agc"
+  },
+  {
+   "a": "MORNUM",
+   "b": "MORNUM",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ERROR",
+   "b": "ERROR",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "COMPOS",
+   "b": "COMPOS",
+   "tier": 0,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "XSTORE",
+   "b": "XSTORE",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "T5RUPT",
+   "b": "T5RUPT",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERRUPT_LEAD_INS.agc",
+   "fb": "Colossus249/INTERRUPT_LEAD_INS.agc"
+  },
+  {
+   "a": "VBFANDIR",
+   "b": "VBFANDIR",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DANZIG",
+   "b": "DANZIG",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "TAD",
+   "b": "TAD",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "DPINCOM",
+   "b": "DPINCOM",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SIGNMPAC",
+   "b": "SIGNMPAC",
+   "tier": 0,
+   "fa": "Sundance306ish/RTB_OP_CODES.agc",
+   "fb": "Colossus249/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "FINETIME",
+   "b": "FINETIME",
+   "tier": 0,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "TSTAB",
+   "b": "TSTAB",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "V/SC",
+   "b": "V/SC",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "LEFTNCOM",
+   "b": "LEFTNCOM",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "2BLANK",
+   "b": "2BLANK",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "BLANKSUB",
+   "b": "BLANKSUB",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SCALPREP",
+   "b": "SCALPREP",
+   "tier": 0,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "UPOUT",
+   "b": "UPOUT",
+   "tier": 0,
+   "fa": "Sundance306ish/UPDATE_PROGRAM.agc",
+   "fb": "Colossus249/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "BRANCH",
+   "b": "BRANCH",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "TAGSUB",
+   "b": "TAGSUB",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "FLASHOFF",
+   "b": "FLASHOFF",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PIPFREE",
+   "b": "PIPFREE",
+   "tier": 0,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "RECALTST",
+   "b": "RECALTST",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "NEWANGLE",
+   "b": "NEWANGLE",
+   "tier": 0,
+   "fa": "Sundance306ish/PLANETARY_INERTIAL_ORIENTATION.agc",
+   "fb": "Colossus249/PLANETARY_INERTIAL_ORIENTATION.agc"
+  },
+  {
+   "a": "GWAKE",
+   "b": "GWAKE",
+   "tier": 0,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "PASTEVB",
+   "b": "PASTEVB",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "VBRELDSP",
+   "b": "VBRELDSP",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MONITOR",
+   "b": "MONITOR",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "READLO1",
+   "b": "READLO1",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "15ADRERS",
+   "b": "15ADRERS",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "CGOTO",
+   "b": "CGOTO",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "VAD",
+   "b": "VAD",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "GTSFOUT",
+   "b": "GTSFOUT",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_NOUN_TABLES.agc",
+   "fb": "Colossus249/PINBALL_NOUN_TABLES.agc"
+  },
+  {
+   "a": "FINDVAC",
+   "b": "FINDVAC",
+   "tier": 0,
+   "fa": "Sundance306ish/EXECUTIVE.agc",
+   "fb": "Colossus249/EXECUTIVE.agc"
+  },
+  {
+   "a": "DSPOUT",
+   "b": "DSPOUT",
+   "tier": 0,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "RECAL2",
+   "b": "RECAL2",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "GETPART2",
+   "b": "GETPART2",
+   "tier": 0,
+   "fa": "Sundance306ish/RESTARTS_ROUTINE.agc",
+   "fb": "Colossus249/RESTARTS_ROUTINE.agc"
+  },
+  {
+   "a": "NVMONOPT",
+   "b": "NVMONOPT",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "GETCOMP",
+   "b": "GETCOMP",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TESTXACT",
+   "b": "TESTXACT",
+   "tier": 0,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "<INTERRUPT_LEAD_INS>",
+   "b": "<INTERRUPT_LEAD_INS>",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERRUPT_LEAD_INS.agc",
+   "fb": "Colossus249/INTERRUPT_LEAD_INS.agc"
+  },
+  {
+   "a": "OVERFLOW",
+   "b": "OVERFLOW",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "STALL",
+   "b": "STALL",
+   "tier": 0,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "STORE",
+   "b": "STORE",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "ADVAN",
+   "b": "ADVAN",
+   "tier": 0,
+   "fa": "Sundance306ish/EXECUTIVE.agc",
+   "fb": "Colossus249/EXECUTIVE.agc"
+  },
+  {
+   "a": "RTRNCADR",
+   "b": "RTRNCADR",
+   "tier": 0,
+   "fa": "Sundance306ish/RESTARTS_ROUTINE.agc",
+   "fb": "Colossus249/RESTARTS_ROUTINE.agc"
+  },
+  {
+   "a": "SOPTIONS",
+   "b": "SOPTIONS",
+   "tier": 0,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "WITCHONE",
+   "b": "WITCHONE",
+   "tier": 0,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "COARS2",
+   "b": "COARS2",
+   "tier": 0,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "SGNTST1",
+   "b": "SGNTST1",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "BOTHSGN",
+   "b": "BOTHSGN",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "NEXTCDU",
+   "b": "NEXTCDU",
+   "tier": 0,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "DOT",
+   "b": "DOT",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "XCHSLEEP",
+   "b": "XCHSLEEP",
+   "tier": 0,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "SOPTION1",
+   "b": "SOPTION1",
+   "tier": 0,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "RESTARTS",
+   "b": "RESTARTS",
+   "tier": 0,
+   "fa": "Sundance306ish/RESTARTS_ROUTINE.agc",
+   "fb": "Colossus249/RESTARTS_ROUTINE.agc"
+  },
+  {
+   "a": "DSPMM",
+   "b": "DSPMM",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DIFEQ+1",
+   "b": "DIFEQ+1",
+   "tier": 0,
+   "fa": "Sundance306ish/ORBITAL_INTEGRATION.agc",
+   "fb": "Colossus249/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "FINALDV",
+   "b": "FINALDV",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "SIGNTEST",
+   "b": "SIGNTEST",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "2PHSCHNG",
+   "b": "2PHSCHNG",
+   "tier": 0,
+   "fa": "Sundance306ish/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Colossus249/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "FXADRS",
+   "b": "FXADRS",
+   "tier": 0,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "GONXTBNK",
+   "b": "GONXTBNK",
+   "tier": 0,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "NEG",
+   "b": "NEG",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "LODNNTAB",
+   "b": "LODNNTAB",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_NOUN_TABLES.agc",
+   "fb": "Colossus249/PINBALL_NOUN_TABLES.agc"
+  },
+  {
+   "a": "DCTSTCYC",
+   "b": "DCTSTCYC",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "VBTSTLTS",
+   "b": "VBTSTLTS",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "UNITDV",
+   "b": "UNITDV",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "CAGESUB2",
+   "b": "CAGESUB2",
+   "tier": 0,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "TSTFORDP",
+   "b": "TSTFORDP",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "VDEF",
+   "b": "VDEF",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "ALL3DEC",
+   "b": "ALL3DEC",
+   "tier": 0,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "COMADRS",
+   "b": "COMADRS",
+   "tier": 0,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "SWITCHES",
+   "b": "SWITCHES",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "SIGN",
+   "b": "SIGN",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "VSHRRND",
+   "b": "VSHRRND",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "C33TEST",
+   "b": "C33TEST",
+   "tier": 0,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "STADR",
+   "b": "STADR",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "SSP",
+   "b": "SSP",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "DOTSUB",
+   "b": "DOTSUB",
+   "tier": 0,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "SETISSW",
+   "b": "SETISSW",
+   "tier": 0,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "PINBRNCH",
+   "b": "PINBRNCH",
+   "tier": 1,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "ROUND",
+   "b": "ROUND",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "XCHNYLOC",
+   "b": "XCHNYLOC",
+   "tier": 1,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "NOVAC",
+   "b": "NOVAC",
+   "tier": 1,
+   "fa": "Sundance306ish/EXECUTIVE.agc",
+   "fb": "Colossus249/EXECUTIVE.agc"
+  },
+  {
+   "a": "JOBSLEEP",
+   "b": "JOBSLEEP",
+   "tier": 1,
+   "fa": "Sundance306ish/EXECUTIVE.agc",
+   "fb": "Colossus249/EXECUTIVE.agc"
+  },
+  {
+   "a": "ARCCOS",
+   "b": "ARCCOS",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "DDV/BDDV",
+   "b": "GENSCR",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "INTPRET",
+   "b": "INTPRET",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "UNZ2",
+   "b": "UNZ2",
+   "tier": 1,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "CK4V32",
+   "b": "CK4V32",
+   "tier": 1,
+   "fa": "Sundance306ish/UPDATE_PROGRAM.agc",
+   "fb": "Colossus249/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "ALARM",
+   "b": "ALARM",
+   "tier": 1,
+   "fa": "Sundance306ish/ALARM_AND_ABORT.agc",
+   "fb": "Colossus249/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "CONTINU",
+   "b": "CONTINU",
+   "tier": 1,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "JOBWAKE",
+   "b": "JOBWAKE",
+   "tier": 1,
+   "fa": "Sundance306ish/EXECUTIVE.agc",
+   "fb": "Colossus249/EXECUTIVE.agc"
+  },
+  {
+   "a": "V47TXACT",
+   "b": "V90PERF",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "V45",
+   "b": "V67",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "SXA",
+   "b": "SXA",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "CHECKNJ",
+   "b": "CHECKNJ",
+   "tier": 1,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "STATEINT",
+   "b": "STATEINT",
+   "tier": 1,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "BPL/BMN",
+   "b": "BPL/BMN",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "BZE/GOTO",
+   "b": "BZE/GOTO",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "XAD",
+   "b": "XAD",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "AXC",
+   "b": "AXC",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "DSPMMJB",
+   "b": "DSPMMJB",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "POSGN",
+   "b": "POSGN",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PRESTAND",
+   "b": "PRESTAND",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "POSTCOM",
+   "b": "POSTCOM",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "TIX",
+   "b": "TIX",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "LXA",
+   "b": "LXC",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "LXC",
+   "b": "LXA",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "DISPLAYE",
+   "b": "DISPLAYE",
+   "tier": 1,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "PASTEOPT",
+   "b": "PASTEOPT",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "HMSIN",
+   "b": "HMSIN",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "COMP",
+   "b": "COMP",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "TSTLTS3",
+   "b": "TSTLTS3",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "VXM",
+   "b": "VXM",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "P52B",
+   "b": "P52B",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "P30",
+   "b": "PROG22A",
+   "tier": 1,
+   "fa": "Sundance306ish/P30,P37.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "V83PERF",
+   "b": "CALLR35",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "DAD",
+   "b": "DAD",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "SYSTEST",
+   "b": "CREWMANU",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "STEERING",
+   "b": "SERVXT",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "TIMEDIDR",
+   "b": "TIMEDIDR",
+   "tier": 1,
+   "fa": "Sundance306ish/UPDATE_PROGRAM.agc",
+   "fb": "Colossus249/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "TIG-5",
+   "b": "V97E40.6",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "REDO5.5",
+   "b": "CLOKTASK",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "V89PERF",
+   "b": "VB64",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "P31LM",
+   "b": "R51",
+   "tier": 1,
+   "fa": "Sundance306ish/GENERAL_LAMBERT_AIMPOINT_GUIDANCE.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "CREWMANU",
+   "b": "V89PERF",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "VNPOOH2",
+   "b": "DISP45",
+   "tier": 1,
+   "fa": "Sundance306ish/GENERAL_LAMBERT_AIMPOINT_GUIDANCE.agc",
+   "fb": "Colossus249/P30,P37.agc"
+  },
+  {
+   "a": "ZOOM",
+   "b": "R40ENABL",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "ABORTJOB",
+   "b": "MATRXJOB",
+   "tier": 1,
+   "fa": "Sundance306ish/P70-P71.agc",
+   "fb": "Colossus249/P11.agc"
+  },
+  {
+   "a": "UPDATEVG",
+   "b": "PROG20",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "REVN1645",
+   "b": "P30/P31",
+   "tier": 1,
+   "fa": "Sundance306ish/P30,P37.agc",
+   "fb": "Colossus249/P30,P37.agc"
+  },
+  {
+   "a": "LANDJUNK",
+   "b": "S22BOX12",
+   "tier": 1,
+   "fa": "Sundance306ish/THE_LUNAR_LANDING.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "CALL/ITA",
+   "b": "CALL/ITA",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "ADSUM",
+   "b": "ADSUM",
+   "tier": 1,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "GOLOADLV",
+   "b": "GOLOADLV",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "IFAILOK",
+   "b": "IFAILOK",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "ENDINT",
+   "b": "ENDINT",
+   "tier": 1,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "V/SCDV",
+   "b": "V/SCDV",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "PDDL",
+   "b": "PDDL",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "RTB/BHIZ",
+   "b": "RTB/BHIZ",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "BOV(B)",
+   "b": "BOV(B)",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "XCHX",
+   "b": "XCHX",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "UPDTCALL",
+   "b": "SPECSTS",
+   "tier": 1,
+   "fa": "Sundance306ish/KALCMANU_STEERING.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "VERBFAN",
+   "b": "VERBFAN",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ALMCYCLE",
+   "b": "ALMCYCLE",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ERASCHK",
+   "b": "ERASCHK",
+   "tier": 1,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "GOFLASH",
+   "b": "GOFLASH",
+   "tier": 1,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "ALINTIME",
+   "b": "ALINTIME",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "COMNEG",
+   "b": "COMNEG",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "PIPATASK",
+   "b": "PIPATASK",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "PDVL",
+   "b": "PDVL",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "PUSH",
+   "b": "PUSH",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "COSINE",
+   "b": "COSINE",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "DMPR",
+   "b": "DMPR",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "INCR",
+   "b": "INCR",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "VNPOOH",
+   "b": "VNPOOH",
+   "tier": 1,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "MMCHANG",
+   "b": "MMCHANG",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ABLOAD",
+   "b": "ABLOAD",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ISCADR+0",
+   "b": "ISCADR+0",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ISLIST+0",
+   "b": "ISLIST+0",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "BLNKSUB1",
+   "b": "BLNKSUB1",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "NVCOM",
+   "b": "NVCOM",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "LOADLV",
+   "b": "LOADLV",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "VBPROC",
+   "b": "VBPROC",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "NEGSGN",
+   "b": "NEGSGN",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SERVEXIT",
+   "b": "SERVEXIT",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/SERVICER207.agc"
+  },
+  {
+   "a": "V73UPDAT",
+   "b": "V73UPDAT",
+   "tier": 1,
+   "fa": "Sundance306ish/UPDATE_PROGRAM.agc",
+   "fb": "Colossus249/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "VXSC",
+   "b": "VXSC",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "XSU",
+   "b": "XSU",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "TSTLTS4",
+   "b": "TSTLTS4",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "UNSUSPEN",
+   "b": "UNSUSPEN",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "WAITLIST",
+   "b": "WAITLIST",
+   "tier": 1,
+   "fa": "Sundance306ish/WAITLIST.agc",
+   "fb": "Colossus249/WAITLIST.agc"
+  },
+  {
+   "a": "INTWAKEU",
+   "b": "INTWAKEU",
+   "tier": 1,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "UNIT",
+   "b": "UNIT",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "ABCLOAD",
+   "b": "ABCLOAD",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PRIODSP",
+   "b": "PRIODSP",
+   "tier": 1,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "SINE",
+   "b": "SINE",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "P78",
+   "b": "P78",
+   "tier": 1,
+   "fa": "Sundance306ish/STABLE_ORBIT_-_P38-P39.agc",
+   "fb": "Colossus249/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "ALSIGNAG",
+   "b": "ALSIGNAG",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "NUM",
+   "b": "NUM",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "POSTAND",
+   "b": "POSTAND",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "MAKEPLAY",
+   "b": "MAKEPLAY",
+   "tier": 1,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "HANG20",
+   "b": "HANG20",
+   "tier": 1,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "89TEST",
+   "b": "89TEST",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ENDTNON",
+   "b": "ENDTNON",
+   "tier": 1,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "POSTBURN",
+   "b": "ATERSET",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P11.agc"
+  },
+  {
+   "a": "PUTNORM",
+   "b": "PUTNORM",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PUTCOM",
+   "b": "PUTCOM",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SQRT",
+   "b": "SQRT",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "GETABVAL",
+   "b": "DUMMYAD",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "VARDELAY",
+   "b": "VARDELAY",
+   "tier": 1,
+   "fa": "Sundance306ish/WAITLIST.agc",
+   "fb": "Colossus249/WAITLIST.agc"
+  },
+  {
+   "a": "STARTP47",
+   "b": "CHAZFOGC",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "CUTOFF",
+   "b": "P47BODY",
+   "tier": 1,
+   "fa": "Sundance306ish/ASCENT_GUIDANCE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "SENDID",
+   "b": "SENDID",
+   "tier": 1,
+   "fa": "Sundance306ish/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Colossus249/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "R32",
+   "b": "ATTACHED",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "ULLAGOFF",
+   "b": "DOTVCRCS",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "ENGOFF1",
+   "b": "REDO5.31",
+   "tier": 1,
+   "fa": "Sundance306ish/ASCENT_GUIDANCE.agc",
+   "fb": "Colossus249/SERVICER207.agc"
+  },
+  {
+   "a": "COMFAIL",
+   "b": "REP11A",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P11.agc"
+  },
+  {
+   "a": "P12LMB",
+   "b": "P76",
+   "tier": 1,
+   "fa": "Sundance306ish/P12.agc",
+   "fb": "Colossus249/P76.agc"
+  },
+  {
+   "a": "DLY2",
+   "b": "DLY2",
+   "tier": 1,
+   "fa": "Sundance306ish/WAITLIST.agc",
+   "fb": "Colossus249/WAITLIST.agc"
+  },
+  {
+   "a": "R04",
+   "b": "V37",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "R61LEM",
+   "b": "R61CSM",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "BIBIBIAS",
+   "b": "TIG-5",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "P31EXIT",
+   "b": "P30",
+   "tier": 1,
+   "fa": "Sundance306ish/GENERAL_LAMBERT_AIMPOINT_GUIDANCE.agc",
+   "fb": "Colossus249/P30,P37.agc"
+  },
+  {
+   "a": "P20LEMD1",
+   "b": "TPERTICK",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/R30.agc"
+  },
+  {
+   "a": "P25LEM2",
+   "b": "ATERTASK",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P11.agc"
+  },
+  {
+   "a": "P41IN",
+   "b": "S61.1C",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "CALCN83",
+   "b": "AZMTHCG1",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "UPTEST",
+   "b": "UPTEST",
+   "tier": 1,
+   "fa": "Sundance306ish/KEYRUPT,_UPRUPT.agc",
+   "fb": "Colossus249/KEYRUPT,_UPRUPT.agc"
+  },
+  {
+   "a": "R60LEM",
+   "b": "PIKUP20",
+   "tier": 1,
+   "fa": "Sundance306ish/R60,R62.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "CANV37",
+   "b": "SETIFLGS",
+   "tier": 1,
+   "fa": "Sundance306ish/FRESH_START_AND_RESTART.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "TIG-35",
+   "b": "READGYMB",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "IGNITION",
+   "b": "P40CSM",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "TRMTRACK",
+   "b": "AVGEND",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/SERVICER207.agc"
+  },
+  {
+   "a": "V90PERF",
+   "b": "LMTOCMSV",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "P25LEMWT",
+   "b": "S40.134",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "R24LEM3",
+   "b": "GCOMP5",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "DAPDISP",
+   "b": "V82PERF",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "CHARALRM",
+   "b": "CHARALRM",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "P12RET",
+   "b": "V94ENTER",
+   "tier": 1,
+   "fa": "Sundance306ish/P12.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "MARKRUPT",
+   "b": "MARKRUPT",
+   "tier": 1,
+   "fa": "Sundance306ish/AOTMARK.agc",
+   "fb": "Colossus249/SXTMARK.agc"
+  },
+  {
+   "a": "SLAP1",
+   "b": "SLAP1",
+   "tier": 1,
+   "fa": "Sundance306ish/FRESH_START_AND_RESTART.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "REDO4.2",
+   "b": "PRECHECK",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "CLOKJOB",
+   "b": "UPDATEVG",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "S40.9",
+   "b": "S40.9",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "P20LEMC1",
+   "b": "CHEKAVEG",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/SERVICER207.agc"
+  },
+  {
+   "a": "TPERTICK",
+   "b": "UPDTCALL",
+   "tier": 1,
+   "fa": "Sundance306ish/R30.agc",
+   "fb": "Colossus249/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "R51E",
+   "b": "R60CALL",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "GOABORT",
+   "b": "VERB94",
+   "tier": 1,
+   "fa": "Sundance306ish/P70-P71.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "P20LEM1",
+   "b": "R23.6",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "B*RNB*B*",
+   "b": "PROG22",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "P20LEMB3",
+   "b": "CM/DAPON",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "ZONEZERO",
+   "b": "S61.1",
+   "tier": 1,
+   "fa": "Sundance306ish/P70-P71.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "RELINUS",
+   "b": "RELINUS",
+   "tier": 1,
+   "fa": "Sundance306ish/R60,R62.agc",
+   "fb": "Colossus249/R60,R62.agc"
+  },
+  {
+   "a": "IMPLBURN",
+   "b": "SETJTAG",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "CCSHOLE",
+   "b": "CCSHOLE",
+   "tier": 1,
+   "fa": "Sundance306ish/ALARM_AND_ABORT.agc",
+   "fb": "Colossus249/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "TIGINT",
+   "b": "P40S/SV",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "DISPN5X",
+   "b": "SBANDANT",
+   "tier": 1,
+   "fa": "Sundance306ish/R31.agc",
+   "fb": "Colossus249/S-BAND_ANTENNA_FOR_CM.agc"
+  },
+  {
+   "a": "ABORT",
+   "b": "BAILOUT",
+   "tier": 1,
+   "fa": "Sundance306ish/ALARM_AND_ABORT.agc",
+   "fb": "Colossus249/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "P32/P72A",
+   "b": "P17.1",
+   "tier": 1,
+   "fa": "Sundance306ish/P32-P35,_P72-P75.agc",
+   "fb": "Colossus249/TPI_SEARCH.agc"
+  },
+  {
+   "a": "P51",
+   "b": "P51AA",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "TRIMGIMB",
+   "b": "TTG/0",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "DDUMCALC",
+   "b": "P62.2",
+   "tier": 1,
+   "fa": "Sundance306ish/THE_LUNAR_LANDING.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "PROG20",
+   "b": "P23",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "P20LEMWT",
+   "b": "P61.3",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "SURFLINE",
+   "b": "TIGNOW",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "ABORTIGN",
+   "b": "PROG52",
+   "tier": 1,
+   "fa": "Sundance306ish/P70-P71.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "ULLGTASK",
+   "b": "TIG-0",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "DISPEXIT",
+   "b": "R57A",
+   "tier": 1,
+   "fa": "Sundance306ish/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "R52",
+   "b": "P31",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P30,P37.agc"
+  },
+  {
+   "a": "P41BLANK",
+   "b": "P40BLNKR",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "GOESTIMS",
+   "b": "GOESTIMS",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "BDSU",
+   "b": "BDSU",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "STORE,1",
+   "b": "STORE,1",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "BLANKDSP",
+   "b": "BLANKDSP",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MONREQ",
+   "b": "MONREQ",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "WDAGAIN",
+   "b": "WDAGAIN",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "INITDSP",
+   "b": "INITDSP",
+   "tier": 1,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "DODOWNTM",
+   "b": "DODOWNTM",
+   "tier": 1,
+   "fa": "Sundance306ish/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Colossus249/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "IMUFINEK",
+   "b": "IMUFINEK",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "PROG21",
+   "b": "PROG21",
+   "tier": 1,
+   "fa": "Sundance306ish/GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21.agc",
+   "fb": "Colossus249/GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21.agc"
+  },
+  {
+   "a": "GOODEND",
+   "b": "GOODEND",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "GRP2PC",
+   "b": "GRP2PC",
+   "tier": 1,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "BANKJUMP",
+   "b": "BANKJUMP",
+   "tier": 1,
+   "fa": "Sundance306ish/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Colossus249/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "DLOAD",
+   "b": "DLOAD",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "ENDNMTST",
+   "b": "ENDNMTST",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "UPDATNN",
+   "b": "UPDATNN",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DECTEST",
+   "b": "DECTEST",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "REQMM",
+   "b": "REQMM",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TSTLTS2",
+   "b": "TSTLTS2",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "LODSAMPT",
+   "b": "LODSAMPT",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "V82STALL",
+   "b": "V82STALL",
+   "tier": 1,
+   "fa": "Sundance306ish/R30.agc",
+   "fb": "Colossus249/R30.agc"
+  },
+  {
+   "a": "DOTICK",
+   "b": "DOTICK",
+   "tier": 1,
+   "fa": "Sundance306ish/R30.agc",
+   "fb": "Colossus249/R30.agc"
+  },
+  {
+   "a": "V82GON3",
+   "b": "V82GON3",
+   "tier": 1,
+   "fa": "Sundance306ish/R30.agc",
+   "fb": "Colossus249/R30.agc"
+  },
+  {
+   "a": "CDULOGIC",
+   "b": "CDULOGIC",
+   "tier": 1,
+   "fa": "Sundance306ish/RTB_OP_CODES.agc",
+   "fb": "Colossus249/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "SMODECHK",
+   "b": "SMODECHK",
+   "tier": 1,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "COMMFX",
+   "b": "COMMFX",
+   "tier": 1,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "CHECKCTR",
+   "b": "CHECKCTR",
+   "tier": 1,
+   "fa": "Sundance306ish/CONIC_SUBROUTINES.agc",
+   "fb": "Colossus249/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "PLAYJUM1",
+   "b": "PLAYJUM1",
+   "tier": 1,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "DNDUMPI",
+   "b": "DNDUMPI",
+   "tier": 1,
+   "fa": "Sundance306ish/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Colossus249/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "DNPHASE1",
+   "b": "DNPHASE1",
+   "tier": 1,
+   "fa": "Sundance306ish/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Colossus249/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "DUMMYJOB",
+   "b": "DUMMYJOB",
+   "tier": 1,
+   "fa": "Sundance306ish/EXECUTIVE.agc",
+   "fb": "Colossus249/EXECUTIVE.agc"
+  },
+  {
+   "a": "NOUPDOWN",
+   "b": "LEMVEC",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "DAPATTER",
+   "b": "V61",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "OUTSNUFF",
+   "b": "ENATMA",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "GOPOOFIX",
+   "b": "P23.20",
+   "tier": 1,
+   "fa": "Sundance306ish/FRESH_START_AND_RESTART.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "LASTBIAS",
+   "b": "LASTBIAS",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Colossus249/IMU_COMPENSATION_PACKAGE.agc"
+  },
+  {
+   "a": "CA+ECE",
+   "b": "CA+ECE",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "INTWAKE",
+   "b": "INTWAKE",
+   "tier": 1,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "MOVEPCSM",
+   "b": "MOVEACSM",
+   "tier": 1,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "SUPDACAL",
+   "b": "SUPDACAL",
+   "tier": 1,
+   "fa": "Sundance306ish/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Colossus249/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "SWCALL",
+   "b": "SWCALL",
+   "tier": 1,
+   "fa": "Sundance306ish/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Colossus249/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "BANKCALL",
+   "b": "BANKCALL",
+   "tier": 1,
+   "fa": "Sundance306ish/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Colossus249/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "SWRETURN",
+   "b": "SWRETURN",
+   "tier": 1,
+   "fa": "Sundance306ish/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Colossus249/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "BVSU",
+   "b": "BVSU",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "ABVALABS",
+   "b": "ABVALABS",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "OVERFLWZ",
+   "b": "OVERFLWZ",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "OVERFLWY",
+   "b": "OVERFLWY",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "BDDV",
+   "b": "BDDV",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "SLOAD",
+   "b": "SLOAD",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "STORE,2",
+   "b": "STORE,2",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "DODLOAD",
+   "b": "DODLOAD",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "DOVLOAD",
+   "b": "DOVLOAD",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "MXV",
+   "b": "MXV",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "TSLC",
+   "b": "TSLC",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "GSHIFT",
+   "b": "GSHIFT",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "VNDISP",
+   "b": "VNDSPLY",
+   "tier": 1,
+   "fa": "Sundance306ish/P10,P11.agc",
+   "fb": "Colossus249/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "P10",
+   "b": "GOTOR21",
+   "tier": 1,
+   "fa": "Sundance306ish/P10,P11.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "R21END",
+   "b": "RESETPRF",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "R23LEM2",
+   "b": "RESTSRF",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "RDBADEND",
+   "b": "UPDAT1",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PRECSET",
+   "b": "PRECSET",
+   "tier": 1,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "GET45",
+   "b": "GET45",
+   "tier": 1,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "R55",
+   "b": "R55",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "RDCDUS",
+   "b": "RDCDUS",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "M/SOUT",
+   "b": "M/SOUT",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "HMSOUT",
+   "b": "HMSOUT",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "JAMTERM",
+   "b": "JAMTERM",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "BLOAD",
+   "b": "BLOAD",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CLOAD",
+   "b": "CLOAD",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "USEADD",
+   "b": "USEADD",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SFRUTNOR",
+   "b": "SFRUTNOR",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MIXNN1",
+   "b": "MIXNN1",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "FALTON",
+   "b": "FALTON",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "KILLMON",
+   "b": "KILLMON",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "KILMONON",
+   "b": "KILMONON",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "RELDSPON",
+   "b": "RELDSPON",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "UPDAT1",
+   "b": "GOVNUPDT",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "FORCEV25",
+   "b": "FORCEV25",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "EARTHMX",
+   "b": "EARTHMX",
+   "tier": 1,
+   "fa": "Sundance306ish/PLANETARY_INERTIAL_ORIENTATION.agc",
+   "fb": "Colossus249/PLANETARY_INERTIAL_ORIENTATION.agc"
+  },
+  {
+   "a": "B5OFF",
+   "b": "B5OFF",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICE_ROUTINES.agc",
+   "fb": "Colossus249/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "GLOCKMON",
+   "b": "GLOCKMON",
+   "tier": 1,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "PIPFAIL",
+   "b": "PIPFAIL",
+   "tier": 1,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "C33JMP",
+   "b": "C33JMP",
+   "tier": 1,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "TIMEDIDL",
+   "b": "TIMEDIDL",
+   "tier": 1,
+   "fa": "Sundance306ish/UPDATE_PROGRAM.agc",
+   "fb": "Colossus249/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "UPERROUT",
+   "b": "UPERROUT",
+   "tier": 1,
+   "fa": "Sundance306ish/UPDATE_PROGRAM.agc",
+   "fb": "Colossus249/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "UPACTOFF",
+   "b": "UPACTOFF",
+   "tier": 1,
+   "fa": "Sundance306ish/UPDATE_PROGRAM.agc",
+   "fb": "Colossus249/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "-1CHK",
+   "b": "-1CHK",
+   "tier": 1,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "CHKSUPR",
+   "b": "CHKSUPR",
+   "tier": 1,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "FXFX",
+   "b": "FXFX",
+   "tier": 1,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "NXTBNK",
+   "b": "NXTBNK",
+   "tier": 1,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "E134567B",
+   "b": "E134567B",
+   "tier": 1,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "NOEBANK",
+   "b": "NOEBANK",
+   "tier": 1,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "VARALARM",
+   "b": "VARALARM",
+   "tier": 1,
+   "fa": "Sundance306ish/ALARM_AND_ABORT.agc",
+   "fb": "Colossus249/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "SUPDXCHZ",
+   "b": "SUPDXCHZ",
+   "tier": 1,
+   "fa": "Sundance306ish/EXECUTIVE.agc",
+   "fb": "Colossus249/EXECUTIVE.agc"
+  },
+  {
+   "a": "NBDONLY",
+   "b": "NBDONLY",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Colossus249/IMU_COMPENSATION_PACKAGE.agc"
+  },
+  {
+   "a": "IMUPULSE",
+   "b": "IMUPULSE",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "PIPUSE",
+   "b": "PIPUSE",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "PFAILOK",
+   "b": "PFAILOK",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "TESTLOOP",
+   "b": "TESTLOOP",
+   "tier": 1,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "VPROJ",
+   "b": "VPROJ",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "DMPSUB",
+   "b": "DMPSUB",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "VECAGREE",
+   "b": "VECAGREE",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "VLOAD",
+   "b": "VLOAD",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "DSU",
+   "b": "DSU",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "DDV",
+   "b": "DDV",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "GOODMANU",
+   "b": "ENDMANU",
+   "tier": 1,
+   "fa": "Sundance306ish/KALCMANU_STEERING.agc",
+   "fb": "Colossus249/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "N45PROC",
+   "b": "N45PROC",
+   "tier": 1,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "P40ALM",
+   "b": "P52I",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "R55.2",
+   "b": "R55.2",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "NEWMODEX",
+   "b": "NEWMODEX",
+   "tier": 1,
+   "fa": "Sundance306ish/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Colossus249/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "CLEAR",
+   "b": "CLEAR",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CHARIN",
+   "b": "CHARIN",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TESTNN",
+   "b": "TESTNN",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPDPDEC",
+   "b": "DSPDPDEC",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPFMEM",
+   "b": "DSPFMEM",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPOCTWD",
+   "b": "DSPOCTWD",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "2INTOUT",
+   "b": "2INTOUT",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TPSL1",
+   "b": "TPSL1",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "NOUN",
+   "b": "NOUN",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ACCEPTWD",
+   "b": "ACCEPTWD",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPA",
+   "b": "DSPA",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DECDSP",
+   "b": "DECDSP",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "VERB",
+   "b": "VERB",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CLEAR1",
+   "b": "CLEAR1",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TICKTEST",
+   "b": "TICKTEST",
+   "tier": 1,
+   "fa": "Sundance306ish/R30.agc",
+   "fb": "Colossus249/R30.agc"
+  },
+  {
+   "a": "TNONTEST",
+   "b": "TNONTEST",
+   "tier": 1,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "FIXDELAY",
+   "b": "FIXDELAY",
+   "tier": 1,
+   "fa": "Sundance306ish/WAITLIST.agc",
+   "fb": "Colossus249/WAITLIST.agc"
+  },
+  {
+   "a": "NOQBRSM",
+   "b": "NOQBRSM",
+   "tier": 1,
+   "fa": "Sundance306ish/WAITLIST.agc",
+   "fb": "Colossus249/WAITLIST.agc"
+  },
+  {
+   "a": "CAGETEST",
+   "b": "CAGETEST",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "TLOAD",
+   "b": "TLOAD",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "RVQ",
+   "b": "RVQ",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "ACCEPTUP",
+   "b": "ACCEPTUP",
+   "tier": 1,
+   "fa": "Sundance306ish/KEYRUPT,_UPRUPT.agc",
+   "fb": "Colossus249/KEYRUPT,_UPRUPT.agc"
+  },
+  {
+   "a": "DPOUT",
+   "b": "DPOUT",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DELCOMP",
+   "b": "DELCOMP",
+   "tier": 1,
+   "fa": "Sundance306ish/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Colossus249/ANGLFIND.agc"
+  },
+  {
+   "a": "MOONMX",
+   "b": "MOONMX",
+   "tier": 1,
+   "fa": "Sundance306ish/PLANETARY_INERTIAL_ORIENTATION.agc",
+   "fb": "Colossus249/PLANETARY_INERTIAL_ORIENTATION.agc"
+  },
+  {
+   "a": "CALCTFF",
+   "b": "CALCTFF",
+   "tier": 1,
+   "fa": "Sundance306ish/TIME_OF_FREE_FALL.agc",
+   "fb": "Colossus249/TIME_OF_FREE_FALL.agc"
+  },
+  {
+   "a": "S33/34.1",
+   "b": "S33/34.1",
+   "tier": 1,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "P34/P74E",
+   "b": "P34/P74E",
+   "tier": 1,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "P21PROG1",
+   "b": "P21PROG1",
+   "tier": 1,
+   "fa": "Sundance306ish/GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21.agc",
+   "fb": "Colossus249/GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21.agc"
+  },
+  {
+   "a": "MOVEPLEM",
+   "b": "MOVEPLEM",
+   "tier": 1,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "DOW..1",
+   "b": "DOW..1",
+   "tier": 1,
+   "fa": "Sundance306ish/ORBITAL_INTEGRATION.agc",
+   "fb": "Colossus249/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "FAZA",
+   "b": "FAZA",
+   "tier": 1,
+   "fa": "Sundance306ish/MEASUREMENT_INCORPORATION.agc",
+   "fb": "Colossus249/MEASUREMENT_INCORPORATION.agc"
+  },
+  {
+   "a": "VXV",
+   "b": "VXV",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "UPPART2",
+   "b": "UPPART2",
+   "tier": 1,
+   "fa": "Sundance306ish/UPDATE_PROGRAM.agc",
+   "fb": "Colossus249/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "R51C",
+   "b": "P52C",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "SELECTMU",
+   "b": "SELECTMU",
+   "tier": 1,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "DIFEQ+2",
+   "b": "DIFEQ+2",
+   "tier": 1,
+   "fa": "Sundance306ish/ORBITAL_INTEGRATION.agc",
+   "fb": "Colossus249/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "FLAGON",
+   "b": "FLAGON",
+   "tier": 1,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "NBRANCH",
+   "b": "NBRANCH",
+   "tier": 1,
+   "fa": "Sundance306ish/ORBITAL_INTEGRATION.agc",
+   "fb": "Colossus249/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "V45WW",
+   "b": "V67WW",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "1/GYRO",
+   "b": "1/GYRO",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Colossus249/IMU_COMPENSATION_PACKAGE.agc"
+  },
+  {
+   "a": "MARKPLAY",
+   "b": "MARKPLAY",
+   "tier": 1,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "M/SNORM",
+   "b": "M/SNORM",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "USEMAXDT",
+   "b": "USEMAXDT",
+   "tier": 1,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "MOVEALEM",
+   "b": "MOVEALEM",
+   "tier": 1,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "PIPACHK",
+   "b": "PIPACHK",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "KALCMAN3",
+   "b": "KALCMAN3",
+   "tier": 1,
+   "fa": "Sundance306ish/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Colossus249/ANGLFIND.agc"
+  },
+  {
+   "a": "GOMANUR",
+   "b": "GOMANUR",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "CHECKG",
+   "b": "CHECKG",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "SOPTION",
+   "b": "SOPTION",
+   "tier": 1,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "MONIT2",
+   "b": "MONIT2",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "5BLANK",
+   "b": "5BLANK",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "IMUCOARK",
+   "b": "IMUCOARK",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "CHKSDATA",
+   "b": "CHKSDATA",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "FAZAB5",
+   "b": "FAZAB5",
+   "tier": 1,
+   "fa": "Sundance306ish/MEASUREMENT_INCORPORATION.agc",
+   "fb": "Colossus249/MEASUREMENT_INCORPORATION.agc"
+  },
+  {
+   "a": "UPJOB",
+   "b": "UPJOB",
+   "tier": 1,
+   "fa": "Sundance306ish/UPDATE_PROGRAM.agc",
+   "fb": "Colossus249/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "REREADAC",
+   "b": "REREADAC",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/SERVICER207.agc"
+  },
+  {
+   "a": "MONDO",
+   "b": "MONDO",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "R21LEM4",
+   "b": "MARKDISP",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "COMPTGO",
+   "b": "COMPTGO",
+   "tier": 1,
+   "fa": "Sundance306ish/P32-P35,_P72-P75.agc",
+   "fb": "Colossus249/P30,P37.agc"
+  },
+  {
+   "a": "DSPIN",
+   "b": "DSPIN",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TSTLTS1",
+   "b": "TSTLTS1",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPDCPUT",
+   "b": "DSPDCPUT",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "LEGAL?",
+   "b": "CKMDMORE",
+   "tier": 1,
+   "fa": "Sundance306ish/P70-P71.agc",
+   "fb": "Colossus249/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "IMUZERO2",
+   "b": "IMUZERO2",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "R02BOTH",
+   "b": "R02BOTH",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "DEBIT",
+   "b": "DEBIT",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICE_ROUTINES.agc",
+   "fb": "Colossus249/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "GSELECT",
+   "b": "GSELECT",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "DCMTOCDU",
+   "b": "DCMTOCDU",
+   "tier": 1,
+   "fa": "Sundance306ish/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Colossus249/ANGLFIND.agc"
+  },
+  {
+   "a": "CHKLINUS",
+   "b": "CHKLINUS",
+   "tier": 1,
+   "fa": "Sundance306ish/R60,R62.agc",
+   "fb": "Colossus249/R60,R62.agc"
+  },
+  {
+   "a": "UPENT2",
+   "b": "UPENT2",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICE_ROUTINES.agc",
+   "fb": "Colossus249/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "LEGALTST",
+   "b": "LEGALTST",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PIPJOBB",
+   "b": "PIPJOBB",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "1TO2SUB",
+   "b": "1TO2SUB",
+   "tier": 1,
+   "fa": "Sundance306ish/RTB_OP_CODES.agc",
+   "fb": "Colossus249/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "P72",
+   "b": "P23.00",
+   "tier": 1,
+   "fa": "Sundance306ish/P32-P35,_P72-P75.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "PROG20A",
+   "b": "P65.1",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "A-PCHK",
+   "b": "A-PCHK",
+   "tier": 1,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "RADAREAD",
+   "b": "VHFREAD",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "GUILDEN",
+   "b": "REDOMANC",
+   "tier": 1,
+   "fa": "Sundance306ish/R13.agc",
+   "fb": "Colossus249/R60,R62.agc"
+  },
+  {
+   "a": "SHOWSUM",
+   "b": "SHOWSUM",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "AURLOKON",
+   "b": "GOMARKFR",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "V82GOFLP",
+   "b": "V82GOFLP",
+   "tier": 1,
+   "fa": "Sundance306ish/R30.agc",
+   "fb": "Colossus249/R30.agc"
+  },
+  {
+   "a": "DUMMYAD",
+   "b": "DAPFIG",
+   "tier": 1,
+   "fa": "Sundance306ish/FRESH_START_AND_RESTART.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "DORREPOS",
+   "b": "MARKCONT",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/SXTMARK.agc"
+  },
+  {
+   "a": "RELDSP",
+   "b": "RELDSP",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "GETDAT",
+   "b": "R51ST",
+   "tier": 1,
+   "fa": "Sundance306ish/AOTMARK.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "ENEMA",
+   "b": "ENEMA",
+   "tier": 1,
+   "fa": "Sundance306ish/FRESH_START_AND_RESTART.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "REDO",
+   "b": "NBPOSPL",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "TIMECHK",
+   "b": "TIMECHK",
+   "tier": 1,
+   "fa": "Sundance306ish/KALCMANU_STEERING.agc",
+   "fb": "Colossus249/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "ATTACHED",
+   "b": "ATTACHIT",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "S40.13",
+   "b": "P47CSM",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "LRVJOB",
+   "b": "R60CSM",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/R60,R62.agc"
+  },
+  {
+   "a": "R21LEM1",
+   "b": "NORMLIZE",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/SERVICER207.agc"
+  },
+  {
+   "a": "INTLZE",
+   "b": "DURATION",
+   "tier": 1,
+   "fa": "Sundance306ish/LANDING_ANALOG_DISPLAYS.agc",
+   "fb": "Colossus249/TVCROLLDAP.agc"
+  },
+  {
+   "a": "DAPDATA1",
+   "b": "AMBGUPDT",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/RCS-CSM_DAP_EXECUTIVE_PROGRAMS.agc"
+  },
+  {
+   "a": "RRDESEND",
+   "b": "V89CALL",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "GVDETER",
+   "b": "P61.2",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "LSDISP",
+   "b": "P61",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "V82GOFF1",
+   "b": "V82GOFF1",
+   "tier": 1,
+   "fa": "Sundance306ish/R30.agc",
+   "fb": "Colossus249/R30.agc"
+  },
+  {
+   "a": "P71",
+   "b": "PLANET",
+   "tier": 1,
+   "fa": "Sundance306ish/P70-P71.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "ALOAD",
+   "b": "ALOAD",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "R61TEST",
+   "b": "R61TEST",
+   "tier": 1,
+   "fa": "Sundance306ish/R60,R62.agc",
+   "fb": "Colossus249/R60,R62.agc"
+  },
+  {
+   "a": "COMPTST1",
+   "b": "COMPTST1",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "R22LEM",
+   "b": "REP11",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P11.agc"
+  },
+  {
+   "a": "P52W",
+   "b": "P22SUBRB",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "PROGRAV",
+   "b": "CANV37",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "P47BOD",
+   "b": "P23.30",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "R51I",
+   "b": "GOPOOFIX",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "BURNBABY",
+   "b": "V97TTASK",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "RADSAMP",
+   "b": "DOBRATE1",
+   "tier": 1,
+   "fa": "Sundance306ish/RADAR_LEADIN_ROUTINES.agc",
+   "fb": "Colossus249/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "ATMAG",
+   "b": "S22I=N",
+   "tier": 1,
+   "fa": "Sundance306ish/ASCENT_GUIDANCE.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "LRHTASK",
+   "b": "R31CALL",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/R31.agc"
+  },
+  {
+   "a": "STARTDES",
+   "b": "V99T",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "NULLCLOK",
+   "b": "CLUPDATE",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "VNDSPLY",
+   "b": "P370GOF",
+   "tier": 1,
+   "fa": "Sundance306ish/STABLE_ORBIT_-_P38-P39.agc",
+   "fb": "Colossus249/P37,P70.agc"
+  },
+  {
+   "a": "SVCT3",
+   "b": "DIFCHK",
+   "tier": 1,
+   "fa": "Sundance306ish/WAITLIST.agc",
+   "fb": "Colossus249/SXTMARK.agc"
+  },
+  {
+   "a": "ASCTERM",
+   "b": "2D/SDZ",
+   "tier": 1,
+   "fa": "Sundance306ish/ASCENT_GUIDANCE.agc",
+   "fb": "Colossus249/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "R24LEM2",
+   "b": "RESCHNG",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "P20LEMB",
+   "b": "KILLGRP4",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "GOMARK3R",
+   "b": "GOTOR23",
+   "tier": 1,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "NORMUNIT",
+   "b": "CMDSOUT",
+   "tier": 1,
+   "fa": "Sundance306ish/RTB_OP_CODES.agc",
+   "fb": "Colossus249/TVCRESTARTS.agc"
+  },
+  {
+   "a": "AGSEND",
+   "b": "ENDTEST1",
+   "tier": 1,
+   "fa": "Sundance306ish/AGS_INITIALIZATION.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "NORMBIAS",
+   "b": "CKOPTVB",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "UPPSV",
+   "b": "SERVNOUT",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "P10N53",
+   "b": "R53C",
+   "tier": 1,
+   "fa": "Sundance306ish/P10,P11.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "RRDESNBK",
+   "b": "IMUATTCK",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "LUNG",
+   "b": "SETUPER1",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "GOASTCLK",
+   "b": "RENDISP2",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "RDGIMS",
+   "b": "OUTPUT",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "VERB96",
+   "b": "VERB96",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "DYNMDISP",
+   "b": "CLOCKJOB",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "GOPROG",
+   "b": "GOPROG",
+   "tier": 1,
+   "fa": "Sundance306ish/FRESH_START_AND_RESTART.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "SERVICER",
+   "b": "AVERAGEG",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/SERVICER207.agc"
+  },
+  {
+   "a": "BADOPTN",
+   "b": "NEWANGL",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "ENDMANUV",
+   "b": "V63",
+   "tier": 1,
+   "fa": "Sundance306ish/R60,R62.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "PREBRET1",
+   "b": "CALCN83",
+   "tier": 1,
+   "fa": "Sundance306ish/P70-P71.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "DSPOPTN",
+   "b": "GCOMPVER",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "V37XEQ",
+   "b": "V37XEQ",
+   "tier": 1,
+   "fa": "Sundance306ish/FRESH_START_AND_RESTART.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "NOGO",
+   "b": "NOGO",
+   "tier": 1,
+   "fa": "Sundance306ish/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Colossus249/ANGLFIND.agc"
+  },
+  {
+   "a": "P1XERDIS",
+   "b": "R56",
+   "tier": 1,
+   "fa": "Sundance306ish/P10,P11.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "P10/P11",
+   "b": "VNCOMP17",
+   "tier": 1,
+   "fa": "Sundance306ish/P10,P11.agc",
+   "fb": "Colossus249/TPI_SEARCH.agc"
+  },
+  {
+   "a": "SBANDANT",
+   "b": "PROCLMKS",
+   "tier": 1,
+   "fa": "Sundance306ish/S-BAND_ANTENNA_FOR_LM.agc",
+   "fb": "Colossus249/LUNAR_LANDMARK_SELECTION_FOR_CM.agc"
+  },
+  {
+   "a": "KEYRUPT1",
+   "b": "KEYRUPT1",
+   "tier": 1,
+   "fa": "Sundance306ish/KEYRUPT,_UPRUPT.agc",
+   "fb": "Colossus249/KEYRUPT,_UPRUPT.agc"
+  },
+  {
+   "a": "CALCN85",
+   "b": "MKVB51",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/SXTMARK.agc"
+  },
+  {
+   "a": "P20LEMA",
+   "b": "REDOR22",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "TERM40",
+   "b": "P370GOFR",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P37,P70.agc"
+  },
+  {
+   "a": "CALLDGCH",
+   "b": "DOSTRULL",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "P52J",
+   "b": "P51",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "N49PROC",
+   "b": "WTLISTNT",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "ENDTEST1",
+   "b": "R21END",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "CLUPDATE",
+   "b": "V97PTASK",
+   "tier": 1,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "TESTIGN",
+   "b": "ENDZOPT",
+   "tier": 1,
+   "fa": "Sundance306ish/THE_LUNAR_LANDING.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "PASTIT",
+   "b": "P52T",
+   "tier": 1,
+   "fa": "Sundance306ish/AOTMARK.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "1/ACCJOB",
+   "b": "P63.1",
+   "tier": 1,
+   "fa": "Sundance306ish/AOSTASK_AND_AOSJOB.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "WAKER",
+   "b": "WAKER",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICE_ROUTINES.agc",
+   "fb": "Colossus249/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "MOVEACSM",
+   "b": "RLTST",
+   "tier": 1,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/P11.agc"
+  },
+  {
+   "a": "R22LEM3",
+   "b": "P62.1",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "R77END",
+   "b": "WAITONE",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "P12LM",
+   "b": "TERM52",
+   "tier": 1,
+   "fa": "Sundance306ish/P12.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "INTWAKE1",
+   "b": "DONOUN46",
+   "tier": 1,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "R21SRCH",
+   "b": "SPSOFF97",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "TIG-30.1",
+   "b": "WAKEP62",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "ALLOOP",
+   "b": "MARK2",
+   "tier": 1,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_4.agc",
+   "fb": "Colossus249/SXTMARK.agc"
+  },
+  {
+   "a": "STCLOK3",
+   "b": "E6SETTER",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "R23LEM11",
+   "b": "WMATRXNG",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "MUNRETRN",
+   "b": "HUNTEST",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "P20LEMC",
+   "b": "V97TRCS",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "IMUCHK",
+   "b": "PARAM30",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P30,P37.agc"
+  },
+  {
+   "a": "R22LEM2",
+   "b": "RESTEST1",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "R22LEM1",
+   "b": "SOMERR2",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "TMPTOSPT",
+   "b": "TRANSP1",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "P41TABLE",
+   "b": "R56A",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "<BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE>:49",
+   "b": "TIGBLNK",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "STDESIG1",
+   "b": "R52J",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "MUNGRAV",
+   "b": "LMPOS",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "REGCOARS",
+   "b": "P370ALRM",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P37,P70.agc"
+  },
+  {
+   "a": "N49RECYC",
+   "b": "37BLANK",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P37,P70.agc"
+  },
+  {
+   "a": "CKMDMORE",
+   "b": "CHKCOMED",
+   "tier": 1,
+   "fa": "Sundance306ish/UPDATE_PROGRAM.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "SETXFLAG",
+   "b": "PULSEIMU",
+   "tier": 1,
+   "fa": "Sundance306ish/ASCENT_GUIDANCE.agc",
+   "fb": "Colossus249/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "P40SXT4",
+   "b": "V89RECL",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "NEWANGL",
+   "b": "STRKTSTI",
+   "tier": 1,
+   "fa": "Sundance306ish/KALCMANU_STEERING.agc",
+   "fb": "Colossus249/TVCSTROKETEST.agc"
+  },
+  {
+   "a": "P63LM",
+   "b": "POINTAXS",
+   "tier": 1,
+   "fa": "Sundance306ish/THE_LUNAR_LANDING.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "AVETOMID",
+   "b": "MIDTOAV1",
+   "tier": 1,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "V89RECL",
+   "b": "TRACKTRM",
+   "tier": 1,
+   "fa": "Sundance306ish/R63.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "SIDLOOP",
+   "b": "SIDLOOP",
+   "tier": 1,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "ZONE0RET",
+   "b": "RESTAIER",
+   "tier": 1,
+   "fa": "Sundance306ish/P70-P71.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "AVGEND",
+   "b": "REFAZE10",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "DNEDUMP",
+   "b": "V85PERF",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "UPDATFRF",
+   "b": "DPMODE",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "PITCHOFF",
+   "b": "ATTCK1",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "STDESIG",
+   "b": "SVCT3",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/WAITLIST.agc"
+  },
+  {
+   "a": "PULSEIMU",
+   "b": "DELSTOR",
+   "tier": 1,
+   "fa": "Sundance306ish/RTB_OP_CODES.agc",
+   "fb": "Colossus249/P11.agc"
+  },
+  {
+   "a": "ABS",
+   "b": "SGNAGREE",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "TIG-0",
+   "b": "RESTEST3",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "GOVNUPDT",
+   "b": "CLEANOUT",
+   "tier": 1,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "ATTCK2",
+   "b": "QUIKREAD",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/SERVICER207.agc"
+  },
+  {
+   "a": "DAPDATA2",
+   "b": "ENDPLAC",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "CLOKTASK",
+   "b": "NOGAMDUT",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "R22RSTRT",
+   "b": "ALFLT",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "GOFLASHR",
+   "b": "GOFLASHR",
+   "tier": 1,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "AGSVCALC",
+   "b": "R52F",
+   "tier": 1,
+   "fa": "Sundance306ish/AGS_INITIALIZATION.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "PROG25",
+   "b": "P41/DSP",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "CLRXFLAG",
+   "b": "SET1/PDT",
+   "tier": 1,
+   "fa": "Sundance306ish/ASCENT_GUIDANCE.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "HIGATJOB",
+   "b": "V83PERF",
+   "tier": 1,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "RRTURNON",
+   "b": "STRKTCPY",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/TVCEXECUTIVE.agc"
+  },
+  {
+   "a": "V37",
+   "b": "YAWDAP",
+   "tier": 1,
+   "fa": "Sundance306ish/FRESH_START_AND_RESTART.agc",
+   "fb": "Colossus249/TVCDAPS.agc"
+  },
+  {
+   "a": "RGOODEND",
+   "b": "STABLISH",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "LRS22.1",
+   "b": "UNPACKAE",
+   "tier": 1,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "LANDISP",
+   "b": "JETACTN",
+   "tier": 1,
+   "fa": "Sundance306ish/LANDING_ANALOG_DISPLAYS.agc",
+   "fb": "Colossus249/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "ENGINOFF",
+   "b": "SYSTEST",
+   "tier": 1,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "IMUATTCK",
+   "b": "OPTCOARK",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "VECSGNAG",
+   "b": "SXTLOGIC",
+   "tier": 1,
+   "fa": "Sundance306ish/RTB_OP_CODES.agc",
+   "fb": "Colossus249/CSM_GEOMETRY.agc"
+  },
+  {
+   "a": "LUNLAND",
+   "b": "P65",
+   "tier": 1,
+   "fa": "Sundance306ish/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "R77",
+   "b": "AVFLAGA",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/P30,P37.agc"
+  },
+  {
+   "a": "V82PERF",
+   "b": "DAPDISP",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "LEMVEC",
+   "b": "ENDR57",
+   "tier": 1,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "P33/P73A",
+   "b": "LSDISP",
+   "tier": 1,
+   "fa": "Sundance306ish/P32-P35,_P72-P75.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "KILCLOCK",
+   "b": "KILCLOCK",
+   "tier": 1,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "REDESMON",
+   "b": "PRE40.6",
+   "tier": 1,
+   "fa": "Sundance306ish/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "GENSCR",
+   "b": "MOVEPCSM",
+   "tier": 1,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "P52T",
+   "b": "P67.1",
+   "tier": 1,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "P40AUTO",
+   "b": "P61.1",
+   "tier": 1,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "MAKECADR",
+   "b": "MAKECADR",
+   "tier": 1,
+   "fa": "Sundance306ish/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Colossus249/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "UPFLAG",
+   "b": "UPFLAG",
+   "tier": 2,
+   "fa": "Sundance306ish/SERVICE_ROUTINES.agc",
+   "fb": "Colossus249/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "IBNKCALL",
+   "b": "IBNKCALL",
+   "tier": 2,
+   "fa": "Sundance306ish/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Colossus249/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "VERB69",
+   "b": "LST2FAN",
+   "tier": 2,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "PRIOCHNG",
+   "b": "PRIOCHNG",
+   "tier": 2,
+   "fa": "Sundance306ish/EXECUTIVE.agc",
+   "fb": "Colossus249/EXECUTIVE.agc"
+  },
+  {
+   "a": "INTSTALL",
+   "b": "INTSTALL",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "BLANKET",
+   "b": "BLANKET",
+   "tier": 2,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "DSPDCEND",
+   "b": "DSPDCEND",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CHKPOOH",
+   "b": "CHKPOOH",
+   "tier": 2,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "ATOPLEM",
+   "b": "ATOPLEM",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "VN1645",
+   "b": "VN1645",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "REQDATZ",
+   "b": "REQDATZ",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "READLO",
+   "b": "READLO",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SETNCADR",
+   "b": "SETNCADR",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "LOADTIME",
+   "b": "LOADTIME",
+   "tier": 2,
+   "fa": "Sundance306ish/RTB_OP_CODES.agc",
+   "fb": "Colossus249/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "STRTGYRO",
+   "b": "STRTGYRO",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "FAZAB3",
+   "b": "FAZAB3",
+   "tier": 2,
+   "fa": "Sundance306ish/MEASUREMENT_INCORPORATION.agc",
+   "fb": "Colossus249/MEASUREMENT_INCORPORATION.agc"
+  },
+  {
+   "a": "IMUZERO",
+   "b": "IMUZERO",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "LST2FAN",
+   "b": "VERB69",
+   "tier": 2,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "V82CALL",
+   "b": "V82CALL",
+   "tier": 2,
+   "fa": "Sundance306ish/R30.agc",
+   "fb": "Colossus249/R30.agc"
+  },
+  {
+   "a": "FLAGGON",
+   "b": "FLAGGON",
+   "tier": 2,
+   "fa": "Sundance306ish/R30.agc",
+   "fb": "Colossus249/R30.agc"
+  },
+  {
+   "a": "LEFT5",
+   "b": "LEFT5",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "UPDATVB",
+   "b": "UPDATVB",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SPVAC",
+   "b": "SPVAC",
+   "tier": 2,
+   "fa": "Sundance306ish/EXECUTIVE.agc",
+   "fb": "Colossus249/EXECUTIVE.agc"
+  },
+  {
+   "a": "CAGETSTQ",
+   "b": "CAGETSTQ",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "DMP",
+   "b": "DMP",
+   "tier": 2,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "REQADD",
+   "b": "REQADD",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "IMUFINE",
+   "b": "IMUFINE",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "SHOW",
+   "b": "SHOW",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "NOTIME",
+   "b": "NOTIME",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "CLPASHI",
+   "b": "CLPASHI",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "GETINREL",
+   "b": "GETINREL",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "GOPERF1",
+   "b": "GOPERF1",
+   "tier": 2,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "IMUCOARS",
+   "b": "IMUCOARS",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "SETBANK",
+   "b": "SETBANK",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "INTMCTBS",
+   "b": "INTMCTBS",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "R-TO-RP",
+   "b": "R-TO-RP",
+   "tier": 2,
+   "fa": "Sundance306ish/PLANETARY_INERTIAL_ORIENTATION.agc",
+   "fb": "Colossus249/PLANETARY_INERTIAL_ORIENTATION.agc"
+  },
+  {
+   "a": "SQRTSUB",
+   "b": "SQRTSUB",
+   "tier": 2,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "CALCGA",
+   "b": "CALCGA",
+   "tier": 2,
+   "fa": "Sundance306ish/INFLIGHT_ALIGNMENT_ROUTINES.agc",
+   "fb": "Colossus249/INFLIGHT_ALIGNMENT_ROUTINES.agc"
+  },
+  {
+   "a": "CKMID2",
+   "b": "CKMID2",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "RP-TO-R",
+   "b": "RP-TO-R",
+   "tier": 2,
+   "fa": "Sundance306ish/PLANETARY_INERTIAL_ORIENTATION.agc",
+   "fb": "Colossus249/PLANETARY_INERTIAL_ORIENTATION.agc"
+  },
+  {
+   "a": "P35/P75A",
+   "b": "P35/P75A",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "ATOPCSM",
+   "b": "ATOPCSM",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "POLY",
+   "b": "POLY",
+   "tier": 2,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "LONGCALL",
+   "b": "LONGCALL",
+   "tier": 2,
+   "fa": "Sundance306ish/WAITLIST.agc",
+   "fb": "Colossus249/WAITLIST.agc"
+  },
+  {
+   "a": "1/PIPA",
+   "b": "1/PIPA",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Colossus249/IMU_COMPENSATION_PACKAGE.agc"
+  },
+  {
+   "a": "ALLDC/OC",
+   "b": "ALLDC/OC",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PUTCOM2",
+   "b": "PUTCOM2",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "P00HCHK",
+   "b": "P00HCHK",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "V45CALL",
+   "b": "V67CALL",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "P57AA",
+   "b": "CONTIN33",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "SFRUTMIX",
+   "b": "SFRUTMIX",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CD*TR*GS",
+   "b": "CD*TR*GS",
+   "tier": 2,
+   "fa": "Sundance306ish/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Colossus249/POWERED_FLIGHT_SUBROUTINES.agc"
+  },
+  {
+   "a": "DSPOCTIN",
+   "b": "DSPOCTIN",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "EARTHR*",
+   "b": "EARTHR*",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "PREREAD",
+   "b": "PREREAD",
+   "tier": 2,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/SERVICER207.agc"
+  },
+  {
+   "a": "PLANET",
+   "b": "P51B",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "SHORTMP",
+   "b": "SHORTMP",
+   "tier": 2,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "EXDSPRET",
+   "b": "CKMODCAD",
+   "tier": 2,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "SAVELOCR",
+   "b": "SAVELOCR",
+   "tier": 2,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "VSQSUB",
+   "b": "VSQSUB",
+   "tier": 2,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "GOTOV56",
+   "b": "GOTOV56",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "ENTER",
+   "b": "ENTER",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MIXNOUN",
+   "b": "MIXNOUN",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PUTDECSF",
+   "b": "PUTDECSF",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPDECVN",
+   "b": "DSPDECVN",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ZEROICDU",
+   "b": "ZEROICDU",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "NOATTOFF",
+   "b": "NOATTOFF",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "GYROBUSY",
+   "b": "GYROBUSY",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "R02ZERO",
+   "b": "R02ZERO",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "INTEGRV2",
+   "b": "INTEGRV2",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "VROUND",
+   "b": "VROUND",
+   "tier": 2,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "MPACVBUF",
+   "b": "MPACVBUF",
+   "tier": 2,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "RECTIFY",
+   "b": "RECTIFY",
+   "tier": 2,
+   "fa": "Sundance306ish/ORBITAL_INTEGRATION.agc",
+   "fb": "Colossus249/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "S34/35.5",
+   "b": "S34/35.5",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "R55RET",
+   "b": "R55RET",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "MMDSPLAY",
+   "b": "MMDSPLAY",
+   "tier": 2,
+   "fa": "Sundance306ish/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Colossus249/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "MIXNN2",
+   "b": "MIXNN2",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "RELDSP1",
+   "b": "RELDSP1",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MPACTST",
+   "b": "MPACTST",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SEPSECNR",
+   "b": "SEPSECNR",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SEPMIN",
+   "b": "SEPMIN",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "+ON",
+   "b": "+ON",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DECTOBIN",
+   "b": "DECTOBIN",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PROCKEY",
+   "b": "PROCKEY",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "FLASHON",
+   "b": "FLASHON",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "V82REDSP",
+   "b": "V82REDSP",
+   "tier": 2,
+   "fa": "Sundance306ish/R30.agc",
+   "fb": "Colossus249/R30.agc"
+  },
+  {
+   "a": "R62FLASH",
+   "b": "R62DISP",
+   "tier": 2,
+   "fa": "Sundance306ish/R60,R62.agc",
+   "fb": "Colossus249/R60,R62.agc"
+  },
+  {
+   "a": "TCGETCAD",
+   "b": "TCGETCAD",
+   "tier": 2,
+   "fa": "Sundance306ish/SERVICE_ROUTINES.agc",
+   "fb": "Colossus249/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "IMUMON",
+   "b": "IMUMON",
+   "tier": 2,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "DNTMFAST",
+   "b": "DNTMFAST",
+   "tier": 2,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "UPTMFAST",
+   "b": "UPTMFAST",
+   "tier": 2,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "CHANG1",
+   "b": "CHANG1",
+   "tier": 2,
+   "fa": "Sundance306ish/EXECUTIVE.agc",
+   "fb": "Colossus249/EXECUTIVE.agc"
+  },
+  {
+   "a": "SUPERSW",
+   "b": "SUPERSW",
+   "tier": 2,
+   "fa": "Sundance306ish/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Colossus249/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "DSPIN1",
+   "b": "DSPIN1",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DCOMPTST",
+   "b": "DCOMPTST",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DECDSP3",
+   "b": "DECDSP3",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "GAMCOMP",
+   "b": "GAMCOMP",
+   "tier": 2,
+   "fa": "Sundance306ish/ORBITAL_INTEGRATION.agc",
+   "fb": "Colossus249/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "LAT-LONG",
+   "b": "LAT-LONG",
+   "tier": 2,
+   "fa": "Sundance306ish/LATITUDE_LONGITUDE_SUBROUTINES.agc",
+   "fb": "Colossus249/LATITUDE_LONGITUDE_SUBROUTINES.agc"
+  },
+  {
+   "a": "R36",
+   "b": "R36",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "RECTOUT",
+   "b": "RECTOUT",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "PREC/TT",
+   "b": "PREC/TT",
+   "tier": 2,
+   "fa": "Sundance306ish/STABLE_ORBIT_-_P38-P39.agc",
+   "fb": "Colossus249/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "CDUTODCM",
+   "b": "CDUTODCM",
+   "tier": 2,
+   "fa": "Sundance306ish/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Colossus249/ANGLFIND.agc"
+  },
+  {
+   "a": "COPIES2",
+   "b": "COPIES2",
+   "tier": 2,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "CNTRLOOP",
+   "b": "CNTRLOOP",
+   "tier": 2,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "STATINT1",
+   "b": "STATINT1",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "V82GON1",
+   "b": "V82GON1",
+   "tier": 2,
+   "fa": "Sundance306ish/R30.agc",
+   "fb": "Colossus249/R30.agc"
+  },
+  {
+   "a": "CHEKAXIS",
+   "b": "CHEKAXIS",
+   "tier": 2,
+   "fa": "Sundance306ish/R60,R62.agc",
+   "fb": "Colossus249/R60,R62.agc"
+  },
+  {
+   "a": "SR30.1",
+   "b": "SR30.1",
+   "tier": 2,
+   "fa": "Sundance306ish/R30.agc",
+   "fb": "Colossus249/R30.agc"
+  },
+  {
+   "a": "PICAPAR",
+   "b": "PICAPAR",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "NOKILL",
+   "b": "NOKILL",
+   "tier": 2,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "P41LM",
+   "b": "P39/P79A",
+   "tier": 2,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "REDOMANC",
+   "b": "TARGDRVE",
+   "tier": 2,
+   "fa": "Sundance306ish/R60,R62.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "TWIDDLE",
+   "b": "TWIDDLE",
+   "tier": 2,
+   "fa": "Sundance306ish/WAITLIST.agc",
+   "fb": "Colossus249/WAITLIST.agc"
+  },
+  {
+   "a": "SIZETST",
+   "b": "SIZETST",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "1STAR",
+   "b": "RSTGTS1",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "COARSE",
+   "b": "VHHDOT",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P11.agc"
+  },
+  {
+   "a": "SETUPER1",
+   "b": "RANGERD",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_4.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "CURTAINS",
+   "b": "CURTAINS",
+   "tier": 2,
+   "fa": "Sundance306ish/ALARM_AND_ABORT.agc",
+   "fb": "Colossus249/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "S40.8",
+   "b": "R22",
+   "tier": 2,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "GUILDRET",
+   "b": "S40.8",
+   "tier": 2,
+   "fa": "Sundance306ish/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "TIGNOW",
+   "b": "POSTBURN",
+   "tier": 2,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "GYROTRIM",
+   "b": "LATAZCHK",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "V83CALL",
+   "b": "CAL53A",
+   "tier": 2,
+   "fa": "Sundance306ish/R31.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "RRDESK2",
+   "b": "RETRN2",
+   "tier": 2,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "COAALIGN",
+   "b": "COAALIGN",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "DODES",
+   "b": "CM/POSE",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/CM_BODY_ATTITUDE.agc"
+  },
+  {
+   "a": "READCDUK",
+   "b": "READCDUK",
+   "tier": 2,
+   "fa": "Sundance306ish/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Colossus249/ANGLFIND.agc"
+  },
+  {
+   "a": "LSR22.3",
+   "b": "S22.1",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "8192AUG",
+   "b": "8192AUG",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "R51.4",
+   "b": "P23.65",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "ADVANCE",
+   "b": "CSMPREC",
+   "tier": 2,
+   "fa": "Sundance306ish/P32-P35,_P72-P75.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "CHKSDA",
+   "b": "CHKSDA",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "P25LEM1",
+   "b": "ATERJOB",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P11.agc"
+  },
+  {
+   "a": "STARTSUB",
+   "b": "STARTSUB",
+   "tier": 2,
+   "fa": "Sundance306ish/FRESH_START_AND_RESTART.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "BALLANGS",
+   "b": "R52",
+   "tier": 2,
+   "fa": "Sundance306ish/R60,R62.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "DSPALARM",
+   "b": "DSPALARM",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ENGINOF1",
+   "b": "PREREAD1",
+   "tier": 2,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/SERVICER207.agc"
+  },
+  {
+   "a": "READACCS",
+   "b": "GETON2",
+   "tier": 2,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "RRDESNB",
+   "b": "SR52.1",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "TRIMDONE",
+   "b": "R23CSM",
+   "tier": 2,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "DSPLY81",
+   "b": "P37",
+   "tier": 2,
+   "fa": "Sundance306ish/STABLE_ORBIT_-_P38-P39.agc",
+   "fb": "Colossus249/P37,P70.agc"
+  },
+  {
+   "a": "V89CALL",
+   "b": "CNTNUP30",
+   "tier": 2,
+   "fa": "Sundance306ish/R63.agc",
+   "fb": "Colossus249/P30,P37.agc"
+  },
+  {
+   "a": "NORMLIZE",
+   "b": "RENDISP3",
+   "tier": 2,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "LRS24.1",
+   "b": "ULAGEOFF",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "REDSPTEM",
+   "b": "R52D",
+   "tier": 2,
+   "fa": "Sundance306ish/AGS_INITIALIZATION.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "P42LM",
+   "b": "P52F",
+   "tier": 2,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "CKMODCAD",
+   "b": "EXDSPRET",
+   "tier": 2,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "P47BODY",
+   "b": "P23.55",
+   "tier": 2,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "CDUTRIG",
+   "b": "NEXTBAND",
+   "tier": 2,
+   "fa": "Sundance306ish/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Colossus249/LUNAR_LANDMARK_SELECTION_FOR_CM.agc"
+  },
+  {
+   "a": "JOBR32",
+   "b": "INTWAKE1",
+   "tier": 2,
+   "fa": "Sundance306ish/R32.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "ZEROING",
+   "b": "ZEROING",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "PERIAPO1",
+   "b": "PERIAPO1",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "P39",
+   "b": "P39",
+   "tier": 2,
+   "fa": "Sundance306ish/STABLE_ORBIT_-_P38-P39.agc",
+   "fb": "Colossus249/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "SETCOARS",
+   "b": "SETCOARS",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "DIFEQ0",
+   "b": "DIFEQ0",
+   "tier": 2,
+   "fa": "Sundance306ish/ORBITAL_INTEGRATION.agc",
+   "fb": "Colossus249/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "OCTBACK",
+   "b": "OCTBACK",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "NVSUB1",
+   "b": "NVSUB1",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ARTHINSF",
+   "b": "ARTHINSF",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "M/SLIMIT",
+   "b": "M/SLIMIT",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSP2DEC",
+   "b": "DSP2DEC",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "-ON",
+   "b": "-ON",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "RND/TST",
+   "b": "RND/TST",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "REQUESTC",
+   "b": "REQUESTC",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "RELDSP2",
+   "b": "RELDSP2",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CAGESUB",
+   "b": "CAGESUB",
+   "tier": 2,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "PRERRORS",
+   "b": "PRERRORS",
+   "tier": 2,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "STSHOSUM",
+   "b": "STSHOSUM",
+   "tier": 2,
+   "fa": "Sundance306ish/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Colossus249/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "PRIOENT",
+   "b": "PRIOENT",
+   "tier": 2,
+   "fa": "Sundance306ish/ALARM_AND_ABORT.agc",
+   "fb": "Colossus249/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "TRANSPOS",
+   "b": "TRANSPOS",
+   "tier": 2,
+   "fa": "Sundance306ish/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Colossus249/ANGLFIND.agc"
+  },
+  {
+   "a": "TIG-30A",
+   "b": "P38",
+   "tier": 2,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "GODSPRET",
+   "b": "GODSPRET",
+   "tier": 2,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "GOPERF4",
+   "b": "GOPERF4",
+   "tier": 2,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "GOPERF4R",
+   "b": "GOPERF4R",
+   "tier": 2,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "IMUZEROK",
+   "b": "IMUZEROK",
+   "tier": 2,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "VBCOARK",
+   "b": "VBCOARK",
+   "tier": 2,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "FBIASSUB",
+   "b": "FBIASSUB",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Colossus249/IMU_COMPENSATION_PACKAGE.agc"
+  },
+  {
+   "a": "RNDREFDR",
+   "b": "RNDREFDR",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "COARS",
+   "b": "COARS",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "BADEND",
+   "b": "BADEND",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "IMUSLLLG",
+   "b": "IMUSTLLG",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "SOMERR2",
+   "b": "GTSOPTCS",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_4.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "LEMPREC",
+   "b": "LEMPREC",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "DSQSUB",
+   "b": "DSQSUB",
+   "tier": 2,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "SETROUND",
+   "b": "SETROUND",
+   "tier": 2,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "S34/35.2",
+   "b": "S34/35.2",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "S34/35.1",
+   "b": "S34/35.1",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "S34/35.4",
+   "b": "S34/35.4",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "GOINT",
+   "b": "GOINT",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "LEMSTORE",
+   "b": "LEMSTORE",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "CSMSTORE",
+   "b": "CSMSTORE",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "P52H",
+   "b": "S22EXEX",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "PRSHRTMP",
+   "b": "PRSHRTMP",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TESTOFUF",
+   "b": "TESTOFUF",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPDECWD",
+   "b": "DSPDECWD",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPDC2NR",
+   "b": "DSPDC2NR",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PUTDPCOM",
+   "b": "PUTDPCOM",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "RIGHT5",
+   "b": "RIGHT5",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DP3OUTSF",
+   "b": "DP3OUTSF",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "V1STO2S",
+   "b": "V1STO2S",
+   "tier": 2,
+   "fa": "Sundance306ish/RTB_OP_CODES.agc",
+   "fb": "Colossus249/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "GENTRAN",
+   "b": "GENTRAN",
+   "tier": 2,
+   "fa": "Sundance306ish/SERVICE_ROUTINES.agc",
+   "fb": "Colossus249/SERVICE_ROUTINES.agc"
+  },
+  {
+   "a": "ENDSUMS",
+   "b": "ENDSUMS",
+   "tier": 2,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "OVERFFIX",
+   "b": "OVERFFIX",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "CLRMOON",
+   "b": "CLRMOON",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "SETMOON",
+   "b": "SETMOON",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "INTEGRV",
+   "b": "INTEGRV",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "MPACSRND",
+   "b": "MPACSRND",
+   "tier": 2,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "S34/35.3",
+   "b": "S34/35.3",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "ACTIVE",
+   "b": "ACTIVE",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "SHIFTR1",
+   "b": "SHIFTR1",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "CHECKMM",
+   "b": "CHECKMM",
+   "tier": 2,
+   "fa": "Sundance306ish/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Colossus249/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "ENTPAS0",
+   "b": "ENTPAS0",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "SEPSEC",
+   "b": "SEPSEC",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PUTDCSF2",
+   "b": "PUTDCSF2",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "1STO2S",
+   "b": "1STO2S",
+   "tier": 2,
+   "fa": "Sundance306ish/RTB_OP_CODES.agc",
+   "fb": "Colossus249/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "P79",
+   "b": "P79",
+   "tier": 2,
+   "fa": "Sundance306ish/STABLE_ORBIT_-_P38-P39.agc",
+   "fb": "Colossus249/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "VECPOINT",
+   "b": "VECPOINT",
+   "tier": 2,
+   "fa": "Sundance306ish/R60,R62.agc",
+   "fb": "Colossus249/R60,R62.agc"
+  },
+  {
+   "a": "CALCGTA",
+   "b": "CALCGTA",
+   "tier": 2,
+   "fa": "Sundance306ish/INFLIGHT_ALIGNMENT_ROUTINES.agc",
+   "fb": "Colossus249/INFLIGHT_ALIGNMENT_ROUTINES.agc"
+  },
+  {
+   "a": "JUNCTN2",
+   "b": "JUNCTN2",
+   "tier": 2,
+   "fa": "Sundance306ish/STABLE_ORBIT_-_P38-P39.agc",
+   "fb": "Colossus249/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "TIMETHET",
+   "b": "TIMETHET",
+   "tier": 2,
+   "fa": "Sundance306ish/CONIC_SUBROUTINES.agc",
+   "fb": "Colossus249/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "NORMLOP",
+   "b": "NORMLOP",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_4.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "GETX",
+   "b": "GETX",
+   "tier": 2,
+   "fa": "Sundance306ish/CONIC_SUBROUTINES.agc",
+   "fb": "Colossus249/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "STATEUP",
+   "b": "STATEUP",
+   "tier": 2,
+   "fa": "Sundance306ish/FRESH_START_AND_RESTART.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "DSPDCWD1",
+   "b": "DSPDCWD1",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "KEPLERN",
+   "b": "KEPLERN",
+   "tier": 2,
+   "fa": "Sundance306ish/CONIC_SUBROUTINES.agc",
+   "fb": "Colossus249/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "INTRPVP",
+   "b": "INTRPVP",
+   "tier": 2,
+   "fa": "Sundance306ish/STABLE_ORBIT_-_P38-P39.agc",
+   "fb": "Colossus249/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "LAMBERT",
+   "b": "LAMBERT",
+   "tier": 2,
+   "fa": "Sundance306ish/CONIC_SUBROUTINES.agc",
+   "fb": "Colossus249/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "ITURNON",
+   "b": "ITURNON",
+   "tier": 2,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "R23LEM1",
+   "b": "DONOUN48",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "NVSUB2",
+   "b": "NVSUB2",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "LOGSUB",
+   "b": "IMUTEST",
+   "tier": 2,
+   "fa": "Sundance306ish/ASCENT_GUIDANCE.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "IMUOP",
+   "b": "IMUOP",
+   "tier": 2,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "DECEND",
+   "b": "DECEND",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "HAVEGUES",
+   "b": "HAVEGUES",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "NOGIMLOC",
+   "b": "NOGIMLOC",
+   "tier": 2,
+   "fa": "Sundance306ish/GIMBAL_LOCK_AVOIDANCE.agc",
+   "fb": "Colossus249/GIMBAL_LOCK_AVOIDANCE.agc"
+  },
+  {
+   "a": "RRNB",
+   "b": "SXTNB",
+   "tier": 2,
+   "fa": "Sundance306ish/LEM_GEOMETRY.agc",
+   "fb": "Colossus249/CSM_GEOMETRY.agc"
+  },
+  {
+   "a": "P40LM",
+   "b": "R53",
+   "tier": 2,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "DELTIME",
+   "b": "DELTIME",
+   "tier": 2,
+   "fa": "Sundance306ish/CONIC_SUBROUTINES.agc",
+   "fb": "Colossus249/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "STARTSB2",
+   "b": "STARTSB2",
+   "tier": 2,
+   "fa": "Sundance306ish/FRESH_START_AND_RESTART.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "LRPOS2",
+   "b": "S40.6",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "SIGNFIX",
+   "b": "SIGNFIX",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "P1XSETUP",
+   "b": "STARTENT",
+   "tier": 2,
+   "fa": "Sundance306ish/P10,P11.agc",
+   "fb": "Colossus249/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "ASTAR",
+   "b": "MANUEXIS",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "PUSHTIG",
+   "b": "STEP3CK",
+   "tier": 2,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "FINDCDUW",
+   "b": "PREFINAL",
+   "tier": 2,
+   "fa": "Sundance306ish/FINDCDUW_-_GUIDAP_INTERFACE.agc",
+   "fb": "Colossus249/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "R21LEM2",
+   "b": "TERMP03",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/SXTMARK.agc"
+  },
+  {
+   "a": "SVDWN1",
+   "b": "SVDWN1",
+   "tier": 2,
+   "fa": "Sundance306ish/LEM_GEOMETRY.agc",
+   "fb": "Colossus249/CSM_GEOMETRY.agc"
+  },
+  {
+   "a": "DISDVLVC",
+   "b": "LOG",
+   "tier": 2,
+   "fa": "Sundance306ish/P32-P35,_P72-P75.agc",
+   "fb": "Colossus249/CSM_GEOMETRY.agc"
+  },
+  {
+   "a": "CDHMVR",
+   "b": "LALOTORV",
+   "tier": 2,
+   "fa": "Sundance306ish/P32-P35,_P72-P75.agc",
+   "fb": "Colossus249/LATITUDE_LONGITUDE_SUBROUTINES.agc"
+  },
+  {
+   "a": "SFCONUM",
+   "b": "SFCONUM",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "V06N99DS",
+   "b": "V06N99DS",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "MANMANUV",
+   "b": "DISGET",
+   "tier": 2,
+   "fa": "Sundance306ish/R60,R62.agc",
+   "fb": "Colossus249/LUNAR_LANDMARK_SELECTION_FOR_CM.agc"
+  },
+  {
+   "a": "LRPOS2K",
+   "b": "DISTLS",
+   "tier": 2,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/LUNAR_LANDMARK_SELECTION_FOR_CM.agc"
+  },
+  {
+   "a": "DAPIDLER",
+   "b": "RCSATT",
+   "tier": 2,
+   "fa": "Sundance306ish/DAPIDLER_PROGRAM.agc",
+   "fb": "Colossus249/RCS-CSM_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "SELCTSUB",
+   "b": "SERVICER",
+   "tier": 2,
+   "fa": "Sundance306ish/Q,R-AXES_RCS_AUTOPILOT.agc",
+   "fb": "Colossus249/SERVICER207.agc"
+  },
+  {
+   "a": "P20LEMB5",
+   "b": "DONOUN47",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "CAGETSTJ",
+   "b": "CAGETSTJ",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Colossus249/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "SLOAD2",
+   "b": "SLOAD2",
+   "tier": 2,
+   "fa": "Sundance306ish/INTERPRETER.agc",
+   "fb": "Colossus249/INTERPRETER.agc"
+  },
+  {
+   "a": "P39/P79A",
+   "b": "LNDMKSEL",
+   "tier": 2,
+   "fa": "Sundance306ish/STABLE_ORBIT_-_P38-P39.agc",
+   "fb": "Colossus249/LUNAR_LANDMARK_SELECTION_FOR_CM.agc"
+  },
+  {
+   "a": "NCOARSE",
+   "b": "LIGHTON",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "FINIMUDD",
+   "b": "GEOIMUTT",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "CLRADMOD",
+   "b": "SATSTKON",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P11.agc"
+  },
+  {
+   "a": "ENDR32",
+   "b": "S22GTP",
+   "tier": 2,
+   "fa": "Sundance306ish/R32.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "OANB",
+   "b": "S31.1",
+   "tier": 2,
+   "fa": "Sundance306ish/AOTMARK.agc",
+   "fb": "Colossus249/P30,P37.agc"
+  },
+  {
+   "a": "PRIOLARM",
+   "b": "R57B",
+   "tier": 2,
+   "fa": "Sundance306ish/ALARM_AND_ABORT.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "P57OPT3",
+   "b": "R34LOS",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/R31.agc"
+  },
+  {
+   "a": "REDO6.7",
+   "b": "R23CSM1",
+   "tier": 2,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "V06N9933",
+   "b": "V83CALL",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/R31.agc"
+  },
+  {
+   "a": "TRNSPSPD",
+   "b": "CDUTRIG",
+   "tier": 2,
+   "fa": "Sundance306ish/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Colossus249/POWERED_FLIGHT_SUBROUTINES.agc"
+  },
+  {
+   "a": "ALIGNCOA",
+   "b": "DISTTL",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/LUNAR_LANDMARK_SELECTION_FOR_CM.agc"
+  },
+  {
+   "a": "ONESTO2S",
+   "b": "PIPLOOP",
+   "tier": 2,
+   "fa": "Sundance306ish/FINDCDUW_-_GUIDAP_INTERFACE.agc",
+   "fb": "Colossus249/SERVICER207.agc"
+  },
+  {
+   "a": "AX*SR*T",
+   "b": "AX*SR*T",
+   "tier": 2,
+   "fa": "Sundance306ish/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Colossus249/POWERED_FLIGHT_SUBROUTINES.agc"
+  },
+  {
+   "a": "SETPOS",
+   "b": "SR52E1",
+   "tier": 2,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "GOMARKF",
+   "b": "TVCZAP",
+   "tier": 2,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "SLEEPIE",
+   "b": "MKREJECT",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_4.agc",
+   "fb": "Colossus249/SXTMARK.agc"
+  },
+  {
+   "a": "MKRELEAS",
+   "b": "ENDMARKS",
+   "tier": 2,
+   "fa": "Sundance306ish/AOTMARK.agc",
+   "fb": "Colossus249/SXTMARK.agc"
+  },
+  {
+   "a": "TIG-30",
+   "b": "CM/DAPIC",
+   "tier": 2,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "CALCRVG",
+   "b": "DCONSTD",
+   "tier": 2,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "PROG52",
+   "b": "ABORT2",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "RRZERO",
+   "b": "REDOTVC",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/TVCRESTARTS.agc"
+  },
+  {
+   "a": "RRZEROK",
+   "b": "OPTC1",
+   "tier": 2,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "MANUSTOP",
+   "b": "TSTINIT",
+   "tier": 2,
+   "fa": "Sundance306ish/KALCMANU_STEERING.agc",
+   "fb": "Colossus249/TVCSTROKETEST.agc"
+  },
+  {
+   "a": "SELECTP",
+   "b": "REJECT2",
+   "tier": 2,
+   "fa": "Sundance306ish/P-AXIS_RCS_AUTOPILOT.agc",
+   "fb": "Colossus249/SXTMARK.agc"
+  },
+  {
+   "a": "DEGINSF",
+   "b": "DEGINSF2",
+   "tier": 2,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "P47LM",
+   "b": "CALCN85",
+   "tier": 2,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "ALLCOAST",
+   "b": "RCSDAPON",
+   "tier": 2,
+   "fa": "Sundance306ish/DAP_INTERFACE_SUBROUTINES.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "STAGEMON",
+   "b": "STROKON",
+   "tier": 2,
+   "fa": "Sundance306ish/STAGE_MONITOR.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "NBSM",
+   "b": "P52LS",
+   "tier": 2,
+   "fa": "Sundance306ish/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "RESTORDB",
+   "b": "REINIT",
+   "tier": 2,
+   "fa": "Sundance306ish/DAP_INTERFACE_SUBROUTINES.agc",
+   "fb": "Colossus249/RCS-CSM_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "LRVEL",
+   "b": "GOPERF2R",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "LAMPTEST",
+   "b": "LAMPTEST",
+   "tier": 2,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "DISPRSET",
+   "b": "JETCALL",
+   "tier": 2,
+   "fa": "Sundance306ish/LANDING_ANALOG_DISPLAYS.agc",
+   "fb": "Colossus249/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "PFLITEDB",
+   "b": "GOPERF1R",
+   "tier": 2,
+   "fa": "Sundance306ish/DAP_INTERFACE_SUBROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "LPS20.1",
+   "b": "CRS61.1",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "ENGINOF3",
+   "b": "INCORP2",
+   "tier": 2,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/MEASUREMENT_INCORPORATION.agc"
+  },
+  {
+   "a": "MXM3",
+   "b": "MXM3",
+   "tier": 2,
+   "fa": "Sundance306ish/ATTITUDE_MANEUVER_ROUTINE.agc",
+   "fb": "Colossus249/ANGLFIND.agc"
+  },
+  {
+   "a": "SETRRECR",
+   "b": "IGNITION",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "CHKVISFZ",
+   "b": "OPTDRIVE",
+   "tier": 2,
+   "fa": "Sundance306ish/P-AXIS_RCS_AUTOPILOT.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "DORSAMP",
+   "b": "STEP2CK",
+   "tier": 2,
+   "fa": "Sundance306ish/RADAR_LEADIN_ROUTINES.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "GCOMPZER",
+   "b": "MKRLEES",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Colossus249/SXTMARK.agc"
+  },
+  {
+   "a": "COPYCYC3",
+   "b": "PRE-HUNT",
+   "tier": 2,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "INTINT",
+   "b": "S17.2",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/TPI_SEARCH.agc"
+  },
+  {
+   "a": "CAL53A",
+   "b": "RTE360",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P37,P70.agc"
+  },
+  {
+   "a": "WLINIT",
+   "b": "P61.4",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "ALFLT",
+   "b": "ALFLT1",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_4.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "MR.KLEAN",
+   "b": "MR.KLEAN",
+   "tier": 2,
+   "fa": "Sundance306ish/FRESH_START_AND_RESTART.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "DESCBITS",
+   "b": "MARKIT",
+   "tier": 2,
+   "fa": "Sundance306ish/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Colossus249/SXTMARK.agc"
+  },
+  {
+   "a": "RRANGLES",
+   "b": "S40.13",
+   "tier": 2,
+   "fa": "Sundance306ish/LEM_GEOMETRY.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "ALTCHK",
+   "b": "P63",
+   "tier": 2,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "AVEGOUT",
+   "b": "DYNDISP",
+   "tier": 2,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "AVFLAGP",
+   "b": "AVFLAGP",
+   "tier": 2,
+   "fa": "Sundance306ish/P32-P35,_P72-P75.agc",
+   "fb": "Colossus249/P30,P37.agc"
+  },
+  {
+   "a": "S52.2",
+   "b": "P22SUBRA",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "RRZEROSB",
+   "b": "DOSPSOFF",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "STOPRATE",
+   "b": "STOPRATE",
+   "tier": 2,
+   "fa": "Sundance306ish/DAP_INTERFACE_SUBROUTINES.agc",
+   "fb": "Colossus249/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "RCSMON",
+   "b": "REJECT3",
+   "tier": 2,
+   "fa": "Sundance306ish/RCS_FAILURE_MONITOR.agc",
+   "fb": "Colossus249/SXTMARK.agc"
+  },
+  {
+   "a": "COPYCYC",
+   "b": "POOKLEAN",
+   "tier": 2,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "BYLMATT",
+   "b": "MKRELEAS",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/SXTMARK.agc"
+  },
+  {
+   "a": "ESTIMS",
+   "b": "CDULOOP",
+   "tier": 2,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_4.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "P1XDISP",
+   "b": "DSPLY81",
+   "tier": 2,
+   "fa": "Sundance306ish/P10,P11.agc",
+   "fb": "Colossus249/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
+   "a": "NOULLAGE",
+   "b": "SETMAXDB",
+   "tier": 2,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "NEWDELHI",
+   "b": "R52JA",
+   "tier": 2,
+   "fa": "Sundance306ish/KALCMANU_STEERING.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "LRS22.2",
+   "b": "REDOPOSE",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/CM_BODY_ATTITUDE.agc"
+  },
+  {
+   "a": "S30.1",
+   "b": "ADVORB",
+   "tier": 2,
+   "fa": "Sundance306ish/P30,P37.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "S32/33.1",
+   "b": "S17.1",
+   "tier": 2,
+   "fa": "Sundance306ish/P32-P35,_P72-P75.agc",
+   "fb": "Colossus249/TPI_SEARCH.agc"
+  },
+  {
+   "a": "PASSIVE",
+   "b": "LLASRDA",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "S41.1",
+   "b": "CLEARMRK",
+   "tier": 2,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "MAGSUB",
+   "b": "TVCEXEC",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/TVCEXECUTIVE.agc"
+  },
+  {
+   "a": "P10ALARM",
+   "b": "P23.15",
+   "tier": 2,
+   "fa": "Sundance306ish/P10,P11.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "LOOP22.3",
+   "b": "RTEVN",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P37,P70.agc"
+  },
+  {
+   "a": "RRSONLY",
+   "b": "MARKDIF",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/SXTMARK.agc"
+  },
+  {
+   "a": "TRG*SMNB",
+   "b": "ASET",
+   "tier": 2,
+   "fa": "Sundance306ish/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "FLATOUT",
+   "b": "V97ETASK",
+   "tier": 2,
+   "fa": "Sundance306ish/THROTTLE_CONTROL_ROUTINES.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "1/ACCS",
+   "b": "INITSUB",
+   "tier": 2,
+   "fa": "Sundance306ish/AOSTASK_AND_AOSJOB.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "CHANGEVB",
+   "b": "KEYCOM",
+   "tier": 2,
+   "fa": "Sundance306ish/AOTMARK.agc",
+   "fb": "Colossus249/KEYRUPT,_UPRUPT.agc"
+  },
+  {
+   "a": "2V1STO2S",
+   "b": "TPMODE",
+   "tier": 2,
+   "fa": "Sundance306ish/RTB_OP_CODES.agc",
+   "fb": "Colossus249/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "NEWPHASE",
+   "b": "TIGAVEG",
+   "tier": 2,
+   "fa": "Sundance306ish/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "LIMALARM",
+   "b": "ZTOMAN",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "RRDESSM",
+   "b": "CALCGRAV",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/SERVICER207.agc"
+  },
+  {
+   "a": "INITCDUW",
+   "b": "P40SNEWM",
+   "tier": 2,
+   "fa": "Sundance306ish/FINDCDUW_-_GUIDAP_INTERFACE.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "S40.1",
+   "b": "S61.1A",
+   "tier": 2,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "ASCENT",
+   "b": "ATTRATES",
+   "tier": 2,
+   "fa": "Sundance306ish/ASCENT_GUIDANCE.agc",
+   "fb": "Colossus249/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "ZATTEROR",
+   "b": "ZEROEROR",
+   "tier": 2,
+   "fa": "Sundance306ish/DAP_INTERFACE_SUBROUTINES.agc",
+   "fb": "Colossus249/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "GOMARKFR",
+   "b": "LUNPOS",
+   "tier": 2,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc"
+  },
+  {
+   "a": "1/ACCSET",
+   "b": "WHIMPER",
+   "tier": 2,
+   "fa": "Sundance306ish/AOSTASK_AND_AOSJOB.agc",
+   "fb": "Colossus249/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "ENGOFTSK",
+   "b": "EXDAPOFF",
+   "tier": 2,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "YCOMP",
+   "b": "MINIRECT",
+   "tier": 2,
+   "fa": "Sundance306ish/ASCENT_GUIDANCE.agc",
+   "fb": "Colossus249/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "GOBACK",
+   "b": "DECRM61",
+   "tier": 2,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "SETIFLGS",
+   "b": "P67.2",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "R24END",
+   "b": "R23.7",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "CD*TR*G",
+   "b": "R53JOB",
+   "tier": 2,
+   "fa": "Sundance306ish/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "AOTMARK",
+   "b": "R57",
+   "tier": 2,
+   "fa": "Sundance306ish/AOTMARK.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "LRHJOB",
+   "b": "GOMARKF",
+   "tier": 2,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "LEMCONIC",
+   "b": "ELAPTIME",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/LUNAR_LANDMARK_SELECTION_FOR_CM.agc"
+  },
+  {
+   "a": "EXTVBCHK",
+   "b": "MARKOK",
+   "tier": 2,
+   "fa": "Sundance306ish/AOTMARK.agc",
+   "fb": "Colossus249/SXTMARK.agc"
+  },
+  {
+   "a": "ONULLAGE",
+   "b": "BVECTORS",
+   "tier": 2,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "XNBNDX",
+   "b": "V37KLEAN",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "P40IN",
+   "b": "SPSOFF",
+   "tier": 2,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "T6JOBCHK",
+   "b": "NEGOPT",
+   "tier": 2,
+   "fa": "Sundance306ish/T6-RUPT_PROGRAMS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "GOMARK4",
+   "b": "S52.2",
+   "tier": 2,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "MATMOVE",
+   "b": "REFLASH",
+   "tier": 2,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "AGSINIT",
+   "b": "ZTOCSC",
+   "tier": 2,
+   "fa": "Sundance306ish/AGS_INITIALIZATION.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "GODSPR",
+   "b": "EXDAP4",
+   "tier": 2,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "REFLASH",
+   "b": "STEERING",
+   "tier": 2,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "FASTCHNG",
+   "b": "GODSPR",
+   "tier": 2,
+   "fa": "Sundance306ish/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "OUTOFLIM",
+   "b": "ENDEXIT",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "P20LEMB7",
+   "b": "FLUSHJET",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "ROSEN",
+   "b": "DOTVCON",
+   "tier": 2,
+   "fa": "Sundance306ish/P70-P71.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "REDOEXTP",
+   "b": "CSMCONIC",
+   "tier": 2,
+   "fa": "Sundance306ish/R31.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "SETXDSP",
+   "b": "NEWDELHI",
+   "tier": 2,
+   "fa": "Sundance306ish/SERVICE_ROUTINES.agc",
+   "fb": "Colossus249/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "MIDGIM",
+   "b": "S30.1",
+   "tier": 2,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P30,P37.agc"
+  },
+  {
+   "a": "V37KLEAN",
+   "b": "ZEROJET",
+   "tier": 2,
+   "fa": "Sundance306ish/FRESH_START_AND_RESTART.agc",
+   "fb": "Colossus249/RCS-CSM_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "CSI/A",
+   "b": "P20FLGON",
+   "tier": 2,
+   "fa": "Sundance306ish/P32-P35,_P72-P75.agc",
+   "fb": "Colossus249/P30,P37.agc"
+  },
+  {
+   "a": "CSMPREC",
+   "b": "R52E",
+   "tier": 2,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "?GUIDSUB",
+   "b": "INITIALW",
+   "tier": 2,
+   "fa": "Sundance306ish/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "G+N,AUTO",
+   "b": "S61.2",
+   "tier": 2,
+   "fa": "Sundance306ish/R60,R62.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "NOORBINT",
+   "b": "LIGHTSET",
+   "tier": 2,
+   "fa": "Sundance306ish/FRESH_START_AND_RESTART.agc",
+   "fb": "Colossus249/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "BADRAD",
+   "b": "RETRN3",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "DATGDCHK",
+   "b": "STEERULL",
+   "tier": 2,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "KILLTASK",
+   "b": "EARTHR",
+   "tier": 2,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "DSPSIGN",
+   "b": "DSPSIGN",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ORIGCHNG",
+   "b": "ORIGCHNG",
+   "tier": 3,
+   "fa": "Sundance306ish/ORBITAL_INTEGRATION.agc",
+   "fb": "Colossus249/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "IFAILJMP",
+   "b": "IFAILJMP",
+   "tier": 3,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "KEPPREP",
+   "b": "KEPPREP",
+   "tier": 3,
+   "fa": "Sundance306ish/ORBITAL_INTEGRATION.agc",
+   "fb": "Colossus249/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "ARCTRIG",
+   "b": "ARCTRIG",
+   "tier": 3,
+   "fa": "Sundance306ish/INFLIGHT_ALIGNMENT_ROUTINES.agc",
+   "fb": "Colossus249/INFLIGHT_ALIGNMENT_ROUTINES.agc"
+  },
+  {
+   "a": "INTEGRVS",
+   "b": "INTEGRVS",
+   "tier": 3,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "SETEBANK",
+   "b": "SETEBANK",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "PURRS4",
+   "b": "PURRS4",
+   "tier": 3,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "TOTATTER",
+   "b": "SETPRFLG",
+   "tier": 3,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "11DSPIN",
+   "b": "11DSPIN",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DPINSF",
+   "b": "DPINSF",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "BINROUND",
+   "b": "BINROUND",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "EARTHL",
+   "b": "EARTHL",
+   "tier": 3,
+   "fa": "Sundance306ish/PLANETARY_INERTIAL_ORIENTATION.agc",
+   "fb": "Colossus249/PLANETARY_INERTIAL_ORIENTATION.agc"
+  },
+  {
+   "a": "TRG*NBSM",
+   "b": "TRG*NBSM",
+   "tier": 3,
+   "fa": "Sundance306ish/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Colossus249/POWERED_FLIGHT_SUBROUTINES.agc"
+  },
+  {
+   "a": "TLIM",
+   "b": "TLIM",
+   "tier": 3,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "STATEXTP",
+   "b": "STATEXTP",
+   "tier": 3,
+   "fa": "Sundance306ish/R31.agc",
+   "fb": "Colossus249/R31.agc"
+  },
+  {
+   "a": "TIMESTEP",
+   "b": "TIMESTEP",
+   "tier": 3,
+   "fa": "Sundance306ish/ORBITAL_INTEGRATION.agc",
+   "fb": "Colossus249/ORBITAL_INTEGRATION.agc"
+  },
+  {
+   "a": "IMUCAGE",
+   "b": "IMUCAGE",
+   "tier": 3,
+   "fa": "Sundance306ish/T4RUPT_PROGRAM.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "SVDWN2",
+   "b": "SVDWN2",
+   "tier": 3,
+   "fa": "Sundance306ish/LEM_GEOMETRY.agc",
+   "fb": "Colossus249/CSM_GEOMETRY.agc"
+  },
+  {
+   "a": "UPDATOFF",
+   "b": "V62",
+   "tier": 3,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "SNUFFOUT",
+   "b": "CSMVEC",
+   "tier": 3,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "ARCTAN",
+   "b": "SETRE",
+   "tier": 3,
+   "fa": "Sundance306ish/LATITUDE_LONGITUDE_SUBROUTINES.agc",
+   "fb": "Colossus249/LATITUDE_LONGITUDE_SUBROUTINES.agc"
+  },
+  {
+   "a": "DSPB",
+   "b": "DSPC",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPC",
+   "b": "DSPB",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ARTOUTSF",
+   "b": "ARTOUTSF",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DRIFTSUB",
+   "b": "DRIFTSUB",
+   "tier": 3,
+   "fa": "Sundance306ish/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Colossus249/IMU_COMPENSATION_PACKAGE.agc"
+  },
+  {
+   "a": "ERTHRVSE",
+   "b": "ERTHRVSE",
+   "tier": 3,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "USPRCADR",
+   "b": "USPRCADR",
+   "tier": 3,
+   "fa": "Sundance306ish/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Colossus249/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "SETGAMMA",
+   "b": "SETGAMMA",
+   "tier": 3,
+   "fa": "Sundance306ish/LATITUDE_LONGITUDE_SUBROUTINES.agc",
+   "fb": "Colossus249/LATITUDE_LONGITUDE_SUBROUTINES.agc"
+  },
+  {
+   "a": "P75",
+   "b": "P75",
+   "tier": 3,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "TPLEFTN",
+   "b": "TPLEFTN",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "VBZERO",
+   "b": "VBZERO",
+   "tier": 3,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "GCOMPSUB",
+   "b": "GCOMPSUB",
+   "tier": 3,
+   "fa": "Sundance306ish/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Colossus249/IMU_COMPENSATION_PACKAGE.agc"
+  },
+  {
+   "a": "TORQUE",
+   "b": "TORQUE",
+   "tier": 3,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "VALMIS",
+   "b": "VALMIS",
+   "tier": 3,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "P20LEMB1",
+   "b": "SETSURF",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "LOMAT",
+   "b": "LOMAT",
+   "tier": 3,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "P35",
+   "b": "P35",
+   "tier": 3,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "DSPRND",
+   "b": "DSPRND",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DEGCOM",
+   "b": "DEGCOM",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "AROUT1SF",
+   "b": "AROUT1SF",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CONUMNOR",
+   "b": "CONUMNOR",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DPINSF2",
+   "b": "DPINSF2",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DPINSF4",
+   "b": "DPINSF4",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "LIMITCOM",
+   "b": "LIMITCOM",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "+LIMIT",
+   "b": "+LIMIT",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ARTIN1SF",
+   "b": "ARTIN1SF",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "GTSFIN",
+   "b": "GTSFIN",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_NOUN_TABLES.agc",
+   "fb": "Colossus249/PINBALL_NOUN_TABLES.agc"
+  },
+  {
+   "a": "CALCTPER",
+   "b": "CALCTPER",
+   "tier": 3,
+   "fa": "Sundance306ish/TIME_OF_FREE_FALL.agc",
+   "fb": "Colossus249/TIME_OF_FREE_FALL.agc"
+  },
+  {
+   "a": "GEOM",
+   "b": "GEOM",
+   "tier": 3,
+   "fa": "Sundance306ish/CONIC_SUBROUTINES.agc",
+   "fb": "Colossus249/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "LAMENTER",
+   "b": "LAMENTER",
+   "tier": 3,
+   "fa": "Sundance306ish/CONIC_SUBROUTINES.agc",
+   "fb": "Colossus249/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "OP/INERT",
+   "b": "OP/INERT",
+   "tier": 3,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "P3XORP7X",
+   "b": "P3XORP7X",
+   "tier": 3,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "SGNTO1",
+   "b": "SGNTO1",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "+DECSGN",
+   "b": "+DECSGN",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "VBRQWAIT",
+   "b": "VBRQWAIT",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "NEWSTATE",
+   "b": "NEWSTATE",
+   "tier": 3,
+   "fa": "Sundance306ish/CONIC_SUBROUTINES.agc",
+   "fb": "Colossus249/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "PARAM",
+   "b": "PARAM",
+   "tier": 3,
+   "fa": "Sundance306ish/CONIC_SUBROUTINES.agc",
+   "fb": "Colossus249/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "ITERATOR",
+   "b": "ITERATOR",
+   "tier": 3,
+   "fa": "Sundance306ish/CONIC_SUBROUTINES.agc",
+   "fb": "Colossus249/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "TFFCONMU",
+   "b": "TFFCONMU",
+   "tier": 3,
+   "fa": "Sundance306ish/TIME_OF_FREE_FALL.agc",
+   "fb": "Colossus249/TIME_OF_FREE_FALL.agc"
+  },
+  {
+   "a": "S3435.25",
+   "b": "S3435.25",
+   "tier": 3,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "CSMCONIC",
+   "b": "LEMCONIC",
+   "tier": 3,
+   "fa": "Sundance306ish/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Colossus249/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "LOCSAM",
+   "b": "AXISGEN",
+   "tier": 3,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/INFLIGHT_ALIGNMENT_ROUTINES.agc"
+  },
+  {
+   "a": "P20FLGON",
+   "b": "LFTFLGON",
+   "tier": 3,
+   "fa": "Sundance306ish/P32-P35,_P72-P75.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "SGNCOM",
+   "b": "SGNCOM",
+   "tier": 3,
+   "fa": "Sundance306ish/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "CALCPERR",
+   "b": "NEEDLER",
+   "tier": 3,
+   "fa": "Sundance306ish/P-AXIS_RCS_AUTOPILOT.agc",
+   "fb": "Colossus249/RCS-CSM_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "OCCULT",
+   "b": "OCCULT",
+   "tier": 3,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "SETTRKF",
+   "b": "OCDUFTST",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "INCORP2",
+   "b": "RTENCK2",
+   "tier": 3,
+   "fa": "Sundance306ish/MEASUREMENT_INCORPORATION.agc",
+   "fb": "Colossus249/P37,P70.agc"
+  },
+  {
+   "a": "GET+MGA",
+   "b": "GET+MGA",
+   "tier": 3,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "DCMCL2",
+   "b": "GONEGLAD",
+   "tier": 3,
+   "fa": "Sundance306ish/FINDCDUW_-_GUIDAP_INTERFACE.agc",
+   "fb": "Colossus249/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "CHKRTDB",
+   "b": "VARGAINS",
+   "tier": 3,
+   "fa": "Sundance306ish/Q,R-AXES_RCS_AUTOPILOT.agc",
+   "fb": "Colossus249/TVCEXECUTIVE.agc"
+  },
+  {
+   "a": "SETRE",
+   "b": "CALCTLS",
+   "tier": 3,
+   "fa": "Sundance306ish/LATITUDE_LONGITUDE_SUBROUTINES.agc",
+   "fb": "Colossus249/LUNAR_LANDMARK_SELECTION_FOR_CM.agc"
+  },
+  {
+   "a": "DOT6RUPT",
+   "b": "BIASCOM",
+   "tier": 3,
+   "fa": "Sundance306ish/T6-RUPT_PROGRAMS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "R24LEM",
+   "b": "P66END",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "TFFRP/RA",
+   "b": "TFFRP/RA",
+   "tier": 3,
+   "fa": "Sundance306ish/TIME_OF_FREE_FALL.agc",
+   "fb": "Colossus249/TIME_OF_FREE_FALL.agc"
+  },
+  {
+   "a": "NOMINIMP",
+   "b": "V60",
+   "tier": 3,
+   "fa": "Sundance306ish/EXTENDED_VERBS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "RADARANG",
+   "b": "S22F2410",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "LSORIENT",
+   "b": "TAR/EREF",
+   "tier": 3,
+   "fa": "Sundance306ish/P51-P53.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "P1XROT",
+   "b": "STARTEN1",
+   "tier": 3,
+   "fa": "Sundance306ish/P10,P11.agc",
+   "fb": "Colossus249/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "CSI/B2",
+   "b": "CONCAUL",
+   "tier": 3,
+   "fa": "Sundance306ish/P32-P35,_P72-P75.agc",
+   "fb": "Colossus249/TPI_SEARCH.agc"
+  },
+  {
+   "a": "RRLIMCHK",
+   "b": "TVCINIT4",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/TVCINITIALIZE.agc"
+  },
+  {
+   "a": "INTGRCAL",
+   "b": "S2231X13",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "CALCCMD",
+   "b": "CMPOS",
+   "tier": 3,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "R23LEM3",
+   "b": "REGODSPR",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "GETULC",
+   "b": "S22CALRC",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "UNWCTEST",
+   "b": "GLIMITER",
+   "tier": 3,
+   "fa": "Sundance306ish/FINDCDUW_-_GUIDAP_INTERFACE.agc",
+   "fb": "Colossus249/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "CHEKBITS",
+   "b": "DPADD",
+   "tier": 3,
+   "fa": "Sundance306ish/DAPIDLER_PROGRAM.agc",
+   "fb": "Colossus249/MYSUBS.agc"
+  },
+  {
+   "a": "QERRCALC",
+   "b": "SMALLMP",
+   "tier": 3,
+   "fa": "Sundance306ish/Q,R-AXES_RCS_AUTOPILOT.agc",
+   "fb": "Colossus249/MYSUBS.agc"
+  },
+  {
+   "a": "SCALCHNG",
+   "b": "P41CSM",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "PITFALL",
+   "b": "V52",
+   "tier": 3,
+   "fa": "Sundance306ish/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "CALLQERR",
+   "b": "CM/FDAIR",
+   "tier": 3,
+   "fa": "Sundance306ish/Q,R-AXES_RCS_AUTOPILOT.agc",
+   "fb": "Colossus249/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "LALOTORV",
+   "b": "RPTOLONG",
+   "tier": 3,
+   "fa": "Sundance306ish/LATITUDE_LONGITUDE_SUBROUTINES.agc",
+   "fb": "Colossus249/LUNAR_LANDMARK_SELECTION_FOR_CM.agc"
+  },
+  {
+   "a": "MASSMULT",
+   "b": "OPTDEGIN",
+   "tier": 3,
+   "fa": "Sundance306ish/THROTTLE_CONTROL_ROUTINES.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "BACKHAND",
+   "b": "TVCINIT1",
+   "tier": 3,
+   "fa": "Sundance306ish/Q,R-AXES_RCS_AUTOPILOT.agc",
+   "fb": "Colossus249/TVCINITIALIZE.agc"
+  },
+  {
+   "a": "SPSIN",
+   "b": "NBSM",
+   "tier": 3,
+   "fa": "Sundance306ish/SINGLE_PRECISION_SUBROUTINES.agc",
+   "fb": "Colossus249/POWERED_FLIGHT_SUBROUTINES.agc"
+  },
+  {
+   "a": "RROUT",
+   "b": "NOGAMDOT",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/CM_BODY_ATTITUDE.agc"
+  },
+  {
+   "a": "RRLIMNB",
+   "b": "ROLLDAP",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/TVCROLLDAP.agc"
+  },
+  {
+   "a": "R23LEM",
+   "b": "REDOSAT",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P11.agc"
+  },
+  {
+   "a": "LGCUPDTE",
+   "b": "GETUM",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "VECSHIFT",
+   "b": "GETARG",
+   "tier": 3,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/P30,P37.agc"
+  },
+  {
+   "a": "REFLASHR",
+   "b": "SETMINDB",
+   "tier": 3,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "DCMCL1",
+   "b": "KEP2",
+   "tier": 3,
+   "fa": "Sundance306ish/FINDCDUW_-_GUIDAP_INTERFACE.agc",
+   "fb": "Colossus249/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "SETPOS1",
+   "b": "ROTA",
+   "tier": 3,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "GET.LVC",
+   "b": "MAXCHK",
+   "tier": 3,
+   "fa": "Sundance306ish/P34-P35,_P74-P75.agc",
+   "fb": "Colossus249/R30.agc"
+  },
+  {
+   "a": "DISINDAT",
+   "b": "WTGTSMPL",
+   "tier": 3,
+   "fa": "Sundance306ish/LANDING_ANALOG_DISPLAYS.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "TRYSWS",
+   "b": "AGAIN",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "PIPASR",
+   "b": "GETON1",
+   "tier": 3,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "<BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE>:66",
+   "b": "AUTOCK",
+   "tier": 3,
+   "fa": "Sundance306ish/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Colossus249/P20-P25.agc"
+  },
+  {
+   "a": "FLTRSUB",
+   "b": "P67",
+   "tier": 3,
+   "fa": "Sundance306ish/FINDCDUW_-_GUIDAP_INTERFACE.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "WRITEP",
+   "b": "OPDEGOUT",
+   "tier": 3,
+   "fa": "Sundance306ish/T6-RUPT_PROGRAMS.agc",
+   "fb": "Colossus249/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ROTATE",
+   "b": "INVC100",
+   "tier": 3,
+   "fa": "Sundance306ish/P32-P35,_P72-P75.agc",
+   "fb": "Colossus249/P37,P70.agc"
+  },
+  {
+   "a": "COASTSET",
+   "b": "RCSUP",
+   "tier": 3,
+   "fa": "Sundance306ish/P40-P47.agc",
+   "fb": "Colossus249/P40-P47.agc"
+  },
+  {
+   "a": "CALCGRAV",
+   "b": "P66",
+   "tier": 3,
+   "fa": "Sundance306ish/SERVICER.agc",
+   "fb": "Colossus249/P61-P67.agc"
+  },
+  {
+   "a": "MARKBRAN",
+   "b": "P52J",
+   "tier": 3,
+   "fa": "Sundance306ish/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "LUNSFCHK",
+   "b": "MASSPROP",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/TVCMASSPROP.agc"
+  },
+  {
+   "a": "OVERSUB",
+   "b": "REDORCS",
+   "tier": 3,
+   "fa": "Sundance306ish/P-AXIS_RCS_AUTOPILOT.agc",
+   "fb": "Colossus249/RCS-CSM_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "RMODINV",
+   "b": "COM52",
+   "tier": 3,
+   "fa": "Sundance306ish/P20-P25.agc",
+   "fb": "Colossus249/P51-P53.agc"
+  },
+  {
+   "a": "ZEROENBL",
+   "b": "SATSTICK",
+   "tier": 3,
+   "fa": "Sundance306ish/P-AXIS_RCS_AUTOPILOT.agc",
+   "fb": "Colossus249/P11.agc"
+  },
+  {
+   "a": "EARTHR",
+   "b": "SLEEPIE",
+   "tier": 3,
+   "fa": "Sundance306ish/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "DVOVSUB",
+   "b": "LMTOCM",
+   "tier": 3,
+   "fa": "Sundance306ish/AOSTASK_AND_AOSJOB.agc",
+   "fb": "Colossus249/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "LIMITSUB",
+   "b": "UPCONTRL",
+   "tier": 3,
+   "fa": "Sundance306ish/FINDCDUW_-_GUIDAP_INTERFACE.agc",
+   "fb": "Colossus249/REENTRY_CONTROL.agc"
+  },
+  {
+   "a": "CDU*SMNB",
+   "b": "MARKEND",
+   "tier": 3,
+   "fa": "Sundance306ish/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Colossus249/DISPLAY_INTERFACE_ROUTINES.agc"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+craft,apollo,program,rankin_release,source,rankin_new_words_between,ours_apollo11_lines_not_present,ratio
+CM,8,Colossus237,COLOSSUS I,original listing,2255,2787,1.24
+CM,9,Colossus249,COLOSSUS 1A,original listing,2145,2576,1.2
+CM,10,Comanche045,COLOSSUS 2,"reconstruction, checksums match",110,140,1.27
+CM,12,Comanche067,COLOSSUS 2C,"reconstruction, checksums match",215,222,1.03
+CM,13,Comanche072,COLOSSUS 2D,"reconstruction, checksums match",249,304,1.22
+LM,9,Sundance306ish,SUNDANCE,"reconstruction, checksums not confirmed",12870,7406,0.58
+LM,10,Luminary069,LUMINARY 1,original listing,2310,2248,0.97
+LM,12,Luminary116,LUMINARY 1B,original listing,700,885,1.26
+LM,13,Luminary131,LUMINARY 1C,original listing,850,1024,1.2
+LM,14,Luminary178,LUMINARY 1D,"reconstruction, checksums match",1790,2460,1.37

@@ -1,0 +1,98 @@
+{
+ "a": "Sundance306ish",
+ "b": "Colossus249",
+ "routines_a": 1400,
+ "routines_b": 1496,
+ "loc_a": 36592,
+ "names_shared": 948,
+ "unique_name_anchors": 948,
+ "sfs_pairs": 1145,
+ "cutoffs_p99_random": {
+  "T": 0.6,
+  "B": 0.788,
+  "C": 0.137,
+  "L": 0.0,
+  "D": 0.182,
+  "W": 0.333,
+  "P": 0.5
+ },
+ "verdicts": {
+  "unchanged": {
+   "n": 654,
+   "loc": 9225,
+   "share_n": 0.4671,
+   "share_loc": 0.2521
+  },
+  "edited": {
+   "n": 148,
+   "loc": 8467,
+   "share_n": 0.1057,
+   "share_loc": 0.2314
+  },
+  "recoded": {
+   "n": 146,
+   "loc": 3382,
+   "share_n": 0.1043,
+   "share_loc": 0.0924
+  },
+  "renamed copy": {
+   "n": 33,
+   "loc": 871,
+   "share_n": 0.0236,
+   "share_loc": 0.0238
+  },
+  "weak match": {
+   "n": 302,
+   "loc": 11943,
+   "share_n": 0.2157,
+   "share_loc": 0.3264
+  },
+  "gone": {
+   "n": 117,
+   "loc": 2704,
+   "share_n": 0.0836,
+   "share_loc": 0.0739
+  }
+ },
+ "layer_kept_of_observable": {
+  "T": {
+   "kept": 706,
+   "tie": 0,
+   "observable": 914
+  },
+  "B": {
+   "kept": 377,
+   "tie": 173,
+   "observable": 643
+  },
+  "C": {
+   "kept": 730,
+   "tie": 19,
+   "observable": 825
+  },
+  "L": {
+   "kept": 150,
+   "tie": 12,
+   "observable": 212
+  },
+  "D": {
+   "kept": 770,
+   "tie": 71,
+   "observable": 906
+  },
+  "W": {
+   "kept": 505,
+   "tie": 48,
+   "observable": 579
+  },
+  "P": {
+   "kept": 792,
+   "tie": 34,
+   "observable": 948
+  }
+ },
+ "new_in_b": {
+  "n": 201,
+  "loc": 6290
+ }
+}

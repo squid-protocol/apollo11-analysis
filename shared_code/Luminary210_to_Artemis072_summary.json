@@ -1,0 +1,98 @@
+{
+ "a": "Luminary210",
+ "b": "Artemis072",
+ "routines_a": 1458,
+ "routines_b": 1523,
+ "loc_a": 39535,
+ "names_shared": 896,
+ "unique_name_anchors": 896,
+ "sfs_pairs": 1121,
+ "cutoffs_p99_random": {
+  "T": 0.6,
+  "B": 0.79,
+  "C": 0.141,
+  "L": 0.0,
+  "D": 0.2,
+  "W": 0.333,
+  "P": 0.5
+ },
+ "verdicts": {
+  "unchanged": {
+   "n": 448,
+   "loc": 6300,
+   "share_n": 0.3073,
+   "share_loc": 0.1594
+  },
+  "edited": {
+   "n": 192,
+   "loc": 7983,
+   "share_n": 0.1317,
+   "share_loc": 0.2019
+  },
+  "recoded": {
+   "n": 256,
+   "loc": 6683,
+   "share_n": 0.1756,
+   "share_loc": 0.169
+  },
+  "renamed copy": {
+   "n": 44,
+   "loc": 1146,
+   "share_n": 0.0302,
+   "share_loc": 0.029
+  },
+  "weak match": {
+   "n": 349,
+   "loc": 13517,
+   "share_n": 0.2394,
+   "share_loc": 0.3419
+  },
+  "gone": {
+   "n": 169,
+   "loc": 3906,
+   "share_n": 0.1159,
+   "share_loc": 0.0988
+  }
+ },
+ "layer_kept_of_observable": {
+  "T": {
+   "kept": 511,
+   "tie": 0,
+   "observable": 859
+  },
+  "B": {
+   "kept": 324,
+   "tie": 120,
+   "observable": 592
+  },
+  "C": {
+   "kept": 632,
+   "tie": 28,
+   "observable": 781
+  },
+  "L": {
+   "kept": 105,
+   "tie": 11,
+   "observable": 206
+  },
+  "D": {
+   "kept": 672,
+   "tie": 63,
+   "observable": 859
+  },
+  "W": {
+   "kept": 432,
+   "tie": 42,
+   "observable": 525
+  },
+  "P": {
+   "kept": 662,
+   "tie": 69,
+   "observable": 896
+  }
+ },
+ "new_in_b": {
+  "n": 223,
+  "loc": 5033
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "a": "Luminary069",
+ "b": "Comanche045",
+ "routines_a": 1445,
+ "routines_b": 1533,
+ "loc_a": 38794,
+ "names_shared": 969,
+ "unique_name_anchors": 969,
+ "sfs_pairs": 1164,
+ "cutoffs_p99_random": {
+  "T": 0.6,
+  "B": 0.791,
+  "C": 0.145,
+  "L": 0.0,
+  "D": 0.2,
+  "W": 0.333,
+  "P": 0.5
+ },
+ "verdicts": {
+  "unchanged": {
+   "n": 699,
+   "loc": 10723,
+   "share_n": 0.4837,
+   "share_loc": 0.2764
+  },
+  "edited": {
+   "n": 124,
+   "loc": 6750,
+   "share_n": 0.0858,
+   "share_loc": 0.174
+  },
+  "recoded": {
+   "n": 146,
+   "loc": 5114,
+   "share_n": 0.101,
+   "share_loc": 0.1318
+  },
+  "renamed copy": {
+   "n": 30,
+   "loc": 724,
+   "share_n": 0.0208,
+   "share_loc": 0.0187
+  },
+  "weak match": {
+   "n": 315,
+   "loc": 11744,
+   "share_n": 0.218,
+   "share_loc": 0.3027
+  },
+  "gone": {
+   "n": 131,
+   "loc": 3739,
+   "share_n": 0.0907,
+   "share_loc": 0.0964
+  }
+ },
+ "layer_kept_of_observable": {
+  "T": {
+   "kept": 723,
+   "tie": 0,
+   "observable": 934
+  },
+  "B": {
+   "kept": 375,
+   "tie": 190,
+   "observable": 667
+  },
+  "C": {
+   "kept": 741,
+   "tie": 36,
+   "observable": 865
+  },
+  "L": {
+   "kept": 145,
+   "tie": 10,
+   "observable": 221
+  },
+  "D": {
+   "kept": 774,
+   "tie": 74,
+   "observable": 922
+  },
+  "W": {
+   "kept": 516,
+   "tie": 46,
+   "observable": 596
+  },
+  "P": {
+   "kept": 784,
+   "tie": 41,
+   "observable": 969
+  }
+ },
+ "new_in_b": {
+  "n": 212,
+  "loc": 6917
+ }
+}

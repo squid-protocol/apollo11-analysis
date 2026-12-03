@@ -27,7 +27,7 @@
 | Apollo 9 | Colossus 249: original listing; first files typed from Luminary 131 files, then corrected | Sundance 306: **reconstruction attempt** from the mixed-revision SundanceXXX + features from Luminary 69 (memos, checklists, GSOPs); **checksums not confirmed** |
 | Apollo 10 | Comanche 045: **reconstructed** from Comanche 044 (itself from 055); checksums match NASA drawing 2021153D | Luminary 069: original listing; files typed from Luminary 99, then corrected against the scans (comment-proofed) |
 
-The same caveat as in `../later_missions/` applies to the original listings. Because the transcribers started from a neighbour's files, a missed difference would survive as a shared line, so the figures are **upper bounds of what the printouts show**.
+The same caveat as in `../later_missions/` applies to the original listings. Because the transcribers started from a neighbour's files, a missed difference would survive as a shared line, so the figures are **upper bounds of what the printouts show**. **Checked since:** our code-line counts agree with MIT's own 1972 per-release change counts (Rankin's thesis) to within 0.97-1.37x, so the inflation of the code figures is small (`../rankin_check/`). Sundance is the exception.
 
 ## Reading the measures backwards
 
