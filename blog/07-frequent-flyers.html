@@ -83,8 +83,8 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/TIME_OF_
 </blockquote>
 <p>This post is about that recycling: how much code carried over, what
 changed, what the two spacecraft shared, and which routines were the
-frequent flyers. At the end you can pick any routine from any of the 15
-programs and see where else it flew.</p>
+frequent flyers. At the end you can load any routine from any of the 15
+programs and read it side by side with its match in any other.</p>
 <h3 id="at-a-glance">At a glance</h3>
 <table>
 <colgroup>
@@ -188,7 +188,7 @@ which the Apollo 8 and 9 programs lack entirely, and about half of the
 thrust-vector-control autopilot.</li>
 </ul>
 <!-- EDITOR: Luminary 069 may compute XNB elsewhere under another name (FLESHPOT is absent, not necessarily the job).
-Check with the finder before saying "new capability"; as written we only say the routine is new. -->
+Check with the viewer before saying "new capability"; as written we only say the routine is new. -->
 <h2 id="after-apollo-11-steady-then-a-rework">3. After Apollo 11:
 steady, then a rework</h2>
 <table>
@@ -349,30 +349,40 @@ details, even though it was 97% the same as the next.</li>
 times.</p>
 <!-- EDITOR: "8 trips" can also be a mix (e.g. 5 CM + 3 LM); the label is the common case. The full per-routine list is
 lineage/flights.csv (columns flights, moon_trips, lm_landings). -->
-<h2 id="try-it-where-did-this-routine-fly">6. Try it: where did this
-routine fly?</h2>
-<p>Pick a program and a routine. The grid shows its best match in each
-of the other 14 programs; click a cell to see the two side by side, with
-the lines that have no partner highlighted.</p>
-<iframe src="../lineage/index.html#Luminary099/CALCTFF" style="width:100%;height:1150px;border:1px solid #ddd;border-radius:6px" title="Routine finder: one AGC routine across Apollo 8 to Skylab">
+<h2 id="try-it-any-routine-any-mission-side-by-side">6. Try it: any
+routine, any mission, side by side</h2>
+<p>This is the twin viewer from our first post, opened up to all 15
+programs. Load a routine from any program on the left and pick any other
+program on the right: the viewer finds the closest routine there and
+lines the two listings up row by row, giving each run of matching lines
+its own colour on both sides. The panel’s flight strip shows the
+routine’s match in every program at once, laid out by mission; click a
+tile to put that program on the right.</p>
+<iframe src="../lineage/index.html#Luminary099/CALCTFF@Colossus237" style="width:100%;height:1700px;border:1px solid #ddd;border-radius:6px" title="Apollo routine lineage viewer: any routine, any mission, side by side">
 </iframe>
-<p><a href="../lineage/index.html">Open the finder in its own tab</a>.
+<p><a href="../lineage/index.html">Open the viewer in its own tab</a>.
 Things to try:</p>
 <ul>
 <li><a
+href="../lineage/index.html#Luminary099/CALCTFF@Colossus237"><code>CALCTFF</code>,
+Apollo 11 lunar module vs Apollo 8 command module</a>: the same code, a
+craft and seven months apart.</li>
+<li><a
 href="../lineage/index.html#Comanche055/CSINEXT3@Sundance306ish"><code>CSINEXT3</code>
-in Apollo 11’s command module</a>: absent from Apollo 8 and 9’s command
-modules, about 91% present in every lunar module.</li>
+vs Sundance’s <code>CSI/B2</code></a>: the command module’s rendezvous
+code, found in the lunar module first.</li>
 <li><a
-href="../lineage/index.html#Luminary099/FLESHPOT"><code>FLESHPOT</code></a>:
-new for Apollo 11, then on every landing after it.</li>
+href="../lineage/index.html#Luminary099/FLESHPOT@Luminary069"><code>FLESHPOT</code>
+vs Apollo 10</a>: not there yet; then on every landing after.</li>
 <li><a
-href="../lineage/index.html#Comanche055/CONCAUL"><code>CONCAUL</code></a>:
-flew Apollo 8 to 13, gone by Apollo 15.</li>
+href="../lineage/index.html#Comanche055/CONCAUL@Artemis072"><code>CONCAUL</code>
+vs Artemis</a>: flew Apollo 8 to 13, gone by Apollo 15.</li>
 <li><a
-href="../lineage/index.html#Luminary210/STARTP66"><code>STARTP66</code></a>:
-a J-mission addition you can look for in older programs.</li>
+href="../lineage/index.html#Luminary210/STARTP66@Luminary099"><code>STARTP66</code>,
+Apollo 15-17 vs Apollo 11</a>: a J-mission addition.</li>
 </ul>
+<!-- EDITOR: the viewer is lineage/index.html, styled after viewer/index.html (post 01). Links take the form
+#Program/ROUTINE@OtherProgram[/ROUTINE]; names with "/" are URL-encoded (S33%2F34.1). -->
 <h2 id="can-we-trust-the-numbers">7. Can we trust the numbers?</h2>
 <figure>
 <img src="img/07-rankin.svg"
@@ -459,7 +469,7 @@ href="https://shape-of-code.com/2025/02/09/apollo-guidance-computer-software-dev
 class="uri">https://shape-of-code.com/2025/02/09/apollo-guidance-computer-software-development-process/</a>.</li>
 <li>Our studies in this repo: <code>later_missions/</code>,
 <code>earlier_missions/</code>, <code>shared_code/</code>,
-<code>rankin_check/</code>, and <code>lineage/</code> (the finder and
+<code>rankin_check/</code>, and <code>lineage/</code> (the viewer and
 <code>flights.csv</code>).</li>
 </ul>
 </body>

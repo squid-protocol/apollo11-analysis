@@ -34,7 +34,7 @@ When Apollo 8 left for the Moon in December 1968, its command module computer al
 >
 > [Luminary 099, TIME_OF_FREE_FALL.agc, lines 38-39](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/TIME_OF_FREE_FALL.agc#L38)
 
-This post is about that recycling: how much code carried over, what changed, what the two spacecraft shared, and which routines were the frequent flyers. At the end you can pick any routine from any of the 15 programs and see where else it flew.
+This post is about that recycling: how much code carried over, what changed, what the two spacecraft shared, and which routines were the frequent flyers. At the end you can load any routine from any of the 15 programs and read it side by side with its match in any other.
 
 ### At a glance
 
@@ -77,7 +77,7 @@ So what was new for the first landing? The last 7-8% was mostly the landing itse
 - In the command module, the CSI/CDH rendezvous programs P32 and P33, which the Apollo 8 and 9 programs lack entirely, and about half of the thrust-vector-control autopilot.
 
 <!-- EDITOR: Luminary 069 may compute XNB elsewhere under another name (FLESHPOT is absent, not necessarily the job).
-Check with the finder before saying "new capability"; as written we only say the routine is new. -->
+Check with the viewer before saying "new capability"; as written we only say the routine is new. -->
 
 ## 3. After Apollo 11: steady, then a rework
 
@@ -136,18 +136,22 @@ The lunar module also landed six times (Apollo 11, 12, 14, 15, 16, 17). **1,848*
 <!-- EDITOR: "8 trips" can also be a mix (e.g. 5 CM + 3 LM); the label is the common case. The full per-routine list is
 lineage/flights.csv (columns flights, moon_trips, lm_landings). -->
 
-## 6. Try it: where did this routine fly?
+## 6. Try it: any routine, any mission, side by side
 
-Pick a program and a routine. The grid shows its best match in each of the other 14 programs; click a cell to see the two side by side, with the lines that have no partner highlighted.
+This is the twin viewer from our first post, opened up to all 15 programs. Load a routine from any program on the left and pick any other program on the right: the viewer finds the closest routine there and lines the two listings up row by row, giving each run of matching lines its own colour on both sides. The panel's flight strip shows the routine's match in every program at once, laid out by mission; click a tile to put that program on the right.
 
-<iframe src="../lineage/index.html#Luminary099/CALCTFF" style="width:100%;height:1150px;border:1px solid #ddd;border-radius:6px" title="Routine finder: one AGC routine across Apollo 8 to Skylab"></iframe>
+<iframe src="../lineage/index.html#Luminary099/CALCTFF@Colossus237" style="width:100%;height:1700px;border:1px solid #ddd;border-radius:6px" title="Apollo routine lineage viewer: any routine, any mission, side by side"></iframe>
 
-[Open the finder in its own tab](../lineage/index.html). Things to try:
+[Open the viewer in its own tab](../lineage/index.html). Things to try:
 
-- [`CSINEXT3` in Apollo 11's command module](../lineage/index.html#Comanche055/CSINEXT3@Sundance306ish): absent from Apollo 8 and 9's command modules, about 91% present in every lunar module.
-- [`FLESHPOT`](../lineage/index.html#Luminary099/FLESHPOT): new for Apollo 11, then on every landing after it.
-- [`CONCAUL`](../lineage/index.html#Comanche055/CONCAUL): flew Apollo 8 to 13, gone by Apollo 15.
-- [`STARTP66`](../lineage/index.html#Luminary210/STARTP66): a J-mission addition you can look for in older programs.
+- [`CALCTFF`, Apollo 11 lunar module vs Apollo 8 command module](../lineage/index.html#Luminary099/CALCTFF@Colossus237): the same code, a craft and seven months apart.
+- [`CSINEXT3` vs Sundance's `CSI/B2`](../lineage/index.html#Comanche055/CSINEXT3@Sundance306ish): the command module's rendezvous code, found in the lunar module first.
+- [`FLESHPOT` vs Apollo 10](../lineage/index.html#Luminary099/FLESHPOT@Luminary069): not there yet; then on every landing after.
+- [`CONCAUL` vs Artemis](../lineage/index.html#Comanche055/CONCAUL@Artemis072): flew Apollo 8 to 13, gone by Apollo 15.
+- [`STARTP66`, Apollo 15-17 vs Apollo 11](../lineage/index.html#Luminary210/STARTP66@Luminary099): a J-mission addition.
+
+<!-- EDITOR: the viewer is lineage/index.html, styled after viewer/index.html (post 01). Links take the form
+#Program/ROUTINE@OtherProgram[/ROUTINE]; names with "/" are URL-encoded (S33%2F34.1). -->
 
 ## 7. Can we trust the numbers?
 
@@ -184,4 +188,4 @@ operations into one word). Keep that sentence if a reader asks why ours runs a l
 - Virtual AGC, source code of all 15 programs, commit b2608ca: <https://github.com/virtualagc/virtualagc>; program pages: [Colossus](https://www.ibiblio.org/apollo/Colossus.html), [Luminary](https://www.ibiblio.org/apollo/Luminary.html).
 - Daniel A. Rankin, *A model of the cost of software development for the Apollo spacecraft computer*, MIT Sloan School M.S. thesis, 1972, Table 1 and Figure 6: [DSpace](https://dspace.mit.edu/handle/1721.1/14107), [full text](https://ibiblio.org/apollo/hrst/archive/1728.pdf).
 - Derek Jones, "Apollo guidance computer software development process", *The Shape of Code*, 9 February 2025: <https://shape-of-code.com/2025/02/09/apollo-guidance-computer-software-development-process/>.
-- Our studies in this repo: `later_missions/`, `earlier_missions/`, `shared_code/`, `rankin_check/`, and `lineage/` (the finder and `flights.csv`).
+- Our studies in this repo: `later_missions/`, `earlier_missions/`, `shared_code/`, `rankin_check/`, and `lineage/` (the viewer and `flights.csv`).

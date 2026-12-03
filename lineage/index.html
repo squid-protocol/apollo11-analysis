@@ -3,180 +3,356 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Routine finder: one AGC routine across Apollo 8 to Skylab</title>
+<title>Apollo Routine Lineage: any routine, any mission, side by side</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
-:root{--ink:#222;--muted:#666;--line:#e3e3e3;--accent:#2a6db0;--bg:#fff;--soft:#f6f7f9;--miss:#fde7c7;--missink:#7a4a00}
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.45 Georgia,serif;color:var(--ink);background:var(--bg)}
-.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 30px}
-h1{font-size:20px;margin:0 0 4px}
-.sub{color:var(--muted);font-size:13px;margin-bottom:12px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}
-.controls label{font-size:12px;color:var(--muted);display:block}
-select,input{font:14px Georgia,serif;padding:5px 6px;border:1px solid #bbb;border-radius:4px;background:#fff}
-#q{width:260px}
-.presets{font-size:13px;margin:6px 0 10px}
-.presets button,.btn{font:12px Georgia,serif;margin:2px 3px 2px 0;padding:3px 8px;border:1px solid #c9ccd1;border-radius:12px;background:var(--soft);cursor:pointer}
-.presets button:hover,.btn:hover{border-color:var(--accent)}
-#hits{display:none;position:absolute;z-index:5;background:#fff;border:1px solid #bbb;border-radius:4px;max-height:300px;overflow:auto;width:420px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-#hits div{padding:4px 8px;cursor:pointer;font-size:13px}
-#hits div:hover,#hits div.sel{background:#eef3fa}
-#hits small{color:var(--muted)}
-.card{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0;background:#fff}
-#log{font-size:15px}
-#log b{font-size:17px}
-.grid{display:grid;grid-template-columns:70px repeat(9,1fr);gap:4px;font-size:12px;margin-top:6px}
-.gh{color:var(--muted);text-align:center;padding:2px 0;font-size:11.5px}
-.gh.a11{color:var(--ink);font-weight:bold}
-.rl{color:var(--muted);align-self:center;font-size:12px}
-.cell{border:1px solid var(--line);border-radius:5px;padding:5px 6px;min-height:74px;cursor:pointer;position:relative;background:#fff}
-.cell:hover{border-color:var(--accent)}
-.cell.cur{outline:2px solid var(--accent)}
-.cell.na{cursor:default;color:#aaa;background:repeating-linear-gradient(45deg,#fafafa,#fafafa 6px,#f2f2f2 6px,#f2f2f2 12px)}
-.cell .pn{font-weight:bold;font-size:12px}
-.cell .pct{font-size:18px;font-weight:bold;margin-top:2px}
-.cell .as{color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cell .bar{height:5px;border-radius:3px;background:#eceff3;margin-top:4px;overflow:hidden}
-.cell .bar i{display:block;height:100%;border-radius:3px}
-.cell .moon{position:absolute;top:4px;right:6px;font-size:11px;color:#8a6d00}
-.cell.self{background:#f3f7fc}
-.legend{font-size:12px;color:var(--muted);margin-top:6px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.sw{display:inline-block;width:28px;height:8px;border-radius:3px;vertical-align:middle;margin-right:4px}
-.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.twin>div{min-width:0}
-.twin h3{font-size:14px;margin:0 0 4px}
-.twin .meta{font-size:12px;color:var(--muted);margin-bottom:4px}
-pre{margin:0;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;tab-size:8;-moz-tab-size:8;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:6px 0;max-height:520px;overflow:auto}
-pre span{display:block;padding:0 8px;white-space:pre}
-pre .c{color:#7b7f86}
-pre .x{background:var(--miss);color:var(--missink)}
-pre .n{color:#aaa;display:inline-block;width:3.2em;text-align:right;margin-right:8px;user-select:none}
-.note{font-size:12px;color:var(--muted)}
-a{color:var(--accent)}
-@media (max-width:820px){.grid{grid-template-columns:44px repeat(9,minmax(64px,1fr));overflow-x:auto}.twin{grid-template-columns:1fr}}
+/* Same voice as viewer/index.html (the Apollo 11 twin viewer): MIT listings read under a DSKY readout.
+   Here either side can be any of 15 programs, Apollo 8 to Skylab; the flight strip shows where the routine flew. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#111412);--ink:light-dark(#141814,#e4ebe4);--mute:light-dark(#5b665c,#9aa79b);--panel:#2b2f2d;--panel2:#363b38;--el:#8dffa8;--elmute:#b7c9bb;--paper:light-dark(#fdfefb,#131a15);--line:light-dark(#cfd8cc,#2b352d);--amber:#ffb020;--blue:#7fb8ff;--guide:light-dark(#e6efe2,#1a231c);--nm:light-dark(#b25d00,#ffb020)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:18px max(4vw,16px)}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.05;letter-spacing:-.02em;margin:0 0 4px;text-wrap:balance}
+.lede{margin:0;color:var(--mute);max-width:80ch}
+.guide{background:var(--guide);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-top:14px;position:relative}
+.guide h2{font-size:16px;margin:0 0 6px}
+.guide ol{margin:0;padding-left:1.3em;max-width:95ch}
+.guide li{margin:3px 0}
+.guide .x{position:absolute;top:6px;right:6px;min-height:36px;padding:0 12px;font-weight:400}
+.rb{display:inline-block;width:46px;height:11px;border-radius:2px;vertical-align:0;background:linear-gradient(90deg,#e8505b,#f0a030,#e8d040,#50c060,#40a0e0,#8060d0)}
+#showguide{margin-top:10px;display:none}
+.starts{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.starts b{font-weight:600;margin-right:4px}
+.starts a{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.starts a:hover{border-color:var(--ink)}
+.sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:14px}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-content:start}
+.side h3{grid-column:1/-1;margin:0;font-size:15px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:3px}
+select,input,button{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:0 10px;width:100%}
+button{width:auto;cursor:pointer;font-weight:600;padding:0 16px}
+button:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.pick{position:relative}
+.hits{display:none;position:absolute;z-index:8;left:0;right:0;top:100%;background:var(--paper);border:1px solid var(--line);border-radius:6px;max-height:320px;overflow:auto;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.hits div{padding:6px 10px;cursor:pointer;font:14px "IBM Plex Mono",monospace}
+.hits div:hover,.hits div.sel{background:var(--guide)}
+.hits small{font-family:"IBM Plex Sans",sans-serif;color:var(--mute)}
+.alt{grid-column:1/-1;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.alt a{font:13px "IBM Plex Mono",monospace;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1px 6px;text-decoration:none;cursor:pointer}
+.alt a.on{border-color:var(--ink);font-weight:600}
+.stepper{display:flex;gap:8px;margin-top:10px;align-items:center;font-size:13px;color:var(--mute)}
+.dsky{background:var(--panel);color:var(--elmute);padding:18px max(4vw,16px) 20px}
+.pairname{font:600 clamp(22px,3vw,32px)/1.1 "IBM Plex Mono",monospace;color:var(--el);margin:0;overflow-wrap:anywhere}
+.pairname small{font-size:.55em;color:var(--elmute);font-weight:400}
+.kind{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:4px;background:var(--panel2);color:#fff;font-size:14px}
+.kind.k1{background:#1f5a32;color:var(--el)}.kind.k2{background:#204a5a;color:#bfe6ff}.kind.k3{background:#5a4a1f;color:#ffe2a8}.kind.k4{background:#4a2f22;color:#ffc6a8}
+.why{margin:8px 0 0;font-size:15px;max-width:85ch;color:#e4ebe4}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.num{background:#1d201f;border-radius:6px;padding:8px 10px;border-top:4px solid #555}
+.num .nm{display:block;font-size:13px;color:var(--elmute)}
+.num .v{display:block;font:600 20px/1.25 "IBM Plex Sans",sans-serif;color:#fff}
+.num .s{display:block;font:12px "IBM Plex Mono",monospace;color:#97a39a}
+.laycap{margin:16px 0 6px;font-size:14px;color:var(--elmute)}
+.laycap b{color:#fff;font-weight:600}
+.strip{display:grid;grid-template-columns:7.5em repeat(9,minmax(0,1fr));gap:4px;font-size:12px}
+.strip .gh{text-align:center;color:#97a39a;font-size:11.5px}
+.strip .gh.a11{color:#fff;font-weight:600}
+.strip .rl{align-self:center;color:var(--elmute);font-size:12px}
+.tile{background:#1d201f;border-radius:5px;padding:5px 6px 6px;border-top:3px solid #555;cursor:pointer;position:relative;min-height:58px}
+.tile:hover{outline:1px solid #8a948d}
+.tile.na{cursor:default;background:repeating-linear-gradient(135deg,#232725 0 6px,#2b2f2d 6px 12px);color:#6e7772;border-top-color:#3a3f3c}
+.tile .pn{display:block;color:var(--elmute);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .pc{display:block;font:600 16px "IBM Plex Sans",sans-serif;color:#fff}
+.tile .as{display:block;font:11px "IBM Plex Mono",monospace;color:#97a39a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .mo{position:absolute;top:3px;right:5px;color:#d8c27a;font-size:11px}
+.tile.full{border-top-color:var(--el)}.tile.full .pc{color:var(--el)}
+.tile.most{border-top-color:var(--blue)}.tile.most .pc{color:var(--blue)}
+.tile.part{border-top-color:var(--amber)}.tile.part .pc{color:var(--amber)}
+.tile.none .pc{color:#8c948f}
+.tile.isA{box-shadow:inset 0 0 0 2px #e4ebe4}.tile.isB{box-shadow:inset 0 0 0 2px var(--el)}
+.tile .tag{position:absolute;bottom:3px;right:5px;font:600 10px "IBM Plex Sans";color:#fff}
+.flights{margin:10px 0 0;font-size:15px;color:#e4ebe4;max-width:95ch}
+.flights b{color:var(--el)}
+.lsthead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:6px}
+.lsthead h2{font-size:17px;margin:0;overflow-wrap:anywhere}
+.lsthead p{font-size:13px;color:var(--mute);margin:2px 0 0;overflow-wrap:anywhere}
+.lsthead a{color:inherit}
+.diff{background:var(--paper);border:1px solid var(--line);border-radius:4px;font:13px/1.5 "IBM Plex Mono",monospace;max-height:80vh;overflow:auto}
+.row{display:grid;grid-template-columns:4.6em minmax(0,1fr) 4.6em minmax(0,1fr)}
+.row>*{padding:0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.row em{white-space:nowrap;padding:0 6px 0 2px;font-style:normal;color:var(--mute);text-align:right;user-select:none;border-left:5px solid transparent}
+.row>span:nth-child(2){border-right:1px solid var(--line)}
+.row .m{background:light-dark(hsl(var(--h) 80% 92%),hsl(var(--h) 35% 19%))}
+.row em.m{border-left-color:hsl(var(--h) 70% 50%)}
+.row em.x{color:var(--nm);font-weight:600}
+.row em.x::before{content:"≠\00a0"}
+.row .g{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--line) 5px 6px)}
+.row .c{color:var(--mute)}
+.row .lab{font-weight:600}
+.legend{font-size:13px;color:var(--mute);margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.empty{font:15px "IBM Plex Mono",monospace;color:var(--elmute);margin:0}
+details.notes{font-size:14px;color:var(--mute);max-width:95ch}
+details.notes summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
+details.notes p{margin:6px 0}
+@media(max-width:900px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:5em repeat(9,minmax(62px,1fr));overflow-x:auto}}
+@media(max-width:760px){.sides,.lsthead{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:3.6em minmax(0,1fr) 3.6em minmax(0,1fr);font-size:12px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>Where did this routine fly?</h1>
-<div class="sub">Pick any routine from any of 15 Apollo Guidance Computer programs, from Apollo 8 (1968) to Skylab and Apollo-Soyuz (1973-75). The grid shows the best match in every other program; click a cell to compare the two side by side.</div>
-
-<div class="controls">
- <div><label for="prog">Program</label><select id="prog"></select></div>
- <div style="position:relative"><label for="q">Routine (type to search)</label><input id="q" autocomplete="off" placeholder="e.g. CALCTFF, FLESHPOT, BURNBABY"><div id="hits"></div></div>
-</div>
-<div class="presets">Try:
- <button data-r="Comanche055/ROUND">ROUND (interpreter)</button>
- <button data-r="Luminary099/CALCTFF">CALCTFF</button>
- <button data-r="Comanche055/CSINEXT3">CSINEXT3 (CM rendezvous, from the LM)</button>
- <button data-r="Luminary099/FLESHPOT">FLESHPOT (new for Apollo 11)</button>
- <button data-r="Comanche055/CONCAUL">CONCAUL (dropped by Apollo 15)</button>
- <button data-r="Comanche055/PRECOMP">PRECOMP (TVC autopilot)</button>
- <button data-r="Luminary099/BURNBABY">BURNBABY</button>
- <button data-r="Luminary210/STARTP66">STARTP66 (new for the J missions)</button>
-</div>
-
-<div class="card" id="log">Loading the 15 programs…</div>
-<div class="card">
- <div class="grid" id="grid"></div>
- <div class="legend"><span><span class="sw" style="background:linear-gradient(90deg,#d6e4f2,#2a6db0)"></span>share of the chosen routine's code lines present, in order</span><span>☾ flew to the Moon</span><span style="color:#b0b0b0">grey: under 30%, a chance match on common instructions</span><span>hatched: no program survives</span></div>
-</div>
-<div class="card" id="twinbox" style="display:none">
- <div class="twin"><div id="tl"></div><div id="tr"></div></div>
- <div class="legend" style="margin-top:8px"><span><span class="sw" style="background:var(--miss)"></span>code line with no partner in the other routine</span><span style="color:#7b7f86">grey: comment</span></div>
-</div>
-<p class="note">How the match is found: a routine's code is its source lines with comments removed and spacing collapsed. In each other program the candidates are the routine with the same name plus the three routines that share the most of its code lines; each is scored by the share of the chosen routine's code lines it contains in the same order (longest common subsequence). Routine boundaries are GitGalaxy's. Sources: Virtual AGC transcriptions at commit <span id="vagc"></span>; six of the 15 are reconstructions (named under each program). Built by <code>tools/lineage_data.py</code> for blog post 07.</p>
-</div>
+<header class="band">
+  <h1>Any routine, any mission: Apollo code side by side</h1>
+  <p class="lede">Fifteen Apollo Guidance Computer programs survive, from Apollo 8 (1968) to Skylab and Apollo-Soyuz (1973-75), for both spacecraft. Load a routine from any of them on the left; the right shows its closest match in any other program, line by line. The strip in the panel shows where else it flew.</p>
+  <div class="guide" id="guide">
+    <button class="x" id="hideguide" type="button" aria-label="Hide the reading guide">Hide</button>
+    <h2>How to read this</h2>
+    <ol>
+      <li>Pick a program and a routine on the left (type to search), or start with an example below.</li>
+      <li>Pick the program to compare with on the right. Its closest routine is chosen for you; the other candidates are listed under it, and you can search for any routine instead.</li>
+      <li>The panel gives the verdict and the <b>flight strip</b>: every program, laid out by mission, with the share of the left routine's code lines it contains. Click a tile to load that program on the right. ☾ marks programs that flew to the Moon.</li>
+      <li>Below, the two listings are lined up row by row. Each run of matching lines gets its own colour <span class="rb"></span> on both sides, so the same colour means the same code. Lines marked ≠ have no counterpart on the other side. Comments and spacing are ignored when matching.</li>
+    </ol>
+  </div>
+  <button id="showguide" type="button">Show the reading guide</button>
+  <div class="starts" id="starts"><b>Start here:</b></div>
+  <div class="sides">
+    <div class="side">
+      <h3>Left: the routine you're following</h3>
+      <div><label for="pa">Program</label><select id="pa"></select></div>
+      <div class="pick"><label for="qa">Routine (type to search)</label><input id="qa" type="search" autocomplete="off" placeholder="e.g. CALCTFF, FLESHPOT"><div class="hits" id="ha"></div></div>
+    </div>
+    <div class="side">
+      <h3>Right: compare with</h3>
+      <div><label for="pb">Program</label><select id="pb"></select></div>
+      <div class="pick"><label for="qb">Routine (closest match, or search)</label><input id="qb" type="search" autocomplete="off"><div class="hits" id="hb"></div></div>
+      <div class="alt" id="alt"></div>
+    </div>
+  </div>
+  <div class="stepper"><button id="prev" type="button">‹ Prev routine</button><button id="next" type="button">Next routine ›</button><span>steps through the left program's routines in source order (← → keys)</span></div>
+</header>
+<section class="dsky" id="dsky"><p class="empty" id="load">Loading 15 programs…</p></section>
+<section class="band">
+  <div class="lsthead">
+    <div><h2 id="hA"></h2><p id="sA"></p></div>
+    <div><h2 id="hB"></h2><p id="sB"></p></div>
+  </div>
+  <div class="diff" id="diff"></div>
+  <p class="legend"><span><span class="rb"></span> same colour on both sides = the same run of code (comments and spacing ignored)</span><span><b style="color:var(--nm)">≠</b>&nbsp;code line with no counterpart on the other side</span><span>hatched: nothing opposite</span></p>
+</section>
+<section class="band">
+  <details class="notes">
+    <summary>Method details</summary>
+    <p><b>Code lines.</b> A routine's code is its source lines with comments removed and spacing collapsed; blank lines are dropped. Routine boundaries are GitGalaxy's (engine d8f2a8175d): a routine runs from its label to the next label GitGalaxy recognises.</p>
+    <p><b>Closest match.</b> In the right-hand program the candidates are the routine with the same name plus the three routines sharing the most of the left routine's code lines (lines used by more than 30 routines there don't vote). Each is scored by the share of the left routine's code lines it contains in the same order (longest common subsequence). Best score wins; ties go to the same name.</p>
+    <p><b>Verdicts.</b> all of it (100% of the left routine's code lines are present; the right one may have more), most of it (60-99%), part of it (30-59%), no real counterpart (under 30%: a chance match on common instructions such as TC BANKCALL).</p>
+    <p><b>Flights.</b> 22 flights carried these programs (13 command module, 9 lunar module; Apollo 15, 16 and 17 count three times, Skylark four). 16 Moon trips can be checked: Apollo 14's command module program, Comanche 108, is lost. "Flew whole" means a program on that flight contains every code line of the routine.</p>
+    <p><b>Sources.</b> Virtual AGC transcriptions at commit <span id="vagc"></span>. Six of the 15 are reconstructions; Sundance's is not confirmed against the flown memory. The numbers here are the ones in blog post 07 and the repo's <code>lineage/flights.csv</code>, built by <code>tools/lineage_data.py</code> with the same matching.</p>
+  </details>
+</section>
 <script src="data.js"></script>
 <script>
-(function(){
-var L=window.LIN, $=function(i){return document.getElementById(i)};
-if(!L){$('log').textContent='data.js did not load.';return}
-$('vagc').textContent=L.vagc;
-var P=L.programs, S=L.lines;
-var COLS=['Apollo 8','Apollo 9','Apollo 10','Apollo 11','Apollo 12','Apollo 13','Apollo 14','Apollo 15-17','Skylab, ASTP'];
-var LANDED={'Apollo 11':1,'Apollo 12':1,'Apollo 14':1,'Apollo 15':1,'Apollo 16':1,'Apollo 17':1};
-function col(p){var m=p.flights[0][0];if(/Skylab/.test(m))return 8;if(/Apollo 1[567]/.test(m))return 7;return COLS.indexOf(m)}
-var pidx={};P.forEach(function(p,i){pidx[p.id]=i});
-function nice(id){return id.replace('306ish',' 306').replace(/(\D)(\d)/,'$1 $2')}
-function missions(p){return p.flights.map(function(f){return f[0]}).join(', ')}
-// program select
-P.forEach(function(p,i){var o=document.createElement('option');o.value=i;o.textContent=nice(p.id)+' ('+p.craft+', '+missions(p)+')';$('prog').appendChild(o)});
-function norm(s){return s.split('#')[0].replace(/\s+/g,' ').trim()}
-var codeC={};
-function code(p,i){var k=p+':'+i;if(!codeC[k]){var out=[],ids=P[p].routines[i][3];for(var t=0;t<ids.length;t++){var c=norm(S[ids[t]]);if(c)out.push(c)}codeC[k]=out}return codeC[k]}
-var inv={};
-function index(q){if(inv[q])return inv[q];var d=new Map(),byname={},R=P[q].routines;
- for(var i=0;i<R.length;i++){var seen=new Set(code(q,i));seen.forEach(function(c){var a=d.get(c);if(!a){a=[];d.set(c,a)}a.push(i)});if(!(R[i][0] in byname))byname[R[i][0]]=i}
- return inv[q]={d:d,byname:byname}}
-function lcsLen(a,b){var prev=new Int32Array(b.length+1),cur=new Int32Array(b.length+1);
- for(var i=0;i<a.length;i++){cur[0]=0;for(var j=0;j<b.length;j++){cur[j+1]=a[i]===b[j]?prev[j]+1:Math.max(prev[j+1],cur[j])}var t=prev;prev=cur;cur=t}return prev[b.length]}
-function best(p,i,q){var c=code(p,i);if(!c.length)return null;var ix=index(q),votes=new Map();
- new Set(c).forEach(function(x){var a=ix.d.get(x)||[];if(a.length<=30)a.forEach(function(j){votes.set(j,(votes.get(j)||0)+1)})});
- var cands=Array.from(votes.entries()).sort(function(a,b){return b[1]-a[1]||a[0]-b[0]}).slice(0,3).map(function(e){return e[0]});
- var name=P[p].routines[i][0],same=ix.byname[name];if(same!==undefined&&cands.indexOf(same)<0)cands.push(same);
- var bk=null,bj=-1,bs=0;
- cands.forEach(function(j){var s=lcsLen(c,code(q,j))/c.length,key=[s,P[q].routines[j][0]===name?1:0,-j];
-  if(!bk||key[0]>bk[0]||(key[0]===bk[0]&&(key[1]>bk[1]||(key[1]===bk[1]&&key[2]>bk[2])))){bk=key;bj=j;bs=s}});
- return bj<0?null:{j:bj,s:bs}}
-function color(s){var a=[214,228,242],b=[42,109,176];return 'rgb('+a.map(function(v,k){return Math.round(v+(b[k]-v)*s)}).join(',')+')'}
-var cur={p:0,i:0,res:[]},open=-1,WEAK=0.3;
-function pct(s){return s===1?'100%':(Math.floor(s*1000)/10).toFixed(1)+'%'}
-function select(p,i,keepOpen){cur={p:p,i:i,res:[]};$('prog').value=p;var r=P[p].routines[i];$('q').value=r[0];
- location.replace('#'+P[p].id+'/'+encodeURIComponent(r[0]));
- var c=code(p,i),flights=0,moon=0,landed=0,progs=0;
- P.forEach(function(pr,q){var m=q===p?{j:i,s:1}:best(p,i,q);cur.res[q]=m;
-  if(m&&m.s===1&&c.length){progs++;pr.flights.forEach(function(f){flights++;if(f[1])moon++;if(pr.craft==='LM'&&LANDED[f[0]])landed++})}});
- var file=P[p].files[r[1]];
- $('log').innerHTML=c.length?('<b>'+esc(r[0])+'</b> <span class="note">('+nice(P[p].id)+', '+esc(file)+', '+c.length+' code lines)</span><br>Every one of its code lines flew on <b>'+flights+'</b> of 22 flights, including <b>'+moon+'</b> of 16 trips to the Moon we can check'+(landed?', and touched down on the Moon <b>'+landed+'</b> time'+(landed>1?'s':'')+' in the lunar module':'')+'. Found whole in '+progs+' of 15 programs.'):
-  ('<b>'+esc(r[0])+'</b>: this span has no code lines (comments or data labels only). Pick another routine.');
- drawGrid();if(keepOpen&&open>=0&&cur.res[open])twin(open);else{open=-1;$('twinbox').style.display='none'}}
-function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function drawGrid(){var g=$('grid'),h='<div></div>';
- COLS.forEach(function(c){h+='<div class="gh'+(c==='Apollo 11'?' a11':'')+'">'+c+'</div>'});
- ['CM','LM'].forEach(function(cr){h+='<div class="rl">'+(cr==='CM'?'Command module':'Lunar module')+'</div>';
-  for(var k=0;k<COLS.length;k++){var q=-1;P.forEach(function(p,ii){if(p.craft===cr&&col(p)===k)q=ii});
-   if(q<0){var why=cr==='CM'&&k===6?'Comanche 108: no source survives':(cr==='LM'&&(k===0||k===8)?'no lunar module':'');h+='<div class="cell na"><div class="pn">'+why+'</div></div>';continue}
-   var m=cur.res[q],p=P[q],moonN=p.flights.filter(function(f){return f[1]}).length;
-   h+='<div class="cell'+(q===cur.p?' self':'')+(q===open?' cur':'')+'" data-q="'+q+'" title="'+esc(nice(p.id)+' — '+missions(p)+' — '+p.source)+'">'+(moonN?'<span class="moon">☾'+(moonN>1?'×'+moonN:'')+'</span>':'')+'<div class="pn">'+nice(p.id)+'</div>';
-   if(!m){h+='<div class="pct" style="color:#aaa">–</div><div class="as">no match</div>'}
-   else{var nm=p.routines[m.j][0],weak=m.s<WEAK&&q!==cur.p;h+='<div class="pct"'+(weak?' style="color:#b0b0b0"':'')+'>'+(q===cur.p?'chosen':pct(m.s))+'</div><div class="as">'+(weak?'no real counterpart':(nm===P[cur.p].routines[cur.i][0]?'same name':'as '+esc(nm)))+'</div><div class="bar"><i style="width:'+(m.s*100)+'%;background:'+(weak?'#d5d5d5':color(m.s))+'"></i></div>'}
-   h+='</div>'}});
- g.innerHTML=h;
- Array.prototype.forEach.call(g.querySelectorAll('.cell[data-q]'),function(el){el.onclick=function(){var q=+el.dataset.q;if(q===cur.p||!cur.res[q])return;open=q;drawGrid();twin(q);location.replace('#'+P[cur.p].id+'/'+encodeURIComponent(P[cur.p].routines[cur.i][0])+'@'+P[q].id)}})}
-function srcUrl(p,i){var r=P[p].routines[i];return 'https://github.com/virtualagc/virtualagc/blob/'+L.vagc+'/'+P[p].id+'/'+encodeURIComponent(P[p].files[r[1]]+'.agc')+'#L'+r[2]}
-function twin(q){var m=cur.res[q],a=P[cur.p].routines[cur.i],b=P[q].routines[m.j];
- var A=a[3].map(function(x){return S[x]}),B=b[3].map(function(x){return S[x]});
- var ca=[],cb=[];A.forEach(function(s,k){var c=norm(s);if(c)ca.push([c,k])});B.forEach(function(s,k){var c=norm(s);if(c)cb.push([c,k])});
- // LCS alignment on code lines
- var n=ca.length,mm=cb.length,T=[];for(var i=0;i<=n;i++)T.push(new Int32Array(mm+1));
- for(i=n-1;i>=0;i--)for(var j=mm-1;j>=0;j--)T[i][j]=ca[i][0]===cb[j][0]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
- var okA=new Set(),okB=new Set();i=0;j=0;while(i<n&&j<mm){if(ca[i][0]===cb[j][0]){okA.add(ca[i][1]);okB.add(cb[j][1]);i++;j++}else if(T[i+1][j]>=T[i][j+1])i++;else j++}
- function render(lines,ok,start){return '<pre>'+lines.map(function(s,k){var c=norm(s),cls=!c?'c':(ok.has(k)?'':'x');return '<span class="'+cls+'"><span class="n">'+(start+k)+'</span>'+esc(s)+'</span>'}).join('')+'</pre>'}
- var onlyA=ca.length-okA.size,onlyB=cb.length-okB.size;
- $('tl').innerHTML='<h3>'+esc(a[0])+' — '+nice(P[cur.p].id)+'</h3><div class="meta">'+esc(missions(P[cur.p]))+' · '+esc(P[cur.p].files[a[1]])+' · <a href="'+srcUrl(cur.p,cur.i)+'" target="_blank" rel="noopener">source</a> · '+ca.length+' code lines, '+onlyA+' without a partner</div>'+render(A,okA,a[2]);
- $('tr').innerHTML='<h3>'+esc(b[0])+' — '+nice(P[q].id)+'</h3><div class="meta">'+esc(missions(P[q]))+' · '+esc(P[q].files[b[1]])+' · <a href="'+srcUrl(q,m.j)+'" target="_blank" rel="noopener">source</a> · '+cb.length+' code lines, '+onlyB+' without a partner · '+esc(P[q].source)+'</div>'+render(B,okB,b[2]);
- $('twinbox').style.display='block';
- ['tl','tr'].forEach(function(id){var pre=$(id).querySelector('pre'),f=pre.querySelector('span:not(.x):not(.c)');if(f&&f.offsetTop-pre.offsetTop>pre.clientHeight*0.6)pre.scrollTop=f.offsetTop-pre.offsetTop-40})}
-// search
-var hits=$('hits'),hl=[],hs=0;
-function search(){var t=$('q').value.trim().toUpperCase(),p=+$('prog').value,R=P[p].routines;hl=[];
- if(!t){hits.style.display='none';return}
- for(var i=0;i<R.length&&hl.length<60;i++)if(R[i][0].toUpperCase().indexOf(t)===0)hl.push(i);
- for(i=0;i<R.length&&hl.length<60;i++)if(R[i][0].toUpperCase().indexOf(t)>0)hl.push(i);
- hs=0;hits.innerHTML=hl.length?hl.map(function(i,k){return '<div data-i="'+i+'"'+(k===0?' class="sel"':'')+'>'+esc(R[i][0])+' <small>'+esc(P[p].files[R[i][1]])+' · '+code(p,i).length+' lines</small></div>'}).join(''):'<div><small>no routine by that name in '+nice(P[p].id)+'</small></div>';
- hits.style.display='block';Array.prototype.forEach.call(hits.children,function(el){el.onmousedown=function(){if(el.dataset.i){hits.style.display='none';select(p,+el.dataset.i)}}})}
-$('q').oninput=search;$('q').onfocus=search;$('q').onblur=function(){setTimeout(function(){hits.style.display='none'},150)};
-$('q').onkeydown=function(e){if(hits.style.display!=='block'||!hl.length)return;
- if(e.key==='ArrowDown'||e.key==='ArrowUp'){hs=(hs+(e.key==='ArrowDown'?1:hl.length-1))%hl.length;Array.prototype.forEach.call(hits.children,function(el,k){el.className=k===hs?'sel':''});e.preventDefault()}
- if(e.key==='Enter'){hits.style.display='none';select(+$('prog').value,hl[hs])}};
-$('prog').onchange=function(){var p=+$('prog').value,name=P[cur.p].routines[cur.i][0],ix=index(p),j=ix.byname[name];
- if(j===undefined&&cur.res[p])j=cur.res[p].j;select(p,j===undefined?0:j)};
-function go(spec){var tw=null,at=spec.lastIndexOf('@');if(at>0){tw=spec.slice(at+1);spec=spec.slice(0,at)}
- var s=spec.split('/'),p=pidx[s[0]];if(p===undefined)return false;var name=decodeURIComponent(s.slice(1).join('/')),j=index(p).byname[name];if(j===undefined)return false;select(p,j);
- if(tw&&pidx[tw]!==undefined&&pidx[tw]!==p&&cur.res[pidx[tw]]){open=pidx[tw];drawGrid();twin(open)}return true}
-Array.prototype.forEach.call(document.querySelectorAll('.presets button'),function(b){b.onclick=function(){go(b.dataset.r)}});
-if(!(location.hash.length>1&&go(location.hash.slice(1))))go('Comanche055/ROUND');
-})();
+{
+const L = window.LIN, $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if (!L) { $('load').textContent = 'data.js did not load.'; throw new Error('no data'); }
+$('vagc').textContent = L.vagc;
+const P = L.programs, S = L.lines, PIX = {};
+P.forEach((p, i) => PIX[p.id] = i);
+const COLS = ['Apollo 8', 'Apollo 9', 'Apollo 10', 'Apollo 11', 'Apollo 12', 'Apollo 13', 'Apollo 14', 'Apollo 15-17', 'Skylab, ASTP'];
+const LANDED = new Set(['Apollo 11', 'Apollo 12', 'Apollo 14', 'Apollo 15', 'Apollo 16', 'Apollo 17']);
+const colOf = p => { const m = p.flights[0][0]; return /Skylab/.test(m) ? 8 : /Apollo 1[567]/.test(m) ? 7 : COLS.indexOf(m); };
+const nice = id => id.replace('306ish', ' 306').replace(/(\D)(\d)/, '$1 $2');
+const missions = p => p.flights.map(f => f[0]).join(', ');
+const STARTS = [
+  ['16 Moon trips', 'Luminary099/CALCTFF', 'Colossus237'],
+  ['new for Apollo 11', 'Luminary099/FLESHPOT', 'Luminary069'],
+  ['borrowed from the LM', 'Comanche055/CSINEXT3', 'Sundance306ish'],
+  ['dropped by Apollo 15', 'Comanche055/CONCAUL', 'Artemis072'],
+  ['CM autopilot, never in the LM', 'Comanche055/PRECOMP', 'Luminary099'],
+  ['added for the J missions', 'Luminary210/STARTP66', 'Luminary099']];
+
+// ---- matching (identical to tools/lineage_data.py) ----
+const norm = t => t.split('#')[0].replace(/\s+/g, ' ').trim();
+const CC = {};
+function code(p, i) { const k = p + ':' + i; if (!CC[k]) { const o = []; for (const x of P[p].routines[i][3]) { const c = norm(S[x]); if (c) o.push(c); } CC[k] = o; } return CC[k]; }
+const IX = {};
+function index(q) {
+  if (IX[q]) return IX[q];
+  const d = new Map(), byname = {}, R = P[q].routines;
+  for (let i = 0; i < R.length; i++) { for (const c of new Set(code(q, i))) { let a = d.get(c); if (!a) d.set(c, a = []); a.push(i); } if (!(R[i][0] in byname)) byname[R[i][0]] = i; }
+  return IX[q] = {d, byname};
+}
+function lcsLen(a, b) {
+  let prev = new Int32Array(b.length + 1), cur = new Int32Array(b.length + 1);
+  for (let i = 0; i < a.length; i++) { cur[0] = 0; for (let j = 0; j < b.length; j++) cur[j + 1] = a[i] === b[j] ? prev[j] + 1 : Math.max(prev[j + 1], cur[j]); [prev, cur] = [cur, prev]; }
+  return prev[b.length];
+}
+function candidates(p, i, q) {
+  const c = code(p, i); if (!c.length) return [];
+  const ix = index(q), votes = new Map();
+  for (const x of new Set(c)) { const a = ix.d.get(x) || []; if (a.length <= 30) for (const j of a) votes.set(j, (votes.get(j) || 0) + 1); }
+  const cands = [...votes.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, 3).map(e => e[0]);
+  const name = P[p].routines[i][0], same = ix.byname[name];
+  if (same !== undefined && !cands.includes(same)) cands.push(same);
+  return cands.map(j => ({j, s: lcsLen(c, code(q, j)) / c.length, same: P[q].routines[j][0] === name}))
+    .sort((a, b) => b.s - a.s || (b.same - a.same) || a.j - b.j);
+}
+const best = (p, i, q) => p === q ? {j: i, s: 1, same: true} : (candidates(p, i, q)[0] || null);
+const pct = s => s >= 1 ? '100%' : (Math.floor(s * 1000) / 10).toFixed(1) + '%';
+const grade = s => s >= 1 ? 'full' : s >= .6 ? 'most' : s >= .3 ? 'part' : 'none';
+
+// ---- state ----
+let A = {p: PIX.Luminary099, i: 0}, B = {p: PIX.Colossus237, i: 0}, bAuto = true;
+function fillProgs(sel) { for (const p of P) { const o = document.createElement('option'); o.value = PIX[p.id]; o.textContent = nice(p.id) + ' · ' + p.craft + ' · ' + missions(p); sel.append(o); } }
+fillProgs($('pa')); fillProgs($('pb'));
+for (const [t, a, b] of STARTS) { const el = document.createElement('a'); el.href = '#' + a + '@' + b; el.textContent = t; $('starts').append(el); }
+
+function setHash() { history.replaceState(null, '', '#' + P[A.p].id + '/' + encodeURIComponent(P[A.p].routines[A.i][0]) + '@' + P[B.p].id + (bAuto ? '' : '/' + encodeURIComponent(P[B.p].routines[B.i][0]))); }
+function pickA(p, i) { A = {p, i}; if (bAuto) autoB(); render(); }
+function autoB() { const m = best(A.p, A.i, B.p); B.i = m ? m.j : 0; }
+function setBprog(q) { B.p = q; bAuto = true; autoB(); render(); }
+
+// ---- search boxes ----
+function searchBox(inp, box, progOf, onPick) {
+  let hl = [], hs = 0;
+  const run = () => {
+    const t = inp.value.trim().toUpperCase(), p = progOf(), R = P[p].routines; hl = [];
+    if (!t) { box.style.display = 'none'; return; }
+    for (let i = 0; i < R.length && hl.length < 60; i++) if (R[i][0].toUpperCase().startsWith(t)) hl.push(i);
+    for (let i = 0; i < R.length && hl.length < 60; i++) if (R[i][0].toUpperCase().indexOf(t) > 0) hl.push(i);
+    hs = 0;
+    box.innerHTML = hl.length ? hl.map((i, k) => '<div data-i="' + i + '"' + (k ? '' : ' class="sel"') + '>' + esc(R[i][0]) + ' <small>' + esc(P[p].files[R[i][1]]) + ' · ' + code(p, i).length + ' code lines</small></div>').join('')
+      : '<div><small>no routine by that name in ' + nice(P[p].id) + '</small></div>';
+    box.style.display = 'block';
+    for (const el of box.children) el.onmousedown = () => { if (el.dataset.i) { box.style.display = 'none'; onPick(+el.dataset.i); } };
+  };
+  inp.oninput = run; inp.onfocus = () => { inp.select(); };
+  inp.onblur = () => setTimeout(() => { box.style.display = 'none'; render(true); }, 150);
+  inp.onkeydown = e => {
+    if (box.style.display !== 'block' || !hl.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { hs = (hs + (e.key === 'ArrowDown' ? 1 : hl.length - 1)) % hl.length; [...box.children].forEach((el, k) => el.className = k === hs ? 'sel' : ''); e.preventDefault(); }
+    if (e.key === 'Enter') { box.style.display = 'none'; onPick(hl[hs]); inp.blur(); }
+    if (e.key === 'Escape') { box.style.display = 'none'; inp.blur(); }
+  };
+}
+searchBox($('qa'), $('ha'), () => A.p, i => pickA(A.p, i));
+searchBox($('qb'), $('hb'), () => B.p, i => { B.i = i; bAuto = false; render(); });
+$('pa').onchange = () => { const p = +$('pa').value, name = P[A.p].routines[A.i][0], j = index(p).byname[name]; const m = j === undefined ? best(A.p, A.i, p) : null; pickA(p, j !== undefined ? j : (m ? m.j : 0)); };
+$('pb').onchange = () => setBprog(+$('pb').value);
+const step = d => { const n = P[A.p].routines.length; let i = A.i; do { i = (i + d + n) % n; } while (!code(A.p, i).length && i !== A.i); pickA(A.p, i); };
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+document.addEventListener('keydown', e => { if (e.target.closest('input,select')) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+$('hideguide').onclick = () => { $('guide').style.display = 'none'; $('showguide').style.display = 'block'; };
+$('showguide').onclick = () => { $('guide').style.display = ''; $('showguide').style.display = 'none'; };
+
+// ---- listing (same alignment and colouring as viewer/index.html) ----
+function align(a, b) {
+  const n = a.length, m = b.length, W = m + 1, T = new Uint16Array((n + 1) * W);
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    T[i * W + j] = a[i] === b[j] ? T[(i + 1) * W + j + 1] + 1 : Math.max(T[(i + 1) * W + j], T[i * W + j + 1]);
+  const rows = []; let i = 0, j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && a[i] === b[j]) rows.push([i++, j++]);
+    else if (j >= m || (i < n && T[(i + 1) * W + j] >= T[i * W + j + 1])) rows.push([i++, null]);
+    else rows.push([null, j++]);
+  }
+  return rows;
+}
+function runs(rows, ka, kb) {
+  let run = -1, open = false;
+  return rows.map(([x, y]) => {
+    if (x === null || y === null) { if (x !== null ? !ka[x] : !kb[y]) return open ? run : null; open = false; return null; }
+    if (!ka[x]) return open ? run : null;
+    if (!open) { run++; open = true; }
+    return run;
+  });
+}
+function cell(first, lines, keys, k, hue, quiet) {
+  if (k === null) { if (!quiet) return '<em class="g"></em><span class="g"></span>';
+    const st = hue === null ? '' : ' class="m" style="--h:' + hue + '"'; return '<em' + st + '></em><span' + st + '></span>'; }
+  const t = lines[k], h = t.indexOf('#'), cd = h < 0 ? t : t.slice(0, h), com = h < 0 ? '' : t.slice(h);
+  let cls = '', st = '';
+  if (hue !== null) { cls = 'm'; st = ' style="--h:' + hue + '"'; } else if (keys[k]) cls = 'x';
+  return '<em class="' + cls + '"' + st + '>' + (first + k) + '</em><span class="' + (cls === 'm' ? 'm' : '') + (k === 0 ? ' lab' : '') + '"' + st + '>' + esc(cd) + '<span class="c">' + esc(com) + '</span></span>';
+}
+const srcUrl = (p, i) => { const r = P[p].routines[i]; return 'https://github.com/virtualagc/virtualagc/blob/' + L.vagc + '/' + P[p].id + '/' + encodeURIComponent(P[p].files[r[1]] + '.agc') + '#L' + r[2]; };
+
+// ---- render ----
+const KIND = {full: ['all of it', 'k1', 'Every code line of the left routine is in the right one, in the same order. The right one may have added lines.'],
+  most: ['most of it', 'k2', 'Most of the left routine\'s code lines are in the right one, in order: the same routine, edited.'],
+  part: ['part of it', 'k3', 'Some runs of code are shared, but much was rewritten, moved or dropped.'],
+  none: ['no real counterpart', 'k4', 'Under 30%: about what any two unrelated routines share in common instructions. The routine is not in this program.']};
+function render(quiet) {
+  $('pa').value = A.p; $('pb').value = B.p;
+  const ra = P[A.p].routines[A.i], rbb = P[B.p].routines[B.i];
+  $('qa').value = ra[0]; $('qb').value = rbb[0];
+  if (quiet) return;
+  setHash();
+  const ca = code(A.p, A.i), cb = code(B.p, B.i);
+  const cands = A.p === B.p ? [] : candidates(A.p, A.i, B.p);
+  $('alt').innerHTML = cands.length ? 'Closest in ' + nice(P[B.p].id) + ': ' + cands.map(c => '<a data-j="' + c.j + '" class="' + (c.j === B.i ? 'on' : '') + '">' + esc(P[B.p].routines[c.j][0]) + ' ' + pct(c.s) + '</a>').join('') : '';
+  for (const el of $('alt').querySelectorAll('a')) el.onclick = () => { B.i = +el.dataset.j; bAuto = cands[0] && cands[0].j === B.i; render(); };
+  const sAB = ca.length ? lcsLen(ca, cb) / ca.length : 0, sBA = cb.length ? lcsLen(cb, ca) / cb.length : 0;
+  const g = A.p === B.p && A.i === B.i ? 'full' : grade(sAB), [kn, kc, kw] = KIND[g];
+  let flights = 0, moon = 0, landed = 0, whole = 0;
+  const res = P.map((p, q) => { const m = best(A.p, A.i, q); if (m && m.s >= 1 && ca.length) { whole++; for (const f of p.flights) { flights++; if (f[1]) moon++; if (p.craft === 'LM' && LANDED.has(f[0])) landed++; } } return m; });
+  let strip = '<div></div>' + COLS.map(c => '<div class="gh' + (c === 'Apollo 11' ? ' a11' : '') + '">' + c + '</div>').join('');
+  for (const cr of ['CM', 'LM']) {
+    strip += '<div class="rl">' + (cr === 'CM' ? 'Command module' : 'Lunar module') + '</div>';
+    for (let k = 0; k < COLS.length; k++) {
+      const q = P.findIndex(p => p.craft === cr && colOf(p) === k);
+      if (q < 0) { strip += '<div class="tile na"><span class="pn">' + (cr === 'CM' && k === 6 ? 'Comanche 108: lost' : 'no LM') + '</span></div>'; continue; }
+      const m = res[q], p = P[q], mo = p.flights.filter(f => f[1]).length, gr = m ? grade(m.s) : 'none';
+      const nm = m ? p.routines[m.j][0] : '';
+      strip += '<div class="tile ' + gr + (q === A.p ? ' isA' : '') + (q === B.p ? ' isB' : '') + '" data-q="' + q + '" title="' + esc(nice(p.id) + ' · ' + missions(p) + ' · ' + p.source) + '">'
+        + (mo ? '<span class="mo">☾' + (mo > 1 ? '×' + mo : '') + '</span>' : '') + '<span class="pn">' + nice(p.id) + '</span>'
+        + '<span class="pc">' + (q === A.p ? 'left' : m ? pct(m.s) : '–') + '</span><span class="as">' + (q === A.p ? '' : !m ? 'no code' : gr === 'none' ? 'not there' : nm === ra[0] ? 'same name' : esc(nm)) + '</span>'
+        + (q === B.p && q !== A.p ? '<span class="tag">right</span>' : '') + '</div>';
+    }
+  }
+  $('dsky').innerHTML = '<p class="pairname">' + esc(ra[0]) + (rbb[0] === ra[0] ? '' : ' ↔ ' + esc(rbb[0])) + ' <small>' + nice(P[A.p].id) + ' ↔ ' + nice(P[B.p].id) + '</small></p>'
+    + '<span class="kind ' + kc + '">' + kn + '</span>'
+    + '<p class="why">' + kw + '</p>'
+    + '<div class="nums">'
+    + '<div class="num"><span class="nm">Left lines present on the right</span><span class="v">' + pct(sAB) + '</span><span class="s">' + Math.round(sAB * ca.length) + ' of ' + ca.length + ' code lines</span></div>'
+    + '<div class="num"><span class="nm">Right lines present on the left</span><span class="v">' + pct(sBA) + '</span><span class="s">' + Math.round(sBA * cb.length) + ' of ' + cb.length + ' code lines</span></div>'
+    + '<div class="num"><span class="nm">' + nice(P[A.p].id) + '</span><span class="v" style="font-size:15px">' + esc(missions(P[A.p])) + '</span><span class="s">' + esc(P[A.p].source) + '</span></div>'
+    + '<div class="num"><span class="nm">' + nice(P[B.p].id) + '</span><span class="v" style="font-size:15px">' + esc(missions(P[B.p])) + '</span><span class="s">' + esc(P[B.p].source) + '</span></div>'
+    + '</div>'
+    + '<p class="laycap"><b>Flight strip.</b> Share of ' + esc(ra[0]) + '\'s code lines found in each program (its closest routine there). Click a tile to compare with it.</p>'
+    + '<div class="strip">' + strip + '</div>'
+    + (ca.length ? '<p class="flights" id="log">' + esc(ra[0]) + ' flew whole on <b>' + flights + '</b> of 22 flights, including <b>' + moon + '</b> of the 16 Moon trips we can check' + (landed ? ', and landed on the Moon <b>' + landed + '</b> time' + (landed > 1 ? 's' : '') + ' in the lunar module' : '') + '. Found whole in ' + whole + ' of 15 programs.</p>'
+      : '<p class="flights" id="log">This span has no code lines (comments or data labels only).</p>');
+  for (const el of $('dsky').querySelectorAll('.tile[data-q]')) el.onclick = () => { const q = +el.dataset.q; if (q !== A.p) setBprog(q); };
+  const la = ra[3].map(x => S[x]), lb = rbb[3].map(x => S[x]), ka = la.map(norm), kb = lb.map(norm);
+  const rows = align(ka.map((t, j) => t || '\u0000a' + j), kb.map((t, j) => t || '\u0000b' + j)), rid = runs(rows, ka, kb), ma = new Set(), mb = new Set();
+  rows.forEach(([x, y]) => { if (x !== null && y !== null) { ma.add(x); mb.add(y); } });
+  const hue = r => r === null ? null : Math.round((r * 137.508 + 10) % 360);
+  $('diff').innerHTML = rows.map(([x, y], n) => { const h = hue(rid[n]); const q = x === null ? !kb[y] : y === null ? !ka[x] : false;
+    return '<div class="row">' + cell(ra[2], la, ka, x, h, q) + cell(rbb[2], lb, kb, y, h, q) + '</div>'; }).join('');
+  const nd = (k, m) => { const c = k.filter(Boolean).length, d = k.filter((t, j) => t && !m.has(j)).length; return d + ' of ' + c + ' code lines have no counterpart'; };
+  const nr = new Set(rid.filter(r => r !== null)).size;
+  $('hA').textContent = nice(P[A.p].id) + ': ' + ra[0]; $('hB').textContent = nice(P[B.p].id) + ': ' + rbb[0];
+  $('sA').innerHTML = esc(P[A.p].files[ra[1]]) + ', lines ' + ra[2] + '–' + (ra[2] + la.length - 1) + ' · ' + nd(ka, ma) + ' · ' + nr + ' matching run' + (nr === 1 ? '' : 's') + ' · <a href="' + srcUrl(A.p, A.i) + '" target="_blank" rel="noopener">source</a>';
+  $('sB').innerHTML = esc(P[B.p].files[rbb[1]]) + ', lines ' + rbb[2] + '–' + (rbb[2] + lb.length - 1) + ' · ' + nd(kb, mb) + ' · <a href="' + srcUrl(B.p, B.i) + '" target="_blank" rel="noopener">source</a>';
+  const d = $('diff'), f = d.querySelector('em.m'); d.scrollTop = f && f.offsetTop - d.offsetTop > d.clientHeight * .5 ? f.offsetTop - d.offsetTop - 40 : 0;
+}
+
+// ---- links: #ProgA/ROUTINE@ProgB[/ROUTINE] ----
+function go(h) {
+  const dec = x => { try { return decodeURIComponent(x); } catch (e) { return x; } };
+  const [a, b] = h.split('@'), sa = a.split('/').map(dec), p = PIX[sa[0]]; if (p === undefined) return false;
+  const i = index(p).byname[sa.slice(1).join('/')]; if (i === undefined) return false;
+  A = {p, i}; bAuto = true;
+  if (b) { const sb = b.split('/').map(dec), q = PIX[sb[0]]; if (q !== undefined) { B.p = q; const nb = sb.length > 1 ? index(q).byname[sb.slice(1).join('/')] : undefined; if (nb !== undefined) { B.i = nb; bAuto = false; } } }
+  if (B.p === A.p) B.p = PIX[P[A.p].craft === 'CM' ? 'Colossus237' : 'Luminary069'];
+  if (bAuto) autoB(); render(); return true;
+}
+window.addEventListener('hashchange', () => go(location.hash.slice(1)));
+if (!(location.hash.length > 1 && go(location.hash.slice(1)))) go('Luminary099/CALCTFF@Colossus237');
+}
 </script>
 </body>
 </html>
