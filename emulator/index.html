@@ -168,6 +168,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:1
         <button class="pre" type="button" data-pre="coast">Coasting</button>
         <button class="pre" type="button" data-pre="descent">Powered descent</button>
         <button class="pre" type="button" data-pre="over">Overload</button>
+        <button class="pre" type="button" data-pre="a11">Apollo 11 drain</button>
         
       </div>
       <div class="tl" id="tl">
@@ -210,6 +211,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:1
       <div data-tip="How many milliseconds of work navigation needs every 2 seconds. Past roughly 1,800 ms the computer cannot keep up, and copies start to pile up."><label for="srv">SERVICER work per 2 s beat <output id="srvO"></output></label><input id="srv" type="range" min="0" max="2400" step="50"><p>Navigation and guidance each pass; 0 = coasting, no SERVICER.</p></div>
       <div data-tip="Each display the crew watches adds a short, high-priority refresh job every second."><label for="mon">Monitor displays <output id="monO"></output></label><input id="mon" type="range" min="0" max="4" step="1"><p>Each re-requests a PRIO30 MONDO job every second.</p></div>
       <div data-tip="Some hardware writes its counters straight into memory, taking cycles from every program. On Apollo 11 the rendezvous radar's counters took about 13% (from Eyles and the Mission Report, not the code); the Apollo 11 landing page uses 13.36%."><label for="steal">Cycles stolen by hardware <output id="stealO"></output></label><input id="steal" type="range" min="0" max="30" step="1"><p>Counter increments take memory cycles from every program.</p></div>
+      <div data-tip="How the computer decides who runs. As flown: priority jobs plus a fixed 2-second navigation beat. Boxcar: a fixed timetable, navigation 1,700 ms, displays 120 ms, orbit math 180 ms of every 2 s; a job still running when its slice ends is cut off. Variable SERVICER: Eyles's later idea, never flown; the next navigation pass waits for the last to finish, so the beat stretches instead of copies piling up. Changing this restarts the model."><label id="desL">Scheduler design</label><div class="seg" role="group" aria-labelledby="desL"><button type="button" data-k="design" data-v="flown">As flown</button><button type="button" data-k="design" data-v="boxcar">Boxcar</button><button type="button" data-k="design" data-v="variable">Variable SERVICER</button></div></div>
       <div data-tip="The lunar module had 8 job slots; the command module's computer had 7. Try 7 under overload."><label id="coreL">Core sets</label><div class="seg" role="group" aria-labelledby="coreL"><button type="button" data-k="cores" data-v="8">8, Luminary (LM)</button><button type="button" data-k="cores" data-v="7">7, Comanche (CM)</button></div></div>
       <div data-tip="Where Kepler's search starts. A guess close to the answer needs fewer passes."><label id="guessL">Kepler's first guess</label><div class="seg" role="group" aria-labelledby="guessL"><button type="button" data-k="guess" data-v="last">Last answer, rescaled</button><button type="button" data-k="guess" data-v="poor">Poor but valid</button></div></div>
       <div data-tip="The AGC had no floating point. 28-bit fixed point rounds every number to a fixed grid; float64 is what a modern computer uses."><label id="numL">Arithmetic</label><div class="seg" role="group" aria-labelledby="numL"><button type="button" data-k="num" data-v="fix">28-bit fixed point</button><button type="button" data-k="num" data-v="f64">Modern float64</button></div></div>
@@ -289,6 +291,8 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:1
         <li>Interrupt costs: autopilot 2 ms, T4RUPT 1 ms, READACCS 3 ms, MONREQ 1 ms. A MONDO display job costs 50 ms. A restart costs 8 ms.</li>
         <li>SERVICER's work per pass is the slider. Stolen cycles are taken as whole milliseconds.</li>
         <li>Yields are checked once per simulated millisecond, not per instruction. Ties in priority go to the lowest core set, as EJSCAN's scan order does.</li>
+        <li>Scheduler designs: “Boxcar” and “Variable SERVICER” did not fly, so they are sketches. The boxcar timetable (navigation 1,700 ms, displays 120 ms, orbit math 180 ms per 2 s frame) is our allocation, sized so the Apollo 11 drain preset fits with no stolen cycles; a job still running when its slice ends is cut off, which is one common way such systems handle overruns. Variable SERVICER follows Eyles's description: the next accelerometer read waits until the last pass ends, never sooner than 2 s.</li>
+        <li>The Apollo 11 drain preset: SERVICER 1,640 ms, one display, 13% stolen, which leaves about 10% spare before the drain, as Eyles describes for the landing with Noun 68 up.</li>
         <li>The Kepler job is not a restart group, so a restart throws its solve away; it is re-entered one second later. Monitors keep running after a restart.</li>
         <li>The math: a lunar orbit (r = 1,852 km, period about 2.1 h), the universal-variable time equation with exact series, KEPLOOP's bracketed secant step, BEE22 tolerance and 20-pass cap. Fixed point rounds x at the Moon scale 2<sup>16</sup> √m and time at 2<sup>28</sup> cs to 28 bits. The first solve starts from XPREV = 0, TC = 0. "Last answer, rescaled" multiplies the previous x by new TAU / old TAU, standing in for the guess KEPPREP gives a caller.</li>
       </ul>
@@ -308,8 +312,10 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:1
 const SRC = window.SRC, MODE = window.MODE, $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const prog = p => p === 'Luminary099' ? 'Luminary099 (LM)' : 'Comanche055 (CM)';
-const P = {srv: 1000, mon: 1, steal: 0, cores: 8, guess: 'last', num: 'fix', speed: 1, monCost: 50, gyroSleep: 80};
-const PRE = {coast: {srv: 0, mon: 1, steal: 0}, descent: {srv: 1000, mon: 1, steal: 0}, over: {srv: 1900, mon: 3, steal: 25}};
+const P = {srv: 1000, mon: 1, steal: 0, cores: 8, guess: 'last', num: 'fix', speed: 1, monCost: 50, gyroSleep: 80, design: 'flown'};
+const PRE = {coast: {srv: 0, mon: 1, steal: 0}, descent: {srv: 1000, mon: 1, steal: 0}, over: {srv: 1900, mon: 3, steal: 25}, a11: {srv: 1640, mon: 1, steal: 13}};
+// Boxcar timetable (ms into each 2 s frame, the frame starting at READACCS): a design-time allocation, fixed.
+const CAR = {srv: 1700, mon: 120, kep: 180};
 const LANE = {irq: 0, mon: 1, srv: 2, kep: 3, idle: 4}, WIN = 8000;
 
 // ---- Kepler math (universal variable, as KEPLERN/KEPLOOP/DELTIME) ----
@@ -324,7 +330,8 @@ const timeOf = x => { const [c, s] = stumpff(AL * x * x); return q((C1*x*x*c + C
 let S, R = null, frameAcc = 0, last = 0, playing = true, shown = 'yield';
 function fresh() {
   S = {t: 0, cores: Array(8).fill(null), vacs: Array(5).fill(null), wl: [], irqQ: [], irq: null, cur: null, steal: 0, restart: null, redo: 0,
-       alarm: 0, alarmT: -1e9, rstT: -1e9, segs: [], marks: [], log: [], id: 0, busy: [], kep: {n: 0, xprev: 0, tc: 0, xlast: 0, live: null, lastDone: null, lost: 0}};
+       alarm: 0, alarmT: -1e9, rstT: -1e9, segs: [], marks: [], log: [], id: 0, busy: [], kep: {n: 0, xprev: 0, tc: 0, xlast: 0, live: null, lastDone: null, lost: 0},
+       over: {srv: 0, mon: 0}, overT: -1e9, car: null, passes: 0, lastRead: 0, period: 2000};
   addTask('DAP', 100, 2, 'dap', null, 40); addTask('T4RUPT', 120, 1, 'dap', null, 70);
   if (R) {   // the Apollo 11 descent: Eyles's Table 1 jobs, no orbit job
     addTask('READACCS', 2000, 3, 'readaccs', () => { request('srv'); request('gyro'); }, 200);
@@ -332,9 +339,22 @@ function fresh() {
     addTask('LR velocity task', 2000, 1, 'lrv', () => { if (R.lrv) request('lrv'); }, 1150);
     monitors(); return;
   }
-  addTask('READACCS', 2000, 3, 'readaccs', () => { if (P.srv > 0) request('srv'); }, 200);
+  if (P.design === 'variable') addTask('READACCS', 0, 3, 'readaccs', readVar, 200);
+  else addTask('READACCS', 2000, 3, 'readaccs', () => { if (P.srv > 0) request('srv'); }, 200);
   monitors();
   addTask('Request orbit job', 0, 1, 'v82', () => request('kep'), 350);
+}
+// Variable SERVICER: READACCS reschedules itself when the pass ends, no sooner than 2 s after the last read.
+function readVar() {
+  S.lastRead = S.t;
+  if (P.srv > 0) request('srv'); else addTask('READACCS', 0, 3, 'readaccs', readVar, S.t + 2000);
+}
+function passDone() {
+  S.passes++;
+  if (P.design === 'variable' && !R && !S.wl.some(w => w.name === 'READACCS')) {
+    const due = Math.max(S.lastRead + 2000, S.t); S.period = due - S.lastRead;
+    addTask('READACCS', 0, 3, 'readaccs', readVar, due);
+  }
 }
 function addTask(name, every, cost, src, fn, at, tag) { S.wl.push({name, every, cost, src, fn, due: at ?? S.t + every, tag}); }
 function monitors() {
@@ -456,6 +476,31 @@ function rec(lane, key, job) {
   S.busy.push(lane === LANE.idle ? 4 : key === 'stolen' ? 5 : lane);
   if (job && job.k === 'kep' && S.kep.live) { const sl = S.kep.live.slices, z = sl[sl.length - 1]; if (z && z[1] === S.t) z[1]++; else sl.push([S.t, S.t + 1]); }
 }
+// Boxcar: the clock, not priority, decides who runs. Each kind of work owns a fixed slice of the frame;
+// navigation or a display still running when its slice ends is cut off and its output lost. Orbit math is
+// background work split into pieces, so it resumes in its next slice.
+function carAt(t) { const f = ((t - 200) % 2000 + 2000) % 2000; return f < CAR.srv ? 'srv' : f < CAR.srv + CAR.mon ? 'mon' : 'kep'; }
+function carEnd(k) {
+  if (k === 'kep') return;
+  for (const j of S.cores) if (j && j.k === k) {
+    endJob(j); S.over[k]++; S.overT = S.t; S.marks.push({t: S.t, code: 'LATE'});
+    log(k === 'srv' ? 'Frame overrun: SERVICER did not finish in its 1,700 ms slice; this frame\'s guidance is thrown away' : 'Frame overrun: a display refresh did not fit its 120 ms slice', 'beat', true);
+  }
+}
+function boxTick() {
+  for (const j of S.cores) if (j && j.sleep && S.t >= j.sleep) { j.sleep = 0; j.step = next(j); }
+  const car = carAt(S.t);
+  if (S.car && S.car !== car) carEnd(S.car);
+  S.car = car;
+  let j = null; for (const c of S.cores.slice(0, P.cores)) if (c && !c.sleep && c.k === car && (!j || c.id < j.id)) j = c;
+  S.cur = j;
+  if (!j) { rec(LANE.idle, 'idle'); return; }
+  rec(j.lane, j.k + j.id, j);
+  if (--j.step.left <= 0) {
+    if (j.step.sleep) { j.sleep = S.t + j.step.sleep; S.cur = null; }
+    else { j.step = next(j); if (!j.step) { if (j.k === 'srv') passDone(); endJob(j); } }
+  }
+}
 function tick() {
   if (R) rpTick();
   for (const w of S.wl) if (S.t >= w.due) { S.irqQ.push(w); w.due = w.every ? w.due + w.every : Infinity; }
@@ -467,7 +512,8 @@ function tick() {
     if (!S.irq) { const w = S.irqQ.shift(); S.irq = {name: w.name, left: w.cost, fn: w.fn}; }
     rec(LANE.irq, S.irq.name);
     if (--S.irq.left <= 0) { const f = S.irq.fn; S.irq = null; f && f(); }
-  } else {
+  } else if (P.design === 'boxcar' && !R) boxTick();
+  else {
     for (const j of S.cores) if (j && j.sleep && S.t >= j.sleep) { j.sleep = 0; j.step = next(j); }
     const top = pick();
     if (S.cur && S.cur.interp && top && top.prio > S.cur.prio) S.cur = top;   // CCS NEWJOB at the yield point
@@ -478,7 +524,7 @@ function tick() {
       rec(j.lane, j.k + j.id, j);
       if (--j.step.left <= 0) {
         if (j.step.sleep) { j.sleep = S.t + j.step.sleep; S.cur = null; }
-        else { j.step = next(j); if (!j.step) endJob(j); }
+        else { j.step = next(j); if (!j.step) { if (j.k === 'srv') passDone(); endJob(j); } }
       }
     }
   }
@@ -594,6 +640,12 @@ function draw() {
     const x = X(s * 1000); ctx.fillRect(x, 0, 1, ax);
     if (W > 420 || s % 2 === 0) { const lab = R ? fmtM(M0 + s) : s + ' s'; const w = ctx.measureText(lab).width; ctx.fillText(lab, Math.min(Math.max(x - w / 2, 0), W - w), ax + 6); }
   }
+  if (P.design === 'boxcar' && !R) {   // the timetable's slice boundaries
+    ctx.strokeStyle = col.mute; ctx.setLineDash([3, 4]);
+    for (let f = Math.floor((t0 - 200) / 2000) * 2000 + 200; f <= t1; f += 2000)
+      for (const o of [CAR.srv, CAR.srv + CAR.mon]) { const x = X(f + o) + .5; ctx.beginPath(); ctx.moveTo(x, LH); ctx.lineTo(x, LH * 4); ctx.stroke(); }
+    ctx.setLineDash([]);
+  }
   const kc = S.kep.live ? S.kep.live.n : -1;
   for (const g of S.segs) {
     if (g.t1 < t0) continue;
@@ -614,11 +666,13 @@ function pct(a, n) { return n ? Math.round(a / n * 100) : 0; }
 function panel() {
   $('rT').textContent = R ? fmtM(met()) : (S.t / 1000).toFixed(1);
   renderRec();
-  $('rRe').textContent = S.redo;
+  const bx = P.design === 'boxcar' && !R;
+  $('rRe').textContent = bx ? S.over.srv + S.over.mon : S.redo;
+  document.querySelector('[data-src="redoctr"].reg span').textContent = bx ? 'OVERRUNS' : 'RESTARTS';
+  $('lProg').classList.toggle('on', S.t - S.alarmT < 4000 || (bx && S.t - S.overT < 4000));
   $('rAl').textContent = S.alarm ? String(S.alarm).padStart(4, '0') : '0000';
   const recent = S.busy.slice(-60);
   $('lAct').classList.toggle('on', recent.some(b => b !== 4));
-  $('lProg').classList.toggle('on', S.t - S.alarmT < 4000);
   $('lRst').classList.toggle('on', S.t - S.rstT < 1500 || !!S.restart);
   const live = S.cores.slice(0, P.cores).filter(Boolean).length, vl = S.vacs.filter(Boolean).length;
   $('coreH').textContent = 'Core sets ' + live + ' of ' + P.cores + ' in use';
@@ -692,7 +746,7 @@ function tipFor(el, x, y) {
     const t1 = Math.max(S.t, WIN), t = t1 - WIN + (x - r.left) / W * WIN;
     const al = S.marks.find(m => Math.abs(m.t - t) < WIN / W * 6);
     let g = null; for (let k = S.segs.length - 1; k >= 0; k--) { const z = S.segs[k]; if (z.lane === lane && z.t0 <= t + 2 && z.t1 >= t - 2) { g = z; break; } }
-    let txt = al ? '<b>Alarm ' + al.code + '</b> at ' + (al.t / 1000).toFixed(2) + ' s. ' : '';
+    let txt = al ? (al.code === 'LATE' ? '<b>Frame overrun</b>' : '<b>Alarm ' + al.code + '</b>') + ' at ' + (al.t / 1000).toFixed(2) + ' s. ' : '';
     if (!g) return txt || (lane === 4 ? null : 'Nothing ran here at ' + (t / 1000).toFixed(2) + ' s.');
     const span = ' (' + (g.t0 / 1000).toFixed(2) + '–' + (g.t1 / 1000).toFixed(2) + ' s)';
     const k = g.key, kind = k.replace(/\d+$/, ''), n = k.slice(kind.length);
@@ -731,6 +785,11 @@ function narrate() {
   if (S.restart) return 'Restarting: the computer is clearing every job slot after an alarm.';
   if (S.t - S.alarmT < 3000) return '<b>Alarm ' + S.alarm + '.</b> ' + (S.alarm === 1201 ? 'A new job needed a scratch pad (VAC area) and all 5 were taken' : 'A new job needed a job slot (core set) and all were taken') + ', so the computer restarted itself. Navigation picks up from its last checkpoint; the orbit calculation starts over.';
   const live = S.cores.slice(0, P.cores).filter(Boolean), srv = live.filter(j => j.k === 'srv').length, out = [];
+  if (P.design === 'boxcar') {
+    if (S.t - S.overT < 3000) return '<b>Frame overrun.</b> Boxcar timetable: navigation did not fit its fixed 1.7 s slice, so this frame\'s guidance was thrown away. Overruns so far: ' + (S.over.srv + S.over.mon) + '. No alarm and no restart, because nothing piles up; the work is simply lost.';
+    out.push('Boxcar timetable: navigation gets 1.7 s, displays 0.12 s and orbit math 0.18 s of every 2 s, used or not (dashed lines).');
+  }
+  if (P.design === 'variable' && P.srv > 0) out.push('Variable SERVICER: the guidance period is <b>' + (S.period / 1000).toFixed(2) + ' s</b>' + (S.period > 2050 ? ', stretched because navigation needed longer than 2 s.' : '.'));
   if (P.srv === 0) out.push('Coasting: no navigation job, so the orbit calculation has the computer mostly to itself.');
   else if (srv === 0) out.push('Navigation finished this beat early and waits for the next 2-second tick.');
   else if (srv === 1) out.push('Navigation (SERVICER) is keeping up: one copy at a time.');
@@ -759,7 +818,7 @@ const TOUR = [
    go() { stopReplay(); Object.assign(P, PRE.over, {speed: 3}); monitors(); playing = true; syncCtl(); }},
   {h: 'Alarm 1201 and the restart', p: 'Once the fifth scratch pad is gone, the next navigation copy has nowhere to go: alarm 1201. The computer does not crash. It drops every job, restarts navigation from its last checkpoint, and keeps flying. The orbit calculation, which has no checkpoint, starts over. Apollo 11\'s crew saw alarms like this during the landing.', el: 'dsky',
    act: ['Skip ahead to the alarm', () => { const r = S.redo; for (let i = 0; i < 90000 && S.redo === r; i++) tick(); for (let i = 0; i < 300; i++) tick(); P.speed = .5; syncCtl(); }]},
-  {h: 'Your turn', p: 'The tour puts the load back to a normal descent. Try the sliders, switch to the command module\'s 7 slots, or compare a poor first guess. Click anything to see the 1969 source code behind it in this panel.', el: 'srcbox',
+  {h: 'Your turn', p: 'The tour puts the load back to a normal descent. Try the sliders, switch to the command module\'s 7 slots, or compare a poor first guess. Then press Apollo 11 drain and switch the scheduler design to Boxcar or Variable SERVICER to see what a different design would have done. Click anything to see the 1969 source code behind it in this panel.', el: 'srcbox',
    go() { stopReplay(); Object.assign(P, PRE.descent, {speed: 1}); monitors(); playing = true; syncCtl(); show('yield'); }},
 ];
 let tStep = -1, spotEl = null;
@@ -796,7 +855,7 @@ if ($('srv')) {
   $('mon').oninput = e => { P.mon = +e.target.value; monitors(); syncCtl(); };
   $('steal').oninput = e => { P.steal = +e.target.value; syncCtl(); };
 }
-document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const k = b.dataset.k; P[k] = k === 'speed' || k === 'cores' ? +b.dataset.v : b.dataset.v; syncCtl(); });
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const k = b.dataset.k; P[k] = k === 'speed' || k === 'cores' ? +b.dataset.v : b.dataset.v; if (k === 'design') { fresh(); warm(); log('Scheduler design: ' + b.textContent + '. Model restarted', 'beat'); } syncCtl(); });
 document.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { stopReplay(); Object.assign(P, PRE[b.dataset.pre]); monitors(); syncCtl(); log('Preset: ' + b.textContent, 'beat'); });
 $('play').onclick = () => { if (R && R.done) startReplay(); else playing = !playing; syncCtl(); };
 $('step').onclick = () => { playing = false; for (let i = 0; i < 10; i++) tick(); syncCtl(); draw(); panel(); setHTML($('now'), narrate()); };

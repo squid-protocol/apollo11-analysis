@@ -54,6 +54,7 @@ Things to try:
 3. **Overload.** Navigation needs 1,900 ms of every 2,000, three displays are up, and hardware steals a quarter of the cycles. Watch navigation copies pile into the slots until alarm 1201.
 4. **Switch to 7 core sets** (the command module) under overload.
 5. **Try a poor first guess** for Kepler and count the extra passes.
+6. **Press Apollo 11 drain, then switch the scheduler design** between As flown, Boxcar and Variable SERVICER (section 7).
 
 ## 1. One processor, many jobs
 
@@ -120,21 +121,26 @@ The priority design had its own price, and Eyles names it: it "was not determini
 
 **The AGC was actually a mix of the two.** Jobs ran by priority, but navigation was tied to a fixed timetable: READACCS fired every two seconds, on time, and started a new SERVICER whether or not the last one was done. The alarms come from exactly that join. The timed part kept asking for work, and the priority part had no room left to queue it.
 
-What each design would have done with Apollo 11's 13% drain and 10% margin:
+### Running all three
 
-| Design | What happens under the drain | Source |
-|---|---|---|
-| **Boxcar** (fixed time slices) | Guidance overruns its slice every cycle. Eyles: "quite unlike what would have happened with a boxcar structure — there was no collapse." | Eyles |
-| **As flown** (priority jobs, fixed 2-second beat, restarts) | Navigation copies pile up, alarm, restart, recover. Five alarms in under five minutes; guidance never stops. | Mission Report; code |
-| **Apollo 13 onward** (Klumpp's fix) | When SERVICER falls behind, drop a whole pass to catch up instead of stacking copies. | Eyles |
-| **"Variable SERVICER"** (priority jobs, stretchable beat) | The guidance period stretches to fit the time available. In an offline version of LUMINARY it showed "immunity to very high levels of TLOSS". Never flew. | Eyles; Luminary Memo 139 |
+The emulator's **Scheduler design** switch runs the same load under each design. Boxcar and variable SERVICER never flew, so they are sketches built from Eyles's descriptions (details in section 8). Each run is 120 simulated seconds, or 60 navigation beats:
 
-Variable SERVICER turned out to be easy to build. Eyles: "Fears that the two-second interval was built inextricably into the software proved unfounded. It was only necessary to measure the guidance period and use that value explicitly in place of the two seconds." It also opened the door to faster reactions, such as a quarter-second job for John Young's proposed "P66 LPD". NASA's software board decided against major changes for the last missions, so neither flew.
+| Load | As flown (priority + fixed 2 s beat + restarts) | Boxcar (fixed slices; late work cut off) | Variable SERVICER (beat stretches) |
+|---|---|---|---|
+| Powered descent (no drain) | 60 of 60 guidance passes; 60 orbit solves | 60 of 60; only **30** orbit solves, because unused slice time sits idle | 60 of 60; 60 orbit solves |
+| **Apollo 11 drain** (13% stolen, 10% spare before the drain) | **51** passes; 2 alarms (1201) and restarts | **0** passes: every frame overruns | **57** passes; no alarms; the period stretches to 2.13 s |
+| Overload (25% stolen, 3 displays) | 26 passes; 9 alarms and restarts | 0 passes | 36 passes; no alarms; the period stretches to 3.41 s |
 
-So the debate has a clear Apollo 11 answer. A timetable alone would probably have failed outright. Priority alone, with a stretchable beat, would probably have flown without alarms. The design that flew sat in between: it alarmed, then recovered.
+What the runs show:
 
-<!-- EDITOR: a short modern paragraph could go here (how today's flight software splits time: fixed partitions vs rate-monotonic priorities). Cite a real source before adding it; nothing in this draft supports it yet.
-     EMULATOR IDEA: add "Boxcar" and "Variable SERVICER" switches to emulator/index.html so readers can run the same overload under all three designs. -->
+- **The boxcar falls off a cliff.** With no cycles stolen it completes every pass. With 5% stolen it completes none, because navigation's slice is now too short every single frame. The 5% threshold is ours: we sized the slice with almost no slack, and a real design would leave more. But the cliff does not depend on the slack. Once the drain is bigger than the slack, every frame fails, not just some. That is Eyles's "breaks down completely".
+- **As flown, the computer bends.** Navigation loses a few passes to restarts, raises the alarms the crew saw, and keeps steering. Low-priority work (the orbit math) starves first.
+- **Variable SERVICER rides it out.** It never alarms. Guidance just runs a little slower, about every 2.1 seconds under the Apollo 11 drain. It also completes more guidance passes than the flown design, because it doesn't throw away half-finished copies.
+- **One thing the boxcar does better:** it protects the orbit math's slice, so the long calculation still finishes under the drain (30 solves), while both priority designs starve it to zero.
+
+So the debate has an Apollo 11 answer, at least in this model. A strict timetable would have stopped producing guidance outright. A stretchable beat would have landed without alarms. The design that flew sat in between: it alarmed, then recovered.
+
+<!-- EDITOR: a short modern paragraph could go here (how today's flight software splits time: fixed partitions vs rate-monotonic priorities). Cite a real source before adding it; nothing in this draft supports it yet. -->
 
 ## 8. What the emulator assumes
 
@@ -156,7 +162,7 @@ The code gives the Kepler and Lambert timings, priorities, slot counts and the r
 - [ ] Decide whether the emulator embed is an iframe or a link on gitgalaxy.io; both pages are self-contained HTML.
 - [ ] Machine specs, if added (word size, memory, cycle time), need a citation; none are in this draft.
 - [ ] Check the "slower than a pocket calculator" line or cut it.
-- [ ] Section 7: the "probably" verdicts are inferences from Eyles, not tests. Either keep the hedges or build the boxcar and variable-SERVICER switches into the emulator and report what they do.
+- [ ] Section 7: the boxcar and variable-SERVICER runs are our sketches of designs that never flew. Have someone who knows real cyclic executives check the boxcar's cut-off rule (a frame that slips instead of cutting off would behave differently).
 - [ ] Section 7: get Luminary Memo 139 (Eyles, "Description of Variable Servicer") if it is online, and cite it directly.
 - [ ] Re-run the data table if the emulator changes (tools: headless probe; see blog/README.md).
 
