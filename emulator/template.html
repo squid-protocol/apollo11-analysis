@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGC Scheduler Emulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* VOICE everyday explainer: watch the Apollo 11 computer cut long math into slices
+   IDEA the DSKY and a strip-chart recorder: grey panel, glowing green registers, a paper trace of who held the CPU
+   PICTURE a live timeline (interrupts, PRIO30, PRIO20, PRIO7, idle) beside the 8 core sets and 5 VAC areas, the Kepler solve drawn as slices
+   COLOUR DSKY grey #2b2f2d, EL green, amber for interrupts and source highlights, magenta for the Kepler math, red for alarms
+   TYPE IBM Plex Sans + IBM Plex Mono
+   LAYOUT timeline wide left, DSKY slots right; controls, Kepler card, source and log below; one column under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#eef1ec,#0f1210);--ink:light-dark(#141814,#e4ebe4);--mute:light-dark(#566157,#9aa79b);--panel:#2b2f2d;--panel2:#1d201f;--el:#8dffa8;--elmute:#b7c9bb;--paper:light-dark(#fdfefb,#151b17);--line:light-dark(#cfd8cc,#2b352d);--hl:light-dark(#ffe08a,#5a4510);--amber:#ffb020;
+--irq:light-dark(#c27400,#ffb020);--mon:light-dark(#2f63c9,#8fb4ff);--srv:light-dark(#1d8743,#8dffa8);--kep:light-dark(#b02a6b,#ff8cc4);--idle:light-dark(#d6ddd3,#262e28);--steal:light-dark(#8a948b,#5d675f);--alarm:light-dark(#d92d33,#ff5d5d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+header{background:var(--panel);color:var(--elmute);padding:22px max(4vw,16px) 18px}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;color:#fff;text-wrap:balance}
+.lede{margin:8px 0 0;max-width:78ch}
+.lede a{color:var(--el)}
+main{padding:18px max(4vw,16px) 32px;max-width:1440px;display:grid;gap:18px}
+h2{font-size:22px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:stretch}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
+.tl{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-rows:repeat(5,46px) 26px}
+.lane{display:flex;flex-direction:column;justify-content:center;padding-right:10px;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer;border-radius:6px}
+.lane:hover{background:color-mix(in srgb,var(--el) 16%,transparent)}
+.lane b{font-size:15px;line-height:1.15}.lane small{font-size:13px;color:var(--mute);line-height:1.2}
+.lane i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.fig{grid-column:2;grid-row:1/7;position:relative}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.load{display:flex;height:14px;border-radius:4px;overflow:hidden;margin:10px 0 4px;background:var(--idle)}
+.load span{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
+.legend b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.dsky{background:var(--panel);color:var(--elmute);border-radius:10px;padding:14px;display:grid;gap:12px;align-content:start}
+.regs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.reg{background:#121513;border-radius:7px;padding:6px 8px 8px;text-align:center;box-shadow:inset 0 0 0 2px #3a403c;border:0;font:inherit;cursor:pointer;color:inherit}
+.reg span{display:block;font:600 12px "IBM Plex Sans",sans-serif;color:#10220f;background:var(--el);border-radius:3px;padding:1px 4px;margin-bottom:4px}
+.reg b{display:block;font:600 clamp(22px,2.4vw,30px)/1 "IBM Plex Mono",monospace;color:var(--el);text-shadow:0 0 10px rgba(141,255,168,.5);font-variant-numeric:tabular-nums}
+.lamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lamp{border:0;font:600 12px "IBM Plex Sans",sans-serif;padding:8px 4px;border-radius:5px;background:#3a3f3c;color:#7d877f;cursor:pointer}
+.lamp.on.g{background:var(--el);color:#10220f;box-shadow:0 0 12px rgba(141,255,168,.6)}
+.lamp.on.a{background:var(--amber);color:#2a1a00;box-shadow:0 0 12px rgba(255,176,32,.6)}
+.slots h3{font-size:14px;margin:0 0 6px;color:#fff;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.slots h3 button{font:inherit;font-weight:400;font-size:13px;color:var(--elmute);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cells.v{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cell{background:#121513;border:1px solid #3a403c;border-radius:5px;padding:5px 6px;min-height:46px;font:12px/1.25 "IBM Plex Mono",monospace;color:#6f7a71;overflow:hidden}
+.cell b{display:block;font-weight:600;font-size:13px;color:#e4ebe4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell.run{border-color:var(--el);box-shadow:inset 0 0 0 1px var(--el)}
+.cell.off{background:repeating-linear-gradient(135deg,#1d201f 0 6px,#262a28 6px 12px);color:#59625b}
+.cell.k b{color:#ff8cc4}.cell.s b{color:#8dffa8}.cell.m b{color:#8fb4ff}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 22px}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}
+.ctrl output{white-space:nowrap;font:600 14px "IBM Plex Mono",monospace;color:var(--mute)}
+.ctrl p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--srv);background:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.seg button,.btns button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--panel);color:#fff;border-color:var(--panel)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.btns .go{background:var(--srv);color:light-dark(#fff,#10220f);border-color:transparent;font-weight:600;min-width:96px}
+.btns .sep{flex:1 1 12px}
+.btns .pre{font-size:14px}
+.kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}
+.kfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.kfig div{border-left:3px solid var(--kep);padding:2px 0 2px 8px}
+.kfig small{display:block;font-size:13px;color:var(--mute)}
+.kfig b{font:600 18px "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{position:relative;height:34px;border-radius:5px;background:var(--idle);margin:6px 0 2px}
+.bar .in{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--kep) 28%,transparent);border-left:2px solid var(--kep);border-right:2px solid var(--kep)}
+.bar .x{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--ink);border-radius:2px}
+.cap{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.strip{position:relative;height:26px;border-radius:5px;background:var(--idle);overflow:hidden;margin:6px 0 2px}
+.strip span{position:absolute;top:0;bottom:0;background:var(--kep)}
+.kstage{font-size:15px;margin:4px 0 6px}
+.kstage b{color:var(--kep)}
+.listing{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:auto;max-height:340px}
+.listing pre{margin:0;padding:6px 0;font:13px/1.55 "IBM Plex Mono",monospace;min-width:max-content}
+.ln{display:grid;grid-template-columns:4.2em auto;padding-right:16px}
+.ln em{font-style:normal;color:var(--mute);text-align:right;padding-right:12px;user-select:none}
+.ln .c{color:var(--mute)}
+.ln.hit{background:var(--hl);box-shadow:inset 5px 0 0 var(--amber)}
+.ln.hit em,.ln.hit .c{color:var(--ink)}
+.where{font-size:14px;color:var(--mute);margin:0 0 8px;overflow-wrap:anywhere}
+.where b{color:var(--ink)}
+.bot{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+.log{list-style:none;margin:0;padding:0;max-height:380px;overflow:auto;font-size:14px}
+.log li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px;padding:5px 2px;border-bottom:1px solid var(--line)}
+.log time{font:13px "IBM Plex Mono",monospace;color:var(--mute);font-variant-numeric:tabular-nums}
+.log button,.src{font:inherit;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--amber) 70%,transparent);text-underline-offset:3px}
+.log li.al{color:var(--alarm);font-weight:600}
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.notes ul{margin:0;padding-left:20px}.notes li{margin:4px 0}
+.notes p{margin:0 0 8px}
+footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:100ch}
+@media(max-width:1100px){.kgrid,.bot,.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.tl{grid-template-columns:92px minmax(0,1fr)}.lane small{display:none}.kfig{grid-template-columns:repeat(2,minmax(0,1fr))}.cells{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Math in slices: the Apollo 11 scheduler</h1>
+  <p class="lede">The lunar module's computer never ran a long calculation in one go. A two-second clock started the navigation job, display jobs cut in above it, and a slow orbit solve crept forward in the gaps, paused before every interpretive instruction. This emulator runs that scheduler with a real Kepler solve. Push the load up and watch the job slots fill until the computer raises 1201 or 1202 and restarts. Click any part to see the flight code behind it.</p>
+</header>
+<main>
+  <section class="top">
+    <div class="box">
+      <div class="btns">
+        <button class="go" id="play" type="button">Pause</button>
+        <button id="step" type="button">Step 10 ms</button>
+        <button id="reset" type="button">Reset</button>
+        <span class="sep"></span>
+        <button class="pre" type="button" data-pre="coast">Coasting</button>
+        <button class="pre" type="button" data-pre="descent">Powered descent</button>
+        <button class="pre" type="button" data-pre="over">Overload</button>
+      </div>
+      <div class="tl" id="tl">
+        <button class="lane" type="button" data-src="dap"><b><i style="background:var(--irq)"></i>Interrupts</b><small>Waitlist, stolen</small></button>
+        <button class="lane" type="button" data-src="mondo"><b><i style="background:var(--mon)"></i>PRIO30</b><small>MONDO display</small></button>
+        <button class="lane" type="button" data-src="readaccs"><b><i style="background:var(--srv)"></i>PRIO20</b><small>SERVICER</small></button>
+        <button class="lane" type="button" data-src="v82"><b><i style="background:var(--kep)"></i>PRIO7</b><small>Kepler</small></button>
+        <button class="lane" type="button" data-src="idle"><b><i style="background:var(--idle);box-shadow:inset 0 0 0 1px var(--steal)"></i>Idle</b><small>DUMMYJOB</small></button>
+        <div class="fig"><canvas id="cv"></canvas></div>
+      </div>
+      <div class="load" id="load"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <aside class="dsky" aria-label="Computer state">
+      <div class="regs">
+        <button class="reg" type="button" data-src="bailout"><span>PROG ALARM</span><b id="rAl">0000</b></button>
+        <button class="reg" type="button" data-src="redoctr"><span>RESTARTS</span><b id="rRe">0</b></button>
+        <button class="reg" type="button" data-src="beat"><span>TIME S</span><b id="rT">0.0</b></button>
+      </div>
+      <div class="lamps">
+        <button class="lamp g" id="lAct" type="button" data-src="idle">COMP ACTY</button>
+        <button class="lamp a" id="lProg" type="button" data-src="bailout">PROG</button>
+        <button class="lamp a" id="lRst" type="button" data-src="enema">RESTART</button>
+      </div>
+      <div class="slots">
+        <h3><span id="coreH">Core sets</span><button type="button" data-src="cores8">source</button></h3>
+        <div class="cells" id="cores"></div>
+      </div>
+      <div class="slots">
+        <h3><span id="vacH">VAC areas</span><button type="button" data-src="vac">source</button></h3>
+        <div class="cells v" id="vacs"></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="box">
+    <h2>Load the computer</h2>
+    <div class="ctrl">
+      <div><label for="srv">SERVICER work per 2 s beat <output id="srvO"></output></label><input id="srv" type="range" min="0" max="2400" step="50"><p>Navigation and guidance each pass; 0 = coasting, no SERVICER.</p></div>
+      <div><label for="mon">Monitor displays <output id="monO"></output></label><input id="mon" type="range" min="0" max="4" step="1"><p>Each re-requests a PRIO30 MONDO job every second.</p></div>
+      <div><label for="steal">Cycles stolen by hardware <output id="stealO"></output></label><input id="steal" type="range" min="0" max="30" step="1"><p>Counter increments take memory cycles from every program.</p></div>
+      <div><label id="coreL">Core sets</label><div class="seg" role="group" aria-labelledby="coreL"><button type="button" data-k="cores" data-v="8">8, Luminary (LM)</button><button type="button" data-k="cores" data-v="7">7, Comanche (CM)</button></div></div>
+      <div><label id="guessL">Kepler's first guess</label><div class="seg" role="group" aria-labelledby="guessL"><button type="button" data-k="guess" data-v="last">Last answer, rescaled</button><button type="button" data-k="guess" data-v="poor">Poor but valid</button></div></div>
+      <div><label id="numL">Arithmetic</label><div class="seg" role="group" aria-labelledby="numL"><button type="button" data-k="num" data-v="fix">28-bit fixed point</button><button type="button" data-k="num" data-v="f64">Modern float64</button></div></div>
+      <div><label id="spdL">Speed</label><div class="seg" role="group" aria-labelledby="spdL"><button type="button" data-k="speed" data-v="0.25">¼×</button><button type="button" data-k="speed" data-v="0.5">½×</button><button type="button" data-k="speed" data-v="1">1×</button><button type="button" data-k="speed" data-v="3">3×</button></div></div>
+    </div>
+  </section>
+
+  <section class="box kgrid">
+    <div>
+      <h2>The orbit solve, one slice at a time</h2>
+      <p class="kstage" id="kst"></p>
+      <div class="kfig">
+        <div><small>Solve</small><b id="kN">0</b></div>
+        <div><small>Iteration</small><b id="kI">0 / 20</b></div>
+        <div><small>Time error</small><b id="kE">–</b></div>
+        <div><small>Slices so far</small><b id="kS">0</b></div>
+      </div>
+      <div class="cap"><span>KEPLOOP bracket on x (√m): XMIN to XMAX, the bar is x</span><button class="src" type="button" data-src="k_bound">source</button></div>
+      <div class="bar" id="kBar"><div class="in" id="kIn"></div><div class="x" id="kX"></div></div>
+      <div class="cap"><span>0</span><span id="kXm"></span></div>
+      <div class="cap" style="margin-top:12px"><span>This solve on the clock: magenta = running, gaps = paused for other work</span></div>
+      <div class="strip" id="kStrip"></div>
+      <p class="where" id="kSum" style="margin-top:6px"></p>
+    </div>
+    <div>
+      <p class="where" id="kWhere"></p>
+      <div class="listing"><pre id="kCode"></pre></div>
+    </div>
+  </section>
+
+  <section class="bot">
+    <div class="box">
+      <h2 id="srcT">Source</h2>
+      <p class="where" id="srcW"></p>
+      <div class="listing"><pre id="srcC"></pre></div>
+    </div>
+    <div class="box">
+      <h2>Event log</h2>
+      <ul class="log" id="log" aria-live="off"></ul>
+    </div>
+  </section>
+
+  <section class="box notes">
+    <div>
+      <h2>What the code fixes</h2>
+      <ul>
+        <li>Slots: <button class="src" type="button" data-src="cores8">eight core sets</button> in the LM (the <button class="src" type="button" data-src="cores">Executive's comment</button> still says seven, the <button class="src" type="button" data-src="cores7cm">CM's number</button>) and <button class="src" type="button" data-src="vac">five VAC areas</button>; none free means <button class="src" type="button" data-src="alarm1202">1202</button> or <button class="src" type="button" data-src="vac">1201</button>.</li>
+        <li>A new job takes over only if its priority is <button class="src" type="button" data-src="newprio">higher</button>, and only at a yield point: the interpreter <button class="src" type="button" data-src="yield">checks NEWJOB</button> before every instruction. Basic code such as a display job runs to its end or calls <button class="src" type="button" data-src="chang1">CHANG1</button>.</li>
+        <li>The beat: <button class="src" type="button" data-src="beat">READACCS every 2 s</button> starts <button class="src" type="button" data-src="readaccs">SERVICER at PRIO20</button>; monitors re-request <button class="src" type="button" data-src="mondo">MONDO at CHRPRIO</button> (<button class="src" type="button" data-src="chrprio">30000 octal</button>) each second; the autopilot <button class="src" type="button" data-src="dap">returns every 100 ms</button> and T4RUPT <button class="src" type="button" data-src="t4">every 120 ms</button>.</li>
+        <li>The orbit job copies R30's: <button class="src" type="button" data-src="v82">PRIO7, "LESS THAN LAMBERT"</button>, a VAC area, repeating after <button class="src" type="button" data-src="v82wait">a one-second DELAYJOB</button>, which keeps its core set while it sleeps.</li>
+        <li>Kepler's cost: <button class="src" type="button" data-src="kepcost">.061 s to set up, .083 s per iteration, .065 s to finish</button>, at most 20 passes. Lambert would cost <button class="src" type="button" data-src="lambert">.205 s per pass</button>.</li>
+        <li>Alarm path: <button class="src" type="button" data-src="bailout">BAILOUT1</button>, <button class="src" type="button" data-src="whimper">WHIMPER to ENEMA</button>, <button class="src" type="button" data-src="freeall">every core set freed</button>, <button class="src" type="button" data-src="redoctr">restart counter advanced</button>, and only <button class="src" type="button" data-src="groups">restart groups with an active phase</button> come back, SERVICER from its <button class="src" type="button" data-src="phaschng">PHASCHNG</button>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What the emulator assumes</h2>
+      <p>The code gives Kepler's timings but not the others, so these are illustrative round numbers, not measurements:</p>
+      <ul>
+        <li>Interrupt costs: autopilot 2 ms, T4RUPT 1 ms, READACCS 3 ms, MONREQ 1 ms. A MONDO display job costs 50 ms. A restart costs 8 ms.</li>
+        <li>SERVICER's work per pass is the slider. Stolen cycles are taken as whole milliseconds.</li>
+        <li>Yields are checked once per simulated millisecond, not per instruction. Ties in priority go to the lowest core set, as EJSCAN's scan order does.</li>
+        <li>The Kepler job is not a restart group, so a restart throws its solve away; it is re-entered one second later. Monitors keep running after a restart.</li>
+        <li>The math: a lunar orbit (r = 1,852 km, period about 2.1 h), the universal-variable time equation with exact series, KEPLOOP's bracketed secant step, BEE22 tolerance and 20-pass cap. Fixed point rounds x at the Moon scale 2<sup>16</sup> √m and time at 2<sup>28</sup> cs to 28 bits. The first solve starts from XPREV = 0, TC = 0. "Last answer, rescaled" multiplies the previous x by new TAU / old TAU, standing in for the guess KEPPREP gives a caller.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>Source: the Virtual AGC transcription of Luminary099 (lunar module, Apollo 11) and Comanche055 (command module), from the chrislgarry/Apollo-11 repository; line numbers match its master branch. Every quoted line was checked against the source when this page was built (tools/emulator_data.py). Part of squid-protocol/apollo11-analysis.</footer>
+<script>window.SRC = __DATA__;</script>
+<script>
+{
+const SRC = window.SRC, $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const prog = p => p === 'Luminary099' ? 'Luminary099 (LM)' : 'Comanche055 (CM)';
+const P = {srv: 1000, mon: 1, steal: 0, cores: 8, guess: 'last', num: 'fix', speed: 1};
+const PRE = {coast: {srv: 0, mon: 1, steal: 0}, descent: {srv: 1000, mon: 1, steal: 0}, over: {srv: 1900, mon: 3, steal: 25}};
+const LANE = {irq: 0, mon: 1, srv: 2, kep: 3, idle: 4}, WIN = 8000;
+
+// ---- Kepler math (universal variable, as KEPLERN/KEPLOOP/DELTIME) ----
+const MU = 4.9028e12, SQ = Math.sqrt(MU), R0 = [1.852e6, 0, 0], V0 = [25, 1655, 0];
+const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+const R1 = Math.hypot(...R0), C1 = dot(R0, V0) / SQ, C2 = R1 * dot(V0, V0) / MU - 1, AL = (1 - C2) / R1;
+const XMAX0 = 2 * Math.PI / Math.sqrt(AL), PER = XMAX0 / Math.sqrt(MU * AL * AL);
+const q = (v, k) => { if (P.num !== 'fix') return v; const s = 2 ** (k - 28); return Math.round(v / s) * s; };
+function stumpff(z) { if (z > 1e-6) { const s = Math.sqrt(z); return [(1 - Math.cos(s)) / z, (s - Math.sin(s)) / (s * z)]; } return [.5 - z/24, 1/6 - z/120]; }
+const timeOf = x => { const [c, s] = stumpff(AL * x * x); return q((C1*x*x*c + C2*x*x*x*s + R1*x) / SQ * 100, 28) / 100; };
+
+let S, frameAcc = 0, last = 0, playing = true, shown = 'yield';
+function fresh() {
+  S = {t: 0, cores: Array(8).fill(null), vacs: Array(5).fill(null), wl: [], irqQ: [], irq: null, cur: null, steal: 0, restart: null, redo: 0,
+       alarm: 0, alarmT: -1e9, rstT: -1e9, segs: [], marks: [], log: [], id: 0, busy: [], kep: {n: 0, xprev: 0, tc: 0, xlast: 0, live: null, lastDone: null, lost: 0}};
+  addTask('DAP', 100, 2, 'dap', null, 40); addTask('T4RUPT', 120, 1, 'dap', null, 70);
+  addTask('READACCS', 2000, 3, 'readaccs', () => { if (P.srv > 0) request('srv'); }, 200);
+  monitors();
+  addTask('Request orbit job', 0, 1, 'v82', () => request('kep'), 350);
+}
+function addTask(name, every, cost, src, fn, at, tag) { S.wl.push({name, every, cost, src, fn, due: at ?? S.t + every, tag}); }
+function monitors() {
+  S.wl = S.wl.filter(w => w.tag !== 'mon');
+  for (let i = 0; i < P.mon; i++) addTask('MONREQ', 1000, 1, 'mondo', () => request('mon'), S.t + 130 + i * 250, 'mon');
+}
+function log(text, src, al) { S.log.unshift({t: S.t, text, src, al}); if (S.log.length > 80) S.log.pop(); dirtyLog = true; }
+
+// ---- jobs ----
+const KIND = {
+  srv: {name: 'SERVICER', prio: 20, vac: true, lane: LANE.srv, interp: true, cls: 's', make: srvJob},
+  mon: {name: 'MONDO', prio: 30, vac: false, lane: LANE.mon, interp: false, cls: 'm', make: function* () { yield {cost: 50, label: 'Refresh monitor display', src: 'mondo'}; }},
+  kep: {name: 'KEPLER', prio: 7, vac: true, lane: LANE.kep, interp: true, cls: 'k', make: kepJob},
+};
+function* srvJob() {
+  yield {cost: 1, label: 'PHASCHNG: restart point REREADAC + SERVICER', src: 'phaschng'};
+  yield {cost: Math.max(1, P.srv - 1), label: 'Navigation and guidance', src: 'readaccs'};
+}
+function request(k) {
+  const K = KIND[k];
+  let v = -1;
+  if (K.vac) { v = S.vacs.indexOf(null); if (v < 0) return alarm(1201, 'vac', K.name); }
+  const c = S.cores.slice(0, P.cores).indexOf(null);
+  if (c < 0) return alarm(1202, 'alarm1202', K.name);
+  const j = {id: ++S.id, k, ...K, gen: K.make(), core: c, vac: v, sleep: 0};
+  j.step = next(j); S.cores[c] = j; if (v >= 0) S.vacs[v] = j;
+  if (k !== 'mon' || S.cores.filter(Boolean).length > 3) log(K.name + ' entered at PRIO' + K.prio + ' in core set ' + (c + 1) + (v >= 0 ? ', VAC ' + (v + 1) : ' (NOVAC)'), K.vac ? 'novac' : 'mondo');
+  return j;
+}
+function next(j) { const r = j.gen.next(); if (r.done) return null; const st = r.value; st.left = st.cost || 0; return st; }
+function endJob(j) {
+  S.cores[j.core] = null; if (j.vac >= 0) S.vacs[j.vac] = null;
+  if (S.cur === j) S.cur = null;
+}
+function pick() {
+  let best = null;
+  for (const j of S.cores.slice(0, P.cores)) if (j && !j.sleep && (!best || j.prio > best.prio)) best = j;
+  return best;
+}
+function alarm(code, src, who) {
+  S.alarm = code; S.alarmT = S.t;
+  S.marks.push({t: S.t, code});
+  log(code + ': ' + (code === 1201 ? 'no VAC area' : 'no core set') + ' for ' + who + '. BAILOUT1, software restart', src, true);
+  if (!S.restart) S.restart = {left: 8, hadSrv: S.cores.some(j => j && j.k === 'srv') || P.srv > 0};
+  return null;
+}
+function finishRestart() {
+  const lostKep = S.cores.some(j => j && j.k === 'kep' && S.kep.live);
+  S.cores.fill(null); S.vacs.fill(null); S.cur = null; S.irq = null; S.irqQ = []; S.redo++; S.rstT = S.t;
+  if (lostKep) { S.kep.lost++; S.kep.live = null; }
+  S.wl = S.wl.filter(w => !w.once);
+  log('Restart ' + S.redo + ': all core sets freed' + (lostKep ? '; Kepler solve lost, no restart group' : ''), 'freeall');
+  if (S.restart.hadSrv && P.srv > 0) { request('srv'); log('SERVICER group restarts from its PHASCHNG point', 'phaschng'); }
+  S.wl.push({name: 'Request orbit job', every: 0, cost: 1, src: 'v82', fn: () => request('kep'), due: S.t + 1000, once: true});
+  S.restart = null;
+}
+
+// ---- the Kepler job: one generator step per stretch of interpretive code, cost from CONIC_SUBROUTINES timing ----
+function* kepJob() {
+  for (;;) { yield* solve(); yield {cost: 1, label: 'DELAYJOB: sleep one second, keep the core set', src: 'v82wait', sleep: 1000}; }
+}
+function* solve() {
+  const K = S.kep; K.n++;
+  const L = K.live = {n: K.n, t0: S.t, it: 0, conv: false, slices: [], tau: 1500 + 20 * K.n, x: 0, xmin: 0, xmax: XMAX0, err: null, stage: '', src: '', hit: null};
+  const st = (cost, label, src, hit) => { L.stage = label; L.src = src; L.hit = hit || null; return {cost, label, src}; };
+  yield st(25, 'KEPLERN: C1, C2 and ALPHA from the state vector', 'k_setup');
+  let tau = L.tau % PER;
+  yield st(12, 'Largest x for one orbit: 2π / √ALPHA', 'k_xmax');
+  let x = P.guess === 'last' && K.xlast > 0 ? K.xlast * tau / K.taulast : XMAX0 / 2;
+  if (!(x > 0 && x < XMAX0)) x = XMAX0 / 2;
+  x = q(x, 16); L.x = x;
+  const eps = tau * 2 ** -22;
+  let dx = x - K.xprev, tc = K.tc;
+  yield st(24, (P.guess === 'last' ? 'Guess = last answer scaled to the new TAU' : 'BADX: guess = XMAX / 2') + '; EPSILONT = TAU × 2⁻²²', 'k_bounds');
+  while (L.it < 20) {
+    L.it++;
+    yield st(6, 'XI = ALPHA x²', 'k_xi');
+    yield st(22, 'DELTIME: series C(ξ)', 'k_c');
+    yield st(22, 'DELTIME: series S(ξ)', 'k_s');
+    yield st(15, 'DELTIME: assemble the flight time T', 'k_t');
+    const t = timeOf(x), dt = tau - t; L.err = dt;
+    yield st(4, 'Compare T with TAU: |DELT| ≤ EPSILONT?', 'k_cmp');
+    if (Math.abs(dt) <= eps) { L.conv = true; break; }
+    let tr = t === tc ? 0 : dx * dt / (t - tc);
+    yield st(7, 'Secant step: trial DELX = DELX·DELT / (T − TC)', 'k_sec');
+    if (tr > 0) { L.xmin = x; if (x + tr >= L.xmax) tr = .9 * (L.xmax - x); }
+    else { L.xmax = x; if (x + tr <= L.xmin) tr = .9 * (L.xmin - x); }
+    yield st(4, tr > 0 ? 'MOVE MIN BOUND IN' : 'MOVE MAX BOUND IN', 'k_bound', tr > 0 ? 755 : 735);
+    tr = q(tr, 16);
+    if (tr === 0) { L.conv = true; break; }
+    dx = tr; x = x + dx; tc = t; L.x = x;
+    yield st(3, 'Next x; count the pass (ITERCTR)', 'k_next');
+  }
+  yield st(65, 'KEPCONVG: final computations, store XPREV', 'k_done');
+  K.xprev = x; K.tc = timeOf(x); K.xlast = x; K.taulast = tau;
+  L.t1 = S.t; L.done = true; K.lastDone = L; K.live = null;
+  const cpu = L.slices.reduce((a, s) => a + s[1] - s[0], 0);
+  log('Kepler solve ' + L.n + (L.conv ? ' converged in ' : ' hit the cap after ') + L.it + ' passes: ' + (cpu / 1000).toFixed(2) + ' s of work over ' + ((L.t1 - L.t0) / 1000).toFixed(2) + ' s, ' + L.slices.length + ' slices', 'kepcost');
+}
+
+// ---- one simulated millisecond ----
+function rec(lane, key, job) {
+  const g = S.segs[S.segs.length - 1];
+  if (g && g.lane === lane && g.key === key && g.t1 === S.t) g.t1++; else S.segs.push({lane, key, t0: S.t, t1: S.t + 1});
+  S.busy.push(lane === LANE.idle ? 4 : key === 'stolen' ? 5 : lane);
+  if (job && job.k === 'kep' && S.kep.live) { const sl = S.kep.live.slices, z = sl[sl.length - 1]; if (z && z[1] === S.t) z[1]++; else sl.push([S.t, S.t + 1]); }
+}
+function tick() {
+  for (const w of S.wl) if (S.t >= w.due) { S.irqQ.push(w); w.due = w.every ? w.due + w.every : Infinity; }
+  S.wl = S.wl.filter(w => w.due !== Infinity);
+  S.steal += P.steal / 100;
+  if (S.steal >= 1) { S.steal -= 1; rec(LANE.irq, 'stolen'); }
+  else if (S.restart) { rec(LANE.irq, 'restart'); if (--S.restart.left <= 0) finishRestart(); }
+  else if (S.irq || S.irqQ.length) {
+    if (!S.irq) { const w = S.irqQ.shift(); S.irq = {name: w.name, left: w.cost, fn: w.fn}; }
+    rec(LANE.irq, S.irq.name);
+    if (--S.irq.left <= 0) { const f = S.irq.fn; S.irq = null; f && f(); }
+  } else {
+    for (const j of S.cores) if (j && j.sleep && S.t >= j.sleep) { j.sleep = 0; j.step = next(j); }
+    const top = pick();
+    if (S.cur && S.cur.interp && top && top.prio > S.cur.prio) S.cur = top;   // CCS NEWJOB at the yield point
+    if (!S.cur) S.cur = top;
+    const j = S.cur;
+    if (!j) rec(LANE.idle, 'idle');
+    else {
+      rec(j.lane, j.k + j.id, j);
+      if (--j.step.left <= 0) {
+        if (j.step.sleep) { j.sleep = S.t + j.step.sleep; S.cur = null; }
+        else { j.step = next(j); if (!j.step) endJob(j); }
+      }
+    }
+  }
+  S.t++;
+  if (S.busy.length > 2000) S.busy.splice(0, S.busy.length - 2000);
+  if (S.segs.length > 4000 || (S.segs[0] && S.segs[0].t1 < S.t - WIN - 500)) S.segs = S.segs.filter(g => g.t1 > S.t - WIN);
+  S.marks = S.marks.filter(m => m.t > S.t - WIN);
+}
+
+// ---- drawing ----
+const cv = $('cv'), ctx = cv.getContext('2d');
+let col = {}, dirtyLog = true;
+function colors() {
+  const pr = document.createElement('i'); document.body.appendChild(pr);
+  for (const k of ['irq', 'mon', 'srv', 'kep', 'idle', 'steal', 'alarm', 'mute', 'line', 'ink', 'paper']) { pr.style.color = 'var(--' + k + ')'; col[k] = getComputedStyle(pr).color; }
+  pr.remove();
+}
+function draw() {
+  const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1, W = r.width, H = r.height;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  const LH = 46, ax = H - 26, t1 = Math.max(S.t, WIN), t0 = t1 - WIN, X = t => (t - t0) / WIN * W;
+  ctx.fillStyle = col.paper; ctx.fillRect(0, 0, W, ax);
+  ctx.strokeStyle = col.line; ctx.lineWidth = 1;
+  for (let i = 1; i < 5; i++) { ctx.beginPath(); ctx.moveTo(0, i * LH + .5); ctx.lineTo(W, i * LH + .5); ctx.stroke(); }
+  ctx.fillStyle = col.mute; ctx.font = '13px "IBM Plex Mono",monospace'; ctx.textBaseline = 'top';
+  for (let s = Math.ceil(t0 / 1000); s * 1000 <= t1; s++) {
+    const x = X(s * 1000); ctx.fillRect(x, 0, 1, ax);
+    if (W > 420 || s % 2 === 0) { const lab = s + ' s'; const w = ctx.measureText(lab).width; ctx.fillText(lab, Math.min(Math.max(x - w / 2, 0), W - w), ax + 6); }
+  }
+  const kc = S.kep.live ? S.kep.live.n : -1;
+  for (const g of S.segs) {
+    if (g.t1 < t0) continue;
+    const x = X(g.t0), w = Math.max(X(g.t1) - x, 1), y = g.lane * LH + 7, h = LH - 14;
+    ctx.fillStyle = g.key === 'stolen' ? col.steal : g.key === 'restart' ? col.alarm : g.lane === LANE.irq ? col.irq : g.lane === LANE.mon ? col.mon : g.lane === LANE.srv ? col.srv : g.lane === LANE.kep ? col.kep : col.idle;
+    if (g.lane === LANE.srv || g.lane === LANE.kep) ctx.globalAlpha = (parseInt(g.key.slice(3)) % 2) ? 1 : .72;
+    ctx.fillRect(x, y, w, h); ctx.globalAlpha = 1;
+  }
+  ctx.font = '600 13px "IBM Plex Mono",monospace';
+  for (const m of S.marks) {
+    const x = X(m.t); ctx.fillStyle = col.alarm; ctx.fillRect(x - 1, 0, 2, ax);
+    const lab = String(m.code), w = ctx.measureText(lab).width + 8, lx = Math.min(x + 3, W - w);
+    ctx.fillRect(lx, 2, w, 18); ctx.fillStyle = '#fff'; ctx.fillText(lab, lx + 4, 4);
+  }
+}
+function pct(a, n) { return n ? Math.round(a / n * 100) : 0; }
+function panel() {
+  $('rT').textContent = (S.t / 1000).toFixed(1);
+  $('rRe').textContent = S.redo;
+  $('rAl').textContent = S.alarm ? String(S.alarm).padStart(4, '0') : '0000';
+  const recent = S.busy.slice(-60);
+  $('lAct').classList.toggle('on', recent.some(b => b !== 4));
+  $('lProg').classList.toggle('on', S.t - S.alarmT < 4000);
+  $('lRst').classList.toggle('on', S.t - S.rstT < 1500 || !!S.restart);
+  const live = S.cores.slice(0, P.cores).filter(Boolean).length, vl = S.vacs.filter(Boolean).length;
+  $('coreH').textContent = 'Core sets ' + live + ' of ' + P.cores + ' in use';
+  $('vacH').textContent = 'VAC areas ' + vl + ' of 5 in use';
+  $('cores').innerHTML = S.cores.map((j, i) => i >= P.cores ? '<div class="cell off">' + (i + 1) + '<br>not in CM</div>' :
+    !j ? '<div class="cell">' + (i + 1) + '<br>free</div>' :
+    '<div class="cell ' + j.cls + (j === S.cur ? ' run' : '') + '"><b>' + esc(j.name) + '</b>PRIO' + j.prio + (j.sleep ? ' zzz' : j === S.cur ? ' run' : ' wait') + '</div>').join('');
+  $('vacs').innerHTML = S.vacs.map((j, i) => !j ? '<div class="cell">' + (i + 1) + '<br>free</div>' : '<div class="cell ' + j.cls + '"><b>' + esc(j.name) + '</b>VAC' + (i + 1) + '</div>').join('');
+  const b = S.busy, n = b.length, cnt = [0, 0, 0, 0, 0, 0]; for (const v of b) cnt[v]++;
+  const parts = [['irq', cnt[0], 'Interrupts'], ['steal', cnt[5], 'Stolen'], ['mon', cnt[1], 'PRIO30'], ['srv', cnt[2], 'SERVICER'], ['kep', cnt[3], 'Kepler'], ['idle', cnt[4], 'Idle']];
+  $('load').innerHTML = parts.map(p => '<span style="width:' + pct(p[1], n) + '%;background:var(--' + p[0] + ')"></span>').join('');
+  $('legend').innerHTML = 'Last 2 s: ' + parts.map(p => esc(p[2]) + ' <b>' + pct(p[1], n) + '%</b>').join(' · ');
+  kpanel();
+  if (dirtyLog) { dirtyLog = false; $('log').innerHTML = S.log.map(e => '<li' + (e.al ? ' class="al"' : '') + '><time>' + (e.t / 1000).toFixed(3) + '</time><button type="button" data-src="' + esc(e.src) + '">' + esc(e.text) + '</button></li>').join(''); }
+}
+let kShown = '';
+function kpanel() {
+  const K = S.kep, L = K.live || K.lastDone;
+  $('kN').textContent = K.n; $('kI').textContent = (L ? L.it : 0) + ' / 20';
+  if (!L) { $('kst').innerHTML = 'Waiting for the orbit job to enter.'; return; }
+  $('kE').textContent = L.err == null ? '–' : (Math.abs(L.err * 100) < 1e-3 ? '0' : (L.err * 100).toPrecision(3)) + ' cs';
+  $('kS').textContent = L.slices.length;
+  const j = S.cores.find(c => c && c.k === 'kep'), state = !K.live ? 'Finished; DELAYJOB, asleep one second' : S.cur === j ? 'Running' : 'Paused';
+  $('kst').innerHTML = esc(state) + (K.live ? ': <b>' + esc(L.stage) + '</b>' : '') + ' · TAU ' + L.tau + ' s';
+  $('kIn').style.left = (L.xmin / XMAX0 * 100) + '%'; $('kIn').style.width = ((L.xmax - L.xmin) / XMAX0 * 100) + '%';
+  $('kX').style.left = (L.x / XMAX0 * 100) + '%';
+  $('kXm').textContent = 'XMAX ' + Math.round(XMAX0).toLocaleString() + ' √m · x = ' + (L.x ? L.x.toFixed(P.num === 'fix' ? 3 : 6) : '–');
+  const end = L.done ? L.t1 : S.t, span = Math.max(end - L.t0, 1);
+  $('kStrip').innerHTML = L.slices.map(s => '<span style="left:' + ((s[0] - L.t0) / span * 100) + '%;width:' + Math.max((s[1] - s[0]) / span * 100, .3) + '%"></span>').join('');
+  const cpu = L.slices.reduce((a, s) => a + s[1] - s[0], 0);
+  let gap = 0; for (let i = 1; i < L.slices.length; i++) gap = Math.max(gap, L.slices[i][0] - L.slices[i - 1][1]);
+  $('kSum').innerHTML = '<b>' + (cpu / 1000).toFixed(2) + ' s</b> of computing spread over <b>' + (span / 1000).toFixed(2) + ' s</b> of clock in ' + L.slices.length + ' slices; longest pause ' + (gap / 1000).toFixed(2) + ' s.' + (K.lost ? ' Solves lost to restarts: ' + K.lost + '.' : '');
+  const key = L.src + '|' + L.hit;
+  if (key !== kShown && L.src) { kShown = key; listing(L.src, $('kWhere'), $('kCode'), L.hit); }
+}
+function listing(k, where, code, hit) {
+  const e = SRC[k]; if (!e) return;
+  const hits = hit ? [hit] : e.hits;
+  where.innerHTML = '<b>' + esc(prog(e.program)) + '</b>, ' + esc(e.file) + ', lines ' + e.first + '–' + (e.first + e.code.length - 1) + ' · <a href="' + esc(e.url) + '" target="_blank" rel="noopener">open on GitHub</a>';
+  code.innerHTML = e.code.map((t, i) => {
+    const h = t.indexOf('#'), a = h < 0 ? t : t.slice(0, h), c = h < 0 ? '' : t.slice(h), no = e.first + i;
+    return '<span class="ln' + (hits.includes(no) ? ' hit' : '') + '"><em>' + no + '</em><span>' + esc(a) + '<span class="c">' + esc(c) + '</span></span></span>';
+  }).join('');
+  const el = code.querySelector('.hit'); if (el) code.parentElement.scrollTop = Math.max(0, el.offsetTop - 60);
+}
+const TITLES = {novac: 'Entering a job: NOVAC and FINDVAC', vac: 'Five VAC areas, then 1201', cores: 'The Executive\'s stale comment', cores8: 'Eight core sets in the LM', cores7cm: 'Seven core sets in the CM', alarm1202: '1202: no core sets', newprio: 'Only a higher priority takes over', endofjob: 'ENDOFJOB releases the slots', ejscan: 'EJSCAN picks the highest priority', idle: 'Idling: DUMMYJOB', chang1: 'CHANG1: basic code yields by hand', yield: 'The yield point', timecrit: 'Interpretive when time is not critical', beat: 'The two-second beat', readaccs: 'READACCS starts SERVICER', phaschng: 'SERVICER\'s restart point', dap: 'Autopilot: every 100 ms', t4: 'T4RUPT: every 120 ms', mondo: 'Monitor displays: MONREQ and MONDO', chrprio: 'CHRPRIO = 30000 octal', v82: 'R30\'s orbit job at PRIO7', v82loop: 'Holding off NEWJOB on purpose', v82wait: 'DELAYJOB one second', kepcost: 'Kepler\'s price in seconds', kepguess: 'The guess and its scale', reentrant: 'Kepler cannot be shared', lambert: 'Lambert\'s price', bailout: 'BAILOUT1', whimper: 'WHIMPER to ENEMA', enema: 'ENEMA: restart the programs', redoctr: 'The restart counter', groups: 'Restart groups', freeall: 'Every core set freed',
+  k_setup: 'KEPLERN setup', k_xmax: 'XMAX for one orbit', k_bounds: 'Bounds and tolerance', k_xi: 'KEPLOOP: XI', k_c: 'DELTIME: C series', k_s: 'DELTIME: S series', k_t: 'DELTIME: time T', k_cmp: 'Converged?', k_sec: 'Secant step', k_bound: 'Moving a bound in', k_next: 'Next pass', k_done: 'KEPCONVG'};
+function show(k) { if (!SRC[k]) return; shown = k; $('srcT').textContent = TITLES[k] || 'Source'; listing(k, $('srcW'), $('srcC')); }
+
+// ---- controls ----
+function syncCtl() {
+  for (const k of ['srv', 'mon', 'steal']) $(k).value = P[k];
+  $('srvO').textContent = P.srv ? P.srv + ' ms' : 'off'; $('monO').textContent = P.mon; $('stealO').textContent = P.steal + '%';
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(P[b.dataset.k]) === b.dataset.v));
+  $('play').textContent = playing ? 'Pause' : 'Play';
+}
+$('srv').oninput = e => { P.srv = +e.target.value; syncCtl(); };
+$('mon').oninput = e => { P.mon = +e.target.value; monitors(); syncCtl(); };
+$('steal').oninput = e => { P.steal = +e.target.value; syncCtl(); };
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const k = b.dataset.k; P[k] = k === 'speed' || k === 'cores' ? +b.dataset.v : b.dataset.v; syncCtl(); });
+document.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { Object.assign(P, PRE[b.dataset.pre]); monitors(); syncCtl(); log('Preset: ' + b.textContent, 'beat'); });
+$('play').onclick = () => { playing = !playing; syncCtl(); };
+$('step').onclick = () => { playing = false; for (let i = 0; i < 10; i++) tick(); syncCtl(); draw(); panel(); };
+$('reset').onclick = () => { fresh(); warm(); draw(); panel(); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-src]'); if (b) { show(b.dataset.src); if (b.closest('.lane,.dsky,.notes,.cap')) $('srcT').scrollIntoView({block: 'nearest', behavior: 'smooth'}); } });
+
+function warm() { for (let i = 0; i < 6500; i++) tick(); }
+function loop(now) {
+  const dt = Math.min(now - last, 100); last = now;
+  if (playing) { frameAcc += dt * P.speed; let n = Math.floor(frameAcc); frameAcc -= n; while (n-- > 0) tick(); }
+  draw(); panel(); requestAnimationFrame(loop);
+}
+const mq = matchMedia('(prefers-color-scheme: dark)');
+mq.addEventListener('change', colors);
+const themeObs = new MutationObserver(colors); themeObs.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) playing = false;
+fresh(); warm(); colors(); syncCtl(); show(shown); panel();
+requestAnimationFrame(t => { last = t; loop(t); });
+}
+</script>
+</body>
+</html>

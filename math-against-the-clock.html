@@ -190,7 +190,8 @@ scheduler, has a fixed number of places to hold running jobs:</p>
 <tbody>
 <tr class="odd">
 <td>Core sets</td>
-<td>7 (<code>NO.CORES DEC 7</code>, <code>EXECUTIVE.agc:162</code>)</td>
+<td>8 (“EIGHT SETS OF 12 REGISTERS EACH”,
+<code>ERASABLE_ASSIGNMENTS.agc:383</code>)</td>
 <td>Any job’s registers</td>
 <td>1202, “NO CORE SETS AVAILABLE” (line 207)</td>
 </tr>
@@ -202,10 +203,17 @@ scheduler, has a fixed number of places to hold running jobs:</p>
 </tr>
 </tbody>
 </table>
-<p>(A small inconsistency in the source: <code>EXECUTIVE.agc:157</code>
-says “SEVEN SETS OF ELEVEN REGISTERS EACH”, while
-<code>COREINC DEC 12</code> at line 318 says “12 REGISTERS PER CORE
-SET”.)</p>
+<p>(The Executive’s own comment is out of date.
+<code>EXECUTIVE.agc:157</code> still says “SEVEN SETS OF ELEVEN
+REGISTERS EACH”, but <code>NO.CORES DEC 7</code> (line 162) is a loop
+count: the search tests a core set, then <code>CCS</code> counts 7 down
+to 0, so it checks eight. The restart code frees eight
+(<code>PRIORITY</code> to <code>PRIORITY +84D</code>,
+<code>FRESH_START_AND_RESTART.agc:507-515</code>), and each set is 12
+registers (<code>COREINC DEC 12</code>, line 318). Comanche055, the
+command module, has <code>NO.CORES DEC 6</code> and “SEVEN SETS OF 12
+REGISTERS EACH”: the LM got one more core set and the old comment came
+along.)</p>
 <p>So Apollo 11’s famous alarms were budget alarms: more jobs were
 asking for slots than the slots allowed. The computer did not crash. It
 dropped its work, restarted, and resumed the protected jobs from their
@@ -268,10 +276,10 @@ job: “CA PRIO20 / TC FINDVAC / 2CADR SERVICER # SET UP SERVICER JOB”
 autopilot’s interrupt falls “APPROXIMATELY 70 MILLISECONDS” later, so
 the two never collide (<code>SERVICER.agc:79-88</code>).</li>
 <li><strong>Jobs with priorities (the Executive).</strong> Navigation
-runs at priority 20. Each job lives in one of 7 core sets, and an
-interpreter job also needs one of 5 VAC areas to hold its half-finished
-vectors. Running out of those is what the 1202 and 1201 alarms
-mean.</li>
+runs at priority 20. Each job lives in one of 8 core sets (7 in the
+command module), and an interpreter job also needs one of 5 VAC areas to
+hold its half-finished vectors. Running out of those is what the 1202
+and 1201 alarms mean.</li>
 <li><strong>A yield point before every interpretive
 instruction.</strong> This is the stage-by-stage part. Before fetching
 each instruction, the interpreter checks for waiting work: “CCS NEWJOB #
@@ -312,6 +320,9 @@ step: universal variable, the 8th-degree time series, the bracket that
 moves in, the EPSILONT stop. Run it twice, once in float64 and once in
 emulated 28-bit fixed point at the Earth and Moon scales, and print the
 AGC source line beside each step.</p>
+<p><strong>Built: the staged-computation emulator</strong>
+(<code>emulator/index.html</code>, see below). The plan as first
+written:</p>
 <p><strong>Recommended first build: a staged-computation
 emulator.</strong> A timeline with lanes for interrupts, jobs and the
 idle loop. A 2-second clock fires READACCS, which starts SERVICER at
@@ -319,8 +330,8 @@ priority 20. A low-priority Lambert solve runs as a resumable job that
 yields at every “interpretive instruction”, so the reader watches it get
 cut into slices, pause mid-iteration and finish seconds later. Sliders
 add load: a radar stealing cycles, extra display jobs, a narrower slot
-budget. Push too far and SERVICER copies pile up, the 7 core sets fill,
-a 1202 fires, and jobs resume from their last PHASCHNG checkpoint. In
+budget. Push too far and SERVICER copies pile up, the slots fill, an
+alarm fires, and jobs resume from their last PHASCHNG checkpoint. In
 JavaScript each job is a generator that yields its cost per step, and a
 priority scheduler is about 100 lines. The Kepler step can be real math
 (the 28-bit port above), so the reader watches a real answer converge in
@@ -400,7 +411,7 @@ comment. The engineering questions are the same ones MIT faced:</p>
 <td>Store small corrections to a base model at low precision</td>
 </tr>
 <tr class="even">
-<td>Two-second beat, seven job slots</td>
+<td>Two-second beat, eight job slots</td>
 <td>Tokens per second, a fixed memory budget per request</td>
 </tr>
 </tbody>

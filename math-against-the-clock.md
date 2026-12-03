@@ -61,10 +61,10 @@ Work is rationed by slots, not just time. The Executive, the job scheduler, has 
 
 | Resource | How many | What it holds | Alarm when none are free |
 | --- | --- | --- | --- |
-| Core sets | 7 (`NO.CORES DEC 7`, `EXECUTIVE.agc:162`) | Any job's registers | 1202, "NO CORE SETS AVAILABLE" (line 207) |
+| Core sets | 8 ("EIGHT SETS OF 12 REGISTERS EACH", `ERASABLE_ASSIGNMENTS.agc:383`) | Any job's registers | 1202, "NO CORE SETS AVAILABLE" (line 207) |
 | VAC areas | 5 (VAC1USE to VAC5USE) | Scratch space for jobs that use the interpreter | 1201, "NO VAC AREAS" (line 147) |
 
-(A small inconsistency in the source: `EXECUTIVE.agc:157` says "SEVEN SETS OF ELEVEN REGISTERS EACH", while `COREINC DEC 12` at line 318 says "12 REGISTERS PER CORE SET".)
+(The Executive's own comment is out of date. `EXECUTIVE.agc:157` still says "SEVEN SETS OF ELEVEN REGISTERS EACH", but `NO.CORES DEC 7` (line 162) is a loop count: the search tests a core set, then `CCS` counts 7 down to 0, so it checks eight. The restart code frees eight (`PRIORITY` to `PRIORITY +84D`, `FRESH_START_AND_RESTART.agc:507-515`), and each set is 12 registers (`COREINC DEC 12`, line 318). Comanche055, the command module, has `NO.CORES DEC 6` and "SEVEN SETS OF 12 REGISTERS EACH": the LM got one more core set and the old comment came along.)
 
 So Apollo 11's famous alarms were budget alarms: more jobs were asking for slots than the slots allowed. The computer did not crash. It dropped its work, restarted, and resumed the protected jobs from their last checkpoint, and the landing math ran again on the next beat.
 
@@ -90,7 +90,7 @@ The timings exist because long math never ran alone. A Kepler or Lambert solve w
 The source shows four layers, from the most urgent to the least:
 
 1. **Timed interrupts (Waitlist tasks).** Short pieces of code fired by a hardware clock, which must finish quickly. Every two seconds READACCS reads the accelerometers, then hands the real work to a job: "CA PRIO20 / TC FINDVAC / 2CADR SERVICER # SET UP SERVICER JOB" (`SERVICER.agc:97-99`). It even nudges its own timer so the autopilot's interrupt falls "APPROXIMATELY 70 MILLISECONDS" later, so the two never collide (`SERVICER.agc:79-88`).
-2. **Jobs with priorities (the Executive).** Navigation runs at priority 20. Each job lives in one of 7 core sets, and an interpreter job also needs one of 5 VAC areas to hold its half-finished vectors. Running out of those is what the 1202 and 1201 alarms mean.
+2. **Jobs with priorities (the Executive).** Navigation runs at priority 20. Each job lives in one of 8 core sets (7 in the command module), and an interpreter job also needs one of 5 VAC areas to hold its half-finished vectors. Running out of those is what the 1202 and 1201 alarms mean.
 3. **A yield point before every interpretive instruction.** This is the stage-by-stage part. Before fetching each instruction, the interpreter checks for waiting work: "CCS NEWJOB # SEE IF A JOB OF HIGHER PRIORITY IS PRESENT, AND IF SO, CHANGE JOBS" (`INTERPRETER.agc:81-82`). A Lambert solve can be paused between any two vector operations, mid-iteration, and resumed later with its state intact. The pausing is cooperative: the code checks a flag rather than being forced off by the hardware.
 4. **Checkpoints for restarts.** SERVICER's first instruction records a restart point: "TC PHASCHNG # RESTART REREADAC + SERVICER" (`SERVICER.agc:175`). After a 1202 restart, protected jobs resume from their last recorded phase instead of from the beginning.
 
@@ -104,7 +104,9 @@ Hand-written machine code ("basic" code) gets no automatic yield points; it must
 
 **The algorithm example: Kepler's bracketed search, ported.** About 40 lines of Python that follow KEPLOOP step for step: universal variable, the 8th-degree time series, the bracket that moves in, the EPSILONT stop. Run it twice, once in float64 and once in emulated 28-bit fixed point at the Earth and Moon scales, and print the AGC source line beside each step.
 
-**Recommended first build: a staged-computation emulator.** A timeline with lanes for interrupts, jobs and the idle loop. A 2-second clock fires READACCS, which starts SERVICER at priority 20. A low-priority Lambert solve runs as a resumable job that yields at every "interpretive instruction", so the reader watches it get cut into slices, pause mid-iteration and finish seconds later. Sliders add load: a radar stealing cycles, extra display jobs, a narrower slot budget. Push too far and SERVICER copies pile up, the 7 core sets fill, a 1202 fires, and jobs resume from their last PHASCHNG checkpoint. In JavaScript each job is a generator that yields its cost per step, and a priority scheduler is about 100 lines. The Kepler step can be real math (the 28-bit port above), so the reader watches a real answer converge in pieces.
+**Built: the staged-computation emulator** (`emulator/index.html`, see below). The plan as first written:
+
+**Recommended first build: a staged-computation emulator.** A timeline with lanes for interrupts, jobs and the idle loop. A 2-second clock fires READACCS, which starts SERVICER at priority 20. A low-priority Lambert solve runs as a resumable job that yields at every "interpretive instruction", so the reader watches it get cut into slices, pause mid-iteration and finish seconds later. Sliders add load: a radar stealing cycles, extra display jobs, a narrower slot budget. Push too far and SERVICER copies pile up, the slots fill, an alarm fires, and jobs resume from their last PHASCHNG checkpoint. In JavaScript each job is a generator that yields its cost per step, and a priority scheduler is about 100 lines. The Kepler step can be real math (the 28-bit port above), so the reader watches a real answer converge in pieces.
 
 **Other interactive demos:**
 
@@ -124,7 +126,7 @@ The closest living descendant of "SCALED AT 2(+29) M" is a quantized AI model. T
 | Choose a scale per quantity, Earth or Moon | Choose a scale per tensor or per block of weights |
 | Overflow makes the answer "MEANINGLESS" | Outlier values blow the range; they get special handling |
 | Encke: store the small deviation at a fine scale | Store small corrections to a base model at low precision |
-| Two-second beat, seven job slots | Tokens per second, a fixed memory budget per request |
+| Two-second beat, eight job slots | Tokens per second, a fixed memory budget per request |
 
 Two other parallels are worth a sentence each:
 

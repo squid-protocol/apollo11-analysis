@@ -24,6 +24,7 @@ The Apollo 11 source is the Virtual AGC transcription of Comanche055 and Luminar
    - `python3 -I tools/twin_layers.py . twins` (needs numpy and sfs)
    - `python3 tools/pair_files.py . file_pairs.json`
    - `python3 tools/viewer_data.py . viewer/data.json`
+   - `python3 -I tools/emulator_data.py .` (emulator: excerpts -> `emulator/index.html`)
    - `python3 tools/eggs_data.py . eggs/eggs.json`, then inline it: replace `__DATA__` in `eggs/template.html` -> `eggs/index.html`
    - `python3 tools/link_length.py`, `tools/render_graphs.py` (figures), `tools/chart_gen.py`
    - local twin viewer: inline `viewer/data.json` into `viewer/index.html` as `window.TWIN_DATA` -> `viewer/viewer_local.html`
@@ -34,6 +35,7 @@ All numbers in the article and viewers are from scans at engine d8f2a8175d (pre-
 ## Mini articles
 
 - [Mathematics Against the Clock](math-against-the-clock.md): how the AGC computed orbits with fixed-point scales, short approximations, iteration budgets, a two-second beat, and math that pauses before every interpretive instruction. Every code fact is quoted with file and line.
+- [AGC scheduler emulator](emulator/index.html): the computer's two-second beat, job priorities, 8 core sets and 5 VAC areas, with a real Kepler solve (KEPLOOP's bracketed secant, 28-bit fixed point) running in slices between higher-priority jobs. Raise the load until SERVICER copies pile up and the computer raises 1201 and restarts. Every element links to its source line. Self-contained; rebuild with `python3 -I tools/emulator_data.py .` (verifies all 45 quoted excerpts, then inlines them into `emulator/template.html`).
 
 ## License
 
