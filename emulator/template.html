@@ -126,8 +126,25 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--srv);backgr
 .gl dd{margin:2px 0 0;font-size:15px;color:var(--ink)}
 .gl dd .src{font-size:14px;color:var(--mute)}
 @media(max-width:600px){.tour{right:8px;left:8px;bottom:8px;width:auto}}
+.a11{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px}
+.a11 h3{font-size:16px;margin:0 0 6px}
+.a11 p{margin:0 0 10px}
+.a11 .btns{margin:6px 0 12px}
+.rec{list-style:none;margin:0;padding:0;max-height:460px;overflow:auto;font-size:14px;border-top:1px solid var(--line)}
+.rec li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:8px;padding:6px 4px;border-bottom:1px solid var(--line);color:var(--mute)}
+.rec li.past{color:var(--ink)}
+.rec li.next{box-shadow:inset 4px 0 0 var(--amber)}
+.rec li.al.past{color:var(--alarm);font-weight:600}
+.rec li.mdl{background:color-mix(in srgb,var(--alarm) 10%,transparent);color:var(--alarm);font-weight:600}
+.rec time{font:13px "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;padding-top:1px}
+.rec small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.rec .tag{display:inline-block;font:600 11px "IBM Plex Sans",sans-serif;border-radius:3px;padding:0 5px;margin-right:6px;background:var(--idle);color:var(--ink);vertical-align:1px}
+.rec .mdl .tag{background:var(--alarm);color:#fff}
+.cmp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:14px;margin:10px 0 0}
+.cmp b{font-weight:600}
+.cmp span{font:13px "IBM Plex Mono",monospace;overflow-wrap:anywhere}
 footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:100ch}
-@media(max-width:1100px){.kgrid,.bot,.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.kgrid,.bot,.notes,.a11{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.tl{grid-template-columns:92px minmax(0,1fr)}.lane small{display:none}.kfig{grid-template-columns:repeat(2,minmax(0,1fr))}.cells{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
@@ -150,6 +167,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:1
         <button class="pre" type="button" data-pre="coast">Coasting</button>
         <button class="pre" type="button" data-pre="descent">Powered descent</button>
         <button class="pre" type="button" data-pre="over">Overload</button>
+        <button class="pre" type="button" id="a11top">Apollo 11 landing</button>
       </div>
       <div class="tl" id="tl">
         <button class="lane" type="button" data-src="dap" data-tip="Interrupts: tiny timed jobs that jump ahead of everything, such as the autopilot every 0.1 s and the accelerometer read every 2 s. Grey is time the hardware took for its own counters."><b><i style="background:var(--irq)"></i>Interrupts</b><small>Waitlist, stolen</small></button>
@@ -184,16 +202,39 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:1
     </aside>
   </section>
 
+  <section class="box" id="a11box">
+    <h2>Replay: what nearly stopped the Apollo 11 landing</h2>
+    <div class="a11">
+      <div>
+        <p>This runs the model through the last eight minutes of the descent, on the mission clock (MET, hours:minutes:seconds since launch; touchdown was 102:45:40, 4:17 PM Eastern on 20 July 1969). The replay feeds the model only what the crew and the programs did: switch positions, displays keyed in, program changes. <b>It is never told when to alarm.</b> Any alarm you see comes from job slots running out, and it is listed in red next to the real ones.</p>
+        <div class="btns"><button class="go" id="a11go" type="button">Replay the landing</button><button id="a11jump" type="button">Jump to next event</button><span class="where" id="a11st"></span></div>
+        <ol class="rec" id="rec"></ol>
+        <div class="cmp" id="a11cmp"></div>
+      </div>
+      <div>
+        <h3>Priority, not time slots</h3>
+        <p>A time-sliced design (engineers called it a “boxcar”) gives each job a fixed turn in a fixed cycle. If a turn's work does not fit, the cycle breaks. The AGC's Executive instead ran whichever waiting job had the highest priority. Navigation and guidance (SERVICER) was long, so it ranked low, 20, and got whatever time was left. When time ran short, SERVICER fell behind instead of everything failing at once.</p>
+        <h3>The cause: a switch and a power supply</h3>
+        <p>By checklist, the rendezvous radar switch was in AUTO, so the radar would be ready if the crew had to abort back to orbit. In that position the radar's angle sensors took their 800 Hz power from a different supply than the computer's, matched in frequency but not in phase. The angle counters then ticked almost nonstop, up to 6,400 counts a second per angle, and every count cost the computer a memory cycle. About 13% of its time was gone (Grumman later measured at most 13.36%). The replay uses 13.36%.</p>
+        <h3>The display was the last straw</h3>
+        <p>It was not a telemetry view. Aldrin keyed Verb 16 Noun 68, a crew display that showed the gap between the radar's altitude and the computer's (DELTAH) and refreshed every second. Display jobs like this (MONDO) rank 30, above navigation. That took the spare time from about 13% down to 10% or less, below the 13% drain. Unfinished SERVICER copies (“stubs”) then piled up in the job slots until none were free: alarm 1202.</p>
+        <h3>Why it fixed itself, then didn't</h3>
+        <p>The restart rebuilt only the newest SERVICER from its checkpoint, threw away the stubs, and also dropped Noun 68, which was not restart-protected. The load fell and flying went on. In P64 (from 102:41:32) the extra landing-site logic left less than 10% spare even with no display, so the alarms came back until Armstrong took attitude control (ATT HOLD) and then P66, which needed less computing. Nothing was left on by mistake in the software. The switch was set as the checklist said, and the power mismatch was a hardware flaw.</p>
+        <p class="where">Sources: Apollo 11 Mission Report (MSC-00171), <a href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf" target="_blank" rel="noopener">Table 5-I event times and section 16.2.5</a>; Don Eyles, <a href="https://www.doneyles.com/LM/Tales.html" target="_blank" rel="noopener">“Tales from the Lunar Module Guidance Computer”</a> (2004), for the margins, the 13.36% figure, Table 1's jobs and the restart story; the <a href="https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html" target="_blank" rel="noopener">Apollo Lunar Surface Journal</a> for the crew's words. Job priorities are checked against the code: click any entry.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="box" id="ctrlbox">
     <h2>Load the computer</h2>
     <div class="ctrl">
       <div data-tip="How many milliseconds of work navigation needs every 2 seconds. Past roughly 1,800 ms the computer cannot keep up, and copies start to pile up."><label for="srv">SERVICER work per 2 s beat <output id="srvO"></output></label><input id="srv" type="range" min="0" max="2400" step="50"><p>Navigation and guidance each pass; 0 = coasting, no SERVICER.</p></div>
       <div data-tip="Each display the crew watches adds a short, high-priority refresh job every second."><label for="mon">Monitor displays <output id="monO"></output></label><input id="mon" type="range" min="0" max="4" step="1"><p>Each re-requests a PRIO30 MONDO job every second.</p></div>
-      <div data-tip="Some hardware writes its counters straight into memory, taking cycles from every program. Historical accounts of the Apollo 11 landing describe extra counter traffic; that history is not taken from the code."><label for="steal">Cycles stolen by hardware <output id="stealO"></output></label><input id="steal" type="range" min="0" max="30" step="1"><p>Counter increments take memory cycles from every program.</p></div>
+      <div data-tip="Some hardware writes its counters straight into memory, taking cycles from every program. On Apollo 11 the rendezvous radar's counters took about 13% (from Eyles and the Mission Report, not the code); the landing replay uses 13.36%."><label for="steal">Cycles stolen by hardware <output id="stealO"></output></label><input id="steal" type="range" min="0" max="30" step="1"><p>Counter increments take memory cycles from every program.</p></div>
       <div data-tip="The lunar module had 8 job slots; the command module's computer had 7. Try 7 under overload."><label id="coreL">Core sets</label><div class="seg" role="group" aria-labelledby="coreL"><button type="button" data-k="cores" data-v="8">8, Luminary (LM)</button><button type="button" data-k="cores" data-v="7">7, Comanche (CM)</button></div></div>
       <div data-tip="Where Kepler's search starts. A guess close to the answer needs fewer passes."><label id="guessL">Kepler's first guess</label><div class="seg" role="group" aria-labelledby="guessL"><button type="button" data-k="guess" data-v="last">Last answer, rescaled</button><button type="button" data-k="guess" data-v="poor">Poor but valid</button></div></div>
       <div data-tip="The AGC had no floating point. 28-bit fixed point rounds every number to a fixed grid; float64 is what a modern computer uses."><label id="numL">Arithmetic</label><div class="seg" role="group" aria-labelledby="numL"><button type="button" data-k="num" data-v="fix">28-bit fixed point</button><button type="button" data-k="num" data-v="f64">Modern float64</button></div></div>
-      <div data-tip="How fast simulated time runs compared with real time."><label id="spdL">Speed</label><div class="seg" role="group" aria-labelledby="spdL"><button type="button" data-k="speed" data-v="0.25">¼×</button><button type="button" data-k="speed" data-v="0.5">½×</button><button type="button" data-k="speed" data-v="1">1×</button><button type="button" data-k="speed" data-v="3">3×</button></div></div>
+      <div data-tip="How fast simulated time runs compared with real time."><label id="spdL">Speed</label><div class="seg" role="group" aria-labelledby="spdL"><button type="button" data-k="speed" data-v="0.25">¼×</button><button type="button" data-k="speed" data-v="0.5">½×</button><button type="button" data-k="speed" data-v="1">1×</button><button type="button" data-k="speed" data-v="3">3×</button><button type="button" data-k="speed" data-v="6">6×</button></div></div>
     </div>
   </section>
 
@@ -270,6 +311,9 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:1
         <li>SERVICER's work per pass is the slider. Stolen cycles are taken as whole milliseconds.</li>
         <li>Yields are checked once per simulated millisecond, not per instruction. Ties in priority go to the lowest core set, as EJSCAN's scan order does.</li>
         <li>The Kepler job is not a restart group, so a restart throws its solve away; it is re-entered one second later. Monitors keep running after a restart.</li>
+        <li>Landing replay: the drain is 13.36%, Grumman's figure. SERVICER's work in each phase is set so the spare time with no drain matches Eyles: braking 17%, radar data in 14.7%, with Noun 68 up 10.6%, P64 about 8%, P66 18%. Eyles gives “perhaps 13%” for radar data in, but at 13.2% the model alarms with no display up, which did not happen in flight. One point of spare time is the difference between no alarms and constant alarms.</li>
+        <li>Replay jobs follow Eyles's Table 1 at their coded priorities. The radar jobs' waits (95 ms and 500 ms) are from the code's comments; the gyro job's wait (80 ms), the Noun 68 display (30 ms a second), MAKEPLAY (20 ms) and keystrokes (4 ms each) are guesses. Keying times marked ~ are estimates from Eyles's account.</li>
+        <li>Where the replay misses: it times all five alarms within about 12 seconds of the record, but calls them 1201 (no VAC area), where the flight had four 1202s (no core set). Every unfinished navigation copy holds both a slot and a scratch pad, so which runs out first depends on how long the small jobs hold slots at that instant, and the code does not time that.</li>
         <li>The math: a lunar orbit (r = 1,852 km, period about 2.1 h), the universal-variable time equation with exact series, KEPLOOP's bracketed secant step, BEE22 tolerance and 20-pass cap. Fixed point rounds x at the Moon scale 2<sup>16</sup> √m and time at 2<sup>28</sup> cs to 28 bits. The first solve starts from XPREV = 0, TC = 0. "Last answer, rescaled" multiplies the previous x by new TAU / old TAU, standing in for the guess KEPPREP gives a caller.</li>
       </ul>
     </div>
@@ -287,7 +331,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:1
 const SRC = window.SRC, $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const prog = p => p === 'Luminary099' ? 'Luminary099 (LM)' : 'Comanche055 (CM)';
-const P = {srv: 1000, mon: 1, steal: 0, cores: 8, guess: 'last', num: 'fix', speed: 1};
+const P = {srv: 1000, mon: 1, steal: 0, cores: 8, guess: 'last', num: 'fix', speed: 1, monCost: 50, gyroSleep: 80};
 const PRE = {coast: {srv: 0, mon: 1, steal: 0}, descent: {srv: 1000, mon: 1, steal: 0}, over: {srv: 1900, mon: 3, steal: 25}};
 const LANE = {irq: 0, mon: 1, srv: 2, kep: 3, idle: 4}, WIN = 8000;
 
@@ -300,11 +344,17 @@ const q = (v, k) => { if (P.num !== 'fix') return v; const s = 2 ** (k - 28); re
 function stumpff(z) { if (z > 1e-6) { const s = Math.sqrt(z); return [(1 - Math.cos(s)) / z, (s - Math.sin(s)) / (s * z)]; } return [.5 - z/24, 1/6 - z/120]; }
 const timeOf = x => { const [c, s] = stumpff(AL * x * x); return q((C1*x*x*c + C2*x*x*x*s + R1*x) / SQ * 100, 28) / 100; };
 
-let S, frameAcc = 0, last = 0, playing = true, shown = 'yield';
+let S, R = null, frameAcc = 0, last = 0, playing = true, shown = 'yield';
 function fresh() {
   S = {t: 0, cores: Array(8).fill(null), vacs: Array(5).fill(null), wl: [], irqQ: [], irq: null, cur: null, steal: 0, restart: null, redo: 0,
        alarm: 0, alarmT: -1e9, rstT: -1e9, segs: [], marks: [], log: [], id: 0, busy: [], kep: {n: 0, xprev: 0, tc: 0, xlast: 0, live: null, lastDone: null, lost: 0}};
   addTask('DAP', 100, 2, 'dap', null, 40); addTask('T4RUPT', 120, 1, 'dap', null, 70);
+  if (R) {   // the Apollo 11 descent: Eyles's Table 1 jobs, no orbit job
+    addTask('READACCS', 2000, 3, 'readaccs', () => { request('srv'); request('gyro'); }, 200);
+    addTask('LR read task', 2000, 1, 'lrh', () => request('lrh'), 150);
+    addTask('LR velocity task', 2000, 1, 'lrv', () => { if (R.lrv) request('lrv'); }, 1150);
+    monitors(); return;
+  }
   addTask('READACCS', 2000, 3, 'readaccs', () => { if (P.srv > 0) request('srv'); }, 200);
   monitors();
   addTask('Request orbit job', 0, 1, 'v82', () => request('kep'), 350);
@@ -319,12 +369,19 @@ function log(text, src, al) { S.log.unshift({t: S.t, text, src, al}); if (S.log.
 // ---- jobs ----
 const KIND = {
   srv: {name: 'SERVICER', prio: 20, vac: true, lane: LANE.srv, interp: true, cls: 's', make: srvJob},
-  mon: {name: 'MONDO', prio: 30, vac: false, lane: LANE.mon, interp: false, cls: 'm', make: function* () { yield {cost: 50, label: 'Refresh monitor display', src: 'mondo'}; }},
+  mon: {name: 'MONDO', prio: 30, vac: false, lane: LANE.mon, interp: false, cls: 'm', make: function* () { yield {cost: P.monCost, label: 'Refresh monitor display', src: 'mondo'}; }},
+  lrh: {name: 'LRHJOB', prio: 32, vac: false, lane: LANE.mon, interp: false, cls: 'm', make: function* () { yield {cost: 3, label: 'Start a radar altitude read', src: 'lrhjob', sleep: 95}; yield {cost: 3, label: 'Store the altitude', src: 'lrhjob'}; }},
+  lrv: {name: 'LRVJOB', prio: 32, vac: false, lane: LANE.mon, interp: false, cls: 'm', make: function* () { yield {cost: 3, label: 'Start a radar velocity read', src: 'lrvjob', sleep: 500}; yield {cost: 4, label: 'Store the velocity', src: 'lrvjob'}; }},
+  gyro: {name: '1/GYRO', prio: 21, vac: false, lane: LANE.mon, interp: false, cls: 'm', make: function* () { yield {cost: 4, label: 'Start the gyro torquing pulses', src: 'gyrojob', sleep: P.gyroSleep}; yield {cost: 1, label: 'Pulses out, ENDOFJOB', src: 'gyrojob'}; }},
+  chr: {name: 'CHARIN', prio: 30, vac: false, lane: LANE.mon, interp: false, cls: 'm', make: function* () { yield {cost: 4, label: 'Read one keystroke', src: 'charin'}; }},
+  hig: {name: 'HIGATJOB', prio: 32, vac: true, lane: LANE.mon, interp: false, cls: 'm', make: function* () { yield {cost: 5, label: 'Swing the radar antenna to position 2', src: 'higatjob', sleep: 4000}; yield {cost: 6, label: 'Store the new beam directions', src: 'higatjob'}; }},
+  play: {name: 'MAKEPLAY', prio: 20, vac: true, lane: LANE.srv, interp: false, cls: 's', make: function* () { yield {cost: 20, label: 'Update the guidance display', src: 'makeplay'}; }},
   kep: {name: 'KEPLER', prio: 7, vac: true, lane: LANE.kep, interp: true, cls: 'k', make: kepJob},
 };
 function* srvJob() {
   yield {cost: 1, label: 'PHASCHNG: restart point REREADAC + SERVICER', src: 'phaschng'};
   yield {cost: Math.max(1, P.srv - 1), label: 'Navigation and guidance', src: 'readaccs'};
+  if (R) { request('play'); yield {cost: 1, label: 'SERVEXIT: checkpoint, ENDOFJOB', src: 'servexit'}; }
 }
 function request(k) {
   const K = KIND[k];
@@ -334,9 +391,11 @@ function request(k) {
   if (c < 0) return alarm(1202, 'alarm1202', K.name);
   const j = {id: ++S.id, k, ...K, gen: K.make(), core: c, vac: v, sleep: 0};
   j.step = next(j); S.cores[c] = j; if (v >= 0) S.vacs[v] = j;
-  if (k !== 'mon' || S.cores.filter(Boolean).length > 3) log(K.name + ' entered at PRIO' + K.prio + ' in core set ' + (c + 1) + (v >= 0 ? ', VAC ' + (v + 1) : ' (NOVAC)'), K.vac ? 'novac' : 'mondo');
+  const used = S.cores.filter(Boolean).length;
+  if ((QUIET.indexOf(k) < 0 && !(R && k === 'srv' && S.cores.filter(x => x && x.k === 'srv').length < 2)) || used > (R ? 6 : 3)) log(K.name + ' entered at PRIO' + K.prio + ' in core set ' + (c + 1) + (v >= 0 ? ', VAC ' + (v + 1) : ' (NOVAC)'), K.vac ? 'novac' : 'mondo');
   return j;
 }
+const QUIET = ['mon', 'lrh', 'lrv', 'gyro', 'chr', 'play'];
 function next(j) { const r = j.gen.next(); if (r.done) return null; const st = r.value; st.left = st.cost || 0; return st; }
 function endJob(j) {
   S.cores[j.core] = null; if (j.vac >= 0) S.vacs[j.vac] = null;
@@ -350,6 +409,7 @@ function pick() {
 function alarm(code, src, who) {
   S.alarm = code; S.alarmT = S.t;
   S.marks.push({t: S.t, code});
+  if (R && !S.restart) { R.al.push({s: met(), code}); R.dirty = true; }
   log(code + ': ' + (code === 1201 ? 'no VAC area' : 'no core set') + ' for ' + who + '. BAILOUT1, software restart', src, true);
   if (!S.restart) S.restart = {left: 8, hadSrv: S.cores.some(j => j && j.k === 'srv') || P.srv > 0};
   return null;
@@ -361,6 +421,10 @@ function finishRestart() {
   S.wl = S.wl.filter(w => !w.once);
   log('Restart ' + S.redo + ': all core sets freed' + (lostKep ? '; Kepler solve lost, no restart group' : ''), 'freeall');
   if (S.restart.hadSrv && P.srv > 0) { request('srv'); log('SERVICER group restarts from its PHASCHNG point', 'phaschng'); }
+  if (R) {
+    if (P.mon) { P.mon = 0; monitors(); log('Verb 16 Noun 68 monitor dropped: it is not restart-protected. The display goes back to Noun 63', 'freeall'); }
+    S.restart = null; return;
+  }
   S.wl.push({name: 'Request orbit job', every: 0, cost: 1, src: 'v82', fn: () => request('kep'), due: S.t + 1000, once: true});
   S.restart = null;
 }
@@ -416,6 +480,7 @@ function rec(lane, key, job) {
   if (job && job.k === 'kep' && S.kep.live) { const sl = S.kep.live.slices, z = sl[sl.length - 1]; if (z && z[1] === S.t) z[1]++; else sl.push([S.t, S.t + 1]); }
 }
 function tick() {
+  if (R) rpTick();
   for (const w of S.wl) if (S.t >= w.due) { S.irqQ.push(w); w.due = w.every ? w.due + w.every : Infinity; }
   S.wl = S.wl.filter(w => w.due !== Infinity);
   S.steal += P.steal / 100;
@@ -446,6 +511,90 @@ function tick() {
   S.marks = S.marks.filter(m => m.t > S.t - WIN);
 }
 
+
+// ---- the Apollo 11 replay: inputs from the flight record, alarms left to the model ----
+// SERVICER work per 2 s beat in each phase. Spare time measured with the drain off: braking 17.4%,
+// radar data 14.7%, + Noun 68 10.6%, P64 about 8%, P66 18%. Eyles: >15%, "perhaps 13%", "10% or less", <10%.
+// Radar data sits above 13.36% because at 13.2% the model alarms with no display up, which the flight did not.
+const LOAD = {brake: 1560, lr: 1625, p64: 1740, att: 1600, p66: 1470};
+const PHASE = {brake: 'P63 braking', lr: 'P63, radar data in', p64: 'P64 approach', att: 'P64, attitude hold', p66: 'P66 rate of descent'};
+const MR = 'Mission Report, Table 5-I', EY = 'Eyles, Tales', AJ = 'ALSJ transcript';
+const hm = t => { const [m, s] = t.split(':'); return +m * 60 + +s; };
+const REC = [
+  {m: '37:30', w: EY, src: 'readaccs', t: 'P63 braking phase, 4½ minutes after the descent engine lit at 102:33:05. The rendezvous radar switch is in AUTO, so its angle counters steal about 13% of the computer.', go() { phase('brake'); P.steal = 13.36; }},
+  {m: '37:51', w: MR, src: 'lrhjob', t: 'Landing radar data good. Folding radar readings into navigation costs more: spare time about 13%.', go() { phase('lr'); }},
+  {m: '38:02', w: EY, src: 'mondo', approx: true, t: 'Aldrin keys Verb 16 Noun 68 to watch DELTAH, the radar-versus-computer altitude gap. A monitor display, refreshed every second.', go() { keys('V16N68E', () => { P.mon = 1; monitors(); }); }},
+  {m: '38:22', w: MR, al: 1202, t: '1202 alarm. The PROG light comes on; Aldrin keys Verb 5 Noun 9 to read the code.', go() { keys('V05N09E'); }},
+  {m: '38:26', w: AJ, t: 'Armstrong: “Program Alarm.” … “It’s a 1202.”'},
+  {m: '38:45', w: MR, src: 'lrh', t: 'Radar updates enabled (Aldrin keys 57).', go() { keys('V57E'); }},
+  {m: '38:47', w: EY, src: 'mondo', approx: true, t: 'Aldrin calls up Verb 16 Noun 68 again and watches DELTAH shrink.', go() { keys('V16N68E', () => { P.mon = 1; monitors(); }); }},
+  {m: '38:50', w: MR, src: 'lrv', t: 'Below 2,000 ft/s: radar velocity reads begin (LRVJOB).', go() { R.lrv = true; }},
+  {m: '38:53', w: AJ, t: 'Duke: “We’re Go on that alarm.”'},
+  {m: '39:02', w: MR, al: 1202, t: 'Second 1202 alarm.', go() { keys('V05N09E'); }},
+  {m: '39:14', w: AJ, t: 'Aldrin: “Same alarm, and it appears to come up when we have a 16/68 up.” He stops calling it up.'},
+  {m: '39:31', w: MR, t: 'Throttle recovery: the descent engine throttles down on time, so guidance is working.'},
+  {m: '41:26', w: 'Code', src: 'higat', approx: true, t: 'About 6 s before high gate, HIGATASK starts HIGATJOB to swing the landing radar antenna (priority 32, needs a VAC area).', go() { request('hig'); }},
+  {m: '41:32', w: MR, src: 'higatjob', t: 'High gate: program P64. Landing-site redesignation logic is added, and spare time drops below 10% even with no display.', go() { phase('p64'); }},
+  {m: '41:53', w: MR, t: 'Attitude hold for a handling check (less autopilot work).', go() { phase('att'); }},
+  {m: '42:03', w: MR, t: 'Back to automatic guidance.', go() { phase('p64'); }},
+  {m: '42:18', w: MR, al: 1201, t: '1201 alarm (no VAC area).'},
+  {m: '42:25', w: AJ, t: 'Duke: “Roger. 1201 alarm. We’re Go. Same type. We’re Go.”'},
+  {m: '42:43', w: MR, al: 1202, t: '1202 alarm.'},
+  {m: '42:58', w: MR, al: 1202, t: '1202 alarm, at about 770 feet.'},
+  {m: '43:13', w: MR, t: 'Attitude hold: Armstrong takes over attitude to fly past a boulder field (Eyles gives 102:43:08).', go() { phase('att'); }},
+  {m: '43:22', w: MR, t: 'Program P66: the computer only holds the descent rate Armstrong sets. Lighter still.', go() { phase('p66'); }},
+  {m: '45:40', w: MR, t: 'Landing. “Contact Light.” No more alarms after P66.', go() { R.done = true; playing = false; syncCtl(); log('Touchdown, 102:45:40', 'beat'); }},
+].map(e => ({...e, s: hm(e.m)}));
+const M0 = hm('37:20');
+const met = () => M0 + S.t / 1000;
+const fmtM = (x, d) => { const m = Math.floor(x / 60), s = x - m * 60; return m + ':' + (d ? s.toFixed(d).padStart(3 + d, '0') : String(Math.floor(s)).padStart(2, '0')); };
+function phase(k) { P.srv = LOAD[k]; R.phase = k; syncCtl(); }
+function keys(str, then) {
+  [...str].forEach((c, i) => addTask('KEYRUPT ' + c, 0, 1, 'charin', () => request('chr'), S.t + 150 + i * 350));
+  if (then) addTask('Keying done', 0, 1, 'mondo', then, S.t + 150 + str.length * 350);
+}
+function rpTick() {
+  const m = met();
+  while (R.i < REC.length && REC[R.i].s <= m) {
+    const e = REC[R.i++]; R.dirty = true;
+    if (e.go) e.go();
+    if (!e.al) log(e.t, e.src || 'beat');
+  }
+}
+const LANES0 = [...document.querySelectorAll('.lane small')].map(x => x.textContent);
+function setLanes() {
+  const sm = document.querySelectorAll('.lane small');
+  sm[1].textContent = R ? 'Radar, gyro, keys, displays' : LANES0[1];
+  sm[3].textContent = R ? 'Kepler (off)' : LANES0[3];
+  document.querySelector('[data-src="beat"].reg span').textContent = R ? 'MET 102:' : 'TIME S';
+}
+function startReplay() {
+  R = {i: 0, al: [], lrv: false, phase: 'brake', done: false, dirty: true};
+  Object.assign(P, {mon: 0, steal: 13.36, cores: 8, monCost: 30, speed: Math.max(P.speed, 3)});
+  phase('brake'); fresh(); setLanes(); playing = true; syncCtl(); show('alarm1202');
+  log('Replay starts at MET 102:37:20, P63 braking', 'readaccs');
+}
+function stopReplay() { if (!R) return; R = null; P.monCost = 50; setLanes(); fresh(); renderRec(); }
+function jumpNext() {
+  if (!R || R.done) startReplay();
+  const nx = REC.find(e => e.s > met() + 1.5); if (!nx) return;
+  while (met() < nx.s - 1.5 && !R.done) tick();
+  draw(); panel();
+}
+function renderRec() {
+  const box = $('rec'), m = R ? met() : -1;
+  const rows = REC.map(e => ({...e, kind: 'rec'})).concat(R ? R.al.map(a => ({s: a.s, m: fmtM(a.s, 1), al: a.code, kind: 'mdl'})) : []).sort((a, b) => a.s - b.s || (a.kind === 'mdl') - (b.kind === 'mdl'));
+  const nx = R ? REC.find(e => e.s > m) : null;
+  setHTML(box, rows.map(e => e.kind === 'mdl'
+    ? '<li class="mdl"><time>' + e.m + '</time><span><span class="tag">MODEL</span>' + e.al + ' alarm in the model<small>' + (e.al === 1201 ? 'No VAC area free' : 'No core set free') + '; restart</small></span></li>'
+    : '<li class="' + (e.s <= m ? 'past' : '') + (nx && e.s === nx.s && e.t === nx.t ? ' next' : '') + (e.al ? ' al' : '') + '"><time>' + e.m + (e.approx ? '~' : '') + '</time><span>' + (e.al ? '<span class="tag">FLIGHT</span>' : '') + (e.src ? '<button class="src" type="button" data-src="' + e.src + '">' + esc(e.t) + '</button>' : esc(e.t)) + '<small>' + esc(e.w) + (e.approx ? ', time approximate' : '') + '</small></span></li>').join(''));
+  const recA = REC.filter(e => e.al), mdl = R ? R.al : [];
+  setHTML($('a11cmp'), '<b>Flight</b><span>' + recA.map(e => e.al + ' at ' + e.m).join(' · ') + '</span><b>Model</b><span>' + (mdl.length ? mdl.map(a => a.code + ' at ' + fmtM(a.s)).join(' · ') : R ? 'none yet' : 'press Replay the landing') + '</span>' +
+    (mdl.length ? '<b>Note</b><span style="font-family:inherit">The timing comes out of the model. The code does not: the model runs out of VAC areas (1201) where the flight mostly ran out of core sets (1202). See “What the emulator assumes”.</span>' : ''));
+  $('a11st').textContent = R ? (R.done ? 'Landed. ' : 'MET 102:' + fmtM(m) + ', ' + PHASE[R.phase] + '. ') + 'Model alarms: ' + mdl.length + ' (flight: 5).' : '';
+  if (R && R.dirty) { R.dirty = false; const el = box.querySelector('.next'); if (el) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - 120; }
+}
+
 // ---- drawing ----
 const cv = $('cv'), ctx = cv.getContext('2d');
 let col = {}, dirtyLog = true;
@@ -465,7 +614,7 @@ function draw() {
   ctx.fillStyle = col.mute; ctx.font = '13px "IBM Plex Mono",monospace'; ctx.textBaseline = 'top';
   for (let s = Math.ceil(t0 / 1000); s * 1000 <= t1; s++) {
     const x = X(s * 1000); ctx.fillRect(x, 0, 1, ax);
-    if (W > 420 || s % 2 === 0) { const lab = s + ' s'; const w = ctx.measureText(lab).width; ctx.fillText(lab, Math.min(Math.max(x - w / 2, 0), W - w), ax + 6); }
+    if (W > 420 || s % 2 === 0) { const lab = R ? fmtM(M0 + s) : s + ' s'; const w = ctx.measureText(lab).width; ctx.fillText(lab, Math.min(Math.max(x - w / 2, 0), W - w), ax + 6); }
   }
   const kc = S.kep.live ? S.kep.live.n : -1;
   for (const g of S.segs) {
@@ -485,7 +634,8 @@ function draw() {
 function setHTML(el, h) { if (el._h !== h) { el._h = h; el.innerHTML = h; } }
 function pct(a, n) { return n ? Math.round(a / n * 100) : 0; }
 function panel() {
-  $('rT').textContent = (S.t / 1000).toFixed(1);
+  $('rT').textContent = R ? fmtM(met()) : (S.t / 1000).toFixed(1);
+  renderRec();
   $('rRe').textContent = S.redo;
   $('rAl').textContent = S.alarm ? String(S.alarm).padStart(4, '0') : '0000';
   const recent = S.busy.slice(-60);
@@ -506,12 +656,13 @@ function panel() {
   setHTML($('load'), parts.map(p => '<span style="width:' + pct(p[1], n) + '%;background:var(--' + p[0] + ')"></span>').join(''));
   $('legend').innerHTML = 'Last 2 s: ' + parts.map(p => esc(p[2]) + ' <b>' + pct(p[1], n) + '%</b>').join(' · ');
   kpanel();
-  if (dirtyLog) { dirtyLog = false; $('log').innerHTML = S.log.map(e => '<li' + (e.al ? ' class="al"' : '') + '><time>' + (e.t / 1000).toFixed(3) + '</time><button type="button" data-src="' + esc(e.src) + '">' + esc(e.text) + '</button></li>').join(''); }
+  if (dirtyLog) { dirtyLog = false; $('log').innerHTML = S.log.map(e => '<li' + (e.al ? ' class="al"' : '') + '><time>' + (R ? fmtM(M0 + e.t / 1000, 1) : (e.t / 1000).toFixed(3)) + '</time><button type="button" data-src="' + esc(e.src) + '">' + esc(e.text) + '</button></li>').join(''); }
 }
 let kShown = '';
 function kpanel() {
   const K = S.kep, L = K.live || K.lastDone;
   $('kN').textContent = K.n; $('kI').textContent = (L ? L.it : 0) + ' / 20';
+  if (R) { $('kst').innerHTML = 'No orbit calculation runs in the landing replay: Table 1 lists no such job during the descent.'; return; }
   if (!L) { $('kst').innerHTML = 'Waiting for the orbit job to enter.'; return; }
   $('kE').textContent = L.err == null ? '–' : (Math.abs(L.err * 100) < 1e-3 ? '0' : (L.err * 100).toPrecision(3)) + ' cs';
   $('kS').textContent = L.slices.length;
@@ -540,11 +691,12 @@ function listing(k, where, code, hit) {
 }
 const TITLES = {novac: 'Entering a job: NOVAC and FINDVAC', vac: 'Five VAC areas, then 1201', cores: 'The Executive\'s stale comment', cores8: 'Eight core sets in the LM', cores7cm: 'Seven core sets in the CM', alarm1202: '1202: no core sets', newprio: 'Only a higher priority takes over', endofjob: 'ENDOFJOB releases the slots', ejscan: 'EJSCAN picks the highest priority', idle: 'Idling: DUMMYJOB', chang1: 'CHANG1: basic code yields by hand', yield: 'The yield point', timecrit: 'Interpretive when time is not critical', beat: 'The two-second beat', readaccs: 'READACCS starts SERVICER', phaschng: 'SERVICER\'s restart point', dap: 'Autopilot: every 100 ms', t4: 'T4RUPT: every 120 ms', mondo: 'Monitor displays: MONREQ and MONDO', chrprio: 'CHRPRIO = 30000 octal', v82: 'R30\'s orbit job at PRIO7', v82loop: 'Holding off NEWJOB on purpose', v82wait: 'DELAYJOB one second', kepcost: 'Kepler\'s price in seconds', kepguess: 'The guess and its scale', reentrant: 'Kepler cannot be shared', lambert: 'Lambert\'s price', bailout: 'BAILOUT1', whimper: 'WHIMPER to ENEMA', enema: 'ENEMA: restart the programs', redoctr: 'The restart counter', groups: 'Restart groups', freeall: 'Every core set freed',
   k_setup: 'KEPLERN setup', k_xmax: 'XMAX for one orbit', k_bounds: 'Bounds and tolerance', k_xi: 'KEPLOOP: XI', k_c: 'DELTIME: C series', k_s: 'DELTIME: S series', k_t: 'DELTIME: time T', k_cmp: 'Converged?', k_sec: 'Secant step', k_bound: 'Moving a bound in', k_next: 'Next pass', k_done: 'KEPCONVG'};
+Object.assign(TITLES, {makeplay: 'MAKEPLAY, the display job', gyro: '1/GYRO: priority 21, above SERVICER', gyrojob: '1/GYRO waits for its pulses', charin: 'CHARIN: one job per keystroke', lrh: 'Scheduling the radar altitude read', lrhjob: 'LRHJOB sleeps about 95 ms', lrv: 'Radar velocity reads below 2,000 ft/s', lrvjob: 'LRVJOB sleeps about 500 ms', higat: 'HIGATASK at high gate', higatjob: 'HIGATJOB waits for the antenna', servexit: 'SERVEXIT: the end of a SERVICER pass'});
 function show(k) { if (!SRC[k]) return; shown = k; $('srcT').textContent = TITLES[k] || 'Source'; listing(k, $('srcW'), $('srcC')); }
 
 // ---- plain-language help: hover tips, the NOW line, the tour ----
-const JOBTXT = {srv: 'SERVICER, the navigation and guidance job', mon: 'MONDO, a display refresh', kep: 'the Kepler orbit calculation'};
-const IRQTXT = {DAP: 'Autopilot interrupt, every 100 ms', T4RUPT: 'T4RUPT: display and hardware checks, every 120 ms', READACCS: 'READACCS: read the accelerometers and start a navigation job', MONREQ: 'MONREQ: schedule a display refresh', 'Request orbit job': 'Ask the Executive to start the orbit job'};
+const JOBTXT = {srv: 'SERVICER, the navigation and guidance job', mon: 'MONDO, a display refresh', kep: 'the Kepler orbit calculation', lrh: 'LRHJOB, a landing radar altitude read', lrv: 'LRVJOB, a landing radar velocity read', gyro: '1/GYRO, gyro drift compensation', chr: 'CHARIN, reading one DSKY keystroke', hig: 'HIGATJOB, swinging the landing radar antenna at high gate', play: 'MAKEPLAY, the guidance display job'};
+const IRQTXT = {DAP: 'Autopilot interrupt, every 100 ms', T4RUPT: 'T4RUPT: display and hardware checks, every 120 ms', READACCS: 'READACCS: read the accelerometers and start a navigation job', MONREQ: 'MONREQ: schedule a display refresh', 'Request orbit job': 'Ask the Executive to start the orbit job', 'LR read task': 'Schedule a landing radar altitude read, about 50 ms before the accelerometers', 'LR velocity task': 'Schedule a landing radar velocity read', 'Keying done': 'The last key of a verb-noun entry is in'};
 function jobState(j) { return j.sleep ? 'asleep: it rests a second between solves but keeps its slot' : j === S.cur ? 'running now' : 'waiting for more important work to finish'; }
 function tipFor(el, x, y) {
   const f = el.dataset.tipfn;
@@ -567,7 +719,7 @@ function tipFor(el, x, y) {
     const span = ' (' + (g.t0 / 1000).toFixed(2) + '–' + (g.t1 / 1000).toFixed(2) + ' s)';
     const k = g.key, kind = k.replace(/\d+$/, ''), n = k.slice(kind.length);
     const what = k === 'stolen' ? 'Stolen cycles: hardware counters took this time' : k === 'restart' ? 'Software restart after an alarm' : k === 'idle' ? 'Idle: nothing to do' :
-      lane === LANE.irq ? (IRQTXT[k] || k) : kind === 'srv' ? 'Navigation (SERVICER), copy ' + n : kind === 'kep' ? 'The Kepler orbit calculation' : kind === 'mon' ? 'A display refresh (MONDO)' : k;
+      lane === LANE.irq ? (IRQTXT[k] || (k.startsWith('KEYRUPT') ? 'Keystroke interrupt: ' + k.slice(8) : k)) : kind === 'srv' ? 'Navigation (SERVICER), copy ' + n : kind === 'kep' ? 'The Kepler orbit calculation' : kind === 'mon' ? 'A display refresh (MONDO)' : JOBTXT[kind] ? JOBTXT[kind][0].toUpperCase() + JOBTXT[kind].slice(1) : k;
     return txt + what + span + '.';
   }
 }
@@ -590,6 +742,14 @@ document.addEventListener('focusin', e => { const h = e.target.closest('[data-ti
 document.addEventListener('focusout', () => { tip.hidden = true; tipEl = null; });
 
 function narrate() {
+  if (R) {
+    const last = REC[R.i - 1], pre = '<b>MET 102:' + fmtM(met()) + '</b> ' + PHASE[R.phase] + '. ';
+    if (R.done) return pre + 'Eagle has landed. Scroll the flight record to compare the model\'s alarms with the real ones.';
+    if (S.restart) return pre + 'Restarting: every job slot is being cleared after an alarm.';
+    if (S.t - S.alarmT < 3000) return pre + '<b>Alarm ' + S.alarm + '.</b> ' + (S.alarm === 1201 ? 'No VAC area was free' : 'No core set was free') + '. The restart keeps only the newest navigation job and throws away the unfinished copies' + (R.phase.startsWith('p64') || R.phase === 'att' ? '.' : ' and the Noun 68 display.');
+    const srv = S.cores.filter(j => j && j.k === 'srv').length, used = S.cores.filter(Boolean).length;
+    return pre + (last ? 'Flight record ' + last.m + ': ' + esc(last.t) + ' ' : '') + (srv > 1 ? '<b>' + srv + ' navigation copies are queued</b>, ' + used + ' of 8 job slots in use.' : 'Navigation is keeping up; ' + used + ' of 8 job slots in use.');
+  }
   if (S.restart) return 'Restarting: the computer is clearing every job slot after an alarm.';
   if (S.t - S.alarmT < 3000) return '<b>Alarm ' + S.alarm + '.</b> ' + (S.alarm === 1201 ? 'A new job needed a scratch pad (VAC area) and all 5 were taken' : 'A new job needed a job slot (core set) and all were taken') + ', so the computer restarted itself. Navigation picks up from its last checkpoint; the orbit calculation starts over.';
   const live = S.cores.slice(0, P.cores).filter(Boolean), srv = live.filter(j => j.k === 'srv').length, out = [];
@@ -611,18 +771,20 @@ let nowT = 0;
 
 const TOUR = [
   {h: 'Welcome aboard the lunar module', p: 'This is a model of how the Apollo 11 landing computer shared its time. Several jobs needed it at once, and it had one slow processor. The tour takes about two minutes and runs the model for you.', el: null,
-   go() { Object.assign(P, PRE.descent, {speed: 1}); monitors(); playing = true; syncCtl(); }},
+   go() { stopReplay(); Object.assign(P, PRE.descent, {speed: 1}); monitors(); playing = true; syncCtl(); }},
   {h: 'Who has the computer right now', p: 'This strip chart scrolls left like a paper recorder. Each row is one kind of work, and a block means that work had the computer at that moment. Only one thing runs at a time. Hover over any block to see what it was.', el: 'tlbox'},
   {h: 'The two-second heartbeat', p: 'Every 2 seconds a timer reads the accelerometers and starts SERVICER, the navigation job (green). It works out where the spacecraft is and how to steer, and it ranks above the orbit math.', el: 'tlbox'},
   {h: 'Higher priority cuts in', p: 'The blue blocks are display refreshes the crew asked to watch, ranked 30, above navigation\'s 20. They jump the queue, but only at a yield point: a moment where the running job checks whether anything more important is waiting.', el: 'tlbox'},
   {h: 'Long math in slices', p: 'Magenta is a real Kepler orbit calculation at the lowest priority, 7. It runs only in the gaps, so one solve is cut into many slices. Here it searches for the answer pass by pass, and the bar narrows as it closes in.', el: 'kbox'},
   {h: 'Job slots and scratch pads', p: 'Every job needs a slot (a core set; the lunar module had 8). Jobs doing vector math also need a scratch pad (a VAC area; there were 5). Hover over a slot to see who holds it. When none are free, the computer raises an alarm.', el: 'dsky'},
   {h: 'Now overload it', p: 'This sets navigation to 1,900 ms of work per 2 seconds, adds three displays, and has hardware steal a quarter of the cycles. Navigation can no longer finish before the next beat starts another copy. Watch the copies pile into the slots.', el: 'dsky',
-   go() { Object.assign(P, PRE.over, {speed: 3}); monitors(); playing = true; syncCtl(); }},
+   go() { stopReplay(); Object.assign(P, PRE.over, {speed: 3}); monitors(); playing = true; syncCtl(); }},
   {h: 'Alarm 1201 and the restart', p: 'Once the fifth scratch pad is gone, the next navigation copy has nowhere to go: alarm 1201. The computer does not crash. It drops every job, restarts navigation from its last checkpoint, and keeps flying. The orbit calculation, which has no checkpoint, starts over. Apollo 11\'s crew saw alarms like this during the landing.', el: 'dsky',
    act: ['Skip ahead to the alarm', () => { const r = S.redo; for (let i = 0; i < 90000 && S.redo === r; i++) tick(); for (let i = 0; i < 300; i++) tick(); P.speed = .5; syncCtl(); }]},
+  {h: 'The real landing', p: 'This panel replays the last eight minutes of the Apollo 11 descent on the mission clock: the radar switch draining 13% of the time, Aldrin calling up Noun 68, high gate, attitude hold, P66. The model is never told when to alarm; its alarms appear in red beside the five real ones.', el: 'a11box',
+   act: ['Start the replay', () => { startReplay(); $('tlbox').scrollIntoView({block: 'start'}); }]},
   {h: 'Your turn', p: 'The tour puts the load back to a normal descent. Try the sliders, switch to the command module\'s 7 slots, or compare a poor first guess. Click anything to see the 1969 source code behind it in this panel.', el: 'srcbox',
-   go() { Object.assign(P, PRE.descent, {speed: 1}); monitors(); playing = true; syncCtl(); show('yield'); }},
+   go() { stopReplay(); Object.assign(P, PRE.descent, {speed: 1}); monitors(); playing = true; syncCtl(); show('yield'); }},
 ];
 let tStep = -1, spotEl = null;
 function tourShow(i) {
@@ -655,10 +817,14 @@ $('srv').oninput = e => { P.srv = +e.target.value; syncCtl(); };
 $('mon').oninput = e => { P.mon = +e.target.value; monitors(); syncCtl(); };
 $('steal').oninput = e => { P.steal = +e.target.value; syncCtl(); };
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const k = b.dataset.k; P[k] = k === 'speed' || k === 'cores' ? +b.dataset.v : b.dataset.v; syncCtl(); });
-document.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { Object.assign(P, PRE[b.dataset.pre]); monitors(); syncCtl(); log('Preset: ' + b.textContent, 'beat'); });
+document.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { stopReplay(); Object.assign(P, PRE[b.dataset.pre]); monitors(); syncCtl(); log('Preset: ' + b.textContent, 'beat'); });
 $('play').onclick = () => { playing = !playing; syncCtl(); };
 $('step').onclick = () => { playing = false; for (let i = 0; i < 10; i++) tick(); syncCtl(); draw(); panel(); setHTML($('now'), narrate()); };
-$('reset').onclick = () => { fresh(); warm(); draw(); panel(); };
+$('reset').onclick = () => { if (R) { startReplay(); draw(); panel(); return; } fresh(); warm(); draw(); panel(); };
+$('a11go').onclick = () => { startReplay(); draw(); panel(); setHTML($('now'), narrate()); $('tlbox').scrollIntoView({block: 'start', behavior: 'smooth'}); };
+$('a11top').onclick = () => { startReplay(); draw(); panel(); setHTML($('now'), narrate()); };
+$('a11jump').onclick = () => { jumpNext(); setHTML($('now'), narrate()); };
+window.AGC = {get S() { return S; }, get R() { return R; }, P, tick, startReplay, met};
 document.addEventListener('click', e => { const b = e.target.closest('[data-src]'); if (b) { show(b.dataset.src); if (b.closest('.lane,.dsky,.notes,.cap')) $('srcT').scrollIntoView({block: 'nearest', behavior: 'smooth'}); } });
 
 function warm() { for (let i = 0; i < 6500; i++) tick(); }

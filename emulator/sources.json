@@ -1011,6 +1011,237 @@
 ],
 "url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L809-L864"
 },
+"makeplay": {
+"program": "Luminary099",
+"file": "DISPLAY_INTERFACE_ROUTINES.agc",
+"first": 742,
+"hits": [
+742,
+746
+],
+"code": [
+"MAKEPLAY        CA      PRIORITY        # SAVE USER'S PRIORITY",
+"                MASK    PRIO37",
+"                TS      USERPRIO",
+"",
+"                CAF     PRIO33          # RAISE PRIORITY FOR FAST JOBS AFTER WAKE",
+"                TC      PRIOCHNG"
+],
+"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/DISPLAY_INTERFACE_ROUTINES.agc#L742-L747"
+},
+"gyro": {
+"program": "Luminary099",
+"file": "IMU_COMPENSATION_PACKAGE.agc",
+"first": 107,
+"hits": [
+107,
+108,
+110
+],
+"code": [
+"                CA      PRIO21          # PRIO GREATER THAN SERVICER",
+"                TC      NOVAC           # SEND OUT GYRO TORQUING COMMANDS.",
+"                EBANK=  NBDX",
+"                2CADR   1/GYRO"
+],
+"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/IMU_COMPENSATION_PACKAGE.agc#L107-L110"
+},
+"gyrojob": {
+"program": "Luminary099",
+"file": "IMU_COMPENSATION_PACKAGE.agc",
+"first": 271,
+"hits": [
+273,
+274,
+275,
+276
+],
+"code": [
+"                CAF     LGCOMP",
+"                TC      BANKCALL",
+"                CADR    IMUPULSE        # CALL GYRO TORQUING ROUTINE",
+"                TC      BANKCALL",
+"                CADR    IMUSTALL        # WAIT FOR PULSES TO GET OUT",
+"                TCF     ENDOFJOB        # TEMPORARY"
+],
+"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/IMU_COMPENSATION_PACKAGE.agc#L271-L276"
+},
+"charin": {
+"program": "Luminary099",
+"file": "KEYRUPT_UPRUPT.agc",
+"first": 47,
+"hits": [
+47,
+48,
+50
+],
+"code": [
+"ACCEPTUP        CAF     CHRPRIO         # (NOTE: RUPTREG4 = KEYTEMP1)",
+"                TC      NOVAC",
+"                EBANK=  DSPCOUNT",
+"                2CADR   CHARIN"
+],
+"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/KEYRUPT_UPRUPT.agc#L47-L50"
+},
+"lrh": {
+"program": "Luminary099",
+"file": "SERVICER.agc",
+"first": 669,
+"hits": [
+670,
+679,
+680,
+682
+],
+"code": [
+"                CA      READLBIT",
+"                MASK    FLGWRD11        # IS READLR FLAG SET?",
+"                EXTEND",
+"                BZF     GRP2OFF         # NO.  BYPASS LR READ.",
+"",
+"                CS      FLGWRD11",
+"                MASK    NOLRRBIT        # IS LR READ INHIBITED?",
+"                EXTEND",
+"                BZF     GRP2OFF         # YES.  BYPASS LR READ.",
+"",
+"                CA      PRIO32          # LR READ OK.  SET JOB TO DO IT",
+"                TC      NOVAC           # ABOUT 50 MS. PRIOR TO PIPA READ.",
+"                EBANK=  HMEAS",
+"                2CADR   LRHJOB"
+],
+"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L669-L682"
+},
+"lrhjob": {
+"program": "Luminary099",
+"file": "SERVICER.agc",
+"first": 1533,
+"hits": [
+1533,
+1535,
+1536
+],
+"code": [
+"LRHJOB          TC      BANKCALL        # INITIATE LR ALT MEASUREMENT",
+"                CADR    LRALT",
+"                TC      BANKCALL        # LRHJOB TO SLEEP ABOUT 95MS",
+"                CADR    RADSTALL"
+],
+"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L1533-L1536"
+},
+"lrv": {
+"program": "Luminary099",
+"file": "SERVICER.agc",
+"first": 1381,
+"hits": [
+1381,
+1386,
+1389,
+1392
+],
+"code": [
+"                CS      ABVEL           # NO -- SEE IF VELOCITY < 2000 FT/SEC",
+"                AD      2KFT/SEC",
+"                EXTEND",
+"                BZMF    CONTSERV        # V > 2000 FT/SEC  DO NOT READ VEL",
+"",
+"                TC      UPFLAG          # V < 2000 FT/SEC  SET READVEL AND READ.",
+"                ADRES   READVEL",
+"",
+"READV           CAF     PRIO32          # SET UP JOB TO READ VELOCITY BEAMS.",
+"                TC      NOVAC",
+"                EBANK=  HMEAS",
+"                2CADR   LRVJOB"
+],
+"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L1381-L1392"
+},
+"lrvjob": {
+"program": "Luminary099",
+"file": "SERVICER.agc",
+"first": 1471,
+"hits": [
+1471,
+1482,
+1483
+],
+"code": [
+"LRVJOB          CA      170MS           # SET TASK TO READ CDUS + PIPAS",
+"                TC      WAITLIST",
+"                EBANK=  LRVTIME",
+"                2CADR   RDGIMS",
+"",
+"                CCS     VSELECT         # SEQUENCE LR VEL BEAM SELECTOR",
+"                TCF     +2",
+"                CAF     TWO             # IF ZERO, RESET TO TWO",
+"                DOUBLE                  # 2XVSELECT USED FOR VBEAM INDEX IN LRVEL",
+"                TC      BANKCALL        # GO INITIALIZE LR VEL READ ROUTINE",
+"                CADR    LRVEL",
+"                TC      BANKCALL        # PUT LRVJOB TO SLEEP ABOUT 500 MS",
+"                CADR    RADSTALL"
+],
+"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L1471-L1483"
+},
+"higat": {
+"program": "Luminary099",
+"file": "SERVICER.agc",
+"first": 695,
+"hits": [
+695,
+697,
+707,
+708,
+710
+],
+"code": [
+"# HIGATASK IS ENTERED APPROXIMATELY 6 SECS PRIOR TO HIGATE DURING THE",
+"# DESCENT PHASE.  HIGATASK SETS THE HIGATE FLAG (BIT11) AND THE LR INHIBIT",
+"# FLAG (BIT10) IN LRSTAT.  THE HIGATJOB IS SET UP TO REPOSITION THE LR",
+"# ANTENNA FROM POSITION 1 TO POSITION 2.  IF THE REPOSITIONING IS",
+"# SUCCESSFUL THE ALT BEAM AND VELOCITY BEAMS ARE TRANSFORMED TO THE NEW",
+"# ORIENTATION IN NB COORDINATES AND STORED IN ERASABLE.",
+"",
+"HIGATASK        INHINT",
+"                CS      PRIO3           # SET HIGATE AND LR INHIBIT FLAGS",
+"                MASK    FLGWRD11",
+"                AD      PRIO3",
+"                TS      FLGWRD11",
+"                CAF     PRIO32",
+"                TC      FINDVAC         # SET LR POSITIONING JOB (POS2)",
+"                EBANK=  HMEAS",
+"                2CADR   HIGATJOB"
+],
+"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L695-L710"
+},
+"higatjob": {
+"program": "Luminary099",
+"file": "SERVICER.agc",
+"first": 1621,
+"hits": [
+1621,
+1623
+],
+"code": [
+"HIGATJOB        TC      BANKCALL        # START LRPOS2 JOB",
+"                CADR    LRPOS2",
+"                TC      BANKCALL        # PUT HIGATJOB TO SLEEP UNTIL JOB IS DONE"
+],
+"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L1621-L1623"
+},
+"servexit": {
+"program": "Luminary099",
+"file": "SERVICER.agc",
+"first": 441,
+"hits": [
+441,
+444
+],
+"code": [
+"SERVEXIT        TC      PHASCHNG",
+"                OCT     00035",
+"",
+"+2              TCF     ENDOFJOB"
+],
+"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L441-L444"
+},
 "bailout": {
 "program": "Luminary099",
 "file": "ALARM_AND_ABORT.agc",
