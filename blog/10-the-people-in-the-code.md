@@ -1,0 +1,70 @@
+---
+title: "The People in the Code"
+subtitle: "The software that landed on the Moon was written by people, and they left themselves in it: childish jokes, grand quotes, thoughts typed half-finished, and snark"
+---
+
+<!--
+DRAFT SHELL for gitgalaxy.io (blog article 10; planned as post 12, the series closer). Planning copy, kept in the repo.
+Owner brief (2026-12-03): an interactive piece; highlight the humanity: programmers leaving their personality
+(childish joke, grandiose quote, apparent stream of consciousness, snark) in the very core of the project.
+The viewer IS the post: keep the prose short around it. The "weight of it" eggs and the 1201/1202 entries moved out
+(to posts 1, 6 and 8; their egg numbers are retired, see MOVED in tools/eggs_data.py). Never renumber eggs: links use #egg-N.
+Rebuild the viewer: python3 -I tools/eggs_data.py <dir with src_*> eggs/eggs.json, then replace __DATA__ in eggs/template.html -> eggs/index.html.
+Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos kept, [sic]) with their lines; "EDITOR" notes come out before publishing.
+-->
+
+> **Draft.** Every quote below is copied from Luminary 099 (lunar module) or Comanche 055 (command module), the programs that flew on Apollo 11, and every egg in the viewer opens on its line in the source.
+
+## Written by people
+
+In the header of the code that lights the lunar module's engine, under the slogan in its title, "BURN, BABY, BURN", is a Latin warning to anyone tempted to touch it: "NOLI SE TANGERE". A few files away, in the code that lands the spacecraft, a programmer marked a call "TEMPORARY, I HOPE HOPE HOPE". It flew to the Moon.
+
+The Apollo flight programs were tested in simulation before every flight and then woven by hand into rope memory that could not be changed after launch. And they are full of people. They are not in a credits file. They are in the comments and the names, in the margins of the code that had to work.
+
+We sorted what they left into four voices.
+
+## Four voices
+
+**Childish jokes.** The restart code empties the computer with routines called ENEMA, KLEENEX and MR.KLEAN, and drops back to the idle program, P00, through GOTOPOOH. The engine-burn program says "HELLO THERE." when you enter it and "GOODBYE.  COME AGAIN SOON." when you leave. Two counters in the final landing phase are named ELVIRA and ZERLINA, probably after the women Don Giovanni chases in Mozart's opera.
+
+**Grand quotes.** The keyboard-and-display code opens with Shakespeare, attributed "THROUGH THE COURTESY OF THE AUTHORS": "IT WILL BE PROVED TO THY FACE THAT THOU HAST MEN ABOUT THEE THAT USUALLY TALK OF A NOUN AND A VERB". The crew talked to this computer in verbs and nouns. The abort path passes through WHIMPER, as in T. S. Eliot's "not with a bang but a whimper", and the routine that watches the commander's hands during the landing explains itself by "THE PHILOSOPHY OF GUILDENSTERN".
+
+**Thinking out loud.** Some comments read as if typed mid-thought. "6,5, AND LAST BUT NOT LEAST (PERHAPS NOT / IN IMPORTANCE ANYWAY. BIT 4" never closes its bracket. "HOPEFULLY ?GUIDSUB DID NOT / CLOBBER RATT1 AND VATT1". "BETTER THAN A NOOP, PERHAPS". The plan for sharing the computer's 2,048 words of working memory is full of hunches: "THESE PROBABLY CAN SHARE MID-COURSE VARIABLES."
+
+**Snark.** "THIS MAY LOOK BAD BUT LET:S SEE YOU DO / BETTER IN TIME OR NUMBERR [sic] OF LOCATIONS". A section header for the landing guidance's helpers: "TRASHY LITTLE SUBROUTINES". A gain in the landing guidance labelled "NUMERO MYSTERIOSO". And, addressed to the astronaut over the display of the landing site, "NOW LOOK WHERE YOU ENDED UP".
+
+## Read them yourself
+
+<iframe src="../eggs/index.html" title="The people in the Apollo 11 code: easter-egg viewer" style="width:100%;height:1300px;border:1px solid #ccc;border-radius:8px"></iframe>
+
+[Open the viewer full screen](../eggs/index.html). Pick a voice, click through, or press "Surprise me". Each egg shows the lines around it, so you can see what the joke sits next to.
+
+<!-- EDITOR: once the viewer is final, pick 3-4 eggs to deep-link from the prose above (#egg-N), e.g. #egg-52 Shakespeare, #egg-64 "let's see you do better", #egg-69 ELVIRA and ZERLINA. -->
+
+## Shared along with the code
+
+Many of these lines are in both programs. "HUGH BLAIR-SMITH WARNS US", the apology "SORRY.", the Shakespeare passage, MR.KLEAN and the dare in the restart code all appear in the command module's program as well as the lunar module's. The two spacecraft shared most of their system code (see [Two Spacecraft, One Program](../article.md)), and the jokes came with it.
+
+## Why it matters
+
+None of this was needed to fly. It survived review, was woven into the rope, and went to the Moon anyway. That tells you something about how the work was done. It was serious, and it was done by people who were tired, unsure, proud and funny, and who wrote that down next to the code that had to work.
+
+The machine is often described as cold arithmetic in a box. Open the listing and the people are still there.
+
+<!-- EDITOR: the closing line is a placeholder. Alternatives: end on "TEMPORARY, I HOPE HOPE HOPE" (it flew), or on the
+"(SLOWLY)" fix in the thruster monitor (the crew told, in a comment, to flip a switch back slowly). -->
+
+## Before publishing
+
+- [ ] Pick the deep-linked eggs (EDITOR note above) and link them.
+- [ ] ELVIRA and ZERLINA: the Don Giovanni reading is ours ("probably"). Look for an MIT recollection that names the source before saying more.
+- [ ] WHIMPER and Eliot: same; keep "as in", not "named after", unless a source says so.
+- [ ] Line numbers: post 08 cites erasable-assignment lines about 14-17 higher than the viewer's transcription (e.g. "THESE PROBABLY CAN SHARE" at 1071 vs 1057). Settle which transcription the series cites and make them agree.
+- [ ] Decide which "both programs" examples to name; the viewer's "also in" line lists every one.
+
+## Sources
+
+- Apollo 11 flight programs Luminary 099 and Comanche 055, Virtual AGC transcription (chrislgarry/Apollo-11 mirror), as shown in the viewer with file and line.
+- William Shakespeare, *Henry VI, Part 2*, Act 4, Scene 7 (Cade to Lord Say). The program's own attribution says Act 2, Scene 4; Virtual AGC's transcriber notes the correction in the file.
+- T. S. Eliot, "The Hollow Men" (1925): "This is the way the world ends / Not with a bang but a whimper."
+- W. A. Mozart and L. Da Ponte, *Don Giovanni* (1787): Donna Elvira and Zerlina.

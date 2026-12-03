@@ -66,8 +66,8 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 </head>
 <body>
 <header>
-  <h1>Easter eggs in the Apollo 11 flight code</h1>
-  <p class="lede">The software that landed on the Moon was written by people, and it shows: famous lines, jokes to the crew, routines named ENEMA, KLEENEX and BURNBABY, and plain lines where the weight of the job comes through, from launch to splashdown. Click through them; each opens the real source with the line lit up.</p>
+  <h1>The people in the Apollo 11 code</h1>
+  <p class="lede">The software that landed on the Moon was written by people, and they left themselves in it: childish jokes, grand quotes, thoughts typed half-finished, and snark, often in the most critical code there was. Pick a voice and click through; each egg opens the 1969 source with the line lit up.</p>
   <div class="cats" id="cats" role="group" aria-label="Show category"></div>
 </header>
 <main>
@@ -92,7 +92,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 <script>window.EGGS = __DATA__;</script>
 <script>
 {
-const E = window.EGGS, CATS = ['All', 'Famous lines', 'Jokes and asides', 'Funny names', 'The weight of it'];
+const E = window.EGGS, CATS = ['All', 'Childish jokes', 'Grand quotes', 'Thinking out loud', 'Snark'];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const two = n => String(n).padStart(2, '0');

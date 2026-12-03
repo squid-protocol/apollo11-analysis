@@ -13,6 +13,7 @@ Article shells: prose, facts, factoids, data tables and the interactive pages, k
 | 07 | [Frequent Flyers](07-frequent-flyers.md) | Code recycling across Apollo: how much of Apollo 11's code flew on Apollo 8-10 and 12-17 (and Skylab), what the two spacecraft shared, code that crossed from the LM to the CM, the routines that went to the Moon 16 times, and a check against MIT's 1972 release counts | [lineage viewer](../lineage/index.html) (`tools/lineage_data.py`), Moon-trips chart (`tools/moontrips_chart.py`) |
 | 08 | [Two Thousand Words, Many Tenants](08-many-tenants.md) | How Apollo 11 shared 2,048 words of working memory: a map of every word's tenants (names checked against the assembled listing), the programmers' sharing rules (PRM/TMP, EQUALS vs =), run-time lending vs planned overlays, and the people in the margin comments | [memory map](../memory/index.html) (`tools/erasable_map.py`), tenants chart (`tools/memory_chart.py`) |
 | 09 | [A Computer Inside the Computer](09-computer-inside.md) | The interpreter: why a third of Apollo 11's code is written for an imaginary vector machine, how two opcodes fit in one word (decoded and checked on all 9,171 interpretive words), what it cost in time, a bracketed estimate of the memory it saved, and where each language lives | [interpreter viewer](../interpreter/index.html) (`tools/interpreter_census.py`), languages chart (`tools/interpreter_chart.py`) |
+| 10 | [The People in the Code](10-the-people-in-the-code.md) | Interactive-first series closer (planned post 12): the programmers' personality in the flight code, in four voices (childish jokes, grand quotes, thinking out loud, snark); short prose around the viewer; jokes shared across both spacecraft | [easter-egg viewer](../eggs/index.html) (`tools/eggs_data.py`: 52 eggs by voice; the 'weight of it' eggs moved to posts 1, 6 and 8, numbers retired) |
 
 ## Rules for these drafts
 
@@ -35,6 +36,7 @@ python3 -I tools/memory_chart.py .      # blog/img/08-tenants.svg
 python3 -I tools/interpreter_census.py ../sym-later <listing dir> <opcode table> interpreter   # interpreter/data.js, summary.json (blog 09)
 python3 -I tools/interpreter_chart.py .   # blog/img/09-languages.svg
 python3 -I tools/alarm_ladder.py .      # the counts in "When to Give Up" (add --sites for every alarm call)
+python3 -I tools/eggs_data.py ../sym eggs/eggs.json   # needs the src_* transcriptions; then replace __DATA__ in eggs/template.html -> eggs/index.html
 ```
 
 Drafts with a template in `blog/src/` (05) are generated: edit the template, then run fill_snippets before build_blog.

@@ -4,7 +4,11 @@ import json, sys
 from pathlib import Path
 SYM = Path(sys.argv[1]); OUT = sys.argv[2]
 L, C = 'Luminary099', 'Comanche055'
-F, J, N, W = 'Famous lines', 'Jokes and asides', 'Funny names', 'The weight of it'
+F, J, N, W = 'Famous lines', 'Jokes and asides', 'Funny names', 'The weight of it'   # original kinds (kept so the list below reads as it was built)
+# Voices (owner, 2026-12-03): the viewer is the "People in the Code" post, about the programmers' personality,
+# so eggs are shown by voice. Egg numbers come from list position and links use #egg-N: never reorder, only append.
+JOKE, GRAND, THINK, SNARK = 'Childish jokes', 'Grand quotes', 'Thinking out loud', 'Snark'
+VOICES = (JOKE, GRAND, THINK, SNARK)
 E = [
  (F, 'Burn, baby, burn', L, 'BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc', 45, 'BURN, BABY, BURN',
   "The lunar module's master ignition routine, the code that lights the engines, is titled with the slogan of the 1965 Watts riots, which began as Los Angeles DJ Magnificent Montague's on-air catchphrase.", None),
@@ -109,10 +113,69 @@ E = [
   "Entry guidance tracks the angle still to go to the splash point in the ocean.", None),
  (W, 'The computer lets go', C, 'P61-P67.agc', 448, '1000 FT/SEC',
   "Near the end of entry, at 1,000 feet per second, the guidance stops steering; the rest of the way down belongs to the parachutes.", None),
+ # 52 onward (2026-12-03): added for the voices, each read in place in the source.
+ (GRAND, 'Shakespeare on nouns and verbs', L, 'PINBALL_GAME_BUTTONS_AND_LIGHTS.agc', 216, 'COURTESY OF THE AUTHORS',
+  "The code that ran the crew's keyboard and display opens with Shakespeare: Jack Cade's charge that Lord Say keeps men about him who \"usually talk of a noun and a verb\" (Henry VI, Part 2). The crew talked to this computer in verbs and nouns. The programmers cited Act 2, Scene 4; the speech is in Act 4, Scene 7.", (C, 'PINBALL_GAME_BUTTONS_AND_LIGHTS.agc', 179)),
+ (GRAND, 'Wisheth the astronaut', L, 'LANDING_ANALOG_DISPLAYS.agc', 149, 'WISHETH THE ASTRONAUT',
+  "A plain switch test in the landing displays, phrased in mock-archaic English: 'WISHETH THE ASTRONAUT THE ANALOG DISPLAYS?'", None),
+ (THINK, 'Last but not least (perhaps not)', L, 'RESTARTS_ROUTINE.agc', 203, 'LAST BUT NOT LEAST',
+  "A comment that changes its mind halfway through: the bits should be one, 'AND LAST BUT NOT LEAST (PERHAPS NOT IN IMPORTANCE ANYWAY. BIT 4'. The bracket is never closed.", (C, 'RESTARTS_ROUTINE.agc', 212)),
+ (THINK, 'Hopefully it did not clobber them', L, 'THE_LUNAR_LANDING.agc', 177, 'HOPEFULLY',
+  "Landing code that stores a value and hopes, in writing, that the guidance routine it just called ('?GUIDSUB', question mark included) did not overwrite two others: 'HOPEFULLY ?GUIDSUB DID NOT / CLOBBER RATT1 AND VATT1'.", None),
+ (THINK, 'Probably would be good enough', L, 'DAPIDLER_PROGRAM.agc', 119, 'PROBABLY WOULD BE',
+  "The autopilot stops the engine-gimbal drives, then admits in a bracket that a smaller step 'PROBABLY WOULD BE GOOD ENOUGH'.", None),
+ (THINK, 'Better than a no-op, perhaps', L, 'SERVICER.agc', 895, 'BETTER THAN A NOOP, PERHAPS',
+  "A no-op is an instruction that does nothing. Here one instruction is chosen because it is, perhaps, slightly better than nothing.", None),
+ (THINK, 'Just in detent??', L, 'P-AXIS_RCS_AUTOPILOT.agc', 624, 'JUST IN DETENT??',
+  "The jet autopilot has just checked whether the commander's hand controller is out of its detent, its centre rest. Next it asks whether it has only just come back. The question gets two question marks.", None),
+ (THINK, 'Just possible. No hope.', L, 'INTERPRETER.agc', 2165, 'NO HOPE',
+  "Three branches of a division routine, annotated like a doctor's notes: 'NOT NEAR-ONE', '+0 IS JUST POSSIBLE', 'NO HOPE'.", (C, 'INTERPRETER.agc', 2174)),
+ (THINK, 'These probably can share', L, 'ERASABLE_ASSIGNMENTS.agc', 1057, 'PROBABLY CAN SHARE',
+  "Working memory was 2,048 words, so variables took turns in the same words. This plan for who could share is written as a hunch. Comanche has its own: 'THESE PROBABLY CAN SHARE INTEGRATION VARIABLES'.", (C, 'ERASABLE_ASSIGNMENTS.agc', 2325)),
+ (THINK, 'With care', L, 'ERASABLE_ASSIGNMENTS.agc', 1143, 'WITH CARE',
+  "Permission to reuse a piece of memory, with a condition attached in plain words: 'CAN OVERLAY GSAV WITH CARE, USED DURING POWERED DESCENT ONLY.'", None),
+ (THINK, 'This was once in E5', L, 'ERASABLE_ASSIGNMENTS.agc', 1956, 'THIS WAS ONCE IN E5',
+  "A variable that moved house, and a note left behind so the next person knows where it used to live.", None),
+ (THINK, 'Slowly', L, 'RCS_FAILURE_MONITOR.agc', 51, '(SLOWLY)',
+  "The thruster-failure monitor's authors describe the one case their code can get wrong, judge it 'QUITE REMOTE, BUT NOT IMPOSSIBLE', and tell the crew how to fix it: flip the switch back and forth. Slowly.", None),
+ (SNARK, "Let's see you do better", L, 'RESTARTS_ROUTINE.agc', 295, "LET:S SEE YOU DO",
+  "Three identical additions in a row, and a dare to the reader: 'THIS MAY LOOK BAD BUT LET:S SEE YOU DO BETTER IN TIME OR NUMBERR [sic] OF LOCATIONS'.", (C, 'RESTARTS_ROUTINE.agc', 305)),
+ (SNARK, 'Numero mysterioso', L, 'LUNAR_LANDING_GUIDANCE_EQUATIONS.agc', 666, 'NUMERO MYSTERIOSO',
+  "A gain in the landing guidance's braking phase, labelled in mock Spanish: the mysterious number.", None),
+ (SNARK, 'The operator has somehow allowed', L, 'PINBALL_GAME_BUTTONS_AND_LIGHTS.agc', 2307, 'SOMEHOW ALLOWED',
+  "The display code documents a case that can only happen if the astronaut has 'SOMEHOW ALLOWED' it. The word 'somehow' does a lot of work.", (C, 'PINBALL_GAME_BUTTONS_AND_LIGHTS.agc', 2300)),
+ (JOKE, 'MR.KLEAN', L, 'FRESH_START_AND_RESTART.agc', 180, 'MR.KLEAN',
+  "The restart code's clean-up routine, as in the cleaning product. Its relatives are P00KLEAN and V37KLEAN, and it shares the file with ENEMA.", (C, 'FRESH_START_AND_RESTART.agc', 264)),
+ (JOKE, "COUNT'EM", L, 'LUNAR_LANDING_GUIDANCE_EQUATIONS.agc', 1174, "COUNT'EM",
+  "A label with an apostrophe in it, in the landing guidance. The comment that jumps to it reads 'COUNT 'EM, RESET RUPT, TERMINATE'.", None),
+ (JOKE, 'ELVIRA and ZERLINA', L, 'LUNAR_LANDING_GUIDANCE_EQUATIONS.agc', 1161, 'ELVIRA',
+  "Two counters in P64, the part of the landing where the commander can click the hand controller to move the landing point, are named ELVIRA and ZERLINA: probably the two women Don Giovanni pursues in Mozart's opera. 'HAS ZERLINA REACHED ZERO YET?' Nobody wrote down why.", None),
 ]
+# Voice of each original egg (by title). Moved eggs are left out of the viewer; their numbers are retired, never reused.
+VOICE = {
+ 'Burn, baby, burn': GRAND, 'Noli se tangere': GRAND, 'Off to see the wizard': GRAND, 'WHIMPER': GRAND,
+ 'The philosophy of Guildenstern': GRAND,
+ 'Temporary, I hope hope hope': THINK, 'Hugh Blair-Smith warns us': THINK, 'STEER? and LEGAL?': THINK,
+ 'Now look where you ended up': SNARK, 'Please crank the silly thing around': SNARK, 'Trashy little subroutines': SNARK,
+ 'Called using BANKCALL. Sorry.': SNARK, 'The famous magic numbers of Schmidt': SNARK,
+ 'See that no one has caged the IMU': SNARK, 'Keep honest for SQRT': SNARK,
+}
+MOVED = {  # title -> where it went (owner, 2026-12-03: "move the weight eggs")
+ '1202: the alarm heard on the way down': 'post 6 Program Alarm', '1201: its sibling': 'post 6 Program Alarm',
+ 'Computer or human lands it': 'post 6 Program Alarm',
+ 'Flying the Saturn by hand': 'post 1', 'Below 25,000 feet': 'post 1', 'P68: landing confirmation': 'post 1',
+ 'Remember where we landed': 'post 1', 'Are we on the surface?': 'post 1', 'P37: return to Earth': 'post 1',
+ 'Entry at 18,000 feet per second': 'post 1', 'Distance to splashdown': 'post 1', 'The computer lets go': 'post 1',
+ 'Is an abort commanded?': 'post 8 The Only Way Home', 'Abort: make sure an engine is burning': 'post 8 The Only Way Home',
+ 'Time is not critical': 'post 8 The Only Way Home', 'The weight leaving the Moon': 'post 8 The Only Way Home',
+ 'If the ascent engine fails': 'post 8 The Only Way Home',
+}
 def src(prog, f): return (SYM / f'src_{prog}' / prog / f)
 eggs = []
 for n, (cat, title, prog, f, line, needle, blurb, also) in enumerate(E, 1):
+    if title in MOVED:
+        continue
+    cat = VOICE.get(title, cat if cat in VOICES else JOKE)   # the remaining original kinds are names and jokes
     lines = src(prog, f).read_text(errors='replace').split('\n')
     assert needle in lines[line - 1], (title, line, lines[line - 1])
     lo, hi = max(0, line - 13), min(len(lines), line + 12)
@@ -126,5 +189,7 @@ for n, (cat, title, prog, f, line, needle, blurb, also) in enumerate(E, 1):
         al = dict(program=p2, file=f2, line=l2)
     eggs.append(dict(n=n, cat=cat, title=title, program=prog, file=f, line=line, blurb=blurb, also=al,
                      first=lo + 1, code=lines[lo:hi]))
+assert set(VOICE) | set(MOVED) <= {e[1] for e in E}, 'a VOICE/MOVED title does not match an egg'
+eggs.sort(key=lambda e: (VOICES.index(e['cat']), e['n']))   # browse voice by voice; numbers stay as assigned
 json.dump(eggs, open(OUT, 'w'), indent=0)
-print(len(eggs), 'eggs;', {c: sum(e['cat'] == c for e in eggs) for c in (F, J, N, W)})
+print(len(eggs), 'eggs;', {c: sum(e['cat'] == c for e in eggs) for c in VOICES}, '; moved out:', len(MOVED))
