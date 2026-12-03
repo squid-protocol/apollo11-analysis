@@ -9,6 +9,7 @@ Article shells: prose, facts, factoids, data tables and the interactive pages, k
 | 03 | [Math in Slices](03-math-in-slices.md) | How the AGC shared one processor: priorities, the 2-second beat, job slots, Kepler math in slices, what 1201 and 1202 mean, the restart, and the priority-versus-timetable design choice | [scheduler emulator](../emulator/index.html) |
 | 04 | [Program Alarm](04-program-alarm.md) | The Apollo 11 landing second by second: the radar switch and the power flaw, Noun 68, the five alarms, the restarts, P64 to P66, model versus flight | [landing replay](../emulator/landing.html) |
 | 05 | [When to Give Up](05-when-to-give-up.md) | The worst cases the lunar module computer was written to face, in mission order (overload, guidance with no answer, overflow mid-burn, abort, ascent-engine failure, a missed thruster failure, damaged checkpoints, the impossible, giving up), each told plainly and then shown in the code that flew; the alarm ladder; a reader exercise on deciding failures and dividing a team's time | none (quiz in the page) |
+| 06 | [The Fourth Astronaut](06-the-fourth-astronaut.md) | A field guide for the general reader: where Apollo 11's four computers sat, how the AGC worked (sensors, scheduler, interpreter, outputs), core rope, Pinball and the verb/noun grammar (real pairs from the code, the combinations Pinball refused), and how small 72 KB is; the mission as a cartoon with the program each computer ran | mission GIF (`tools/mission_gif.py`), verb/noun picker (`tools/verbnoun_data.py`) |
 
 ## Rules for these drafts
 
@@ -22,6 +23,8 @@ Article shells: prose, facts, factoids, data tables and the interactive pages, k
 python3 -I tools/emulator_data.py .     # emulator/index.html and emulator/landing.html
 python3 -I tools/fill_snippets.py .     # blog/src/NN-*.md templates -> blog/NN-*.md (code blocks copied from the AGC source)
 python3 -I tools/build_blog.py .        # blog/NN-*.md -> blog/*.html (needs pandoc)
+python3 -I tools/mission_gif.py .       # blog/img/06-mission.gif + .mp4 (Pillow; ffmpeg for the mp4)
+python3 -I tools/verbnoun_data.py . <Luminary099 dir>   # blog/img/06-verbnoun.js
 python3 -I tools/alarm_ladder.py .      # the counts in "When to Give Up" (add --sites for every alarm call)
 ```
 

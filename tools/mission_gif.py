@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+"""Draw the Apollo 11 mission as a cartoon GIF: where the craft were, and what each computer was running.
+
+Not to scale (distances, sizes, orbits, times). The program numbers are real: each one is checked
+against the flown source (Comanche055 for the command module, Luminary099 for the lunar module).
+Mission elapsed times are from the Apollo 11 Mission Report; Eastern times are derived from
+range zero 13:32:00 GMT, 16 July 1969 (EDT = GMT - 4).
+
+Usage: python3 -I tools/mission_gif.py <repo root>   -> blog/img/06-mission.gif (+ .mp4 if ffmpeg is present)
+"""
+import datetime as dt, math, pathlib, random, shutil, subprocess, sys
+from PIL import Image, ImageDraw, ImageFont
+
+root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.').resolve()
+out_dir = root / 'blog' / 'img'
+out_dir.mkdir(parents=True, exist_ok=True)
+
+W, H = 960, 560
+SKY_H = 360
+EARTH = (150, 190, 88)          # x, y, r
+MOON = (790, 180, 56)
+FONT_DIR = pathlib.Path('/usr/share/fonts/truetype/dejavu')
+F = lambda size, bold=False: ImageFont.truetype(str(FONT_DIR / ('DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf')), size)
+MONO = lambda size: ImageFont.truetype(str(FONT_DIR / 'DejaVuSansMono-Bold.ttf'), size)
+
+NAVY, STAR, WHITE, GREY = (11, 16, 38), (190, 200, 230), (245, 245, 245), (150, 158, 180)
+GOLD, CMCOL, LMCOL, DIM = (214, 170, 60), (120, 190, 255), (255, 196, 90), (95, 102, 125)
+PANEL, PANEL_EDGE, ALARM = (20, 26, 52), (60, 70, 110), (255, 90, 80)
+
+RANGE_ZERO = dt.datetime(1969, 7, 16, 13, 32, 0)   # GMT
+
+
+def met(h, m, s=0):
+    return dt.timedelta(hours=h, minutes=m, seconds=s)
+
+
+def edt(t):
+    d = RANGE_ZERO + t - dt.timedelta(hours=4)
+    return d.strftime('%a %d %b, ') + d.strftime('%I:%M %p').lstrip('0')
+
+
+def fmt_met(t):
+    s = int(t.total_seconds())
+    return f'{s // 3600:03d}:{s % 3600 // 60:02d}:{s % 60:02d}'
+
+
+# ---------------------------------------------------------------- paths (all cartoon geometry)
+def lerp(a, b, u):
+    return a + (b - a) * u
+
+
+def bez(p0, p1, p2, p3, u):
+    v = 1 - u
+    return (v**3 * p0[0] + 3 * v * v * u * p1[0] + 3 * v * u * u * p2[0] + u**3 * p3[0],
+            v**3 * p0[1] + 3 * v * v * u * p1[1] + 3 * v * u * u * p2[1] + u**3 * p3[1])
+
+
+def orbit(c, r, ang):
+    return (c[0] + r * math.cos(ang), c[1] + r * math.sin(ang))
+
+
+E_ORB, M_ORB = EARTH[2] + 22, MOON[2] + 26
+LAND = (MOON[0] - 18, MOON[1] - MOON[2] + 3)     # landing site on the Moon's limb (cartoon)
+SC = 1.4                                           # sprite scale
+WIDE = dict(EARTH=EARTH, MOON=MOON, M_ORB=M_ORB, LAND=LAND, SC=1.4)
+_mr = 120
+ZOOM = dict(EARTH=(70, 300, 26), MOON=(560, 200, _mr), M_ORB=_mr + 42, LAND=(560 - 40, 200 - _mr + 8), SC=2.2)
+
+
+def set_scene(name):
+    globals().update(ZOOM if name == 'moon' else WIDE)
+
+
+def p_launch(u):     # surface -> parking orbit
+    a = -math.pi / 2 + u * 0.9
+    return orbit(EARTH, lerp(EARTH[2], E_ORB, min(1, u * 1.6)), a)
+
+
+def p_parking(u):    # 1.5 revolutions of Earth orbit
+    return orbit(EARTH, E_ORB, -math.pi / 2 + 0.9 + u * 3 * math.pi)
+
+
+TLI_START = p_parking(1.0)
+OUT_END = orbit(MOON, M_ORB, math.pi * 0.75)
+RET_START = orbit(MOON, M_ORB, math.pi * 0.3)
+ENTRY = orbit(EARTH, EARTH[2] + 6, math.pi * 0.25)
+
+
+def p_outbound(u):
+    return bez(TLI_START, (330, -40), (600, -30), OUT_END, u)
+
+
+def p_lunar(u, start=math.pi * 0.75, turns=1.0, r=M_ORB):
+    return orbit(MOON, r, start + u * turns * 2 * math.pi)
+
+
+def p_return(u):
+    return bez(RET_START, (640, 370), (330, 360), ENTRY, u)
+
+
+# ---------------------------------------------------------------- sprites
+def heading(path, u, eps=0.01):
+    a, b = path(max(0, u - eps)), path(min(1, u + eps))
+    return math.atan2(b[1] - a[1], b[0] - a[0])
+
+
+def poly(d, pts, x, y, ang, fill, outline=None):
+    c, s = math.cos(ang) * SC, math.sin(ang) * SC
+    d.polygon([(x + px * c - py * s, y + px * s + py * c) for px, py in pts], fill=fill, outline=outline)
+
+
+def draw_saturn(d, x, y, ang):
+    poly(d, [(-26, -5), (14, -5), (14, 5), (-26, 5)], x, y, ang, WHITE)
+    poly(d, [(14, -4), (24, 0), (14, 4)], x, y, ang, GREY)
+    poly(d, [(-30, -7), (-26, -5), (-26, 5), (-30, 7)], x, y, ang, (70, 70, 70))
+    poly(d, [(-42, -3), (-30, 0), (-42, 3)], x, y, ang, (255, 150, 40))
+
+
+def draw_csm(d, x, y, ang, scale=1.0):
+    k = scale
+    poly(d, [(-12 * k, -4 * k), (4 * k, -4 * k), (4 * k, 4 * k), (-12 * k, 4 * k)], x, y, ang, (205, 205, 215))
+    poly(d, [(4 * k, -4 * k), (11 * k, 0), (4 * k, 4 * k)], x, y, ang, (230, 230, 240))
+    poly(d, [(-15 * k, -2 * k), (-12 * k, -2 * k), (-12 * k, 2 * k), (-15 * k, 2 * k)], x, y, ang, (80, 80, 90))
+
+
+def draw_lm(d, x, y, ang, legs=True, ascent_only=False, flame=False):
+    if not ascent_only:
+        poly(d, [(-5, -6), (5, -6), (5, 6), (-5, 6)], x, y, ang, GOLD)
+        if legs:
+            for sgn in (-1, 1):
+                poly(d, [(-5, 6 * sgn), (-11, 11 * sgn), (-10, 12 * sgn), (-4, 7 * sgn)], x, y, ang, (190, 190, 190))
+    poly(d, [(5, -5), (12, -4), (12, 4), (5, 5)], x, y, ang, (190, 195, 205))
+    if flame:
+        poly(d, [(-6 if not ascent_only else 4, -2), (-16 if not ascent_only else -6, 0), (-6 if not ascent_only else 4, 2)],
+             x, y, ang, (255, 160, 60))
+
+
+def draw_stack(d, x, y, ang):   # CSM nose-docked to LM
+    draw_csm(d, x, y, ang)
+    c, s = math.cos(ang), math.sin(ang)
+    draw_lm(d, x + 19 * SC * c, y + 19 * SC * s, ang + math.pi, legs=True)
+
+
+def draw_capsule(d, x, y, chutes=False):
+    d.polygon([(x - 7, y + 5), (x + 7, y + 5), (x, y - 6)], fill=(200, 200, 210))
+    if chutes:
+        for dx in (-9, 0, 9):
+            d.pieslice([x + dx - 7, y - 30, x + dx + 7, y - 16], 180, 360, fill=(240, 110, 90))
+            d.line([(x + dx, y - 23), (x, y - 5)], fill=GREY)
+
+
+# ---------------------------------------------------------------- phases
+# Each phase: title, MET, line for the CM computer, line for the LM computer, frames, draw(d, u)
+PH = []
+
+
+def phase(title, t, cm, lm, n=30, alarm=None, scene='wide', clock=None):
+    def wrap(fn):
+        PH.append(dict(title=title, t=t, cm=cm, lm=lm, n=n, draw=fn, alarm=alarm, scene=scene, clock=clock))
+        return fn
+    return wrap
+
+
+@phase('1. Launch', met(0, 0), 'P11  Earth orbit insertion monitor  (the Saturn V has its own computer, which flies)', 'off: folded inside the rocket, behind the CSM', n=26)
+def _(d, u):
+    x, y = p_launch(u)
+    draw_saturn(d, x, y, heading(p_launch, u))
+
+
+@phase('2. Earth orbit, then the push to the Moon (TLI)', met(2, 44, 16), 'navigating and watching; the Saturn\'s computer fires the TLI burn', 'off', n=32)
+def _(d, u):
+    if u < 0.55:
+        uu = u / 0.55
+        x, y = p_parking(uu)
+        draw_saturn(d, x, y, heading(p_parking, uu))
+    else:
+        uu = (u - 0.55) / 0.45 * 0.12
+        x, y = p_outbound(uu)
+        draw_saturn(d, x, y, heading(p_outbound, uu))
+
+
+@phase('3. Three days coasting out', met(3, 17), 'P23 star sightings  ·  P52 platform realign  ·  P40 course corrections', 'off (powered up briefly on day 3 for checks)', n=40, clock=('coasting', 'days 1-3 (timeline position approximate)'))
+def _(d, u):
+    uu = 0.12 + u * 0.88
+    x, y = p_outbound(uu)
+    draw_stack(d, x, y, heading(p_outbound, uu))
+
+
+@phase('4. Braking into lunar orbit (LOI)', met(75, 49, 50), 'P40  service engine burn, behind the Moon, out of radio contact', 'off', n=28, scene='moon')
+def _(d, u):
+    x, y = p_lunar(u, turns=0.9)
+    a = heading(lambda v: p_lunar(v, turns=0.9), u)
+    draw_stack(d, x, y, a)
+    if u < 0.4:
+        c, s = math.cos(a) * SC, math.sin(a) * SC
+        d.polygon([(x - 15 * c, y - 15 * s), (x - 25 * c - 3 * s, y - 25 * s + 3 * c), (x - 25 * c + 3 * s, y - 25 * s - 3 * c)], fill=(255, 160, 60))
+
+
+@phase('5. Undocking: Eagle and Columbia split up', met(100, 12), 'P20/P22  tracking  ·  Collins flies on alone', 'wakes up: P52 align  ·  P40 descent-engine burn (DOI)', n=30, scene='moon')
+def _(d, u):
+    ang = math.pi * 1.55 + u * 1.2
+    x, y = orbit(MOON, M_ORB, ang)
+    draw_csm(d, x, y, ang + math.pi / 2)
+    x2, y2 = orbit(MOON, M_ORB - 4 - u * 10, ang - 0.25 - u * 0.25)
+    draw_lm(d, x2, y2, ang + math.pi / 2)
+
+
+@phase('6. Powered descent: 12 minutes to the surface', met(102, 33, 5), 'alone in orbit, out of the loop', 'P63 braking  →  P64 approach  →  P66 rate of descent', n=48, alarm=(0.30, 0.75), scene='moon')
+def _(d, u):
+    x, y = orbit(MOON, M_ORB, math.pi * 1.0 + u * 2.0)
+    draw_csm(d, x, y, math.pi * 1.5 + u * 2.0)
+    start = orbit(MOON, M_ORB - 14, math.pi * 1.25)
+    p = bez(start, (MOON[0] - 1.3 * MOON[2], MOON[1] - 1.6 * MOON[2]), (LAND[0] - 10, LAND[1] - 0.6 * MOON[2]), LAND, u)
+    draw_lm(d, p[0], p[1] - 8 * SC, -math.pi / 2 - (1 - u) * 1.0, flame=u < 0.98)
+
+
+@phase('7. "The Eagle has landed"', met(102, 45, 40), 'P22  Collins hunts for Eagle through the sextant', 'P68 landing confirmed  ·  P57 align on the surface  ·  then P00 idle', n=36, scene='moon')
+def _(d, u):
+    x, y = orbit(MOON, M_ORB, u * 2.4)
+    draw_csm(d, x, y, u * 2.4 + math.pi / 2)
+    draw_lm(d, LAND[0], LAND[1] - 8 * SC, -math.pi / 2)
+    d.line([(LAND[0] + 30, LAND[1] - 2), (LAND[0] + 30, LAND[1] - 34)], fill=WHITE, width=2)
+    d.rectangle([LAND[0] + 30, LAND[1] - 34, LAND[0] + 46, LAND[1] - 25], fill=(200, 60, 60))
+
+
+@phase('8. Liftoff from the Moon', met(124, 22), 'P20  tracking, with mirror programs P72-P75 ready to rescue', 'P12  powered ascent: one engine, no backup engine', n=30, scene='moon')
+def _(d, u):
+    d.rectangle([LAND[0] - 12, LAND[1] - 12, LAND[0] + 12, LAND[1]], fill=GOLD)   # descent stage stays
+    p = bez((LAND[0], LAND[1] - 24), (LAND[0], LAND[1] - 0.8 * MOON[2]), (MOON[0] - 1.5 * MOON[2], MOON[1] - 0.4 * MOON[2]), orbit(MOON, M_ORB - 10, math.pi * 1.0), u)
+    draw_lm(d, p[0], p[1], -math.pi / 2 - u * 1.2, ascent_only=True, flame=u < 0.85)
+    x, y = orbit(MOON, M_ORB, math.pi * 0.2 + u * 2.0)
+    draw_csm(d, x, y, math.pi * 0.7 + u * 2.0)
+
+
+@phase('9. Rendezvous and docking', met(128, 3), 'P20  tracking  ·  P72-P75 standing by', 'P20 radar  ·  P32 CSI  ·  P33 CDH  ·  P34 TPI  ·  P35', n=32, scene='moon')
+def _(d, u):
+    ang = math.pi * 1.0 + u * 1.6
+    gap = (1 - u) * 0.6
+    x, y = orbit(MOON, M_ORB, ang)
+    draw_csm(d, x, y, ang + math.pi / 2)
+    x2, y2 = orbit(MOON, M_ORB - 10 * (1 - u), ang - gap)
+    draw_lm(d, x2, y2, ang + math.pi / 2, ascent_only=True)
+
+
+@phase('10. Heading home (TEI)', met(135, 23, 42), 'P40  service engine burn, behind the Moon again', 'left behind in lunar orbit with the ascent stage', n=30)
+def _(d, u):
+    if u < 0.35:
+        x, y = p_lunar(u / 0.35, start=math.pi * -0.3, turns=0.3)
+    else:
+        uu = (u - 0.35) / 0.65 * 0.25
+        x, y = p_return(uu)
+    draw_csm(d, x, y, heading(p_return, max(0.001, (u - 0.35) / 0.65 * 0.25)) if u >= 0.35 else math.pi / 2)
+    xm, ym = p_lunar(u, start=math.pi * 1.2, turns=0.5, r=M_ORB - 12)
+    draw_lm(d, xm, ym, 0, ascent_only=True)
+
+
+@phase('11. Coasting home', met(150, 0), 'P23 star sightings  ·  P52 realign  ·  one small P40 correction', '—', n=36, clock=('coasting', 'days 6-8 (timeline position approximate)'))
+def _(d, u):
+    uu = 0.25 + u * 0.73
+    x, y = p_return(uu)
+    draw_csm(d, x, y, heading(p_return, uu))
+
+
+@phase('12. Entry and splashdown', met(195, 3, 6), 'P61 prepare  ·  P62 drop the service module  ·  P63-P67 entry guidance', '—', n=40)
+def _(d, u):
+    if u < 0.55:
+        uu = 0.98 + u / 0.55 * 0.02
+        x, y = p_return(min(uu, 1))
+        x, y = lerp(x, ENTRY[0], u / 0.55), lerp(y, ENTRY[1], u / 0.55)
+        draw_capsule(d, x, y)
+        d.ellipse([x - 9, y - 9, x + 9, y + 9], outline=(255, 140, 60), width=2)
+    else:
+        v = (u - 0.55) / 0.45
+        x, y = lerp(ENTRY[0], EARTH[0] + 60, v), lerp(ENTRY[1], EARTH[1] + EARTH[2] - 16, v)
+        draw_capsule(d, x, y, chutes=True)
+
+
+SPLASH = met(195, 18, 35)
+
+# ---------------------------------------------------------------- static layers
+random.seed(11)
+STARS = [(random.randrange(W), random.randrange(SKY_H), random.random()) for _ in range(140)]
+
+
+def background(frame):
+    im = Image.new('RGB', (W, H), NAVY)
+    d = ImageDraw.Draw(im)
+    for x, y, b in STARS:
+        tw = 0.6 + 0.4 * math.sin(frame * 0.3 + x)
+        c = tuple(int(v * (0.35 + 0.65 * b * tw)) for v in STAR)
+        d.point((x, y), fill=c)
+    ex, ey, er = EARTH
+    d.ellipse([ex - er, ey - er, ex + er, ey + er], fill=(40, 100, 190))
+    k = er / 88
+    for bx, by, br in ((-30, -20, 34), (25, 30, 26), (10, -50, 18)):
+        bx, by, br = bx * k, by * k, br * k
+        d.ellipse([ex + bx - br, ey + by - br, ex + bx + br, ey + by + br], fill=(60, 140, 80))
+    d.arc([ex - er, ey - er, ex + er, ey + er], 0, 360, fill=(150, 200, 255), width=2)
+    mx, my, mr = MOON
+    d.ellipse([mx - mr, my - mr, mx + mr, my + mr], fill=(170, 170, 165))
+    for cx, cy, cr in ((-20, 10, 10), (15, -18, 7), (22, 20, 12), (-8, -30, 5)):
+        d.ellipse([mx + cx - cr, my + cy - cr, mx + cx + cr, my + cy + cr], fill=(140, 140, 136))
+    # faint trajectory guide
+    for path in ((p_outbound, p_return) if mr < 100 else ()):
+        pts = [path(i / 60) for i in range(61)]
+        for a, b in zip(pts[::2], pts[1::2]):
+            d.line([a, b], fill=(45, 55, 90), width=1)
+    d.text((ex, ey + er + 14), 'Earth', fill=GREY, font=F(13), anchor='mm')
+    d.text((mx, my + mr + 14), 'Moon', fill=GREY, font=F(13), anchor='mm')
+    d.text((W - 10, 10), 'NOT TO SCALE', fill=DIM, font=F(11, True), anchor='ra')
+    d.text((10, 10), 'Apollo 11: what the computers were doing', fill=WHITE, font=F(15, True))
+    if mr > 100:
+        d.text((10, 30), 'close-up at the Moon', fill=GOLD, font=F(12))
+    return im, d
+
+
+def wrap_text(d, text, font, width):
+    words, lines, cur = text.split(), [], ''
+    for w_ in words:
+        t = (cur + ' ' + w_).strip()
+        if d.textlength(t, font=font) <= width:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w_
+    lines.append(cur)
+    return lines
+
+
+def panel(d, i, ph, u, frame):
+    y0 = SKY_H
+    d.rectangle([0, y0, W, H], fill=PANEL)
+    d.line([(0, y0), (W, y0)], fill=PANEL_EDGE, width=2)
+    # timeline
+    tx0, tx1, ty = 30, W - 30, y0 + 22
+    d.line([(tx0, ty), (tx1, ty)], fill=DIM, width=3)
+    total = SPLASH.total_seconds()
+    for j, p in enumerate(PH):
+        x = tx0 + (tx1 - tx0) * p['t'].total_seconds() / total
+        col = WHITE if j == i else (DIM if j > i else GREY)
+        d.ellipse([x - 4, ty - 4, x + 4, ty + 4], fill=col)
+    nxt = PH[i + 1]['t'] if i + 1 < len(PH) else SPLASH
+    tnow = ph['t'] + (nxt - ph['t']) * u
+    xn = tx0 + (tx1 - tx0) * tnow.total_seconds() / total
+    d.polygon([(xn - 6, ty - 12), (xn + 6, ty - 12), (xn, ty - 5)], fill=GOLD)
+    d.text((tx0, ty + 9), 'launch', fill=DIM, font=F(10))
+    d.text((tx1, ty + 9), 'splashdown, day 8', fill=DIM, font=F(10), anchor='ra')
+    # title + clock (clock shows the phase's own start time)
+    d.text((30, y0 + 46), ph['title'], fill=WHITE, font=F(20, True))
+    big, small = ph['clock'] or (f"MET {fmt_met(ph['t'])}", edt(ph['t']) + ' EDT')
+    d.text((W - 30, y0 + 46), big, fill=GOLD, font=MONO(16), anchor='ra')
+    d.text((W - 30, y0 + 68), small, fill=GREY, font=F(12), anchor='ra')
+    # computers
+    for k, (label, key, col) in enumerate((('Command module computer (Comanche 055)', 'cm', CMCOL),
+                                           ('Lunar module computer (Luminary 099)', 'lm', LMCOL))):
+        y = y0 + 96 + k * 50
+        d.rectangle([30, y + 2, 40, y + 12], fill=col)
+        d.text((48, y), label, fill=col, font=F(12, True))
+        for m, line in enumerate(wrap_text(d, ph[key], MONO(13), W - 110)[:2]):
+            d.text((48, y + 17 + m * 16), line, fill=WHITE if ph[key] not in ('off', '—') else DIM, font=MONO(13))
+    if ph['alarm'] and ph['alarm'][0] <= u <= ph['alarm'][1] and (frame // 3) % 2 == 0:
+        d.rounded_rectangle([600, y0 + 140, W - 30, y0 + 170], radius=6, fill=ALARM)
+        d.text((600 + (W - 30 - 600) / 2, y0 + 155), 'PROGRAM ALARM 1202 / 1201  ·  "GO"', fill=WHITE, font=F(13, True), anchor='mm')
+
+
+frames, durations, frame = [], [], 0
+for i, ph in enumerate(PH):
+    n = ph['n']
+    for f in range(n):
+        u = f / (n - 1)
+        set_scene(ph['scene'])
+        im, d = background(frame)
+        ph['draw'](d, u)
+        panel(d, i, ph, u, frame)
+        frames.append(im)
+        durations.append(1400 if f == 0 else 90)    # pause on each new title
+        frame += 1
+durations[-1] = 3000
+
+pal = [f.convert('P', palette=Image.Palette.ADAPTIVE, colors=64) for f in frames]
+gif = out_dir / '06-mission.gif'
+pal[0].save(gif, save_all=True, append_images=pal[1:], duration=durations, loop=0, optimize=True, disposal=1)
+print(gif.relative_to(root), f'{gif.stat().st_size / 1024:.0f} KB', len(frames), 'frames')
+
+if shutil.which('ffmpeg'):
+    tmp = out_dir / '_frames'
+    tmp.mkdir(exist_ok=True)
+    k = 0
+    for im, ms in zip(frames, durations):
+        for _ in range(max(1, round(ms / 90))):
+            im.save(tmp / f'{k:05d}.png')
+            k += 1
+    mp4 = out_dir / '06-mission.mp4'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(round(1000 / 90)), '-i', str(tmp / '%05d.png'),
+                    '-pix_fmt', 'yuv420p', '-vcodec', 'libx264', '-crf', '23', str(mp4)], check=True)
+    shutil.rmtree(tmp)
+    print(mp4.relative_to(root), f'{mp4.stat().st_size / 1024:.0f} KB')
