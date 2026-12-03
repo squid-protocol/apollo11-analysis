@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Computer Inside the Computer: the Apollo 11 interpreter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* VOICE everyday explainer: two languages in one program, and the word-level machinery that runs the second
+   IDEA a printed listing with a coloured margin (native / interpretive / data) and a DSKY-style decoder card
+   COLOUR categorical slots 1-3 in fixed order: native blue, interpretive orange, data aqua; letters N/I/D beside them
+   TYPE IBM Plex Sans + IBM Plex Mono, as the twin, lineage and memory viewers */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#111412);--ink:light-dark(#141814,#e4ebe4);--mute:light-dark(#5b665c,#9aa79b);--panel:#2b2f2d;--el:#8dffa8;--elmute:#b7c9bb;--paper:light-dark(#fdfefb,#131a15);--line:light-dark(#cfd8cc,#2b352d);--amber:#ffb020;
+--nat:light-dark(#257de0,#338ced);--int:light-dark(#f47230,#e76624);--dat:light-dark(#00b894,#00a888);
+--natbg:light-dark(#eaf3fd,#14243a);--intbg:light-dark(#fdf0e9,#36210f);--datbg:light-dark(#e6f8f4,#0f2e27);--sel:light-dark(#b25d00,#ffb020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+header{background:var(--panel);color:var(--elmute);padding:20px max(4vw,16px) 16px}
+h1{font-size:clamp(26px,3.2vw,40px);line-height:1.08;margin:0;color:#fff;letter-spacing:-.02em}
+.lede{margin:8px 0 0;max-width:84ch}
+main{padding:16px max(4vw,16px) 32px;max-width:1500px;display:grid;gap:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.bar label{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+select,input,button{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:13px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);align-items:center}
+.legend b{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;align-items:start}
+@media (max-width:1100px){.top{grid-template-columns:1fr}}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px}
+.filebar{display:flex;height:14px;border-radius:4px;overflow:hidden;gap:2px;margin:4px 0 2px}
+.filebar span{display:block;height:100%}
+.sum{font-size:13px;color:var(--mute)}
+.lst{font:12.5px/1.45 "IBM Plex Mono",monospace;max-height:76vh;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.lst div{display:grid;grid-template-columns:3.6em 1.4em 6.2em minmax(0,1fr);white-space:pre;border-left:4px solid transparent;cursor:default}
+.lst div>span:nth-child(1){color:var(--mute);text-align:right;padding-right:6px}
+.lst div>span:nth-child(2){color:var(--mute);font-weight:600}
+.lst div>span:nth-child(3){color:var(--mute)}
+.lst .k1{background:var(--natbg);border-left-color:var(--nat)}
+.lst .k2{background:var(--intbg);border-left-color:var(--int);cursor:pointer}
+.lst .k3{background:var(--datbg);border-left-color:var(--dat)}
+.lst .cur{outline:2px solid var(--sel);outline-offset:-2px}
+.lst .com{color:var(--mute)}
+.dsky{background:var(--panel);color:var(--elmute);border-radius:10px;padding:14px;position:sticky;top:10px}
+.dsky h2{margin:0;color:#fff;font:600 20px "IBM Plex Mono",monospace}
+.dsky p{margin:8px 0}
+.bits{font:600 14px/1.6 "IBM Plex Mono",monospace;color:var(--el);overflow-x:auto;white-space:pre}
+.bits .a{color:#ffb38a}.bits .b{color:#9fd0ff}
+.dsky table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+.dsky td{padding:3px 6px;border-top:1px solid #4a514d;vertical-align:top}
+.dsky a{color:var(--el);cursor:pointer;text-decoration:underline}
+.dsky .m{color:#aebbb0;font-size:13px}
+.note{font-size:14px;color:var(--mute);max-width:92ch}
+</style>
+</head>
+<body>
+<header>
+<h1>A computer inside the computer: the Apollo 11 interpreter</h1>
+<p class="lede">Apollo 11's programs are written in two languages. Native code (blue, <b>N</b>) is the computer's own instructions. Interpretive code (orange, <b>I</b>) is a compact language for vector and matrix maths that a program inside the computer, the interpreter, reads and carries out one operation at a time. Pick an orange line to take its word apart and see the native routine that runs it.</p>
+</header>
+<main>
+<div class="bar">
+  <label>Computer<select id="prog"></select></label>
+  <label>Source file<select id="file"></select></label>
+  <label>Jump to label<input id="q" list="labels" placeholder="e.g. DELTIME, VXV" size="16"><datalist id="labels"></datalist></label>
+  <div class="chips" id="presets" aria-label="Examples"></div>
+</div>
+<div class="legend"><span><b style="background:var(--nat)"></b>N native instruction</span><span><b style="background:var(--int)"></b>I interpretive (opcodes and their operand words)</span><span><b style="background:var(--dat)"></b>D data and constants</span><span>Words: the assembled octal contents of each line</span></div>
+<div class="box"><div id="fsum" class="sum"></div><div class="filebar" id="fbar" aria-hidden="true"></div></div>
+<div class="top">
+  <div class="lst" id="lst" role="list" aria-label="Source listing"></div>
+  <aside class="dsky" id="card" aria-live="polite"></aside>
+</div>
+<p class="note"><b>How this is made.</b> Each line's words come from Virtual AGC's assembled listings of Luminary 099 and Comanche 055, matched to the source by text. A line is native or data by its operator; interpretive lines are interpreter opcodes and the operand words that follow them. Every interpretive opcode word was decoded and checked against the names on its line: 4,167 of 4,167 match in the lunar module program and 5,004 of 5,004 in the command module program. Opcode numbers: the Block II table in Virtual AGC's yaYUL assembler. "Runs it" links go to the label of the same name in <code>INTERPRETER.agc</code> where one exists.</p>
+</main>
+<script src="data.js"></script>
+<script>
+const D = window.INT, $ = s => document.querySelector(s);
+const LABEL = {Luminary099: 'Lunar module (Luminary 099)', Comanche055: 'Command module (Comanche 055)'};
+const PRESETS = [['CONIC_SUBROUTINES', 'DELTIME', 'two languages in one routine'], ['CONIC_SUBROUTINES', 'KEPLOOP', 'the Kepler loop'], ['INTERPRETER', 'VXV', 'how a cross product runs'], ['INTERPRETER', 'DANZIG', 'the dispatcher'], ['THE_LUNAR_LANDING', 'P63LM', 'landing']];
+const NAME = Object.fromEntries(Object.entries(D.ops).map(([n, [c]]) => [n, c]));
+const BYCODE = {};
+for (const [n, [c, k]] of Object.entries(D.ops)) if (!(c in BYCODE) || n.length < BYCODE[c].length) BYCODE[c] = n;
+const STORES = {STORE: 1, STODL: 1, STOVL: 1, STCALL: 1};
+let P, F, curLine = 0;
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
+const oct = (v, n) => v.toString(8).padStart(n, '0');
+function setProg(id) {
+  P = D.programs.find(p => p.id === id) || D.programs[0];
+  $('#prog').value = P.id;
+  $('#file').innerHTML = P.files.map(f => { const c = P.per_file[f.name] || [0, 0, 0], t = c[0] + c[1]; return `<option value="${esc(f.name)}">${esc(f.name)} (${t ? Math.round(100 * c[1] / t) : 0}% interpretive)</option>`; }).join('');
+}
+function setFile(name) {
+  F = P.files.find(f => f.name === name) || P.files[0];
+  $('#file').value = F.name;
+  const c = P.per_file[F.name] || [0, 0, 0], tot = c[0] + c[1] + c[2] || 1;
+  $('#fsum').innerHTML = `<b>${esc(F.name)}</b>: ${c[0].toLocaleString()} native words, ${c[1].toLocaleString()} interpretive, ${c[2].toLocaleString()} data`;
+  $('#fbar').innerHTML = [[c[0], 'nat'], [c[1], 'int'], [c[2], 'dat']].filter(x => x[0]).map(([v, k]) => `<span style="flex:${v};background:var(--${k})" title="${v} words"></span>`).join('');
+  const labels = [];
+  let h = '';
+  F.rows.forEach((r, i) => {
+    const [text, k, words] = r, code = text.split('#')[0], com = text.slice(code.length);
+    const m = /^([^\s#]\S*)/.exec(text); if (m) labels.push(m[1]);
+    h += `<div class="${k ? 'k' + k : ''}" data-i="${i}" id="L${i + 1}"><span>${i + 1}</span><span>${['', 'N', 'I', 'D', '?'][k]}</span><span>${words}</span><span>${esc(code)}<span class="com">${esc(com)}</span></span></div>`;
+  });
+  $('#lst').innerHTML = h;
+  $('#labels').innerHTML = labels.map(l => `<option value="${esc(l)}">`).join('');
+}
+function opsOn(text) {
+  let t = text.split('#')[0].trim().split(/\s+/);
+  if (!/^\s/.test(text)) t = t.slice(1);
+  return t.slice(0, 2).filter(x => x in NAME || x in STORES);
+}
+function decode(i) {
+  const r = F.rows[i];
+  document.querySelectorAll('.lst .cur').forEach(e => e.classList.remove('cur'));
+  document.getElementById('L' + (i + 1))?.classList.add('cur');
+  curLine = i + 1;
+  const names = opsOn(r[0]), w = r[2] ? parseInt(r[2].split(' ')[0], 8) : null;
+  let h = `<h2>${esc(F.name)}, line ${i + 1}</h2>`;
+  if (r[1] !== 2) {
+    h += `<p>${['This line assembles to no word (a comment, label definition or directive).', 'A native instruction: the computer runs it directly, one instruction per word.', '', 'Data: a constant or an address constant.', 'Not classified.'][r[1]]}</p>`;
+    if (r[1] === 1) h += `<p class="m">Interpretive code starts after <code>TC INTPRET</code> and returns to native code after the <code>EXIT</code> opcode.</p>`;
+  } else if (!names.length) {
+    h += `<p>An <b>operand word</b>: the address an interpretive opcode above it works on. Octal <b>${oct(w, 5)}</b>.</p><p class="m">Interpretive opcodes take 0, 1 or 2 operands, each a whole word after the opcode word.</p>`;
+  } else if (names[0] in STORES) {
+    h += `<p><b>${esc(names[0])}</b> is a store: one word holding the store code and the address to store to. Octal <b>${oct(w, 5)}</b>.</p>`;
+  } else {
+    const c = w ^ 0o77777, lo = c & 0o177, hi = (c >> 7) & 0o177;
+    const bin = oct(w, 5), cb = c.toString(2).padStart(15, '0');
+    h += `<p>One 15-bit word holds <b>two</b> interpretive opcodes. The assembler stored it complemented.</p>
+<div class="bits">word        ${bin} (octal)
+complement  ${oct(c, 5)}
+bits        <span class="b">${cb.slice(1, 8)}</span> <span class="a">${cb.slice(8)}</span>
+            <span class="b">second</span>  <span class="a">first</span></div>
+<table>${[[lo, 'first', 'a'], [hi, 'second', 'b']].map(([v, which, cl]) => {
+      const op = v ? BYCODE[v - 1] : null, src = names[which === 'first' ? 0 : 1];
+      const runs = op && P.files.find(f => f.name === 'INTERPRETER')?.rows.findIndex(x => new RegExp('^' + op.replace(/[*]/g, '\\*') + '\\s').test(x[0]));
+      return `<tr><td class="${cl}" style="color:${cl === 'a' ? '#ffb38a' : '#9fd0ff'}">${which}</td><td>${oct(v, 3)} − 1 = ${v ? oct(v - 1, 3) : '—'}</td><td><b>${v ? esc(op || '?') : '(empty)'}</b>${src && op && src !== op ? ` <span class="m">(written ${esc(src)})</span>` : ''}${v ? ` <span class="m">${D.ops[op] ? D.ops[op][1] + ' operand' + (D.ops[op][1] === 1 ? '' : 's') : ''}</span>` : ''}</td><td>${runs >= 0 ? `<a data-run="${runs + 1}">runs it</a>` : ''}</td></tr>`;
+    }).join('')}</table>
+<p class="m">Each opcode is 7 bits, stored plus one so that zero can mean "no opcode". The interpreter's dispatcher (DANZIG) unpacks the word, then jumps to the native routine for each opcode in turn.</p>`;
+  }
+  $('#card').innerHTML = h;
+  const tag = `${P.id}/${F.name}/${i + 1}`;
+  if (location.hash.slice(1) !== tag) history.replaceState(null, '', '#' + tag);
+}
+function goLabel(label) {
+  const i = F.rows.findIndex(r => new RegExp('^' + label.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') + '\\s').test(r[0]));
+  if (i < 0) return false;
+  const el = document.getElementById('L' + (i + 1));
+  $('#lst').scrollTop = el.offsetTop - $('#lst').offsetTop - 40;
+  const j = F.rows.findIndex((r, k) => k >= i && r[1] === 2 && opsOn(r[0]).length);
+  decode(F.rows[i][1] === 2 || j < 0 || j > i + 3 ? i : j);
+  return true;
+}
+function goLine(n) {
+  const el = document.getElementById('L' + n); if (!el) return;
+  $('#lst').scrollTop = el.offsetTop - $('#lst').offsetTop - 40;
+  decode(n - 1);
+}
+function go() {
+  const [p, f, n] = location.hash.slice(1).split('/').map(decodeURIComponent);
+  setProg(p || 'Luminary099');
+  setFile(f || PRESETS[0][0]);
+  if (n && /^\d+$/.test(n)) goLine(+n); else goLabel(n || PRESETS[0][1]);
+}
+$('#prog').innerHTML = D.programs.map(p => `<option value="${p.id}">${LABEL[p.id]}</option>`).join('');
+$('#presets').innerHTML = PRESETS.map(([f, l, t]) => `<button class="chip" data-f="${f}" data-l="${l}" title="${t}">${l}</button>`).join('');
+$('#prog').onchange = e => { setProg(e.target.value); setFile(F ? F.name : PRESETS[0][0]); goLabel(PRESETS[0][1]) || goLine(1); };
+$('#file').onchange = e => { setFile(e.target.value); goLine(1); };
+$('#q').onchange = e => goLabel(e.target.value.trim().toUpperCase());
+$('#presets').onclick = e => { const b = e.target.closest('button'); if (b) { setFile(b.dataset.f); goLabel(b.dataset.l); } };
+$('#lst').onclick = e => { const d = e.target.closest('div[data-i]'); if (d) decode(+d.dataset.i); };
+$('#card').onclick = e => { const a = e.target.closest('a[data-run]'); if (a) { setFile('INTERPRETER'); goLine(+a.dataset.run); } };
+window.addEventListener('hashchange', go);
+go();
+</script>
+</body>
+</html>

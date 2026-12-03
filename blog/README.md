@@ -12,6 +12,7 @@ Article shells: prose, facts, factoids, data tables and the interactive pages, k
 | 06 | [The Fourth Astronaut](06-the-fourth-astronaut.md) | A field guide for the general reader: where Apollo 11's four computers sat, how the AGC worked (sensors, scheduler, interpreter, outputs), core rope, Pinball and the verb/noun grammar (real pairs from the code, the combinations Pinball refused), and how small 72 KB is; the mission as a cartoon with the program each computer ran | mission GIF (`tools/mission_gif.py`), verb/noun picker (`tools/verbnoun_data.py`) |
 | 07 | [Frequent Flyers](07-frequent-flyers.md) | Code recycling across Apollo: how much of Apollo 11's code flew on Apollo 8-10 and 12-17 (and Skylab), what the two spacecraft shared, code that crossed from the LM to the CM, the routines that went to the Moon 16 times, and a check against MIT's 1972 release counts | [lineage viewer](../lineage/index.html) (`tools/lineage_data.py`), Moon-trips chart (`tools/moontrips_chart.py`) |
 | 08 | [Two Thousand Words, Many Tenants](08-many-tenants.md) | How Apollo 11 shared 2,048 words of working memory: a map of every word's tenants (names checked against the assembled listing), the programmers' sharing rules (PRM/TMP, EQUALS vs =), run-time lending vs planned overlays, and the people in the margin comments | [memory map](../memory/index.html) (`tools/erasable_map.py`), tenants chart (`tools/memory_chart.py`) |
+| 09 | [A Computer Inside the Computer](09-computer-inside.md) | The interpreter: why a third of Apollo 11's code is written for an imaginary vector machine, how two opcodes fit in one word (decoded and checked on all 9,171 interpretive words), what it cost in time, a bracketed estimate of the memory it saved, and where each language lives | [interpreter viewer](../interpreter/index.html) (`tools/interpreter_census.py`), languages chart (`tools/interpreter_chart.py`) |
 
 ## Rules for these drafts
 
@@ -31,6 +32,8 @@ python3 -I tools/lineage_data.py <dir with scan_*/src_* of 15 programs> .   # li
 python3 -I tools/moontrips_chart.py .   # blog/img/07-moontrips.svg
 python3 -I tools/erasable_map.py ../sym-later memory <listing dir>   # memory/data.js, memory/summary.json (blog 08)
 python3 -I tools/memory_chart.py .      # blog/img/08-tenants.svg
+python3 -I tools/interpreter_census.py ../sym-later <listing dir> <opcode table> interpreter   # interpreter/data.js, summary.json (blog 09)
+python3 -I tools/interpreter_chart.py .   # blog/img/09-languages.svg
 python3 -I tools/alarm_ladder.py .      # the counts in "When to Give Up" (add --sites for every alarm call)
 ```
 
