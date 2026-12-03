@@ -17,7 +17,7 @@ Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos
 
 ## Written by people
 
-In the header of the code that lights the lunar module's engine, under the slogan in its title, "BURN, BABY, BURN", is a Latin warning to anyone tempted to touch it: "NOLI SE TANGERE". A few files away, in the code that lands the spacecraft, a programmer marked a call "TEMPORARY, I HOPE HOPE HOPE". It flew to the Moon.
+The program's table of contents lists the code that lights the lunar module's engine as "BURN, BABY, BURN". Its header carries the motto of the Order of the Garter, "HONI SOIT QUI MAL Y PENSE", the authors' names ("(NOTA BENE) IS MAINTAINED BY ADLER AND EYLES"), and a Latin warning to anyone tempted to touch it: "NOLI SE TANGERE". A few files away, in the code that lands the spacecraft, a programmer marked a call "TEMPORARY, I HOPE HOPE HOPE". It flew to the Moon.
 
 The Apollo flight programs were tested in simulation before every flight and then woven by hand into rope memory that could not be changed after launch. And they are full of people. They are not in a credits file. They are in the comments and the names, in the margins of the code that had to work.
 
@@ -59,12 +59,12 @@ The machine is often described as cold arithmetic in a box. Open the listing and
 - [ ] Pick the deep-linked eggs (EDITOR note above) and link them.
 - [ ] ELVIRA and ZERLINA: the Don Giovanni reading is ours ("probably"). Look for an MIT recollection that names the source before saying more.
 - [ ] WHIMPER and Eliot: same; keep "as in", not "named after", unless a source says so.
-- [ ] Line numbers: post 08 cites erasable-assignment lines about 14-17 higher than the viewer's transcription (e.g. "THESE PROBABLY CAN SHARE" at 1071 vs 1057). Settle which transcription the series cites and make them agree.
+- [x] Source settled (owner, 2026-12-03): Virtual AGC b2608ca. The viewer was rebuilt from it and every egg re-verified; post 08's line numbers already match.
 - [ ] Decide which "both programs" examples to name; the viewer's "also in" line lists every one.
 
 ## Sources
 
-- Apollo 11 flight programs Luminary 099 and Comanche 055, Virtual AGC transcription (chrislgarry/Apollo-11 mirror), as shown in the viewer with file and line.
+- Apollo 11 flight programs Luminary 099 and Comanche 055, Virtual AGC transcription ([virtualagc/virtualagc](https://github.com/virtualagc/virtualagc), commit b2608ca, the series source), as shown in the viewer with file and line.
 - William Shakespeare, *Henry VI, Part 2*, Act 4, Scene 7 (Cade to Lord Say). The program's own attribution says Act 2, Scene 4; Virtual AGC's transcriber notes the correction in the file.
 - T. S. Eliot, "The Hollow Men" (1925): "This is the way the world ends / Not with a bang but a whimper."
 - W. A. Mozart and L. Da Ponte, *Don Giovanni* (1787): Donna Elvira and Zerlina.
