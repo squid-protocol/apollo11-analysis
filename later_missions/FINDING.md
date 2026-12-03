@@ -29,7 +29,16 @@
 
 In a reconstruction, the instructions reproduce the flown binary, because the checksums match. So the code measures (code lines, code text, body shape) are fair. But labels, comments and layout were copied from the program it was rebuilt from, so names, comments and placement are inherited by construction.
 
-The clean tests are the original listings: Luminary 116, 131 and 210, and Artemis 072. The 99% for Apollo 12 and 13 CM says the binaries barely changed. It cannot say whether the original authors kept the Apollo 11 names.
+The clean tests are the original listings: Luminary 116, 131 and 210, and Artemis 072.
+
+**Even the original listings were typed by editing a predecessor.** The file headers say:
+- **Luminary 116** was "Created from Luminary 99" (88 of 90 files).
+- **Luminary 210** was created from Luminary 131 (87 of 91 files).
+- **Artemis 072** was "Adapted from corresponding Comanche 055 file" (79 of 85 files).
+
+Each file was then corrected against the scanned listing, and the comments were proofed by side-by-side diff against the scans ("Comment-text proofed using ProoferComments ... side-by-side diff of Luminary 69/99/116/131/210").
+
+So a difference that the transcribers missed would survive as Apollo 11 text and push the numbers here up. We did not check how Virtual AGC verified the code itself. Treat the survival figures as upper bounds of what the printouts show, most of all for comments and names. The 99% for Apollo 12 and 13 CM says the binaries barely changed. It cannot say whether the original authors kept the Apollo 11 names.
 
 ## Two ways of counting
 
