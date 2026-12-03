@@ -13,6 +13,7 @@ The Apollo 11 source is the Virtual AGC transcription of Comanche055 and Luminar
 - `file_pairs.json` : same-name file pairs plus the 11 renamed counterparts, with name and code overlap.
 - `link_length_vs_random.json`, `sfs_*.json` : link-length test and sfs name-blind matches.
 - `lineage/` : the lineage viewer (the twin viewer opened up to 15 programs, Apollo 8 to Skylab: any routine on the left, its closest match in any program on the right, aligned listings, and a flight strip of where it flew) and `flights.csv`, Moon trips per Apollo 11 routine; built by `tools/lineage_data.py` for blog 07.
+- `memory/` : the Apollo 11 memory map: every read/write word of Luminary 099 and Comanche 055, the names on it (addresses checked against Virtual AGC's assembled listing), the code that uses each, and how many jobs took turns in it; built by `tools/erasable_map.py` for blog 08.
 - `shared_code/` : how much code the command module and lunar module shared (about half, mission by mission), and the rendezvous code the CM took over from the LM.
 - `rankin_check/` : our counts checked against MIT's own 1972 per-release change counts (Rankin's thesis); they agree.
 - `earlier_missions/` : how much of Apollo 11's code was already written by Apollo 8, 9 and 10 (the backward half of `later_missions/`), with a chart of Apollo 11's code from Apollo 8 to Skylab.

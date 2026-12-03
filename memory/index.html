@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Thousand Words, Many Tenants: the Apollo 11 memory map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* VOICE everyday explainer: who lives in each of the computer's 2,048 read/write cells
+   IDEA a building directory: eight floors (banks) of 256 rooms; darker room = more tenants taking turns
+   COLOUR one-hue blue ramp for tenant count (sequential), grey for named-but-unused, DSKY panel for the detail card
+   TYPE IBM Plex Sans + IBM Plex Mono, as the twin and lineage viewers */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#111412);--ink:light-dark(#141814,#e4ebe4);--mute:light-dark(#5b665c,#9aa79b);--panel:#2b2f2d;--panel2:#363b38;--el:#8dffa8;--elmute:#b7c9bb;--paper:light-dark(#fdfefb,#131a15);--line:light-dark(#cfd8cc,#2b352d);--amber:#ffb020;
+--t0:light-dark(#e3e7e1,#2a302b);--t1:light-dark(#b6d5f8,#0f4a96);--t2:light-dark(#6aabf1,#1b64be);--t3:light-dark(#257de0,#338ced);--t4:light-dark(#1b64be,#84b9f3);--t5:light-dark(#0e3d7e,#cce3fd);--sel:light-dark(#b25d00,#ffb020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+header{background:var(--panel);color:var(--elmute);padding:20px max(4vw,16px) 16px}
+h1{font-size:clamp(26px,3.2vw,40px);line-height:1.08;margin:0;color:#fff;letter-spacing:-.02em}
+.lede{margin:8px 0 0;max-width:82ch}
+main{padding:16px max(4vw,16px) 32px;max-width:1440px;display:grid;gap:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.bar label{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+select,input,button{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+button{cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:13px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:99px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:16px;align-items:start}
+@media (max-width:1100px){.top{grid-template-columns:1fr}}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
+.banks{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px 18px}
+.bank h3{margin:0 0 4px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.bank h3 small{color:var(--mute);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(32,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.grid i{display:block;aspect-ratio:1;background:var(--paper);cursor:pointer}
+.grid i.n{background:var(--t0)}
+.grid i.u1{background:var(--t1)}.grid i.u2{background:var(--t2)}.grid i.u3{background:var(--t3)}.grid i.u4{background:var(--t4)}.grid i.u5{background:var(--t5)}
+.grid i.hl{outline:2px solid var(--sel);outline-offset:-1px}
+.grid i.cur{outline:3px solid var(--sel);outline-offset:0;position:relative;z-index:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);align-items:center}
+.legend b{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
+.dsky{background:var(--panel);color:var(--elmute);border-radius:10px;padding:14px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+.dsky h2{margin:0;color:#fff;font:600 22px "IBM Plex Mono",monospace}
+.dsky .reg{font:600 15px "IBM Plex Mono",monospace;color:var(--el)}
+.ten{border-top:1px solid #4a514d;margin-top:10px;padding-top:8px}
+.ten h4{margin:0 0 4px;font-size:14px;color:#fff}
+.nm{font:13px/1.45 "IBM Plex Mono",monospace}
+.nm .tag{display:inline-block;font-size:11px;padding:0 5px;border-radius:4px;background:#46504a;color:#fff;margin-left:4px}
+.nm .tag.PRM{background:#7a4b00}
+.nm .com{color:#d7e2d9}
+.files{font-size:13px;color:var(--elmute);margin-top:2px}
+.files code{color:#fff}
+.mute{color:var(--mute)}
+.dsky .mute{color:#aebbb0}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+details summary{cursor:pointer;font-weight:600}
+.note{font-size:14px;color:var(--mute);max-width:90ch}
+</style>
+</head>
+<body>
+<header>
+<h1>Two thousand words, many tenants: the Apollo 11 memory map</h1>
+<p class="lede">The Apollo Guidance Computer had 2,048 words of read/write ("erasable") memory, in eight banks of 256. Every square below is one word. The darker the square, the more separate jobs took turns living in it. Pick a square to see its tenants, the line in the source that put each one there, and the code that uses it.</p>
+</header>
+<main>
+<div class="bar">
+  <label>Computer<select id="prog"></select></label>
+  <label>Find a variable<input id="q" list="names" placeholder="e.g. TLAND, MPAC, W" size="18"><datalist id="names"></datalist></label>
+  <div class="chips" id="presets" aria-label="Examples"></div>
+</div>
+<div class="legend" id="legend" aria-label="Legend"></div>
+<div class="top">
+  <div class="box"><div class="banks" id="banks"></div></div>
+  <aside class="dsky" id="card" aria-live="polite"></aside>
+</div>
+<details class="box"><summary>Table view: tenants by bank</summary><div id="table"></div></details>
+<p class="note"><b>How this is counted.</b> Addresses come from our own reading of <code>ERASABLE_ASSIGNMENTS.agc</code>, checked against Virtual AGC's assembled listing (no mismatches). A <em>tenant</em> is a group of names on the word that code uses together: two names are one tenant if any source file uses both, or if the programmers declared them the same data with <code>=</code>. That is an estimate: two names for the same data used in different files count as two tenants, and two different variables used in one file count as one. Areas the computer hands out while it runs (core sets, VAC areas, the push-down list) are reached by index rather than by name, so they show a single tenant here; post 03 shows them at work. Source: Virtual AGC transcriptions of Luminary 099 and Comanche 055.</p>
+</main>
+<script src="data.js"></script>
+<script>
+const M = window.MEM, $ = s => document.querySelector(s);
+const PRESETS = {Luminary099: ['TLAND', 'W', 'MPAC', 'LATVMETR', 'NORMEX'], Comanche055: ['W', 'STARSAV1', 'MPAC', 'THETAD', 'EDOT']};
+const LABEL = {Luminary099: 'Lunar module (Luminary 099)', Comanche055: 'Command module (Comanche 055)'};
+let P, idx, cur = -1;
+const addr = c => { const b = c >> 8; return b >= 3 ? `E${b},${(0o1400 + (c & 255)).toString(8)}` : c.toString(8).padStart(4, '0'); };
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
+function parseAddr(s) {
+  let m = s.match(/^E([0-7]),([0-7]{4})$/i); if (m) return +m[1] * 256 + parseInt(m[2], 8) - 0o1400;
+  m = s.match(/^[0-7]{1,4}$/); return m ? parseInt(s, 8) : -1;
+}
+function setProg(id) {
+  P = M.programs.find(p => p.id === id) || M.programs[0];
+  $('#prog').value = P.id;
+  idx = new Map(P.names.map((n, i) => [n[0], i]));
+  $('#names').innerHTML = P.names.map(n => `<option value="${esc(n[0])}">`).join('');
+  $('#presets').innerHTML = PRESETS[P.id].map(n => `<button class="chip" data-n="${n}">${n}</button>`).join('');
+  drawBanks(); drawTable(); legend();
+}
+function legend() {
+  $('#legend').innerHTML = [['t1', '1 tenant'], ['t2', '2'], ['t3', '3'], ['t4', '4'], ['t5', '5'], ['t0', 'named, no code uses it by name'], ['', 'unassigned']]
+    .map(([v, t]) => `<span><b style="background:${v ? `var(--${v})` : 'var(--paper)'}"></b>${t}</span>`).join('');
+}
+function drawBanks() {
+  let h = '';
+  for (let b = 0; b < 8; b++) {
+    const used = P.tenants.slice(b * 256, b * 256 + 256).filter(t => t.length);
+    const multi = used.filter(t => t.length > 1).length;
+    h += `<div class="bank"><h3>E${b}${b >= 3 ? ' (switched)' : ''}<small>${used.length} used · ${multi} shared</small></h3><div class="grid" role="grid" aria-label="Bank E${b}">`;
+    for (let c = b * 256; c < b * 256 + 256; c++) {
+      const t = P.tenants[c].length, n = P.cells[c].length;
+      h += `<i data-c="${c}" class="${t ? 'u' + Math.min(t, 5) : n ? 'n' : ''}" title="${addr(c)}: ${t} tenant${t === 1 ? '' : 's'}, ${n} name${n === 1 ? '' : 's'}"></i>`;
+    }
+    h += '</div></div>';
+  }
+  $('#banks').innerHTML = h;
+}
+function drawTable() {
+  let h = '<table><thead><tr><th>Bank</th><th>words named</th><th>used by code</th><th>shared (2+ tenants)</th><th>mean tenants per used word</th></tr></thead><tbody>';
+  const row = (lab, a, z) => {
+    const T = P.tenants.slice(a, z), named = P.cells.slice(a, z).filter(x => x.length).length, used = T.filter(t => t.length);
+    const sum = used.reduce((s, t) => s + t.length, 0);
+    return `<tr><td>${lab}</td><td>${named}</td><td>${used.length}</td><td>${used.filter(t => t.length > 1).length}</td><td>${used.length ? (sum / used.length).toFixed(2) : '-'}</td></tr>`;
+  };
+  for (let b = 0; b < 8; b++) h += row(`E${b}`, b * 256, b * 256 + 256);
+  h += row('<b>All</b>', 0, 2048) + '</tbody></table>';
+  $('#table').innerHTML = h;
+}
+function show(c, name) {
+  cur = c;
+  document.querySelectorAll('.grid i.cur,.grid i.hl').forEach(e => e.classList.remove('cur', 'hl'));
+  if (name != null) {   // highlight every word the variable covers
+    const n = P.names[idx.get(name)];
+    for (let k = n[1]; k < Math.min(2048, n[1] + n[2]); k++) document.querySelector(`.grid i[data-c="${k}"]`)?.classList.add('hl');
+  }
+  document.querySelector(`.grid i[data-c="${c}"]`)?.classList.add('cur');
+  const T = P.tenants[c], all = P.cells[c];
+  let h = `<h2>${addr(c)}</h2><div class="reg">${LABEL[P.id]} · ${T.length} tenant${T.length === 1 ? '' : 's'} · ${all.length} name${all.length === 1 ? '' : 's'}</div>`;
+  const nameRow = i => {
+    const n = P.names[i], tag = P.tags[i], off = c - n[1];
+    return `<div class="nm"><b>${esc(n[0])}</b>${off ? ` +${off}` : ''}${tag ? `<span class="tag ${tag}">${tag}</span>` : ''} <span class="mute">${n[2]} word${n[2] === 1 ? '' : 's'}, line ${n[4]}: ${esc(n[0])} ${esc(P.ops[i])} ${esc(n[5])}</span>${n[6] ? `<div class="com"># ${esc(n[6])}</div>` : ''}</div>`;
+  };
+  T.forEach((g, k) => {
+    const files = new Map();
+    g.forEach(i => Object.entries(P.names[i][7]).forEach(([f, rs]) => { const s = files.get(+f) || new Set(); rs.forEach(r => s.add(r)); files.set(+f, s); }));
+    h += `<div class="ten"><h4>Tenant ${k + 1}</h4>${g.map(nameRow).join('')}<div class="files">Used in ${[...files].map(([f, rs]) => `<code>${esc(P.files[f])}</code>${rs.size ? ` (${[...rs].slice(0, 4).map(esc).join(', ')}${rs.size > 4 ? ', …' : ''})` : ''}`).join('; ')}</div></div>`;
+  });
+  const idle = all.filter(i => !T.some(g => g.includes(i)));
+  if (idle.length) h += `<div class="ten"><h4>Named here, not used by name</h4>${idle.map(nameRow).join('')}</div>`;
+  if (!all.length) h += `<p>No name in the assignments file covers this word.</p>`;
+  $('#card').innerHTML = h;
+  const tag = name != null ? `${P.id}/${name}` : `${P.id}/${addr(c)}`;
+  if (location.hash.slice(1) !== encodeURIComponent(tag).replace(/%2F/g, '/')) history.replaceState(null, '', '#' + tag.split('/').map(encodeURIComponent).join('/'));
+}
+function find(name) {
+  if (!idx.has(name)) return false;
+  show(P.names[idx.get(name)][1], name); return true;
+}
+function go() {
+  const [p, what] = location.hash.slice(1).split('/').map(decodeURIComponent);
+  setProg(M.programs.some(x => x.id === p) ? p : 'Luminary099');
+  const a = what ? parseAddr(what) : -1;
+  if (what && idx.has(what)) find(what);
+  else show(a >= 0 ? a : P.names[idx.get(PRESETS[P.id][0])][1], a >= 0 ? null : PRESETS[P.id][0]);
+}
+$('#prog').innerHTML = M.programs.map(p => `<option value="${p.id}">${LABEL[p.id]}</option>`).join('');
+$('#prog').onchange = e => { setProg(e.target.value); show(P.names[idx.get(PRESETS[P.id][0])][1], PRESETS[P.id][0]); };
+$('#q').onchange = e => { const v = e.target.value.trim().toUpperCase(); if (!find(v)) { const a = parseAddr(v); if (a >= 0) show(a); } };
+$('#presets').onclick = e => { const n = e.target.dataset.n; if (n) { $('#q').value = n; find(n); } };
+$('#banks').onclick = e => { const c = e.target.dataset.c; if (c != null) show(+c); };
+window.addEventListener('hashchange', go);
+go();
+</script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+{
+ "Luminary099": {
+  "check": {
+   "compared": 1464,
+   "mismatches": 0,
+   "examples": [],
+   "ours_not_in_listing": 82,
+   "listing_not_ours": 0,
+   "listing_not_ours_examples": []
+  },
+  "symbols": 1546,
+  "erase_defs": 452,
+  "alias_defs": 1090,
+  "cells_named": 1953,
+  "cells_used": 1740,
+  "names_per_named_cell": 2.05,
+  "names_per_cell_hist": {
+   "1": 900,
+   "2": 553,
+   "3": 224,
+   "4": 134,
+   "5": 89,
+   "6": 35,
+   "7": 11,
+   "8": 6,
+   "9": 1
+  },
+  "files_per_used_cell": 4.74,
+  "files_per_cell_hist": {
+   "1": 307,
+   "2": 205,
+   "3": 258,
+   "4": 253,
+   "5": 220,
+   "6": 152,
+   "7": 104,
+   "8": 78,
+   "9": 39,
+   "10": 124
+  },
+  "max_names_cell": 100,
+  "max_files_cell": 872,
+  "disjoint_overlays": 191,
+  "disjoint_overlay_examples": [
+   "/AFC/",
+   "21/22REG",
+   "ABDVCONV",
+   "ABTCOF",
+   "ADRSDIF2",
+   "AGSBUFF",
+   "AT",
+   "AXISCTR",
+   "AZIMUTH",
+   "BASEOTP",
+   "BASEOTV",
+   "BASETHP",
+   "BASETHV",
+   "BASETIME",
+   "BRATE",
+   "CDUIND",
+   "CG",
+   "CHAR",
+   "CODE",
+   "COMMAND",
+   "COSTHET1",
+   "COUNT",
+   "CPHI",
+   "CPSI",
+   "CTHETA",
+   "DAPTREG1",
+   "DECOUNT",
+   "DECRET",
+   "DECTEM",
+   "DELDCDU"
+  ],
+  "tenants_mean": 1.62,
+  "tenants_hist": {
+   "1": 1104,
+   "2": 288,
+   "3": 261,
+   "4": 82,
+   "5": 5
+  },
+  "multi_tenant_cells": 636,
+  "tenants_by_bank": {
+   "E0": 1.16,
+   "E1": 1.0,
+   "E2": 1.05,
+   "E3": 1.03,
+   "E4": 1.93,
+   "E5": 2.21,
+   "E6": 1.2,
+   "E7": 2.7
+  },
+  "tags": {
+   "none": 1274,
+   "PRM": 77,
+   "TMP": 152,
+   "DSP": 10,
+   "PL": 18,
+   "IN": 4,
+   "OUT": 11
+  },
+  "shares_comments": 15,
+  "by_bank": {
+   "E0": {
+    "named": 172,
+    "used": 168
+   },
+   "E1": {
+    "named": 256,
+    "used": 78
+   },
+   "E2": {
+    "named": 256,
+    "used": 250
+   },
+   "E3": {
+    "named": 256,
+    "used": 232
+   },
+   "E4": {
+    "named": 251,
+    "used": 251
+   },
+   "E5": {
+    "named": 256,
+    "used": 256
+   },
+   "E6": {
+    "named": 250,
+    "used": 249
+   },
+   "E7": {
+    "named": 256,
+    "used": 256
+   }
+  }
+ },
+ "Comanche055": {
+  "check": {
+   "compared": 1475,
+   "mismatches": 0,
+   "examples": [],
+   "ours_not_in_listing": 256,
+   "listing_not_ours": 0,
+   "listing_not_ours_examples": []
+  },
+  "symbols": 1731,
+  "erase_defs": 360,
+  "alias_defs": 1371,
+  "cells_named": 1996,
+  "cells_used": 1733,
+  "names_per_named_cell": 2.03,
+  "names_per_cell_hist": {
+   "1": 942,
+   "2": 498,
+   "3": 302,
+   "4": 132,
+   "5": 73,
+   "6": 32,
+   "7": 11,
+   "8": 4,
+   "9": 2
+  },
+  "files_per_used_cell": 4.55,
+  "files_per_cell_hist": {
+   "1": 353,
+   "2": 294,
+   "3": 236,
+   "4": 195,
+   "5": 196,
+   "6": 128,
+   "7": 96,
+   "8": 48,
+   "9": 43,
+   "10": 144
+  },
+  "max_names_cell": 100,
+  "max_files_cell": 872,
+  "disjoint_overlays": 189,
+  "disjoint_overlay_examples": [
+   "-AYO",
+   "-DELAOG",
+   "-VT/180E",
+   "21/22REG",
+   "22SUBSCL",
+   "60GENRET",
+   "ALFACOM",
+   "ALTI",
+   "AM",
+   "AOG",
+   "AOPTIME",
+   "ASPS(TM)",
+   "ATTKALMN",
+   "AVGEXIT",
+   "AXO",
+   "BASEOTP",
+   "BASEOTV",
+   "BASETHP",
+   "BASETHV",
+   "BCDU",
+   "BIASTEMP",
+   "BRATE",
+   "CADDY",
+   "CALFA",
+   "CDUIND",
+   "CDUSPOTX",
+   "CDUSPOTY",
+   "CDUSPOTZ",
+   "CDUXD",
+   "CH31TEMP"
+  ],
+  "tenants_mean": 1.68,
+  "tenants_hist": {
+   "1": 957,
+   "2": 470,
+   "3": 220,
+   "4": 69,
+   "5": 17
+  },
+  "multi_tenant_cells": 776,
+  "tenants_by_bank": {
+   "E0": 1.63,
+   "E1": 1.0,
+   "E2": 1.27,
+   "E3": 1.03,
+   "E4": 1.23,
+   "E5": 2.18,
+   "E6": 2.13,
+   "E7": 2.37
+  },
+  "tags": {
+   "none": 1173,
+   "PL": 40,
+   "TMP": 356,
+   "PRM": 99,
+   "DSP": 40,
+   "IN": 12,
+   "OUT": 11
+  },
+  "shares_comments": 10,
+  "by_bank": {
+   "E0": {
+    "named": 217,
+    "used": 209
+   },
+   "E1": {
+    "named": 256,
+    "used": 74
+   },
+   "E2": {
+    "named": 256,
+    "used": 249
+   },
+   "E3": {
+    "named": 255,
+    "used": 207
+   },
+   "E4": {
+    "named": 245,
+    "used": 244
+   },
+   "E5": {
+    "named": 256,
+    "used": 256
+   },
+   "E6": {
+    "named": 256,
+    "used": 239
+   },
+   "E7": {
+    "named": 255,
+    "used": 255
+   }
+  }
+ }
+}

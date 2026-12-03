@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Two Thousand Words, Many Tenants</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../tools/article.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Two Thousand Words, Many Tenants</h1>
+<p class="subtitle">Apollo 11’s computers had 2,048 words of working
+memory. The programmers made it go round by letting jobs take turns in
+the same words, planned on paper and written into the source. A map of
+who lived where, and what it teaches about designing for scarcity</p>
+</header>
+<!--
+Title: the post list called this "Two Kilobytes, Many Tenants"; 2,048 sixteen-bit words is 4 KB, so the title says words.
+DRAFT SHELL for gitgalaxy.io (blog article 08). Planning copy, kept in the repo.
+Owner brief (2026-12-03): build a draft for idea 1 of the post list ("Two Kilobytes, Many Tenants": sharing a tiny
+working memory; interactive = a memory map of who owns each cell).
+Every number comes from tools/erasable_map.py (memory/summary.json), run on Luminary 099 and Comanche 055 from
+Virtual AGC (commit b2608ca), with routine spans from the GitGalaxy scans in later_missions/.
+Address check: tools/erasable_map.py <sym> memory <listing dir> compares every address with Virtual AGC's assembled
+(yaYUL) listing, saved from https://www.ibiblio.org/apollo/listings/<prog>/ERASABLE_ASSIGNMENTS.agc.html: 0 mismatches.
+Generated pieces: memory/index.html + memory/data.js (tools/erasable_map.py); img/08-tenants.svg (tools/memory_chart.py).
+Conventions as in the other drafts: "EDITOR" notes are for us and come out before publishing.
+Line numbers are lines of the Virtual AGC transcription files (ERASABLE_ASSIGNMENTS.agc unless named).
+-->
+<blockquote>
+<p><strong>Draft.</strong> The numbers come from reading the
+memory-assignment file of both Apollo 11 programs, checking every
+address against Virtual AGC’s assembled listing, and finding every line
+of code that uses each name. “Tenant” is our estimate, not the
+programmers’ word; section 7 says how good it is.</p>
+</blockquote>
+<h2 id="one-word-three-jobs">One word, three jobs</h2>
+<p>In the lunar module’s computer, read/write memory word E5,1400 had
+three names.</p>
+<p>To the rendezvous navigation code it was the first word of
+<code>W</code>, a 162-word matrix that tracks how uncertain the computer
+is about where the other spacecraft is. To the landing program, P63, it
+was <code>TLAND</code>, the planned time of landing:</p>
+<pre><code>TLAND       EQUALS  W       # I(2)  NOMINAL TIME OF LANDING</code></pre>
+<p>(Luminary 099, <code>ERASABLE_ASSIGNMENTS.agc</code>, line 1359.) And
+to the ground test programs that check the inertial platform it was
+<code>AZIMUTH</code>, in a section headed “SYSTEM TEST ERASABLES. CAN
+OVERLAY W MATRIX.” (line 1595).</p>
+<p>Three jobs, one word, no conflict, because the three never needed it
+at the same time. You don’t run a rendezvous while you land, and you
+don’t run factory tests in lunar orbit. The programmers knew that and
+wrote it down. This post is about how much of Apollo 11’s working memory
+was shared this way, how they kept it safe, and why the same idea still
+matters.</p>
+<h3 id="at-a-glance">At a glance</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Lunar module (Luminary 099)</th>
+<th>Command module (Comanche 055)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Read/write words</td>
+<td>2,048</td>
+<td>2,048</td>
+</tr>
+<tr class="even">
+<td>Names given to them</td>
+<td>1,546</td>
+<td>1,731</td>
+</tr>
+<tr class="odd">
+<td>Words some code uses by name</td>
+<td>1,740</td>
+<td>1,733</td>
+</tr>
+<tr class="even">
+<td>… of which shared by 2 or more jobs (“tenants”)</td>
+<td><strong>636 (37%)</strong></td>
+<td><strong>776 (45%)</strong></td>
+</tr>
+<tr class="odd">
+<td>Average tenants per used word</td>
+<td>1.62</td>
+<td>1.68</td>
+</tr>
+<tr class="even">
+<td>Most tenants in one word</td>
+<td>5 (5 words)</td>
+<td>5 (17 words)</td>
+</tr>
+<tr class="odd">
+<td>Our addresses vs Virtual AGC’s assembled listing</td>
+<td>1,464 compared, 0 differ</td>
+<td>1,475 compared, 0 differ</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="img/08-tenants.svg"
+alt="How many jobs took turns in each word of read/write memory" />
+<figcaption aria-hidden="true">How many jobs took turns in each word of
+read/write memory</figcaption>
+</figure>
+<h2 id="a-very-small-house">1. A very small house</h2>
+<p>The Apollo Guidance Computer had two kinds of memory. Its programs
+lived in 36,864 words of <em>fixed</em> memory, wires woven through
+magnetic cores, which could not change in flight. Everything that did
+change (where the spacecraft was, how fast it was going, which program
+was running, what the astronauts had typed) lived in 2,048 words of
+<em>erasable</em> memory. A word was 15 bits plus a parity bit. In
+today’s terms that is about 4 kilobytes (2,048 sixteen-bit words) for
+all the working data of a spacecraft that navigated to the Moon and
+landed on it.</p>
+<!-- EDITOR: "36,864 words fixed, 2,048 erasable" is the standard Block II figure; cite a primary source (see Before publishing). -->
+<p>The erasable memory came in eight banks of 256 words, E0 to E7. Banks
+E0 to E2 could always be reached; E3 to E7 were “switched”: the code had
+to select the bank before touching it, a little like having to walk to
+another floor.</p>
+<p>There was nowhere near enough room to give every variable its own
+word for the whole flight. The lunar module program names 1,546 things
+in erasable memory, many of them several words long. So the programmers
+did what anyone does in a small flat: they made rooms do double
+duty.</p>
+<h2 id="the-house-rules">2. The house rules</h2>
+<p>The memory-assignment file opens with a page of conventions. Two
+lines carry the whole system. The first separates two kinds of second
+name:</p>
+<pre><code>#   EQUALS  OFTEN IMPLIES THE SHARING OF REGISTERS (DIFFERENT NAMES
+#       AND DIFFERENT DATA).
+...
+#   =   MEANS THAT MULTIPLE NAMES HAVE BEEN GIVEN TO THE SAME DATA.
+#       (THIS IS LOGICAL EQUIVALENCE, NOT SHARING)</code></pre>
+<p>(lines 57-63). So <code>TLAND EQUALS W</code> is a tenancy agreement,
+not a nickname.</p>
+<p>The second is a label on each variable saying whether it may be
+shared at all:</p>
+<pre><code>#           PRM MEANS THAT THE REGISTER IS PERMANENT,  IE. IT
+#               IS USED DURING THE ENTIRE MISSION FOR ONE
+#               PURPOSE AND CANNOT BE SHARED.
+#           TMP MEANS THAT THE REGISTER IS USED TEMPORARILY OR
+#               IS A SCRATCH REGISTER FOR THE ROUTINE TO WHICH
+#               IT IS ASSIGNED. ...                           THUS
+#               IT MAY BE SHARED WITHANY OTHER ROUTINE WHICH
+#               IS NOT ACTIVE IN PARALLEL.</code></pre>
+<p>(lines 82-92). The last line is the entire safety rule: share only
+with code that never runs at the same time. Everything else in the file
+is bookkeeping that makes the rule checkable. The lunar module file tags
+77 names PRM and 152 TMP; the command module file, 99 and 356.</p>
+<p>Under the conventions come the sections, each a small agreement with
+its terms written in the heading: “KALCMANU STORAGE. CAN OVERLAY GSAV.”
+“CONIC INTEGRATION STORAGE. -MAY NOT SHARE WITH SERVICER-” (Comanche
+055, line 2365). “R31(V83) STORAGE. -SHARES WITH INTEGRATION
+STORAGE-”.</p>
+<h2 id="who-lives-where">3. Who lives where</h2>
+<p>To draw the map we did what the assembler did: read the file, worked
+out the address of every name, and checked our answers against Virtual
+AGC’s assembled listing. Every address the listing prints agrees with
+ours, 1,464 in the lunar module and 1,475 in the command module. Then we
+found every line of code in the rest of the program that uses each
+name.</p>
+<p>A word’s <em>tenants</em> are the groups of names on it that are used
+by different code. If one source file uses two names, or the programmers
+declared them the same data with <code>=</code>, we count them as one
+tenant; names that no file uses together count as separate tenants. Word
+E5,1400 in the lunar module has three: <code>W</code> (used in
+rendezvous navigation), <code>TLAND</code> (landing and alignment),
+<code>AZIMUTH</code> (system tests).</p>
+<p>By that measure <strong>37%</strong> of the used words in the lunar
+module, and <strong>45%</strong> in the command module, were shared by
+two or more jobs. About one used word in five had three or more tenants
+(348 in the lunar module, 306 in the command module).</p>
+<h2 id="two-kinds-of-sharing">4. Two kinds of sharing</h2>
+<p>The map is not evenly shaded, and the pattern shows two different
+ideas at work.</p>
+<p><strong>Lent at run time.</strong> Bank E1 is almost white: 78 of its
+256 words are used by name, each by one tenant. That is because E1 holds
+the five VAC areas, 44-word work spaces that the Executive, the
+computer’s job scheduler, hands out to jobs while it runs, together with
+the core sets in bank E0. Nobody names a VAC area word; a job just gets
+one. This is the sharing that ran out during the Apollo 11 landing: when
+too many jobs asked at once, there was no free area left, and the
+computer raised the 1201 and 1202 alarms. Post 03 shows that at
+work.</p>
+<p><strong>Planned on paper.</strong> Banks E4, E5 and E7 are the dark
+ones: on average 1.9 to 2.7 tenants per used word in the lunar module.
+These are the overlays: whole sections laid on top of each other because
+the programmers had worked out that their owners never run at once. The
+headings say so: “******* OVERLAY NUMBER 1 IN EBANK 5 *******” (line
+1353), with overlays 0 to 3 stacked on the same 256 words of bank
+E5.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Bank</th>
+<th>Lunar module: mean tenants per used word</th>
+<th>Command module</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E0 (special registers, core sets)</td>
+<td>1.16</td>
+<td>1.63</td>
+</tr>
+<tr class="even">
+<td>E1 (VAC areas)</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr class="odd">
+<td>E2 (holds the state vectors)</td>
+<td>1.05</td>
+<td>1.27</td>
+</tr>
+<tr class="even">
+<td>E3</td>
+<td>1.03</td>
+<td>1.03</td>
+</tr>
+<tr class="odd">
+<td>E4</td>
+<td>1.93</td>
+<td>1.23</td>
+</tr>
+<tr class="even">
+<td>E5 (overlays 0-3, or 0-4)</td>
+<td>2.21</td>
+<td>2.18</td>
+</tr>
+<tr class="odd">
+<td>E6</td>
+<td>1.20</td>
+<td>2.13</td>
+</tr>
+<tr class="even">
+<td>E7</td>
+<td>2.70</td>
+<td>2.37</td>
+</tr>
+</tbody>
+</table>
+<p>The two ideas fail differently. Lending is checked by the machine: if
+nothing is free, the computer says so, loudly, with an alarm and a
+restart. Planning is checked by people: if two tenants ever did run at
+once, nothing would sound. One would quietly overwrite the other. That
+is why the planned half carries so much writing.</p>
+<!-- EDITOR: we have not found a flight anomaly caused by an overlay clash. Keep "nothing would sound" as a statement about the design, and search the anomaly reports before saying none happened (Before publishing). -->
+<h2 id="five-tenants-in-one-word">5. Five tenants in one word</h2>
+<p>The busiest words show how far the planning went. In the command
+module, word E5,1610 had five tenants, each from a different part of the
+flight:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tenant</th>
+<th>Name on this word</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rendezvous navigation matrix</td>
+<td><code>W</code> (word 137 of 162)</td>
+<td>P20-P25, measurement incorporation, orbital integration</td>
+</tr>
+<tr class="even">
+<td>Terminal-phase targeting display</td>
+<td><code>DVLOS</code>, also <code>DELTAR</code>,
+<code>TINTSOI</code></td>
+<td>P34-P35, P38-P39, the noun tables</td>
+</tr>
+<tr class="odd">
+<td>Rendezvous search</td>
+<td><code>IT</code></td>
+<td>TPI search</td>
+</tr>
+<tr class="even">
+<td>Star-sighting restart save</td>
+<td><code>STARSAV1</code>, “RESTART STAR SAVE.”</td>
+<td>P51-P53 alignment</td>
+</tr>
+<tr class="odd">
+<td>Coelliptic rendezvous</td>
+<td><code>UP1</code></td>
+<td>P32-P33</td>
+</tr>
+</tbody>
+</table>
+<p>In the lunar module, word E7,1702 was the thrust direction for an
+engine burn (<code>UT</code>, P40-P47), a position vector in the
+rendezvous radar search (<code>RLMSRCH</code>, P20-P25), part of the
+ground-tracking program (<code>P21BASER</code>, P21), a value used when
+setting up the abort guidance computer and orbit integration
+(<code>E2</code>), and a landing display flag
+(<code>TRAKLATV</code>).</p>
+<p>Read those lists the way the programmers did: could any two of these
+ever be running at the same moment? The answer had to be no, every time,
+for every word, and every new routine had to fit the plan.</p>
+<h2 id="people-in-the-margins">6. People in the margins</h2>
+<p>The assignment file is a technical document, and also a record of
+people negotiating with each other over a few words of space. The
+comments are careful, and sometimes openly unsure:</p>
+<ul>
+<li>“THESE PROBABLY CAN SHARE MID-COURSE VARIABLES.” (line 1071)</li>
+<li>“(POSSIBLY RINIT &amp; VINIT CAN OVERLAY DELVEET1 &amp; 2 ABOVE)”
+(line 1249)</li>
+<li>“CAN OVERLAY GSAV WITH CARE, USED DURING POWERED DESCENT ONLY.”
+(line 1157)</li>
+<li>“E EQUALS DAPTREG6 # TIME SHARE WITH VERROR” (line 1907)</li>
+<li>“AM … THIS WAS ONCE IN E5 OVERLAYING OGC” (line 1973): a variable
+that moved house, and a note so the next person knows.</li>
+<li>In the orbit-math code itself, far from the assignments: “DO NOT
+DISTURB THE ORDER OF THESE CDS, OVERLAYS HAVE BEEN MADE.”
+(<code>CONIC_SUBROUTINES.agc</code>, line 1078 in Luminary 099, line
+1083 in Comanche 055). A “CD” was a punched card, one line of
+source.</li>
+</ul>
+<p>Even “permanent” turned out to be negotiable. The lunar module
+section headed “P32-P35, P72-P75 STORAGE. -PERMANENT-” (line 2176) holds
+return addresses tagged PRM. Thirteen lines later, the throttle code
+moves in on top of them:</p>
+<pre><code>/AFC/       EQUALS  NORMEX      # B(2)TMP THROTTLE</code></pre>
+<p>(line 2189). Rendezvous programs and powered descent never run
+together, so “permanent” here meant permanent <em>for that phase of the
+flight</em>. The tags were a tool for reasoning, used by people who knew
+when to bend them.</p>
+<!-- EDITOR: check against a phase/program table that P32-P35 and the descent throttle never overlap in time, or soften to "the file treats them as never overlapping". -->
+<h2 id="try-it">7. Try it</h2>
+<p>Pick any word to see its tenants, the source line that put each one
+there, and the code that uses it. Switch between the two computers, or
+search for a name.</p>
+<iframe src="../memory/index.html#Comanche055/E5,1610" title="Apollo 11 memory map" width="100%" height="1150" style="border:0">
+</iframe>
+<!-- EDITOR: the iframe needs ../memory/ deployed next to the article on gitgalaxy.io. Hash links: #Program/NAME or #Program/E5,1610 (or a 4-digit octal address for banks E0-E2). -->
+<h2 id="can-we-trust-the-numbers">8. Can we trust the numbers?</h2>
+<p><strong>Addresses: yes.</strong> We worked out every address
+ourselves and compared all 1,464 (lunar module) and 1,475 (command
+module) that the assembled listing prints. None differ. The names the
+listing prints no address for (constants, end markers) are left off the
+map.</p>
+<p><strong>Tenants: an estimate, wrong in both directions.</strong></p>
+<ul>
+<li><em>Too high</em> when the same data has two names joined with
+<code>EQUALS</code> rather than <code>=</code>, used in different files.
+<code>R(CSM) EQUALS R-OTHER</code> in the lunar module is one such pair:
+both are the command module’s position, and we count two tenants.</li>
+<li><em>Too low</em> when two different variables happen to be used in
+the same file: we merge them into one tenant.</li>
+<li><em>Too low</em> in the areas lent out at run time (VAC areas, core
+sets, the push-down list), which code reaches by position rather than by
+name.</li>
+</ul>
+<p>One check: in the command module, only 1 of the 99 names tagged PRM
+(“cannot be shared”) lands on a word we count as shared. In the lunar
+module, 26 of 77 do. Reading them, they are a mix of real phase
+overlays, like the throttle above, and nickname pairs like
+<code>R(CSM)</code>. So the lunar module figure of 37% is likely a
+little high, and we would quote both programs as “roughly 40%” in a
+headline.</p>
+<!-- EDITOR: classify all 26 LM PRM cases by hand before publishing; recompute with the nickname pairs merged. -->
+<p><strong>Sources.</strong> Both programs come from Virtual AGC’s
+transcriptions of the original printouts. Luminary 099’s printout is
+stamped 14 July 1969, two days before launch.</p>
+<h2 id="what-it-teaches">9. What it teaches</h2>
+<p><strong>Scarcity forces you to know your program’s timeline.</strong>
+You can only share a word between two jobs if you know they never run
+together. The Apollo programmers could answer that for every word
+because the mission was a fixed sequence of phases (launch, coast,
+burns, landing, rendezvous), each with its own programs. The memory plan
+is that timeline, written in addresses.</p>
+<p><strong>Write down the contract next to the thing it
+protects.</strong> PRM, TMP, “MAY NOT SHARE WITH SERVICER”, “DO NOT
+DISTURB THE ORDER”: the rules that kept the overlays safe sit right
+beside the names, in the one file everyone had to edit. Nobody had to
+find a separate design document to learn who else lived in a word.</p>
+<p><strong>Let the machine check what it can, and say plainly what it
+can’t.</strong> The run-time half of the sharing was checked by the
+computer itself, with alarms. The planned half could not be, so it was
+checked by review and recorded in comments. Today’s tools fill some of
+that gap: memory arenas freed per phase, <code>union</code> types,
+linkers that lay out overlays, and type systems that track ownership.
+The question they answer is the same one in the comments: who else is
+using this, and when?</p>
+<h2 id="glossary">Glossary</h2>
+<ul>
+<li><strong>Erasable memory:</strong> the AGC’s read/write memory, 2,048
+words. Today we’d say RAM.</li>
+<li><strong>Fixed memory:</strong> the AGC’s program memory, woven core
+rope; could not change in flight.</li>
+<li><strong>Word:</strong> one memory location, 15 bits plus
+parity.</li>
+<li><strong>Bank (E0-E7):</strong> a block of 256 erasable words. E3-E7
+had to be selected before use.</li>
+<li><strong>Overlay:</strong> a section of variables placed on the same
+words as another section whose owners never run at the same time.</li>
+<li><strong>Tenant:</strong> our term: a group of names on one word that
+are used by the same code, separate from names used by other code.</li>
+<li><strong>VAC area, core set:</strong> work spaces the Executive lends
+to jobs while they run (post 03).</li>
+<li><strong>PRM / TMP:</strong> the programmers’ tags: permanent (never
+shared) or temporary (may be shared with anything not running at the
+same time).</li>
+</ul>
+<h2 id="before-publishing">Before publishing</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Cite a primary source for the memory
+sizes (36,864 fixed / 2,048 erasable words): e.g. the AGC hardware
+documentation in the Virtual AGC library.</label></li>
+<li><label><input type="checkbox" />Hand-classify the 26 lunar module
+PRM-on-shared-word cases; recompute tenants with nickname pairs merged;
+settle the headline figure.</label></li>
+<li><label><input type="checkbox" />Search the mission anomaly reports
+and the Luminary/Colossus change records for any erasable-overlay clash
+(a “conflict” PCR or anomaly) before saying anything about whether the
+plan ever failed.</label></li>
+<li><label><input type="checkbox" />Confirm the phase claims in section
+6 (P32-P35 vs descent throttle) and section 5 (the five E5,1610 tenants
+never active together) against a program-phase table.</label></li>
+<li><label><input type="checkbox" />Earlier I wrote, from memory, that
+Rankin’s 1972 thesis says each erasable word served 6-7 variables over a
+mission. Not verified and not used here; check the thesis text before
+using it anywhere.</label></li>
+<li><label><input type="checkbox" />Reader test: can someone who has not
+read posts 01-07 follow sections 1-4?</label></li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Luminary 099 and Comanche 055 source, Virtual AGC transcriptions
+(commit b2608ca): <code>ERASABLE_ASSIGNMENTS.agc</code> and the rest of
+each program. Assembled listings: <a
+href="https://www.ibiblio.org/apollo/listings/Luminary099/ERASABLE_ASSIGNMENTS.agc.html">Luminary
+099</a>, <a
+href="https://www.ibiblio.org/apollo/listings/Comanche055/ERASABLE_ASSIGNMENTS.agc.html">Comanche
+055</a>.</li>
+<li><a href="https://www.ibiblio.org/apollo/">Virtual AGC
+project</a>.</li>
+<li>This repo: <code>tools/erasable_map.py</code> (addresses, the
+listing check, tenants), <code>memory/summary.json</code>,
+<code>tools/memory_chart.py</code>.</li>
+<li>Earlier posts: <a href="03-math-in-slices.html">03 Math in Slices</a>
+(the Executive, VAC areas, 1201/1202).</li>
+</ul>
+</body>
+</html>
