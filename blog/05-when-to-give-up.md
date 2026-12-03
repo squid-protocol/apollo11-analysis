@@ -40,14 +40,14 @@ NEXTCORE	CAF	COREINC
 		OCT	1202
 ```
 
-<small>[EXECUTIVE.agc:201-208](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L201-L208)</small>
+<small>[EXECUTIVE.agc:206-213](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L206-L213)</small>
 
-The program's own alarm table lists 1202 as "EXECUTIVE OVERFLOW - NO CORE SETS", marked with a single star: "AN ABORT CODE THAT RESULTS IN A SOFTWARE RESTART" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:967, 1014](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L1014)). BAILOUT records the code, lights the alarm, and falls into WHIMPER, which jumps to the software restart, ENEMA:
+The program's own alarm table lists 1202 as "EXECUTIVE OVERFLOW - NO CORE SETS", marked with a single star: "AN ABORT CODE THAT RESULTS IN A SOFTWARE RESTART" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:976, 1023](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L1023)). BAILOUT records the code, lights the alarm, and falls into WHIMPER, which jumps to the software restart, ENEMA:
 
 ```
 BAILOUT		INHINT
 		CA	Q
-# Page 1383
+## Page 1383
 		TS	ALMCADR
 
 		INDEX	Q
@@ -64,9 +64,9 @@ WHIMPER		CA	TWO
 		CADR	ENEMA
 ```
 
-<small>[ALARM_AND_ABORT.agc:133-149](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ALARM_AND_ABORT.agc#L133-L149)</small>
+<small>[ALARM_AND_ABORT.agc:138-154](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L138-L154)</small>
 
-**What it does.** The restart does not try to find out which job caused the overload. It throws every job away and rebuilds only the ones that left a checkpoint, a note saying "if we restart, resume here". The programmers wrote **131** of those notes, spread over **21** of the program's 90 source files. Every author of a critical program had to write them in, line by line, or their program would not survive a restart.
+**What it does.** The restart does not try to find out which job caused the overload. It throws every job away and rebuilds only the ones that left a checkpoint, a note saying "if we restart, resume here". The programmers wrote **131** of those notes, spread over **21** of the program's 89 source files. Every author of a critical program had to write them in, line by line, or their program would not survive a restart.
 
 The hardware could force a restart too: on a memory parity failure, a failing clock, a voltage failure, a program stuck in a loop, or a program that stopped checking in with the hardware's watchdog (MIT Instrumentation Laboratory, [LUMINARY Memo #225](https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf), 1971, lists eight conditions). The restart was written to keep the engine burning. After a hardware restart, the code checks whether the engine is supposed to be on, and if so commands it on again:
 
@@ -84,11 +84,11 @@ The hardware could force a restart too: on a memory parity failure, a failing cl
 		TCF	GOPROG3
  +5		CAF	BIT14
 		EXTEND
-		WOR	DSALMOUT	# TURN ENGINE OFF
+		WOR	DSALMOUT	# TURN ENGINE OFF.
 		TCF	GOPROG3
 ```
 
-<small>[FRESH_START_AND_RESTART.agc:265-279](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L265-L279)</small>
+<small>[FRESH_START_AND_RESTART.agc:274-288](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L274-L288)</small>
 
 This is the failure that happened. During the Apollo 11 descent the computer raised five of these alarms in four and a half minutes, restarted each time in a fraction of a second, and kept flying. The landing, alarm by alarm, is in [Program Alarm](04-program-alarm.md); how the restart works is in [Math in Slices](03-math-in-slices.md).
 
@@ -108,33 +108,33 @@ This is the failure that happened. During the Apollo 11 descent the computer rai
 BADROOT		TC	RETROOT
 ```
 
-<small>[LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1348-1354](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1348-L1354)</small>
+<small>[LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1358-1364](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1358-L1364)</small>
 
 What happens next depends on when the failure comes. The program jumps through a table with one entry per phase:
 
 ```
 # ALARM ROUTINE FOR TTF COMPUTATION:
 
-		TCF	1406P00		# IGNALG
+		TCF	1406POO		# IGNALG
 WHATALM		TCF	1406ALM		# BRAKQUAD
 		TCF	1406ALM		# APPRQUAD
 ```
 
-<small>[LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:89-93](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L89-L93)</small>
+<small>[LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:99-103](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L99-L103)</small>
 
 ```
-1406P00		TC	POODOO
+1406POO		TC	POODOO
 		OCT	01406
 1406ALM		TC	ALARM
 		OCT	01406
 		TCF	RATESTOP
 ```
 
-<small>[LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1412-1416](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1412-L1416)</small>
+<small>[LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1422-1426](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1422-L1426)</small>
 
-The program's alarm table says it plainly: "1406 IS A POODOO DURING THE IGNITION ALGORITHM AND AN ALARM DURING THE ACTUAL GUIDANCE PHASE." ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:978-982](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L978-L982))
+The program's alarm table says it plainly: "1406 IS A POODOO DURING THE IGNITION ALGORITHM AND AN ALARM DURING THE ACTUAL GUIDANCE PHASE." ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:987-991](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L987-L991))
 
-**What it does.** IGNALG is the ignition algorithm, which runs **before the engine is lit**. A failure there goes to `1406P00`, then `TC POODOO`: the program gives up before the engine is lit. There is time for the crew and the ground to work out what went wrong.
+**What it does.** IGNALG is the ignition algorithm, which runs **before the engine is lit**. A failure there goes to `1406POO`, then `TC POODOO`: the program gives up before the engine is lit. There is time for the crew and the ground to work out what went wrong.
 
 BRAKQUAD and APPRQUAD are the braking and approach phases, **with the engine burning**. The same failure goes to `1406ALM`: the alarm lamp, and on to RATESTOP. The guidance does not quit. It skips this pass and tries again two seconds later.
 
@@ -151,7 +151,7 @@ EXVERT		CA	OVFIND		# IF OVERFLOW ANYWHERE IN GUIDANCE
 		EXTEND			#	DON'T CALL THROTTLE OR FINDCDUW
 		BZF	+13
 
-EXOVFLOW	TC	ALARM		# SOUND THE ALARM NON-ABORTIVELY
+EXOVFLOW	TC	ALARM		# SOUND THE ALARM NON-ABORTIVELY.
 		OCT	01410
 
 RATESTOP	CAF	BIT13		# ARE WE IN ATTITUDE-HOLD?
@@ -159,14 +159,14 @@ RATESTOP	CAF	BIT13		# ARE WE IN ATTITUDE-HOLD?
 		RAND	CHAN31
 		EXTEND
 		BZF	DISPEXIT	# YES
-
+		
 		TC	BANKCALL	# NO:  DO A STOPRATE
 		CADR	STOPRATE
 
 		TCF	DISPEXIT
 ```
 
-<small>[LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:804-820](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L804-L820)</small>
+<small>[LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:814-830](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L814-L830)</small>
 
 **What it does.** If an overflow happened anywhere in the guidance, the program does not call THROTTLE or FINDCDUW, the routines that command the engine and the steering. It sounds the alarm "NON-ABORTIVELY". Unless the crew already has attitude hold on, it stops any rotation (STOPRATE). For two seconds the spacecraft flies on its last good commands, holding still, and the next pass tries again. No command is better than a wrong one.
 
@@ -189,7 +189,7 @@ P63IGN		EXTEND			# (13)	INITIATE BURN DISPLAYS
 		ADS	FLAGWRD9
 ```
 
-<small>[BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc:442-451](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc#L442-L451)</small>
+<small>[`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:451-460`](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L451-L460)</small>
 
 From then on, the landing-display routine (R10, R11) reads the two abort switches on the panel each time it runs:
 
@@ -197,15 +197,15 @@ From then on, the landing-display routine (R10, R11) reads the two abort switche
 10,11		CA	FLAGWRD9	# IS THE LETABORT FLAG SET ?
 		MASK	LETABBIT
 		EXTEND
-		BZF	LANDISP		# NO.  PROCEED TO R10.
+		BZF	LANDISP		# NO. PROCEED TO R10.
 
 P71NOW?		CS	MODREG		# YES.  ARE WE IN P71 NOW?
-# Page 830
+## Page 830
 		AD	1DEC71
 		EXTEND
 		BZF	LANDISP		# YES.  PROCEED TO R10.
-
-		EXTEND			# NO.  IS AN ABORT STAGE COMMANDED?
+		
+		EXTEND			# NO. IS AN ABORT STAGE COMMANDED?
 		READ	CHAN30
 		COM
 		TS	L
@@ -213,7 +213,7 @@ P71NOW?		CS	MODREG		# YES.  ARE WE IN P71 NOW?
 		CCS	A
 		TCF	P71A		# YES.
 
-P70NOW?		CS	MODREG		# NO.  ARE WE IN P70 NOW?
+P70NOW?		CS	MODREG		# NO. ARE WE IN P70 NOW?
 		AD	1DEC70
 		EXTEND
 		BZF	LANDISP		# YES.  PROCEED TO R10.
@@ -225,7 +225,7 @@ P70NOW?		CS	MODREG		# NO.  ARE WE IN P70 NOW?
 		TCF	LANDISP		# NO.  PROCEED TO R10.
 ```
 
-<small>[P70-P71.agc:72-100](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/P70-P71.agc#L72-L100)</small>
+<small>[P70-P71.agc:78-106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L78-L106)</small>
 
 When the landing is confirmed, the program sets the surface flag and clears the abort flag:
 
@@ -238,15 +238,15 @@ LANDJUNK	TC	PHASCHNG
 		CADR	ZATTEROR
 
 		TC	BANKCALL	# SET 5 DEGREE DEADBAND
-		CADR	SETMAXDB
-
+		CADR	SETMAXDB	
+					
 		TC	INTPRET		# TO INTERPRETIVE AS TIME IS NOT CRITICAL
 		SET	CLEAR
 			SURFFLAG
 			LETABORT
 ```
 
-<small>[THE_LUNAR_LANDING.agc:286-299](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/THE_LUNAR_LANDING.agc#L286-L299)</small>
+<small>[THE_LUNAR_LANDING.agc:292-305](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L292-L305)</small>
 
 **What it does.** The computer never decides to abort. The crew does, by turning a switch. The program's only job is to be ready from the first second of the burn, and to notice the switch whatever else it is doing.
 
@@ -256,20 +256,20 @@ Then, on the surface, the program switches the exit off. From the surface there 
 
 **The worst case.** Two men are on the Moon with one ascent engine. There is no second engine and no rescue: the command module in orbit cannot land, and no other spacecraft can reach them. The ascent engine has to burn for about seven minutes to reach orbit (435 seconds on Apollo 11, [Mission Report](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf)). If it stops, nothing in any program can bring it back.
 
-**The code.** A shared thrust check watches every burn. If the spacecraft stops gaining speed, it starts COMFAIL, which flashes Verb 97 to the crew, "PERFORM ENGINE FAIL PROCEDURE" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:267](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L267)), and waits. If the crew confirms the failure, this is what the computer does:
+**The code.** A shared thrust check watches every burn. If the spacecraft stops gaining speed, it starts COMFAIL, which flashes Verb 97 to the crew, "PERFORM ENGINE FAIL PROCEDURE" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:276](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L276)), and waits. If the crew confirms the failure, this is what the computer does:
 
 ```
 COMFAIL2	TC	PHASCHNG	# KILL ZOOM RESTART PROTECTION
 		OCT	00003
 
 		INHINT
-		TC	KILLTASK	# KILL ZOOM IN CASE IT'S STILL TO COME
+		TC	KILLTASK	# KILL ZOOM, IN CASE IT'S STILL TO COME
 		CADR	ZOOM
 		TC	IBNKCALL	# COMMAND ENGINE OFF
 		CADR	ENGINOF4
 		TC	UPFLAG		# SET THE DRIFT BIT FOR THE DAP.
 		ADRES	DRIFTDFL
-# Page 743
+## Page 743
 		TC	INVFLAG		# USE OTHER RCS SYSTEM
 		ADRES	AORBTFLG
 		TC	UPFLAG		# TURN ON ULLAGE
@@ -281,7 +281,7 @@ COMFAIL2	TC	PHASCHNG	# KILL ZOOM RESTART PROTECTION
 		TCF	ENDOFJOB
 ```
 
-<small>[BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc:626-645](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc#L626-L645)</small>
+<small>[`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:635-654`](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L635-L654)</small>
 
 **What it does.** It commands the engine off and lets the autopilot drift. It switches to the other set of thruster jets, fires the small ullage thrusters that push the fuel back to the bottom of the tanks, and starts the ignition countdown again from five seconds before ignition (`TIG-5`). It tries once more.
 
@@ -294,7 +294,7 @@ That is all of it. The whole engine-failure routine is 44 instructions; it is pr
 **The code.** This hole is not in the instructions. It is in the comment above them, where the authors wrote it down:
 
 ```
-#      THE CODING IN THE FAILURE MONITOR HAS BEEN WRITTEN SO AS TO HAVE ALMOST COMPLETE RESTART PROTECTION.  FOR
+# THE CODING IN THE FAILURE MONITOR HAS BEEN WRITTEN SO AS TO HAVE ALMOST COMPLETE RESTART PROTECTION.  FOR
 # EXAMPLE, NO ASSUMPTION IS MADE WHEN SETTING A 'CH5MASK' BIT TO 1 THAT THE PREVIOUS STATE IS 0, ALTHOUGH IT OF
 # COURSE SHOULD BE.  ONE CASE WHICH MAY BE SEEN TO EVADE PROTECTION IS THE OCCURRENCE OF A RESTART AFTER UPDATING
 # ONE OR BOTH DAP MASK-WORDS BUT BEFORE UPDATING 'PVALVEST', COUPLED WITH A CHANGE IN THE VALVE-BIT BACK TO ITS
@@ -305,7 +305,7 @@ That is all of it. The whole engine-failure routine is 44 instructions; it is pr
 # THE MISINTERPRETED SWITCH IS REVERSED AND THEN RESTORED TO ITS CORRECT POSITION (SLOWLY).
 ```
 
-<small>[RCS_FAILURE_MONITOR.agc:43-51](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/RCS_FAILURE_MONITOR.agc#L43-L51)</small>
+<small>[RCS_FAILURE_MONITOR.agc:48-56](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RCS_FAILURE_MONITOR.agc#L48-L56)</small>
 
 **What it does.** The authors found one sequence of events that would fool their monitor: a restart at exactly the wrong moment, while a crewman was flipping a valve switch quickly back and forth. They judged it "QUITE REMOTE, BUT NOT IMPOSSIBLE". They did not close it. They wrote down how the crew could cure it: reverse the switch and put it back, slowly.
 
@@ -330,18 +330,18 @@ PCLOOP		TS	MPAC +5
 		TCF	PTBAD		# RESTART FAILURE.
 ```
 
-<small>[FRESH_START_AND_RESTART.agc:290-299](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L290-L299)</small>
+<small>[FRESH_START_AND_RESTART.agc:299-308](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L299-L308)</small>
 
 If any pair disagrees:
 
 ```
 PTBAD		TC	ALARM		# SET ALARM TO SHOW PHASE TABLE FAILURE.
 		OCT	1107
-
+		
 		TCF	DOFSTRT1
 ```
 
-<small>[FRESH_START_AND_RESTART.agc:347-350](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L347-L350)</small>
+<small>[FRESH_START_AND_RESTART.agc:356-359](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L356-L359)</small>
 
 The same happens if a restart interrupted the computer's test of its own memory and the memory cannot be put back:
 
@@ -352,21 +352,21 @@ The same happens if a restart interrupted the computer's test of its own memory 
 		MASK	ERESTORE
 		EXTEND
 		BZF	+2		# IF ERESTORE NOT = +0 OR +N LESS THAN 2K,
-		TCF	NONAVKEY +3	# DO FRESH START -- E MEMORY MIGHT BE BAD
+		TCF	NONAVKEY +3	# DO FRESH START - E MEMORY MIGHT BE BAD
 		CS	ERESTORE
 		EXTEND
 		BZF	DORSTART	# = +0 CONTINUE WITH RESTART.
 		AD	SKEEP7
 		EXTEND
 		BZF	+2		# = SKEEP7, RESTORE E MEMORY.
-		TCF	NONAVKEY +3	# DO FRESH START -- E MEMORY MIGHT BE BAD
+		TCF	NONAVKEY +3	# DO FRESH START - E MEMORY MIGHT BE BAD
 ```
 
-<small>[FRESH_START_AND_RESTART.agc:225-238](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L225-L238)</small>
+<small>[FRESH_START_AND_RESTART.agc:234-247](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L234-L247)</small>
 
-**What it does.** This is the deepest fall. The alarm table gives 1107 as "PHASE TABLE FAILURE.  ASSUME ERASABLE MEMORY IS SUSPECT." ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:964-965](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L964-L965)). The computer does a fresh start. It clears every restart group, so no job will resume. It turns off the thruster jets and the throttle drive. It sets the program to none, and resets its flags to their launch values, except a few it is told never to forget, among them whether the lunar module is on the surface and whether it is near the Moon.
+**What it does.** This is the deepest fall. The alarm table gives 1107 as "PHASE TABLE FAILURE.  ASSUME ... ERASABLE MEMORY IS SUSPECT." ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:973-974](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L973-L974)). The computer does a fresh start. It clears every restart group, so no job will resume. It turns off the thruster jets and the throttle drive. It sets the program to none, and resets its flags to their launch values, except a few it is told never to forget, among them whether the lunar module is on the surface and whether it is near the Moon.
 
-It does not turn off the engine. A full fresh start, the kind the crew commands with Verb 36 ([PINBALL_GAME_BUTTONS_AND_LIGHTS.agc:1024](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L1024)), begins with one line:
+It does not turn off the engine. A full fresh start, the kind the crew commands with Verb 36 ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:1036](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1036)), begins with one line:
 
 ```
 DOFSTART	CAF	BIT14		# INSURE ENGINE IS OFF.
@@ -376,7 +376,7 @@ DOFSTART	CAF	BIT14		# INSURE ENGINE IS OFF.
 		TS	THRUST
 ```
 
-<small>[FRESH_START_AND_RESTART.agc:65-69](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L65-L69)</small>
+<small>[FRESH_START_AND_RESTART.agc:74-78](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L74-L78)</small>
 
 Both automatic paths (the damaged checkpoints above, and the memory that cannot be put back) jump in just below that line, at DOFSTRT1. The programmers said why, in the branch that chooses between them:
 
@@ -400,7 +400,7 @@ NONAVKEY	TC	Q
 		TCF	DOFSTRT1	# DO FRESH START BUT DON'T TOUCH ENGINE
 ```
 
-<small>[FRESH_START_AND_RESTART.agc:367-383](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L367-L383)</small>
+<small>[FRESH_START_AND_RESTART.agc:376-392](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L376-L392)</small>
 
 During a restart, the computer checks the keys. If a crewman is holding MARK REJECT and pressing ERROR RESET, it does the full fresh start, engine off. Otherwise it takes the last line: `DO FRESH START BUT DON'T TOUCH ENGINE`.
 
@@ -420,9 +420,9 @@ ZONE3		CCS	EDOT		# CHECK IF EDOT IS ZERO.
 		TCF	RETURNTJ	# TJET = +0.
 ```
 
-<small>[TJET_LAW.agc:354-358](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/TJET_LAW.agc#L354-L358)</small>
+<small>[TJET_LAW.agc:361-365](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/TJET_LAW.agc#L361-L365)</small>
 
-CCSHOLE raises alarm 1103, "UNUSED CCS BRANCH EXECUTED" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:960](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L960)), and gives up the program:
+CCSHOLE raises alarm 1103, "UNUSED CCS BRANCH EXECUTED" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:969](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L969)), and gives up the program:
 
 ```
 CCSHOLE		INHINT
@@ -431,7 +431,7 @@ CCSHOLE		INHINT
 OCT1103		OCT	1103
 ```
 
-<small>[ALARM_AND_ABORT.agc:178-181](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ALARM_AND_ABORT.agc#L178-L181)</small>
+<small>[ALARM_AND_ABORT.agc:183-186](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L183-L186)</small>
 
 **What it does.** There are **22** of these traps in the program, most in its central machinery: ten in the Executive, three in the interpreter, five in the display code. The programmers trusted their reasoning, and they checked it anyway.
 
@@ -469,15 +469,15 @@ GOPOODOO	INHINT
 STRTIDLE	CAF	BBSERVDL
 		TC	SUPERSW
 		TC	BANKCALL	# PUT SERVICER INTO ITS "GROUND" STATE
-		CADR	SERVIDLE	# AND PROCED TO GOTOPOOH.
+		CADR	SERVIDLE	# AND PROCEED TO GOTOPOOH.
 ```
 
-<small>[ALARM_AND_ABORT.agc:150-177](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ALARM_AND_ABORT.agc#L150-L177)</small>
+<small>[ALARM_AND_ABORT.agc:155-182](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L155-L182)</small>
 
 If the navigation job, SERVICER, is running, it is not killed. It is put into its "ground" state first, and the restart goes on around it:
 
 ```
-		CAF	OCT33		# 4.33SPOT FOR GOP00FIX
+		CAF	OCT33		# 4.33SPOT FOR GOPOOFIX
 		TS	L
 		COM
 		DXCH	-PHASE4
@@ -489,31 +489,31 @@ If the navigation job, SERVICER, is running, it is not killed. It is put into it
 					# ARE MAINTAINED.
 ```
 
-<small>[SERVICER.agc:421-430](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L421-L430)</small>
+<small>[SERVICER.agc:430-439](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L430-L439)</small>
 
 **What it does.** The program clears its state, kills its restart groups and falls back to P00, the idle program. Navigation keeps running. The computer stops what it was doing, but it does not stop knowing where the spacecraft is.
 
-The program's alarm table marks these with two stars: "A MORE SERIOUS ABORT CODE THAT RESULTS IN THE PROGRAM GOING TO R00" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:1016-1017](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L1016-L1017)). There are nine places where a programmer chose this:
+The program's alarm table marks these with two stars: "A MORE SERIOUS ABORT CODE THAT RESULTS IN THE PROGRAM GOING TO R00" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:1025-1026](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L1025-L1026)). There are nine places where a programmer chose this:
 
 | Code | The program's own words (alarm table) | Where | Code link |
 |---|---|---|---|
-| 1406 | BAD RETURN FROM ROOTPSRS (ignition algorithm only) | landing guidance, **before ignition** | [LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:91, 1412](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1412-L1416) |
-| 607 | NO SOLN FROM TIME-THETA OR TIME-RADIUS | orbit (conic) math | [CONIC_SUBROUTINES.agc:1728-1730](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L1728-L1730) |
-| 430 | ACCELERATION OVERFLOW IN INTEGRATION | orbit integration | [ORBITAL_INTEGRATION.agc:326-328](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ORBITAL_INTEGRATION.agc#L326-L328) |
-| 1302 | SQRT CALLED WITH NEGATIVE ARGUMENT | the interpreter | [INTERPRETER.agc:2521-2534](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/INTERPRETER.agc#L2521-L2534) |
-| 105 | AOTMARK SYSTEM IN USE | telescope marks | [AOTMARK.agc:38-42](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/AOTMARK.agc#L38-L42) |
-| 1206 | SECOND JOB ATTEMPTS TO GO TO SLEEP VIA KYBD AND DISPLAY PROGRAM | display code | [PINBALL_GAME_BUTTONS_AND_LIGHTS.agc:3167-3168](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L3158-L3168) |
-| 1501 | KEYBOARD AND DISPLAY ALARM DURING INTERNAL USE (NVSUB). ABORT | display code | [PINBALL_GAME_BUTTONS_AND_LIGHTS.agc:2746-2747](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L2746-L2747) |
-| 1502 | ILLEGAL FLASHING DISPLAY | display code | [DISPLAY_INTERFACE_ROUTINES.agc:773-774](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/DISPLAY_INTERFACE_ROUTINES.agc#L773-L774) |
-| 1210 | TWO PROGRAMS USING DEVICE AT SAME TIME | attitude maneuver (`2 TRYING TO USE SAME DEVICE`) | [IMU_MODE_SWITCHING_ROUTINES.agc:843-849](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L843-L849) |
+| 1406 | BAD RETURN FROM ROOTPSRS (ignition algorithm only) | landing guidance, **before ignition** | [LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:101, 1422](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1422-L1426) |
+| 607 | NO SOLN FROM TIME-THETA OR TIME-RADIUS | orbit (conic) math | [CONIC_SUBROUTINES.agc:1737-1739](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1737-L1739) |
+| 430 | ACCELERATION OVERFLOW IN INTEGRATION | orbit integration | [ORBITAL_INTEGRATION.agc:330-332](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_INTEGRATION.agc#L330-L332) |
+| 1302 | SQRT CALLED WITH NEGATIVE ARGUMENT | the interpreter | [INTERPRETER.agc:2533-2546](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2533-L2546) |
+| 105 | AOTMARK SYSTEM IN USE | telescope marks | [AOTMARK.agc:47-51](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/AOTMARK.agc#L47-L51) |
+| 1206 | SECOND JOB ATTEMPTS TO GO TO SLEEP VIA KYBD AND DISPLAY PROGRAM | display code | [PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:3181-3182](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L3172-L3182) |
+| 1501 | KEYBOARD AND DISPLAY ALARM DURING INTERNAL USE (NVSUB). ABORT | display code | [PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:2760-2761](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L2760-L2761) |
+| 1502 | ILLEGAL FLASHING DISPLAY | display code | [DISPLAY_INTERFACE_ROUTINES.agc:780-781](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/DISPLAY_INTERFACE_ROUTINES.agc#L780-L781) |
+| 1210 | TWO PROGRAMS USING DEVICE AT SAME TIME | attitude maneuver (`2 TRYING TO USE SAME DEVICE`) | [IMU_MODE_SWITCHING_ROUTINES.agc:854-860](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L854-L860) |
 
-The table itself is at [ASSEMBLY_AND_OPERATION_INFORMATION.agc:896-1021](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L896-L1021). It lists 1210 with one star, a restart, and one of its two call sites does restart; the other, in the attitude-maneuver code, gives up instead.
+The table itself is at [ASSEMBLY_AND_OPERATION_INFORMATION.agc:905-1030](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L905-L1030). It lists 1210 with one star, a restart, and one of its two call sites does restart; the other, in the attitude-maneuver code, gives up instead.
 
-Even here the code gives way where it can. The square root gives up only on a clearly negative number. A tiny negative one, the kind rounding produces (smaller than 10<sup>−4</sup> in the routine's scaling), is treated as zero: "IF SO, CALL ANSWER ZERO." ([INTERPRETER.agc:2524-2527](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/INTERPRETER.agc#L2521-L2534)).
+Even here the code gives way where it can. The square root gives up only on a clearly negative number. A tiny negative one, the kind rounding produces (smaller than 10<sup>−4</sup> in the routine's scaling), is treated as zero: "IF SO, CALL ANSWER ZERO." ([INTERPRETER.agc:2536-2539](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2533-L2546)).
 
 ## The ladder
 
-Every alarm in the program goes through one of a dozen small routines in [ALARM_AND_ABORT.agc](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ALARM_AND_ABORT.agc). Sorting all 115 calls by routine shows how the programmers spread their answers:
+Every alarm in the program goes through one of a dozen small routines in [ALARM_AND_ABORT.agc](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc). Sorting all 115 calls by routine shows how the programmers spread their answers:
 
 | What the computer does | Routines | Places in the code |
 |---|---|---|
@@ -569,15 +569,15 @@ You lead the team. The program must fit in 36,864 words of memory that cannot be
 1. **Give up** (1406, POODOO, P00). Before ignition there is time to fix it.
 2. **Carry on** (1406, ALARM; skip this pass's throttle and steering, hold attitude).
 3. **Restart** (1202).
-4. **Restart** (1203; the comment reads `NO ROOM IN THE INN`, [WAITLIST.agc:335](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/WAITLIST.agc#L335-L336)).
-5. **Carry on**, without that reading (511, "LR NOT IN PROPER POS-ALARM-BYPASS UPDATE", [SERVICER.agc:775](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L775)).
+4. **Restart** (1203; the comment reads `NO ROOM IN THE INN`, [WAITLIST.agc:348](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/WAITLIST.agc#L348-L349)).
+5. **Carry on**, without that reading (511, "LR NOT IN PROPER POS-ALARM-BYPASS UPDATE", [SERVICER.agc:786](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L786)).
 6. **Carry on**: the answer is zero.
 7. **Give up** (1302).
-8. **Give up** (1210). The same code is a restart elsewhere, when two programs collide over the inertial platform's mode switching ([IMU_MODE_SWITCHING_ROUTINES.agc:828-831](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L828-L831)).
+8. **Give up** (1210). The same code is a restart elsewhere, when two programs collide over the inertial platform's mode switching ([IMU_MODE_SWITCHING_ROUTINES.agc:839-842](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L839-L842)).
 9. **Ask the crew** (Verb 97), then offer to relight.
 10. **Wipe and start fresh** (1107).
-11. **Restart** (2000; [P-AXIS_RCS_AUTOPILOT.agc:53-55](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/P-AXIS_RCS_AUTOPILOT.agc#L53-L55)).
-12. **Carry on** (404, "THIS STAR CAN'T BE LOCATED IN AOT FIELD", [P51-P53.agc:1447](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/P51-P53.agc#L1447)).
+11. **Restart** (2000; [P-AXIS_RCS_AUTOPILOT.agc:61-63](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P-AXIS_RCS_AUTOPILOT.agc#L61-L63)).
+12. **Carry on** (404, "THIS STAR CANT BE LOCATED IN AOT FIELD", [P51-P53.agc:1456](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P51-P53.agc#L1456)).
 
 </details>
 
@@ -607,7 +607,7 @@ Lines of code are not hours. The restart code is small, but every author had to 
 
 ## How much of the program is for failure?
 
-A plain count over the 90 files of Luminary099. A "code line" is a line that is not blank, not a comment, and not an assembler directive (SETLOC, BANK, BLOCK, EBANK=, COUNT*). There are **38,675** of them.
+A plain count over the 89 program files of Luminary099. A "code line" is a line that is not blank, not a comment, and not an assembler directive (SETLOC, BANK, BLOCK, EBANK=, COUNT*). There are **38,675** of them.
 
 | Files whose whole job is failure | Code lines | Share |
 |---|---|---|
@@ -629,7 +629,7 @@ The counts come from `tools/alarm_ladder.py` (add `--sites` to list every alarm 
 
 ## Sources
 
-- Luminary099 source (Virtual AGC transcription), via [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11), including its alarm table, "ALARM CODES FOR LUMINARY" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:896-1021](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L896-L1021)).
+- Luminary099 source (Virtual AGC transcription), [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit b2608ca (file names and line links are that commit's), including its alarm table, "ALARM CODES FOR LUMINARY" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:905-1030](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L905-L1030)).
 - William Safire, ["In Event of Moon Disaster"](https://www.archives.gov/files/presidential-libraries/events/centennials/nixon/images/exhibit/rn100-6-1-2.pdf), memo to H. R. Haldeman, 18 July 1969, U.S. National Archives ([exhibit page](https://www.archives.gov/presidential-libraries/events/centennials/nixon/exhibit/nixon-online-exhibit-disaster.html)).
 - [*Apollo 11 Mission Report*](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf), MSC-00171, NASA, 1969: descent firing 756.3 s, ascent firing 435 s.
 - MIT Instrumentation Laboratory, [LUMINARY Memo #225](https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf) (P. Volante, 1971): causes of a hardware restart.

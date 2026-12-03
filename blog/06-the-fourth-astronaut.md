@@ -203,7 +203,7 @@ The 4 KB of working memory was ordinary **magnetic core memory**: rings that cou
 
 ## 5. "Pinball": how the crew talked to the computer
 
-The crew talked to the AGC through the DSKY, and the program behind the DSKY was called, in the source itself, **PINBALL GAME BUTTONS AND LIGHTS**. The name was a programmers' joke about a box of buttons and blinking lights. It is one of the largest routines on board: 3,798 lines in Luminary 099, plus a 906-line table of nouns.
+The crew talked to the AGC through the DSKY, and the program behind the DSKY was called, in the source itself, **PINBALL GAME BUTTONS AND LIGHTS**. The name was a programmers' joke about a box of buttons and blinking lights. It is one of the largest routines on board: 2,460 lines of code in Luminary 099 (not counting blank lines and comments), plus a noun table of 589 more.
 
 Every command was a two-word sentence: a **verb** (what to do) and a **noun** (what to do it to). Each is a two-digit number. To watch the slant range to the landing site, the crew keyed:
 
@@ -216,14 +216,14 @@ The programmers knew how this sounded. Above Pinball's code they left a Shakespe
 ```
 # THE FOLLOWING QUOTATION IS PROVIDED THROUGH THE COURTESY OF THE AUTHORS.
 #
-#	::IT WILL BE PROVED TO THY FACE THAT THOU HAST MEN ABOUT THEE THAT
+# ::IT WILL BE PROVED TO THY FACE THAT THOU HAST MEN ABOUT THEE THAT
 # USUALLY TALK OF A NOUN AND A VERB, AND SUCH ABOMINABLE WORDS AS NO
-# Page 393
+## Page 393
 # CHRISTIAN EAR CAN ENDURE TO HEAR.::
 #					HENRY 6, ACT 2, SCENE 4
 ```
 
-<small>[PINBALL_GAME_BUTTONS_AND_LIGHTS.agc:216-222](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L216-L222)</small>
+<small>[PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:226-232](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L226-L232)</small>
 
 ### Verbs and nouns: the combinations
 
@@ -244,25 +244,25 @@ Some combinations the flight software put up itself:
 
 | Combination | Meaning | Where in the code |
 |---|---|---|
-| V06 N63 | P63 braking display: speed, altitude rate, altitude | [LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1457](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1457) |
-| V06 N64 | P64 approach: time left to redesignate, landing-point angle; altitude rate, altitude | [LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1458](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1458) |
-| V06 N60 | P65 to P67: horizontal velocity, altitude rate, altitude | [LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1459](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1459) |
-| V16 N68 | keyed by the crew in descent: slant range, time to go, radar check | [THE_LUNAR_LANDING.agc:104](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/THE_LUNAR_LANDING.agc#L104) ("INITIALIZE DELTAH FOR V16N68 DISPLAY") |
-| V05 N09 | the alarm codes, shown by the priority alarm routine | [ALARM_AND_ABORT.agc:101](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ALARM_AND_ABORT.agc#L101) |
-| V06 N43 | after touchdown: latitude, longitude, altitude | [THE_LUNAR_LANDING.agc:317](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/THE_LUNAR_LANDING.agc#L317) ("ASTRONAUT: NOW LOOK WHERE YOU ENDED UP") |
-| V50 N25 | flashing "please perform" checklist item, e.g. R1 = 203 | [BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc:919](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc#L919) |
-| V06 N33 | time of ignition | [P30_P37.agc:88](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/P30_P37.agc#L88) |
-| V37 E 63 E | change program to P63 (start the landing) | verb list, [ASSEMBLY_AND_OPERATION_INFORMATION.agc:202](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L202) |
+| V06 N63 | P63 braking display: speed, altitude rate, altitude | [LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1467](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1467) |
+| V06 N64 | P64 approach: time left to redesignate, landing-point angle; altitude rate, altitude | [LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1468](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1468) |
+| V06 N60 | P65 to P67: horizontal velocity, altitude rate, altitude | [LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1469](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1469) |
+| V16 N68 | keyed by the crew in descent: slant range, time to go, radar check | [THE_LUNAR_LANDING.agc:111](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L111) ("INITIALIZE DELTAH FOR V16N68 DISPLAY") |
+| V05 N09 | the alarm codes, shown by the priority alarm routine | [ALARM_AND_ABORT.agc:106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L106) |
+| V06 N43 | after touchdown: latitude, longitude, altitude | [THE_LUNAR_LANDING.agc:323](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L323) ("ASTRONAUT: NOW LOOK WHERE YOU ENDED UP") |
+| V50 N25 | flashing "please perform" checklist item, e.g. R1 = 203 | [`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:926`](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L926) |
+| V06 N33 | time of ignition | [P30,P37.agc:94](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P30,P37.agc#L94) |
+| V37 E 63 E | change program to P63 (start the landing) | verb list, [ASSEMBLY_AND_OPERATION_INFORMATION.agc:211](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L211) |
 
 Not every pair is legal, and Pinball checks. Ask for an octal display of a decimal-only noun, a decimal display of an octal-only noun, or a component the noun doesn't have, and it lights **OPR ERR** (operator error) and waits for the crew to try again:
 
 | Try | What happens | Rule in the code |
 |---|---|---|
-| V05 N68 | OPR ERR: noun 68 is decimal only | DCOMPTST "ALARMS IF DECIMAL ONLY BIT … = 1" ([PINBALL:1253](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L1253)) |
-| V06 N09 | OPR ERR: alarm codes are octal only | "ALARM IF DEC DISP WITH OCTAL ONLY NOUN" ([PINBALL:1371](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L1371)) |
-| V03 N04 | OPR ERR: noun 04 has only one component | "NOUN COMP L/ VERB COMP" ([PINBALL:1250](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L1250)) |
-| V25 N68 | not allowed: noun 68 is "no load" (a minutes:seconds value can't be typed in) | noun list notes ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:272-280](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L272-L280)) |
-| V21 N36 | refused at ENTR: clock times must be loaded as all three of hours, minutes, seconds | load-verb alarm list, item 6 ([PINBALL:1733-1741](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L1733-L1741)) |
+| V05 N68 | OPR ERR: noun 68 is decimal only | DCOMPTST "ALARMS IF DECIMAL ONLY BIT … = 1" ([PINBALL:1267](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1267)) |
+| V06 N09 | OPR ERR: alarm codes are octal only | "ALARM IF DEC DISP WITH OCTAL ONLY NOUN" ([PINBALL:1385](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1385)) |
+| V03 N04 | OPR ERR: noun 04 has only one component | "NOUN COMP L/ VERB COMP" ([PINBALL:1264](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1264)) |
+| V25 N68 | not allowed: noun 68 is "no load" (a minutes:seconds value can't be typed in) | noun list notes ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:281-289](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L281-L289)) |
+| V21 N36 | refused at ENTR: clock times must be loaded as all three of hours, minutes, seconds | load-verb alarm list, item 6 ([PINBALL:1747-1755](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1747-L1755)) |
 
 Try any pair yourself. The lists below are the 78 verbs and 84 nouns in use, read straight from Luminary 099's verb and noun list:
 
@@ -299,7 +299,7 @@ var pad=function(n){return (n<10?'0':'')+n};
 var LIGHTS=['UPLINK ACTY','TEMP','NO ATT','GIMBAL LOCK','STBY','PROG','KEY REL','RESTART','OPR ERR','TRACKER','','ALT','','VEL'];
 $('vn-lights').innerHTML=LIGHTS.map(function(l){return '<span class="lt"'+(l?' data-l="'+l+'"':' style="visibility:hidden"')+'>'+(l||'.')+'</span>'}).join('');
 var verbs=VN.verbs.filter(function(v){return v.n>0}), nouns=VN.nouns.filter(function(n){return !n.spare});
-var src='https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/';
+var src='https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/';
 var link=function(f,l,t){return '<a href="'+src+f+'#L'+l+'">'+(t||f.replace('.agc','')+':'+l)+'</a>'};
 $('vn-vsel').innerHTML=verbs.map(function(v){return '<option value="'+v.n+'">V'+pad(v.n)+'  '+v.text+'</option>'}).join('');
 $('vn-nsel').innerHTML=nouns.map(function(n){return '<option value="'+n.n+'">N'+pad(n.n)+'  '+n.name+'</option>'}).join('');
@@ -309,7 +309,7 @@ function comps(n){
   var out=[]; for(var i=0;i<n.comps;i++) out.push(n.name+(n.comps>1?' (component '+(i+1)+')':'')); return out;
 }
 function scale(n,i){var s=n.scales.length>1?n.scales[i]:n.scales[0];return (s||'').replace(' FOR EACH','').replace(' FOR EA.','')}
-function face(n,i){var s=scale(n,i); if(/OCTAL/.test(s)) return ' 00000'; var m=s.match(/^[+.0xB]+\.?[x]*/); if(!m) return '+00000'; var f=m[0].replace(/x/g,'0').replace(/B/,' '); return ('+'+f.replace(/^\+/,'')).slice(0,7)}
+function face(n,i){var s=scale(n,i); if(/OCTAL/.test(s)) return ' 00000'; var m=s.match(/^[+.0xXB]+\.?[xX]*/); if(!m) return '+00000'; var f=m[0].replace(/[xX]/g,'0').replace(/B/,' '); return ('+'+f.replace(/^\+/,'')).slice(0,7)}
 function lit(on){Array.prototype.forEach.call(document.querySelectorAll('#vn .lt'),function(e){e.classList.toggle('on',e.dataset.l==='OPR ERR'&&on)})}
 var timer=null;
 function show(){
@@ -319,22 +319,22 @@ function show(){
   var need={1:1,2:2,3:3,4:2,5:3}[k];
   var which=function(){return (k<=3?[k-1]:(k===4?[0,1]:[0,1,2]))};
   if((v>=1&&v<=5)||(v>=11&&v<=15)){
-    if(n.dec_only) err='Noun '+pad(n.n)+' is decimal only, and this is an octal verb. '+link('PINBALL_GAME_BUTTONS_AND_LIGHTS.agc',1253,'Pinball DCOMPTST');
-    else if(n.comps<need) err='Noun '+pad(n.n)+' has '+n.comps+' component'+(n.comps>1?'s':'')+'; this verb asks for '+(k<=3?'component '+k:need)+'. '+link('PINBALL_GAME_BUTTONS_AND_LIGHTS.agc',1250,'Pinball: noun comp less than verb comp');
+    if(n.dec_only) err='Noun '+pad(n.n)+' is decimal only, and this is an octal verb. '+link('PINBALL_GAME__BUTTONS_AND_LIGHTS.agc',1267,'Pinball DCOMPTST');
+    else if(n.comps<need) err='Noun '+pad(n.n)+' has '+n.comps+' component'+(n.comps>1?'s':'')+'; this verb asks for '+(k<=3?'component '+k:need)+'. '+link('PINBALL_GAME__BUTTONS_AND_LIGHTS.agc',1264,'Pinball: noun comp less than verb comp');
     else { var w=which(); msg=(fam===1?'Monitor':'Display')+' in octal'+(fam===1?', refreshed about once a second':'')+': '+w.map(function(i){return '<b>'+c[i]+'</b>'}).join('; ')+(k<=3&&k>1?' (shown in R1)':''); w.forEach(function(i,j){regs[k<=3?0:j]=' 00000'}); }
   } else if(v===6||v===16){
-    if(n.octal_only) err='Noun '+pad(n.n)+' is octal only, and this is a decimal verb. '+link('PINBALL_GAME_BUTTONS_AND_LIGHTS.agc',1371,'Pinball: "ALARM IF DEC DISP WITH OCTAL ONLY NOUN"');
+    if(n.octal_only) err='Noun '+pad(n.n)+' is octal only, and this is a decimal verb. '+link('PINBALL_GAME__BUTTONS_AND_LIGHTS.agc',1385,'Pinball: "ALARM IF DEC DISP WITH OCTAL ONLY NOUN"');
     else { msg=(v===16?'Monitor':'Display')+' in decimal'+(v===16?', refreshed about once a second':'')+': '+c.map(function(x,i){return 'R'+(i+1)+' = <b>'+x+'</b> <small>('+scale(n,i)+')</small>'}).join('; '); c.forEach(function(x,i){regs[i]=face(n,i)}); }
   } else if(v===7||v===17){ msg='Double-precision decimal; marked TEST ONLY in the verb list.'; }
   else if(v>=21&&v<=25){
     var idx=(k<=3?[k-1]:(k===4?[0,1]:[0,1,2]));
-    if(n.comps<need) err='Noun '+pad(n.n)+' has '+n.comps+' component'+(n.comps>1?'s':'')+'; this load verb needs '+(k<=3?'component '+k:need)+'. '+link('PINBALL_GAME_BUTTONS_AND_LIGHTS.agc',1250,'Pinball');
-    else if(n.no_load&&(v===24||v===25)) err='Noun '+pad(n.n)+' is NO LOAD (it holds a value that cannot be typed in), so verbs 24 and 25 are not allowed. '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',272,'noun list note');
-    else if(k<=3&&n.unloadable.indexOf(k-1)>=0) err='Component '+k+' of noun '+pad(n.n)+' is a minutes:seconds or radar-position value, which cannot be loaded. '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',272,'noun list note');
-    else if(n.must3&&v!==25) err='This is an hours, minutes, seconds noun: all three must be loaded (use V25). Pinball refuses it at the final ENTR. '+link('PINBALL_GAME_BUTTONS_AND_LIGHTS.agc',1733,'Pinball load-verb alarms, item 6');
+    if(n.comps<need) err='Noun '+pad(n.n)+' has '+n.comps+' component'+(n.comps>1?'s':'')+'; this load verb needs '+(k<=3?'component '+k:need)+'. '+link('PINBALL_GAME__BUTTONS_AND_LIGHTS.agc',1264,'Pinball');
+    else if(n.no_load&&(v===24||v===25)) err='Noun '+pad(n.n)+' is NO LOAD (it holds a value that cannot be typed in), so verbs 24 and 25 are not allowed. '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',281,'noun list note');
+    else if(k<=3&&n.unloadable.indexOf(k-1)>=0) err='Component '+k+' of noun '+pad(n.n)+' is a minutes:seconds or radar-position value, which cannot be loaded. '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',281,'noun list note');
+    else if(n.must3&&v!==25) err='This is an hours, minutes, seconds noun: all three must be loaded (use V25). Pinball refuses it at the final ENTR. '+link('PINBALL_GAME__BUTTONS_AND_LIGHTS.agc',1747,'Pinball load-verb alarms, item 6');
     else { msg='Load: the VERB and NOUN lights flash and the crew types '+(n.octal_only?'octal digits':'+ or − then decimal digits')+' into '+idx.map(function(i){return 'R'+(i+1)+' (<b>'+c[i]+'</b>)'}).join(', ')+', each followed by ENTR.'; idx.forEach(function(i){regs[i]=n.octal_only?' _____':'+_____'}); }
   } else if(v===27){ usesNoun=false; msg='Display fixed memory: the crew keys a rope address (an FCADR) instead of using this noun.'; }
-  else if(v===37){ usesNoun=false; msg='Change program. Key VERB 3 7 ENTR, then the program number in the noun digits: <b>V37 E 63 E</b> starts P63, the landing. '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',202,'verb list'); }
+  else if(v===37){ usesNoun=false; msg='Change program. Key VERB 3 7 ENTR, then the program number in the noun digits: <b>V37 E 63 E</b> starts P63, the landing. '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',211,'verb list'); }
   else if(v>=30&&v<=36){ usesNoun=false; msg='<b>'+V.text+'</b>. Keyed as VERB '+pad(v)+' ENTR; no noun.'+(v===35?' Every light and segment comes on so the crew can check the bulbs.':''); }
   else { usesNoun=false; msg='Extended verb: <b>'+V.text+'</b>. Keyed as VERB '+pad(v)+' ENTR; it starts a routine, which puts up its own verb and noun if it needs the crew. '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',V.line,'verb list'); }
   $('vn-v').textContent=pad(v); $('vn-n').textContent=usesNoun?pad(n.n):'';
@@ -436,7 +436,7 @@ Part of how it fit: no operating system as we know it, no files, no text. Number
 - James Tomayko, [*Computers in Spaceflight: The NASA Experience*](https://ntrs.nasa.gov/citations/19880069935), NASA CR-182505 (1988), chapter 2. (It gives the cycle time as "11.7 milliseconds": a typo for microseconds.)
 - Hugh Blair-Smith, [annotations to Eldon Hall's *Journey to the Moon*](https://www.ibiblio.org/apollo/hrst/HughBlairSmithsAnnotations.html); Ken Shirriff, ["Software woven into wire"](https://www.righto.com/2019/07/software-woven-into-wire-core-rope-and.html) (2019).
 
-- Luminary099 and Comanche055 source (Virtual AGC transcription), via [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11) and the [Virtual AGC project](https://www.ibiblio.org/apollo/).
+- Luminary099 and Comanche055 source (Virtual AGC transcription), [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit b2608ca (file names and line links are that commit's), and the [Virtual AGC project](https://www.ibiblio.org/apollo/).
 - *Apollo 11 Mission Report*, MSC-00171, November 1969 (mission times).
 - Companion drafts: [Two Spacecraft, One Program](../article.md), [Mathematics Against the Clock](../math-against-the-clock.md), [Math in Slices](03-math-in-slices.md), [Program Alarm](04-program-alarm.md), [When to Give Up](05-when-to-give-up.md).
 - Generated here: `tools/mission_gif.py` (the animation), `tools/verbnoun_data.py` (the verb and noun tables for the picker).

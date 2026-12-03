@@ -124,7 +124,7 @@ Either way the answer matters, because there was no room to spare: both programs
 The split isn't random. It follows what each part of the program does:
 
 - **Almost all interpretive:** the orbit maths. `ORBITAL_INTEGRATION` is 99% interpretive, `CONIC_SUBROUTINES` 99%, and the rendezvous programs (P32-P35) about 90%. In the command module, re-entry control is 90% and the return-to-Earth programs (P37) 93%.
-- **Entirely native:** anything that must be fast or talks to hardware. The display and keyboard code (`PINBALL_GAME_BUTTONS_AND_LIGHTS`, about 2,100 words), the autopilots, the 120-millisecond interrupt `T4RUPT_PROGRAM`, the platform mode switching, and of course the interpreter itself.
+- **Entirely native:** anything that must be fast or talks to hardware. The display and keyboard code (`PINBALL_GAME__BUTTONS_AND_LIGHTS`, about 2,100 words), the autopilots, the 120-millisecond interrupt `T4RUPT_PROGRAM`, the platform mode switching, and of course the interpreter itself.
 - **Both:** 188 of the lunar module's routines and 217 of the command module's mix the two, like `DELTIME`.
 
 That is the design in one line: write the maths in the language of maths, and the control in the language of the machine.

@@ -19,18 +19,19 @@ Article shells: prose, facts, factoids, data tables and the interactive pages, k
 
 ## Rules for these drafts
 
-- AGC quotes are copied exactly from the Virtual AGC transcription (typos kept, marked [sic]) and linked to their lines.
+- Source: the Virtual AGC transcription, [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit **b2608ca**. File names and line numbers are that commit's; links use `https://github.com/virtualagc/virtualagc/blob/b2608ca/<Program>/<file>#L<a>-L<b>`.
+- AGC quotes are copied exactly from that transcription (typos kept, marked [sic]) and linked to their lines. Lines starting `##` are the transcribers' notes (page numbers and the like), not 1969 text: never quote them as AGC. Code blocks copied line for line from a range (fill_snippets, the emulator excerpts) keep any `## Page` line that falls inside the range, as the file has it.
 - Anything not from the code names its source (Mission Report, Eyles, ALSJ). Model numbers are labelled as model output.
 - Times are given as mission elapsed time (MET) and US Eastern (EDT in July 1969). Range zero: 13:32:00 GMT, 16 July 1969 (Mission Report), so MET 102:00:00 is 3:32:00 PM EDT on 20 July.
 
 ## Rebuild
 
 ```
-python3 -I tools/emulator_data.py .     # emulator/index.html and emulator/landing.html
-python3 -I tools/fill_snippets.py .     # blog/src/NN-*.md templates -> blog/NN-*.md (code blocks copied from the AGC source)
+python3 -I tools/emulator_data.py . <virtualagc checkout>   # emulator/index.html and emulator/landing.html
+python3 -I tools/fill_snippets.py . <virtualagc checkout>/Luminary099   # blog/src/NN-*.md templates -> blog/NN-*.md (code blocks copied from the AGC source)
 python3 -I tools/build_blog.py .        # blog/NN-*.md -> blog/*.html (needs pandoc)
 python3 -I tools/mission_gif.py .       # blog/img/06-mission.gif + .mp4 (Pillow; ffmpeg for the mp4)
-python3 -I tools/verbnoun_data.py . <Luminary099 dir>   # blog/img/06-verbnoun.js
+python3 -I tools/verbnoun_data.py . <virtualagc checkout>/Luminary099   # blog/img/06-verbnoun.js
 python3 -I tools/lineage_data.py <dir with scan_*/src_* of 15 programs> .   # lineage/data.js, flights.csv/json
 python3 -I tools/moontrips_chart.py .   # blog/img/07-moontrips.svg
 python3 -I tools/erasable_map.py ../sym-later memory <listing dir>   # memory/data.js, memory/summary.json (blog 08)

@@ -32,7 +32,7 @@ When Apollo 8 left for the Moon in December 1968, its command module computer al
 > THE TFF SUBROUTINES MAY BE USED IN EITHER EARTH OR MOON CENTERED COORDINATES. THE TFF ROUTINES NEVER
 > KNOW WHICH ORIGIN APPLIES. IT IS THE USER WHO KNOWS, …
 >
-> [Luminary 099, TIME_OF_FREE_FALL.agc, lines 38-39](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/TIME_OF_FREE_FALL.agc#L38)
+> [Luminary 099, TIME_OF_FREE_FALL.agc, lines 38-39](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/TIME_OF_FREE_FALL.agc#L38-L39)
 
 This post is about that recycling: how much code carried over, what changed, what the two spacecraft shared, and which routines were the frequent flyers. At the end you can load any routine from any of the 15 programs and read it side by side with its match in any other.
 

@@ -2,12 +2,12 @@
 "novac": {
 "program": "Luminary099",
 "file": "EXECUTIVE.agc",
-"first": 34,
+"first": 39,
 "hits": [
-34,
-37,
-50,
-52
+39,
+42,
+55,
+57
 ],
 "code": [
 "# TO ENTER A JOB REQUEST REQUIRING NO VAC AREA:",
@@ -26,7 +26,7 @@
 "                TS      EXECTEM1",
 "                TCF     NOVAC2          # ENTER EXECUTIVE BANK.",
 "",
-"# TO ENTER A JOB REQUEST REQUIREING A VAC AREA -- E.G., ALL (PARTIALLY) INTERPRETIVE JOBS.",
+"# TO ENTER A JOB REQUEST REQUIRING A VAC AREA - E.G., ALL (PARTIALLY) INTERPRETIVE JOBS.",
 "",
 "FINDVAC         INHINT",
 "                TS      NEWPRIO",
@@ -34,23 +34,23 @@
 "                INDEX   Q",
 "                DCA     0"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L34-L56"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L39-L61"
 },
 "vac": {
 "program": "Luminary099",
 "file": "EXECUTIVE.agc",
-"first": 127,
+"first": 132,
 "hits": [
-129,
 134,
-142,
-146,
-147
+139,
+147,
+151,
+152
 ],
 "code": [
 "",
-"# Page 1106",
-"# LOCATE AN AVAILABLE VAC AREA",
+"## Page 1106",
+"# LOCATE AN AVAILABLE VAC AREA.",
 "",
 "                BANK    01",
 "                COUNT*  $$/EXEC",
@@ -70,16 +70,16 @@
 "                TC      BAILOUT1",
 "                OCT     1201            # NO VAC AREAS."
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L127-L147"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L132-L152"
 },
 "cores": {
 "program": "Luminary099",
 "file": "EXECUTIVE.agc",
-"first": 155,
+"first": 160,
 "hits": [
-155,
-157,
-162
+160,
+162,
+167
 ],
 "code": [
 "NOVAC2          CAF     ZERO            # NOVAC ENTERS HERE.  FIND A CORE SET.",
@@ -88,24 +88,24 @@
 "NOVAC3          TS      EXECTEM2",
 "                INDEX   LOCCTR",
 "                CCS     PRIORITY        # EACH PRIORITY REGISTER CONTAINS -0 IF",
-"                TCF     NEXTCORE        # THE CORESPONDING CORE SET IS AVAILABLE.",
+"                TCF     NEXTCORE        # THE CORRESPONDING CORE SET IS AVAILABLE.",
 "NO.CORES        DEC     7",
 "                TCF     NEXTCORE        # AN ACTIVE JOB HAS A POSITIVE PRIORITY",
 "                                        # BUT A DORMANT JOB'S PRIORITY IS NEGATIVE"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L155-L164"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L160-L169"
 },
 "cores8": {
 "program": "Luminary099",
 "file": "ERASABLE_ASSIGNMENTS.agc",
-"first": 374,
+"first": 386,
 "hits": [
-374,
-381,
-383
+386,
+393,
+395
 ],
 "code": [
-"# DYNAMICALLY ALLOCATED CORE SETS FOR JOBS      (84D)",
+"# DYNAMICALLY ALLOCATED CORE SETS FOR JOBS.     (84D)",
 "",
 "MPAC            ERASE   +6              # MULTI-PURPOSE ACCUMULATOR.",
 "MODE            ERASE                   # +1 FOR TP, +0 FOR DP, OR -1 FOR VECTOR.",
@@ -116,18 +116,18 @@
 "",
 "                ERASE   +83D            # EIGHT SETS OF 12 REGISTERS EACH"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ERASABLE_ASSIGNMENTS.agc#L374-L383"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L386-L395"
 },
 "cores7cm": {
 "program": "Comanche055",
 "file": "EXECUTIVE.agc",
-"first": 154,
+"first": 161,
 "hits": [
-156,
-161
+163,
+168
 ],
 "code": [
-"NOVAC2          CAF     ZERO            # NOVAC ENTERS HERE. FIND A CORE SET.",
+"NOVAC2          CAF     ZERO            # NOVAC ENTERS HERE.  FIND A CORE SET.",
 "                TS      LOCCTR",
 "                CAF     NO.CORES        # SEVEN SETS OF ELEVEN REGISTERS EACH.",
 "NOVAC3          TS      EXECTEM2",
@@ -136,16 +136,16 @@
 "                TCF     NEXTCORE        # THE CORRESPONDING CORE SET IS AVAILABLE.",
 "NO.CORES        DEC     6"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Comanche055/EXECUTIVE.agc#L154-L161"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L161-L168"
 },
 "alarm1202": {
 "program": "Luminary099",
 "file": "EXECUTIVE.agc",
-"first": 201,
+"first": 206,
 "hits": [
-201,
-207,
-208
+206,
+212,
+213
 ],
 "code": [
 "NEXTCORE        CAF     COREINC",
@@ -157,17 +157,17 @@
 "                TC      BAILOUT1        # NO CORE SETS AVAILABLE.",
 "                OCT     1202"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L201-L208"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L206-L213"
 },
 "newprio": {
 "program": "Luminary099",
 "file": "EXECUTIVE.agc",
-"first": 189,
+"first": 194,
 "hits": [
-192,
-193,
-194,
-195
+197,
+198,
+199,
+200
 ],
 "code": [
 "SETLOC          DXCH    NEWLOC          # SET UP THE LOCATION REGISTERS FOR THIS",
@@ -182,14 +182,14 @@
 "                TS      NEWJOB          # THE CALLER WANTS TO LOAD ANY MPAC",
 "                TCF     ENDFIND         # REGISTERS, ETC."
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L189-L199"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L194-L204"
 },
 "endofjob": {
 "program": "Luminary099",
 "file": "EXECUTIVE.agc",
-"first": 369,
+"first": 374,
 "hits": [
-369
+374
 ],
 "code": [
 "# RELEASE THIS CORE SET AND VAC AREA AND SCAN FOR THE JOB OF HIGHEST ACTIVE PRIORITY.",
@@ -199,16 +199,16 @@
 "                TS      BUF     +1",
 "                XCH     PRIORITY"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L369-L374"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L374-L379"
 },
 "ejscan": {
 "program": "Luminary099",
 "file": "EXECUTIVE.agc",
-"first": 388,
+"first": 393,
 "hits": [
-388,
 393,
-394
+398,
+399
 ],
 "code": [
 "EJSCAN          CCS     PRIORITY +12D",
@@ -223,16 +223,16 @@
 "",
 "                CCS     PRIORITY +36D"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L388-L398"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L393-L403"
 },
 "idle": {
 "program": "Luminary099",
 "file": "EXECUTIVE.agc",
-"first": 459,
+"first": 464,
 "hits": [
-459,
 464,
-467
+469,
+472
 ],
 "code": [
 "# IDLING AND COMPUTER ACTIVITY (GREEN) LIGHT MAINTENANCE. THE IDLING ROUTINE IS NOT A JOB IN ITSELF,",
@@ -246,32 +246,32 @@
 "                CS      TWO             # TURN OFF THE ACTIVITY LIGHT.",
 "                EXTEND",
 "                WAND    DSALMOUT",
-"ADVAN           CCS     NEWJOB          # IS THE NEWJOB ACTIVE?"
+"ADVAN           CCS     NEWJOB          # IS A NEWJOB ACTIVE?"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L459-L470"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L464-L475"
 },
 "chang1": {
 "program": "Luminary099",
 "file": "EXECUTIVE.agc",
-"first": 70,
+"first": 75,
 "hits": [
-70,
-72
+75,
+77
 ],
 "code": [
 "# TO SUSPEND A BASIC JOB SO A HIGHER PRIORITY JOB MAY BE SERVICED:",
 "",
 "CHANG1          LXCH    Q"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L70-L72"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L75-L77"
 },
 "yield": {
 "program": "Luminary099",
 "file": "INTERPRETER.agc",
-"first": 74,
+"first": 85,
 "hits": [
-81,
-82
+92,
+93
 ],
 "code": [
 "DANZIG          CA      BANKSET                 # SET BBANK BEFORE TESTING NEWJOB SO THAT",
@@ -279,36 +279,36 @@
 "",
 "NOIBNKSW        CCS     EDOP                    # SEE IF AN ORDER CODE IS LEFT OVER FROM",
 "                TCF     OPJUMP                  # THE LAST PAIR RETRIEVED.  IF SO, EXECUTE.",
-"                                                # EDOP IS SET TO ZERO ON ITS RE-EDITIING.",
+"                                                # EDOP IS SET TO ZERO ON ITS RE-EDITING.",
 "",
 "                CCS     NEWJOB                  # SEE IF A JOB OF HIGHER PRIORITY IS",
 "                TCF     CHANG2                  # PRESENT, AND IF SO, CHANGE JOBS.",
 "",
 "                INCR    LOC                     # ADVANCE THE LOCATION COUNTER.",
 "",
-"# ITRACE (1) REFERS TO \"NEWOPS\""
+"# ITRACE (1) REFERS TO \"NEWOPS\"."
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/INTERPRETER.agc#L74-L86"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L85-L97"
 },
 "timecrit": {
 "program": "Luminary099",
 "file": "THE_LUNAR_LANDING.agc",
-"first": 296,
+"first": 302,
 "hits": [
-296
+302
 ],
 "code": [
 "                TC      INTPRET         # TO INTERPRETIVE AS TIME IS NOT CRITICAL"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/THE_LUNAR_LANDING.agc#L296-L296"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L302-L302"
 },
 "beat": {
 "program": "Luminary099",
 "file": "SERVICER.agc",
-"first": 69,
+"first": 78,
 "hits": [
-73,
-74
+82,
+83
 ],
 "code": [
 "                2CADR   NORMLIZE",
@@ -318,21 +318,21 @@
 "                CA      2SECS           # WAIT TWO SECONDS FOR READACCS",
 "                TC      VARDELAY"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L69-L74"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L78-L83"
 },
 "readaccs": {
 "program": "Luminary099",
 "file": "SERVICER.agc",
-"first": 77,
+"first": 86,
 "hits": [
-77,
-82,
-97,
-98,
-100
+86,
+91,
+106,
+107,
+109
 ],
 "code": [
-"# ************* READACCS ****************",
+"# *************************************   READACCS   *************************************************************",
 "",
 "READACCS        CS      OCT37771        # THIS PIECE OF CODING ATTEMPTS TO",
 "                AD      TIME5           # SYNCHRONIZE READACCS WITH THE DIGITAL",
@@ -357,64 +357,64 @@
 "                EBANK=  DVCNTR",
 "                2CADR   SERVICER        # SET UP SERVICER JOB"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L77-L100"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L86-L109"
 },
 "phaschng": {
 "program": "Luminary099",
 "file": "SERVICER.agc",
-"first": 173,
+"first": 182,
 "hits": [
-175
+184
 ],
 "code": [
-"# ************* SERVICER ****************",
+"# *************************************   SERVICER   *************************************************************",
 "",
 "SERVICER        TC      PHASCHNG        # RESTART REREADAC + SERVICER",
 "                OCT     16035",
 "                OCT     20000",
 "                EBANK=  DVCNTR"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L173-L178"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L182-L187"
 },
 "dap": {
 "program": "Luminary099",
 "file": "DAPIDLER_PROGRAM.agc",
-"first": 190,
+"first": 195,
 "hits": [
-192
+197
 ],
 "code": [
 "                EXTEND",
 "                WAND    CHAN12",
 "                TCF     SETTIME5        # RETURN IN 100 MSEC."
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/DAPIDLER_PROGRAM.agc#L190-L192"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/DAPIDLER_PROGRAM.agc#L195-L197"
 },
 "t4": {
 "program": "Luminary099",
 "file": "T4RUPT_PROGRAM.agc",
-"first": 144,
+"first": 153,
 "hits": [
-144
+153
 ],
 "code": [
 "                # THE STATUS OF THE PROCEED PUSHBUTTON IS MONITORED EVERY 120 MILLISECONDS VIA THE CHANNEL 32 BIT 14 INBIT.",
 "                #  THE STATE OF THIS INBIT IS COMPARED WITH ITS STATE DURING THE PREVIOUS T4RUPT AND IS PROCESSED AS FOLLOWS."
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/T4RUPT_PROGRAM.agc#L144-L145"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/T4RUPT_PROGRAM.agc#L153-L154"
 },
 "mondo": {
 "program": "Luminary099",
-"file": "PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-"first": 2378,
+"file": "PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+"first": 2392,
 "hits": [
-2380,
-2384,
-2385,
-2395
+2394,
+2398,
+2399,
+2409
 ],
 "code": [
-"                TC      KILLMON         # IF KILLER BIT = 1, NO REQUESTS.",
+"                TC      KILLMON         # IF KILLER BIT = 1, NO REQUESTS",
 "                CAF     MONDEL",
 "                TC      WAITLIST        # ENTER WAITLIST REQUEST FOR MONREQ",
 "                EBANK=  DSPCOUNT",
@@ -433,33 +433,33 @@
 "                TC      TASKOVER        # TURN OFF EXTERNAL MONITOR BIT.",
 "MONDEL          OCT     144             # FOR 1 SEC MONITOR INTERVALS"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L2378-L2395"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L2392-L2409"
 },
 "chrprio": {
 "program": "Luminary099",
-"file": "PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-"first": 3414,
+"file": "PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+"first": 3428,
 "hits": [
-3414
+3428
 ],
 "code": [
 "CHRPRIO         OCT     30000           # EXEC PRIORITY OF CHARIN"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L3414-L3414"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L3428-L3428"
 },
 "v82": {
 "program": "Luminary099",
 "file": "R30.agc",
-"first": 264,
+"first": 273,
 "hits": [
-266,
-267,
-268,
-272,
-273
+275,
+276,
+277,
+281,
+282
 ],
 "code": [
-"V82GON          EXIT                    #  AVERAGE G ON. USE CURRENT STATE VECTOR",
+"V82GON          EXIT                    # AVERAGE G ON.  USE CURRENT STATE VECTOR",
 "                                        # FOR ORBITAL PARAMETER CALCULATIONS.",
 "                CAF     PRIO7           # LESS THAN LAMBERT",
 "                TC      FINDVAC         # V82GON1 WILL PERFORM ORBIT CALCULATIONS",
@@ -468,37 +468,37 @@
 "",
 "                RELINT",
 "                CCS     NEWJOB          # WITHOLD V16 N44 UNTIL FIRST ORBIT CALC",
-"                TC      CHANG1          # IS DONE. NOTE: V82GON1 (PRIO7, FINDVAC",
+"                TC      CHANG1          # IS DONE.  NOTE:  V82GON1 (PRIO7, FINDVAC",
 "                                        # JOB) IS COMPLETED BEFORE V82GON (PRIO7,"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/R30.agc#L264-L274"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/R30.agc#L273-L283"
 },
 "v82loop": {
 "program": "Luminary099",
 "file": "R30.agc",
-"first": 283,
+"first": 292,
 "hits": [
-283,
-285,
-286
+292,
+294,
+295
 ],
 "code": [
 "V82GON1         TC      INTPRET         # THIS EXEC PROGRAM PERPETUATES ITSELF",
 "                                        # ONCE A SEC UNTIL BIT 5 OF EXTVBACT =0.",
 "                VLOAD   GOTO            # HOLDS OFF CCS NEWJOB BETWEEN RN AND",
-"                        RN              #   VN FETCH SO RN , VN ARE FROM SAME",
-"                        NEXTLINE        #   STATE VECTOR UPDATE."
+"                        RN              # VN FETCH SO RN, VN ARE FROM SAME",
+"                        NEXTLINE        # STATE VECTOR UPDATE."
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/R30.agc#L283-L287"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/R30.agc#L292-L296"
 },
 "v82wait": {
 "program": "Luminary099",
 "file": "R30.agc",
-"first": 316,
+"first": 325,
 "hits": [
-320,
-321,
-322
+329,
+330,
+331
 ],
 "code": [
 "V82GON3         CAF     BIT5",
@@ -507,81 +507,81 @@
 "                BZF     ENDEXT          # YES, TERMINATE VB 82 LOOP",
 "                CAF     1SEC",
 "                TC      BANKCALL        # WAIT ONE SECOND BEFORE REPEATING",
-"                CADR    DELAYJOB        #   ORBITAL PARAMETER COMPUTATION.",
+"                CADR    DELAYJOB        # ORBITAL PARAMETER COMPUTATION.",
 "                TC      V82GON1"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/R30.agc#L316-L323"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/R30.agc#L325-L332"
 },
 "kepcost": {
 "program": "Luminary099",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 86,
+"first": 95,
 "hits": [
-86,
-87
+95,
+96
 ],
 "code": [
 "# GUESS, XKFPNEW.  THE AGC COMPUTATION TIME IS APPROXIMATELY .061 SECONDS FOR INITIALIZATION, .065 SECONDS FOR THE",
 "# FINAL COMPUTATIONS, PLUS .083 SECONDS FOR EACH ITERATION."
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L86-L87"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L95-L96"
 },
 "kepguess": {
 "program": "Luminary099",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 104,
+"first": 113,
 "hits": [
-106,
-107,
-109
+115,
+116,
+118
 ],
 "code": [
-"#       TAU             * +28           *       DESIRED TRANSFER TIME IN CENTISECONDS (DP)",
+"#       TAU.            * +28           *       DESIRED TRANSFER TIME IN CENTISECONDS (DP)",
 "#                       *               *               MAY BE POS OR NEG AND ABSOLUTE VALUE MAY BE GREATER OR LESS THAN ONE ORBITAL PERIOD.",
 "#       XKEPNEW         * +17 FOR EARTH *       DP GUESS OF ROOT X OF KEPLERS EQN IN SQRT(METERS). SIGN SHOULD AGREE WITH THAT OF TAU.",
 "#                       * +16 FOR MOON  *               AND ABS VALUE SHOULD BE LESS THAN THAT CORRESPONDING TO A PERIOD, VIZ, 2PI SQRT(SEMI-",
 "#                       *               *               MAJOR AXIS), FOR SPEED OF CONVERGENCE, BUT IF EITHER CONDITION FAILS, XKEPNEW IS RESET",
 "#                       *               *               BY KEPLER TO A POOR BUT VALID GUESS."
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L104-L109"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L113-L118"
 },
 "reentrant": {
 "program": "Comanche055",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 125,
+"first": 136,
 "hits": [
-125,
-126
+136,
+137
 ],
 "code": [
 "#       KEPLER MUST NOT BE CALLED DIRECTLY SINCE AN INTERRUPTION OF IT WOULD DESTROY THE ERASABLES IT NEEDS TO COMPLETE",
 "#       THE INTERRUPTED JOB.  THEREFORE THE USER MUST CALL CSMCONIC OR LEMCONIC WHICH GUARANTEES NO INTERRUPTS AND WHICH"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Comanche055/CONIC_SUBROUTINES.agc#L125-L126"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/CONIC_SUBROUTINES.agc#L136-L137"
 },
 "lambert": {
 "program": "Luminary099",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 184,
+"first": 193,
 "hits": [
-184
+193
 ],
 "code": [
-"# .105 SECONDS FOR INITIALIZATION, .069 SECONDS FOR FINAL COMPUTATIONS, PLUS .205 SECONDS FOR EACH ITERATION."
+"# LY .105 SECONDS FOR INITIALIZATION, .069 SECONDS FOR FINAL COMPUTATIONS, PLUS .205 SECONDS FOR EACH ITERATION."
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L184-L184"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L193-L193"
 },
 "k_setup": {
 "program": "Luminary099",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 597,
+"first": 606,
 "hits": [
-597,
-605,
 606,
+614,
 615,
-623,
-629
+624,
+632,
+638
 ],
 "code": [
 "KEPLERN         SETPD   BOV",
@@ -618,17 +618,17 @@
 "                        R1",
 "                STORE   ALPHA           # ALPHA=(1-C2)/R1 (-22 OR -20)"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L597-L629"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L606-L638"
 },
 "k_xmax": {
 "program": "Luminary099",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 631,
+"first": 640,
 "hits": [
-631,
 640,
-642,
-645
+649,
+651,
+654
 ],
 "code": [
 "                BPL     DLOAD           # MAXIMUM X DEPENDS ON TYPE OF CONIC",
@@ -641,25 +641,25 @@
 "                        STOREMAX",
 "",
 "1REV            SQRT    BDDV",
-"# Page 1175",
+"## Page 1175",
 "                        2PISC           # 2PISC (+6)",
 "                BOV",
 "                        STOREMAX",
 "STOREMAX        STORE   XMAX"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L631-L645"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L640-L654"
 },
 "k_bounds": {
 "program": "Luminary099",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 666,
+"first": 675,
 "hits": [
-666,
-672,
-678,
-694,
-696,
-700
+675,
+681,
+687,
+703,
+705,
+709
 ],
 "code": [
 "MODDONE         SETPD   DLOAD",
@@ -688,7 +688,7 @@
 "                        KEPZERO",
 "                STORE   XMIN",
 "DXCOMP          DLOAD   DMPR",
-"# Page 1176",
+"## Page 1176",
 "                        TAU.",
 "                        BEE22",
 "                ABS",
@@ -698,16 +698,16 @@
 "                        X",
 "                STORE   DELX"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L666-L700"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L675-L709"
 },
 "k_xi": {
 "program": "Luminary099",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 702,
+"first": 711,
 "hits": [
-702,
-703,
-709
+711,
+712,
+718
 ],
 "code": [
 "KEPLOOP         DLOAD   DSQ",
@@ -719,16 +719,16 @@
 "                        0 -6,1",
 "                STCALL  XI              # XI=ALPHA XSQ (+6)"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L702-L709"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L711-L718"
 },
 "k_c": {
 "program": "Luminary099",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 867,
+"first": 876,
 "hits": [
-867,
-868,
-869
+876,
+877,
+878
 ],
 "code": [
 "DELTIME         EXIT                    # MPAC=XI (+6), 0D=XSQ (+34 OR +32 -N1)",
@@ -745,15 +745,15 @@
 "                2DEC    .001177342",
 "                2DEC    -.000199055"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L867-L879"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L876-L888"
 },
 "k_s": {
 "program": "Luminary099",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 880,
+"first": 889,
 "hits": [
-882,
-885
+891,
+894
 ],
 "code": [
 "",
@@ -773,27 +773,27 @@
 "                2DEC    -.013081923",
 "                2DEC    .002806389"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L880-L895"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L889-L904"
 },
 "k_t": {
 "program": "Luminary099",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 897,
+"first": 906,
 "hits": [
-902,
-924,
-925
+911,
+933,
+934
 ],
 "code": [
 "                TC      INTPRET",
-"# Page 1181",
+"## Page 1181",
 "                DMP     SRR*            #                               PL AT 0",
 "                        0D",
 "                        0 -5,1",
 "                STORE   XSQC(XI)        # XSQC(XI) (+33 OR +31)",
 "                DMP     SL1",
 "                        KEPC1",
-"                RTB     PDDL            # XCH WITH PL. 0D=C1 XSQ C(XI) (+49 OR +46)",
+"                RTB     PDDL            # XCH WITH PL. 0D=C1 XSQ C(XI) (+49 OR +46",
 "                        TPMODE          #                               PL AT 0,3",
 "                DMP     SRR*",
 "                        S(XI)",
@@ -815,17 +815,17 @@
 "                STORE   T",
 "                RVQ"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L897-L925"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L906-L934"
 },
 "k_cmp": {
 "program": "Luminary099",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 710,
+"first": 719,
 "hits": [
-713,
-714,
-716,
-718
+722,
+723,
+725,
+727
 ],
 "code": [
 "                        DELTIME",
@@ -838,15 +838,15 @@
 "                BPL     DLOAD",
 "                        KEPCONVG"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L710-L718"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L719-L727"
 },
 "k_sec": {
 "program": "Luminary099",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 719,
+"first": 728,
 "hits": [
-721,
-731
+730,
+740
 ],
 "code": [
 "                        T",
@@ -863,16 +863,16 @@
 "                        1,1",
 "                SR1     PUSH            # 0D=TRIAL DELX         PL AT 2"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L719-L731"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L728-L740"
 },
 "k_bound": {
 "program": "Luminary099",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 732,
+"first": 741,
 "hits": [
-735,
-753,
-755
+744,
+762,
+764
 ],
 "code": [
 "                BPL     DLOAD",
@@ -885,7 +885,7 @@
 "                        NDXCHNGE",
 "                        NDXCHNGE",
 "                DLOAD   GOTO",
-"# Page 1177",
+"## Page 1177",
 "                        0D",
 "                        NEWDELX",
 "",
@@ -902,20 +902,20 @@
 "                BDSU    DSU             #                       PL AT 0",
 "                        XMAX"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L732-L757"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L741-L766"
 },
 "k_next": {
 "program": "Luminary099",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 763,
+"first": 772,
 "hits": [
-763,
-765,
-770,
-771,
+772,
 774,
-776,
-780
+779,
+780,
+783,
+785,
+789
 ],
 "code": [
 "NEWDELX         STORE   DELX",
@@ -938,18 +938,18 @@
 "                        DP9/10",
 "                        NEWDELX"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L763-L781"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L772-L790"
 },
 "k_done": {
 "program": "Luminary099",
 "file": "CONIC_SUBROUTINES.agc",
-"first": 809,
+"first": 818,
 "hits": [
-809,
-858,
-860,
-862,
-864
+818,
+867,
+869,
+871,
+873
 ],
 "code": [
 "KEPCONVG        DLOAD   SR4R",
@@ -982,7 +982,7 @@
 "                DMPR    DSU",
 "                        S(XI)",
 "                        D1/128",
-"# Page 1179",
+"## Page 1179",
 "                DMP     SL1R",
 "                        ROOTMU",
 "                DMP     SLR*",
@@ -1009,34 +1009,34 @@
 "                GOTO",
 "                        KEPRTN"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L809-L864"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L818-L873"
 },
 "makeplay": {
 "program": "Luminary099",
 "file": "DISPLAY_INTERFACE_ROUTINES.agc",
-"first": 742,
+"first": 749,
 "hits": [
-742,
-746
+749,
+753
 ],
 "code": [
-"MAKEPLAY        CA      PRIORITY        # SAVE USER'S PRIORITY",
+"MAKEPLAY        CA      PRIORITY        # SAVE USERS PRIORITY",
 "                MASK    PRIO37",
 "                TS      USERPRIO",
 "",
 "                CAF     PRIO33          # RAISE PRIORITY FOR FAST JOBS AFTER WAKE",
 "                TC      PRIOCHNG"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/DISPLAY_INTERFACE_ROUTINES.agc#L742-L747"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/DISPLAY_INTERFACE_ROUTINES.agc#L749-L754"
 },
 "gyro": {
 "program": "Luminary099",
 "file": "IMU_COMPENSATION_PACKAGE.agc",
-"first": 107,
+"first": 111,
 "hits": [
-107,
-108,
-110
+111,
+112,
+114
 ],
 "code": [
 "                CA      PRIO21          # PRIO GREATER THAN SERVICER",
@@ -1044,17 +1044,17 @@
 "                EBANK=  NBDX",
 "                2CADR   1/GYRO"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/IMU_COMPENSATION_PACKAGE.agc#L107-L110"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_COMPENSATION_PACKAGE.agc#L111-L114"
 },
 "gyrojob": {
 "program": "Luminary099",
 "file": "IMU_COMPENSATION_PACKAGE.agc",
-"first": 271,
+"first": 275,
 "hits": [
-273,
-274,
-275,
-276
+277,
+278,
+279,
+280
 ],
 "code": [
 "                CAF     LGCOMP",
@@ -1064,16 +1064,16 @@
 "                CADR    IMUSTALL        # WAIT FOR PULSES TO GET OUT",
 "                TCF     ENDOFJOB        # TEMPORARY"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/IMU_COMPENSATION_PACKAGE.agc#L271-L276"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_COMPENSATION_PACKAGE.agc#L275-L280"
 },
 "charin": {
 "program": "Luminary099",
-"file": "KEYRUPT_UPRUPT.agc",
-"first": 47,
+"file": "KEYRUPT,_UPRUPT.agc",
+"first": 51,
 "hits": [
-47,
-48,
-50
+51,
+52,
+54
 ],
 "code": [
 "ACCEPTUP        CAF     CHRPRIO         # (NOTE: RUPTREG4 = KEYTEMP1)",
@@ -1081,17 +1081,17 @@
 "                EBANK=  DSPCOUNT",
 "                2CADR   CHARIN"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/KEYRUPT_UPRUPT.agc#L47-L50"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/KEYRUPT,_UPRUPT.agc#L51-L54"
 },
 "lrh": {
 "program": "Luminary099",
 "file": "SERVICER.agc",
-"first": 669,
+"first": 680,
 "hits": [
-670,
-679,
-680,
-682
+681,
+690,
+691,
+693
 ],
 "code": [
 "                CA      READLBIT",
@@ -1104,21 +1104,21 @@
 "                EXTEND",
 "                BZF     GRP2OFF         # YES.  BYPASS LR READ.",
 "",
-"                CA      PRIO32          # LR READ OK.  SET JOB TO DO IT",
-"                TC      NOVAC           # ABOUT 50 MS. PRIOR TO PIPA READ.",
+"                CA      PRIO32          # LR READ OK   SET JOB TO DO IT",
+"                TC      NOVAC           # ABOUT 50 MS PRIOR TO PIPA READ",
 "                EBANK=  HMEAS",
 "                2CADR   LRHJOB"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L669-L682"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L680-L693"
 },
 "lrhjob": {
 "program": "Luminary099",
 "file": "SERVICER.agc",
-"first": 1533,
+"first": 1544,
 "hits": [
-1533,
-1535,
-1536
+1544,
+1546,
+1547
 ],
 "code": [
 "LRHJOB          TC      BANKCALL        # INITIATE LR ALT MEASUREMENT",
@@ -1126,25 +1126,25 @@
 "                TC      BANKCALL        # LRHJOB TO SLEEP ABOUT 95MS",
 "                CADR    RADSTALL"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L1533-L1536"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1544-L1547"
 },
 "lrv": {
 "program": "Luminary099",
 "file": "SERVICER.agc",
-"first": 1381,
+"first": 1392,
 "hits": [
-1381,
-1386,
-1389,
-1392
+1392,
+1397,
+1400,
+1403
 ],
 "code": [
-"                CS      ABVEL           # NO -- SEE IF VELOCITY < 2000 FT/SEC",
+"                CS      ABVEL           # NO - SEE IF VELOCITY < 2000 FT/SEC",
 "                AD      2KFT/SEC",
 "                EXTEND",
 "                BZMF    CONTSERV        # V > 2000 FT/SEC  DO NOT READ VEL",
 "",
-"                TC      UPFLAG          # V < 2000 FT/SEC  SET READVEL AND READ.",
+"                TC      UPFLAG          # V < 2000 FT/SEC  SET READVEL AND READ",
 "                ADRES   READVEL",
 "",
 "READV           CAF     PRIO32          # SET UP JOB TO READ VELOCITY BEAMS.",
@@ -1152,16 +1152,16 @@
 "                EBANK=  HMEAS",
 "                2CADR   LRVJOB"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L1381-L1392"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1392-L1403"
 },
 "lrvjob": {
 "program": "Luminary099",
 "file": "SERVICER.agc",
-"first": 1471,
+"first": 1482,
 "hits": [
-1471,
 1482,
-1483
+1493,
+1494
 ],
 "code": [
 "LRVJOB          CA      170MS           # SET TASK TO READ CDUS + PIPAS",
@@ -1171,25 +1171,25 @@
 "",
 "                CCS     VSELECT         # SEQUENCE LR VEL BEAM SELECTOR",
 "                TCF     +2",
-"                CAF     TWO             # IF ZERO, RESET TO TWO",
+"                CAF     TWO             # IF ZERO-RESET TO TWO",
 "                DOUBLE                  # 2XVSELECT USED FOR VBEAM INDEX IN LRVEL",
 "                TC      BANKCALL        # GO INITIALIZE LR VEL READ ROUTINE",
 "                CADR    LRVEL",
 "                TC      BANKCALL        # PUT LRVJOB TO SLEEP ABOUT 500 MS",
 "                CADR    RADSTALL"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L1471-L1483"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1482-L1494"
 },
 "higat": {
 "program": "Luminary099",
 "file": "SERVICER.agc",
-"first": 695,
+"first": 706,
 "hits": [
-695,
-697,
-707,
+706,
 708,
-710
+718,
+719,
+721
 ],
 "code": [
 "# HIGATASK IS ENTERED APPROXIMATELY 6 SECS PRIOR TO HIGATE DURING THE",
@@ -1209,46 +1209,46 @@
 "                EBANK=  HMEAS",
 "                2CADR   HIGATJOB"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L695-L710"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L706-L721"
 },
 "higatjob": {
 "program": "Luminary099",
 "file": "SERVICER.agc",
-"first": 1621,
+"first": 1632,
 "hits": [
-1621,
-1623
+1632,
+1634
 ],
 "code": [
 "HIGATJOB        TC      BANKCALL        # START LRPOS2 JOB",
 "                CADR    LRPOS2",
 "                TC      BANKCALL        # PUT HIGATJOB TO SLEEP UNTIL JOB IS DONE"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L1621-L1623"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1632-L1634"
 },
 "servexit": {
 "program": "Luminary099",
 "file": "SERVICER.agc",
-"first": 441,
+"first": 450,
 "hits": [
-441,
-444
+450,
+453
 ],
 "code": [
 "SERVEXIT        TC      PHASCHNG",
 "                OCT     00035",
 "",
-"+2              TCF     ENDOFJOB"
+" +2             TCF     ENDOFJOB"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L441-L444"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L450-L453"
 },
 "bailout": {
 "program": "Luminary099",
 "file": "ALARM_AND_ABORT.agc",
-"first": 189,
+"first": 194,
 "hits": [
-189,
-196
+194,
+201
 ],
 "code": [
 "BAILOUT1        INHINT",
@@ -1260,15 +1260,15 @@
 "                TS      L",
 "                TCF     CHKFAIL1"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ALARM_AND_ABORT.agc#L189-L196"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L194-L201"
 },
 "whimper": {
 "program": "Luminary099",
 "file": "ALARM_AND_ABORT.agc",
-"first": 141,
+"first": 146,
 "hits": [
-144,
-149
+149,
+154
 ],
 "code": [
 "OCT40400        OCT     40400",
@@ -1281,15 +1281,15 @@
 "                TC      POSTJUMP        # RESUME SENDS CONTROL HERE",
 "                CADR    ENEMA"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ALARM_AND_ABORT.agc#L141-L149"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L146-L154"
 },
 "enema": {
 "program": "Luminary099",
 "file": "FRESH_START_AND_RESTART.agc",
-"first": 281,
+"first": 290,
 "hits": [
-281,
-290
+290,
+299
 ],
 "code": [
 "ENEMA           INHINT",
@@ -1303,32 +1303,32 @@
 "",
 "GOPROG3         CAF     NUMGRPS         # VERIFY PHASE TABLE AGREEMENTS"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L281-L290"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L290-L299"
 },
 "redoctr": {
 "program": "Luminary099",
 "file": "FRESH_START_AND_RESTART.agc",
-"first": 203,
+"first": 212,
 "hits": [
-203,
-206
+212,
+215
 ],
 "code": [
-"# COMES HERE FROM LOCATION 4000, GOJAM, RESTART ANY PROGRAMS WHICH MAY HAVE BEEN RUNNING AT THE TIME.",
+"# COMES HERE FROM LOCATION 4000, GOJAM. RESTART ANY PROGRAMS WHICH MAY HAVE BEEN RUNNING AT THE TIME",
 "",
 "                EBANK=  LST1",
 "GOPROG          INCR    REDOCTR         # ADVANCE RESTART COUNTER."
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L203-L206"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L212-L215"
 },
 "groups": {
 "program": "Luminary099",
 "file": "FRESH_START_AND_RESTART.agc",
-"first": 323,
+"first": 332,
 "hits": [
-323,
-328,
-329
+332,
+337,
+338
 ],
 "code": [
 "                CAF     NUMGRPS         # SEE IF ANY GROUPS RUNNING.",
@@ -1336,8 +1336,8 @@
 "                DOUBLE",
 "                INDEX   A",
 "                CCS     PHASE1",
-"                TCF     PACTIVE         # PNZ -- GROUP ACTIVE.",
-"                TCF     PINACT          # +0 -- GROUP NOT RUNNING.",
+"                TCF     PACTIVE         # PNZ - GROUP ACTIVE.",
+"                TCF     PINACT          # +0 - GROUP NOT RUNNING.",
 "",
 "PACTIVE         TS      MPAC",
 "                INCR    MPAC            # ABS OF PHASE.",
@@ -1345,16 +1345,16 @@
 "                CA      RACTCADR",
 "                TC      SWCALL          # MUST RETURN TO SWRETURN."
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L323-L335"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L332-L344"
 },
 "freeall": {
 "program": "Luminary099",
 "file": "FRESH_START_AND_RESTART.agc",
-"first": 507,
+"first": 516,
 "hits": [
-507,
-508,
-515
+516,
+517,
+524
 ],
 "code": [
 "                CS      ZERO            # MAKE ALL EXECUTIVE REGISTER SETS",
@@ -1367,6 +1367,6 @@
 "                TS      PRIORITY +72D",
 "                TS      PRIORITY +84D"
 ],
-"url": "https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L507-L515"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L516-L524"
 }
 }
