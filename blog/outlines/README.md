@@ -52,14 +52,24 @@ Each post's outline has the same nine parts: title, message and reader takeaway,
 
 ## Decisions for the owner
 
-1. **One transcription for the whole series.** Two copies are quoted now:
-   - The chrislgarry mirror (`live/sym`): the egg viewer and posts 1, 4 and 10.
-   - Virtual AGC at commit b2608ca (`sym-later`): posts 2, 3 and 11.
-   - Line numbers differ by 6 to 24 lines (the Kepler comment is 86-87 in one and 95-96 in the other), and some text differs: punctuation in PRM/TMP tags, and "MIGNIGHT" [sic] exists only in the mirror.
-   - Recommendation: Virtual AGC b2608ca (it is the upstream source and covers all 15 programs), then re-verify every quote once, including the egg viewer.
-2. **Where the 81% vs 54% explanation lives.** The Part 4 outline puts it in post 10, not 11, because "half the code is shared, and the shared half is wired the same" is post 10's thesis. The paragraph is drafted there; it moves to 11 unchanged if you prefer.
-3. **One definition of "code line".** Three are in use for the lunar module: 38,675 (post 7), 39,220 lines inside routines (post 10), 33,967 (post 11). Pick one, or explain all three on the methods page.
-4. **Re-run before 81% and 54% sit side by side.** Post 10's numbers come from the pre-merge engine (d8f2a8175d) on the mirror. Post 11's come from b2608ca. Run both on one copy and the merged engine (PR #9977).
+1. **DECIDED (owner, 2026-12-03): the series source is Virtual AGC, commit b2608ca** (github.com/virtualagc/virtualagc).
+   - The chrislgarry mirror is no longer cited.
+   - The two copies differ in about 20 file names per program (e.g. `BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc`). About one line in five differs in text, because Virtual AGC was re-proofread (punctuation, spacing, `DON'T` vs `DONT`, `(14D)` vs `(140)`).
+   - So every quote must be found again in the Virtual AGC text, not just re-numbered.
+   - Done so far: the egg viewer (all eggs re-located and re-verified; egg 1 now cites the program's table of contents, because the "BURN, BABY, BURN" heading line is not in Virtual AGC's file).
+   - Posts 2, 3 and 11 already cite b2608ca. Still to move: the outlines' citations for posts 1, 4 and 10, and drafts 03-06.
+2. **DECIDED (owner, 2026-12-03): the 81% vs 54% explanation lives in post 10.** Post 11 keeps a one-line pointer.
+3. **One definition of "code line": recommendation pending the owner's OK.** On Virtual AGC, Apollo 11 lunar module:
+   - A. Not blank and not only a comment, whole program: **40,039** (command module 39,787).
+   - B. A minus assembler directives (BANK, SETLOC, BLOCK, EBANK=, COUNT): 38,483 (post 7's rule; 38,675 was the mirror).
+   - C. Lines inside routines the engine found (post 11's survival counts): 33,967, i.e. only 85% of A.
+   - Recommendation: **A** for every whole-program number. Anyone can reproduce it with a text editor, it needs no engine and no directive list, and percentages then mean "of the program".
+   - Studies that work routine by routine say "code lines inside routines" and give the 85% coverage once, on the methods page.
+4. **Re-scan on one engine and one source: scans done 2026-12-03.**
+   - All 15 programs were scanned on Virtual AGC b2608ca with GitGalaxy main fbe02c1647 (includes the AGC merge, #9977), into `live/rescan-fbe02c/` (see PROVENANCE.txt there).
+   - **The merged engine changes nothing:** for all 15 programs the routines, line spans, call/jump links, data references and body shapes are identical to the d8f2a8175d scans. So post 11's numbers stand.
+   - **Post 10's numbers move because of the source.** They came from the mirror, where Luminary 099 has 1,463 routines over 39,220 lines; Virtual AGC has 1,460 over 39,301.
+   - Post 10's pipeline is being re-run on Virtual AGC (`live/sym-vagc/BEFORE_AFTER.md`), with the reproducible sfs method (`sfs_pairs.py`, `SFS_ALIGN=1`) instead of the uncommitted local sfs edit.
 5. **The quiz (post 7).** The outline keeps it in the post as a pre-test, drops item 9 (it gives away post 8), and moves the P01 question to post 9.
 6. **Two moved eggs need context in post 1.**
    - P37 (return to Earth) works only outside the Moon's sphere of influence. Did it run on Apollo 11?
