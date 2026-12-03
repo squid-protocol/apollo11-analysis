@@ -69,7 +69,16 @@ Each post's outline has the same nine parts: title, message and reader takeaway,
    - All 15 programs were scanned on Virtual AGC b2608ca with GitGalaxy main fbe02c1647 (includes the AGC merge, #9977), into `live/rescan-fbe02c/` (see PROVENANCE.txt there).
    - **The merged engine changes nothing:** for all 15 programs the routines, line spans, call/jump links, data references and body shapes are identical to the d8f2a8175d scans. So post 11's numbers stand.
    - **Post 10's numbers move because of the source.** They came from the mirror, where Luminary 099 has 1,463 routines over 39,220 lines; Virtual AGC has 1,460 over 39,301.
-   - Post 10's pipeline is being re-run on Virtual AGC (`live/sym-vagc/BEFORE_AFTER.md`), with the reproducible sfs method (`sfs_pairs.py`, `SFS_ALIGN=1`) instead of the uncommitted local sfs edit.
+   - **Post 10 re-run on Virtual AGC: done** ([before/after table](post10-virtual-agc-before-after.md); outputs in `live/sym-vagc/`). The reproducible sfs method (`sfs_pairs.py`, `SFS_ALIGN=1`) replaced the uncommitted local sfs edit.
+   - **Headline numbers hold:** 967 shared names, 48% of names, 1,861 identical links (81%), 71% full twins, PINBALL 242 vs 243, P20-P25 2%. POWERED_FLIGHT_SUBROUTINES is 83% on Virtual AGC (81% on the mirror).
+   - **What moves:** renamed files 11 -> 9 (RTB_OP_CODES and INTERPRETIVE_CONSTANTS have the same name in both programs on Virtual AGC); placement layer 80% -> 85%; link-length ratios 0.24-0.35 -> 0.25-0.35; name-blind matcher 1,169/1,463 -> 1,164/1,460.
+   - **Claims to fix in post 10** (both sources): STCALL 254/207 counts comment mentions; as an instruction it is 246/200 (checked by hand). R60CSM/R60LEM keeps 5 layers, not 6. twins/FINDING.md says 47 name-only namesakes, but its own table says 45.
+   - **54% on line definition A:** about 51-52% (CM->LM 20,452 of 39,787; LM->CM 20,786 of 40,039). Lines outside routines are only 37-40% shared.
+   - **Tool fixes owed:**
+     - `pair_files.py` hard-codes mirror file names.
+     - `viewer_data.py` expects a `sufficient` flag that SFS_ALIGN output lacks.
+     - `twin_layers.py`'s system-file list misses Virtual AGC's `PINBALL_GAME__BUTTONS_AND_LIGHTS`; run unchanged, it silently moves 235 pairs into "mission".
+     - Patched copies are in `live/sym-vagc/_tools/`.
 5. **The quiz (post 7).** The outline keeps it in the post as a pre-test, drops item 9 (it gives away post 8), and moves the P01 question to post 9.
 6. **Two moved eggs need context in post 1.**
    - P37 (return to Earth) works only outside the Moon's sphere of influence. Did it run on Apollo 11?
