@@ -7,7 +7,7 @@ subtitle: "How do you calculate orbital trajectories when computation itself is 
 
 ## The question
 
-Apollo 11 solved orbits on a computer so slow that its own comments price each mathematical step in seconds. Next to Kepler's equation, the routine that predicts where a spacecraft will be, Luminary099 says: "APPROXIMATELY .061 SECONDS FOR INITIALIZATION, .065 SECONDS FOR THE FINAL COMPUTATIONS, PLUS .083 SECONDS FOR EACH ITERATION" (`CONIC_SUBROUTINES.agc:95-96`). Lambert's problem, which finds the velocity needed to get from one point to another in a given time, costs .205 seconds per iteration and allows up to twenty (`CONIC_SUBROUTINES.agc:193, 226`). Twenty iterations come to about 4.3 seconds of a computer that also had to fly the spacecraft.
+Apollo 11 solved orbits on a computer so slow that its own comments price each mathematical step in seconds. Next to Kepler's equation, the routine that predicts where a spacecraft will be, Luminary099 says: "APPROXIMATELY .061 SECONDS FOR INITIALIZATION, .065 SECONDS FOR THE FINAL COMPUTATIONS, PLUS .083 SECONDS FOR EACH ITERATION" (`CONIC_SUBROUTINES.agc:95-96`). Lambert's problem, which finds the velocity needed to get from one point to another in a given time, costs .205 seconds per iteration and allows up to twenty (`CONIC_SUBROUTINES.agc:193` and `CONIC_SUBROUTINES.agc:226`). Twenty iterations come to about 4.3 seconds of a computer that also had to fly the spacecraft.
 
 The machine, in round numbers (published AGC documentation, approximate):
 
@@ -19,11 +19,9 @@ Everything below is how the programmers fitted orbital mechanics into that box: 
 
 ## Fixed point: every number carries an invisible exponent
 
-There is no floating point, so the programmer decides in advance where each quantity's binary point sits. A stored value is a fraction between -1 and +1, and the code's comments record the scale it stands for: "SCALED AT PI RADIANS", "SCALED AT 4 SECONDS", "STORE R SCALED AT 2(+24) M" (`SERVICER.agc:1065`). Luminary099 carries 194 "SCALED AT" comments (occurrences of the phrase, on 191 lines, counted over all its program files; Comanche055 has 68), because the exponent lives only in the programmer's head and the comment.
+There is no floating point, so the programmer decides in advance where each quantity's binary point sits. A stored value is a fraction between -1 and +1, and the code's comments record the scale it stands for: "SCALED AT PI RADIANS" (`DAPIDLER_PROGRAM.agc:286`), "SCALED AT 4 SECONDS" (`AOSTASK_AND_AOSJOB.agc:629`), "STORE R SCALED AT 2(+24) M" (`SERVICER.agc:1065`). Luminary099 carries 194 "SCALED AT" comments (occurrences of the phrase, on 191 lines, counted over all its program files; Comanche055 has 68), because the exponent lives only in the programmer's head and the comment.
 
-```
-real value = stored fraction × 2^k
-```
+*real value = stored fraction × 2^k*
 
 State vectors use double precision: two 15-bit words, giving 28 bits of magnitude. The integration routines change the scale with the body they orbit (`INTEGRATION_INITIALIZATION.agc:121-127`):
 
@@ -43,10 +41,10 @@ No function in the program is exact. Each one is a short recipe tuned for the ra
 
 - **Sine and cosine, single precision:** a three-term odd polynomial, x(C1 + C3x² + C5x⁴), evaluated with four multiplies and two adds (`SINGLE_PRECISION_SUBROUTINES.agc:36-69`, routine POLLEY). Cosine is sine shifted by a half: `SPCOS	AD	HALF	# ARGUMENTS SCALED AT PI` (line 39).
 - **Sine, double precision:** fold the angle into ±90° using sin(x ∓ π) = sin(-x), then "EVALUATE HASTINGS POLYNOMIAL", a fourth-order fit from Cecil Hastings' 1955 book of approximations (`INTERPRETER.agc:2658-2687`).
-- **Square root:** pick one of two straight lines as a first guess for the argument's range, then refine it by division, Newton's method (`INTERPRETER.agc:2505-2572`). This is the routine the "KEEP HONEST FOR SQRT" comments are about: Comanche055 `P61-P67.agc:1100`, the line in the Easter-egg viewer, and Luminary's own "KEEP MPAC+2 HONEST FOR SQRT." (`TIME_OF_FREE_FALL.agc:191`), both callers that clear a value's sign before taking a square root.
+- **Square root:** pick one of two straight lines as a first guess for the argument's range, then refine it by division, Newton's method (`INTERPRETER.agc:2505-2572`). This is the routine the "KEEP HONEST FOR SQRT" comments are about: Comanche055 `P61-P67.agc:1100`, the line in the Easter-egg viewer, and Luminary's own "KEEP MPAC+2 HONEST FOR SQRT." (Luminary099 `TIME_OF_FREE_FALL.agc:191`), both callers that clear a value's sign before taking a square root.
 - **One polynomial engine for all of them:** POLY, the "DOUBLE PRECISION POLYNOMIAL EVALUATOR" in the interpreter's file, evaluates any power series from a table of coefficients placed right after the call (`INTERPRETER.agc:1006-1039`, entry `POLY` at line 1039). It is basic machine code, called with `TC POLY`.
 
-Kepler's equation has no closed-form answer, so it is solved by search. The unknown is a universal variable x, in square-root metres, which works the same for circles, ellipses and hyperbolas. Each pass of KEPLOOP turns the current x into a flight time with an 8th-degree series (`DELTIME`, `CONIC_SUBROUTINES.agc:876-879`), compares it with the time wanted, and pulls in one side of a bracket: "MOVE MAX BOUND IN" or "MOVE MIN BOUND IN" (lines 744, 764). It stops when the time error is under a tolerance, EPSILONT.
+Kepler's equation has no closed-form answer, so it is solved by search. The unknown is a universal variable x, in square-root metres, which works the same for circles, ellipses and hyperbolas. Each pass of KEPLOOP turns the current x into a flight time with an 8th-degree series (`DELTIME`, `CONIC_SUBROUTINES.agc:876-879`), compares it with the time wanted, and pulls in one side of a bracket: "MOVE MAX BOUND IN" (`CONIC_SUBROUTINES.agc:744`) or "MOVE MIN BOUND IN" (`CONIC_SUBROUTINES.agc:764`). It stops when the time error is under a tolerance, EPSILONT.
 
 Two budget rules sit in the comments:
 
@@ -81,7 +79,7 @@ Why it matters on a fixed-point machine: a small number can be stored at a small
 
 The same thinking shapes where the Sun and Moon are. There is no long table of the Moon's positions in memory. The routine LSPOS computes "THE SIMPLIFIED POSITION VECTOR OF THE MOON" from a mean longitude that grows at a steady rate, minus two periodic corrections with periods of 27.5545 and 32 days (`LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc:69-74`). The comment is frank about where the constants come from: "FUDGE FACTORS TO MINIMIZE THE DEVIATION" (line 59). Even those were squeezed: each sine-plus-cosine pair is stored as one amplitude and phase, saving a constant per term.
 
-The Sun's formula starts from "THE LONGITUDE OF THE SUN FOR MIDNIGHT JUNE 30TH OF THE PARTICULAR YEAR" (line 48), so the constants were loaded for the mission's year. The Luminary listing was assembled at 16:27 on July 14, 1969, two days before launch: the date printed on the listing, which the Virtual AGC transcribers copy into a note at the top of each file (for example `ASCENT_GUIDANCE.agc:33-34`).
+The Sun's formula starts from "THE LONGITUDE OF THE SUN FOR MIDNIGHT JUNE 30TH OF THE PARTICULAR YEAR" (`LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc:48`), so the constants were loaded for the mission's year. The Luminary listing was assembled at 16:27 on July 14, 1969, two days before launch: the date printed on the listing, which the Virtual AGC transcribers copy into a note at the top of each file (for example `ASCENT_GUIDANCE.agc:33-34`).
 
 ## Why they timed it: math that runs in pieces
 
@@ -89,9 +87,9 @@ The timings exist because long math never ran alone. A Kepler or Lambert solve w
 
 The source shows four layers, from the most urgent to the least:
 
-1. **Timed interrupts (Waitlist tasks).** Short pieces of code fired by a hardware clock, which must finish quickly. Every two seconds READACCS reads the accelerometers, then hands the real work to a job: "CA PRIO20 / TC FINDVAC / 2CADR SERVICER # SET UP SERVICER JOB" (`SERVICER.agc:106-109`). It even nudges its own timer so the autopilot's interrupt falls "APPROXIMATELY 70 MILLISECONDS" later, so the two never collide (`SERVICER.agc:88-97`).
+1. **Timed interrupts (Waitlist tasks).** Short pieces of code fired by a hardware clock, which must finish quickly. Every two seconds READACCS reads the accelerometers, then hands the real work to a job: "CA PRIO20 / TC FINDVAC / ... / 2CADR SERVICER # SET UP SERVICER JOB" (`SERVICER.agc:106-109`). It even nudges its own timer so the autopilot's interrupt falls "APPROXIMATELY 70 MILLISECONDS" later, so the two never collide (`SERVICER.agc:88-97`).
 2. **Jobs with priorities (the Executive).** Navigation runs at priority 20. Each job lives in one of 8 core sets (7 in the command module), and an interpreter job also needs one of 5 VAC areas to hold its half-finished vectors. Running out of those is what the 1202 and 1201 alarms mean.
-3. **A yield point before every interpretive instruction.** This is the stage-by-stage part. Before fetching each instruction, the interpreter checks for waiting work: "CCS NEWJOB # SEE IF A JOB OF HIGHER PRIORITY IS PRESENT, AND IF SO, CHANGE JOBS" (`INTERPRETER.agc:92-93`). A Lambert solve can be paused between any two vector operations, mid-iteration, and resumed later with its state intact. The pausing is cooperative: the code checks a flag rather than being forced off by the hardware.
+3. **A yield point before every interpretive instruction.** This is the stage-by-stage part. Before fetching each instruction, the interpreter checks for waiting work: "CCS NEWJOB # SEE IF A JOB OF HIGHER PRIORITY IS / TCF CHANG2 # PRESENT, AND IF SO, CHANGE JOBS." (`INTERPRETER.agc:92-93`). A Lambert solve can be paused between any two vector operations, mid-iteration, and resumed later with its state intact. The pausing is cooperative: the code checks a flag rather than being forced off by the hardware.
 4. **Checkpoints for restarts.** SERVICER's first instruction records a restart point: "TC PHASCHNG # RESTART REREADAC + SERVICER" (`SERVICER.agc:184`). After a 1202 restart, protected jobs resume from their last recorded phase instead of from the beginning.
 
 One limit makes this concrete. Pausing is allowed, but sharing is not: "KEPLER MUST NOT BE CALLED DIRECTLY SINCE AN INTERRUPTION OF IT WOULD DESTROY THE ERASABLES IT NEEDS TO COMPLETE THE INTERRUPTED JOB" (Comanche055 `CONIC_SUBROUTINES.agc:136-137`). Kepler kept its working values in fixed memory locations, so two jobs could not be inside it at once. Callers had to go through a wrapper that guaranteed it.

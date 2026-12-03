@@ -194,7 +194,7 @@ The ascent engine was the way home, and there was no second one. Its backup was 
 
 So what does the software plan for if that engine fails on the way up? Count the lines:
 
-- **Ascent guidance's own failure handling: two lines.** [`ASCENT_GUIDANCE.agc`, lines 371-372](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASCENT_GUIDANCE.agc#L371-L372), "BYPASS DISPLAYS IF ENGINE FAILURE IS INDICATED."
+- **Ascent guidance's own failure handling: two lines.** [`ASCENT_GUIDANCE.agc`, lines 371-372](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASCENT_GUIDANCE.agc#L371-L372), "BYPASS DISPLAYS IF ENGINE FAILURE IS … INDICATED." (one comment, split across two instructions)
 - **The thrust check (DVMON, in [`SERVICER.agc`](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L271), from line 271), shared by every burn:** about 41 instructions. P12, the liftoff program, arms it ([`P12.agc:62`](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P12.agc#L62), "INITIALIZE DVMON"). On each pass it compares the speed actually gained with a threshold. After two weak passes, it starts COMFAIL.
 - **COMFAIL, the engine-failure routine ([`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc`, lines 604-654](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L604-L654)): 44 instructions.**
 
