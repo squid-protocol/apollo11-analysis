@@ -1,0 +1,98 @@
+{
+ "a": "Luminary099",
+ "b": "Sundance306ish",
+ "routines_a": 1460,
+ "routines_b": 1400,
+ "loc_a": 39301,
+ "names_shared": 1286,
+ "unique_name_anchors": 1286,
+ "sfs_pairs": 1199,
+ "cutoffs_p99_random": {
+  "T": 0.6,
+  "B": 0.785,
+  "C": 0.152,
+  "L": 0.0,
+  "D": 0.2,
+  "W": 0.333,
+  "P": 0.5
+ },
+ "verdicts": {
+  "unchanged": {
+   "n": 888,
+   "loc": 13385,
+   "share_n": 0.6082,
+   "share_loc": 0.3406
+  },
+  "edited": {
+   "n": 234,
+   "loc": 14507,
+   "share_n": 0.1603,
+   "share_loc": 0.3691
+  },
+  "recoded": {
+   "n": 164,
+   "loc": 6296,
+   "share_n": 0.1123,
+   "share_loc": 0.1602
+  },
+  "renamed copy": {
+   "n": 16,
+   "loc": 421,
+   "share_n": 0.011,
+   "share_loc": 0.0107
+  },
+  "weak match": {
+   "n": 96,
+   "loc": 3208,
+   "share_n": 0.0658,
+   "share_loc": 0.0816
+  },
+  "gone": {
+   "n": 62,
+   "loc": 1484,
+   "share_n": 0.0425,
+   "share_loc": 0.0378
+  }
+ },
+ "layer_kept_of_observable": {
+  "T": {
+   "kept": 985,
+   "tie": 0,
+   "observable": 1243
+  },
+  "B": {
+   "kept": 531,
+   "tie": 231,
+   "observable": 903
+  },
+  "C": {
+   "kept": 1050,
+   "tie": 34,
+   "observable": 1127
+  },
+  "L": {
+   "kept": 259,
+   "tie": 21,
+   "observable": 362
+  },
+  "D": {
+   "kept": 1056,
+   "tie": 81,
+   "observable": 1204
+  },
+  "W": {
+   "kept": 778,
+   "tie": 54,
+   "observable": 854
+  },
+  "P": {
+   "kept": 1178,
+   "tie": 48,
+   "observable": 1286
+  }
+ },
+ "new_in_b": {
+  "n": 24,
+  "loc": 225
+ }
+}

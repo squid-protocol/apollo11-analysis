@@ -12,6 +12,7 @@ The Apollo 11 source is the Virtual AGC transcription of Comanche055 and Luminar
 - `twins/` : twin-layer study (DOOM-dna E22 method), `FINDING.md`, `twin_layers.csv`, summary JSON. `twins_v1_literals_offsets/` = the run before the literals fix.
 - `file_pairs.json` : same-name file pairs plus the 11 renamed counterparts, with name and code overlap.
 - `link_length_vs_random.json`, `sfs_*.json` : link-length test and sfs name-blind matches.
+- `earlier_missions/` : how much of Apollo 11's code was already written by Apollo 8, 9 and 10 (the backward half of `later_missions/`), with a chart of Apollo 11's code from Apollo 8 to Skylab.
 - `later_missions/` : how much of Apollo 11's code flew again in Apollo 12-17, Skylab and ASTP, routine by routine (line survival + the layer method); `FINDING.md`, per-routine CSVs, `survival.svg`.
 - `viewer/` : twin viewer (`index.html` + `data.json`; serve the folder over HTTP, e.g. `python3 -m http.server`, since it fetches `data.json`).
 - `eggs/` : Easter-egg viewer (`index.html` is self-contained; `eggs.json`, `template.html`).

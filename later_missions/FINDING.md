@@ -1,6 +1,6 @@
 # How much of Apollo 11's code flew again? (2026-12-03)
 
-**Status:** exploratory, not registered. Extends `../twins/` (the layer method) and `../apollo12/` (Apollo 12) to every later mission whose program survives.
+**Status:** exploratory, not registered. Extends `../twins/` (the layer method) and `../apollo12/` (Apollo 12) to every later mission whose program survives. The backward half (Apollo 8-10) is `../earlier_missions/`, with a whole-programme chart.
 
 **Question.** Apollo 11 flew Comanche 055 in the command module (CM) and Luminary 099 in the lunar module (LM). Routine by routine, how much of that code is still in the programs that flew Apollo 12 to 17, Skylab and Apollo-Soyuz?
 
