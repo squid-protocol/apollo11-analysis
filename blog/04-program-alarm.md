@@ -4,8 +4,8 @@ subtitle: "The Apollo 11 landing, second by second: what overloaded the computer
 ---
 
 <!--
-DRAFT SHELL for gitgalaxy.io (blog topic 2 of 2). Planning copy, kept in the repo.
-Companion piece: 01-math-in-slices.md (how the scheduler works). Interactive: ../emulator/landing.html.
+DRAFT SHELL for gitgalaxy.io (blog article 04). Planning copy, kept in the repo.
+Companion piece: 03-math-in-slices.md (how the scheduler works). Interactive: ../emulator/landing.html.
 The timeline table is generated (MET -> Eastern) from the Mission Report, the ALSJ transcript and Eyles; see blog/README.md.
 "EDITOR" notes are for us and come out before publishing.
 -->
@@ -45,7 +45,7 @@ The cause was a radar switch in a reasonable position and a power-supply flaw no
 
 <iframe src="../emulator/landing.html" title="Apollo 11 landing replay" style="width:100%;height:1600px;border:1px solid #ccc;border-radius:8px"></iframe>
 
-[Open the replay full screen](../emulator/landing.html). It runs the scheduler model from [Math in Slices](01-math-in-slices.md) through the last eight minutes of the descent, on the mission clock. It is given only what the crew and programs did. **It is never told when to alarm.**
+[Open the replay full screen](../emulator/landing.html). It runs the scheduler model from [Math in Slices](03-math-in-slices.md) through the last eight minutes of the descent, on the mission clock. It is given only what the crew and programs did. **It is never told when to alarm.**
 
 ## The sequence
 

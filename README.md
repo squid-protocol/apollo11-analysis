@@ -40,10 +40,10 @@ All numbers in the article and viewers are from scans at engine d8f2a8175d (pre-
 
 ## Blog drafts (planned for gitgalaxy.io)
 
-Article shells with prose, facts, data and the interactives: see [`blog/`](blog/README.md). Rebuild with `python3 -I tools/build_blog.py .`
+Article shells with prose, facts, data and the interactives: see [`blog/`](blog/README.md). Numbering: 01 is the symmetry article (`article.md`), 02 is Mathematics Against the Clock, then: Rebuild with `python3 -I tools/build_blog.py .`
 
-- [Math in Slices](blog/01-math-in-slices.md): how the AGC shared one processor, what 1201 and 1202 mean, Kepler math in slices, and the priority-versus-timetable design choice. Interactive: the scheduler emulator.
-- [Program Alarm](blog/02-program-alarm.md): the Apollo 11 landing second by second, with the landing replay.
+- [Math in Slices](blog/03-math-in-slices.md): how the AGC shared one processor, what 1201 and 1202 mean, Kepler math in slices, and the priority-versus-timetable design choice. Interactive: the scheduler emulator.
+- [Program Alarm](blog/04-program-alarm.md): the Apollo 11 landing second by second, with the landing replay.
 
 ## License
 

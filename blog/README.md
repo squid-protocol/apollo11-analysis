@@ -4,10 +4,10 @@ Article shells: prose, facts, factoids, data tables and the interactive pages, k
 
 | # | Draft | Story | Interactive |
 |---|---|---|---|
-| 1 | [Math in Slices](01-math-in-slices.md) | How the AGC shared one processor: priorities, the 2-second beat, job slots, Kepler math in slices, what 1201 and 1202 mean, the restart, and the priority-versus-timetable design choice | [scheduler emulator](../emulator/index.html) |
-| 2 | [Program Alarm](02-program-alarm.md) | The Apollo 11 landing second by second: the radar switch and the power flaw, Noun 68, the five alarms, the restarts, P64 to P66, model versus flight | [landing replay](../emulator/landing.html) |
-
-Background piece: [Mathematics Against the Clock](../math-against-the-clock.md).
+| 01 | [Two Spacecraft, One Program](../article.md) | How alike the command module and lunar module programs are, routine by routine (lives at the repo root) | [twin viewer](../viewer/index.html) |
+| 02 | [Mathematics Against the Clock](../math-against-the-clock.md) | Fixed-point scales, short approximations, iteration budgets and the two-second beat (lives at the repo root) | none |
+| 03 | [Math in Slices](03-math-in-slices.md) | How the AGC shared one processor: priorities, the 2-second beat, job slots, Kepler math in slices, what 1201 and 1202 mean, the restart, and the priority-versus-timetable design choice | [scheduler emulator](../emulator/index.html) |
+| 04 | [Program Alarm](04-program-alarm.md) | The Apollo 11 landing second by second: the radar switch and the power flaw, Noun 68, the five alarms, the restarts, P64 to P66, model versus flight | [landing replay](../emulator/landing.html) |
 
 ## Rules for these drafts
 
@@ -19,7 +19,7 @@ Background piece: [Mathematics Against the Clock](../math-against-the-clock.md).
 
 ```
 python3 -I tools/emulator_data.py .     # emulator/index.html and emulator/landing.html
-python3 -I tools/build_blog.py .        # blog/*.md -> blog/*.html (needs pandoc)
+python3 -I tools/build_blog.py .        # blog/NN-*.md -> blog/*.html (needs pandoc)
 ```
 
 The HTML pages embed the emulator by relative iframe, so open them from a checkout (or serve the repo folder with `python3 -m http.server`).
