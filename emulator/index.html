@@ -101,6 +101,31 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--srv);backgr
 .notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .notes ul{margin:0;padding-left:20px}.notes li{margin:4px 0}
 .notes p{margin:0 0 8px}
+.hbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.hbtn button,.hbtn a{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #4a514d;background:var(--panel2);color:var(--elmute);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.hbtn .main{background:var(--el);color:#10220f;border-color:var(--el);font-weight:600}
+.now{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:color-mix(in srgb,var(--srv) 9%,var(--paper));border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:15px;line-height:1.45;min-height:66px}
+.now>b{font:600 12px "IBM Plex Sans",sans-serif;background:var(--panel);color:var(--el);border-radius:4px;padding:2px 7px;margin-top:2px}
+#tip{position:fixed;z-index:70;max-width:min(320px,calc(100vw - 24px));background:#121513;color:#e4ebe4;border:1px solid #3a403c;border-radius:8px;padding:8px 11px;font-size:14px;line-height:1.45;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#tip[hidden]{display:none}
+#tip b{color:#8dffa8}
+.tour{position:fixed;z-index:60;right:16px;bottom:16px;width:min(400px,calc(100vw - 32px));background:var(--panel);color:#e4ebe4;border-radius:12px;padding:16px 16px 14px;box-shadow:0 12px 40px rgba(0,0,0,.5);border:1px solid #4a514d}
+.tour[hidden]{display:none}
+.tour .n{font:600 13px "IBM Plex Mono",monospace;color:var(--el)}
+.tour h3{margin:4px 0 6px;color:#fff;font-size:19px;line-height:1.2}
+.tour p{margin:0 0 12px;font-size:15px;line-height:1.5}
+.tour .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tour button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid #4a514d;background:var(--panel2);color:#e4ebe4;cursor:pointer}
+.tour .nx{background:var(--el);color:#10220f;border-color:var(--el);font-weight:600}
+.tour .act{background:var(--amber);color:#2a1a00;border-color:var(--amber);font-weight:600}
+.tour .x{margin-left:auto;background:none;border:0;color:var(--elmute);text-decoration:underline}
+.spot{position:relative;z-index:45;box-shadow:0 0 0 4px var(--amber),0 0 0 100vmax rgba(0,0,0,.38);border-radius:10px}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 24px;margin:0}
+.gl div{border-top:1px solid var(--line);padding-top:8px}
+.gl dt{font-weight:600}
+.gl dd{margin:2px 0 0;font-size:15px;color:var(--ink)}
+.gl dd .src{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.tour{right:8px;left:8px;bottom:8px;width:auto}}
 footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:100ch}
 @media(max-width:1100px){.kgrid,.bot,.notes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
@@ -110,11 +135,13 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:1
 <body>
 <header>
   <h1>Math in slices: the Apollo 11 scheduler</h1>
-  <p class="lede">The lunar module's computer never ran a long calculation in one go. A two-second clock started the navigation job, display jobs cut in above it, and a slow orbit solve crept forward in the gaps, paused before every interpretive instruction. This emulator runs that scheduler with a real Kepler solve. Push the load up and watch the job slots fill until the computer raises 1201 or 1202 and restarts. Click any part to see the flight code behind it.</p>
+  <p class="lede">The Apollo 11 lunar module's computer had to steer the landing and work out orbits at the same time, on one slow processor. It managed by taking turns: urgent jobs first, and long calculations cut into small slices that ran whenever there was a gap. This page runs those rules so you can watch it happen, then overload it until it raises the famous 1201 alarm. Hover over anything for a plain explanation; click it to see the flight code.</p>
+  <div class="hbtn"><button class="main" id="tourGo" type="button">Take the guided tour</button><a href="#words">What the words mean</a></div>
 </header>
 <main>
   <section class="top">
-    <div class="box">
+    <div class="box" id="tlbox">
+      <div class="now" id="nowbox"><b>NOW</b><span id="now">Starting up.</span></div>
       <div class="btns">
         <button class="go" id="play" type="button">Pause</button>
         <button id="step" type="button">Step 10 ms</button>
@@ -125,66 +152,66 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:1
         <button class="pre" type="button" data-pre="over">Overload</button>
       </div>
       <div class="tl" id="tl">
-        <button class="lane" type="button" data-src="dap"><b><i style="background:var(--irq)"></i>Interrupts</b><small>Waitlist, stolen</small></button>
-        <button class="lane" type="button" data-src="mondo"><b><i style="background:var(--mon)"></i>PRIO30</b><small>MONDO display</small></button>
-        <button class="lane" type="button" data-src="readaccs"><b><i style="background:var(--srv)"></i>PRIO20</b><small>SERVICER</small></button>
-        <button class="lane" type="button" data-src="v82"><b><i style="background:var(--kep)"></i>PRIO7</b><small>Kepler</small></button>
-        <button class="lane" type="button" data-src="idle"><b><i style="background:var(--idle);box-shadow:inset 0 0 0 1px var(--steal)"></i>Idle</b><small>DUMMYJOB</small></button>
-        <div class="fig"><canvas id="cv"></canvas></div>
+        <button class="lane" type="button" data-src="dap" data-tip="Interrupts: tiny timed jobs that jump ahead of everything, such as the autopilot every 0.1 s and the accelerometer read every 2 s. Grey is time the hardware took for its own counters."><b><i style="background:var(--irq)"></i>Interrupts</b><small>Waitlist, stolen</small></button>
+        <button class="lane" type="button" data-src="mondo" data-tip="Priority 30: refreshing a display the crew asked to watch. It is the highest priority here, so it cuts in front of navigation."><b><i style="background:var(--mon)"></i>PRIO30</b><small>MONDO display</small></button>
+        <button class="lane" type="button" data-src="readaccs" data-tip="Priority 20: SERVICER, the navigation and guidance job. A new copy starts every 2 seconds; the two shades of green tell neighbouring copies apart."><b><i style="background:var(--srv)"></i>PRIO20</b><small>SERVICER</small></button>
+        <button class="lane" type="button" data-src="v82" data-tip="Priority 7: the orbit calculation (Kepler). Lowest priority, so it only runs when nothing more important is waiting."><b><i style="background:var(--kep)"></i>PRIO7</b><small>Kepler</small></button>
+        <button class="lane" type="button" data-src="idle" data-tip="Idle: nothing to do. The computer loops in DUMMYJOB and switches off its activity light."><b><i style="background:var(--idle);box-shadow:inset 0 0 0 1px var(--steal)"></i>Idle</b><small>DUMMYJOB</small></button>
+        <div class="fig"><canvas id="cv" data-tipfn="cv"></canvas></div>
       </div>
-      <div class="load" id="load"></div>
+      <div class="load" id="load" data-tip="How the last 2 seconds of computer time were shared out, by kind of work."></div>
       <div class="legend" id="legend"></div>
     </div>
-    <aside class="dsky" aria-label="Computer state">
+    <aside class="dsky" id="dsky" aria-label="Computer state">
       <div class="regs">
-        <button class="reg" type="button" data-src="bailout"><span>PROG ALARM</span><b id="rAl">0000</b></button>
-        <button class="reg" type="button" data-src="redoctr"><span>RESTARTS</span><b id="rRe">0</b></button>
-        <button class="reg" type="button" data-src="beat"><span>TIME S</span><b id="rT">0.0</b></button>
+        <button class="reg" type="button" data-src="bailout" data-tip="The last alarm code. 1201 = no VAC area free, 1202 = no core set free. 0000 = no alarm yet."><span>PROG ALARM</span><b id="rAl">0000</b></button>
+        <button class="reg" type="button" data-src="redoctr" data-tip="How many times the software has restarted itself to recover from an alarm. The real computer kept this count in REDOCTR."><span>RESTARTS</span><b id="rRe">0</b></button>
+        <button class="reg" type="button" data-src="beat" data-tip="Simulated seconds since the start."><span>TIME S</span><b id="rT">0.0</b></button>
       </div>
       <div class="lamps">
-        <button class="lamp g" id="lAct" type="button" data-src="idle">COMP ACTY</button>
-        <button class="lamp a" id="lProg" type="button" data-src="bailout">PROG</button>
-        <button class="lamp a" id="lRst" type="button" data-src="enema">RESTART</button>
+        <button class="lamp g" id="lAct" type="button" data-src="idle" data-tip="COMP ACTY, a real lamp on the astronauts' keyboard: lit while the computer is busy with a job, dark while it idles.">COMP ACTY</button>
+        <button class="lamp a" id="lProg" type="button" data-src="bailout" data-tip="PROG lamp: lit for a few seconds after a program alarm.">PROG</button>
+        <button class="lamp a" id="lRst" type="button" data-src="enema" data-tip="RESTART lamp: lit during and just after a software restart.">RESTART</button>
       </div>
       <div class="slots">
-        <h3><span id="coreH">Core sets</span><button type="button" data-src="cores8">source</button></h3>
+        <h3><span id="coreH" data-tip="Core sets are job slots. Every running, waiting or sleeping job needs one to hold its working registers. The lunar module had 8. A new job that finds none free triggers alarm 1202.">Core sets</span><button type="button" data-src="cores8">source</button></h3>
         <div class="cells" id="cores"></div>
       </div>
       <div class="slots">
-        <h3><span id="vacH">VAC areas</span><button type="button" data-src="vac">source</button></h3>
+        <h3><span id="vacH" data-tip="VAC areas are scratch pads for jobs written in the interpreter, the AGC's built-in language for vector math. There were 5. A new interpreter job that finds none free triggers alarm 1201.">VAC areas</span><button type="button" data-src="vac">source</button></h3>
         <div class="cells v" id="vacs"></div>
       </div>
     </aside>
   </section>
 
-  <section class="box">
+  <section class="box" id="ctrlbox">
     <h2>Load the computer</h2>
     <div class="ctrl">
-      <div><label for="srv">SERVICER work per 2 s beat <output id="srvO"></output></label><input id="srv" type="range" min="0" max="2400" step="50"><p>Navigation and guidance each pass; 0 = coasting, no SERVICER.</p></div>
-      <div><label for="mon">Monitor displays <output id="monO"></output></label><input id="mon" type="range" min="0" max="4" step="1"><p>Each re-requests a PRIO30 MONDO job every second.</p></div>
-      <div><label for="steal">Cycles stolen by hardware <output id="stealO"></output></label><input id="steal" type="range" min="0" max="30" step="1"><p>Counter increments take memory cycles from every program.</p></div>
-      <div><label id="coreL">Core sets</label><div class="seg" role="group" aria-labelledby="coreL"><button type="button" data-k="cores" data-v="8">8, Luminary (LM)</button><button type="button" data-k="cores" data-v="7">7, Comanche (CM)</button></div></div>
-      <div><label id="guessL">Kepler's first guess</label><div class="seg" role="group" aria-labelledby="guessL"><button type="button" data-k="guess" data-v="last">Last answer, rescaled</button><button type="button" data-k="guess" data-v="poor">Poor but valid</button></div></div>
-      <div><label id="numL">Arithmetic</label><div class="seg" role="group" aria-labelledby="numL"><button type="button" data-k="num" data-v="fix">28-bit fixed point</button><button type="button" data-k="num" data-v="f64">Modern float64</button></div></div>
-      <div><label id="spdL">Speed</label><div class="seg" role="group" aria-labelledby="spdL"><button type="button" data-k="speed" data-v="0.25">¼×</button><button type="button" data-k="speed" data-v="0.5">½×</button><button type="button" data-k="speed" data-v="1">1×</button><button type="button" data-k="speed" data-v="3">3×</button></div></div>
+      <div data-tip="How many milliseconds of work navigation needs every 2 seconds. Past roughly 1,800 ms the computer cannot keep up, and copies start to pile up."><label for="srv">SERVICER work per 2 s beat <output id="srvO"></output></label><input id="srv" type="range" min="0" max="2400" step="50"><p>Navigation and guidance each pass; 0 = coasting, no SERVICER.</p></div>
+      <div data-tip="Each display the crew watches adds a short, high-priority refresh job every second."><label for="mon">Monitor displays <output id="monO"></output></label><input id="mon" type="range" min="0" max="4" step="1"><p>Each re-requests a PRIO30 MONDO job every second.</p></div>
+      <div data-tip="Some hardware writes its counters straight into memory, taking cycles from every program. Historical accounts of the Apollo 11 landing describe extra counter traffic; that history is not taken from the code."><label for="steal">Cycles stolen by hardware <output id="stealO"></output></label><input id="steal" type="range" min="0" max="30" step="1"><p>Counter increments take memory cycles from every program.</p></div>
+      <div data-tip="The lunar module had 8 job slots; the command module's computer had 7. Try 7 under overload."><label id="coreL">Core sets</label><div class="seg" role="group" aria-labelledby="coreL"><button type="button" data-k="cores" data-v="8">8, Luminary (LM)</button><button type="button" data-k="cores" data-v="7">7, Comanche (CM)</button></div></div>
+      <div data-tip="Where Kepler's search starts. A guess close to the answer needs fewer passes."><label id="guessL">Kepler's first guess</label><div class="seg" role="group" aria-labelledby="guessL"><button type="button" data-k="guess" data-v="last">Last answer, rescaled</button><button type="button" data-k="guess" data-v="poor">Poor but valid</button></div></div>
+      <div data-tip="The AGC had no floating point. 28-bit fixed point rounds every number to a fixed grid; float64 is what a modern computer uses."><label id="numL">Arithmetic</label><div class="seg" role="group" aria-labelledby="numL"><button type="button" data-k="num" data-v="fix">28-bit fixed point</button><button type="button" data-k="num" data-v="f64">Modern float64</button></div></div>
+      <div data-tip="How fast simulated time runs compared with real time."><label id="spdL">Speed</label><div class="seg" role="group" aria-labelledby="spdL"><button type="button" data-k="speed" data-v="0.25">¼×</button><button type="button" data-k="speed" data-v="0.5">½×</button><button type="button" data-k="speed" data-v="1">1×</button><button type="button" data-k="speed" data-v="3">3×</button></div></div>
     </div>
   </section>
 
-  <section class="box kgrid">
+  <section class="box kgrid" id="kbox">
     <div>
       <h2>The orbit solve, one slice at a time</h2>
       <p class="kstage" id="kst"></p>
       <div class="kfig">
-        <div><small>Solve</small><b id="kN">0</b></div>
-        <div><small>Iteration</small><b id="kI">0 / 20</b></div>
-        <div><small>Time error</small><b id="kE">–</b></div>
-        <div><small>Slices so far</small><b id="kS">0</b></div>
+        <div data-tip="How many orbit calculations have started so far."><small>Solve</small><b id="kN">0</b></div>
+        <div data-tip="Passes through the search loop for this solve. The code allows at most 20."><small>Iteration</small><b id="kI">0 / 20</b></div>
+        <div data-tip="How far the predicted flight time is from the target time, in hundredths of a second. 0 means solved."><small>Time error</small><b id="kE">–</b></div>
+        <div data-tip="How many separate pieces this solve has run in. Each gap between pieces was a pause for more important work."><small>Slices so far</small><b id="kS">0</b></div>
       </div>
       <div class="cap"><span>KEPLOOP bracket on x (√m): XMIN to XMAX, the bar is x</span><button class="src" type="button" data-src="k_bound">source</button></div>
-      <div class="bar" id="kBar"><div class="in" id="kIn"></div><div class="x" id="kX"></div></div>
+      <div class="bar" id="kBar" data-tip="The answer x lies somewhere in the shaded range. Each pass moves one end of the range inward until it pins the answer. The dark bar is the current x."><div class="in" id="kIn"></div><div class="x" id="kX"></div></div>
       <div class="cap"><span>0</span><span id="kXm"></span></div>
       <div class="cap" style="margin-top:12px"><span>This solve on the clock: magenta = running, gaps = paused for other work</span></div>
-      <div class="strip" id="kStrip"></div>
+      <div class="strip" id="kStrip" data-tip="This solve on a clock: magenta is when it ran, gaps are when it was paused for more important work."></div>
       <p class="where" id="kSum" style="margin-top:6px"></p>
     </div>
     <div>
@@ -194,7 +221,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:1
   </section>
 
   <section class="bot">
-    <div class="box">
+    <div class="box" id="srcbox">
       <h2 id="srcT">Source</h2>
       <p class="where" id="srcW"></p>
       <div class="listing"><pre id="srcC"></pre></div>
@@ -203,6 +230,24 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:1
       <h2>Event log</h2>
       <ul class="log" id="log" aria-live="off"></ul>
     </div>
+  </section>
+
+  <section class="box" id="words">
+    <h2>Plain words</h2>
+    <dl class="gl">
+      <div><dt>Job</dt><dd>A piece of work the computer has been asked to do, such as navigation or a display refresh. <button class="src" type="button" data-src="novac">source</button></dd></div>
+      <div><dt>Priority</dt><dd>A job's rank. The highest-priority waiting job runs next; a newcomer takes over only if it ranks strictly higher. <button class="src" type="button" data-src="newprio">source</button></dd></div>
+      <div><dt>Yield point</dt><dd>A moment where a running job checks whether something more important is waiting and steps aside. The interpreter checks before every instruction. <button class="src" type="button" data-src="yield">source</button></dd></div>
+      <div><dt>Interrupt (Waitlist task)</dt><dd>A very short task fired by a timer. It jumps ahead of every job, does its bit, and gets out of the way. <button class="src" type="button" data-src="dap">source</button></dd></div>
+      <div><dt>Core set</dt><dd>A job slot: a few memory cells holding one job's place and priority. The lunar module had 8. <button class="src" type="button" data-src="cores8">source</button></dd></div>
+      <div><dt>VAC area</dt><dd>A scratch pad for jobs that use the interpreter's vector math. There were 5. <button class="src" type="button" data-src="vac">source</button></dd></div>
+      <div><dt>1201 and 1202</dt><dd>Alarms for “no scratch pad free” (1201) and “no job slot free” (1202): the computer had more work than room to hold it. <button class="src" type="button" data-src="alarm1202">source</button></dd></div>
+      <div><dt>Restart</dt><dd>The computer's way out of an alarm: drop every job, then restart only the protected ones from their last checkpoint. <button class="src" type="button" data-src="freeall">source</button></dd></div>
+      <div><dt>Checkpoint (PHASCHNG)</dt><dd>A note a job leaves saying where to pick up if the computer restarts. Navigation sets one at the start of every pass. <button class="src" type="button" data-src="phaschng">source</button></dd></div>
+      <div><dt>SERVICER</dt><dd>The navigation and guidance job during powered flight, started every 2 seconds after the accelerometers are read. <button class="src" type="button" data-src="readaccs">source</button></dd></div>
+      <div><dt>Kepler's equation</dt><dd>Given where a spacecraft is and how fast it moves, where will it be after a set time? It has no direct formula, so the computer searches for the answer pass by pass. <button class="src" type="button" data-src="kepcost">source</button></dd></div>
+      <div><dt>Interpreter</dt><dd>A small language built into the AGC for vector and matrix math. Compact to write but slow to run, which is why long math could be paused between its instructions. <button class="src" type="button" data-src="timecrit">source</button></dd></div>
+    </dl>
   </section>
 
   <section class="box notes">
@@ -230,6 +275,11 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:1
     </div>
   </section>
 </main>
+<div id="tip" role="tooltip" hidden></div>
+<div class="tour" id="tour" role="dialog" aria-label="Guided tour" hidden>
+  <div class="n" id="tN"></div><h3 id="tH"></h3><p id="tP"></p>
+  <div class="row"><button id="tB" type="button">Back</button><button class="nx" id="tF" type="button">Next</button><button class="act" id="tA" type="button" hidden></button><button class="x" id="tX" type="button">Close</button></div>
+</div>
 <footer>Source: the Virtual AGC transcription of Luminary099 (lunar module, Apollo 11) and Comanche055 (command module), from the chrislgarry/Apollo-11 repository; line numbers match its master branch. Every quoted line was checked against the source when this page was built (tools/emulator_data.py). Part of squid-protocol/apollo11-analysis.</footer>
 <script>window.SRC = {"novac":{"program":"Luminary099","file":"EXECUTIVE.agc","first":34,"hits":[34,37,50,52],"code":["# TO ENTER A JOB REQUEST REQUIRING NO VAC AREA:","","                COUNT*  $$/EXEC","NOVAC           INHINT","                AD      FAKEPRET        # LOC(MPAC +6) - LOC(QPRET)","                TS      NEWPRIO         # PRIORITY OF NEW JOB + NOVAC C(FIXLOC)","","                EXTEND","                INDEX   Q               # Q WILL BE UNDISTURBED THROUGHOUT.","                DCA     0               # 2CADR OF JOB ENTERED.","                DXCH    NEWLOC","                CAF     EXECBANK","                XCH     FBANK","                TS      EXECTEM1","                TCF     NOVAC2          # ENTER EXECUTIVE BANK.","","# TO ENTER A JOB REQUEST REQUIREING A VAC AREA -- E.G., ALL (PARTIALLY) INTERPRETIVE JOBS.","","FINDVAC         INHINT","                TS      NEWPRIO","                EXTEND","                INDEX   Q","                DCA     0"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L34-L56"},"vac":{"program":"Luminary099","file":"EXECUTIVE.agc","first":127,"hits":[129,134,142,146,147],"code":["","# Page 1106","# LOCATE AN AVAILABLE VAC AREA","","                BANK    01","                COUNT*  $$/EXEC","FINDVAC2        TS      EXECTEM1        # (SAVE CALLER'S BANK FIRST.)","                CCS     VAC1USE","                TCF     VACFOUND","                CCS     VAC2USE","                TCF     VACFOUND","                CCS     VAC3USE","                TCF     VACFOUND","                CCS     VAC4USE","                TCF     VACFOUND","                CCS     VAC5USE","                TCF     VACFOUND","                LXCH    EXECTEM1","                CA      Q","                TC      BAILOUT1","                OCT     1201            # NO VAC AREAS."],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L127-L147"},"cores":{"program":"Luminary099","file":"EXECUTIVE.agc","first":155,"hits":[155,157,162],"code":["NOVAC2          CAF     ZERO            # NOVAC ENTERS HERE.  FIND A CORE SET.","                TS      LOCCTR","                CAF     NO.CORES        # SEVEN SETS OF ELEVEN REGISTERS EACH.","NOVAC3          TS      EXECTEM2","                INDEX   LOCCTR","                CCS     PRIORITY        # EACH PRIORITY REGISTER CONTAINS -0 IF","                TCF     NEXTCORE        # THE CORESPONDING CORE SET IS AVAILABLE.","NO.CORES        DEC     7","                TCF     NEXTCORE        # AN ACTIVE JOB HAS A POSITIVE PRIORITY","                                        # BUT A DORMANT JOB'S PRIORITY IS NEGATIVE"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L155-L164"},"cores8":{"program":"Luminary099","file":"ERASABLE_ASSIGNMENTS.agc","first":374,"hits":[374,381,383],"code":["# DYNAMICALLY ALLOCATED CORE SETS FOR JOBS      (84D)","","MPAC            ERASE   +6              # MULTI-PURPOSE ACCUMULATOR.","MODE            ERASE                   # +1 FOR TP, +0 FOR DP, OR -1 FOR VECTOR.","LOC             ERASE                   # LOCATION ASSOCIATED WITH JOB.","BANKSET         ERASE                   # USUALLY CONTAINS BBANK SETTING.","PUSHLOC         ERASE                   # WORD OF PACKED INTERPRETIVE PARAMETERS.","PRIORITY        ERASE                   # PRIORITY OF PRESENT JOB AND WORK AREA.","","                ERASE   +83D            # EIGHT SETS OF 12 REGISTERS EACH"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ERASABLE_ASSIGNMENTS.agc#L374-L383"},"cores7cm":{"program":"Comanche055","file":"EXECUTIVE.agc","first":154,"hits":[156,161],"code":["NOVAC2          CAF     ZERO            # NOVAC ENTERS HERE. FIND A CORE SET.","                TS      LOCCTR","                CAF     NO.CORES        # SEVEN SETS OF ELEVEN REGISTERS EACH.","NOVAC3          TS      EXECTEM2","                INDEX   LOCCTR","                CCS     PRIORITY        # EACH PRIORITY REGISTER CONTAINS -0 IF","                TCF     NEXTCORE        # THE CORRESPONDING CORE SET IS AVAILABLE.","NO.CORES        DEC     6"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Comanche055/EXECUTIVE.agc#L154-L161"},"alarm1202":{"program":"Luminary099","file":"EXECUTIVE.agc","first":201,"hits":[201,207,208],"code":["NEXTCORE        CAF     COREINC","                ADS     LOCCTR","                CCS     EXECTEM2","                TCF     NOVAC3","                LXCH    EXECTEM1","                CA      Q","                TC      BAILOUT1        # NO CORE SETS AVAILABLE.","                OCT     1202"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L201-L208"},"newprio":{"program":"Luminary099","file":"EXECUTIVE.agc","first":189,"hits":[192,193,194,195],"code":["SETLOC          DXCH    NEWLOC          # SET UP THE LOCATION REGISTERS FOR THIS","                INDEX   LOCCTR","                DXCH    LOC","                INDEX   NEWJOB          # THIS INDEX INSTRUCTION INSURES THAT THE","                CS      PRIORITY        # HIGHEST ACTIVE PRIORITY WILL BE COMPARED","                AD      NEWPRIO         # WITH THE NEW PRIORITY TO SEE IF NEWJOB","                EXTEND                  # SHOULD BE SET TO SIGNAL A SWITCH.","                BZMF    ENDFIND","                CA      LOCCTR          # LOCCTR IS LEFT SET AT THIS CORE SET IF","                TS      NEWJOB          # THE CALLER WANTS TO LOAD ANY MPAC","                TCF     ENDFIND         # REGISTERS, ETC."],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L189-L199"},"endofjob":{"program":"Luminary099","file":"EXECUTIVE.agc","first":369,"hits":[369],"code":["# RELEASE THIS CORE SET AND VAC AREA AND SCAN FOR THE JOB OF HIGHEST ACTIVE PRIORITY.","","ENDJOB1         INHINT","                CS      ZERO","                TS      BUF     +1","                XCH     PRIORITY"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L369-L374"},"ejscan":{"program":"Luminary099","file":"EXECUTIVE.agc","first":388,"hits":[388,393,394],"code":["EJSCAN          CCS     PRIORITY +12D","                TC      EJ1","                TC      CCSHOLE","                TCF     +1","","                CCS     PRIORITY +24D   # EXAMINE EACH PRIORITY REGISTER TO FIND","                TC      EJ1             # THE JOB OF HIGHEST ACTIVE PRIORITY.","                TC      CCSHOLE","                TCF     +1","","                CCS     PRIORITY +36D"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L388-L398"},"idle":{"program":"Luminary099","file":"EXECUTIVE.agc","first":459,"hits":[459,464,467],"code":["# IDLING AND COMPUTER ACTIVITY (GREEN) LIGHT MAINTENANCE. THE IDLING ROUTINE IS NOT A JOB IN ITSELF,","# BUT RATHER A SUBROUTINE OF THE EXECUTIVE.","","                EBANK=  SELFRET         # SELF-CHECK STORAGE IN EBANK.","","DUMMYJOB        CS      ZERO            # SET NEWJOB TO -0 FOR IDLING.","                TS      NEWJOB","                RELINT","                CS      TWO             # TURN OFF THE ACTIVITY LIGHT.","                EXTEND","                WAND    DSALMOUT","ADVAN           CCS     NEWJOB          # IS THE NEWJOB ACTIVE?"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L459-L470"},"chang1":{"program":"Luminary099","file":"EXECUTIVE.agc","first":70,"hits":[70,72],"code":["# TO SUSPEND A BASIC JOB SO A HIGHER PRIORITY JOB MAY BE SERVICED:","","CHANG1          LXCH    Q"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L70-L72"},"yield":{"program":"Luminary099","file":"INTERPRETER.agc","first":74,"hits":[81,82],"code":["DANZIG          CA      BANKSET                 # SET BBANK BEFORE TESTING NEWJOB SO THAT","                TS      BBANK                   # IT MAY BE SAVED DIRECTLY BY CHANJOB.","","NOIBNKSW        CCS     EDOP                    # SEE IF AN ORDER CODE IS LEFT OVER FROM","                TCF     OPJUMP                  # THE LAST PAIR RETRIEVED.  IF SO, EXECUTE.","                                                # EDOP IS SET TO ZERO ON ITS RE-EDITIING.","","                CCS     NEWJOB                  # SEE IF A JOB OF HIGHER PRIORITY IS","                TCF     CHANG2                  # PRESENT, AND IF SO, CHANGE JOBS.","","                INCR    LOC                     # ADVANCE THE LOCATION COUNTER.","","# ITRACE (1) REFERS TO \"NEWOPS\""],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/INTERPRETER.agc#L74-L86"},"timecrit":{"program":"Luminary099","file":"THE_LUNAR_LANDING.agc","first":296,"hits":[296],"code":["                TC      INTPRET         # TO INTERPRETIVE AS TIME IS NOT CRITICAL"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/THE_LUNAR_LANDING.agc#L296-L296"},"beat":{"program":"Luminary099","file":"SERVICER.agc","first":69,"hits":[73,74],"code":["                2CADR   NORMLIZE","","                CA      TWO             # 5.2SPOT FOR REREADAC AND NORMLIZE","GOREADAX        TC      GNUTFAZ5","                CA      2SECS           # WAIT TWO SECONDS FOR READACCS","                TC      VARDELAY"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L69-L74"},"readaccs":{"program":"Luminary099","file":"SERVICER.agc","first":77,"hits":[77,82,97,98,100],"code":["# ************* READACCS ****************","","READACCS        CS      OCT37771        # THIS PIECE OF CODING ATTEMPTS TO","                AD      TIME5           # SYNCHRONIZE READACCS WITH THE DIGITAL","                CCS     A               # AUTOPILOT SO THAT A PAXIS RUPT WILL","                CS      ONE             # OCCUR APPROXIMATELY 70 MILLISECONDS","                TCF     +2              # FOLLOWING THE READACCS RUPT.  THE 70 MS","                CA      ONE             # OFFSET WAS CHOSEN SO THAT THE PAXIS"," +2             ADS     TIME5           # RUPT WOULD NOT OCCUR SIMULTANEOUSLY","                                        # WITH ANY OF THE 8 SUBSEQUENT R10,R11","                                        # INTERRUPTS -- THUS MINIMIZING THE POSS-","                                        # IBILITY OF LOSING DOWNRUPTS.","","                TC      PIPASR          # READ THE PIPAS.","","PIPSDONE        CA      FIVE","                TC      GNUFAZE5","REDO5.5         CAF     ONE","                TS      PIPAGE","","                CA      PRIO20","                TC      FINDVAC","                EBANK=  DVCNTR","                2CADR   SERVICER        # SET UP SERVICER JOB"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L77-L100"},"phaschng":{"program":"Luminary099","file":"SERVICER.agc","first":173,"hits":[175],"code":["# ************* SERVICER ****************","","SERVICER        TC      PHASCHNG        # RESTART REREADAC + SERVICER","                OCT     16035","                OCT     20000","                EBANK=  DVCNTR"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L173-L178"},"dap":{"program":"Luminary099","file":"DAPIDLER_PROGRAM.agc","first":190,"hits":[192],"code":["                EXTEND","                WAND    CHAN12","                TCF     SETTIME5        # RETURN IN 100 MSEC."],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/DAPIDLER_PROGRAM.agc#L190-L192"},"t4":{"program":"Luminary099","file":"T4RUPT_PROGRAM.agc","first":144,"hits":[144],"code":["                # THE STATUS OF THE PROCEED PUSHBUTTON IS MONITORED EVERY 120 MILLISECONDS VIA THE CHANNEL 32 BIT 14 INBIT.","                #  THE STATE OF THIS INBIT IS COMPARED WITH ITS STATE DURING THE PREVIOUS T4RUPT AND IS PROCESSED AS FOLLOWS."],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/T4RUPT_PROGRAM.agc#L144-L145"},"mondo":{"program":"Luminary099","file":"PINBALL_GAME_BUTTONS_AND_LIGHTS.agc","first":2378,"hits":[2380,2384,2385,2395],"code":["                TC      KILLMON         # IF KILLER BIT = 1, NO REQUESTS.","                CAF     MONDEL","                TC      WAITLIST        # ENTER WAITLIST REQUEST FOR MONREQ","                EBANK=  DSPCOUNT","                2CADR   MONREQ","","                CAF     CHRPRIO","                TC      NOVAC           # ENTER EXEC REQUEST FOR MONDO","                EBANK=  DSPCOUNT","                2CADR   MONDO","","                TC      TASKOVER","","KILLMON         CAF     ZERO            # ZERO MONSAVE AND TURN KILLER BIT OFF","                TS      MONSAVE","                TS      MONSAVE1        # TURN OFF KILL MONITOR BIT.","                TC      TASKOVER        # TURN OFF EXTERNAL MONITOR BIT.","MONDEL          OCT     144             # FOR 1 SEC MONITOR INTERVALS"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L2378-L2395"},"chrprio":{"program":"Luminary099","file":"PINBALL_GAME_BUTTONS_AND_LIGHTS.agc","first":3414,"hits":[3414],"code":["CHRPRIO         OCT     30000           # EXEC PRIORITY OF CHARIN"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L3414-L3414"},"v82":{"program":"Luminary099","file":"R30.agc","first":264,"hits":[266,267,268,272,273],"code":["V82GON          EXIT                    #  AVERAGE G ON. USE CURRENT STATE VECTOR","                                        # FOR ORBITAL PARAMETER CALCULATIONS.","                CAF     PRIO7           # LESS THAN LAMBERT","                TC      FINDVAC         # V82GON1 WILL PERFORM ORBIT CALCULATIONS","                EBANK=  TFF             # ABOUT PROPER BODY APPROX ONCE PER SEC.","                2CADR   V82GON1","","                RELINT","                CCS     NEWJOB          # WITHOLD V16 N44 UNTIL FIRST ORBIT CALC","                TC      CHANG1          # IS DONE. NOTE: V82GON1 (PRIO7, FINDVAC","                                        # JOB) IS COMPLETED BEFORE V82GON (PRIO7,"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/R30.agc#L264-L274"},"v82loop":{"program":"Luminary099","file":"R30.agc","first":283,"hits":[283,285,286],"code":["V82GON1         TC      INTPRET         # THIS EXEC PROGRAM PERPETUATES ITSELF","                                        # ONCE A SEC UNTIL BIT 5 OF EXTVBACT =0.","                VLOAD   GOTO            # HOLDS OFF CCS NEWJOB BETWEEN RN AND","                        RN              #   VN FETCH SO RN , VN ARE FROM SAME","                        NEXTLINE        #   STATE VECTOR UPDATE."],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/R30.agc#L283-L287"},"v82wait":{"program":"Luminary099","file":"R30.agc","first":316,"hits":[320,321,322],"code":["V82GON3         CAF     BIT5","                MASK    EXTVBACT        # SEE IF ASTRONAUT HAS SIGNALLED TERMINATE","                EXTEND","                BZF     ENDEXT          # YES, TERMINATE VB 82 LOOP","                CAF     1SEC","                TC      BANKCALL        # WAIT ONE SECOND BEFORE REPEATING","                CADR    DELAYJOB        #   ORBITAL PARAMETER COMPUTATION.","                TC      V82GON1"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/R30.agc#L316-L323"},"kepcost":{"program":"Luminary099","file":"CONIC_SUBROUTINES.agc","first":86,"hits":[86,87],"code":["# GUESS, XKFPNEW.  THE AGC COMPUTATION TIME IS APPROXIMATELY .061 SECONDS FOR INITIALIZATION, .065 SECONDS FOR THE","# FINAL COMPUTATIONS, PLUS .083 SECONDS FOR EACH ITERATION."],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L86-L87"},"kepguess":{"program":"Luminary099","file":"CONIC_SUBROUTINES.agc","first":104,"hits":[106,107,109],"code":["#       TAU             * +28           *       DESIRED TRANSFER TIME IN CENTISECONDS (DP)","#                       *               *               MAY BE POS OR NEG AND ABSOLUTE VALUE MAY BE GREATER OR LESS THAN ONE ORBITAL PERIOD.","#       XKEPNEW         * +17 FOR EARTH *       DP GUESS OF ROOT X OF KEPLERS EQN IN SQRT(METERS). SIGN SHOULD AGREE WITH THAT OF TAU.","#                       * +16 FOR MOON  *               AND ABS VALUE SHOULD BE LESS THAN THAT CORRESPONDING TO A PERIOD, VIZ, 2PI SQRT(SEMI-","#                       *               *               MAJOR AXIS), FOR SPEED OF CONVERGENCE, BUT IF EITHER CONDITION FAILS, XKEPNEW IS RESET","#                       *               *               BY KEPLER TO A POOR BUT VALID GUESS."],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L104-L109"},"reentrant":{"program":"Comanche055","file":"CONIC_SUBROUTINES.agc","first":125,"hits":[125,126],"code":["#       KEPLER MUST NOT BE CALLED DIRECTLY SINCE AN INTERRUPTION OF IT WOULD DESTROY THE ERASABLES IT NEEDS TO COMPLETE","#       THE INTERRUPTED JOB.  THEREFORE THE USER MUST CALL CSMCONIC OR LEMCONIC WHICH GUARANTEES NO INTERRUPTS AND WHICH"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Comanche055/CONIC_SUBROUTINES.agc#L125-L126"},"lambert":{"program":"Luminary099","file":"CONIC_SUBROUTINES.agc","first":184,"hits":[184],"code":["# .105 SECONDS FOR INITIALIZATION, .069 SECONDS FOR FINAL COMPUTATIONS, PLUS .205 SECONDS FOR EACH ITERATION."],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L184-L184"},"k_setup":{"program":"Luminary099","file":"CONIC_SUBROUTINES.agc","first":597,"hits":[597,605,606,615,623,629],"code":["KEPLERN         SETPD   BOV","                        0","                        +1","                VLOAD*","                        MUTABLE,1","                STOVL   14D","                        RRECT","                UNIT    SSP","                        ITERCTR","                        20D","                STODL   URRECT","                        36D","                STOVL   R1","                        RRECT","                DOT     SL1R","                        VRECT","                DMP     SL1R","                        1/ROOTMU        # 1/ROOTMU (-17 OR -14)","                STOVL   KEPC1           # C1=R.V/ROOTMU (+17 OR +16)","                        VRECT","                VSQ     DMPR","                        1/MU            # 1/MU (-34 OR -28)","                DMP     SL3","                        R1","                DSU     ROUND","                        D1/64","                STORE   KEPC2           # C2=RV.V/MU -1 (+6)","","                BDSU    SR1R","                        D1/64","                DDV","                        R1","                STORE   ALPHA           # ALPHA=(1-C2)/R1 (-22 OR -20)"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L597-L629"},"k_xmax":{"program":"Luminary099","file":"CONIC_SUBROUTINES.agc","first":631,"hits":[631,640,642,645],"code":["                BPL     DLOAD           # MAXIMUM X DEPENDS ON TYPE OF CONIC","                        1REV","                        -50SC           # -50SC (+12)","                DDV     BOV","                        ALPHA","                        STOREMAX","                SQRT    GOTO","                        STOREMAX","","1REV            SQRT    BDDV","# Page 1175","                        2PISC           # 2PISC (+6)","                BOV","                        STOREMAX","STOREMAX        STORE   XMAX"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L631-L645"},"k_bounds":{"program":"Luminary099","file":"CONIC_SUBROUTINES.agc","first":666,"hits":[666,672,678,694,696,700],"code":["MODDONE         SETPD   DLOAD","                        0","                        XKEPNEW","                STORE   X","                SIGN    BZE","                        TAU.","                        BADX","                BMN     ABS","                        BADX","                DSU     BPL","                        XMAX","                        BADX","STORBNDS        DLOAD   BPL","                        TAU.","                        STOREMIN","                DLOAD   DCOMP","                        XMAX","                STODL   XMIN","                        KEPZERO","                STORE   XMAX","                GOTO","                        DXCOMP","STOREMIN        DLOAD","                        KEPZERO","                STORE   XMIN","DXCOMP          DLOAD   DMPR","# Page 1176","                        TAU.","                        BEE22","                ABS","                STODL   EPSILONT","                        XPREV","XDIFF           BDSU","                        X","                STORE   DELX"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L666-L700"},"k_xi":{"program":"Luminary099","file":"CONIC_SUBROUTINES.agc","first":702,"hits":[702,703,709],"code":["KEPLOOP         DLOAD   DSQ","                        X               # X=XKEP","                NORM    PUSH            # 0D=XSQ (+34 OR +32 -N1)       PL AT 2","                        X1","                DMP     SRR*","                        ALPHA","                        0 -6,1","                STCALL  XI              # XI=ALPHA XSQ (+6)"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L702-L709"},"k_c":{"program":"Luminary099","file":"CONIC_SUBROUTINES.agc","first":867,"hits":[867,868,869],"code":["DELTIME         EXIT                    # MPAC=XI (+6), 0D=XSQ (+34 OR +32 -N1)","                TC      POLY","                DEC     8","                2DEC    .083333334","                2DEC    -.266666684","                2DEC    .406349155","                2DEC    -.361198675","                2DEC    .210153242","                2DEC    -.086221951","                2DEC    .026268812","                2DEC    -.006163316","                2DEC    .001177342","                2DEC    -.000199055"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L867-L879"},"k_s":{"program":"Luminary099","file":"CONIC_SUBROUTINES.agc","first":880,"hits":[882,885],"code":["","                TC      INTPRET","                STODL   S(XI)","                        XI","                EXIT","                TC      POLY","                DEC     8","                2DEC    .031250001","                2DEC    -.166666719","                2DEC    .355555413","                2DEC    -.406347410","                2DEC    .288962094","                2DEC    -.140117894","                2DEC    .049247387","                2DEC    -.013081923","                2DEC    .002806389"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L880-L895"},"k_t":{"program":"Luminary099","file":"CONIC_SUBROUTINES.agc","first":897,"hits":[902,924,925],"code":["                TC      INTPRET","# Page 1181","                DMP     SRR*            #                               PL AT 0","                        0D","                        0 -5,1","                STORE   XSQC(XI)        # XSQC(XI) (+33 OR +31)","                DMP     SL1","                        KEPC1","                RTB     PDDL            # XCH WITH PL. 0D=C1 XSQ C(XI) (+49 OR +46)","                        TPMODE          #                               PL AT 0,3","                DMP     SRR*","                        S(XI)","                        0 -5,1","                DMP     SL1","                        KEPC2","                RTB     PDDL            # 3D=C2 XSQ S(XI) (+35 OR +33)  PL AT 6","                        TPMODE","                        R1","                SR      TAD             #                               PL AT 3","                        6","                NORM    DMP             # TO PRESERVE SIGNIF.","                        X1","                        X","                SR*     TAD             # X(C2 XSQ S(XI) +R1) (+49 OR +46)  PL AT 0","                        0 -3,1","                SL4R    DMPR","                        1/ROOTMU","                STORE   T","                RVQ"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L897-L925"},"k_cmp":{"program":"Luminary099","file":"CONIC_SUBROUTINES.agc","first":710,"hits":[713,714,716,718],"code":["                        DELTIME","                BOV     BDSU","                        TIMEOVFL        # UNLIKELY","                        TAU.","                STORE   DELT            # DELT=DELINDEP","                ABS     BDSU","                        EPSILONT","                BPL     DLOAD","                        KEPCONVG"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L710-L718"},"k_sec":{"program":"Luminary099","file":"CONIC_SUBROUTINES.agc","first":719,"hits":[721,731],"code":["                        T","                DSU     NORM","                        TC","                        X1","                PDDL    NORM","                        DELX","                        X2","                XSU,1   DMP","                        X2","                        DELT","                SLR*    DDV","                        1,1","                SR1     PUSH            # 0D=TRIAL DELX         PL AT 2"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L719-L731"},"k_bound":{"program":"Luminary099","file":"CONIC_SUBROUTINES.agc","first":732,"hits":[735,753,755],"code":["                BPL     DLOAD","                        POSDELX","                        X","                STORE   XMAX            # MOVE MAX BOUND IN","                BDSU    DSU             #                       PL AT 0","                        XMIN","                BOV     BPL","                        NDXCHNGE","                        NDXCHNGE","                DLOAD   GOTO","# Page 1177","                        0D","                        NEWDELX","","NDXCHNGE        DLOAD   DSU","                        XMIN","                        X","                DMPR    GOTO            # TO FORCE MPAC +2 TO ZERO","                        DP9/10","                        NEWDELX","","POSDELX         DLOAD","                        X","                STORE   XMIN            # MOVE MIN BOUND IN","                BDSU    DSU             #                       PL AT 0","                        XMAX"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L732-L757"},"k_next":{"program":"Luminary099","file":"CONIC_SUBROUTINES.agc","first":763,"hits":[763,765,770,771,774,776,780],"code":["NEWDELX         STORE   DELX","                BZE     DAD","                        KEPCONVG","                        X","                STODL   X","                        T","                STORE   TC","BRNCHCTR        RTB     BHIZ","                        CHECKCTR","                        KEPCONVG","                GOTO","                        KEPLOOP         # ITERATE","","PDXCHNGE        DLOAD   DSU","                        XMAX","                        X","                DMPR    GOTO            # TO FORCE MPAC +2 TO ZERO","                        DP9/10","                        NEWDELX"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L763-L781"},"k_done":{"program":"Luminary099","file":"CONIC_SUBROUTINES.agc","first":809,"hits":[809,858,860,862,864],"code":["KEPCONVG        DLOAD   SR4R","                        R1","                DSU     VXSC","                        XSQC(XI)","                        URRECT","                VSL1    PDDL            # 0D=(R1-XSQC(XI))URRECT (+33 OR +31)","                        X","                DSQ     NORM","                        X1","                DMPR    DMPR","                        1/ROOTMU","                        X","                DMP     SRR*","                        S(XI)","                        0 -7,1","                BDSU","                        T","                SL1     VXSC","                        VRECT","                VSL1    VAD             #                               PL AT 0","                VSL4","                STORE   RCV             # RCV (+29 OR +27)","","                ABVAL   NORM","                        X2","                STODL   RCNORM","                        XI","                DMPR    DSU","                        S(XI)","                        D1/128","# Page 1179","                DMP     SL1R","                        ROOTMU","                DMP     SLR*","                        X","                        0 -3,2","                DDV     VXSC","                        RCNORM","                        URRECT","                VSL1    PDDL            # 0D=URRECT(XI S(XI)-1)X ROOTMU/RCV (+15","                        XSQC(XI)        # OR +13)                       PL AT 6","                SLR*    DDV","                        0 -4,2","                        RCNORM","                BDSU    VXSC","                        D1/256","                        VRECT","                VAD     VSL8","                STADR                   #                               PL AT 0","                STODL   VCV             # VCV (+7 OR +5)","                        T","                STODL   TC","                        X","                STORE   XPREV","                GOTO","                        KEPRTN"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L809-L864"},"bailout":{"program":"Luminary099","file":"ALARM_AND_ABORT.agc","first":189,"hits":[189,196],"code":["BAILOUT1        INHINT","                DXCH    ALMCADR","                CAF     ADR40400","BOTHABRT        TS      ITEMP1","                INDEX   Q","                CAF     0","                TS      L","                TCF     CHKFAIL1"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ALARM_AND_ABORT.agc#L189-L196"},"whimper":{"program":"Luminary099","file":"ALARM_AND_ABORT.agc","first":141,"hits":[144,149],"code":["OCT40400        OCT     40400","","                INHINT","WHIMPER         CA      TWO","                AD      Z","                TS      BRUPT","                RESUME","                TC      POSTJUMP        # RESUME SENDS CONTROL HERE","                CADR    ENEMA"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ALARM_AND_ABORT.agc#L141-L149"},"enema":{"program":"Luminary099","file":"FRESH_START_AND_RESTART.agc","first":281,"hits":[281,290],"code":["ENEMA           INHINT","                TC      STARTSB1","                TCF     GOPROG2A","GOPROG2         TC      STARTSB2","GOPROG2A        TC      LIGHTSET","                CS      RSFLGBTS        # CLEAR BITS 7 AND 14.","                MASK    FLGWRD10","                TS      FLGWRD10","","GOPROG3         CAF     NUMGRPS         # VERIFY PHASE TABLE AGREEMENTS"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L281-L290"},"redoctr":{"program":"Luminary099","file":"FRESH_START_AND_RESTART.agc","first":203,"hits":[203,206],"code":["# COMES HERE FROM LOCATION 4000, GOJAM, RESTART ANY PROGRAMS WHICH MAY HAVE BEEN RUNNING AT THE TIME.","","                EBANK=  LST1","GOPROG          INCR    REDOCTR         # ADVANCE RESTART COUNTER."],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L203-L206"},"groups":{"program":"Luminary099","file":"FRESH_START_AND_RESTART.agc","first":323,"hits":[323,328,329],"code":["                CAF     NUMGRPS         # SEE IF ANY GROUPS RUNNING.","NXTRST          TS      MPAC +5","                DOUBLE","                INDEX   A","                CCS     PHASE1","                TCF     PACTIVE         # PNZ -- GROUP ACTIVE.","                TCF     PINACT          # +0 -- GROUP NOT RUNNING.","","PACTIVE         TS      MPAC","                INCR    MPAC            # ABS OF PHASE.","                INCR    MPAC +6         # INDICATE GROUP DEMANDS PRESENT.","                CA      RACTCADR","                TC      SWCALL          # MUST RETURN TO SWRETURN."],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L323-L335"},"freeall":{"program":"Luminary099","file":"FRESH_START_AND_RESTART.agc","first":507,"hits":[507,508,515],"code":["                CS      ZERO            # MAKE ALL EXECUTIVE REGISTER SETS","                TS      PRIORITY        # AVAILABLE.","                TS      PRIORITY +12D","                TS      PRIORITY +24D","                TS      PRIORITY +36D","                TS      PRIORITY +48D","                TS      PRIORITY +60D","                TS      PRIORITY +72D","                TS      PRIORITY +84D"],"url":"https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L507-L515"}};</script>
 <script>
@@ -432,6 +482,7 @@ function draw() {
     ctx.fillRect(lx, 2, w, 18); ctx.fillStyle = '#fff'; ctx.fillText(lab, lx + 4, 4);
   }
 }
+function setHTML(el, h) { if (el._h !== h) { el._h = h; el.innerHTML = h; } }
 function pct(a, n) { return n ? Math.round(a / n * 100) : 0; }
 function panel() {
   $('rT').textContent = (S.t / 1000).toFixed(1);
@@ -444,13 +495,15 @@ function panel() {
   const live = S.cores.slice(0, P.cores).filter(Boolean).length, vl = S.vacs.filter(Boolean).length;
   $('coreH').textContent = 'Core sets ' + live + ' of ' + P.cores + ' in use';
   $('vacH').textContent = 'VAC areas ' + vl + ' of 5 in use';
-  $('cores').innerHTML = S.cores.map((j, i) => i >= P.cores ? '<div class="cell off">' + (i + 1) + '<br>not in CM</div>' :
-    !j ? '<div class="cell">' + (i + 1) + '<br>free</div>' :
-    '<div class="cell ' + j.cls + (j === S.cur ? ' run' : '') + '"><b>' + esc(j.name) + '</b>PRIO' + j.prio + (j.sleep ? ' zzz' : j === S.cur ? ' run' : ' wait') + '</div>').join('');
-  $('vacs').innerHTML = S.vacs.map((j, i) => !j ? '<div class="cell">' + (i + 1) + '<br>free</div>' : '<div class="cell ' + j.cls + '"><b>' + esc(j.name) + '</b>VAC' + (i + 1) + '</div>').join('');
+  const ca = i => ' data-tipfn="core" data-i="' + i + '"';
+  setHTML($('cores'), S.cores.map((j, i) => i >= P.cores ? '<div class="cell off"' + ca(i) + '>' + (i + 1) + '<br>not in CM</div>' :
+    !j ? '<div class="cell"' + ca(i) + '>' + (i + 1) + '<br>free</div>' :
+    '<div class="cell ' + j.cls + (j === S.cur ? ' run' : '') + '"' + ca(i) + '><b>' + esc(j.name) + '</b>PRIO' + j.prio + (j.sleep ? ' zzz' : j === S.cur ? ' run' : ' wait') + '</div>').join(''));
+  const va = i => ' data-tipfn="vac" data-i="' + i + '"';
+  setHTML($('vacs'), S.vacs.map((j, i) => !j ? '<div class="cell"' + va(i) + '>' + (i + 1) + '<br>free</div>' : '<div class="cell ' + j.cls + '"' + va(i) + '><b>' + esc(j.name) + '</b>VAC' + (i + 1) + '</div>').join(''));
   const b = S.busy, n = b.length, cnt = [0, 0, 0, 0, 0, 0]; for (const v of b) cnt[v]++;
   const parts = [['irq', cnt[0], 'Interrupts'], ['steal', cnt[5], 'Stolen'], ['mon', cnt[1], 'PRIO30'], ['srv', cnt[2], 'SERVICER'], ['kep', cnt[3], 'Kepler'], ['idle', cnt[4], 'Idle']];
-  $('load').innerHTML = parts.map(p => '<span style="width:' + pct(p[1], n) + '%;background:var(--' + p[0] + ')"></span>').join('');
+  setHTML($('load'), parts.map(p => '<span style="width:' + pct(p[1], n) + '%;background:var(--' + p[0] + ')"></span>').join(''));
   $('legend').innerHTML = 'Last 2 s: ' + parts.map(p => esc(p[2]) + ' <b>' + pct(p[1], n) + '%</b>').join(' · ');
   kpanel();
   if (dirtyLog) { dirtyLog = false; $('log').innerHTML = S.log.map(e => '<li' + (e.al ? ' class="al"' : '') + '><time>' + (e.t / 1000).toFixed(3) + '</time><button type="button" data-src="' + esc(e.src) + '">' + esc(e.text) + '</button></li>').join(''); }
@@ -489,6 +542,108 @@ const TITLES = {novac: 'Entering a job: NOVAC and FINDVAC', vac: 'Five VAC areas
   k_setup: 'KEPLERN setup', k_xmax: 'XMAX for one orbit', k_bounds: 'Bounds and tolerance', k_xi: 'KEPLOOP: XI', k_c: 'DELTIME: C series', k_s: 'DELTIME: S series', k_t: 'DELTIME: time T', k_cmp: 'Converged?', k_sec: 'Secant step', k_bound: 'Moving a bound in', k_next: 'Next pass', k_done: 'KEPCONVG'};
 function show(k) { if (!SRC[k]) return; shown = k; $('srcT').textContent = TITLES[k] || 'Source'; listing(k, $('srcW'), $('srcC')); }
 
+// ---- plain-language help: hover tips, the NOW line, the tour ----
+const JOBTXT = {srv: 'SERVICER, the navigation and guidance job', mon: 'MONDO, a display refresh', kep: 'the Kepler orbit calculation'};
+const IRQTXT = {DAP: 'Autopilot interrupt, every 100 ms', T4RUPT: 'T4RUPT: display and hardware checks, every 120 ms', READACCS: 'READACCS: read the accelerometers and start a navigation job', MONREQ: 'MONREQ: schedule a display refresh', 'Request orbit job': 'Ask the Executive to start the orbit job'};
+function jobState(j) { return j.sleep ? 'asleep: it rests a second between solves but keeps its slot' : j === S.cur ? 'running now' : 'waiting for more important work to finish'; }
+function tipFor(el, x, y) {
+  const f = el.dataset.tipfn;
+  if (!f) return el.dataset.tip;
+  if (f === 'core' || f === 'vac') {
+    const i = +el.dataset.i, j = (f === 'core' ? S.cores : S.vacs)[i], nm = (f === 'core' ? 'Core set ' : 'VAC area ') + (i + 1);
+    if (f === 'core' && i >= P.cores) return nm + ' does not exist in the command module computer, which had 7.';
+    if (!j) return nm + ' is free.';
+    const same = S.cores.filter(c => c && c.k === j.k).length;
+    return '<b>' + nm + '</b>: ' + JOBTXT[j.k] + ', priority ' + j.prio + ', ' + jobState(j) + '.' + (j.k === 'srv' && same > 1 ? ' There are ' + same + ' navigation copies queued: the computer is falling behind.' : '');
+  }
+  if (f === 'cv') {
+    const r = el.getBoundingClientRect(), W = r.width, lane = Math.floor((y - r.top) / 46);
+    if (lane < 0 || lane > 4) return null;
+    const t1 = Math.max(S.t, WIN), t = t1 - WIN + (x - r.left) / W * WIN;
+    const al = S.marks.find(m => Math.abs(m.t - t) < WIN / W * 6);
+    let g = null; for (let k = S.segs.length - 1; k >= 0; k--) { const z = S.segs[k]; if (z.lane === lane && z.t0 <= t + 2 && z.t1 >= t - 2) { g = z; break; } }
+    let txt = al ? '<b>Alarm ' + al.code + '</b> at ' + (al.t / 1000).toFixed(2) + ' s. ' : '';
+    if (!g) return txt || (lane === 4 ? null : 'Nothing ran here at ' + (t / 1000).toFixed(2) + ' s.');
+    const span = ' (' + (g.t0 / 1000).toFixed(2) + '–' + (g.t1 / 1000).toFixed(2) + ' s)';
+    const k = g.key, kind = k.replace(/\d+$/, ''), n = k.slice(kind.length);
+    const what = k === 'stolen' ? 'Stolen cycles: hardware counters took this time' : k === 'restart' ? 'Software restart after an alarm' : k === 'idle' ? 'Idle: nothing to do' :
+      lane === LANE.irq ? (IRQTXT[k] || k) : kind === 'srv' ? 'Navigation (SERVICER), copy ' + n : kind === 'kep' ? 'The Kepler orbit calculation' : kind === 'mon' ? 'A display refresh (MONDO)' : k;
+    return txt + what + span + '.';
+  }
+}
+const tip = $('tip'); let tipEl = null, px = 0, py = 0, touchT = 0;
+function placeTip() {
+  const el = document.elementFromPoint(px, py), host = el && el.closest('[data-tip],[data-tipfn]');
+  const txt = host && tipFor(host, px, py);
+  if (!txt) { tip.hidden = true; tipEl = null; return; }
+  tipEl = host; if (tip._h !== txt) { tip._h = txt; tip.innerHTML = txt; } tip.hidden = false;
+  const r = host.getBoundingClientRect(), follow = host.dataset.tipfn === 'cv', tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = follow ? px + 14 : r.left, top = follow ? py + 18 : r.bottom + 8;
+  if (top + th > innerHeight - 8) top = (follow ? py : r.top) - th - 10;
+  tip.style.left = Math.max(8, Math.min(left, innerWidth - tw - 8)) + 'px'; tip.style.top = Math.max(8, top) + 'px';
+}
+document.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (e.pointerType === 'mouse') placeTip(); });
+document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { px = e.clientX; py = e.clientY; placeTip(); touchT = performance.now(); } });
+document.addEventListener('pointerleave', () => { tip.hidden = true; tipEl = null; });
+document.addEventListener('scroll', () => { tip.hidden = true; tipEl = null; }, {passive: true});
+document.addEventListener('focusin', e => { const h = e.target.closest('[data-tip]'); if (h && !h.dataset.tipfn) { const r = h.getBoundingClientRect(); px = r.left + 4; py = r.top + 4; placeTip(); } });
+document.addEventListener('focusout', () => { tip.hidden = true; tipEl = null; });
+
+function narrate() {
+  if (S.restart) return 'Restarting: the computer is clearing every job slot after an alarm.';
+  if (S.t - S.alarmT < 3000) return '<b>Alarm ' + S.alarm + '.</b> ' + (S.alarm === 1201 ? 'A new job needed a scratch pad (VAC area) and all 5 were taken' : 'A new job needed a job slot (core set) and all were taken') + ', so the computer restarted itself. Navigation picks up from its last checkpoint; the orbit calculation starts over.';
+  const live = S.cores.slice(0, P.cores).filter(Boolean), srv = live.filter(j => j.k === 'srv').length, out = [];
+  if (P.srv === 0) out.push('Coasting: no navigation job, so the orbit calculation has the computer mostly to itself.');
+  else if (srv === 0) out.push('Navigation finished this beat early and waits for the next 2-second tick.');
+  else if (srv === 1) out.push('Navigation (SERVICER) is keeping up: one copy at a time.');
+  else out.push('<b>' + srv + ' navigation copies are queued.</b> Each 2-second beat starts a new one before the last is done, so the computer is falling behind' + (S.vacs.filter(Boolean).length >= 4 ? ' and the scratch pads are almost all taken' : '') + '.');
+  const K = S.kep, L = K.live, kj = live.find(j => j.k === 'kep');
+  if (L && kj) {
+    const ran = L.slices.reduce((a, z) => a + z[1] - z[0], 0) / 1000, age = (S.t - L.t0) / 1000;
+    if (age > 4 && ran < age * .1) out.push('The orbit calculation is starved: it has run ' + ran.toFixed(2) + ' s in the last ' + age.toFixed(0) + ' s.');
+    else out.push('The orbit calculation is ' + (S.cur === kj ? 'running' : 'paused, waiting its turn') + (L.it ? ', on pass ' + L.it + ' of its search.' : ', still setting up its search.'));
+  } else if (K.lastDone && kj) out.push('The orbit calculation finished in ' + K.lastDone.it + ' passes and is resting for a second.');
+  const b = S.busy, idle = b.length ? b.filter(v => v === 4).length / b.length : 0;
+  out.push(idle > .2 ? 'Spare time: ' + Math.round(idle * 100) + '% idle.' : idle < .02 ? 'No spare time left.' : 'Little spare time: ' + Math.round(idle * 100) + '% idle.');
+  return out.join(' ');
+}
+let nowT = 0;
+
+const TOUR = [
+  {h: 'Welcome aboard the lunar module', p: 'This is a model of how the Apollo 11 landing computer shared its time. Several jobs needed it at once, and it had one slow processor. The tour takes about two minutes and runs the model for you.', el: null,
+   go() { Object.assign(P, PRE.descent, {speed: 1}); monitors(); playing = true; syncCtl(); }},
+  {h: 'Who has the computer right now', p: 'This strip chart scrolls left like a paper recorder. Each row is one kind of work, and a block means that work had the computer at that moment. Only one thing runs at a time. Hover over any block to see what it was.', el: 'tlbox'},
+  {h: 'The two-second heartbeat', p: 'Every 2 seconds a timer reads the accelerometers and starts SERVICER, the navigation job (green). It works out where the spacecraft is and how to steer, and it ranks above the orbit math.', el: 'tlbox'},
+  {h: 'Higher priority cuts in', p: 'The blue blocks are display refreshes the crew asked to watch, ranked 30, above navigation\'s 20. They jump the queue, but only at a yield point: a moment where the running job checks whether anything more important is waiting.', el: 'tlbox'},
+  {h: 'Long math in slices', p: 'Magenta is a real Kepler orbit calculation at the lowest priority, 7. It runs only in the gaps, so one solve is cut into many slices. Here it searches for the answer pass by pass, and the bar narrows as it closes in.', el: 'kbox'},
+  {h: 'Job slots and scratch pads', p: 'Every job needs a slot (a core set; the lunar module had 8). Jobs doing vector math also need a scratch pad (a VAC area; there were 5). Hover over a slot to see who holds it. When none are free, the computer raises an alarm.', el: 'dsky'},
+  {h: 'Now overload it', p: 'This sets navigation to 1,900 ms of work per 2 seconds, adds three displays, and has hardware steal a quarter of the cycles. Navigation can no longer finish before the next beat starts another copy. Watch the copies pile into the slots.', el: 'dsky',
+   go() { Object.assign(P, PRE.over, {speed: 3}); monitors(); playing = true; syncCtl(); }},
+  {h: 'Alarm 1201 and the restart', p: 'Once the fifth scratch pad is gone, the next navigation copy has nowhere to go: alarm 1201. The computer does not crash. It drops every job, restarts navigation from its last checkpoint, and keeps flying. The orbit calculation, which has no checkpoint, starts over. Apollo 11\'s crew saw alarms like this during the landing.', el: 'dsky',
+   act: ['Skip ahead to the alarm', () => { const r = S.redo; for (let i = 0; i < 90000 && S.redo === r; i++) tick(); for (let i = 0; i < 300; i++) tick(); P.speed = .5; syncCtl(); }]},
+  {h: 'Your turn', p: 'The tour puts the load back to a normal descent. Try the sliders, switch to the command module\'s 7 slots, or compare a poor first guess. Click anything to see the 1969 source code behind it in this panel.', el: 'srcbox',
+   go() { Object.assign(P, PRE.descent, {speed: 1}); monitors(); playing = true; syncCtl(); show('yield'); }},
+];
+let tStep = -1, spotEl = null;
+function tourShow(i) {
+  tStep = i; const st = TOUR[i];
+  if (spotEl) spotEl.classList.remove('spot'); spotEl = st.el ? $(st.el) : null;
+  const tc = $('tour'), wide = innerWidth > 900, rt = spotEl && spotEl.getBoundingClientRect();
+  tc.style.right = wide && rt && rt.left > innerWidth * .55 ? 'auto' : ''; tc.style.left = wide && rt && rt.left > innerWidth * .55 ? '16px' : '';
+  if (spotEl) { spotEl.classList.add('spot'); spotEl.scrollIntoView({block: innerWidth < 600 ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+  $('tN').textContent = 'Step ' + (i + 1) + ' of ' + TOUR.length; $('tH').textContent = st.h; $('tP').textContent = st.p;
+  $('tB').disabled = i === 0; $('tF').textContent = i === TOUR.length - 1 ? 'Finish' : 'Next';
+  $('tA').hidden = !st.act; if (st.act) $('tA').textContent = st.act[0];
+  $('tour').hidden = false; st.go && st.go();
+}
+function tourEnd() { $('tour').hidden = true; if (spotEl) spotEl.classList.remove('spot'); spotEl = null; tStep = -1; try { localStorage.setItem('agcTourSeen', '1'); } catch (e) {} }
+$('tourGo').onclick = () => tourShow(0);
+$('tB').onclick = () => tStep > 0 && tourShow(tStep - 1);
+$('tF').onclick = () => tStep < TOUR.length - 1 ? tourShow(tStep + 1) : tourEnd();
+$('tA').onclick = () => { const a = TOUR[tStep].act; a && a[1](); draw(); panel(); setHTML($('now'), narrate()); };
+$('tX').onclick = tourEnd;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && tStep >= 0) tourEnd(); });
+
 // ---- controls ----
 function syncCtl() {
   for (const k of ['srv', 'mon', 'steal']) $(k).value = P[k];
@@ -502,7 +657,7 @@ $('steal').oninput = e => { P.steal = +e.target.value; syncCtl(); };
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { const k = b.dataset.k; P[k] = k === 'speed' || k === 'cores' ? +b.dataset.v : b.dataset.v; syncCtl(); });
 document.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { Object.assign(P, PRE[b.dataset.pre]); monitors(); syncCtl(); log('Preset: ' + b.textContent, 'beat'); });
 $('play').onclick = () => { playing = !playing; syncCtl(); };
-$('step').onclick = () => { playing = false; for (let i = 0; i < 10; i++) tick(); syncCtl(); draw(); panel(); };
+$('step').onclick = () => { playing = false; for (let i = 0; i < 10; i++) tick(); syncCtl(); draw(); panel(); setHTML($('now'), narrate()); };
 $('reset').onclick = () => { fresh(); warm(); draw(); panel(); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-src]'); if (b) { show(b.dataset.src); if (b.closest('.lane,.dsky,.notes,.cap')) $('srcT').scrollIntoView({block: 'nearest', behavior: 'smooth'}); } });
 
@@ -510,13 +665,19 @@ function warm() { for (let i = 0; i < 6500; i++) tick(); }
 function loop(now) {
   const dt = Math.min(now - last, 100); last = now;
   if (playing) { frameAcc += dt * P.speed; let n = Math.floor(frameAcc); frameAcc -= n; while (n-- > 0) tick(); }
-  draw(); panel(); requestAnimationFrame(loop);
+  draw(); panel();
+  if (now - nowT > 400) { nowT = now; setHTML($('now'), narrate()); }
+  if (tipEl && !tip.hidden && (tipEl.dataset.tipfn || !tipEl.isConnected)) placeTip();
+  if (touchT && now - touchT > 4000) { tip.hidden = true; tipEl = null; touchT = 0; }
+  requestAnimationFrame(loop);
 }
 const mq = matchMedia('(prefers-color-scheme: dark)');
 mq.addEventListener('change', colors);
 const themeObs = new MutationObserver(colors); themeObs.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) playing = false;
-fresh(); warm(); colors(); syncCtl(); show(shown); panel();
+fresh(); warm(); colors(); syncCtl(); show(shown); panel(); setHTML($('now'), narrate());
+let seen = false; try { seen = !!localStorage.getItem('agcTourSeen'); } catch (e) {}
+if (!seen) tourShow(0);
 requestAnimationFrame(t => { last = t; loop(t); });
 }
 </script>
