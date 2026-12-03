@@ -1,0 +1,167 @@
+---
+title: "Math in Slices"
+subtitle: "How Apollo 11's computer shared one slow processor, did orbit math between landing chores, and what alarms 1201 and 1202 really meant"
+---
+
+<!--
+DRAFT SHELL for gitgalaxy.io (blog topic 1 of 2). Planning copy, kept in the repo.
+Companion piece: 02-program-alarm.md (the exact Apollo 11 landing sequence).
+Interactive: ../emulator/index.html. Rebuild: see blog/README.md.
+Conventions: every AGC quote is copied exactly from the Virtual AGC transcription (typos kept, marked [sic]);
+anything not from the code says where it came from; "EDITOR" notes are for us and come out before publishing.
+-->
+
+> **Draft.** Prose is first-pass. Facts marked with a code link were checked against the 1969 source. Model numbers come from the emulator on this site. Items under "Before publishing" are still open.
+
+## The short version
+
+The Apollo 11 lunar module had one processor, slower than a modern pocket calculator, and many jobs that all wanted it at once: steering, navigation, displays, radar reads, and long orbit calculations. It managed by taking turns by rank. Urgent jobs went first; long math ran in the gaps, sliced into pieces that could stop and resume. Every job needed a slot to wait in. When the slots ran out, the computer raised alarm 1202 (no job slot) or 1201 (no scratch pad), dropped everything, and restarted the important work from its last checkpoint, in a fraction of a second.
+
+This page lets you watch that happen.
+
+## At a glance
+
+| | | Source |
+|---|---|---|
+| Job slots ("core sets") in the lunar module | **8** | [ERASABLE_ASSIGNMENTS.agc:374](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ERASABLE_ASSIGNMENTS.agc#L374-L383) |
+| Job slots in the command module | **7** | [Comanche055 EXECUTIVE.agc:161](https://github.com/chrislgarry/Apollo-11/blob/master/Comanche055/EXECUTIVE.agc#L154-L161) |
+| Scratch pads for vector math ("VAC areas") | **5** | [EXECUTIVE.agc:127-147](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L127-L147) |
+| Alarm 1201 | no VAC area free | [EXECUTIVE.agc:146-147](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L127-L147) |
+| Alarm 1202 | no core set free | [EXECUTIVE.agc:207-208](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L201-L208) |
+| Navigation heartbeat | every **2 s** | [SERVICER.agc:73-74](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L69-L74) |
+| Kepler orbit solve, cost | .061 s setup, **.083 s per pass**, at most 20 passes | [CONIC_SUBROUTINES.agc:86-87](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L86-L87) |
+| Lambert targeting, cost | **.205 s per pass** | [CONIC_SUBROUTINES.agc:184](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L184) |
+| Restart checkpoints (`TC`/`TCF PHASCHNG` calls) | 120 in Luminary099, 111 in Comanche055 | simple count, comments excluded |
+
+**Factoids**
+
+- The Executive's own comment is out of date: "SEVEN SETS OF ELEVEN REGISTERS EACH" ([EXECUTIVE.agc:157](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L155-L164)). The lunar module actually had eight core sets of twelve registers (`COREINC DEC 12 # 12 REGISTERS PER CORE SET.`, [EXECUTIVE.agc:318](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L318)). The command module's Executive has the same comment and really did have seven, so the line was apparently carried over.
+- The orbit job's priority comes with a comment that ranks it against other math, not against other jobs: `CAF PRIO7 # LESS THAN LAMBERT` ([R30.agc:266](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/R30.agc#L264-L274)).
+- The interpreter, the AGC's built-in language for vector math, checks for a more important job before **every** instruction: `CCS NEWJOB # SEE IF A JOB OF HIGHER PRIORITY IS` / `PRESENT, AND IF SO, CHANGE JOBS.` ([INTERPRETER.agc:81-82](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/INTERPRETER.agc#L74-L86)). That is what made long math sliceable.
+- The command module's code warns that two jobs must not run Kepler's routine at once: "KEPLER MUST NOT BE CALLED DIRECTLY SINCE AN INTERRUPTION OF IT WOULD DESTROY THE ERASABLES IT NEEDS TO COMPLETE THE INTERRUPTED JOB. THEREFORE THE USER MUST CALL CSMCONIC OR LEMCONIC WHICH GUARANTEES NO INTERRUPTS AND WHICH..." ([Comanche055 CONIC_SUBROUTINES.agc:125-126](https://github.com/chrislgarry/Apollo-11/blob/master/Comanche055/CONIC_SUBROUTINES.agc#L125-L126)). Slicing was allowed; sharing was not.
+- A display the crew asks to watch refreshes every second at priority 30 (`CHRPRIO OCT 30000 # EXEC PRIORITY OF CHARIN`, [PINBALL_GAME_BUTTONS_AND_LIGHTS.agc:3414](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L3414)). Navigation runs at 20. So looking at a number on the display outranked flying the spacecraft. That matters in the [landing story](02-program-alarm.md).
+
+## Try it
+
+<iframe src="../emulator/index.html" title="AGC scheduler emulator" style="width:100%;height:1400px;border:1px solid #ccc;border-radius:8px"></iframe>
+
+[Open the emulator full screen](../emulator/index.html). It has a two-minute guided tour. Hover over anything for a plain explanation; click it to see the 1969 code.
+
+Things to try:
+
+1. **Coasting.** No navigation job. The orbit calculation has the computer nearly to itself and finishes each solve almost in one piece.
+2. **Powered descent.** Navigation takes half the machine every two seconds. The same orbit solve now comes in pieces with gaps between them.
+3. **Overload.** Navigation needs 1,900 ms of every 2,000, three displays are up, and hardware steals a quarter of the cycles. Watch navigation copies pile into the slots until alarm 1201.
+4. **Switch to 7 core sets** (the command module) under overload.
+5. **Try a poor first guess** for Kepler and count the extra passes.
+
+## 1. One processor, many jobs
+
+<!-- EDITOR: open with a concrete moment, e.g. the DSKY's COMP ACTY light flickering during descent. -->
+
+Every job in the AGC had a priority number. The Executive, the scheduler at the heart of the software, always ran the highest-priority job that was ready. A new job took over only if it ranked **strictly higher**, and only at a moment when the running job checked in ([EXECUTIVE.agc:192-195](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L189-L199)).
+
+The alternative, common in real-time systems then and now, is a time-sliced design: each task gets a fixed turn in a fixed cycle. Don Eyles, who wrote much of the landing software, calls it a "boxcar" structure. Its weakness is that when the work no longer fits the cycle, the cycle breaks. The AGC's priority design bends instead. The low-priority work falls behind, and everything above it keeps running. Which design to use was a real choice, with a real cost each way; [section 7](#priority-or-timing) comes back to it.
+
+Navigation and guidance (SERVICER) was the biggest job in the landing, so it ranked low, at 20, and got whatever time was left. Short jobs ranked above it: a gyro correction at 21, displays and keystrokes at 30, radar reads at 32.
+
+## 2. A clock that never waits
+
+Some work could not wait for its turn in the queue. Waitlist tasks were tiny timed routines fired by a hardware clock. They jumped ahead of every job, did a few instructions' worth of work, and got out of the way. The most important was READACCS: every two seconds it read the accelerometers and asked the Executive to start a fresh copy of SERVICER ([SERVICER.agc:73-100](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L77-L100)).
+
+READACCS ran on time whether or not the last SERVICER had finished. That is the seed of every alarm in this story.
+
+## 3. Two kinds of room
+
+A job waiting for the processor still needs somewhere to keep its place: its program address, its priority and a few working registers. In the AGC that place was a **core set**. The lunar module had eight. A job that did vector math in the interpreter also needed a **VAC area**, a 43-word scratch pad plus one word marking it in use. There were five, 220 words in all ([ERASABLE_ASSIGNMENTS.agc:432-443](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ERASABLE_ASSIGNMENTS.agc#L432-L443)).
+
+- No VAC area free when an interpreter job asks for one: **alarm 1201**.
+- No core set free when any job asks for one: **alarm 1202**.
+
+Both mean the same thing in plain words: more work was waiting than the computer had room to hold.
+
+## 4. Long math in slices
+
+Orbit math was the long work. Predicting where a spacecraft will be after a given time means solving Kepler's equation, which has no direct formula: the computer guesses, checks and refines. The code gives its own cost: .061 seconds to set up and .083 seconds per pass, with a limit of 20 passes. A worst-case solve would take nearly two seconds of computing, the length of a whole navigation beat.
+
+Because the interpreter checked for more important work before every instruction, the solve did not have to fit anywhere. It could run in whatever gaps the higher-priority jobs left, then pick up exactly where it stopped. The emulator runs a real version of that solve: the universal-variable Kepler equation with the code's bracketed search, in 28-bit fixed-point arithmetic.
+
+**Data from the emulator** (120 simulated seconds per preset; Luminary's 8 core sets; the orbit job repeats every second as R30's display does):
+
+| Preset | Idle | Orbit solves finished | Computing per solve | Clock time per solve | Pieces per solve | Alarms |
+|---|---|---|---|---|---|---|
+| Coasting | 70.5% | 93 | 0.28 s | 0.30 s | 7 | none |
+| Powered descent | 28% | 61 | 0.28 s | 1.0 s | 6 | none |
+| Overload | 0% | 0 (9 thrown away by restarts) | n/a | n/a | n/a | first after 7.7 s; 9 restarts |
+
+The same 0.28 seconds of math stretches to a full second of clock time during powered descent. Under overload it never finishes: each restart throws the half-done solve away.
+
+<!-- EDITOR: honest caveat to keep in the published version: the real descent (Eyles's Table 1) shows no orbit job running during the landing. The emulator pairs the descent beat with R30's orbit job to show slicing; the landing piece uses the real job list. -->
+
+> **What the emulator changes from the flight.** During the actual Apollo 11 descent, no orbit job was running: the job list Don Eyles gives for the landing has none. The emulator pairs the descent's navigation beat with the orbit display job (R30) the crew used at other times, to show how long math gets sliced. The [landing replay](02-program-alarm.md) uses the real descent job list.
+
+## 5. How the alarms happen
+
+Raise navigation's work past what fits in two seconds, and the next READACCS starts a new SERVICER before the old one has finished. The old copy still holds its core set and VAC area. Both copies have the same priority, so neither can push the other aside, and the Executive runs whichever sits in the lowest-numbered slot ([EJSCAN, EXECUTIVE.agc:388-398](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L388-L398)). Unfinished copies pile up, one more every two seconds, until a request finds no room ([BAILOUT1, ALARM_AND_ABORT.agc:189](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ALARM_AND_ABORT.agc#L189-L196)).
+
+In the emulator's overload preset, the first alarm comes 7.7 seconds in, and then one about every 13 seconds after that.
+
+## 6. The restart: losing work on purpose
+
+An alarm here is not a crash. The alarm routine hands off to a software restart, which marks every core set free ([FRESH_START_AND_RESTART.agc:507-515](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L507-L515)), adds one to a restart counter, REDOCTR ([line 206](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L203-L206)), and then restarts only the jobs that registered a checkpoint. SERVICER's first instruction is such a checkpoint: `TC PHASCHNG # RESTART REREADAC + SERVICER` ([SERVICER.agc:175](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L173-L178)).
+
+So a restart keeps the newest navigation pass and throws away the unfinished copies, along with any job that never registered a checkpoint, such as the orbit solve or a display the crew had keyed in. The load falls, and flying continues. The restart scheme was designed to protect against hardware glitches. On Apollo 11 it also shed an overload no one had planned for.
+
+## 7. Priority or timing: what a different design would have done {#priority-or-timing}
+
+Hal Laning designed the AGC's Executive in the mid-1960s, and he chose priority over a timetable on purpose. Eyles describes what he avoided: in a "boxcar" executive, "the computations must be divided up explicitly between time slices", every change to any function can force the whole timetable to be redone, and "worst of all, a boxcar executive is a brittle system during operation. It breaks down completely as soon as any function takes longer than the time it is allocated."
+
+The priority design had its own price, and Eyles names it: it "was not deterministic in the sense that what executed when could be determined a priori". You could not write down in advance which instruction would run at which millisecond. You had to understand and test the system's behaviour as a whole.
+
+**The AGC was actually a mix of the two.** Jobs ran by priority, but navigation was tied to a fixed timetable: READACCS fired every two seconds, on time, and started a new SERVICER whether or not the last one was done. The alarms come from exactly that join. The timed part kept asking for work, and the priority part had no room left to queue it.
+
+What each design would have done with Apollo 11's 13% drain and 10% margin:
+
+| Design | What happens under the drain | Source |
+|---|---|---|
+| **Boxcar** (fixed time slices) | Guidance overruns its slice every cycle. Eyles: "quite unlike what would have happened with a boxcar structure — there was no collapse." | Eyles |
+| **As flown** (priority jobs, fixed 2-second beat, restarts) | Navigation copies pile up, alarm, restart, recover. Five alarms in under five minutes; guidance never stops. | Mission Report; code |
+| **Apollo 13 onward** (Klumpp's fix) | When SERVICER falls behind, drop a whole pass to catch up instead of stacking copies. | Eyles |
+| **"Variable SERVICER"** (priority jobs, stretchable beat) | The guidance period stretches to fit the time available. In an offline version of LUMINARY it showed "immunity to very high levels of TLOSS". Never flew. | Eyles; Luminary Memo 139 |
+
+Variable SERVICER turned out to be easy to build. Eyles: "Fears that the two-second interval was built inextricably into the software proved unfounded. It was only necessary to measure the guidance period and use that value explicitly in place of the two seconds." It also opened the door to faster reactions, such as a quarter-second job for John Young's proposed "P66 LPD". NASA's software board decided against major changes for the last missions, so neither flew.
+
+So the debate has a clear Apollo 11 answer. A timetable alone would probably have failed outright. Priority alone, with a stretchable beat, would probably have flown without alarms. The design that flew sat in between: it alarmed, then recovered.
+
+<!-- EDITOR: a short modern paragraph could go here (how today's flight software splits time: fixed partitions vs rate-monotonic priorities). Cite a real source before adding it; nothing in this draft supports it yet.
+     EMULATOR IDEA: add "Boxcar" and "Variable SERVICER" switches to emulator/index.html so readers can run the same overload under all three designs. -->
+
+## 8. What the emulator assumes
+
+The code gives the Kepler and Lambert timings, priorities, slot counts and the restart path. It does not give the cost of every other job, so those are round numbers:
+
+| Item | Value | From |
+|---|---|---|
+| Autopilot interrupt | 2 ms every 100 ms | assumed |
+| T4RUPT (display and hardware checks) | 1 ms every 120 ms | assumed |
+| READACCS | 3 ms every 2 s | period from code, cost assumed |
+| Display refresh (MONDO) | 50 ms every 1 s | period from code, cost assumed |
+| Restart | 8 ms | assumed |
+| Kepler | .061 s setup, .083 s per pass, .065 s finish | code |
+| Priority checks | once per simulated millisecond, not per instruction | simplification |
+
+## Before publishing
+
+- [ ] The Comanche comment continues on line 127; decide whether to quote the rest.
+- [ ] Decide whether the emulator embed is an iframe or a link on gitgalaxy.io; both pages are self-contained HTML.
+- [ ] Machine specs, if added (word size, memory, cycle time), need a citation; none are in this draft.
+- [ ] Check the "slower than a pocket calculator" line or cut it.
+- [ ] Section 7: the "probably" verdicts are inferences from Eyles, not tests. Either keep the hedges or build the boxcar and variable-SERVICER switches into the emulator and report what they do.
+- [ ] Section 7: get Luminary Memo 139 (Eyles, "Description of Variable Servicer") if it is online, and cite it directly.
+- [ ] Re-run the data table if the emulator changes (tools: headless probe; see blog/README.md).
+
+## Sources
+
+- Luminary099 and Comanche055 source, Virtual AGC transcription, via [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11) (public domain). Line links above point to its master branch.
+- Don Eyles, ["Tales from the Lunar Module Guidance Computer"](https://www.doneyles.com/LM/Tales.html) (2004): Laning's Executive and the boxcar comparison, Klumpp's fix, variable SERVICER, the descent job list.
+- This site's companion pieces: [Mathematics Against the Clock](../math-against-the-clock.md) and [Program Alarm](02-program-alarm.md).

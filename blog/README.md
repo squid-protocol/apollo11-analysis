@@ -1,0 +1,27 @@
+# Blog drafts (planned for gitgalaxy.io)
+
+Article shells: prose, facts, factoids, data tables and the interactive pages, kept here while the pieces are planned. Each draft ends with a "Before publishing" checklist; `<!-- EDITOR -->` comments are notes for us and come out before publishing.
+
+| # | Draft | Story | Interactive |
+|---|---|---|---|
+| 1 | [Math in Slices](01-math-in-slices.md) | How the AGC shared one processor: priorities, the 2-second beat, job slots, Kepler math in slices, what 1201 and 1202 mean, the restart, and the priority-versus-timetable design choice | [scheduler emulator](../emulator/index.html) |
+| 2 | [Program Alarm](02-program-alarm.md) | The Apollo 11 landing second by second: the radar switch and the power flaw, Noun 68, the five alarms, the restarts, P64 to P66, model versus flight | [landing replay](../emulator/landing.html) |
+
+Background piece: [Mathematics Against the Clock](../math-against-the-clock.md).
+
+## Rules for these drafts
+
+- AGC quotes are copied exactly from the Virtual AGC transcription (typos kept, marked [sic]) and linked to their lines.
+- Anything not from the code names its source (Mission Report, Eyles, ALSJ). Model numbers are labelled as model output.
+- Times are given as mission elapsed time (MET) and US Eastern (EDT in July 1969). Range zero: 13:32:00 GMT, 16 July 1969 (Mission Report), so MET 102:00:00 is 3:32:00 PM EDT on 20 July.
+
+## Rebuild
+
+```
+python3 -I tools/emulator_data.py .     # emulator/index.html and emulator/landing.html
+python3 -I tools/build_blog.py .        # blog/*.md -> blog/*.html (needs pandoc)
+```
+
+The HTML pages embed the emulator by relative iframe, so open them from a checkout (or serve the repo folder with `python3 -m http.server`).
+
+The data table in "Math in Slices" (presets, 120 simulated seconds each) and the model-versus-flight table in "Program Alarm" come from headless runs of the emulator pages. Re-run them if the emulator changes.

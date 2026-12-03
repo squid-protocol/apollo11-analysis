@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Program Alarm</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../tools/article.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Program Alarm</h1>
+<p class="subtitle">The Apollo 11 landing, second by second: what
+overloaded the computer, why it kept flying, and how close it came</p>
+</header>
+<!--
+DRAFT SHELL for gitgalaxy.io (blog topic 2 of 2). Planning copy, kept in the repo.
+Companion piece: 01-math-in-slices.md (how the scheduler works). Interactive: ../emulator/landing.html.
+The timeline table is generated (MET -> Eastern) from the Mission Report, the ALSJ transcript and Eyles; see blog/README.md.
+"EDITOR" notes are for us and come out before publishing.
+-->
+<blockquote>
+<p><strong>Draft.</strong> Event times are from the Apollo 11 Mission
+Report (Table 5-I) unless marked. Crew words are from the Apollo Lunar
+Surface Journal transcript, whose times can run several seconds off.
+Margins and the cause come from Don Eyles, one of the landing software’s
+authors. Job priorities are checked against the 1969 code.</p>
+</blockquote>
+<h2 id="the-short-version">The short version</h2>
+<p>On 20 July 1969, about seven minutes before touchdown, the lunar
+module’s computer started raising program alarms: 1202, 1202, 1201,
+1202, 1202. Each one meant the computer had more work queued than it had
+room to hold. Each time it dropped everything, restarted the essential
+work from a checkpoint within a fraction of a second, and kept flying.
+Mission Control said “Go” five times, and Eagle landed at 4:17:40 PM
+Eastern.</p>
+<p>The cause was a radar switch in a reasonable position and a
+power-supply flaw nobody had fixed. The trigger was a display Buzz
+Aldrin called up to check the landing radar.</p>
+<h2 id="at-a-glance">At a glance</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th></th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Program alarms during the descent</td>
+<td><strong>5</strong> in 4 min 36 s (102:38:22 to 102:42:58)</td>
+<td>Mission Report, Table 5-I</td>
+</tr>
+<tr class="even">
+<td>Computer time lost to the radar’s counters</td>
+<td>about <strong>13%</strong>; at most <strong>13.36%</strong> in
+Grumman’s later tests</td>
+<td>Eyles</td>
+</tr>
+<tr class="odd">
+<td>Counter pulses</td>
+<td>up to <strong>6,400 per second</strong> for each of two angles</td>
+<td>Mission Report §16.2.5; Eyles</td>
+</tr>
+<tr class="even">
+<td>Cost of each pulse</td>
+<td>one memory cycle, <strong>11.72 µs</strong></td>
+<td>Mission Report §16.2.5</td>
+</tr>
+<tr class="odd">
+<td>Spare computer time</td>
+<td>over 15% in braking; about 13% with radar data; 10% or less with
+Noun 68 up; under 10% in P64</td>
+<td>Eyles</td>
+</tr>
+<tr class="even">
+<td>Job slots</td>
+<td>8 core sets, 5 VAC areas</td>
+<td><a
+href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ERASABLE_ASSIGNMENTS.agc#L374-L383">code</a></td>
+</tr>
+<tr class="odd">
+<td>Time in P66 before landing, with no alarms</td>
+<td>2 min 18 s (MR); Eyles says 2 min 20 s</td>
+<td>Mission Report; Eyles</td>
+</tr>
+<tr class="even">
+<td>Landing</td>
+<td>MET 102:45:40, <strong>4:17:40 PM EDT</strong>, 20 July 1969</td>
+<td>Mission Report</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Factoids</strong></p>
+<ul>
+<li>The rendezvous radar, used to find the command module, had nothing
+to do during the landing. It was on so it would be warm if the crew had
+to abort back to orbit, and its switch was in AUTO to keep the antenna
+from moving uselessly (Eyles).</li>
+<li>The interface document said the two 800 Hz power supplies must be
+“frequency locked”. It did not say “phase synchronized”. The phase
+between them depended on the instant the computer was switched on. The
+problem was found in launch-site testing of LM-3 and documented, but
+never fixed (Eyles).</li>
+<li>Eyles, who once called it a “checklist error” himself, wrote in 2004
+that this is wrong: the switch settings “should not have caused any
+problem”. The fault was in that interface document.</li>
+<li>The display that tipped it over was Verb 16 Noun 68, not a telemetry
+view. It showed range, time to the next phase, and DELTAH, the gap
+between radar altitude and computed altitude. Its refresh job ranked 30,
+above navigation’s 20.</li>
+<li>Aldrin worked it out in real time: “Same alarm, and it appears to
+come up when we have a 16/68 up” (102:39:14).</li>
+<li>Steve Bales, the guidance officer who called “Go”, was 26. He had
+taken part in a recent review that judged 1202 a “go” unless it occurred
+too often or the trajectory went wrong (Eyles). Jack Garman of NASA and
+Russ Larson of MIT backed him from the back room; Larson later said he
+was too scared to form words.</li>
+<li>Armstrong’s heart rate rose from 120 to 150 during the alarms
+(Eyles, citing post-flight data).</li>
+</ul>
+<h2 id="watch-it">Watch it</h2>
+<iframe src="../emulator/landing.html" title="Apollo 11 landing replay" style="width:100%;height:1600px;border:1px solid #ccc;border-radius:8px">
+</iframe>
+<p><a href="../emulator/landing.html">Open the replay full screen</a>.
+It runs the scheduler model from <a href="01-math-in-slices.html">Math in
+Slices</a> through the last eight minutes of the descent, on the mission
+clock. It is given only what the crew and programs did. <strong>It is
+never told when to alarm.</strong></p>
+<h2 id="the-sequence">The sequence</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>MET</th>
+<th>Eastern (EDT)</th>
+<th>What happened</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>102:20:53</td>
+<td>3:52:53 PM</td>
+<td>Landing radar switched on.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="even">
+<td>102:32:58</td>
+<td>4:04:58 PM</td>
+<td>Propellant-settling firing starts.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="odd">
+<td>102:33:05</td>
+<td>4:05:05 PM</td>
+<td><strong>Descent engine ignition.</strong> Program P63, braking
+phase. The rendezvous radar switch is already in AUTO; its counters are
+draining about 13% of the computer.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="even">
+<td>102:36:57</td>
+<td>4:08:57 PM</td>
+<td>Yaw to face up, windows toward space (Eyles: begun 102:36:55).</td>
+<td>Mission Report</td>
+</tr>
+<tr class="odd">
+<td>102:37:51</td>
+<td>4:09:51 PM</td>
+<td><strong>Landing radar data good.</strong> Radar processing cuts
+spare time to about 13%.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="even">
+<td>~102:38:05</td>
+<td>~4:10:05 PM</td>
+<td><strong>Aldrin keys Verb 16 Noun 68</strong> to watch DELTAH, the
+radar-versus-computer altitude gap (about −2,900 ft). Spare time drops
+to 10% or less. (Time approximate: “about five minutes into the
+burn”.)</td>
+<td>Eyles</td>
+</tr>
+<tr class="odd">
+<td>102:38:22</td>
+<td>4:10:22 PM</td>
+<td><strong>Alarm 1202</strong> (first). Restart drops Noun 68; the
+display returns to Noun 63. Aldrin keys Verb 5 Noun 9 to read the
+code.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="even">
+<td>102:38:26</td>
+<td>4:10:26 PM</td>
+<td>Armstrong: “Program Alarm.” … 102:38:30: “It’s a 1202.”</td>
+<td>ALSJ</td>
+</tr>
+<tr class="odd">
+<td>102:38:42</td>
+<td>4:10:42 PM</td>
+<td>Armstrong: “Give us a reading on the 1202 Program Alarm.”</td>
+<td>ALSJ</td>
+</tr>
+<tr class="even">
+<td>102:38:45</td>
+<td>4:10:45 PM</td>
+<td>Radar updates enabled (Aldrin keys 57, after Houston approves
+DELTAH).</td>
+<td>Mission Report</td>
+</tr>
+<tr class="odd">
+<td>102:38:50</td>
+<td>4:10:50 PM</td>
+<td>Below 30,000 ft and 2,000 ft/s: radar velocity updates begin.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="even">
+<td>102:38:53</td>
+<td>4:10:53 PM</td>
+<td>Duke: “We’re Go on that alarm.”</td>
+<td>ALSJ</td>
+</tr>
+<tr class="odd">
+<td>~102:38:47</td>
+<td>~4:10:47 PM</td>
+<td>Aldrin calls up Verb 16 Noun 68 again and watches DELTAH fall to 900
+ft. (Time approximate.)</td>
+<td>Eyles</td>
+</tr>
+<tr class="even">
+<td>102:39:02</td>
+<td>4:11:02 PM</td>
+<td><strong>Alarm 1202</strong> (second). Restart drops Noun 68
+again.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="odd">
+<td>102:39:14</td>
+<td>4:11:14 PM</td>
+<td>Aldrin: “Same alarm, and it appears to come up when we have a 16/68
+up.”</td>
+<td>ALSJ</td>
+</tr>
+<tr class="even">
+<td>102:39:31</td>
+<td>4:11:31 PM</td>
+<td>Throttle recovery, on schedule: guidance is working.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="odd">
+<td>102:41:32</td>
+<td>4:13:32 PM</td>
+<td><strong>High gate: program P64.</strong> Landing-site redesignation
+logic leaves less than 10% spare even with no display.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="even">
+<td>102:41:37</td>
+<td>4:13:37 PM</td>
+<td>Landing radar antenna to position 2.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="odd">
+<td>102:41:53</td>
+<td>4:13:53 PM</td>
+<td>Attitude hold for a handling check; back to automatic at
+102:42:03.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="even">
+<td>102:42:18</td>
+<td>4:14:18 PM</td>
+<td><strong>Alarm 1201</strong> (third): no VAC area. Eyles gives
+102:42:17.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="odd">
+<td>102:42:25</td>
+<td>4:14:25 PM</td>
+<td>Duke: “Roger. 1201 alarm. We’re Go. Same type. We’re Go.”</td>
+<td>ALSJ</td>
+</tr>
+<tr class="even">
+<td>102:42:43</td>
+<td>4:14:43 PM</td>
+<td><strong>Alarm 1202</strong> (fourth).</td>
+<td>Mission Report</td>
+</tr>
+<tr class="odd">
+<td>102:42:58</td>
+<td>4:14:58 PM</td>
+<td><strong>Alarm 1202</strong> (fifth, last), at about 770 ft, sinking
+27 ft/s (Eyles).</td>
+<td>Mission Report</td>
+</tr>
+<tr class="even">
+<td>102:43:09</td>
+<td>4:15:09 PM</td>
+<td>Landing point redesignation.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="odd">
+<td>102:43:13</td>
+<td>4:15:13 PM</td>
+<td><strong>Attitude hold:</strong> Armstrong takes manual attitude
+control to fly past a boulder field (Eyles: 102:43:08, 650 ft). Less
+computing.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="even">
+<td>102:43:22</td>
+<td>4:15:22 PM</td>
+<td><strong>Program P66</strong>, rate of descent (Eyles: 102:43:20, 430
+ft). Lighter still. No more alarms.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="odd">
+<td>102:44:28</td>
+<td>4:16:28 PM</td>
+<td>Low fuel-level sensor light.</td>
+<td>Mission Report</td>
+</tr>
+<tr class="even">
+<td>102:45:40</td>
+<td>4:17:40 PM</td>
+<td><strong>Landing.</strong> Engine off. Aldrin: “Contact Light.”</td>
+<td>Mission Report</td>
+</tr>
+<tr class="odd">
+<td>102:45:58</td>
+<td>4:17:58 PM</td>
+<td>Armstrong: “Houston, Tranquility Base here. The Eagle has
+landed.”</td>
+<td>ALSJ</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-setup-a-switch-and-a-flaw-on-paper">1. The setup: a switch,
+and a flaw on paper</h2>
+<!-- EDITOR: open on the rendezvous radar: an instrument for finding the mothership, switched on during a landing it had no part in. -->
+<p>The rendezvous radar’s angle sensors report through coupling data
+units, which turn resolver signals into pulses the computer counts. With
+the mode switch in LGC, the computer’s own 800 Hz supply powered the
+sensors. In AUTO or SLEW, another assembly’s supply did, matched in
+frequency but not in phase. The data units then saw an angle that made
+no sense and “slewed” digitally, sending a nearly constant stream of
+count pulses, up to 6,400 a second per angle (Mission Report
+§16.2.5).</p>
+<p>Each pulse stole one memory cycle from whatever the computer was
+doing. At full rate that is about 15% of the machine; Eyles’s team
+assumed 13% at the time, and Grumman later measured at most 13.36%.
+Nothing in the software could see this happening. Time simply
+vanished.</p>
+<h2 id="inside-the-computer-the-descents-jobs">2. Inside the computer:
+the descent’s jobs</h2>
+<p>These are the jobs that were running during the landing, as Eyles
+lists them, with priorities checked in the code:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Job</th>
+<th>Priority</th>
+<th>Needs a VAC area</th>
+<th>What it does</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SERVICER</td>
+<td>20</td>
+<td>yes</td>
+<td>navigation, guidance, throttle and autopilot commands, display</td>
+<td><a
+href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L173-L178">SERVICER.agc:175</a></td>
+</tr>
+<tr class="even">
+<td>MAKEPLAY</td>
+<td>20</td>
+<td>yes</td>
+<td>display job</td>
+<td><a
+href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/DISPLAY_INTERFACE_ROUTINES.agc#L742-L747">DISPLAY_INTERFACE_ROUTINES.agc:742</a></td>
+</tr>
+<tr class="odd">
+<td>1/GYRO</td>
+<td>21</td>
+<td>no</td>
+<td>gyro drift compensation, “PRIO GREATER THAN SERVICER”</td>
+<td><a
+href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/IMU_COMPENSATION_PACKAGE.agc#L107-L110">IMU_COMPENSATION_PACKAGE.agc:107</a></td>
+</tr>
+<tr class="even">
+<td>LRHJOB</td>
+<td>32</td>
+<td>no</td>
+<td>landing radar altitude read; sleeps “ABOUT 95MS”</td>
+<td><a
+href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L1533-L1536">SERVICER.agc:679,
+1535</a></td>
+</tr>
+<tr class="odd">
+<td>LRVJOB</td>
+<td>32</td>
+<td>no</td>
+<td>landing radar velocity read; sleeps “ABOUT 500 MS”</td>
+<td><a
+href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L1471-L1483">SERVICER.agc:1389,
+1482</a></td>
+</tr>
+<tr class="even">
+<td>CHARIN</td>
+<td>30</td>
+<td>no</td>
+<td>one job per keystroke</td>
+<td><a
+href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/KEYRUPT_UPRUPT.agc#L47-L50">KEYRUPT_UPRUPT.agc:47</a></td>
+</tr>
+<tr class="odd">
+<td>HIGATJOB</td>
+<td>32</td>
+<td>yes</td>
+<td>swings the landing radar antenna at high gate, once</td>
+<td><a
+href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L695-L710">SERVICER.agc:707-710</a></td>
+</tr>
+<tr class="even">
+<td>MONDO</td>
+<td>30</td>
+<td>no</td>
+<td>refreshes a Verb 16 monitor display</td>
+<td><a
+href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L2378-L2395">PINBALL_GAME_BUTTONS_AND_LIGHTS.agc:2384</a></td>
+</tr>
+</tbody>
+</table>
+<p>SERVICER was by far the longest, and it ranked lowest, so it got
+whatever time was left.</p>
+<h2 id="stubs-how-a-3-display-caused-a-pile-up">3. Stubs: how a 3%
+display caused a pile-up</h2>
+<p>Every two seconds a timed task read the accelerometers and asked for
+a new SERVICER, on time, whether or not the last one had finished. With
+spare time below the radar’s drain, SERVICER stopped finishing. Each
+unfinished copy kept its core set and VAC area while the next one
+started. Eyles calls the leftovers “stubs”. After a few beats the slots
+were full, and the next request failed: alarm 1202 when no core set was
+left, 1201 when no VAC area was.</p>
+<h2 id="the-restart-that-saved-the-landing">4. The restart that saved
+the landing</h2>
+<p>The alarm led straight into a software restart. The restart freed
+every slot, then rebuilt only the jobs that had registered a checkpoint,
+which meant the newest SERVICER. The stubs were gone. So was the Noun 68
+display, which had no checkpoint, and that is why the crew saw the
+screen jump back to Noun 63. Eyles: “the problem fixed itself.” A
+recovery scheme built for hardware glitches had turned into a way to
+shed load.</p>
+<h2 id="p64-the-alarms-come-back">5. P64: the alarms come back</h2>
+<p>At high gate the landing program changed to P64. Its new logic for
+redesignating the landing site left less than 10% spare even with no
+display, below the 13% drain. Three alarms came in 40 seconds. What
+stopped them was Armstrong’s own flying: at 102:43:08 he switched the
+autopilot to attitude hold to steer past a boulder field, and at
+102:43:20 he entered P66, where he set the descent rate and the computer
+held it. Both needed less computing. There were no alarms for the last 2
+minutes 20 seconds.</p>
+<h2 id="model-versus-flight">6. Model versus flight</h2>
+<p>The replay gets the order and timing; it does not get the alarm
+code.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>1st</th>
+<th>2nd</th>
+<th>3rd</th>
+<th>4th</th>
+<th>5th</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Flight</td>
+<td>1202 at 38:22</td>
+<td>1202 at 39:02</td>
+<td>1201 at 42:18</td>
+<td>1202 at 42:43</td>
+<td>1202 at 42:58</td>
+</tr>
+<tr class="even">
+<td>Model</td>
+<td>1201 at 38:18</td>
+<td>1201 at 38:58</td>
+<td>1201 at 42:10</td>
+<td>1201 at 42:40</td>
+<td>1201 at 43:10</td>
+</tr>
+</tbody>
+</table>
+<p>All five come within about 12 seconds of the record, and none come
+after P66. But the model runs out of VAC areas first (1201) where the
+flight mostly ran out of core sets (1202). Each unfinished navigation
+copy holds one of each, so which runs out first depends on how long the
+small jobs hold slots at that instant, and the code does not time
+that.</p>
+<p>The model is also very sensitive to the spare-time numbers. Eyles
+gives “perhaps 13%” once radar data comes in. At 13.2% the model alarms
+constantly with no display up, which the flight did not, so the replay
+uses 14.7%. One point of spare time is the difference between a quiet
+computer and an alarm every ten seconds.</p>
+<h2 id="afterward">7. Afterward</h2>
+<ul>
+<li>For the ascent from the Moon, the rendezvous radar was set to LGC,
+and the Mission Report records two checklist changes “to prevent
+computer overload during ascent, as had occurred during descent”.</li>
+<li>The descent checklist was changed for later missions, and the
+software gained a check: if the radar switch was not in LGC, zero the
+radar counters (Eyles).</li>
+<li>Allan Klumpp found a subtler danger: under on-and-off drain, a stale
+SERVICER stub could resume later and issue out-of-date attitude commands
+(Eyles).
+<!-- EDITOR: read Eyles's full paragraph before expanding this. --></li>
+</ul>
+<h2 id="myths-checked">Myths, checked</h2>
+<ul>
+<li><strong>“A telemetry view was left open.”</strong> No. Noun 68 was a
+crew display, keyed by Aldrin to check the radar. The real drain was the
+rendezvous radar’s counters.</li>
+<li><strong>“The computer crashed.”</strong> No. Each alarm triggered a
+planned restart that kept guidance running.</li>
+<li><strong>“It was a checklist error.”</strong> The switch setting was
+intended. The fault was an interface document that required matching
+frequency but not phase (Eyles).</li>
+<li><strong>“The AGC had seven job slots.”</strong> That is the command
+module. The lunar module had eight; even the Executive’s comment says
+seven.</li>
+<li><strong>1201 and 1202 swapped.</strong> 1201 is no VAC area, 1202 is
+no core set (<a
+href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L201-L208">EXECUTIVE.agc:146-147,
+207-208</a>).</li>
+</ul>
+<h2 id="before-publishing">Before publishing</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Confirm the Bales/Garman/Larson
+details against a second source (Eyles is the only one used
+here).</label></li>
+<li><label><input type="checkbox" />Confirm “2 min 18 s” (Mission Report
+times) vs Eyles’s “2 minutes and 20 seconds” wording.</label></li>
+<li><label><input type="checkbox" />Check the Mission Report page number
+for Table 5-I and §16.2.5 and add page links.</label></li>
+<li><label><input type="checkbox" />Keying times for Noun 68 are
+estimates; say so on the page (done in the table) or find a better
+source.</label></li>
+<li><label><input type="checkbox" />Read Klumpp’s stale-SERVICER finding
+in full before expanding §7.</label></li>
+<li><label><input type="checkbox" />Photos or figures: Eyles’s figures
+are his; ask or link, don’t copy.</label></li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><em>Apollo 11 Mission Report</em>, MSC-00171, NASA, 1969: <a
+href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf">Table
+5-I (descent events), §16.2.5 (computer alarms), §13 (checklist
+changes)</a>.</li>
+<li>Don Eyles, <a href="https://www.doneyles.com/LM/Tales.html">“Tales
+from the Lunar Module Guidance Computer”</a>, 2004.</li>
+<li>Apollo Lunar Surface Journal, <a
+href="https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html">Apollo
+11 landing transcript and commentary</a>.</li>
+<li>Luminary099 source (Virtual AGC transcription), via <a
+href="https://github.com/chrislgarry/Apollo-11">chrislgarry/Apollo-11</a>.</li>
+</ul>
+</body>
+</html>

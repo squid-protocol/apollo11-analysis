@@ -38,6 +38,13 @@ All numbers in the article and viewers are from scans at engine d8f2a8175d (pre-
 - [AGC scheduler emulator](emulator/index.html): the computer's two-second beat, job priorities, 8 core sets and 5 VAC areas, with a real Kepler solve (KEPLOOP's bracketed secant, 28-bit fixed point) running in slices between higher-priority jobs. Raise the load until SERVICER copies pile up and the computer raises 1201 and restarts. Every element links to its source line. Self-contained; rebuild with `python3 -I tools/emulator_data.py .` (verifies all 56 quoted excerpts, then builds both emulator pages from `emulator/template.html`).
 - [Program alarm: the Apollo 11 landing, replayed](emulator/landing.html): the same scheduler model run through the last eight minutes of the descent on the mission clock: the rendezvous radar's 13.36% cycle drain, Aldrin's Verb 16 Noun 68 display, P64 and P66, with the model's own alarms listed beside the five real ones (Mission Report Table 5-I; Eyles, "Tales from the Lunar Module Guidance Computer"). The model is never told when to alarm; it times all five within about 12 seconds but reports them as 1201 where the flight mostly had 1202.
 
+## Blog drafts (planned for gitgalaxy.io)
+
+Article shells with prose, facts, data and the interactives: see [`blog/`](blog/README.md). Rebuild with `python3 -I tools/build_blog.py .`
+
+- [Math in Slices](blog/01-math-in-slices.md): how the AGC shared one processor, what 1201 and 1202 mean, Kepler math in slices, and the priority-versus-timetable design choice. Interactive: the scheduler emulator.
+- [Program Alarm](blog/02-program-alarm.md): the Apollo 11 landing second by second, with the landing replay.
+
 ## License
 
 The analysis, scripts, viewers and write-up in this repository are licensed under the
