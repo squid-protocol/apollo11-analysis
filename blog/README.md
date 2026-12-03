@@ -15,6 +15,8 @@ Article shells: prose, facts, factoids, data tables and the interactive pages, k
 | 09 | [A Computer Inside the Computer](09-computer-inside.md) | The interpreter: why a third of Apollo 11's code is written for an imaginary vector machine, how two opcodes fit in one word (decoded and checked on all 9,171 interpretive words), what it cost in time, a bracketed estimate of the memory it saved, and where each language lives | [interpreter viewer](../interpreter/index.html) (`tools/interpreter_census.py`), languages chart (`tools/interpreter_chart.py`) |
 | 10 | [The People in the Code](10-the-people-in-the-code.md) | Interactive-first series closer (planned post 12): the programmers' personality in the flight code, in four voices (childish jokes, grand quotes, thinking out loud, snark); short prose around the viewer; jokes shared across both spacecraft | [easter-egg viewer](../eggs/index.html) (`tools/eggs_data.py`: 52 eggs by voice; the 'weight of it' eggs moved to posts 1, 6 and 8, numbers retired) |
 
+**Series plan and detailed outlines** (12 posts in 4 parts, one home per fact, decisions pending): [outlines/README.md](outlines/README.md).
+
 ## Rules for these drafts
 
 - AGC quotes are copied exactly from the Virtual AGC transcription (typos kept, marked [sic]) and linked to their lines.
