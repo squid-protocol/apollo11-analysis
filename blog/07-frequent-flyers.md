@@ -69,7 +69,7 @@ Consider redrawing Rankin's Figure 6 family tree as a simple diagram. -->
 Read the chart from the middle. Apollo 11 is 100% by definition. To the left is how much of its code was already in the earlier programs; to the right, how much was still in the later ones.
 
 - **Command module:** Colossus 237 (Apollo 8) already holds 92% of Apollo 11's code lines, and Colossus 249 (Apollo 9) holds 92%. Comanche 045 (Apollo 10) holds 99.6%, but it is a reconstruction built from the Apollo 11 program, so that number is close to 100% by construction.
-- **Lunar module:** Luminary 069 (Apollo 10) holds 93%. Sundance (Apollo 9) holds 78%, but its source is an unconfirmed reconstruction (hollow dot).
+- **Lunar module:** Luminary 069 (Apollo 10) holds 93%. (Strictly, Apollo 10 flew LUM69 revision 2, which added a new lunar gravity model and changed 2 of the 36 memory banks; its source does not survive, so we compare revision 0, the listing that does. [Virtual AGC](https://www.ibiblio.org/apollo/Luminary.html); [Luminary Memo #75](https://www.ibiblio.org/apollo/Documents/LUM75_text.pdf).) Sundance (Apollo 9) holds 78%, but its source is an unconfirmed reconstruction (hollow dot).
 
 So what was new for the first landing? The last 7-8% was mostly the landing itself and a rendezvous upgrade:
 
@@ -113,7 +113,7 @@ About half, flight after flight, until the J missions pulled the two apart.
 - **The shared half** is the computer's operating system and its mathematics: the interpreter, the executive and restart logic (99-100% the same in both), Pinball, the keyboard-and-display program from our previous post (98%), conic and orbit routines (96-98%), and rendezvous targeting (91-93%).
 - **The other half flies a particular vehicle:** the command module's autopilots, re-entry and engine-burn programs share 0-19% with the lunar module; the lunar module's landing programs are the mirror image.
 
-One block of code crossed between the craft. The command module's P32-P33 rendezvous programs, new to it by Apollo 10/11, were already in the lunar module: 85% of their lines are in Sundance (Apollo 9, released October 1968) and 87% in Luminary 069 (March 1969), while neither Apollo 8 nor Apollo 9's command module has them. Rankin dates the first command module release that does to April 1969. The command module took over the lunar module's rendezvous code.
+One block of code crossed between the craft. The command module's P32-P33 rendezvous programs, new to its program by Apollo 10/11, were already in the lunar module: 85% of their lines are in Sundance (Apollo 9, released October 1968) and 87% in Luminary 069 (March 1969), while neither Apollo 8 nor Apollo 9's command module has them. Rankin dates the first command module release that does to April 1969. The command module took over the lunar module's rendezvous code. The paperwork fits: in April 1968 NASA's Bill Tindall pushed "to get the capability back into the command module computer program to compute CSI and CDH rendezvous maneuver targeting" ([memo 68-PA-T-89](https://diggingapollo.com/documents/docid-74/)), and the Colossus 2 guidance specification adds the CSI/CDH targeting under change request PCR 681, dated 7 January 1969 ([R-577, section 5.4](https://www.ibiblio.org/apollo/Documents/R-577-Colossus2-Martin-5.4.pdf)). Neither says the code was copied from the lunar module; that part is our evidence. <!-- EDITOR: Tindall's "back" suggests an earlier CM program had some version of this targeting; ask Virtual AGC for the PCR 681 text. -->
 
 <!-- EDITOR: the LM-to-CM direction rests on source matches + Rankin's release dates. Look for the PCR/memo that
 moved it (Virtual AGC document library, Colossus 2 change list) and cite it, or keep "the evidence says". -->
@@ -176,11 +176,11 @@ operations into one word). Keep that sentence if a reader asks why ours runs a l
 
 ## Before publishing
 
-- [ ] Literature check beyond the web: Google Scholar, *Digital Apollo* (Mindell), *Sunburst and Luminary* (Eyles), the Virtual AGC document library, before saying anything like "first".
-- [ ] Find the change request that moved P32-P33 from the lunar module to the command module, or keep the wording as evidence-based.
-- [ ] Redraw Rankin's family tree (Figure 6) as a diagram; cite the thesis's reproduction terms (DSpace says reproduction needs permission: link, don't copy the figure).
-- [ ] Check the Apollo 10 lunar module note: the flown version was Luminary 69 revision 2 (a gravity-model change); we compare revision 0.
-- [ ] Slim `lineage/data.js` (8 MB, 2.5 MB compressed) before it goes on gitgalaxy.io: drop comment lines or load per program.
+- [ ] Literature check beyond the web: Google Scholar, *Digital Apollo* (Mindell), *Sunburst and Luminary* (Eyles), before saying anything like "first". Web/arXiv pass done 2026-12-03: nothing routine-level found (closest: Rankin's per-release counts; Derek Jones's 2025 re-analysis of them; arXiv 2506.11008 and 2201.08230, single-program).
+- [x] Change request: likely PCR 681 (Colossus 2 GSOP R-577 §5.4, dated 7 Jan 1969) after Tindall's memo 68-PA-T-89 (30 Apr 1968); cited in section 4. The PCR text itself is not online; no document says the code came from the LM, so that stays evidence-based.
+- [ ] Redraw Rankin's family tree (Figure 6) as our own diagram. Terms confirmed on DSpace: "reproduction or distribution in any format is prohibited without written permission", so link the thesis, never copy the figure.
+- [x] Apollo 10 note confirmed (Virtual AGC Luminary page; Luminary Memo #75, 1 April 1969: the R-2 lunar potential model, "LUM69 (Rev. 2)") and added to section 2.
+- [ ] Slim `lineage/data.js` (8.1 MB, 2.4 MB compressed) before it goes on gitgalaxy.io. Tried 2026-12-03: delta-packing lines against the previous release saved under 1% compressed (2,421 to 2,400 KB), so not worth it; next try is loading per program pair on demand, as the interpreter viewer now does.
 - [ ] Reader test: can someone who has not read posts 01-06 follow sections 1-5?
 
 ## Sources

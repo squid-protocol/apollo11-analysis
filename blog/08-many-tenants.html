@@ -92,23 +92,23 @@ matters.</p>
 </tr>
 <tr class="even">
 <td>Names given to them</td>
-<td>1,546</td>
-<td>1,731</td>
+<td>1,520</td>
+<td>1,550</td>
 </tr>
 <tr class="odd">
 <td>Words some code uses by name</td>
-<td>1,740</td>
-<td>1,733</td>
+<td>1,737</td>
+<td>1,694</td>
 </tr>
 <tr class="even">
 <td>… of which shared by 2 or more jobs (“tenants”)</td>
-<td><strong>636 (37%)</strong></td>
-<td><strong>776 (45%)</strong></td>
+<td><strong>623 (36%)</strong></td>
+<td><strong>722 (43%)</strong></td>
 </tr>
 <tr class="odd">
 <td>Average tenants per used word</td>
-<td>1.62</td>
-<td>1.68</td>
+<td>1.61</td>
+<td>1.65</td>
 </tr>
 <tr class="even">
 <td>Most tenants in one word</td>
@@ -138,13 +138,15 @@ was running, what the astronauts had typed) lived in 2,048 words of
 today’s terms that is about 4 kilobytes (2,048 sixteen-bit words) for
 all the working data of a spacecraft that navigated to the Moon and
 landed on it.</p>
-<!-- EDITOR: "36,864 words fixed, 2,048 erasable" is the standard Block II figure; cite a primary source (see Before publishing). -->
+<p>(Figures: MIT’s <a
+href="https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf">R-700,
+Vol. III</a>, Table 2-I.)</p>
 <p>The erasable memory came in eight banks of 256 words, E0 to E7. Banks
 E0 to E2 could always be reached; E3 to E7 were “switched”: the code had
 to select the bank before touching it, a little like having to walk to
 another floor.</p>
 <p>There was nowhere near enough room to give every variable its own
-word for the whole flight. The lunar module program names 1,546 things
+word for the whole flight. The lunar module program names 1,520 things
 in erasable memory, many of them several words long. So the programmers
 did what anyone does in a small flat: they made rooms do double
 duty.</p>
@@ -192,10 +194,21 @@ tenant; names that no file uses together count as separate tenants. Word
 E5,1400 in the lunar module has three: <code>W</code> (used in
 rendezvous navigation), <code>TLAND</code> (landing and alignment),
 <code>AZIMUTH</code> (system tests).</p>
-<p>By that measure <strong>37%</strong> of the used words in the lunar
-module, and <strong>45%</strong> in the command module, were shared by
-two or more jobs. About one used word in five had three or more tenants
-(348 in the lunar module, 306 in the command module).</p>
+<p>By that measure <strong>36%</strong> of the used words in the lunar
+module, and <strong>43%</strong> in the command module, were shared by
+two or more jobs. About one used word in five or six had three or more
+tenants (348 in the lunar module, 283 in the command module).</p>
+<p>The lab’s own estimate was higher. Rankin’s 1972 thesis on the Apollo
+software says “Each eraseable location is used for an average of 6 to 7
+different variables during the course of exercising all of the programs
+in the assembly. This is possible since many of the programs are
+specific to certain mission phases” (<a
+href="https://dspace.mit.edu/handle/1721.1/14107">Rankin</a>, p. 37). He
+gives no method. Our count is lower because it is stricter: we count
+only names the source gives a word, grouped into tenants, and leave out
+the VAC areas, core sets and push-down list that every job borrows in
+turn, which are where a single word sees the most different
+variables.</p>
 <h2 id="two-kinds-of-sharing">4. Two kinds of sharing</h2>
 <p>The map is not evenly shaded, and the pattern shows two different
 ideas at work.</p>
@@ -226,8 +239,8 @@ E5.</p>
 <tbody>
 <tr class="odd">
 <td>E0 (special registers, core sets)</td>
-<td>1.16</td>
-<td>1.63</td>
+<td>1.08</td>
+<td>1.32</td>
 </tr>
 <tr class="even">
 <td>E1 (VAC areas)</td>
@@ -271,7 +284,24 @@ nothing is free, the computer says so, loudly, with an alarm and a
 restart. Planning is checked by people: if two tenants ever did run at
 once, nothing would sound. One would quietly overwrite the other. That
 is why the planned half carries so much writing.</p>
-<!-- EDITOR: we have not found a flight anomaly caused by an overlay clash. Keep "nothing would sound" as a statement about the design, and search the anomaly reports before saying none happened (Before publishing). -->
+<p>That is not hypothetical. MIT’s own software anomaly reports record
+overlay clashes caught in simulation before flight. In March 1969,
+rendezvous runs on the lunar module simulator hit “An erasable conflict
+between R65 and MIDTOAVE”, with the symptom “1201 Alarm, possibly
+followed by other anomalous behavior”; the fix was “Unshare R65 and
+MIDTOAVE erasables” (<a
+href="https://www.ibiblio.org/apollo/Documents/LNY-44.pdf">LNY-44</a>).
+In May 1969: “Indeterminate Program behavior occurs when R04 or R77 is
+run simultaneously with P25”, cause “Erasable overlay” (<a
+href="https://www.ibiblio.org/apollo/Documents/LNY-66.pdf">LNY-66</a>).
+In June 1969 Jack Garman, of the 1202 call in post 04, logged one from
+an ascent simulation: “Sharing of erasables between the radar reposition
+task … and Noun 73” (<a
+href="https://www.ibiblio.org/apollo/Documents/LNY-81.pdf">LNY-81</a>).
+We found none reported in flight. Rankin, who studied the lab’s process
+in 1972, put the cost plainly: “It is a major task to assure that no
+unforeseen conflicts arise from such intensive usage. Even minor changes
+in coding dictate comprehensive retesting.”</p>
 <h2 id="five-tenants-in-one-word">5. Five tenants in one word</h2>
 <p>The busiest words show how far the planning went. In the command
 module, word E5,1610 had five tenants, each from a different part of the
@@ -356,7 +386,15 @@ moves in on top of them:</p>
 together, so “permanent” here meant permanent <em>for that phase of the
 flight</em>. The tags were a tool for reasoning, used by people who knew
 when to bend them.</p>
-<!-- EDITOR: check against a phase/program table that P32-P35 and the descent throttle never overlap in time, or soften to "the file treats them as never overlapping". -->
+<p>The file treats the two as never overlapping, and the flight bore
+that out. But the arrangement was fragile: in May 1970 a TRW review of a
+later program revision (Luminary 163) found that a pad-loaded constant,
+<code>TOOFEW</code>, had come to share this same word (E7,1464) with the
+throttle’s <code>/AFC/</code>, making one alarm unreliable, and reported
+“several erasable memory conflicts which prejudice the operational
+capability of the program” (<a
+href="https://www.ibiblio.org/apollo/Documents/norton_700523_lum163_emem_conflicts.pdf">Norton,
+TRW</a>).</p>
 <h2 id="try-it">7. Try it</h2>
 <p>Pick any word to see its tenants, the source line that put each one
 there, and the code that uses it. Switch between the two computers, or
@@ -369,7 +407,10 @@ search for a name.</p>
 ourselves and compared all 1,464 (lunar module) and 1,475 (command
 module) that the assembled listing prints. None differ. The names the
 listing prints no address for (constants, end markers) are left off the
-map.</p>
+map, and so are I/O channel names (<code>CHAN14</code>,
+<code>DSALMOUT</code>, …) and flag-bit numbers
+(<code>FREEFLAG = 012D</code>), which share their numbers with low
+memory addresses but are not memory.</p>
 <p><strong>Tenants: an estimate, wrong in both directions.</strong></p>
 <ul>
 <li><em>Too high</em> when the same data has two names joined with
@@ -382,14 +423,28 @@ the same file: we merge them into one tenant.</li>
 sets, the push-down list), which code reaches by position rather than by
 name.</li>
 </ul>
-<p>One check: in the command module, only 1 of the 99 names tagged PRM
-(“cannot be shared”) lands on a word we count as shared. In the lunar
-module, 26 of 77 do. Reading them, they are a mix of real phase
-overlays, like the throttle above, and nickname pairs like
-<code>R(CSM)</code>. So the lunar module figure of 37% is likely a
-little high, and we would quote both programs as “roughly 40%” in a
-headline.</p>
-<!-- EDITOR: classify all 26 LM PRM cases by hand before publishing; recompute with the nickname pairs merged. -->
+<p>Two checks:</p>
+<ul>
+<li><strong>The programmers’ own “do not share” tags.</strong> In the
+command module, only 1 of the 99 names tagged PRM (“cannot be shared”)
+lands on a word we count as shared. In the lunar module, 26 of 77 do,
+and we read all 26. Three are our error: two names for one piece of data
+(<code>R-OTHER</code> and <code>R(CSM)</code>, <code>V-OTHER</code> and
+<code>V(CSM)</code>) or one record (<code>MODECADR</code> and
+<code>OPTCADR</code>). The other 23 are real overlays, planned in the
+file: four are the throttle on top of the rendezvous section (section
+6), and nineteen are the landing-display storage, which sits in “OVERLAY
+NUMBER 3 IN EBANK 7” with the rendezvous and burn storage of overlays 0
+to 2 laid over it. The file tracks that clash by name: “CANNOT SHARE
+WITH L.A.D.” (line 2405, L.A.D. = landing analog displays). So in the
+lunar module “permanent” meant permanent within its overlay.</li>
+<li><strong>The file’s own sections.</strong> For a word to be a planned
+overlay, its tenants should come from different sections of the
+assignment file. They do for 96.8% of the lunar module’s shared words
+and 95.2% of the command module’s. The rest (20 and 35 words) are the
+likeliest places where we split one tenant in two, so the true shares
+could be up to about one point lower.</li>
+</ul>
 <p><strong>Sources.</strong> Both programs come from Virtual AGC’s
 transcriptions of the original printouts. Luminary 099’s printout is
 stamped 14 July 1969, two days before launch.</p>
@@ -435,42 +490,54 @@ same time).</li>
 </ul>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
-<li><label><input type="checkbox" />Cite a primary source for the memory
-sizes (36,864 fixed / 2,048 erasable words): e.g. the AGC hardware
-documentation in the Virtual AGC library.</label></li>
-<li><label><input type="checkbox" />Hand-classify the 26 lunar module
-PRM-on-shared-word cases; recompute tenants with nickname pairs merged;
-settle the headline figure.</label></li>
-<li><label><input type="checkbox" />Search the mission anomaly reports
-and the Luminary/Colossus change records for any erasable-overlay clash
-(a “conflict” PCR or anomaly) before saying anything about whether the
-plan ever failed.</label></li>
-<li><label><input type="checkbox" />Confirm the phase claims in section
-6 (P32-P35 vs descent throttle) and section 5 (the five E5,1610 tenants
-never active together) against a program-phase table.</label></li>
-<li><label><input type="checkbox" />Earlier I wrote, from memory, that
-Rankin’s 1972 thesis says each erasable word served 6-7 variables over a
-mission. Not verified and not used here; check the thesis text before
-using it anywhere.</label></li>
+<li><label><input type="checkbox" checked="" />Memory sizes cited: MIT
+R-700 Vol. III, Table 2-I, p. 27.</label></li>
+<li><label><input type="checkbox" checked="" />Overlay clashes: several
+caught in test (LNY-44, -66, -74, -81; Norton/TRW on Luminary 163), none
+found in flight; written into sections 4 and 6. Titles-only leads not
+read: LNY-20 “V85 Erasable Conflict”, L-1D-08.</label></li>
+<li><label><input type="checkbox" />Section 5 (the five E5,1610 tenants
+never active together): confirm against a program-phase table. Section 6
+now says “the file treats them as never overlapping” and cites the
+Luminary 163 clash in that word.</label></li>
+<li><label><input type="checkbox" checked="" />Rankin’s “6 to 7
+different variables” per erasable location confirmed (thesis pp. 37 and
+69) and quoted in section 3, with the difference from our measure
+explained.</label></li>
 <li><label><input type="checkbox" />Reader test: can someone who has not
 read posts 01-07 follow sections 1-4?</label></li>
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>
-<li>Luminary 099 and Comanche 055 source, Virtual AGC transcriptions
+<li><p>Daniel A. Rankin, <a
+href="https://dspace.mit.edu/handle/1721.1/14107"><em>A model of the
+cost of software development for the Apollo spacecraft
+computer</em></a>, M.S. thesis, MIT, 1972, pp. 37 and 69.</p></li>
+<li><p>MIT/IL software anomaly reports <a
+href="https://www.ibiblio.org/apollo/Documents/LNY-44.pdf">LNY-44</a>,
+<a
+href="https://www.ibiblio.org/apollo/Documents/LNY-66.pdf">LNY-66</a>,
+<a href="https://www.ibiblio.org/apollo/Documents/LNY-81.pdf">LNY-81</a>
+(1969); R. Norton, TRW, <a
+href="https://www.ibiblio.org/apollo/Documents/norton_700523_lum163_emem_conflicts.pdf">“Erasable
+Memory Conflicts in Luminary 163”</a> (23 May 1970).</p></li>
+<li><p>MIT Draper Laboratory, <a
+href="https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf">R-700
+Vol. III</a>, Table 2-I.</p></li>
+<li><p>Luminary 099 and Comanche 055 source, Virtual AGC transcriptions
 (commit b2608ca): <code>ERASABLE_ASSIGNMENTS.agc</code> and the rest of
 each program. Assembled listings: <a
 href="https://www.ibiblio.org/apollo/listings/Luminary099/ERASABLE_ASSIGNMENTS.agc.html">Luminary
 099</a>, <a
 href="https://www.ibiblio.org/apollo/listings/Comanche055/ERASABLE_ASSIGNMENTS.agc.html">Comanche
-055</a>.</li>
-<li><a href="https://www.ibiblio.org/apollo/">Virtual AGC
-project</a>.</li>
-<li>This repo: <code>tools/erasable_map.py</code> (addresses, the
+055</a>.</p></li>
+<li><p><a href="https://www.ibiblio.org/apollo/">Virtual AGC
+project</a>.</p></li>
+<li><p>This repo: <code>tools/erasable_map.py</code> (addresses, the
 listing check, tenants), <code>memory/summary.json</code>,
-<code>tools/memory_chart.py</code>.</li>
-<li>Earlier posts: <a href="03-math-in-slices.html">03 Math in Slices</a>
-(the Executive, VAC areas, 1201/1202).</li>
+<code>tools/memory_chart.py</code>.</p></li>
+<li><p>Earlier posts: <a href="03-math-in-slices.html">03 Math in
+Slices</a> (the Executive, VAC areas, 1201/1202).</p></li>
 </ul>
 </body>
 </html>

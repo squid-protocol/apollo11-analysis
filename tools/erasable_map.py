@@ -5,9 +5,11 @@
    they end in D. Addresses are absolute erasable addresses 0-3777 octal (E0-E7, 256 words each); E3-E7 are
    switched banks and print as Ek,14xx-17xx in the listings.
    NAME EQUALS with no operand names the current location. NAME ERASE A - B reserves the absolute range A..B.
-   An alias to a plain decimal number (ZPRIME = 22D) or to a small octal one below 61 (UNX/2 = 0) after the first
-   SETLOC is a constant or push-down-list offset, not a memory cell, and is left off the map; an octal number above
-   that is an address (W EQUALS 2400). Plain numbers before the first SETLOC name the hardware registers (A = 0, ...).
+   An alias to a plain decimal number (ZPRIME = 22D, or a flag-bit number such as FREEFLAG = 012D) is a constant, and
+   so is a small octal one below 61 after the first SETLOC (UNX/2 = 0); constants are left off the map. An octal
+   number above that is an address (W EQUALS 2400); plain octal numbers before the first SETLOC name the hardware
+   registers (A = 0, ...) - or I/O channels, which share those numbers: a name used only by channel instructions
+   (READ, WRITE, RAND, WAND, ROR, WOR, RXOR) is a channel, not memory, and is left off the map too.
    Size of a name: ERASE's count; for an alias, the first size note in its comment such as I(2) or B(1); else 1 word.
 2. Check every resolved address against Virtual AGC's published yaYUL listing (optional argument), if given.
 3. Usage: every other source file is scanned; a code line that names an erasable symbol uses all of its cells.
@@ -26,6 +28,7 @@ SYM, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 LST = Path(sys.argv[3]) if len(sys.argv) > 3 else None
 PROGS = ['Luminary099', 'Comanche055']
 OPS = {'ERASE', 'EQUALS', '='}
+CHANOPS = {'READ', 'WRITE', 'RAND', 'WAND', 'ROR', 'WOR', 'RXOR'}
 
 
 def num(t):
@@ -73,7 +76,7 @@ def resolve(path):
             defs[label] = dict(line=n, kind='alias', op=op, size=int(m.group(1)) if m else 1, expr=' '.join(args), comment=com)
             if not args:
                 sym[label] = loc; defs[label]['kind'] = 'marker'; continue
-            if isnum(args[0]) and len(args) == 1 and seen_setloc and (args[0].endswith('D') or num(args[0]) < 0o61):
+            if isnum(args[0]) and len(args) == 1 and (args[0].endswith('D') or (seen_setloc and num(args[0]) < 0o61)):
                 defs[label]['kind'] = 'constant'; continue
             pending.append((label, args, n))
     # aliases may point forward: iterate to a fixed point
@@ -143,6 +146,7 @@ for prog in PROGS:
     # usage
     spans = routines(prog)
     uses = defaultdict(lambda: defaultdict(set))   # name -> file -> set(routine)
+    memuse = set()                                  # names used at least once as memory (not as a channel)
     tok = re.compile(r'[^\s,]+')
     for fn, p in sorted(files.items()):
         if fn == 'ERASABLE_ASSIGNMENTS.agc': continue
@@ -154,8 +158,12 @@ for prog in PROGS:
             if raw[:1] not in (' ', '\t'): t = t[1:]          # skip the label being defined
             hit = [x for x in t if x in er]
             if not hit: continue
+            for x in hit:
+                if not (t and t[0] in CHANOPS): memuse.add(x)
             r = next((nm for a, b, nm in reversed(sp) if a <= n <= b), '')
             for x in hit: uses[x][fn[:-4]].add(r)
+    chan = {k for k in er if uses[k] and k not in memuse}
+    for k in chan: del er[k]; cover.pop(k, None)
     cells = [dict(names=[], files=set()) for _ in range(2048)]
     for k, cs in cover.items():
         for c in cs:
@@ -187,7 +195,7 @@ for prog in PROGS:
     alias_over = [k for k, d in defs.items() if k in er and d['kind'] == 'alias' and d.get('base') in er
                   and uses[k] and uses[d['base']] and not (set(uses[k]) & set(uses[d['base']]))]
     summary[prog] = dict(
-        check=check, symbols=len(er), erase_defs=sum(1 for k in er if defs[k]['kind'] == 'ERASE'),
+        check=check, channels_dropped=sorted(chan), symbols=len(er), erase_defs=sum(1 for k in er if defs[k]['kind'] == 'ERASE'),
         alias_defs=sum(1 for k in er if defs[k]['kind'] == 'alias'),
         cells_named=len(named), cells_used=len(used),
         names_per_named_cell=round(sum(nn) / len(nn), 2), names_per_cell_hist=dict(sorted(Counter(min(x, 10) for x in nn).items())),

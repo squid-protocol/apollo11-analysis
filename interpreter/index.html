@@ -90,8 +90,14 @@ const STORES = {STORE: 1, STODL: 1, STOVL: 1, STCALL: 1};
 let P, F, curLine = 0;
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
 const oct = (v, n) => v.toString(8).padStart(n, '0');
+function load(id, then) {   // each program's lines live in data-<id>.js, fetched the first time it is shown
+  if (window.INTP[id]) return then();
+  const s = document.createElement('script'); s.src = `data-${id}.js`;
+  s.onload = then; s.onerror = () => { $('#card').textContent = `data-${id}.js did not load.`; };
+  document.head.appendChild(s);
+}
 function setProg(id) {
-  P = D.programs.find(p => p.id === id) || D.programs[0];
+  P = window.INTP[id] || window.INTP[D.programs[0]];
   $('#prog').value = P.id;
   $('#file').innerHTML = P.files.map(f => { const c = P.per_file[f.name] || [0, 0, 0], t = c[0] + c[1]; return `<option value="${esc(f.name)}">${esc(f.name)} (${t ? Math.round(100 * c[1] / t) : 0}% interpretive)</option>`; }).join('');
 }
@@ -164,14 +170,18 @@ function goLine(n) {
   decode(n - 1);
 }
 function go() {
-  const [p, f, n] = location.hash.slice(1).split('/').map(decodeURIComponent);
-  setProg(p || 'Luminary099');
+  const [p0, f, n] = location.hash.slice(1).split('/').map(decodeURIComponent);
+  const p = D.programs.includes(p0) ? p0 : 'Luminary099';
+  load(p, () => go2(p, f, n));
+}
+function go2(p, f, n) {
+  setProg(p);
   setFile(f || PRESETS[0][0]);
   if (n && /^\d+$/.test(n)) goLine(+n); else goLabel(n || PRESETS[0][1]);
 }
-$('#prog').innerHTML = D.programs.map(p => `<option value="${p.id}">${LABEL[p.id]}</option>`).join('');
+$('#prog').innerHTML = D.programs.map(id => `<option value="${id}">${LABEL[id]}</option>`).join('');
 $('#presets').innerHTML = PRESETS.map(([f, l, t]) => `<button class="chip" data-f="${f}" data-l="${l}" title="${t}">${l}</button>`).join('');
-$('#prog').onchange = e => { setProg(e.target.value); setFile(F ? F.name : PRESETS[0][0]); goLabel(PRESETS[0][1]) || goLine(1); };
+$('#prog').onchange = e => { const id = e.target.value, keep = F ? F.name : PRESETS[0][0]; load(id, () => { setProg(id); setFile(keep); goLabel(PRESETS[0][1]) || goLine(1); }); };
 $('#file').onchange = e => { setFile(e.target.value); goLine(1); };
 $('#q').onchange = e => goLabel(e.target.value.trim().toUpperCase());
 $('#presets').onclick = e => { const b = e.target.closest('button'); if (b) { setFile(b.dataset.f); goLabel(b.dataset.l); } };

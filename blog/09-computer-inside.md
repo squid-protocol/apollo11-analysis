@@ -77,7 +77,7 @@ The interpreter is a program, about 2,000 words long, that pretends to be a diff
 
 The point of all this was compactness. Virtual AGC's manual puts it plainly: "more memory would have been needed for program storage than was actually physically provided within the AGC", and with the interpreter "a larger amount of functionality could be fitted into the same amount of core memory", "because each of the interpreter's instructions represented many AGC assembly-language instructions".
 
-<!-- EDITOR: who designed it and when. Secondary sources credit Charles Muntz (with Hal Laning, who also wrote the Executive). Verify against a primary source (e.g. Muntz's interpreter user's guide, MIT IL R-489, or Tomayko, Computers in Spaceflight, ch. 2) before naming anyone. -->
+The idea came from Hal Laning, who had written an executive and an interpreter for MIT's earlier Mars-probe computer design (MIT recollections). The Apollo interpreter itself was written and documented by Charles Muntz: "A List Processing Interpreter for AGC4" (AGC Memo 2, January 1963) and the [*Users Guide to the Block II AGC/LGC Interpreter*](https://www.ibiblio.org/apollo/hrst/archive/1687.pdf) (MIT report R-489, April 1965), whose introduction states the bargain in one sentence: "The limitations of a space-borne guidance computer indicate the desirability of storage savings at the expense of some execution time ... Such a trade-off may be achieved with an interpreter." <!-- EDITOR: Laning's role rests on MIT secondary sources (an MIT conference transcript; MIT News 2019); keep the wording as "the idea came from". -->
 
 ## 3. How it worked: two instructions in every word
 
@@ -97,7 +97,7 @@ The programmers knew it and wrote it into their comments. The Kepler routine, wh
 
 So they chose per job. Just after the landing, the lunar module program switches into interpretive code with the comment "TO INTERPRETIVE AS TIME IS NOT CRITICAL" (`THE_LUNAR_LANDING.agc`, line 302). And inside the Kepler loop, `DELTIME` steps out of the interpreter for the two polynomials, its hottest arithmetic.
 
-<!-- EDITOR: a per-operation time. Secondary sources say a double-precision cross product in interpretive code took about 5 ms (memory cycle 11.7 µs). Our own rough count agrees in size (VXV's 42 words plus six DMPSUB calls plus dispatch is roughly 150 native instructions, a few milliseconds), but verify the published figure against Tomayko or an MIT document before using any number. -->
+MIT's own figures put a number on it. "A double-precision add order in basic machine language takes about 35 microseconds to be executed, while the analogous interpretive language order has been estimated to take about 660 microseconds" ([R-700, Vol. III](https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf), p. 156): nearly twenty times slower. Muntz's 1965 guide lists a cross product (`VXV`) at 4.90 milliseconds ([R-489](https://www.ibiblio.org/apollo/hrst/archive/1687.pdf), p. 54), about what our count of the native code behind it suggests. <!-- EDITOR: R-489's timings are April 1965 design figures; the flown interpreter may differ. -->
 
 ## 5. What it saved: memory (a rough sum)
 
@@ -135,7 +135,7 @@ Pick any orange line to take its word apart: the octal word, the two 7-bit opcod
 
 <iframe src="../interpreter/index.html#Luminary099/CONIC_SUBROUTINES/711" title="Apollo 11 interpreter viewer" width="100%" height="1250" style="border:0"></iframe>
 
-<!-- EDITOR: interpreter/data.js is 4.7 MB (both programs, every line); slim it before it goes on gitgalaxy.io (load per program, or per file on demand). Hash links: #Program/FILE/line. -->
+<!-- EDITOR: data is split per program (interpreter/data-<prog>.js, about 0.57 MB compressed each, loaded on demand). Hash links: #Program/FILE/line. -->
 
 ## 8. Can we trust the numbers?
 
@@ -166,14 +166,17 @@ Pick any orange line to take its word apart: the octal word, the two 7-bit opcod
 
 ## Before publishing
 
-- [ ] Name the interpreter's designers only from a primary source (Muntz's R-489 user's guide, MIT histories, or Tomayko ch. 2; the NASA page refused our automated fetch).
-- [ ] Verify or drop the "about 5 ms per cross product" figure (section 4 editor note).
+- [x] Designers: Muntz from primary sources (AGC Memo 2, 1963, cited in Lawton & Muntz E-1758; R-489, 1965); Laning from MIT secondary sources, worded as "the idea came from". Tomayko names no author.
+- [x] "About 5 ms" traced to R-489's timing table (VXV 4.90 ms, 1965); added with R-700's 35 µs vs 660 µs add. Tomayko has no such figure (and his "24 milliseconds" per instruction is a typo for microseconds).
 - [ ] Calibrate the native-cost range in section 5 with three hand-written native versions.
-- [ ] Cite a primary source for 36,864 words of fixed memory (Virtual AGC's manual gives 38,912 words of core in total, which is 36,864 fixed plus 2,048 erasable).
-- [ ] Slim `interpreter/data.js` before deploying.
+- [x] Fixed memory cited: R-700 Vol. III, Table 2-I (36,864 fixed, 2,048 erasable words).
+- [x] Interpreter data split per program and loaded on demand (about 0.57 MB compressed for the first view, was 1.1 MB).
 - [ ] Reader test: can someone who has not read posts 01-08 follow sections 1-3?
 
 ## Sources
+
+- Charles A. Muntz, [*Users Guide to the Block II AGC/LGC Interpreter*](https://www.ibiblio.org/apollo/hrst/archive/1687.pdf), MIT Instrumentation Laboratory R-489, April 1965 (purpose; timing table p. 54).
+- MIT Draper Laboratory, [R-700, *MIT's Role in Project Apollo*, Vol. III](https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf) (1972): Table 2-I; interpretive vs basic add times, p. 156.
 
 - Luminary 099 and Comanche 055 source, Virtual AGC transcriptions (commit b2608ca), and Virtual AGC's assembled listings, e.g. [Luminary 099 INTERPRETER.agc](https://www.ibiblio.org/apollo/listings/Luminary099/INTERPRETER.agc.html) and [CONIC_SUBROUTINES.agc](https://www.ibiblio.org/apollo/listings/Luminary099/CONIC_SUBROUTINES.agc.html).
 - [Virtual AGC Assembly-Language Manual](https://www.ibiblio.org/apollo/assembly_language_manual.html): the interpreter's purpose, word format, push-down list, `TC INTPRET` and `EXIT`.

@@ -20,7 +20,7 @@ Generated pieces: img/06-mission.gif (+ .mp4) from tools/mission_gif.py; img/06-
 
 In July 1969 three people rode to the Moon with two copies of the same small computer, one in each spacecraft. Each had about 72 KB of permanent memory for its programs and about 4 KB of working memory. Everything the spacecraft knew about where it was, where it was pointing and when to fire an engine passed through those few kilobytes.
 
-The computers were designed at the MIT Instrumentation Laboratory and built by Raytheon. The programs were written at MIT. Margaret Hamilton led the lab's software engineering division, which wrote and tested the flight programs for both spacecraft. She used the phrase "software engineering" to insist that the programs deserved the same discipline, and the same respect, as the hardware. When 72 KB of code is the only thing standing between three people and the void, is programming engineering or an act of faith? Her team's answer was engineering: plan for every failure you can imagine, and test until the plan holds. (Margaret Hamilton died on 30 September 2026, at 90.)
+The computers were designed at the MIT Instrumentation Laboratory and built by Raytheon. The programs were written at MIT. Margaret Hamilton led the lab's onboard flight software, which was written and tested for both spacecraft, later as director of its Software Engineering Division. In her words, she "began to use the term 'software engineering' to distinguish it from hardware and other kinds of engineering" ([MIT News](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)); the phrase was also in use elsewhere by 1966 and named NATO's 1968 conference, and she has written that the work "would become known years later as 'software engineering'" ([IEEE Software, 2018](https://wehackthemoon.com/sites/default/files/2019-07/what-the-errors-tell-us-3%20%281%29.pdf)). Either way the point stood: the programs deserved the same discipline, and the same respect, as the hardware. When 72 KB of code is the only thing standing between three people and the void, is programming engineering or an act of faith? Her team's answer was engineering: plan for every failure you can imagine, and test until the plan holds. (Margaret Hamilton died on 30 September 2026, at 90: [MIT News](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007).)
 
 The code survives because people typed it back in. The Virtual AGC project transcribed the MIT printouts by hand, page by page, so the full assembly source of both programs can now be read, assembled and run.
 
@@ -102,7 +102,7 @@ Apollo 11 actually flew four digital computers, not two.
 <text x="338" y="114" fill="#555">Service module: the big engine (SPS), fuel, oxygen, power. No computer.</text>
 <line x1="236" y1="178" x2="330" y2="170" stroke="#b07a10"/>
 <text x="338" y="160" font-weight="bold" fill="#b07a10">Lunar module Eagle (folded inside its adapter): AGC no. 2 (Luminary 099)</text>
-<text x="338" y="178">computer behind the crew; one DSKY between the two crewmen; inertial platform;</text>
+<text x="338" y="178">one computer; one DSKY between the two crewmen; inertial platform;</text>
 <text x="338" y="194">landing radar and rendezvous radar</text>
 <text x="338" y="214" font-weight="bold" fill="#7a4a9a">+ Abort Guidance System (AGS), built by TRW: a separate, smaller backup computer</text>
 <text x="338" y="230">with its own sensors, able to fly Eagle back to orbit if the main computer failed</text>
@@ -197,7 +197,7 @@ The programs lived in **core rope memory**. Each bit was decided by a wire: thre
 </figure>
 ```
 
-Ropes were woven by hand at Raytheon, mostly by women from the local textile and watch industries, guided by machines that pointed to the next ring. Weaving and testing took weeks to months, so the program had to be finished long before launch. A rope cannot be changed in flight, which is also what made it safe: no stray signal, power cut or radiation could rewrite the programs.
+Ropes were woven by hand at Raytheon, mostly by women; Hugh Blair-Smith, who was there, remembered "white-haired ladies with gentle voices and an infinitely patient dexterity", and many had come from the local textile industry and the Waltham Watch Company (Ken Shirriff's history). Machines pointed them to the next ring. Software "had to be delivered months before a scheduled mission so that the rope could be properly manufactured and tested" (Tomayko), so the program had to be finished long before launch. A rope cannot be changed in flight, which is also what made it safe: no stray signal, power cut or radiation could rewrite the programs.
 
 The 4 KB of working memory was ordinary **magnetic core memory**: rings that could be flipped either way and kept their state with the power off.
 
@@ -417,20 +417,24 @@ Part of how it fit: no operating system as we know it, no files, no text. Number
 
 ## Before publishing
 
-- [ ] Hardware figures (11.7 µs memory cycle, about 32 kg, about 55 W, 19 keys): check against the Virtual AGC hardware pages and cite.
-- [ ] "Raytheon built it", the rope weavers (local textile and watch industry women), "weeks to months": cite (Virtual AGC; David Mindell, *Digital Apollo*).
-- [ ] Hamilton's division title and the "software engineering" phrase: cite her own account; note that the phrase also appears elsewhere in the mid-1960s and named the 1968 NATO conference, so say "used", not "invented", unless a source settles it.
-- [ ] Hamilton's death (30 September 2026, age 90): link the MIT News obituary.
-- [ ] Mission times in the phase table: check each MET against the Mission Report (undocking 100:12:00 especially).
-- [ ] Where things sat: CM computer in the lower equipment bay, two CM DSKYs, LM computer behind the crew, LVDC in the instrument unit, AGS by TRW: cite.
+- [x] Hardware figures checked: MIT R-700 Vol. III, Table 2-I (p. 27): 15 bits + parity, 36,864 fixed / 2,048 erasable words, 11.7 µs cycle, 70 lb, 55 W; 19 keys in Tomayko p. 53. Note: Tomayko p. 34 gives 70 W, R-700 gives 55 W; we use R-700 and cite it.
+- [x] Raytheon built it (Tomayko p. 39); women weavers (Blair-Smith's first-hand annotations); textile and Waltham Watch origin is secondary (Shirriff, citing Fishman and the 1965 film *Computers for Apollo*); "months before a scheduled mission" (Tomayko p. 38). Text reworded to match. Mindell not checked (not online).
+- [x] Hamilton: title from her IEEE Software 2018 bio and MIT News (no source dates the Division title to 1969, so the text says "later"); her "began to use the term" (MIT News) vs "would become known years later" (IEEE Software 2018) both quoted; earlier use: Oettinger, CACM Aug 1966; NATO 1968 conference.
+- [x] Hamilton's death linked: MIT News, 7 October 2026.
+- [x] Mission times in the phase table: every MET (and the Eastern times) checked against the Mission Report's Table 3-I, "Sequence of events", pp. 3-4 to 3-5; all match, undocking 100:12:00 included. Cite: [Mission Report](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=18).
+- [x] Where things sat: CM computer in the lower equipment bay and two CM DSKYs (Tomayko pp. 34, 53); LVDC in the Instrument Unit and AGS by TRW (Virtual AGC LVDC and yaAGS pages). "LM computer behind the crew" found in no primary source, so removed from the diagram.
 - [ ] LM "navigation every two seconds, autopilot ten times a second": already cited in draft 03; link there.
 - [ ] Phone comparisons (12 MP JPEG about 3 MB; 8 GB phone RAM): state as typical figures or pick a named phone.
-- [ ] BBC link: open w3csz4dn in a browser and confirm it is episode 5; confirm whether Jack Garman is interviewed.
+- [x] BBC w3csz4dn confirmed: *13 Minutes to the Moon* episode 5, "The fourth astronaut", first broadcast 12 June 2019; Garman is not in the episode's credits (archive audio at series level only), so he stays out of the description.
 - [ ] Decide what replaces the Radiolab item, if anything.
 - [ ] The verb/noun picker: spot-check ten verdicts against the Virtual AGC simulator (yaAGC + DSKY).
 - [ ] The GIF: owner check for cheesiness level; the MP4 is a lighter alternative (about 0.4 MB vs 2 MB).
 
 ## Sources
+
+- MIT Charles Stark Draper Laboratory, [R-700, *MIT's Role in Project Apollo*, Vol. III: Computer Subsystem](https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf) (August 1972), Table 2-I "Computer Characteristics", p. 27.
+- James Tomayko, [*Computers in Spaceflight: The NASA Experience*](https://ntrs.nasa.gov/citations/19880069935), NASA CR-182505 (1988), chapter 2. (It gives the cycle time as "11.7 milliseconds": a typo for microseconds.)
+- Hugh Blair-Smith, [annotations to Eldon Hall's *Journey to the Moon*](https://www.ibiblio.org/apollo/hrst/HughBlairSmithsAnnotations.html); Ken Shirriff, ["Software woven into wire"](https://www.righto.com/2019/07/software-woven-into-wire-core-rope-and.html) (2019).
 
 - Luminary099 and Comanche055 source (Virtual AGC transcription), via [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11) and the [Virtual AGC project](https://www.ibiblio.org/apollo/).
 - *Apollo 11 Mission Report*, MSC-00171, November 1969 (mission times).

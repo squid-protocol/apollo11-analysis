@@ -369,6 +369,21 @@ queue it.</p>
 load under each design. Boxcar and variable SERVICER never flew, so they
 are sketches built from Eyles’s descriptions (details in section 8).
 Each run is 120 simulated seconds, or 60 navigation beats:</p>
+<p>Variable SERVICER was real enough to be built and tested. Eyles
+described it in <a
+href="https://www.ibiblio.org/apollo/Documents/LUM139_text.pdf">Luminary
+Memo 139</a> (3 March 1970): “The READACCS task has disappeared … The
+Servicer job is no longer set up at fixed intervals by READACCS; it is
+continuously running. When it finishes … it simply starts over. Because
+Servicer is only one long job, not a series of jobs, it can never
+overlap itself.” A minimum-period rule (<code>PGMIN</code>, two seconds)
+made it wait if a pass ended early. So its guidance period is two
+seconds or the length of a pass, whichever is longer; the emulator gets
+the same timing by rescheduling the accelerometer read when a pass ends.
+It ran in the test program ZERLINA but never flew: every flown lunar
+module program we have, from Luminary 099 to Luminary 210 (Apollo
+15-17), still starts SERVICER from the fixed two-second
+<code>READACCS</code> task, and none contains <code>PGMIN</code>.</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -518,9 +533,11 @@ variable-SERVICER runs are our sketches of designs that never flew. Have
 someone who knows real cyclic executives check the boxcar’s cut-off rule
 (a frame that slips instead of cutting off would behave
 differently).</label></li>
-<li><label><input type="checkbox" />Section 7: get Luminary Memo 139
-(Eyles, “Description of Variable Servicer”) if it is online, and cite it
-directly.</label></li>
+<li><label><input type="checkbox" checked="" />Section 7: Luminary Memo
+139 found and cited (Virtual AGC, 3 March 1970). Its timing matches the
+emulator’s sketch; the mechanism (one looping job, <code>PGMIN</code> =
+2 s) is now described. “Never flew” checked in the code: no
+<code>PGMIN</code> in Luminary 099, 116, 131, 178 or 210.</label></li>
 <li><label><input type="checkbox" />Re-run the data table if the
 emulator changes (tools: headless probe; see
 blog/README.md).</label></li>
@@ -534,6 +551,10 @@ href="https://github.com/chrislgarry/Apollo-11">chrislgarry/Apollo-11</a>
 <li>Don Eyles, <a href="https://www.doneyles.com/LM/Tales.html">“Tales
 from the Lunar Module Guidance Computer”</a> (2004): Laning’s Executive
 and the boxcar comparison, variable SERVICER, the descent job list.</li>
+<li>Don Eyles, <a
+href="https://www.ibiblio.org/apollo/Documents/LUM139_text.pdf">LUMINARY
+Memo #139, “Description of Variable Servicer”</a>, MIT Draper
+Laboratory, 3 March 1970 (Virtual AGC document library).</li>
 <li>This site’s companion pieces: <a
 href="../math-against-the-clock.html">Mathematics Against the Clock</a>
 and <a href="04-program-alarm.html">Program Alarm</a>.</li>

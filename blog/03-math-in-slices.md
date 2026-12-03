@@ -125,6 +125,8 @@ The priority design had its own price, and Eyles names it: it "was not determini
 
 The emulator's **Scheduler design** switch runs the same load under each design. Boxcar and variable SERVICER never flew, so they are sketches built from Eyles's descriptions (details in section 8). Each run is 120 simulated seconds, or 60 navigation beats:
 
+Variable SERVICER was real enough to be built and tested. Eyles described it in [Luminary Memo 139](https://www.ibiblio.org/apollo/Documents/LUM139_text.pdf) (3 March 1970): "The READACCS task has disappeared ... The Servicer job is no longer set up at fixed intervals by READACCS; it is continuously running. When it finishes ... it simply starts over. Because Servicer is only one long job, not a series of jobs, it can never overlap itself." A minimum-period rule (`PGMIN`, two seconds) made it wait if a pass ended early. So its guidance period is two seconds or the length of a pass, whichever is longer; the emulator gets the same timing by rescheduling the accelerometer read when a pass ends. It ran in the test program ZERLINA but never flew: every flown lunar module program we have, from Luminary 099 to Luminary 210 (Apollo 15-17), still starts SERVICER from the fixed two-second `READACCS` task, and none contains `PGMIN`.
+
 | Load | As flown (priority + fixed 2 s beat + restarts) | Boxcar (fixed slices; late work cut off) | Variable SERVICER (beat stretches) |
 |---|---|---|---|
 | Powered descent (no drain) | 60 of 60 guidance passes; 60 orbit solves | 60 of 60; only **30** orbit solves, because unused slice time sits idle | 60 of 60; 60 orbit solves |
@@ -169,11 +171,12 @@ The code gives the Kepler and Lambert timings, priorities, slot counts and the r
 - [ ] Machine specs, if added (word size, memory, cycle time), need a citation; none are in this draft.
 - [ ] Check the "slower than a pocket calculator" line or cut it.
 - [ ] Section 7: the boxcar and variable-SERVICER runs are our sketches of designs that never flew. Have someone who knows real cyclic executives check the boxcar's cut-off rule (a frame that slips instead of cutting off would behave differently).
-- [ ] Section 7: get Luminary Memo 139 (Eyles, "Description of Variable Servicer") if it is online, and cite it directly.
+- [x] Section 7: Luminary Memo 139 found and cited (Virtual AGC, 3 March 1970). Its timing matches the emulator's sketch; the mechanism (one looping job, `PGMIN` = 2 s) is now described. "Never flew" checked in the code: no `PGMIN` in Luminary 099, 116, 131, 178 or 210.
 - [ ] Re-run the data table if the emulator changes (tools: headless probe; see blog/README.md).
 
 ## Sources
 
 - Luminary099 and Comanche055 source, Virtual AGC transcription, via [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11) (public domain). Line links above point to its master branch.
 - Don Eyles, ["Tales from the Lunar Module Guidance Computer"](https://www.doneyles.com/LM/Tales.html) (2004): Laning's Executive and the boxcar comparison, variable SERVICER, the descent job list.
+- Don Eyles, [LUMINARY Memo #139, "Description of Variable Servicer"](https://www.ibiblio.org/apollo/Documents/LUM139_text.pdf), MIT Draper Laboratory, 3 March 1970 (Virtual AGC document library).
 - This site's companion pieces: [Mathematics Against the Clock](../math-against-the-clock.md) and [Program Alarm](04-program-alarm.md).

@@ -38,10 +38,11 @@ The timeline table is generated (MET -> Eastern) from the Mission Report, the AL
 -->
 <blockquote>
 <p><strong>Draft.</strong> Event times are from the Apollo 11 Mission
-Report (Table 5-I) unless marked. Crew words are from the Apollo Lunar
-Surface Journal transcript, whose times can run several seconds off.
-Margins and the cause come from Don Eyles, one of the landing software’s
-authors. Job priorities are checked against the 1969 code.</p>
+Report (Table 5-I, “Lunar descent event times”, p. 5-13) unless marked.
+Crew words are from the Apollo Lunar Surface Journal transcript, whose
+times can run several seconds off. Margins and the cause come from Don
+Eyles, one of the landing software’s authors. Job priorities are checked
+against the 1969 code.</p>
 </blockquote>
 <h2 id="the-short-version">The short version</h2>
 <p>On 20 July 1969, about seven minutes before touchdown, the lunar
@@ -137,8 +138,15 @@ come up when we have a 16/68 up” (102:39:14).</li>
 <li>Steve Bales, the guidance officer who called “Go”, was 26. He had
 taken part in a recent review that judged 1202 a “go” unless it occurred
 too often or the trajectory went wrong (Eyles). Jack Garman of NASA and
-Russ Larson of MIT backed him from the back room; Larson later said he
-was too scared to form words.</li>
+Russ Larson of MIT backed him from the back room. Garman’s own account:
+they had a handwritten list of every alarm “under the glass on the
+console”; Bales asked “What is it?”, Garman checked the list and told
+him “As long as it doesn’t reoccur, it’s fine”, and Bales, looking at
+the rest of the data, made the call (<a
+href="https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf">Garman
+oral history</a>, 2001, pp. 21-25). Larson, according to Eyles, was too
+scared to speak and gave a thumbs-up.
+<!-- EDITOR: Larson's part rests on Eyles alone (plus MIT Museum's Hack the Moon, which likely follows Eyles). --></li>
 <li>Armstrong’s heart rate rose from 120 to 150 during the alarms
 (Eyles, citing post-flight data).</li>
 </ul>
@@ -496,8 +504,9 @@ display, below the 13% drain. Three alarms came in 40 seconds. What
 stopped them was Armstrong’s own flying: at 102:43:08 he switched the
 autopilot to attitude hold to steer past a boulder field, and at
 102:43:20 he entered P66, where he set the descent rate and the computer
-held it. Both needed less computing. There were no alarms for the last 2
-minutes 20 seconds.</p>
+held it. Both needed less computing. He flew the last 2 minutes 20
+seconds in P66, with no alarms; the last alarm had come 2 minutes 42
+seconds before touchdown.</p>
 <h2 id="model-versus-flight">6. Model versus flight</h2>
 <p>The replay gets the order and timing; it does not get the alarm
 code.</p>
@@ -558,10 +567,17 @@ computer overload during ascent, as had occurred during descent”.</li>
 <li>The descent checklist was changed for later missions, and the
 software gained a check: if the radar switch was not in LGC, zero the
 radar counters (Eyles).</li>
-<li>Allan Klumpp found a subtler danger: under on-and-off drain, a stale
-SERVICER stub could resume later and issue out-of-date attitude commands
-(Eyles).
-<!-- EDITOR: read Eyles's full paragraph before expanding this. --></li>
+<li>Allan Klumpp found a subtler danger (<a
+href="https://www.ibiblio.org/apollo/Documents/LUM140_text.pdf">Luminary
+Memo #140</a>, 4 March 1970). With the computer losing about 8% of its
+time, a new SERVICER pass could start before the old one finished,
+“leaving the current job lurking in the background”; the leftover jobs
+could then “issue attitude commands which are valid at a time
+considerably prior to issuance”, and in that range they could pile up
+through P64 without ever raising an alarm. His worst case: “the LM could
+suddenly pitch back to around 45°.” The fix flown from Apollo 13 dropped
+an occasional whole SERVICER pass in P66 to catch up (Eyles; PCR-1013,
+“Multiple Servicer Avoidance in P66”).</li>
 </ul>
 <h2 id="myths-checked">Myths, checked</h2>
 <ul>
@@ -583,27 +599,47 @@ href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE
 </ul>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
-<li><label><input type="checkbox" />Confirm the Bales/Garman/Larson
-details against a second source (Eyles is the only one used
-here).</label></li>
-<li><label><input type="checkbox" />Confirm “2 min 18 s” (Mission Report
-times) vs Eyles’s “2 minutes and 20 seconds” wording.</label></li>
-<li><label><input type="checkbox" />Check the Mission Report page number
-for Table 5-I and §16.2.5 and add page links.</label></li>
+<li><label><input type="checkbox" checked="" />Bales and Garman
+confirmed by Garman’s NASA oral history (27 March 2001, pp. 21-25), now
+cited.</label></li>
+<li><label><input type="checkbox" />Larson’s thumbs-up and “too scared”
+rest on Eyles only (Hack the Moon likely follows him): find a primary
+source (Mindell, <em>Digital Apollo</em>; Kranz) or keep it attributed
+to Eyles.</label></li>
+<li><label><input type="checkbox" checked="" />2 min 18 s (Mission
+Report: P66 at 102:43:22, landing 102:45:40) and Eyles’s 2 min 20 s (his
+P66 time 102:43:20) both measure time in P66. Fixed the section 6
+sentence that called it the alarm-free time: the last alarm (102:42:58)
+came 2 min 42 s before landing.</label></li>
+<li><label><input type="checkbox" checked="" />Mission Report pages:
+Table 5-I is p. 5-13 (PDF p. 62), “Lunar descent event times” (not an
+alarms table; it lists the alarms); §16.2.5 is pp. 16-12 to 16-13 (PDF
+pp. 291-292). Links added.</label></li>
 <li><label><input type="checkbox" />Keying times for Noun 68 are
 estimates; say so on the page (done in the table) or find a better
 source.</label></li>
-<li><label><input type="checkbox" />Read Klumpp’s stale-SERVICER finding
-in full before expanding §7.</label></li>
+<li><label><input type="checkbox" checked="" />Klumpp’s finding read in
+the source (Luminary Memo #140, 4 March 1970) and cited; the “8½%” upper
+bound is from a text extraction, so check the scan before quoting
+it.</label></li>
 <li><label><input type="checkbox" />Photos or figures: Eyles’s figures
 are his; ask or link, don’t copy.</label></li>
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>
 <li><em>Apollo 11 Mission Report</em>, MSC-00171, NASA, 1969: <a
-href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf">Table
-5-I (descent events), §16.2.5 (computer alarms), §13 (checklist
-changes)</a>.</li>
+href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=62">Table
+5-I, lunar descent event times, p. 5-13</a>; <a
+href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=291">§16.2.5,
+computer alarms during descent, pp. 16-12 to 16-13</a>; §13 (checklist
+changes).</li>
+<li>Jack Garman, <a
+href="https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf">NASA
+Johnson Space Center oral history</a>, 27 March 2001.</li>
+<li>Allan Klumpp, <a
+href="https://www.ibiblio.org/apollo/Documents/LUM140_text.pdf">LUMINARY
+Memo #140</a>, “A Collection of the Known Manifestations of Time Loss in
+Luminary Revision 131 and LM131 revision 001”, 4 March 1970.</li>
 <li>Don Eyles, <a href="https://www.doneyles.com/LM/Tales.html">“Tales
 from the Lunar Module Guidance Computer”</a>, 2004.</li>
 <li>Apollo Lunar Surface Journal, <a
