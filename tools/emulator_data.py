@@ -83,5 +83,14 @@ for k, (prog, f, a, b, must) in S.items():
 (SYM / 'emulator' / 'sources.json').write_text(json.dumps(out, indent=0))
 tpl = (SYM / 'emulator' / 'template.html').read_text()
 assert tpl.count('__DATA__') == 1
-(SYM / 'emulator' / 'index.html').write_text(tpl.replace('__DATA__', json.dumps(out, separators=(',', ':'))))
-print(len(out), 'excerpts verified ->', SYM / 'emulator')
+# Two pages from one template: the scheduler emulator (emu) and the Apollo 11 landing replay (land).
+# <!--emu-->...<!--/emu--> and <!--land-->...<!--/land--> blocks are kept only in their own page.
+import re
+for mode, name in (('emu', 'index.html'), ('land', 'landing.html')):
+    other = 'land' if mode == 'emu' else 'emu'
+    assert tpl.count(f'<!--{other}-->') == tpl.count(f'<!--/{other}-->') > 0
+    page = re.sub(rf'<!--{other}-->.*?<!--/{other}-->', '', tpl, flags=re.S)
+    page = page.replace(f'<!--{mode}-->', '').replace(f'<!--/{mode}-->', '')
+    page = page.replace('__DATA__', json.dumps(out, separators=(',', ':'))).replace('__MODE__', mode)
+    (SYM / 'emulator' / name).write_text(page)
+print(len(out), 'excerpts verified ->', SYM / 'emulator', '(index.html, landing.html)')
