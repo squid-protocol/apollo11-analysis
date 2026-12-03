@@ -74,56 +74,56 @@ of a second.</p>
 <td>Job slots (“core sets”) in the lunar module</td>
 <td><strong>8</strong></td>
 <td><a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ERASABLE_ASSIGNMENTS.agc#L374-L383">ERASABLE_ASSIGNMENTS.agc:374</a></td>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L386-L395">ERASABLE_ASSIGNMENTS.agc:386</a></td>
 </tr>
 <tr class="even">
 <td>Job slots in the command module</td>
 <td><strong>7</strong></td>
 <td><a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Comanche055/EXECUTIVE.agc#L154-L161">Comanche055
-EXECUTIVE.agc:161</a></td>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L161-L168">Comanche055
+EXECUTIVE.agc:168</a></td>
 </tr>
 <tr class="odd">
 <td>Scratch pads for vector math (“VAC areas”)</td>
 <td><strong>5</strong></td>
 <td><a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L127-L147">EXECUTIVE.agc:127-147</a></td>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L132-L152">EXECUTIVE.agc:132-152</a></td>
 </tr>
 <tr class="even">
 <td>Alarm 1201</td>
 <td>no VAC area free</td>
 <td><a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L127-L147">EXECUTIVE.agc:146-147</a></td>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L132-L152">EXECUTIVE.agc:151-152</a></td>
 </tr>
 <tr class="odd">
 <td>Alarm 1202</td>
 <td>no core set free</td>
 <td><a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L201-L208">EXECUTIVE.agc:207-208</a></td>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L206-L213">EXECUTIVE.agc:212-213</a></td>
 </tr>
 <tr class="even">
 <td>Navigation heartbeat</td>
 <td>every <strong>2 s</strong></td>
 <td><a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L69-L74">SERVICER.agc:73-74</a></td>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L78-L83">SERVICER.agc:82-83</a></td>
 </tr>
 <tr class="odd">
 <td>Kepler orbit solve, cost</td>
 <td>.061 s setup, <strong>.083 s per pass</strong>, at most 20
 passes</td>
 <td><a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L86-L87">CONIC_SUBROUTINES.agc:86-87</a></td>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L95-L96">CONIC_SUBROUTINES.agc:95-96</a></td>
 </tr>
 <tr class="even">
 <td>Lambert targeting, cost</td>
 <td><strong>.205 s per pass</strong></td>
 <td><a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/CONIC_SUBROUTINES.agc#L184">CONIC_SUBROUTINES.agc:184</a></td>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L193">CONIC_SUBROUTINES.agc:193</a></td>
 </tr>
 <tr class="odd">
 <td>Restart checkpoints (<code>TC</code>/<code>TCF PHASCHNG</code>
 calls)</td>
-<td>120 in Luminary099, 111 in Comanche055</td>
+<td>120 in Luminary099, 110 in Comanche055</td>
 <td>simple count, comments excluded</td>
 </tr>
 </tbody>
@@ -132,33 +132,33 @@ calls)</td>
 <ul>
 <li>The Executive’s own comment is out of date: “SEVEN SETS OF ELEVEN
 REGISTERS EACH” (<a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L155-L164">EXECUTIVE.agc:157</a>).
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L160-L169">EXECUTIVE.agc:162</a>).
 The lunar module actually had eight core sets of twelve registers
 (<code>COREINC DEC 12 # 12 REGISTERS PER CORE SET.</code>, <a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L318">EXECUTIVE.agc:318</a>).
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L323">EXECUTIVE.agc:323</a>).
 The command module’s Executive has the same comment and really did have
 seven, so the line was apparently carried over.</li>
 <li>The orbit job’s priority comes with a comment that ranks it against
 other math, not against other jobs:
 <code>CAF PRIO7 # LESS THAN LAMBERT</code> (<a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/R30.agc#L264-L274">R30.agc:266</a>).</li>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/R30.agc#L273-L283">R30.agc:275</a>).</li>
 <li>The interpreter, the AGC’s built-in language for vector math, checks
 for a more important job before <strong>every</strong> instruction:
 <code>CCS NEWJOB # SEE IF A JOB OF HIGHER PRIORITY IS</code> /
 <code>PRESENT, AND IF SO, CHANGE JOBS.</code> (<a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/INTERPRETER.agc#L74-L86">INTERPRETER.agc:81-82</a>).
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L85-L97">INTERPRETER.agc:92-93</a>).
 That is what made long math sliceable.</li>
 <li>The command module’s code warns that two jobs must not run Kepler’s
 routine at once: “KEPLER MUST NOT BE CALLED DIRECTLY SINCE AN
 INTERRUPTION OF IT WOULD DESTROY THE ERASABLES IT NEEDS TO COMPLETE THE
 INTERRUPTED JOB. THEREFORE THE USER MUST CALL CSMCONIC OR LEMCONIC WHICH
 GUARANTEES NO INTERRUPTS AND WHICH…” (<a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Comanche055/CONIC_SUBROUTINES.agc#L125-L126">Comanche055
-CONIC_SUBROUTINES.agc:125-126</a>). Slicing was allowed; sharing was
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/CONIC_SUBROUTINES.agc#L136-L137">Comanche055
+CONIC_SUBROUTINES.agc:136-137</a>). Slicing was allowed; sharing was
 not.</li>
 <li>A display the crew asks to watch refreshes every second at priority
 30 (<code>CHRPRIO OCT 30000 # EXEC PRIORITY OF CHARIN</code>, <a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L3414">PINBALL_GAME_BUTTONS_AND_LIGHTS.agc:3414</a>).
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L3428">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:3428</a>).
 Navigation runs at 20. So looking at a number on the display outranked
 flying the spacecraft. That matters in the <a
 href="04-program-alarm.html">landing story</a>.</li>
@@ -195,7 +195,7 @@ scheduler at the heart of the software, always ran the highest-priority
 job that was ready. A new job took over only if it ranked
 <strong>strictly higher</strong>, and only at a moment when the running
 job checked in (<a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L189-L199">EXECUTIVE.agc:192-195</a>).</p>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L194-L204">EXECUTIVE.agc:197-200</a>).</p>
 <p>The alternative, common in real-time systems then and now, is a
 time-sliced design: each task gets a fixed turn in a fixed cycle. Don
 Eyles, who wrote much of the landing software, calls it a “boxcar”
@@ -215,7 +215,7 @@ every job, did a few instructions’ worth of work, and got out of the
 way. The most important was READACCS: every two seconds it read the
 accelerometers and asked the Executive to start a fresh copy of SERVICER
 (<a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L77-L100">SERVICER.agc:73-100</a>).</p>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L86-L109">SERVICER.agc:82-109</a>).</p>
 <p>READACCS ran on time whether or not the last SERVICER had finished.
 That is the seed of every alarm in this story.</p>
 <h2 id="two-kinds-of-room">3. Two kinds of room</h2>
@@ -225,7 +225,7 @@ the AGC that place was a <strong>core set</strong>. The lunar module had
 eight. A job that did vector math in the interpreter also needed a
 <strong>VAC area</strong>, a 43-word scratch pad plus one word marking
 it in use. There were five, 220 words in all (<a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ERASABLE_ASSIGNMENTS.agc#L432-L443">ERASABLE_ASSIGNMENTS.agc:432-443</a>).</p>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L444-L455">ERASABLE_ASSIGNMENTS.agc:444-455</a>).</p>
 <ul>
 <li>No VAC area free when an interpreter job asks for one: <strong>alarm
 1201</strong>.</li>
@@ -320,24 +320,24 @@ READACCS starts a new SERVICER before the old one has finished. The old
 copy still holds its core set and VAC area. Both copies have the same
 priority, so neither can push the other aside, and the Executive runs
 whichever sits in the lowest-numbered slot (<a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L388-L398">EJSCAN,
-EXECUTIVE.agc:388-398</a>). Unfinished copies pile up, one more every
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L393-L403">EJSCAN,
+EXECUTIVE.agc:393-403</a>). Unfinished copies pile up, one more every
 two seconds, until a request finds no room (<a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ALARM_AND_ABORT.agc#L189-L196">BAILOUT1,
-ALARM_AND_ABORT.agc:189</a>).</p>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L194-L201">BAILOUT1,
+ALARM_AND_ABORT.agc:194</a>).</p>
 <p>In the emulator’s overload preset, the first alarm comes 7.7 seconds
 in, and then one about every 13 seconds after that.</p>
 <h2 id="the-restart-losing-work-on-purpose">6. The restart: losing work
 on purpose</h2>
 <p>An alarm here is not a crash. The alarm routine hands off to a
 software restart, which marks every core set free (<a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L507-L515">FRESH_START_AND_RESTART.agc:507-515</a>),
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L516-L524">FRESH_START_AND_RESTART.agc:516-524</a>),
 adds one to a restart counter, REDOCTR (<a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/FRESH_START_AND_RESTART.agc#L203-L206">line
-206</a>), and then restarts only the jobs that registered a checkpoint.
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L212-L215">line
+215</a>), and then restarts only the jobs that registered a checkpoint.
 SERVICER’s first instruction is such a checkpoint:
 <code>TC PHASCHNG # RESTART REREADAC + SERVICER</code> (<a
-href="https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L173-L178">SERVICER.agc:175</a>).</p>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L182-L187">SERVICER.agc:184</a>).</p>
 <p>So a restart keeps the newest navigation pass and throws away the
 unfinished copies, along with any job that never registered a
 checkpoint, such as the orbit solve or a display the crew had keyed in.
@@ -519,7 +519,7 @@ job, so those are round numbers:</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
 <li><label><input type="checkbox" />The Comanche comment continues on
-line 127; decide whether to quote the rest.</label></li>
+line 138; decide whether to quote the rest.</label></li>
 <li><label><input type="checkbox" />Decide whether the emulator embed is
 an iframe or a link on gitgalaxy.io; both pages are self-contained
 HTML.</label></li>
@@ -544,10 +544,10 @@ blog/README.md).</label></li>
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>
-<li>Luminary099 and Comanche055 source, Virtual AGC transcription, via
-<a
-href="https://github.com/chrislgarry/Apollo-11">chrislgarry/Apollo-11</a>
-(public domain). Line links above point to its master branch.</li>
+<li>Luminary099 and Comanche055 source, Virtual AGC transcription, <a
+href="https://github.com/virtualagc/virtualagc">virtualagc/virtualagc</a>
+at commit b2608ca (public domain). File names and line links above are
+that commit’s.</li>
 <li>Don Eyles, <a href="https://www.doneyles.com/LM/Tales.html">“Tales
 from the Lunar Module Guidance Computer”</a> (2004): Laning’s Executive
 and the boxcar comparison, variable SERVICER, the descent job list.</li>

@@ -27,7 +27,7 @@ The cause was a radar switch in a reasonable position and a power-supply flaw no
 | Counter pulses | up to **6,400 per second** for each of two angles | Mission Report §16.2.5; Eyles |
 | Cost of each pulse | one memory cycle, **11.72 µs** | Mission Report §16.2.5 |
 | Spare computer time | over 15% in braking; about 13% with radar data; 10% or less with Noun 68 up; under 10% in P64 | Eyles |
-| Job slots | 8 core sets, 5 VAC areas | [code](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/ERASABLE_ASSIGNMENTS.agc#L374-L383) |
+| Job slots | 8 core sets, 5 VAC areas | [code](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L386-L395) |
 | Time in P66 before landing, with no alarms | 2 min 18 s (MR); Eyles says 2 min 20 s | Mission Report; Eyles |
 | Landing | MET 102:45:40, **4:17:40 PM EDT**, 20 July 1969 | Mission Report |
 
@@ -95,14 +95,14 @@ These are the jobs that were running during the landing, as Eyles lists them, wi
 
 | Job | Priority | Needs a VAC area | What it does | Code |
 |---|---|---|---|---|
-| SERVICER | 20 | yes | navigation, guidance, throttle and autopilot commands, display | [SERVICER.agc:175](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L173-L178) |
-| MAKEPLAY | 20 | yes | display job | [DISPLAY_INTERFACE_ROUTINES.agc:742](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/DISPLAY_INTERFACE_ROUTINES.agc#L742-L747) |
-| 1/GYRO | 21 | no | gyro drift compensation, "PRIO GREATER THAN SERVICER" | [IMU_COMPENSATION_PACKAGE.agc:107](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/IMU_COMPENSATION_PACKAGE.agc#L107-L110) |
-| LRHJOB | 32 | no | landing radar altitude read; sleeps "ABOUT 95MS" | [SERVICER.agc:679, 1535](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L1533-L1536) |
-| LRVJOB | 32 | no | landing radar velocity read; sleeps "ABOUT 500 MS" | [SERVICER.agc:1389, 1482](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L1471-L1483) |
-| CHARIN | 30 | no | one job per keystroke | [KEYRUPT_UPRUPT.agc:47](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/KEYRUPT_UPRUPT.agc#L47-L50) |
-| HIGATJOB | 32 | yes | swings the landing radar antenna at high gate, once | [SERVICER.agc:707-710](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/SERVICER.agc#L695-L710) |
-| MONDO | 30 | no | refreshes a Verb 16 monitor display | [PINBALL_GAME_BUTTONS_AND_LIGHTS.agc:2384](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc#L2378-L2395) |
+| SERVICER | 20 | yes | navigation, guidance, throttle and autopilot commands, display | [SERVICER.agc:184](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L182-L187) |
+| MAKEPLAY | 20 | yes | display job | [DISPLAY_INTERFACE_ROUTINES.agc:749](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/DISPLAY_INTERFACE_ROUTINES.agc#L749-L754) |
+| 1/GYRO | 21 | no | gyro drift compensation, "PRIO GREATER THAN SERVICER" | [IMU_COMPENSATION_PACKAGE.agc:111](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_COMPENSATION_PACKAGE.agc#L111-L114) |
+| LRHJOB | 32 | no | landing radar altitude read; sleeps "ABOUT 95MS" | [SERVICER.agc:690, 1546](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1544-L1547) |
+| LRVJOB | 32 | no | landing radar velocity read; sleeps "ABOUT 500 MS" | [SERVICER.agc:1400, 1493](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1482-L1494) |
+| CHARIN | 30 | no | one job per keystroke | [KEYRUPT,_UPRUPT.agc:51](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/KEYRUPT,_UPRUPT.agc#L51-L54) |
+| HIGATJOB | 32 | yes | swings the landing radar antenna at high gate, once | [SERVICER.agc:718-721](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L706-L721) |
+| MONDO | 30 | no | refreshes a Verb 16 monitor display | [PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:2398](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L2392-L2409) |
 
 SERVICER was by far the longest, and it ranked lowest, so it got whatever time was left.
 
@@ -143,7 +143,7 @@ The model is also very sensitive to the spare-time numbers. Eyles gives "perhaps
 - **"The computer crashed."** No. Each alarm triggered a planned restart that kept guidance running.
 - **"It was a checklist error."** The switch setting was intended. The fault was an interface document that required matching frequency but not phase (Eyles).
 - **"The AGC had seven job slots."** That is the command module. The lunar module had eight; even the Executive's comment says seven.
-- **1201 and 1202 swapped.** 1201 is no VAC area, 1202 is no core set ([EXECUTIVE.agc:146-147, 207-208](https://github.com/chrislgarry/Apollo-11/blob/master/Luminary099/EXECUTIVE.agc#L201-L208)).
+- **1201 and 1202 swapped.** 1201 is no VAC area, 1202 is no core set ([EXECUTIVE.agc:151-152, 212-213](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L206-L213)).
 
 ## Before publishing
 
@@ -162,4 +162,4 @@ The model is also very sensitive to the spare-time numbers. Eyles gives "perhaps
 - Allan Klumpp, [LUMINARY Memo #140](https://www.ibiblio.org/apollo/Documents/LUM140_text.pdf), "A Collection of the Known Manifestations of Time Loss in Luminary Revision 131 and LM131 revision 001", 4 March 1970.
 - Don Eyles, ["Tales from the Lunar Module Guidance Computer"](https://www.doneyles.com/LM/Tales.html), 2004.
 - Apollo Lunar Surface Journal, [Apollo 11 landing transcript and commentary](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html).
-- Luminary099 source (Virtual AGC transcription), via [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11).
+- Luminary099 source (Virtual AGC transcription), [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit b2608ca; file names and line links are that commit's.
