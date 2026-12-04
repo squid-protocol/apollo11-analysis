@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="Georgia,serif" font-size="12">
 <rect width="760" height="380" fill="#fff"/>
 <text x="20" y="24" font-size="15" font-weight="bold" fill="#222">How many times did each line of Apollo 11 go to the Moon?</text>
-<text x="20" y="42" fill="#666">Apollo 11 code lines, by the number of the 16 checkable Moon trips on which their whole routine flew.</text>
+<text x="20" y="42" fill="#666">Code lines inside Apollo 11 routines, by how many of the 16 checkable Moon trips their whole routine made. % = of all code lines.</text>
 <line x1="70" x2="740" y1="300.0" y2="300.0" stroke="#eee"/><text x="64" y="304.0" text-anchor="end" fill="#777">0</text>
 <line x1="70" x2="740" y1="260.0" y2="260.0" stroke="#eee"/><text x="64" y="264.0" text-anchor="end" fill="#777">2,000</text>
 <line x1="70" x2="740" y1="220.0" y2="220.0" stroke="#eee"/><text x="64" y="224.0" text-anchor="end" fill="#777">4,000</text>
@@ -58,9 +58,9 @@
 <rect x="701.1" y="87.2" width="35.9" height="103.8" rx="3" fill="#b5651d"><title>16 trips: 5,290 lunar module lines</title></rect>
 <text x="719.1" y="316" text-anchor="middle" fill="#555">16</text>
 <text x="405.0" y="334" text-anchor="middle" fill="#444">Moon trips (of 16 we can check: 8 command module, 8 lunar module)</text>
-<text x="384.1" y="86.4" text-anchor="middle" fill="#222">9,580 lines (14%)</text>
+<text x="384.1" y="86.4" text-anchor="middle" fill="#222">9,580 lines (12%)</text>
 <text x="384.1" y="100.4" text-anchor="middle" fill="#666" font-size="11">every trip in its own spacecraft</text>
-<text x="719.1" y="65.2" text-anchor="end" fill="#222">10,640 lines (16%)</text>
+<text x="719.1" y="65.2" text-anchor="end" fill="#222">10,640 lines (13%)</text>
 <text x="719.1" y="79.2" text-anchor="end" fill="#666" font-size="11">every trip, in both spacecraft</text>
 <rect x="70" y="358" width="11" height="11" fill="#2a6db0"/><text x="86" y="368" fill="#222">Command module (Comanche 055)</text>
 <rect x="310" y="358" width="11" height="11" fill="#b5651d"/><text x="326" y="368" fill="#222">Lunar module (Luminary 099)</text>
