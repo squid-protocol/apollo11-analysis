@@ -79,7 +79,7 @@ On Apollo 11 the ascent engine fired for 435 seconds, a little over seven minute
 
 ## Watching for a weak engine
 
-The computer had no sensor on the engine. It knew the engine was working only from the push. Every two seconds during a burn, the navigation job (SERVICER; [Math Against the Clock](03-math-in-slices.md) explains its beat) reads the accelerometers and works out how much speed the spacecraft gained since the last pass. A short check inside it, which the code calls DVMON, compares that gain with a threshold that P12 sets before liftoff ([P12.agc, line 62](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P12.agc#L62)).
+The computer had no sensor on the engine. It knew the engine was working only from the push. Every two seconds during a burn, the navigation job (SERVICER; [Math Against the Clock](16-math-against-the-clock.md) explains its beat) reads the accelerometers and works out how much speed the spacecraft gained since the last pass. A short check inside it, which the code calls DVMON, compares that gain with a threshold that P12 sets before liftoff ([P12.agc, line 62](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P12.agc#L62)).
 
 Once the engine has shown real thrust, the check allows two weak passes in a row and no more: "ALLOW TWO PASSES MAXIMUM NOW THAT ... THRUST HAS BEEN DETECTED." ([SERVICER.agc, lines 280-282](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L280-L282)). While thrust is low, the steering stops and the spacecraft is told to stop turning ([SERVICER.agc, lines 331-333](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L331-L333)). When the two passes are used up, this starts the failure job:
 
@@ -233,4 +233,4 @@ All of this assumed that the people at the keyboard would do the right thing und
 - NASA History Office, [*Computers in Spaceflight*, ch. 2](https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch2-8.html): the Abort Guidance System and TRW.
 - Apollo Lunar Surface Journal, Apollo 11 [landing](https://apollojournals.org/alsj/a11/a11.landing.html) ("Stay for T1") and [post-landing](https://apollojournals.org/alsj/a11/a11.postland.html) ("Stay for T2", the P12 load, the AGS align, and the crew's later commentary).
 - Apollo Flight Journal, Apollo 11 [day 6, rendezvous and docking](https://history.nasa.gov/afj/ap11fj/19day6-rendezvs-dock.html) (ABORT STAGE reset, 124:31:44).
-- Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md), [Math Against the Clock](03-math-in-slices.md), [Carry On](12-carry-on.md), [“Never Would Happen”](14-never-would-happen.md).
+- Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md), [Math Against the Clock](16-math-against-the-clock.md), [Carry On](12-carry-on.md), [“Never Would Happen”](14-never-would-happen.md).

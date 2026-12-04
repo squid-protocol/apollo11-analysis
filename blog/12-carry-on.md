@@ -115,7 +115,7 @@ Carrying on is the commonest answer, at half of the places. Counted by routine i
 
 ## Carry on
 
-The landing guidance checks for overflow on every pass. The computer does its arithmetic in fixed-size numbers (see [Every Bit Had a Price](../math-against-the-clock.md)), and a value too big for its space spoils everything computed from it. Sent to the throttle or the steering, a spoiled number could change the thrust or turn the spacecraft at the worst moment. So when anything overflowed in a pass, the program skips the two routines that send those commands, raises alarm 1410, which a comment calls sounding "THE ALARM NON-ABORTIVELY", and tells the steering to stop turning unless the crew is holding attitude themselves ([LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:814-828](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L814-L828)). The engine keeps its last good throttle setting until the next pass. This is the place the 1406 alarm jumps to during a burn.
+The landing guidance checks for overflow on every pass. The computer does its arithmetic in fixed-size numbers (see [Every Bit Had a Price](15-every-bit-had-a-price.md)), and a value too big for its space spoils everything computed from it. Sent to the throttle or the steering, a spoiled number could change the thrust or turn the spacecraft at the worst moment. So when anything overflowed in a pass, the program skips the two routines that send those commands, raises alarm 1410, which a comment calls sounding "THE ALARM NON-ABORTIVELY", and tells the steering to stop turning unless the crew is holding attitude themselves ([LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:814-828](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L814-L828)). The engine keeps its last good throttle setting until the next pass. This is the place the 1406 alarm jumps to during a burn.
 
 The square root gives way where it can. Asked for the root of a negative number, it first checks whether the number is only a hair below zero, and if so it answers zero: `ZEROANS CAF ZERO # FORCE ANSWER TO ZERO HERE.` A clearly negative number goes to the give-up routine with alarm 1302 ([INTERPRETER.agc:2535-2546](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2535-L2546)).
 
@@ -129,7 +129,7 @@ The hardest question the computer put to the crew, Verb 97, "perform engine fail
 
 ## Start over
 
-Eight places drop the work in progress and restart. A *job*, here, is a piece of work the computer has been asked to do and has not finished. A *restart* throws every job away and resumes the protected ones from the last checkpoint their programs saved; anything not protected is simply lost. [Math Against the Clock](03-math-in-slices.md) shows how that works, and [Program Alarm](04-program-alarm.md) tells how two of these eight, alarms 1201 and 1202, went off during Apollo 11's landing.
+Eight places drop the work in progress and restart. A *job*, here, is a piece of work the computer has been asked to do and has not finished. A *restart* throws every job away and resumes the protected ones from the last checkpoint their programs saved; anything not protected is simply lost. [Math Against the Clock](16-math-against-the-clock.md) shows how that works, and [Program Alarm](04-program-alarm.md) tells how two of these eight, alarms 1201 and 1202, went off during Apollo 11's landing.
 
 Another is the list of timed tasks running out of room. The programmer's comment on that call reads `NO ROOM IN THE INN` ([WAITLIST.agc:348-349](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/WAITLIST.agc#L348-L349)). Another is the jet autopilot still running when its next turn comes round ([P-AXIS_RCS_AUTOPILOT.agc:61-63](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P-AXIS_RCS_AUTOPILOT.agc#L61-L63)).
 
@@ -209,7 +209,7 @@ We counted *code lines*, lines that are not blank and not only a comment, over t
 | AGC_BLOCK_TWO_SELF-CHECK (the self-test) | 355 | 0.9% |
 | **With the self-test** | **2,485** | **6.2%** |
 
-Scattered calls: 131 checkpoint calls (counted in [Math Against the Clock](03-math-in-slices.md)) and 116 alarm calls, about two lines each, about 494 lines. Total 6.6% without the self-test and 7.4% with it. The 494 is an estimate, and a few of those calls sit inside the files above.
+Scattered calls: 131 checkpoint calls (counted in [Math Against the Clock](16-math-against-the-clock.md)) and 116 alarm calls, about two lines each, about 494 lines. Total 6.6% without the self-test and 7.4% with it. The 494 is an estimate, and a few of those calls sit inside the files above.
 
 </details>
 
@@ -244,4 +244,4 @@ After *Eagle* landed, the abort programs were switched off, and the only engine 
 - Luminary 099 source (Virtual AGC transcription), [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit b2608ca (file names and line links are that commit's), including its alarm table, "ALARM CODES FOR LUMINARY" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:905-1030](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L905-L1030)); Luminary 116, 131, 178 and 210 (same collection) for the RCS comment's later history.
 - A. R. Klumpp, [*Apollo Lunar Descent Guidance*](https://www.ibiblio.org/apollo/Documents/R-695.pdf), MIT Charles Stark Draper Laboratory report R-695, 1971. <!-- EDITOR: URL not yet opened. -->
 - Our count: `tools/alarm_ladder.py` (add `--sites` to list every alarm call), run on the Luminary099 files at b2608ca.
-- Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md) (rope memory), [Every Bit Had a Price](../math-against-the-clock.md) (fixed-point numbers), [Math Against the Clock](03-math-in-slices.md) (jobs, restarts, checkpoints, the two-second beat), [Program Alarm](04-program-alarm.md) (1201 and 1202 on the day), [The Only Way Home](13-the-only-way-home.md) (abort switches, Verb 97, the ascent engine).
+- Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md) (rope memory), [Every Bit Had a Price](15-every-bit-had-a-price.md) (fixed-point numbers), [Math Against the Clock](16-math-against-the-clock.md) (jobs, restarts, checkpoints, the two-second beat), [Program Alarm](04-program-alarm.md) (1201 and 1202 on the day), [The Only Way Home](13-the-only-way-home.md) (abort switches, Verb 97, the ascent engine).
