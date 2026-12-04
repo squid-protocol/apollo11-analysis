@@ -8,7 +8,7 @@ posts=(
   "01|blog/06-the-fourth-astronaut.md"
   "02|blog/09-computer-inside.md"
   "03|blog/08-many-tenants.md"
-  "04|math-against-the-clock.md"
+  "04|blog/15-every-bit-had-a-price.md"
   "05|blog/16-math-against-the-clock.md"
   "06|blog/04-program-alarm.md"
   "07|blog/12-carry-on.md"
