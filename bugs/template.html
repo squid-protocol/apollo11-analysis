@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The bugs that flew to the Moon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* Sister page to the easter-egg viewer (eggs/): same DSKY panel and printed listing.
+   Per bug: the flown Apollo 11 lines lit amber, the later fix lit green, the 1969 memo that recorded it.
+   Built by tools/bugs_data.py from bugs/spec.json; every highlighted range is checked against the source. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1ec,#0f1210);--ink:light-dark(#141814,#e4ebe4);--mute:light-dark(#5b665c,#9aa79b);--panel:#2b2f2d;--panel2:#1d201f;--el:#8dffa8;--elmute:#b7c9bb;--paper:light-dark(#fdfefb,#151b17);--line:light-dark(#cfd8cc,#2b352d);--hl:light-dark(#ffe08a,#5a4510);--amber:#ffb020;--fixhl:light-dark(#c9f2d2,#173d22);--green:#2f9e55;--warn:#ff7a59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--panel);color:var(--elmute);padding:22px max(4vw,16px) 18px}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;color:#fff;text-wrap:balance}
+.lede{margin:8px 0 0;max-width:76ch}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cats button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #4a514d;background:var(--panel2);color:var(--elmute);cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--el);color:#10220f;border-color:var(--el);font-weight:600}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;padding:20px max(4vw,16px) 32px;max-width:1400px}
+.rail{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.rail ol{list-style:none;margin:0;padding:4px}
+.rail a{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:6px;align-items:baseline;padding:7px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px}
+.rail a:hover{background:color-mix(in srgb,var(--el) 18%,transparent)}
+.rail a[aria-current=true]{background:var(--panel);color:#fff}
+.rail a[aria-current=true] b{color:var(--el)}
+.rail b{font:600 15px "IBM Plex Mono",monospace;color:var(--mute);text-align:right}
+.rail small{display:block;font-size:13px;color:var(--mute)}
+.rail a[aria-current=true] small{color:var(--elmute)}
+.pick{display:none}
+.pick select{font:inherit;font-size:16px;min-height:44px;width:100%;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:0 10px}
+.card{display:grid;gap:14px}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--panel);border-radius:10px;padding:16px 18px;color:var(--elmute)}
+.reg{background:#121513;border-radius:8px;padding:8px 14px 10px;text-align:center;box-shadow:inset 0 0 0 2px #3a403c}
+.reg span{display:block;font:600 12px "IBM Plex Sans",sans-serif;color:#10220f;background:var(--amber);border-radius:3px;padding:1px 6px;margin-bottom:4px}
+.reg b{display:block;font:600 clamp(44px,6vw,64px)/1 "IBM Plex Mono",monospace;color:var(--el);text-shadow:0 0 12px rgba(141,255,168,.55);letter-spacing:.04em}
+.status{display:inline-block;font:600 12px "IBM Plex Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:3px}
+.status.flew{background:var(--amber);color:#2a1a00}
+.status.waived{background:#4a514d;color:#fff}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.01em;margin:6px 0 6px;color:#fff;text-wrap:balance}
+.summary{margin:0;color:#e4ebe4;max-width:75ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.facts div{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.facts h3{margin:0 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.facts p{margin:0}
+.facts .wide{grid-column:1/-1}
+.doc{margin:0;border-left:5px solid var(--amber);background:var(--paper);border-radius:0 6px 6px 0;padding:10px 14px}
+.doc q{font-family:"IBM Plex Mono",monospace;font-size:14px;display:block;quotes:"\201C" "\201D"}
+.doc figcaption{margin-top:6px;font-size:14px;color:var(--mute)}
+.doc a{color:inherit}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:6px 6px 0 0;border:1px solid var(--line);border-bottom:none;background:var(--bg);color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--ink)}
+.tabs button:disabled{opacity:.45;cursor:default}
+.where{font-size:14px;color:var(--mute);margin:10px 0 4px;overflow-wrap:anywhere}
+.where b{color:var(--ink);font-weight:600}
+.where a{color:inherit}
+.listing{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.listing pre{margin:0;padding:6px 0;font:14px/1.6 "IBM Plex Mono",monospace;min-width:max-content}
+.ln{display:grid;grid-template-columns:4.2em auto;padding-right:16px}
+.ln em{font-style:normal;color:var(--mute);text-align:right;padding-right:12px;user-select:none}
+.ln .c{color:var(--mute)}
+.ln.hit{background:var(--hl);box-shadow:inset 5px 0 0 var(--amber)}
+.fixview .ln.hit{background:var(--fixhl);box-shadow:inset 5px 0 0 var(--green)}
+.ln.hit em,.ln.hit .c{color:var(--ink)}
+.ln.hit em{font-weight:600}
+.tag{display:block;grid-column:2;font:600 13px "IBM Plex Sans",sans-serif;color:#2a1a00;background:var(--amber);border-radius:3px;padding:1px 8px;margin:4px 0 2px;width:max-content;max-width:70ch;white-space:normal}
+.fixview .tag{background:var(--green);color:#fff}
+.note{font-size:15px;margin:8px 0 0;color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nav button{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.nav button:hover{border-color:var(--ink)}
+.nav .key{font-size:13px;color:var(--mute)}
+footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:95ch}
+@media(prefers-reduced-motion:no-preference){.ln.hit{animation:glow 1.2s ease-out 1}@keyframes glow{from{filter:brightness(1.25)}}}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.rail{display:none}.pick{display:block}.top{grid-template-columns:minmax(0,1fr)}.reg{justify-self:start}.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>The bugs that flew to the Moon</h1>
+  <p class="lede">Apollo 11's computer was not perfect, and its programmers knew it. Each bug here was written down by MIT in 1969 or 1970; for each one you can read the lines that flew, see the fix that came after, and read who reported it and when. None of them struck on the day.</p>
+  <div class="cats" id="cats" role="group" aria-label="Show"></div>
+</header>
+<main>
+  <nav class="rail" aria-label="All bugs"><ol id="list"></ol></nav>
+  <div class="card">
+    <div class="pick"><label for="sel" class="where">Jump to a bug</label><select id="sel"></select></div>
+    <div class="top">
+      <div class="reg"><span>BUG</span><b id="num">00</b></div>
+      <div><span class="status" id="status"></span><h2 id="title"></h2><p class="summary" id="summary"></p></div>
+    </div>
+    <div class="facts">
+      <div class="wide"><h3>What could go wrong</h3><p id="what"></p></div>
+      <div><h3>When</h3><p id="when"></p></div>
+      <div><h3>How likely</h3><p id="odds"></p></div>
+      <div class="wide"><h3>On 20 July 1969</h3><p id="day"></p></div>
+    </div>
+    <figure class="doc"><q id="quote"></q><figcaption id="cite"></figcaption></figure>
+    <div>
+      <div class="tabs" role="tablist" aria-label="Code">
+        <button type="button" role="tab" id="t-flown" aria-selected="true">The code that flew</button>
+        <button type="button" role="tab" id="t-fix" aria-selected="false">The fix</button>
+      </div>
+      <div id="code" role="tabpanel"></div>
+      <p class="note" id="fixnote" hidden></p>
+    </div>
+    <div class="nav">
+      <button id="prev" type="button">‹ Prev</button>
+      <button id="next" type="button">Next ›</button>
+      <span class="key">or use the ← → keys</span>
+    </div>
+  </div>
+</main>
+<footer>Code: Virtual AGC transcriptions (github.com/virtualagc/virtualagc, commit b2608ca). Apollo 11 flew Luminary 099 rev. 1 in the lunar module and Comanche 055 in the command module. Documents: MIT Instrumentation Laboratory LUMINARY memos and anomaly reports, as published by Virtual AGC. Every highlighted line was checked against the source when this page was built.</footer>
+<script>window.BUGS = __DATA__;</script>
+<script>
+{
+const B = window.BUGS, $ = id => document.getElementById(id);
+const FILTERS = [['all', 'All'], ['flew', 'Flew to the Moon'], ['waived', 'Known, left in']];
+const STATUS = {flew: 'Flew on Apollo 11', waived: 'Known, left in for Apollo 11'};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const two = n => String(n).padStart(2, '0');
+const GH = 'https://github.com/virtualagc/virtualagc/blob/b2608ca/';
+const PROG = {Luminary099: 'Luminary 099, Apollo 11 lunar module', Comanche055: 'Comanche 055, Apollo 11 command module',
+  Luminary116: 'Luminary 116, Apollo 12 lunar module', Comanche067: 'Comanche 067, Apollo 12 command module',
+  Luminary131: 'Luminary 131, first Apollo 13 release'};
+let filt = 'all', cur = 1, view = 'flown';
+
+const shown = () => B.filter(b => filt === 'all' || b.status === filt);
+function drawCats() {
+  $('cats').innerHTML = FILTERS.map(([k, l]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (k === filt) + '">' + esc(l) + ' (' + (k === 'all' ? B.length : B.filter(b => b.status === k).length) + ')</button>').join('');
+}
+function drawList() {
+  const s = shown();
+  $('list').innerHTML = s.map(b => '<li><a href="#bug-' + b.n + '" data-n="' + b.n + '"' + (b.n === cur ? ' aria-current="true"' : '') + '><b>' + two(b.n) + '</b><span>' + esc(b.title) + '<small>' + esc(STATUS[b.status]) + '</small></span></a></li>').join('');
+  $('sel').innerHTML = s.map(b => '<option value="' + b.n + '"' + (b.n === cur ? ' selected' : '') + '>' + two(b.n) + '  ' + esc(b.title) + '</option>').join('');
+}
+function listing(p) {
+  const tags = {}; p.hl.forEach(([a, , label]) => { tags[a] = label; });
+  const lit = n => p.hl.some(([a, b]) => n >= a && n <= b);
+  const a = Math.min(...p.hl.map(h => h[0])), z = Math.max(...p.hl.map(h => h[1]));
+  const rows = p.code.map((t, k) => {
+    const h = t.indexOf('#'), code = h < 0 ? t : t.slice(0, h), com = h < 0 ? '' : t.slice(h), no = p.first + k;
+    return (tags[no] ? '<span class="ln"><em></em><span class="tag">' + esc(tags[no]) + '</span></span>' : '') +
+      '<span class="ln' + (lit(no) ? ' hit' : '') + '"><em>' + no + '</em><span>' + esc(code) + '<span class="c">' + esc(com) + '</span></span></span>';
+  }).join('');
+  return '<p class="where"><b>' + esc(PROG[p.program] || p.program) + '</b>, ' + esc(p.file) + ' · <a href="' + GH + p.program + '/' + encodeURI(p.file) + '#L' + a + '-L' + z + '" target="_blank" rel="noopener">lines ' + a + (z > a ? '-' + z : '') + ' on GitHub</a></p><div class="listing"><pre>' + rows + '</pre></div>';
+}
+function drawCode(b) {
+  const parts = view === 'fix' ? b.fix : b.flown;
+  $('code').className = view === 'fix' ? 'fixview' : '';
+  $('code').innerHTML = parts.map(listing).join('');
+  $('t-flown').setAttribute('aria-selected', view === 'flown'); $('t-fix').setAttribute('aria-selected', view === 'fix');
+  $('t-fix').disabled = !b.fix.length;
+  $('fixnote').hidden = view !== 'fix' || !b.fixnote; $('fixnote').textContent = b.fixnote || '';
+}
+function show(n) {
+  const b = B.find(x => x.n === n) || shown()[0]; cur = b.n;
+  if (!b.fix.length) view = 'flown';
+  $('num').textContent = two(b.n);
+  $('status').textContent = STATUS[b.status]; $('status').className = 'status ' + b.status;
+  $('title').textContent = b.title; $('summary').textContent = b.summary;
+  ['what', 'when', 'odds', 'day'].forEach(k => { $(k).textContent = b[k]; });
+  $('quote').textContent = b.doc.quote;
+  $('cite').innerHTML = esc(b.doc.author) + ', ' + esc(b.doc.date) + ', <a href="' + esc(b.doc.url) + '" target="_blank" rel="noopener">' + esc(b.doc.id) + '</a>';
+  drawCode(b); drawList();
+  if (location.hash !== '#bug-' + b.n) history.replaceState(null, '', '#bug-' + b.n);
+}
+function step(d) { const s = shown(); const k = s.findIndex(b => b.n === cur); view = 'flown'; show(s[(k + d + s.length) % s.length].n); }
+function fromHash() { const m = /^#bug-(\d+)$/.exec(location.hash); if (m && B.some(b => b.n === +m[1])) { show(+m[1]); return true; } return false; }
+
+$('cats').addEventListener('click', ev => { const t = ev.target.closest('button'); if (!t) return; filt = t.dataset.k; drawCats(); const s = shown(); if (s.length) show(s.some(b => b.n === cur) ? cur : s[0].n); });
+$('list').addEventListener('click', ev => { const a = ev.target.closest('a'); if (!a) return; ev.preventDefault(); view = 'flown'; show(+a.dataset.n); });
+$('sel').addEventListener('change', ev => { view = 'flown'; show(+ev.target.value); });
+$('t-flown').addEventListener('click', () => { view = 'flown'; show(cur); });
+$('t-fix').addEventListener('click', () => { view = 'fix'; show(cur); });
+$('prev').addEventListener('click', () => step(-1));
+$('next').addEventListener('click', () => step(1));
+document.addEventListener('keydown', ev => { if (/INPUT|SELECT/.test(ev.target.tagName)) return; if (ev.key === 'ArrowLeft') step(-1); if (ev.key === 'ArrowRight') step(1); });
+window.addEventListener('hashchange', fromHash);
+drawCats();
+if (!fromHash()) show(B[0].n);
+}
+</script>
+</body>
+</html>

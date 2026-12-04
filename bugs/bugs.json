@@ -1,0 +1,162 @@
+[
+{
+"n": 1,
+"status": "flew",
+"title": "The throttle that would not come up",
+"summary": "A restart in the first 26 seconds of the landing burn would leave the engine at low thrust and the landing guidance switched off.",
+"what": "At ignition for the landing, the computer books a task for 26 seconds later: throttle the descent engine up to full and plug the landing guidance into the two-second navigation loop. If the computer restarted inside those 26 seconds, its restart table brought back a task called ZOOM. In this program ZOOM was only another name for P40ZOOMA, the last three instructions of the task, which note the phase and stop. The throttle-up and the guidance hookup were skipped.",
+"when": "Powered descent, from ignition (P63) to throttle-up 26 seconds later.",
+"odds": "Needed a hardware or software restart inside a 26-second window. Eyles's workaround: throttle up by hand on time, key 16 characters to connect the guidance, then hand the throttle back. Done late or wrong, 'about 40 seconds later the guidance equations will command the LM to thrust downwards.'",
+"day": "Not triggered. Ignition was at 102:33:05; the first restart came with the first 1202 alarm at 102:38:22, more than five minutes later.",
+"doc": {
+"id": "LUMINARY Memo #88 (anomaly LNY-64)",
+"author": "D. Eyles",
+"date": "11 June 1969",
+"title": "LUMINARY Anomaly #64",
+"quote": "Due to some stupid coding in the \"master ignition routine\" if a hardware or software restart occurs between P63 commanded ignition and throttle-up (26 seconds, or ZOOMTIME, later) the LGC will fail to take two important actions",
+"url": "https://www.ibiblio.org/apollo/Documents/LUM88_text.pdf"
+},
+"fixnote": "Repaired in LUMINARY revision 100 ('Anomalies LNY-63 and LNY-64 were repaired', Memo #91, 7 July 1969), too late for Apollo 11, which flew revision 99. Apollo 12 flew revision 116.",
+"flown": [
+{
+"program": "Luminary099",
+"file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+"first": 565,
+"code": [
+"",
+"\t\tTC\tPHASCHNG",
+"\t\tOCT\t6\t\t# KILL GROUP 6.",
+"",
+"\t\tTCF\tTASKOVER",
+"",
+"#\t****************************************",
+"",
+"P63ZOOM\t\tEXTEND",
+"\t\tDCA\tLUNLANAD",
+"\t\tDXCH\tAVEGEXIT",
+"",
+"\t\tTC\tIBNKCALL",
+"\t\tCADR\tFLATOUT",
+"\t\tTCF\tP40ZOOMA",
+"",
+"P40ZOOM\t\tCAF\tBIT13",
+"\t\tTS\tTHRUST",
+"\t\tCAF\tBIT4",
+"",
+"\t\tEXTEND",
+"\t\tWOR\tCHAN14",
+"",
+"P40ZOOMA\tTC\tPHASCHNG",
+"\t\tOCT\t3",
+"\t\tTCF\tTASKOVER",
+"",
+"\t\tEBANK=\tDVCNTR",
+"LUNLANAD\t2CADR\tLUNLAND",
+"",
+"## Page 742",
+"ZOOM\t\t=\tP40ZOOMA",
+"\t\tBANK\t36",
+"\t\tSETLOC\tP40S",
+"\t\tBANK",
+"\t\tCOUNT*\t$$/P40",
+"",
+"#\t****************************************",
+"",
+"COMFAIL\t\tTC\tUPFLAG\t\t# (15)"
+],
+"hl": [
+[
+573,
+578,
+"skipped after a restart: guidance hookup and throttle-up"
+],
+[
+588,
+590,
+"where a restart lands: note the phase, stop"
+],
+[
+596,
+596,
+"the bug: ZOOM is just another name for P40ZOOMA"
+]
+]
+},
+{
+"program": "Luminary099",
+"file": "RESTART_TABLES.agc",
+"first": 164,
+"code": [
+"\t\t-2CADR\tR10,R11",
+"",
+"# ANY MORE GROUP 2.ODD RESTART VALUES SHOULD GO HERE.",
+"",
+"3.2SPOT\t\tEQUALS\t1.2SPOT",
+"",
+"# ANY MORE GROUP 3.EVEN RESTART VALUES SHOULD GO HERE",
+"",
+"3.3SPOT\t\t-GENADR\tZOOMTIME",
+"\t\tEBANK=\tDVCNTR",
+"\t\t-2CADR\tZOOM",
+"",
+"3.5SPOT\t\tOCT\t20000",
+"\t\tEBANK=\tTTOGO",
+"\t\t2CADR\tS40.13",
+"",
+"# ANY MORE GROUP 3.ODD RESTART VALUES SHOULD GO HERE",
+"",
+"4.2SPOT\t\tDEC\t2500"
+],
+"hl": [
+[
+172,
+174,
+"restart phase 3.3 brings back ZOOM"
+]
+]
+}
+],
+"fix": [
+{
+"program": "Luminary116",
+"file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+"first": 540,
+"code": [
+"",
+"                TC              PHASCHNG",
+"                OCT             6                               # KILL GROUP 6.",
+"",
+"                TCF             TASKOVER",
+"",
+"#       ****************************************",
+"",
+"ZOOM            TC              CHECKMM                         # P40 OR P63?",
+"                DEC             63",
+"                TCF             P40ZOOM",
+"",
+"P63ZOOM         TC              UPFLAG                          # INDICATE THAT THROTTLE-UP HAS COME",
+"                ADRES           ZOOMFLAG",
+"",
+"                TC              IBNKCALL",
+"                CADR            FLATOUT",
+"                TCF             P40ZOOMA",
+"",
+"P40ZOOM         CAF             BIT13",
+"                TS              THRUST",
+"                CAF             BIT4",
+"## Page 734",
+"",
+"                EXTEND",
+"                WOR             CHAN14"
+],
+"hl": [
+[
+548,
+557,
+"Apollo 12: ZOOM is a real entry that throttles up and flags the guidance on"
+]
+]
+}
+]
+}
+]

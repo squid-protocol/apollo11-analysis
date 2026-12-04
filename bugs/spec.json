@@ -1,0 +1,26 @@
+[
+{
+"n": 1,
+"status": "flew",
+"title": "The throttle that would not come up",
+"summary": "A restart in the first 26 seconds of the landing burn would leave the engine at low thrust and the landing guidance switched off.",
+"what": "At ignition for the landing, the computer books a task for 26 seconds later: throttle the descent engine up to full and plug the landing guidance into the two-second navigation loop. If the computer restarted inside those 26 seconds, its restart table brought back a task called ZOOM. In this program ZOOM was only another name for P40ZOOMA, the last three instructions of the task, which note the phase and stop. The throttle-up and the guidance hookup were skipped.",
+"when": "Powered descent, from ignition (P63) to throttle-up 26 seconds later.",
+"odds": "Needed a hardware or software restart inside a 26-second window. Eyles's workaround: throttle up by hand on time, key 16 characters to connect the guidance, then hand the throttle back. Done late or wrong, 'about 40 seconds later the guidance equations will command the LM to thrust downwards.'",
+"day": "Not triggered. Ignition was at 102:33:05; the first restart came with the first 1202 alarm at 102:38:22, more than five minutes later.",
+"doc": {"id": "LUMINARY Memo #88 (anomaly LNY-64)", "author": "D. Eyles", "date": "11 June 1969", "title": "LUMINARY Anomaly #64", "quote": "Due to some stupid coding in the \"master ignition routine\" if a hardware or software restart occurs between P63 commanded ignition and throttle-up (26 seconds, or ZOOMTIME, later) the LGC will fail to take two important actions", "url": "https://www.ibiblio.org/apollo/Documents/LUM88_text.pdf"},
+"flown": [
+ {"program": "Luminary099", "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc", "hl": [
+   [573, 578, "DXCH\tAVEGEXIT", "skipped after a restart: guidance hookup and throttle-up"],
+   [588, 590, "P40ZOOMA", "where a restart lands: note the phase, stop"],
+   [596, 596, "ZOOM\t\t=\tP40ZOOMA", "the bug: ZOOM is just another name for P40ZOOMA"]]},
+ {"program": "Luminary099", "file": "RESTART_TABLES.agc", "hl": [
+   [172, 174, "-2CADR\tZOOM", "restart phase 3.3 brings back ZOOM"]]}
+],
+"fix": [
+ {"program": "Luminary116", "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc", "hl": [
+   [548, 557, "INDICATE THAT THROTTLE-UP HAS COME", "Apollo 12: ZOOM is a real entry that throttles up and flags the guidance on"]]}
+],
+"fixnote": "Repaired in LUMINARY revision 100 ('Anomalies LNY-63 and LNY-64 were repaired', Memo #91, 7 July 1969), too late for Apollo 11, which flew revision 99. Apollo 12 flew revision 116."
+}
+]
