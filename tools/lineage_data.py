@@ -4,7 +4,9 @@ Reads the GalaxyScope scans + Virtual AGC sources of 15 AGC programs (Apollo 8 t
 (scan_<prog>/ and src_<prog>/, as in later_missions/ and earlier_missions/), writes:
   lineage/data.js      window.LIN = {programs, lines (shared string table), routines per program}
   lineage/flights.csv  every Apollo 11 routine: on how many flights / Moon trips its code flew (every line present)
-  lineage/flights.json summary used in the post
+  lineage/flights.json summary used in the post (code_lines = code lines inside the routine, definition A's rule applied
+                       inside the routine's span; definition_A_code_lines = whole-program totals; routines are counted
+                       per program, so a CM/LM twin pair counts twice in the overall histogram)
 Matching (identical in lineage/index.html): a routine's code = its source lines with comments removed, whitespace
 collapsed, blanks dropped. In another program the candidates are the routine of the same name plus the 3 routines
 sharing the most of its code lines (lines used by more than 30 routines there are ignored for this vote). Each
@@ -39,8 +41,8 @@ PROGS = [
 LANDED = {'Apollo 11', 'Apollo 12', 'Apollo 14', 'Apollo 15', 'Apollo 16', 'Apollo 17'}
 
 
-def norm(line):
-    return re.sub(r'\s+', ' ', line.split('#')[0]).strip()
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from code_lines import code_text as norm, program_code_lines  # noqa: E402  (definition A, tools/code_lines.py)
 
 
 strings, sid = [], {}
@@ -139,6 +141,16 @@ cl = Counter()
 for o in out: cl[o['moon_trips']] += o['code_lines']
 summ['code_lines_by_moon_trips'] = dict(sorted(cl.items()))
 summ['top'] = sorted(out, key=lambda o: (-o['moon_trips'], -o['code_lines']))[:40]
+# per program: routines are counted in their own program (a CM/LM twin is two rows, one per program)
+summ['all_moon_trips_by_program'] = {pid: dict(routines=sum(o['program'] == pid and o['moon_trips'] == maxmoon for o in out),
+                                               code_lines=sum(o['code_lines'] for o in out if o['program'] == pid and o['moon_trips'] == maxmoon))
+                                     for pid in ('Comanche055', 'Luminary099')}
+summ['lm_routines_all_6_landings'] = dict(routines=sum(o['program'] == 'Luminary099' and o['lm_landings'] == 6 for o in out),
+                                          of=sum(o['program'] == 'Luminary099' for o in out),
+                                          code_lines=sum(o['code_lines'] for o in out if o['program'] == 'Luminary099' and o['lm_landings'] == 6))
+# denominators: whole-program code lines on definition A (tools/code_lines.py), and how many of them are inside routines
+summ['definition_A_code_lines'] = {pid: sum(program_code_lines(SYM / f'src_{pid}').values()) for pid in ('Comanche055', 'Luminary099')}
+summ['code_lines_inside_routines'] = {pid: sum(o['code_lines'] for o in out if o['program'] == pid) for pid in ('Comanche055', 'Luminary099')}
 (REPO / 'lineage/flights.json').write_text(json.dumps(summ, indent=1))
 
 # ---- data.js ----
