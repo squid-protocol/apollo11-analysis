@@ -120,6 +120,7 @@ The routine pairs can be read side by side, GitGalaxy and sfs facts first, in th
 Every asymmetry the scan shows traces to a real difference in the source. There are four kinds, each a possible sub-section with one source excerpt.
 
 1. **Different missions, different code.** The mission programs were written separately for each vehicle. P20–P25 (rendezvous) shares only 2% of its labels across the two programs; P30–P37, P40–P47 (burns) and P51–P53 (alignment) are also low. Each vehicle also has its own files: Comanche's re-entry and thrust-vector control, Luminary's landing guidance (`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE`, `THE_LUNAR_LANDING`) and its throttle and ascent code.
+<!-- CORRECTED in post 10 (review 2026-12-03): the CM reaches the same transform through *SMNB* (CSM_GEOMETRY:103, P20-P25:1642, P40-P47:1613/1742, S-BAND_ANTENNA_FOR_CM:73), *NBSM* (R31:108) and TRG*NBSM; only CDU*SMNB/TRG*SMNB/CDU*NBSM go unused. Do not reuse "idle" from here. -->
 2. **Same code, used differently.** POWERED_FLIGHT_SUBROUTINES is 83% the same source in both programs. But only the lunar module's landing, alignment and rendezvous code calls the coordinate-conversion helpers (`CDU*NBSM`, `CDU*SMNB`, `TRG*SMNB`), so they are routines in Luminary and idle code in Comanche.
 3. **Same entry, a vehicle-specific body.** GIMBAL_LOCK_AVOIDANCE gives the attitude-maneuver code the same entry, `LOCSKIRT`, in both programs, and both bodies compute the maneuver rates (`WCALC`).
    - **Comanche:** `LOCSKIRT` is `WCALC`. It also rotates the rates into the command module's control axes (`QUADROT`, a 7.25° offset) and adds an attitude-error bias "to prevent overshoot".
@@ -183,7 +184,7 @@ NEGTOVFL	STORE	XMIN
 
 The same store-then-continue written two ways: Comanche's `STCALL` also leaves a return point, Luminary's `GOTO` does not. At 11 places in this file Comanche writes `STCALL` where Luminary writes `STORE` + `GOTO` (Comanche's file has 13 `STCALL`s in all, Luminary's 2).
 
-**Story beat:** the differences are where the jobs differed (landing vs re-entry), plus a few fingerprints of two teams' habits.
+**Story beat:** the differences are where the jobs differed (landing vs re-entry), plus a few fingerprints of two teams' habits. <!-- CORRECTED in post 10: STCALL vs STORE/GOTO is a CM-line rewrite (Colossus 249 STORE/GOTO at CONIC:844-849; Comanche 045 STCALL at 776-779), not two teams. -->
 
 ## Leaving the Moon: how long is the unhappy path?
 
