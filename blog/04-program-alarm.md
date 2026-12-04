@@ -25,7 +25,7 @@ METHODS PAGE (moved out of the body):
   restarts every restart group with a phase recorded; Eyles: "terminated functions that had not been restart protected
   because they were not deemed critical - including the DELTAH monitor Verb 16 Noun 68."
 - Go calls (ALSJ, per expert review 2026-12-04): 102:38:53 "We're Go on that alarm."; 102:39:17 "Roger. Copy." and
-  "We'll monitor your Delta-H"; 102:42:25 "We're Go. Same type. We're Go."; 102:42:41 "Roger. 1202. We copy it."
+  (102:39:20) "We'll monitor your Delta-H"; 102:42:25 "We're Go. Same type. We're Go."; 102:42:41 "Roger. 1202. We copy it."
 -->
 
 > **Draft.** Part 6 of 12. Event times are from the Apollo 11 Mission Report (Table 5-I, p. 5-13) unless marked, given as mission elapsed time (hours:minutes:seconds since launch) and US Eastern time. Crew words are from the Apollo Lunar Surface Journal transcript, whose times can run a few seconds off. Margins and the cause come from Don Eyles, one of the landing software's authors. Code links go to Luminary 099, the program that flew (Virtual AGC transcription, commit b2608ca).
@@ -41,6 +41,11 @@ METHODS PAGE (moved out of the body):
 The computer had more work waiting than it had places to keep it. [Math Against the Clock](16-math-against-the-clock.md) explains how that can happen to this computer in general. On the day, two things filled the places: a radar with nothing to do, and a flaw in an interface document.
 
 Over the next four and a half minutes the computer raised five alarms: 1202, 1202, 1201, 1202, 1202. Each time it cleared its queue of jobs, restarted the work that had been marked as essential, and went on steering. *Eagle* landed at 4:17:40 PM.
+
+<figure>
+<img src="img/04-dsky-nasa.jpg" width="60%" alt="An Apollo display and keyboard unit: warning lamps at upper left, green number displays at upper right, a keypad of 19 keys below.">
+<figcaption>The display and keyboard (DSKY) where the alarm codes appeared; the PROG lamp is among the warning lamps at upper left. This unit flew in NASA's F-8 fly-by-wire test aircraft, not on Apollo 11. Photo: NASA/Dennis Taylor, public domain.</figcaption>
+</figure>
 
 ## A radar with nothing to do
 
@@ -125,7 +130,10 @@ The list under the glass was the human copy of decisions written into the progra
 
 ## Model versus flight
 
-<!-- EDITOR: still image or short looping GIF of the replay here (alt text), linking to the full-screen replay; the 1,600 px iframe is unusable on phones (publisher review). Owner call. -->
+<figure>
+<a href="../emulator/landing.html"><img src="img/04-landing-replay-still.png" width="100%" alt="The landing replay four seconds after the flight's first 1202, at 102:38:26. The model's strip chart shows navigation (green) filling almost every moment, hardware stealing 13% of the time, and the model's own first alarm, a 1201, at 38:18. The panel shows alarm 1201 and one restart."></a>
+<figcaption>The replay at 102:38:26, four seconds after the first 1202. The model raised its own first alarm at 38:18. Tap the picture to open the replay full screen.</figcaption>
+</figure>
 
 We built a [replay of the descent](../emulator/landing.html) on the scheduler model from [Math Against the Clock](16-math-against-the-clock.md). We give it the jobs, the crew's keystrokes and the radar's drain on the mission clock, and we do not tell it when to alarm. It does contain one number we tuned to the flight. At Eyles's "perhaps 13%" of spare time, the model raised alarms even with no display on the screen, which the flight did not, so the replay uses 14.7%. Every setting is on [the methods page](methods/06-program-alarm.md).
 
@@ -140,7 +148,20 @@ All five model alarms fall within about 12 seconds of the record, and none comes
 
 For the ascent from the Moon, two checklist changes kept the rendezvous radar off during the ascent firing and stopped the computer from producing altitude data for telemetry, "to prevent computer overload during ascent, as had occurred during descent" (Mission Report §13.1, p. 13-1). [The Only Way Home](13-the-only-way-home.md) follows that ascent.
 
-The software gained a check: if the radar switch was not in its computer setting, zero the radar's counters. Eyles wrote the change request, "Prevent RR ECDUs from Stealing LGC Memory Cycles", PCR 848, dated 23 July 1969, three days after the landing.
+The software gained a check: if the radar switch was not in its computer setting, zero the radar's counters. Eyles wrote the change request, "Prevent RR ECDUs from Stealing LGC Memory Cycles", PCR 848, dated 23 July 1969, three days after the landing. It flew four months later. Luminary 116, Apollo 12's program, checks the switch on every pass of its timer routine:
+
+```
+NORRGMON	CA		RADMODES			# IF SELECT SWITCH IS NOT IN LGC, SEND RR
+		MASK		AUTOMBIT			#  CDU ZERO BIT TO PREVENT MEMORY CYCLE
+		CCS		A				#  SNATCHING BY MANIC RR CDUS.  BIT2 OF
+		NOOP						#  RADMODES AGREES WITH BIT2 OF CHANNEL
+		EXTEND						#  33.  FOR THIS CODING, WHICH ASSUMES
+		WOR		CHAN12				#  AUTOMBIT = BIT2, THANKS TO HUGH B-S.
+```
+
+<small>[Luminary 116, T4RUPT_PROGRAM.agc, lines 1278-1283](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/T4RUPT_PROGRAM.agc#L1278-L1283)</small>
+
+"Manic RR CDUs" is the radar's angle counters, the same ones that stole the time on Apollo 11. The credit, "HUGH B-S", is most likely Hugh Blair-Smith, who appears in [The Fourth Astronaut](06-the-fourth-astronaut.md). The same lines are in Luminary 131, Apollo 13's program.
 
 Allan Klumpp then found a quieter danger ([LUMINARY Memo #140](https://www.ibiblio.org/apollo/Documents/LUM140_text.pdf), 4 March 1970). With a little less time lost, "about 8% to 8½%", navigation passes could fall behind without ever filling every place, "leaving the current job lurking in the background". The leftover jobs could "issue attitude commands which are valid at a time considerably prior to issuance". In that range they could pile up for the whole of P64 with no alarm at all. His worst case: "without any forewarning, the LM could suddenly pitch back to around 45°." The fix, flown from Apollo 13, dropped an occasional whole navigation pass to catch up (Eyles). It was A. Klumpp's PCR-1013, "Multiple Servicers Avoidance in P66", effective in Luminary 1C (Virtual AGC change list).
 
@@ -163,19 +184,20 @@ On 20 July the overload ended in five alarms, five restarts and five decisions t
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post06-program-alarm-2026-12-04.md): long sentences split (47, 59, 79, 119, 142), "it came back" now says the overload and second 1202 returned, 11.72 us given its 12,800-a-second rate, passives and colon setups cut.
 - [x] 2026-12-04 review fixes, each checked: "Go five times" corrected (two explicit Go calls); the restart "could not shed load" in P64 (Eyles, quoted); restart kills monitor displays on purpose (FRESH_START_AND_RESTART.agc:559), not "no checkpoint"; "dropped everything" replaced by what the restart keeps; SERVICER and MAKEPLAY rows corrected and the job table moved to METHODS; "LM had eight, that is the command module" myth fixed (Sundance had seven); timeline order fixed; post 5 links retargeted; "power-supply flaw" -> interface document; 15% vs 13.36% reconciled; margin section added ("how small the margin was", Eyles's 15/13/10 against a 13% drain); model's tuned 14.7% stated beside "not told when to alarm"; "3% display" and "one point" lines cut; Klumpp's 8 to 8½% range given; PCR 848 dated 23 July 1969 (Eyles ref. 24); heart rate led by the Mission Report text; "descent checklist changed for later missions" cut (not sourced); three code eggs placed (:976, :975, LLGE:214-217); cold open on the voice loop; three acts; people as prose; closer and bridge to post 7.
 - [ ] Owner call: subtitle changed from "second by second ... how close it came" to "alarm by alarm ... how small the margin was" (HN and publisher: the old one over-promised).
-- [ ] Re-read the ALSJ lines at 102:39:17 and 102:42:41 by hand (the fetch was redirected; the expert review and fact-check 2026-12-03 are the sources for the Go-call myth line).
-- [ ] Garman oral history quotes: hand-check pp. 21-25 (archive.org refuses automated fetching).
-- [ ] Aldrin keying Verb 5 Noun 9 at the first alarm (old draft) is not in the ALSJ or Table 5-I as read by the expert; cut from the timeline.
-- [ ] Build the spare-time strip figure; replace the iframe with a still or GIF on phones.
-- [ ] Find the PCR 848 counter fix in Luminary 116/131 code (T4RUPT RR code) if possible.
+- [x] 2026-12-04: ALSJ lines read from the landing page: 102:38:53 "We're Go on that alarm"; 102:39:17 "Roger. Copy."; 102:39:20 "We'll monitor your Delta-H"; 102:42:25 "We're Go. Same type. We're Go."; 102:42:41 "Eagle, looking great. You're Go. (Long Pause) Roger. 1202. We copy it." The myths line holds. ALSJ's commentary calls Noun 68's third line LM velocity; the 1969 noun table (ASSEMBLY_AND_OPERATION_INFORMATION.agc 432-434) says LR altitude minus computed altitude, as the post has it.
+- [x] 2026-12-04: Garman oral history checked against the PDF (archive copy): "under the glass on the console", "What is it?", "As long as it doesn't reoccur, it's fine" and "Bales is looking at the rest of the data" all match, transcript pp. 22-25. Garman does not name Larson; Larson's seat in the back room rests on Eyles and Draper's Hack the Moon profile.
+- [x] 2026-12-04: Verb 5 Noun 9 at the first two alarms removed from the landing replay too (emulator template, landing, index); the model's alarms are unchanged (5, at 38:18, 38:58, 42:10, 42:40, 43:10).
+- [x] 2026-12-04: spare-time strip figure built (tools/fig_spare_time.py).
+- [x] 2026-12-04: still of the replay at 102:38:26 (blog/img/04-landing-replay-still.png), linked to the full replay.
+- [x] 2026-12-04: PCR 848 fix found: Luminary 116 T4RUPT_PROGRAM.agc 1278-1283 (NORRGMON), same in Luminary 131 1286-1291; quoted in Afterward. The HUGH B-S credit is read as Blair-Smith: owner to confirm or soften.
 
 - [x] Bales and Garman confirmed by Garman's NASA oral history (27 March 2001, pp. 21-25), now cited.
-- [ ] Larson's thumbs-up and "too scared" rest on Eyles only (Hack the Moon likely follows him): find a primary source (Mindell, *Digital Apollo*; Kranz) or keep it attributed to Eyles.
+- [x] 2026-12-04: Larson's thumbs-up and "too scared": no primary source found (ALSJ 1201/1202 pages, MIT News 2009, web search); Draper's Hack the Moon bio repeats the thumbs-up without a source. Kept attributed to Eyles, as the post already does. Mindell's *Digital Apollo* not checked (not online).
 - [x] 2 min 18 s (Mission Report: P66 at 102:43:22, landing 102:45:40) and Eyles's 2 min 20 s (his P66 time 102:43:20) both measure time in P66. Fixed the section 6 sentence that called it the alarm-free time: the last alarm (102:42:58) came 2 min 42 s before landing.
 - [x] Mission Report pages: Table 5-I is p. 5-13 (PDF p. 62), "Lunar descent event times" (not an alarms table; it lists the alarms); §16.2.5 is pp. 16-12 to 16-13 (PDF pp. 291-292). Links added.
-- [ ] Keying times for Noun 68 are estimates; say so on the page (done in the table) or find a better source.
+- [x] Keying times for Noun 68 are estimates: said in the table and in the figure caption.
 - [x] Klumpp's finding read in the source (Luminary Memo #140, 4 March 1970) and cited; "about 8% to 8½%" confirmed on the scan (fact check 2026-12-03).
-- [ ] Photos or figures: Eyles's figures are his; ask or link, don't copy.
+- [x] Photos or figures: none of Eyles's figures copied; the spare-time figure is ours, drawn from his cited numbers. DSKY photo is NASA, public domain.
 
 ## Sources
 
