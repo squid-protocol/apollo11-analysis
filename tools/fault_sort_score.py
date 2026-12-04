@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score the registered fault sort (research/fault-sort/REGISTRATION.md).
 Usage: python3 -I tools/fault_sort_score.py research/fault-sort
-Reads reader-A.json and reader-B.json (each a list of {row, category, hw, confidence, reason}); writes score.json."""
+Reads reader-A.json, reader-B.json and (Amendment 1) reader-C.json if present (each a list of {row, category, hw, confidence, reason}); writes score.json."""
 import json, sys
 from collections import Counter
 from pathlib import Path
@@ -39,5 +39,15 @@ for name, keep in (('all25', list(range(1, 26))), ('coding23', [k for k in range
                                  L_A_M=ag['L'] + ag['A'] + ag['M']),
                      hw_both=sum(a[k]['hw'] == b[k]['hw'] == 'Y' for k in keep),
                      disagreements=[dict(row=k, A=a[k]['category'], B=b[k]['category']) for k in keep if k not in agreed])
+if (D / 'reader-C.json').exists():
+    c = load('C')
+    for name, keep in (('all25', list(range(1, 26))), ('coding23', [k for k in range(1, 26) if k not in NONCODING])):
+        all3 = [k for k in keep if a[k]['category'] == b[k]['category'] == c[k]['category']]
+        g = Counter(a[k]['category'] for k in all3)
+        out[name].update(C=summary(c, keep), A_C=kappa(a, c, keep), B_C=kappa(b, c, keep),
+                         all_three=dict(n=len(all3), by_category={x: g[x] for x in CATS}, L=g['L'], L_A=g['L'] + g['A'],
+                                        L_A_M=g['L'] + g['A'] + g['M']),
+                         rows=[dict(row=k, A=a[k]['category'], B=b[k]['category'], C=c[k]['category'],
+                                    hw=a[k]['hw'] + b[k]['hw'] + c[k]['hw']) for k in keep])
 (D / 'score.json').write_text(json.dumps(out, indent=1))
 print(json.dumps(out, indent=1))
