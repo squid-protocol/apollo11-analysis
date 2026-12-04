@@ -1,0 +1,64 @@
+{
+ "Luminary099": {
+  "C1": 57,
+  "C2a_registered": 6,
+  "C2a_fixdelay": 1,
+  "C2a_left": [
+   [
+    "ZOOM",
+    "P40ZOOMA"
+   ]
+  ],
+  "C2b": 21,
+  "C3_registered": 1332,
+  "C3_disjoint_owners": 1173,
+  "C3_no_derived": 886,
+  "C3_clusters": 59,
+  "C3_cluster_sizes_top": [
+   88,
+   69,
+   55,
+   35,
+   32,
+   18,
+   18,
+   17
+  ],
+  "C3_key_rows_still_hit": [
+   1,
+   2,
+   5,
+   12,
+   14,
+   19
+  ],
+  "vec1_vmoon_kept": false,
+  "total_registered": 1416,
+  "total_items_after": 138
+ },
+ "Luminary116": {
+  "C1": 57,
+  "C2a_registered": 5,
+  "C2a_fixdelay": 0,
+  "C2a_left": [],
+  "C2b": 21,
+  "C3_registered": 1313,
+  "C3_disjoint_owners": 1159,
+  "C3_no_derived": 870,
+  "C3_clusters": 61,
+  "C3_cluster_sizes_top": [
+   88,
+   68,
+   54,
+   33,
+   31,
+   18,
+   17,
+   12
+  ],
+  "C3_key_rows_still_hit": [],
+  "vec1_vmoon_kept": false,
+  "total_registered": 1396,
+  "total_items_after": 139
+ }
+}
