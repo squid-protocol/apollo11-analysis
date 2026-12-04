@@ -1,0 +1,62 @@
+{
+ "Luminary099": {
+  "R1": 3325,
+  "R1_label_lines": 3325,
+  "R2": 1117,
+  "xfers": 7717,
+  "xfer_kinds": {
+   "jump": 3018,
+   "call": 4553,
+   "sched": 146
+  }
+ },
+ "Comanche055": {
+  "R1": 3412,
+  "R1_label_lines": 3412,
+  "R2": 1188,
+  "xfers": 7324,
+  "xfer_kinds": {
+   "jump": 2838,
+   "call": 4358,
+   "sched": 128
+  }
+ },
+ "shared_R1": 1986,
+ "shared_R2": 730,
+ "links_R1_call+jump": {
+  "LM": 3060,
+  "CM": 3091,
+  "identical": 2829,
+  "union": 3322
+ },
+ "links_R1_call+jump+sched": {
+  "LM": 3114,
+  "CM": 3143,
+  "identical": 2876,
+  "union": 3381
+ },
+ "links_R1_call-only": {
+  "LM": 1828,
+  "CM": 1869,
+  "identical": 1642,
+  "union": 2055
+ },
+ "links_R2_call+jump": {
+  "LM": 1643,
+  "CM": 1620,
+  "identical": 1443,
+  "union": 1820
+ },
+ "links_R2_call+jump+sched": {
+  "LM": 1694,
+  "CM": 1669,
+  "identical": 1491,
+  "union": 1872
+ },
+ "links_R2_call-only": {
+  "LM": 1520,
+  "CM": 1489,
+  "identical": 1325,
+  "union": 1684
+ }
+}

@@ -66,6 +66,7 @@ Each post's outline has the same nine parts: title, message and reader takeaway,
    10. "First": keep "not that we found"; cite Rankin 1972, Shape of Code 2025, AGC-Bench 2026 (drafts done).
    - Owner edits from the review doc (emoji opening for post 1, post 2 message, post 4 AI parallel deleted plus a worked-example idea, post 5's 2 s vs 4 s question, post 9 interactive deleted, post 10 §H deleted) are written at the top of each post's outline.
    - DECIDED (owner, 2026-12-03 late): the Rankin check prints the ratio counting **lines inside routines, 0.97-1.37x**; the whole-program 1.19-1.68x goes to the methods page with the reason (whole-program lines include erasable assignments, which hold no memory words).
+   - DECIDED (owner, 2026-12-03 night): post 1 shows the Noto 3D rocket picture with an Apache-2.0 credit; post 11 keeps its one Apollo 12 sentence and prints "below Rankin once, by 3% (Luminary 069)"; post 10 cites the independent recount, now in the repo at `recount/`.
 
 0. **DECIDED (2026-12-03): posts 4 and 5 recut along bits vs seconds.**
    - The old post 4 ("Every Calculation Had a Price") and post 5 ("Math in Slices") told one story twice: post 4 priced the math and handed over a "why the time mattered" bridge; post 5 opened by linking back to those prices to explain why they existed.
@@ -108,6 +109,7 @@ Each post's outline has the same nine parts: title, message and reader takeaway,
    - The Saturn takeover applies "during the coasting phase of S-IVB attached" (after Earth orbit, not at launch). Was it ever used?
    - Both are placed with caveats in the Part 1 outline.
 7. **Two viewers.** The twin viewer only takes index links (#p<n>); the lineage viewer takes routine names. Merge them, or give both name links.
+   - DECIDED (owner, 2026-12-03 night): name links first. The twin viewer now takes `#r=NAME` (same name in both craft) or `#cm=CMNAME&lm=LMNAME`, and writes these to the address bar; old `#p<n>` links still work. Merging the two viewers is deferred.
 
 ## Errors found in the drafts (fix when writing)
 

@@ -181,7 +181,10 @@ have, 1,861 links are identical, 209 are only in the command module and
 both programs. GitGalaxy’s routine rule decides which labels count as
 routines. Counting label by label instead, with every routine rule we
 tried, gives 87-93% identical links, so the conclusion does not depend
-on the rule.</p>
+on the rule. (That count is a separate, blind recount written without
+GitGalaxy and checked against the original assembler; its report and
+scripts are in <a
+href="../recount/README.html"><code>recount/</code></a>.)</p>
 <p><strong>The code lines.</strong> You will also see us say the two
 programs share about half their code. Both numbers are right, because
 they measure different things.</p>
@@ -449,18 +452,20 @@ pair.
 <p>The twin viewer puts any routine from one program beside its twin in
 the other. It shows the measurements first, then both listings. Pick a
 file or a kind of pair, or search for a name.</p>
-<iframe src="../viewer/index.html#p1226" title="Apollo 11 twin viewer: command module and lunar module routines side by side" style="width:100%;height:1500px;border:1px solid #ccc;border-radius:8px">
+<iframe src="../viewer/index.html#cm=WCALC&amp;lm=NOGIMLOC" title="Apollo 11 twin viewer: command module and lunar module routines side by side" style="width:100%;height:1500px;border:1px solid #ccc;border-radius:8px">
 </iframe>
 <p><a href="../viewer/index.html">Open the viewer in its own tab</a>.
 Three pairs to start with:</p>
 <ul>
-<li><a href="../viewer/index.html#p1226"><code>WCALC</code> and
-<code>NOGIMLOC</code></a>: the same entry with a vehicle-specific body
-(kind 2 above).</li>
-<li><a href="../viewer/index.html#p42"><code>TRNSPSPD</code></a>: same
-comment, different handwriting.</li>
-<li><a href="../viewer/index.html#p967"><code>R60CSM</code> and
-<code>R60LEM</code></a>: a twin with two names.</li>
+<li><a
+href="../viewer/index.html#cm=WCALC&amp;lm=NOGIMLOC"><code>WCALC</code>
+and <code>NOGIMLOC</code></a>: the same entry with a vehicle-specific
+body (kind 2 above).</li>
+<li><a href="../viewer/index.html#r=TRNSPSPD"><code>TRNSPSPD</code></a>:
+same comment, different handwriting.</li>
+<li><a
+href="../viewer/index.html#cm=R60CSM&amp;lm=R60LEM"><code>R60CSM</code>
+and <code>R60LEM</code></a>: a twin with two names.</li>
 </ul>
 <!-- EDITOR: the twin viewer only takes index links (#p<n>); these indices are for viewer/data.json as of 2026-12-03 (1,437 pairs) and break if the data is rebuilt. The lineage viewer (post 11) takes routine names; decide whether to merge the two viewers or give this one name links (outline README decision 7). -->
 <p>Neither program was written from scratch. Most of the code in both
@@ -491,15 +496,17 @@ read the preprint before citing it.</label></li>
 about how MIT kept the two programs in step. No source found yet
 describes how a shared-code change was carried from one program to the
 other.</label></li>
-<li><label><input type="checkbox" />The label-by-label link count
-(87-93% identical) has no output file in the repo yet; add one, or move
-the sentence to the methods page.</label></li>
+<li><label><input type="checkbox" checked="" />The label-by-label link
+count (87-93% identical) now cites the independent recount in
+<code>recount/</code> (report, scripts, <code>analyse.out</code>), owner
+decision 2026-12-03.</label></li>
 <li><label><input type="checkbox" />Re-grade the hand readings (the 39
 blind answer keys) against the Virtual AGC scans, or say on the methods
 page that they were graded on the older copy.</label></li>
-<li><label><input type="checkbox" />Viewer deep links are by index;
-check them after any rebuild of
-<code>viewer/data.json</code>.</label></li>
+<li><label><input type="checkbox" checked="" />Viewer deep links now go
+by routine name (<code>#r=NAME</code>, <code>#cm=CM&amp;lm=LM</code>),
+so they survive a rebuild of <code>viewer/data.json</code>; old
+<code>#p&lt;n&gt;</code> links still work.</label></li>
 <li><label><input type="checkbox" />Methods page: the full twin-layer
 table, the renamed-files table, Figures 2b/3b (matched by name), the
 link-length table, the corrections (PINBALL 15 files, FALTON 14/10,

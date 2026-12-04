@@ -201,6 +201,8 @@ function rl(p) { return D.routines.Luminary099[p.l]; }
 function stem(f) { return f.replace(/\.agc$/, '').toUpperCase().replace(/[-_,]+/g, '_').replace(/^_|_$/g, ''); }
 function label(p) { const a = rc(p).name, b = rl(p).name; return (a === b ? a : a + ' ↔ ' + b) + '  ·  ' + p.kind; }
 function find(a, b) { return D.pairs.find(p => rc(p).name === a && rl(p).name === b); }
+// Stable links by routine name: #r=NAME when both craft use the same name, else #cm=CMNAME&lm=LMNAME (names URL-encoded; some contain '/').
+function nameHash(p) { const a = rc(p).name, b = rl(p).name, e = encodeURIComponent; return a === b ? '#r=' + e(a) : '#cm=' + e(a) + '&lm=' + e(b); }
 
 const tip = $('tip');
 function showTip(el) {
@@ -233,7 +235,7 @@ function init(data) {
   fs.append(opt('*cross', 'Pairs whose routines sit in different files'));
   const st = $('starts');
   for (const [t, a, b] of STARTS) { const p = find(a, b); if (!p) continue;
-    const el = document.createElement('a'); el.href = '#p' + p.i; el.textContent = t + ': ' + (a === b ? a : a + ' ↔ ' + b); st.append(el); }
+    const el = document.createElement('a'); el.href = nameHash(p); el.textContent = t + ': ' + (a === b ? a : a + ' ↔ ' + b); st.append(el); }
   for (const id of ['ffile', 'fkind']) $(id).addEventListener('change', () => filter(true));
   $('fq').addEventListener('input', () => filter(true));
   $('pair').addEventListener('change', e => show(+e.target.value));
@@ -250,8 +252,11 @@ function init(data) {
 }
 
 function fromHash() {
-  const m = /^#p(\d+)$/.exec(location.hash); if (!m || !D.pairs[+m[1]]) return false;
-  const i = +m[1]; if (!view.includes(i)) { $('ffile').value = ''; $('fkind').value = ''; $('fq').value = ''; filter(false); }
+  let i = null; const m = /^#p(\d+)$/.exec(location.hash);
+  if (m && D.pairs[+m[1]]) i = +m[1];
+  const r = /^#r=([^&]+)$/.exec(location.hash), s = /^#cm=([^&]+)&lm=([^&]+)$/.exec(location.hash), d = decodeURIComponent;
+  const q = r ? find(d(r[1]), d(r[1])) : s ? find(d(s[1]), d(s[2])) : null; if (q) i = D.pairs.indexOf(q);
+  if (i === null) return false; if (!view.includes(i)) { $('ffile').value = ''; $('fkind').value = ''; $('fq').value = ''; filter(false); }
   show(i, true); return true;
 }
 
@@ -335,7 +340,7 @@ function show(i, fromhash) {
   if (i === '' || i == null || !D.pairs[i]) return;
   cur = +i; const p = D.pairs[cur], a = rc(p), b = rl(p);
   if (view.includes(cur)) $('pair').value = cur;
-  if (!fromhash && location.hash !== '#p' + cur) history.replaceState(null, '', '#p' + cur);
+  if (!fromhash && location.hash !== nameHash(p)) history.replaceState(null, '', nameHash(p));
   const lay = Object.keys(LN).map(k => { const [v, s] = p.layers[k]; const cut = D.cutoffs[k];
     const bar = k === 'T' ? 'pass mark 0.60' : 'pass mark above ' + (+cut).toFixed(2);
     const sc = s === 'unobs' || v === '' ? 'no score' : 'score ' + (+v).toFixed(2) + ' · ' + bar;

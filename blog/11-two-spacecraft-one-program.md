@@ -69,7 +69,7 @@ History agrees. MIT's final report on its Apollo work says that the test program
 
 ## How alike? Two numbers, two questions
 
-**The wiring.** Between the 967 routines both programs have, 1,861 links are identical, 209 are only in the command module and 227 only in the lunar module. That is 1,861 of 2,297, or **81%** of the links between routines GitGalaxy finds in both programs. GitGalaxy's routine rule decides which labels count as routines. Counting label by label instead, with every routine rule we tried, gives 87-93% identical links, so the conclusion does not depend on the rule.
+**The wiring.** Between the 967 routines both programs have, 1,861 links are identical, 209 are only in the command module and 227 only in the lunar module. That is 1,861 of 2,297, or **81%** of the links between routines GitGalaxy finds in both programs. GitGalaxy's routine rule decides which labels count as routines. Counting label by label instead, with every routine rule we tried, gives 87-93% identical links, so the conclusion does not depend on the rule. (That count is a separate, blind recount written without GitGalaxy and checked against the original assembler; its report and scripts are in [`recount/`](../recount/README.md).)
 
 **The code lines.** You will also see us say the two programs share about half their code. Both numbers are right, because they measure different things.
 
@@ -220,13 +220,13 @@ Routines were renamed too. The matcher that never reads names finds 41 routine p
 
 The twin viewer puts any routine from one program beside its twin in the other. It shows the measurements first, then both listings. Pick a file or a kind of pair, or search for a name.
 
-<iframe src="../viewer/index.html#p1226" title="Apollo 11 twin viewer: command module and lunar module routines side by side" style="width:100%;height:1500px;border:1px solid #ccc;border-radius:8px"></iframe>
+<iframe src="../viewer/index.html#cm=WCALC&lm=NOGIMLOC" title="Apollo 11 twin viewer: command module and lunar module routines side by side" style="width:100%;height:1500px;border:1px solid #ccc;border-radius:8px"></iframe>
 
 [Open the viewer in its own tab](../viewer/index.html). Three pairs to start with:
 
-- [`WCALC` and `NOGIMLOC`](../viewer/index.html#p1226): the same entry with a vehicle-specific body (kind 2 above).
-- [`TRNSPSPD`](../viewer/index.html#p42): same comment, different handwriting.
-- [`R60CSM` and `R60LEM`](../viewer/index.html#p967): a twin with two names.
+- [`WCALC` and `NOGIMLOC`](../viewer/index.html#cm=WCALC&lm=NOGIMLOC): the same entry with a vehicle-specific body (kind 2 above).
+- [`TRNSPSPD`](../viewer/index.html#r=TRNSPSPD): same comment, different handwriting.
+- [`R60CSM` and `R60LEM`](../viewer/index.html#cm=R60CSM&lm=R60LEM): a twin with two names.
 
 <!-- EDITOR: the twin viewer only takes index links (#p<n>); these indices are for viewer/data.json as of 2026-12-03 (1,437 pairs) and break if the data is rebuilt. The lineage viewer (post 11) takes routine names; decide whether to merge the two viewers or give this one name links (outline README decision 7). -->
 
@@ -241,9 +241,9 @@ Not that we found. Daniel Rankin's 1972 MIT thesis counted how many words change
 - [ ] Cold-reader test (owner decision 9): can someone who has not read the other posts follow "How alike? Two numbers, two questions"?
 - [ ] AGC-Bench: find and verify the URL; read the preprint before citing it.
 - [ ] Check *Digital Apollo* (Mindell) and *Sunburst and Luminary* (Eyles) before any claim about how MIT kept the two programs in step. No source found yet describes how a shared-code change was carried from one program to the other.
-- [ ] The label-by-label link count (87-93% identical) has no output file in the repo yet; add one, or move the sentence to the methods page.
+- [x] The label-by-label link count (87-93% identical) now cites the independent recount in `recount/` (report, scripts, `analyse.out`), owner decision 2026-12-03.
 - [ ] Re-grade the hand readings (the 39 blind answer keys) against the Virtual AGC scans, or say on the methods page that they were graded on the older copy.
-- [ ] Viewer deep links are by index; check them after any rebuild of `viewer/data.json`.
+- [x] Viewer deep links now go by routine name (`#r=NAME`, `#cm=CM&lm=LM`), so they survive a rebuild of `viewer/data.json`; old `#p<n>` links still work.
 - [ ] Methods page: the full twin-layer table, the renamed-files table, Figures 2b/3b (matched by name), the link-length table, the corrections (PINBALL 15 files, FALTON 14/10, R60CALL 46 lines).
 - [x] Figure 1 (per-file chart) redrawn from `figures/4_file_overlap_chart.json` with `tools/fig4_png.py` (48 files).
 - [x] Numbers moved to the Virtual AGC re-run (outlines/post10-virtual-agc-before-after.md, outlines/numbers-rerun-2026-12-03.md).

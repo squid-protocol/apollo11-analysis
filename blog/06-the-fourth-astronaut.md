@@ -25,10 +25,10 @@ When 72KB of code is the only thing standing between three humans and the void, 
 
 The crew of Apollo 11 did. Take one rocket emoji as a picture: the 3D-style rocket from Google's free Noto Emoji set, 512 by 512 pixels, saved as a PNG file. That file is 210,440 bytes. All the program memory in each of Apollo 11's two guidance computers was 73,728 bytes. The picture of a rocket is almost three times the size of the programs that flew the real one.[^emoji]
 
-<!-- OWNER: the emoji line is true only for a large emoji *picture*. An emoji typed as text is 4 bytes, and the rocket
-drawn by an ordinary phone or desktop font is far smaller than 72 KB (3,273 bytes in the Noto Color Emoji font on this
-machine). So the text names the exact file. Option: show the picture itself at the top of the post. The Noto Emoji
-images are Apache-2.0 (repo README), so embedding needs a copy in blog/img/ plus an attribution line; not done here. -->
+<figure>
+<img src="img/06-rocket-emoji-noto-3d-512.png" width="160" alt="A cartoon rocket emoji, blue and silver with orange flames">
+<figcaption>This picture of a rocket: 210,440 bytes. The programs that flew the real one: 73,728. Rocket emoji from Google's <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, Apache License 2.0.</figcaption>
+</figure>
 
 [^emoji]: As text, an emoji is tiny: 4 bytes. Only the picture a screen draws for it is big, and how big depends on the set and the size. We measured the file `3D/png/512/emoji_u1f680.png` (U+1F680, ROCKET) in Google's [noto-emoji repository](https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png) at commit 99701e0 (26 October 2026): 210,440 bytes, and 210,440 ÷ 73,728 = 2.85. The flat (2D) version of the same rocket at the same size is 36,067 bytes, about half the program memory. The small rocket built into the Noto Color Emoji font (version 2.047, as installed on Ubuntu 24.04) is 3,273 bytes.
 
@@ -616,7 +616,7 @@ Also for that page: the verb/noun picker method and disclaimer; the 55 W vs 70 W
 - [x] P37 on Apollo 11: standing abort program, data uplinked, called up once on day 2, no abort burn (AFJ). TEI was P40.
 - [x] Saturn takeover: in the code (Comanche 055 P11.agc:795-803); no use found in the Mission Report or AFJ, so the text says "could".
 - [x] Radiolab item dropped (wrong episode).
-- [ ] OWNER: the emoji opening (see the OWNER note under it): keep the named 3D picture, show it on the page (Apache-2.0 attribution needed), or choose another image.
+- [x] Emoji opening: the named Noto 3D rocket is shown on the page with an Apache-2.0 credit (owner, 2026-12-03); licence note in `img/06-rocket-emoji-noto-3d-512.LICENSE.txt`.
 - [ ] Phone comparisons (12 MP JPEG about 3 MB; 8 GB phone RAM): state as typical figures or pick a named phone.
 - [ ] The verb/noun picker: spot-check ten verdicts against the Virtual AGC simulator (yaAGC + DSKY).
 - [ ] The animation: owner check for cheesiness level. NEW idea from the outline, not built: a clickable phase strip that shows each phase's line of code.
