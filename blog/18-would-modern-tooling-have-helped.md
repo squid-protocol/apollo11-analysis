@@ -1,5 +1,5 @@
 ---
-title: "Would a Linter Have Saved Apollo 11?"
+title: "Would Modern Tooling Have Helped the Apollo 11 Project?"
 subtitle: "Three simple modern checks, run on the code that flew, catch 4 of its 25 known faults and leave 1,411 flags to settle."
 ---
 

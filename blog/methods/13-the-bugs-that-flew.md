@@ -3,7 +3,7 @@ title: "How we measured: The Bugs That Flew to the Moon"
 subtitle: "Methods for posts 13 and 14: the bug catalogue, the viewer, and the three-checks study"
 ---
 
-> **Draft.** Methods for [The Bugs That Flew to the Moon](../17-the-bugs-that-flew.md) and [Would a Linter Have Saved Apollo 11?](../18-would-a-linter.md). Series-wide rules are on [How we measured](index.md); terms are in the [glossary](glossary.md).
+> **Draft.** Methods for [The Bugs That Flew to the Moon](../17-the-bugs-that-flew.md) and [Would Modern Tooling Have Helped the Apollo 11 Project?](../18-would-modern-tooling-have-helped.md). Series-wide rules are on [How we measured](index.md); terms are in the [glossary](glossary.md).
 
 ## The bug list
 

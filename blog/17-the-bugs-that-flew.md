@@ -111,7 +111,7 @@ Each fault was fenced in. A program note, an avoidance procedure or a crew worka
 
 ## Would today's tools have caught them?
 
-We ran three simple automatic checks, of the kind modern teams run on every build, over the program that flew. They caught the four bugs they were built for and none of the other 21, and they raised 1,411 flags for engineers to settle. [Would a Linter Have Saved Apollo 11?](18-would-a-linter.md) has the study.
+We ran three simple automatic checks, of the kind modern teams run on every build, over the program that flew. They caught the four bugs they were built for and none of the other 21, and they raised 1,411 flags for engineers to settle. [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md) has the study.
 
 ## Try it: the bugs in the flown code
 
@@ -130,7 +130,7 @@ The [bug viewer](../bugs/index.html) lays out each bug as above. It shows the fl
 
 - [ ] Owner: placement in the series (drafted as post 13, closing "The code as a record").
 - [x] Owner 2026-12-04: follow the publisher; the subtitle states the finding (the earlier "MIT knew about them" was untrue for four faults found during or after the flight).
-- [x] Owner 2026-12-04: three-checks study moved to its own post, 18-would-a-linter.md (post 14).
+- [x] Owner 2026-12-04: three-checks study moved to its own post, 18-would-modern-tooling-have-helped.md (post 14).
 - [x] 2026-12-04 team review (seven reviewers, blog/reviews/post13-the-bugs-that-flew-2026-12-04/) applied: PCR 848 added as the fault that struck (the old "none touched the landing" was wrong); LNY-64 credited to TRW's 23 April memo (report image checked); "too late for Apollo 11" replaced by the report's own disposition; restart explanation corrected; Apollo 12 excerpt cut to the LNY-64 fix (548-550); counts reconciled (37 repairs, 23 touching flown code, 25 faults); checks section rescoped to three simple checks with Amendment 2 counts (1,411 flags, 166 questions, weighted sample, LNY-81 missed); "some minutes", simulator "crews" and quote punctuation fixed.
 - [x] 2026-12-04: viewer entry 14 (PCR 848) added from Memo #103 and Program Alarm. Viewer entries 2-13 written from the anomaly reports' page images (Memo #97, #91, #94, #103, #107 quotes from text copies); each day field claims only what a document says.
 - [x] 2026-12-04: still of the viewer made (img/17-bug-viewer.png).
