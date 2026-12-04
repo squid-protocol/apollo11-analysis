@@ -4,3 +4,4 @@ scan_*/
 *.log
 viewer/viewer_local.html
 __pycache__/
+blog/proof/

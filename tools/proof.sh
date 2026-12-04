@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Plain-text proof copies of the blog posts, in series order, for reading in a terminal or printing.
+# Usage: tools/proof.sh [repo root]   -> blog/proof/NN-name.txt (git-ignored)
+# Read:  less blog/proof/01-the-fourth-astronaut.txt      Print: lpr blog/proof/01-*.txt
+set -euo pipefail
+root=$(cd "${1:-$(dirname "$0")/..}" && pwd); out="$root/blog/proof"; mkdir -p "$out"
+posts=(
+  "01|blog/06-the-fourth-astronaut.md"
+  "02|blog/09-computer-inside.md"
+  "03|blog/08-many-tenants.md"
+  "04|math-against-the-clock.md"
+  "05|blog/03-math-in-slices.md"
+  "06|blog/04-program-alarm.md"
+  "07|blog/12-carry-on.md"
+  "08|blog/13-the-only-way-home.md"
+  "09|blog/14-never-would-happen.md"
+  "10|blog/11-two-spacecraft-one-program.md"
+  "11|blog/07-frequent-flyers.md"
+  "12|blog/10-the-people-in-the-code.md"
+)
+for e in "${posts[@]}"; do
+  n=${e%%|*}; f=$root/${e#*|}; [ -f "$f" ] || { echo "missing: ${e#*|}"; continue; }
+  name=$(basename "$f" .md | sed 's/^[0-9]*-//'); dst="$out/$n-$name.txt"
+  title=$(sed -n 's/^title: *"\?\(.*\)"\?$/\1/p' "$f" | head -1 | sed 's/"$//')
+  sub=$(sed -n 's/^subtitle: *"\?\(.*\)"\?$/\1/p' "$f" | head -1 | sed 's/"$//')
+  { echo "POST $n: ${title:-$name}"; [ -n "$sub" ] && echo "$sub" | fold -s -w 80; echo "(source: ${e#*|})"; printf '%.0s=' {1..80}; echo; echo
+    pandoc "$f" -f markdown -t plain --columns=80 --wrap=auto 2>/dev/null; } > "$dst"
+  printf '%s  %5s words\n' "$dst" "$(wc -w < "$dst")"
+done
