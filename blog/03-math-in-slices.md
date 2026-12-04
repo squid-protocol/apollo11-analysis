@@ -15,7 +15,7 @@ anything not from the code says where it came from; "EDITOR" notes are for us an
 
 ## The short version
 
-The Apollo 11 lunar module had one processor, slower than a modern pocket calculator, and many jobs that all wanted it at once: steering, navigation, displays, radar reads, and long orbit calculations. It managed by taking turns by rank. Urgent jobs went first; long math ran in the gaps, sliced into pieces that could stop and resume. Every job needed a slot to wait in. When the slots ran out, the computer raised alarm 1202 (no job slot) or 1201 (no scratch pad), dropped everything, and restarted the important work from its last checkpoint, in a fraction of a second.
+The Apollo 11 lunar module had one processor, slower than a modern pocket calculator <!-- UNVERIFIED (fact-check 2026-12-03): no source given; cut, as the outline suggests, or source it. -->, and many jobs that all wanted it at once: steering, navigation, displays, radar reads, and long orbit calculations. It managed by taking turns by rank. Urgent jobs went first; long math ran in the gaps, sliced into pieces that could stop and resume. Every job needed a slot to wait in. When the slots ran out, the computer raised alarm 1202 (no job slot) or 1201 (no scratch pad), dropped everything, and restarted the important work from its last checkpoint, in a fraction of a second.
 
 This page lets you watch that happen.
 
@@ -115,7 +115,7 @@ So a restart keeps the newest navigation pass and throws away the unfinished cop
 
 ## 7. Priority or timing: what a different design would have done {#priority-or-timing}
 
-Hal Laning designed the AGC's Executive in the mid-1960s, and he chose priority over a timetable on purpose. Eyles describes what he avoided: in a "boxcar" executive, "the computations must be divided up explicitly between time slices", every change to any function can force the whole timetable to be redone, and "worst of all, a boxcar executive is a brittle system during operation. It breaks down completely as soon as any function takes longer than the time it is allocated."
+Hal Laning designed the AGC's Executive in the mid-1960s, and he chose priority over a timetable on purpose. Eyles describes what he avoided: in a "boxcar" executive, "the computations must be divided up explicitly between time slices", every change to any function can force the whole timetable to be redone, and "[w]orst of all, a boxcar executive is a brittle system during operation. It breaks down completely as soon as any function takes longer than the time it is allocated."
 
 The priority design had its own price, and Eyles names it: it "was not deterministic in the sense that what executed when could be determined a priori". You could not write down in advance which instruction would run at which millisecond. You had to understand and test the system's behaviour as a whole.
 

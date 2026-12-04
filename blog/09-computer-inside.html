@@ -199,15 +199,17 @@ same amount of core memory”, “because each of the interpreter’s
 instructions represented many AGC assembly-language instructions”.</p>
 <p>The idea came from Hal Laning, who had written an executive and an
 interpreter for MIT’s earlier Mars-probe computer design (MIT
-recollections). The Apollo interpreter itself was written and documented
-by Charles Muntz: “A List Processing Interpreter for AGC4” (AGC Memo 2,
-January 1963) and the <a
+recollections).
+<!-- UNVERIFIED (fact-check 2026-12-03): MIT News 2019 credits Laning with the executive and with the AGC's programming language, with no mention of Mars or an interpreter; Eyles credits him with the Executive and Waitlist only. Drop the Mars-probe clause or cite a specific transcript. -->
+The Apollo interpreter itself was written and documented by Charles
+Muntz: “A List Processing Interpreter for AGC4” (AGC Memo 2, January
+1963) and the <a
 href="https://www.ibiblio.org/apollo/hrst/archive/1687.pdf"><em>Users
 Guide to the Block II AGC/LGC Interpreter</em></a> (MIT report R-489,
 April 1965), whose introduction states the bargain in one sentence: “The
 limitations of a space-borne guidance computer indicate the desirability
 of storage savings at the expense of some execution time … Such a
-trade-off may be achieved with an interpreter.”
+trade-off may be achieved with an interpreter.” (p. 1)
 <!-- EDITOR: Laning's role rests on MIT secondary sources (an MIT conference transcript; MIT News 2019); keep the wording as "the idea came from". --></p>
 <h2 id="how-it-worked-two-instructions-in-every-word">3. How it worked:
 two instructions in every word</h2>
@@ -263,10 +265,11 @@ in basic machine language takes about 35 microseconds to be executed,
 while the analogous interpretive language order has been estimated to
 take about 660 microseconds” (<a
 href="https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf">R-700,
-Vol. III</a>, p. 156): nearly twenty times slower. Muntz’s 1965 guide
+Vol. III</a>, p. 157): nearly twenty times slower. Muntz’s 1965 guide
 lists a cross product (<code>VXV</code>) at 4.90 milliseconds (<a
 href="https://www.ibiblio.org/apollo/hrst/archive/1687.pdf">R-489</a>,
-p. 54), about what our count of the native code behind it suggests.
+p. 55; its opcode list on p. 42 gives 4.98 ms), about what our count of
+the native code behind it suggests.
 <!-- EDITOR: R-489's timings are April 1965 design figures; the flown interpreter may differ. --></p>
 <h2 id="what-it-saved-memory-a-rough-sum">5. What it saved: memory (a
 rough sum)</h2>
@@ -409,11 +412,12 @@ read posts 01-08 follow sections 1-3?</label></li>
 <li><p>Charles A. Muntz, <a
 href="https://www.ibiblio.org/apollo/hrst/archive/1687.pdf"><em>Users
 Guide to the Block II AGC/LGC Interpreter</em></a>, MIT Instrumentation
-Laboratory R-489, April 1965 (purpose; timing table p. 54).</p></li>
+Laboratory R-489, April 1965 (purpose, p. 1; timing table §X, pp. 54-55,
+VXV on p. 55).</p></li>
 <li><p>MIT Draper Laboratory, <a
 href="https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf">R-700,
 <em>MIT’s Role in Project Apollo</em>, Vol. III</a> (1972): Table 2-I;
-interpretive vs basic add times, p. 156.</p></li>
+interpretive vs basic add times, p. 157.</p></li>
 <li><p>Luminary 099 and Comanche 055 source, Virtual AGC transcriptions
 (commit b2608ca), and Virtual AGC’s assembled listings, e.g. <a
 href="https://www.ibiblio.org/apollo/listings/Luminary099/INTERPRETER.agc.html">Luminary
@@ -430,7 +434,8 @@ only).</p></li>
 <li><p>Don Eyles, <a
 href="https://klabs.org/history/apollo_11_alarms/eyles_2004/eyles_2004.htm">“Tales
 from the Lunar Module Guidance Computer”</a> (2004), for background on
-the landing software.</p></li>
+the landing software.
+<!-- OWNER (fact-check 2026-12-03): posts 03-05 cite the doneyles.com version (the 2004 text with later corrections); use https://www.doneyles.com/LM/Tales.html here too for consistency? --></p></li>
 <li><p>This repo: <code>tools/interpreter_census.py</code>,
 <code>interpreter/summary.json</code>,
 <code>tools/interpreter_chart.py</code>.</p></li>

@@ -35,9 +35,10 @@ computation itself is a scarce resource?</p>
 <p><em>Draft, 2026-12-02. Every quote from the flight code is from
 Luminary099 (lunar module) unless marked Comanche055 (command module),
 with file and line in the Virtual AGC transcription (<a href="https://github.com/virtualagc/virtualagc/tree/b2608ca">virtualagc/virtualagc</a>,
-commit b2608ca). Background facts not taken from the code (machine
-specifications, the Hastings book, the modern parallels) are approximate
-and still to be checked against sources before publication.</em></p>
+commit b2608ca). Background facts not taken from the code were checked
+against outside sources on 2026-12-03: machine specifications from R-700
+Vol. III, Table 2-I, p. 27; the Hastings book from Princeton University
+Press. The modern parallels are general knowledge.</em></p>
 <h2 id="the-question">The question</h2>
 <p>Apollo 11 solved orbits on a computer so slow that its own comments
 price each mathematical step in seconds. Next to Kepler’s equation, the
@@ -138,7 +139,8 @@ POLLEY). Cosine is sine shifted by a half:
 <code>SPCOS AD  HALF    # ARGUMENTS SCALED AT PI</code> (line 39).</li>
 <li><strong>Sine, double precision:</strong> fold the angle into ±90°
 using sin(x ∓ π) = sin(-x), then “EVALUATE HASTINGS POLYNOMIAL”, a
-fourth-order fit from Cecil Hastings’ 1955 book of approximations
+fourth-order fit from Cecil Hastings’ 1955 book <em>Approximations for
+Digital Computers</em> (Princeton University Press)
 (<code>INTERPRETER.agc:2658-2687</code>).</li>
 <li><strong>Square root:</strong> pick one of two straight lines as a
 first guess for the argument’s range, then refine it by division,

@@ -25,7 +25,7 @@ We sorted what they left into four voices.
 
 ## Four voices
 
-**Childish jokes.** The restart code empties the computer with routines called ENEMA, KLEENEX and MR.KLEAN, and drops back to the idle program, P00, through GOTOPOOH. The engine-burn program says "HELLO THERE." when you enter it and "GOODBYE.  COME AGAIN SOON." when you leave. Two counters in the final landing phase are named ELVIRA and ZERLINA, probably after the women Don Giovanni chases in Mozart's opera.
+**Childish jokes.** The restart code empties the computer with routines called ENEMA, KLEENEX and MR.KLEAN, and drops back to the idle program, P00, through GOTOPOOH. The engine-burn program says "HELLO THERE." when you enter it and "GOODBYE.  COME AGAIN SOON." when you leave. Two counters in the final landing phase are named ELVIRA and ZERLINA, probably after the women Don Giovanni chases in Mozart's opera. <!-- UNVERIFIED (fact-check 2026-12-03): no source names Mozart; keep "probably". Eyles's LUMINARY Memo #139 names an offline revision "ZERLINA revision 3", so the name was used beyond these counters. -->
 
 **Grand quotes.** The keyboard-and-display code opens with Shakespeare, attributed "THROUGH THE COURTESY OF THE AUTHORS": "IT WILL BE PROVED TO THY FACE THAT THOU HAST MEN ABOUT THEE THAT USUALLY TALK OF A NOUN AND A VERB". The crew talked to this computer in verbs and nouns. The abort path passes through WHIMPER, as in T. S. Eliot's "not with a bang but a whimper", and the routine that watches the commander's hands during the landing explains itself by "THE PHILOSOPHY OF GUILDENSTERN".
 

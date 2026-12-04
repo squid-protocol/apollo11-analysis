@@ -3,7 +3,7 @@ title: "Mathematics Against the Clock"
 subtitle: "How do you calculate orbital trajectories when computation itself is a scarce resource?"
 ---
 
-*Draft, 2026-12-02. Every quote from the flight code is from Luminary099 (lunar module) unless marked Comanche055 (command module), with file and line in the Virtual AGC transcription ([virtualagc/virtualagc](https://github.com/virtualagc/virtualagc/tree/b2608ca), commit b2608ca). Background facts not taken from the code (machine specifications, the Hastings book, the modern parallels) are approximate and still to be checked against sources before publication.*
+*Draft, 2026-12-02. Every quote from the flight code is from Luminary099 (lunar module) unless marked Comanche055 (command module), with file and line in the Virtual AGC transcription ([virtualagc/virtualagc](https://github.com/virtualagc/virtualagc/tree/b2608ca), commit b2608ca). Background facts not taken from the code were checked against outside sources on 2026-12-03: machine specifications from R-700 Vol. III, Table 2-I, p. 27; the Hastings book from Princeton University Press. The modern parallels are general knowledge.*
 
 ## The question
 
@@ -40,7 +40,7 @@ The cost of a wrong scale is spelled out too: if parameters exceed their scaling
 No function in the program is exact. Each one is a short recipe tuned for the range it will actually see.
 
 - **Sine and cosine, single precision:** a three-term odd polynomial, x(C1 + C3x² + C5x⁴), evaluated with four multiplies and two adds (`SINGLE_PRECISION_SUBROUTINES.agc:36-69`, routine POLLEY). Cosine is sine shifted by a half: `SPCOS	AD	HALF	# ARGUMENTS SCALED AT PI` (line 39).
-- **Sine, double precision:** fold the angle into ±90° using sin(x ∓ π) = sin(-x), then "EVALUATE HASTINGS POLYNOMIAL", a fourth-order fit from Cecil Hastings' 1955 book of approximations (`INTERPRETER.agc:2658-2687`).
+- **Sine, double precision:** fold the angle into ±90° using sin(x ∓ π) = sin(-x), then "EVALUATE HASTINGS POLYNOMIAL", a fourth-order fit from Cecil Hastings' 1955 book *Approximations for Digital Computers* (Princeton University Press) (`INTERPRETER.agc:2658-2687`).
 - **Square root:** pick one of two straight lines as a first guess for the argument's range, then refine it by division, Newton's method (`INTERPRETER.agc:2505-2572`). This is the routine the "KEEP HONEST FOR SQRT" comments are about: Comanche055 `P61-P67.agc:1100`, the line in the Easter-egg viewer, and Luminary's own "KEEP MPAC+2 HONEST FOR SQRT." (Luminary099 `TIME_OF_FREE_FALL.agc:191`), both callers that clear a value's sign before taking a square root.
 - **One polynomial engine for all of them:** POLY, the "DOUBLE PRECISION POLYNOMIAL EVALUATOR" in the interpreter's file, evaluates any power series from a table of coefficients placed right after the call (`INTERPRETER.agc:1006-1039`, entry `POLY` at line 1039). It is basic machine code, called with `TC POLY`.
 

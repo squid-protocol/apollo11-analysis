@@ -119,8 +119,9 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE
 <ul>
 <li>The rendezvous radar, used to find the command module, had nothing
 to do during the landing. It was on so it would be warm if the crew had
-to abort back to orbit, and its switch was in AUTO to keep the antenna
-from moving uselessly (Eyles).</li>
+to abort back to orbit, and its switch was in AUTO (while the lunar
+module could track the command module) or SLEW (at other times), “simply
+to keep the antenna from moving uselessly” (Eyles).</li>
 <li>The interface document said the two 800 Hz power supplies must be
 “frequency locked”. It did not say “phase synchronized”. The phase
 between them depended on the instant the computer was switched on. The
@@ -144,11 +145,15 @@ console”; Bales asked “What is it?”, Garman checked the list and told
 him “As long as it doesn’t reoccur, it’s fine”, and Bales, looking at
 the rest of the data, made the call (<a
 href="https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf">Garman
-oral history</a>, 2001, pp. 21-25). Larson, according to Eyles, was too
-scared to speak and gave a thumbs-up.
-<!-- EDITOR: Larson's part rests on Eyles alone (plus MIT Museum's Hack the Moon, which likely follows Eyles). --></li>
+oral history</a>, 2001, pp. 21-25). Larson gave a thumbs-up; according
+to Eyles, he later said he was too scared to form words.
+<!-- EDITOR: Larson's part rests on Eyles alone (plus MIT Museum's Hack the Moon, which likely follows Eyles). -->
+<!-- OWNER (fact-check 2026-12-03): no first-hand Larson account found; keep it attributed to Eyles or find a primary source. --></li>
 <li>Armstrong’s heart rate rose from 120 to 150 during the alarms
-(Eyles, citing post-flight data).</li>
+(Eyles, citing the Mission Report). The Mission Report’s own text says
+it “ranged from 100 to 150 beats/min during descent” (§12.1, pp. 12-1 to
+12-2).
+<!-- OWNER (fact-check 2026-12-03): which numbers to lead with. Eyles's 120 is presumably read off the Mission Report's Fig. 12-1 for the alarm period; the report's text gives 100 to 150 for the whole descent. --></li>
 </ul>
 <h2 id="watch-it">Watch it</h2>
 <iframe src="../emulator/landing.html" title="Apollo 11 landing replay" style="width:100%;height:1600px;border:1px solid #ccc;border-radius:8px">
@@ -191,8 +196,8 @@ never told when to alarm.</strong></p>
 <td>102:33:05</td>
 <td>4:05:05 PM</td>
 <td><strong>Descent engine ignition.</strong> Program P63, braking
-phase. The rendezvous radar switch is already in AUTO; its counters are
-draining about 13% of the computer.</td>
+phase. The rendezvous radar switch is not in LGC (AUTO or SLEW, per
+Eyles); its counters are draining about 13% of the computer.</td>
 <td>Mission Report</td>
 </tr>
 <tr class="even">
@@ -353,7 +358,8 @@ ft). Lighter still. No more alarms.</td>
 <tr class="odd">
 <td>102:44:28</td>
 <td>4:16:28 PM</td>
-<td>Low fuel-level sensor light.</td>
+<td>Low fuel-level sensor light (“Red-line low-level sensor
+light”).</td>
 <td>Mission Report</td>
 </tr>
 <tr class="even">
@@ -384,8 +390,8 @@ count pulses, up to 6,400 a second per angle (Mission Report
 §16.2.5).</p>
 <p>Each pulse stole one memory cycle from whatever the computer was
 doing. At full rate that is about 15% of the machine; Eyles’s team
-assumed 13% at the time, and Grumman later measured at most 13.36%.
-Nothing in the software could see this happening. Time simply
+assumed 13% at the time, and Grumman’s later tests put the maximum at
+13.36%. Nothing in the software could see this happening. Time simply
 vanished.</p>
 <h2 id="inside-the-computer-the-descents-jobs">2. Inside the computer:
 the descent’s jobs</h2>
@@ -561,23 +567,27 @@ uses 14.7%. One point of spare time is the difference between a quiet
 computer and an alarm every ten seconds.</p>
 <h2 id="afterward">7. Afterward</h2>
 <ul>
-<li>For the ascent from the Moon, the rendezvous radar was set to LGC,
-and the Mission Report records two checklist changes “to prevent
-computer overload during ascent, as had occurred during descent”.</li>
+<li>For the ascent from the Moon, two checklist changes kept the
+rendezvous radar off during the ascent firing and stopped the computer
+producing altitude data for telemetry, “to prevent computer overload
+during ascent, as had occurred during descent” (Mission Report §13.1,
+p. 13-1).</li>
 <li>The descent checklist was changed for later missions, and the
 software gained a check: if the radar switch was not in LGC, zero the
-radar counters (Eyles).</li>
+radar counters (Eyles; PCR-848, “Prevent RR ECDUs from Stealing LGC
+Memory Cycles”, Luminary 1B, July 1969).</li>
 <li>Allan Klumpp found a subtler danger (<a
 href="https://www.ibiblio.org/apollo/Documents/LUM140_text.pdf">Luminary
-Memo #140</a>, 4 March 1970). With the computer losing about 8% of its
-time, a new SERVICER pass could start before the old one finished,
+Memo #140</a>, 4 March 1970). With the computer losing more than 8% of
+its time, a new SERVICER pass could start before the old one finished,
 “leaving the current job lurking in the background”; the leftover jobs
 could then “issue attitude commands which are valid at a time
 considerably prior to issuance”, and in that range they could pile up
 through P64 without ever raising an alarm. His worst case: “the LM could
 suddenly pitch back to around 45°.” The fix flown from Apollo 13 dropped
-an occasional whole SERVICER pass in P66 to catch up (Eyles; PCR-1013,
-“Multiple Servicer Avoidance in P66”).</li>
+an occasional whole SERVICER pass to catch up (Eyles); the Virtual AGC
+change list places it in P66: A. Klumpp, PCR-1013, “Multiple Servicers
+Avoidance in P66”, 2 February 1970, effective Luminary 1C.</li>
 </ul>
 <h2 id="myths-checked">Myths, checked</h2>
 <ul>
@@ -620,8 +630,7 @@ estimates; say so on the page (done in the table) or find a better
 source.</label></li>
 <li><label><input type="checkbox" checked="" />Klumpp’s finding read in
 the source (Luminary Memo #140, 4 March 1970) and cited; the “8½%” upper
-bound is from a text extraction, so check the scan before quoting
-it.</label></li>
+bound is confirmed on the scan (fact check 2026-12-03).</label></li>
 <li><label><input type="checkbox" />Photos or figures: Eyles’s figures
 are his; ask or link, don’t copy.</label></li>
 </ul>
@@ -631,11 +640,14 @@ are his; ask or link, don’t copy.</label></li>
 href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=62">Table
 5-I, lunar descent event times, p. 5-13</a>; <a
 href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=291">§16.2.5,
-computer alarms during descent, pp. 16-12 to 16-13</a>; §13 (checklist
-changes).</li>
+computer alarms during descent, pp. 16-12 to 16-13</a>; <a
+href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=269">§13.1,
+checklist changes, p. 13-1</a>; §12.1, crew heart rates, pp. 12-1 to
+12-2.</li>
 <li>Jack Garman, <a
 href="https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf">NASA
-Johnson Space Center oral history</a>, 27 March 2001.</li>
+Johnson Space Center oral history</a>, 27 March 2001.
+<!-- UNVERIFIED (fact-check 2026-12-03): not re-read (archive.org refuses automated fetching); spot-check by hand. --></li>
 <li>Allan Klumpp, <a
 href="https://www.ibiblio.org/apollo/Documents/LUM140_text.pdf">LUMINARY
 Memo #140</a>, “A Collection of the Known Manifestations of Time Loss in
