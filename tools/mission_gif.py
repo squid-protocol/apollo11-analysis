@@ -214,7 +214,7 @@ def _(d, u):
     draw_lm(d, p[0], p[1] - 8 * SC, -math.pi / 2 - (1 - u) * 1.0, flame=u < 0.98)
 
 
-@phase('7. "The Eagle has landed"', met(102, 45, 40), 'P22  Collins hunts for Eagle through the sextant', 'P68 landing confirmed  ·  P57 align on the surface  ·  then P00 idle', n=36, scene='moon')
+@phase('7. "The Eagle has landed"', met(102, 45, 40), 'Collins on relay; P22 searches for Eagle start next pass', 'P68 landing confirmed  ·  P57 align on the surface  ·  then P00 idle', n=36, scene='moon')
 def _(d, u):
     x, y = orbit(MOON, M_ORB, u * 2.4)
     draw_csm(d, x, y, u * 2.4 + math.pi / 2)

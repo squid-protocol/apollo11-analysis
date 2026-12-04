@@ -1,33 +1,106 @@
 ---
 title: "The Fourth Astronaut"
-subtitle: "A field guide to the Apollo Guidance Computer: where it sat, how it worked, what \"Pinball\" was, and how little memory it had"
+subtitle: "Apollo 11 was flown by a 72 KB computer that you talked to in verbs and nouns. Where it sat, what it was made of, how the crew spoke to it, and what its code was saying at each moment of the flight."
 ---
 
 <!--
-DRAFT SHELL for gitgalaxy.io (blog article 06). Planning copy, kept in the repo.
-Owner brief (2026-12-02): diagrams and simple guides for the general reader: what was where, how the
-computers worked, what Pinball was, how much memory, and a cheesy GIF of the stages and phases with what the
-computer was doing at each one (around the Moon; distance and size not to scale).
-This is the primer the other drafts lean on. Link to them for depth; don't repeat them.
-Conventions: AGC quotes copied exactly from the Virtual AGC transcription and linked to their lines;
-anything not from the code names its source; "EDITOR" notes are for us and come out before publishing.
-Generated pieces: img/06-mission.gif (+ .mp4) from tools/mission_gif.py; img/06-verbnoun.js from tools/verbnoun_data.py.
+DRAFT for gitgalaxy.io: series post 1 of 12 (Part 1, "The machine"). Planning copy, kept in the repo.
+Outline: blog/outlines/part1-the-machine.md, "Post 1. The Fourth Astronaut" (owner edits of 2026-12-03 applied:
+emoji opening, which memory is which, mission animation as MP4).
+This post owns: memory sizes and comparisons, where the four computers sat, core rope and its weavers, the DSKY,
+Pinball and the verb/noun grammar, the mission animation and phase table, the moved "weight of it" eggs.
+Everything else is one line and a link.
+Conventions: AGC quotes copied exactly from Virtual AGC b2608ca and linked to their lines; anything not from the code
+names its source; "EDITOR" and "OWNER" notes are for us and come out before publishing.
+Generated pieces: img/06-mission.mp4 (+ .gif, not used on the page) from tools/mission_gif.py;
+img/06-verbnoun.js from tools/verbnoun_data.py.
+EDITOR: links to other posts point at the current drafts (file names are the old draft numbers); retarget them when
+the series is published. Post 4 currently links to math-against-the-clock.md, post 5 to 03-math-in-slices.md,
+posts 7 to 9 to 05-when-to-give-up.md.
 -->
 
-> **Draft.** Program numbers, verb and noun meanings and code quotes come from the two programs that flew on Apollo 11: Comanche 055 in the command module and Luminary 099 in the lunar module (Virtual AGC transcription). Hardware figures and mission times name their sources and are listed under "Before publishing" until checked.
+> **Draft.** Program numbers, verb and noun meanings and code quotes come from the two programs that flew on Apollo 11: Comanche 055 in the command module and Luminary 099 in the lunar module (Virtual AGC transcription, commit b2608ca). Hardware figures and mission times name their sources.
 
-## The grandmother of embedded systems
+When 72KB of code is the only thing standing between three humans and the void, does programming become an act of engineering, or an act of faith? Would you go to space armed with less than one emoji's worth of data?
 
-In July 1969 three people rode to the Moon with two copies of the same small computer, one in each spacecraft. Each had about 72 KB of permanent memory for its programs and about 4 KB of working memory. Everything the spacecraft knew about where it was, where it was pointing and when to fire an engine passed through those few kilobytes.
+The crew of Apollo 11 did. Take one rocket emoji as a picture: the 3D-style rocket from Google's free Noto Emoji set, 512 by 512 pixels, saved as a PNG file. That file is 210,440 bytes. All the program memory in each of Apollo 11's two guidance computers was 73,728 bytes. The picture of a rocket is almost three times the size of the programs that flew the real one.[^emoji]
 
-The computers were designed at the MIT Instrumentation Laboratory and built by Raytheon. The programs were written at MIT. Margaret Hamilton led the lab's onboard flight software, which was written and tested for both spacecraft, later as director of its Software Engineering Division. In her words, she "began to use the term 'software engineering' to distinguish it from hardware and other kinds of engineering" ([MIT News](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)); the phrase was also in use elsewhere by 1966 and named NATO's 1968 conference, and she has written that the work "would become known years later as 'software engineering'" ([IEEE Software, 2018](https://wehackthemoon.com/sites/default/files/2019-07/what-the-errors-tell-us-3%20%281%29.pdf)). Either way the point stood: the programs deserved the same discipline, and the same respect, as the hardware. When 72 KB of code is the only thing standing between three people and the void, is programming engineering or an act of faith? Her team's answer was engineering: plan for every failure you can imagine, and test until the plan holds. (Margaret Hamilton died on 30 September 2026, at 90: [MIT News](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007).)
+<!-- OWNER: the emoji line is true only for a large emoji *picture*. An emoji typed as text is 4 bytes, and the rocket
+drawn by an ordinary phone or desktop font is far smaller than 72 KB (3,273 bytes in the Noto Color Emoji font on this
+machine). So the text names the exact file. Option: show the picture itself at the top of the post. The Noto Emoji
+images are Apache-2.0 (repo README), so embedding needs a copy in blog/img/ plus an attribution line; not done here. -->
 
-The code survives because people typed it back in. The Virtual AGC project transcribed the MIT printouts by hand, page by page, so the full assembly source of both programs can now be read, assembled and run.
+[^emoji]: As text, an emoji is tiny: 4 bytes. Only the picture a screen draws for it is big, and how big depends on the set and the size. We measured the file `3D/png/512/emoji_u1f680.png` (U+1F680, ROCKET) in Google's [noto-emoji repository](https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png) at commit 99701e0 (26 October 2026): 210,440 bytes, and 210,440 ÷ 73,728 = 2.85. The flat (2D) version of the same rocket at the same size is 36,067 bytes, about half the program memory. The small rocket built into the Noto Color Emoji font (version 2.047, as installed on Ubuntu 24.04) is 3,273 bytes.
 
-<!-- EDITOR: owner's original line "Would you go to space armed with less than one emoji's worth of data?" is backwards:
-one emoji is 4 bytes as text, about 18,000 times LESS than the AGC's 72 KB of program memory. Section 6 offers true
-comparisons (a phone photo is about 40 times the whole flight program; this page's GIF is about 30 times). Suggested
-replacement: "Would you go to the Moon with less memory than one photo on your phone?" -->
+## 1. Smaller than an emoji
+
+In July 1969 three people rode to the Moon with two copies of the same small computer, the Apollo Guidance Computer (AGC), one in each spacecraft. Each copy had two kinds of memory:
+
+- **Program memory: about 72 KB.** 36,864 words of *core rope*, woven by hand and read-only. The programs were built into the wire, and nothing in flight could change them.
+- **Working memory: about 4 KB.** 2,048 words of rewritable *magnetic core*, for the numbers the computer was working on: where the spacecraft was, how fast it was going, when the next engine burn was due.
+
+Each word was 16 bits: 15 bits of data and one parity bit (a check bit that catches a bit that has flipped by mistake). Count each word as 2 bytes and you get the 72 KB and the 4 KB. Everything the spacecraft knew about where it was, where it was pointing and when to fire an engine passed through those few kilobytes.
+
+Each square below is one kilobyte. The working memory is the four orange squares. The 72 blue squares held every program that flew the lunar module: navigation, landing guidance, the autopilot, rendezvous, the self-tests, the alarm handling and the program that ran the crew's keyboard.
+
+```{=html}
+<figure>
+<svg viewBox="0 0 900 190" role="img" aria-labelledby="k-t k-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
+<title id="k-t">The AGC's memory in kilobytes</title>
+<desc id="k-d">Four squares for 4 KB of erasable working memory, and seventy-two squares for 72 KB of fixed rope memory.</desc>
+<g><rect x="20" y="32" width="20" height="20" rx="3" fill="#e08a3c"/><rect x="44" y="32" width="20" height="20" rx="3" fill="#e08a3c"/><rect x="68" y="32" width="20" height="20" rx="3" fill="#e08a3c"/><rect x="92" y="32" width="20" height="20" rx="3" fill="#e08a3c"/><rect x="20" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="44" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="68" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="92" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="116" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="140" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="164" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="188" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="212" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="236" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="260" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="284" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="308" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="332" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="356" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="380" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="404" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="428" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="452" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="476" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="500" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="524" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="548" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="572" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="596" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="620" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="644" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="668" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="692" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="716" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="740" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="764" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="788" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="812" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="836" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="860" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="20" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="44" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="68" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="92" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="116" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="140" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="164" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="188" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="212" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="236" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="260" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="284" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="308" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="332" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="356" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="380" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="404" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="428" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="452" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="476" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="500" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="524" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="548" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="572" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="596" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="620" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="644" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="668" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="692" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="716" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="740" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="764" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="788" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="812" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="836" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="860" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/></g>
+<text x="20" y="22" font-size="14" font-weight="bold" fill="#b5651d">Working memory (erasable core): 2,048 words, about 4 KB</text>
+<text x="20" y="92" font-size="14" font-weight="bold" fill="#2a6db0">Program memory (fixed rope): 36,864 words, about 72 KB</text>
+</svg>
+<figcaption>One square = 1 KB (1,024 bytes, counting each 16-bit word as two bytes, parity included).</figcaption>
+</figure>
+```
+
+Now against things you know. The bars use a log scale: each step to the right is ten times bigger.
+
+```{=html}
+<figure>
+<svg viewBox="0 0 900 334" role="img" aria-labelledby="m-t m-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
+<title id="m-t">AGC memory compared with everyday data, log scale</title>
+<desc id="m-d">Bars on a log scale: one emoji as text 4 bytes; AGC working memory 4,096 bytes; AGC program memory 73,728 bytes; one rocket emoji picture 210,440 bytes; this page's mission video 455,624 bytes; a phone photo about 3 MB; a phone's 8 GB of working memory.</desc>
+<g font-size="13">
+<line x1="250.0" y1="20" x2="250.0" y2="294" stroke="#eee"/>
+<text x="250.0" y="312" text-anchor="middle" fill="#888" font-size="11">1 B</text>
+<line x1="303.3" y1="20" x2="303.3" y2="294" stroke="#eee"/>
+<line x1="356.7" y1="20" x2="356.7" y2="294" stroke="#eee"/>
+<line x1="410.0" y1="20" x2="410.0" y2="294" stroke="#eee"/>
+<text x="410.0" y="312" text-anchor="middle" fill="#888" font-size="11">1 KB</text>
+<line x1="463.3" y1="20" x2="463.3" y2="294" stroke="#eee"/>
+<line x1="516.7" y1="20" x2="516.7" y2="294" stroke="#eee"/>
+<line x1="570.0" y1="20" x2="570.0" y2="294" stroke="#eee"/>
+<text x="570.0" y="312" text-anchor="middle" fill="#888" font-size="11">1 MB</text>
+<line x1="623.3" y1="20" x2="623.3" y2="294" stroke="#eee"/>
+<line x1="676.7" y1="20" x2="676.7" y2="294" stroke="#eee"/>
+<line x1="730.0" y1="20" x2="730.0" y2="294" stroke="#eee"/>
+<text x="730.0" y="312" text-anchor="middle" fill="#888" font-size="11">1 GB</text>
+<line x1="783.3" y1="20" x2="783.3" y2="294" stroke="#eee"/>
+<g><title>One emoji, as text: 4 bytes</title><rect x="0" y="22" width="900" height="34" fill="transparent"/><text x="240" y="43" text-anchor="end" fill="#222">One emoji, as text</text><rect x="250" y="28" width="32.1" height="20" rx="4" fill="#a9b4c4"/><text x="290.1" y="43" fill="#222">4 bytes</text></g>
+<g><title>AGC working memory: 4,096 bytes</title><rect x="0" y="60" width="900" height="34" fill="transparent"/><text x="240" y="81" text-anchor="end" fill="#222">AGC working memory</text><rect x="250" y="66" width="192.7" height="20" rx="4" fill="#2a6db0"/><text x="450.7" y="81" fill="#222">4 KB</text></g>
+<g><title>AGC program memory: 73,728 bytes</title><rect x="0" y="98" width="900" height="34" fill="transparent"/><text x="240" y="119" text-anchor="end" fill="#222">AGC program memory</text><rect x="250" y="104" width="259.6" height="20" rx="4" fill="#2a6db0"/><text x="517.6" y="119" fill="#222">72 KB</text></g>
+<g><title>One emoji, as a picture: 210,440 bytes</title><rect x="0" y="136" width="900" height="34" fill="transparent"/><text x="240" y="157" text-anchor="end" fill="#222">One emoji, as a picture*</text><rect x="250" y="142" width="283.9" height="20" rx="4" fill="#e08a3c"/><text x="541.9" y="157" fill="#222">206 KB</text></g>
+<g><title>The mission video on this page: 455,624 bytes</title><rect x="0" y="174" width="900" height="34" fill="transparent"/><text x="240" y="195" text-anchor="end" fill="#222">The mission video on this page</text><rect x="250" y="180" width="301.8" height="20" rx="4" fill="#a9b4c4"/><text x="559.8" y="195" fill="#222">445 KB</text></g>
+<g><title>A phone photo (typical): 3,000,000 bytes</title><rect x="0" y="212" width="900" height="34" fill="transparent"/><text x="240" y="233" text-anchor="end" fill="#222">A phone photo (typical)</text><rect x="250" y="218" width="345.4" height="20" rx="4" fill="#a9b4c4"/><text x="603.4" y="233" fill="#222">about 3 MB</text></g>
+<g><title>A phone’s working memory: 8,589,934,592 bytes</title><rect x="0" y="250" width="900" height="34" fill="transparent"/><text x="240" y="271" text-anchor="end" fill="#222">A phone’s working memory</text><rect x="250" y="256" width="529.8" height="20" rx="4" fill="#a9b4c4"/><text x="787.8" y="271" fill="#222">8 GB</text></g>
+</g>
+</svg>
+<figcaption>Log scale. Hover a bar for the exact byte count. The emoji as text is the 4 bytes it takes in UTF-8. *The emoji picture is the Noto Emoji 3D rocket, 512 by 512 pixels, PNG (see the note above). The phone photo is a typical 12-megapixel JPEG.</figcaption>
+</figure>
+```
+
+Put plainly:
+
+- **One rocket emoji picture is about 3 times** the program memory that landed on the Moon.
+- **The mission video near the end of this page is about 6 times** the program memory.
+- **One phone photo is about 40 times** the program memory.
+- A phone's working memory is about **two million times** the AGC's 4 KB.
+- A single emoji, as text, is 4 bytes: the program memory had room for about 18,000 of them. The programs were small, not *that* small.
+
+How did a Moon landing fit? There was no operating system as we know it, no files and no text. A third of the code was written in a compact made-up language for vector math ([A Computer Inside the Computer](09-computer-inside.md)). The 4 KB of working memory was shared, with jobs taking turns in the same words ([Two Thousand Words, Many Tenants](08-many-tenants.md)). Numbers were fixed-point fractions, with the decimal point placed by hand ([Every Bit Had a Price](../math-against-the-clock.md)). And every step was timed ([Math Against the Clock](03-math-in-slices.md)).
 
 ### At a glance
 
@@ -35,44 +108,32 @@ replacement: "Would you go to the Moon with less memory than one photo on your p
 |---|---|
 | How many | Two on Apollo 11: one in the command module *Columbia*, one in the lunar module *Eagle* |
 | Programs | Comanche 055 (command module), Luminary 099 (lunar module) |
-| Program memory (fixed, "rope") | 36,864 words = 36 banks of 1,024: about **72 KB** |
-| Working memory (erasable, "core") | 2,048 words: about **4 KB** |
-| Word size | 16 bits: 15 data bits and a parity bit |
-| Speed | one memory cycle every 11.7 microseconds; a simple addition took two, so roughly 40,000 additions a second |
-| Size and power | about 32 kg (70 lb), about 55 W |
+| Program memory (fixed core rope, read-only) | 36,864 words = 36 banks of 1,024: about **72 KB** |
+| Working memory (erasable magnetic core, rewritable) | 2,048 words: about **4 KB** |
+| Word size | 16 bits: 15 data bits and a parity bit (2 bytes) |
+| Speed | one memory cycle every 11.7 microseconds; a simple addition took two cycles, so roughly 40,000 additions a second |
+| Size and power | about 32 kg (70 lb), about 55 W[^power] |
 | Crew interface | the DSKY ("display and keyboard"): 19 keys, three five-digit number rows, warning lights |
 
-The bank count is from the code (fixed banks 00 to 43 octal in Luminary 099). The other hardware figures are from the Virtual AGC hardware pages and are on the checklist below.
+The hardware figures are from MIT's own account, R-700 Vol. III, Table 2-I (p. 27); the 19 keys are from Tomayko (p. 53). The bank count is from the code: fixed banks 00 to 43 octal in Luminary 099.
 
-## 1. The mission in one picture
+[^power]: R-700 gives 55 W. Tomayko (p. 34) gives 70 W at 28 volts. We use R-700, MIT's own figure.
 
-Not to scale: the Moon is about 30 Earth-widths away, and the spacecraft would be invisible at any honest scale. What the picture does get right is the program numbers. Each one is a real program in the code that flew.
+## 2. Who built it
 
-<figure>
-<img src="img/06-mission.gif" alt="Cartoon of the Apollo 11 mission: launch, Earth orbit, coast to the Moon, lunar orbit, undocking, powered descent with program alarms, landing, liftoff, rendezvous, the trip home and splashdown. A panel under each scene shows the mission time and what the command module and lunar module computers were running." />
-<figcaption>Apollo 11, launch to splashdown, with the program each computer was running. The command module computer is blue, the lunar module computer orange. Not to scale. (Also as video: <a href="img/06-mission.mp4">06-mission.mp4</a>.)</figcaption>
-</figure>
+The computers were designed at the MIT Instrumentation Laboratory and built by Raytheon (Tomayko, p. 39). The programs were written at MIT. Margaret Hamilton led the lab's onboard flight software, later as director of its Software Engineering Division. In her words, she "began to use the term 'software engineering' to distinguish it from hardware and other kinds of engineering" ([MIT News](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)). She died on 30 September 2026, at 90 ([MIT News](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007); [AP](https://www.ksat.com/tech/2026/10/08/margaret-hamilton-who-led-a-software-team-for-nasas-apollo-program-dies-at-90/)).
 
-| Phase | Mission time (MET) | Eastern time (EDT, 1969) | Command module computer | Lunar module computer |
-|---|---|---|---|---|
-| Launch | 000:00:00 | Wed 16 Jul, 9:32 AM | P11, Earth orbit insertion monitor (the Saturn V's own computer flies the rocket) | off |
-| Push toward the Moon (TLI) | 002:44:16 | Wed 16 Jul, 12:16 PM | monitoring; the Saturn's computer fires the burn | off |
-| Coasting out | days 1 to 3 | | P23 star sightings, P52 platform alignment, P40 course corrections | off |
-| Braking into lunar orbit (LOI) | 075:49:50 | Sat 19 Jul, 1:21 PM | P40, service engine burn behind the Moon | off |
-| Undocking | 100:12:00 | Sun 20 Jul, 1:44 PM | P20/P22 tracking | P52 alignment, then P40 for the descent orbit burn |
-| Powered descent | 102:33:05 | Sun 20 Jul, 4:05 PM | Collins alone in orbit | P63 braking, P64 approach, P66 rate of descent; alarms 1202 and 1201 |
-| Landing | 102:45:40 | Sun 20 Jul, 4:17 PM | Collins in orbit; P22 searches for *Eagle* begin on the next pass | P68 landing confirmation, P57 alignment on the surface |
-| Liftoff from the Moon | 124:22:00 | Mon 21 Jul, 1:54 PM | P20 tracking; mirror programs P72 to P75 ready for a rescue | P12, powered ascent |
-| Rendezvous and docking | 128:03:00 | Mon 21 Jul, 5:35 PM | P20 tracking | P20 radar, P32 to P35 rendezvous burns |
-| Heading home (TEI) | 135:23:42 | Tue 22 Jul, 12:55 AM | P40, service engine burn behind the Moon | left behind in lunar orbit |
-| Coasting home | days 6 to 8 | | P23, P52, one small P40 correction | |
-| Entry and splashdown | 195:03:06 to 195:18:35 | Thu 24 Jul, 12:35 to 12:50 PM | P61 to P67, entry guidance | |
+<!-- METHODS PAGE (moved out of the text, per the outline): the phrase "software engineering" was also in use
+elsewhere by 1966 (Oettinger, president's letter, CACM vol. 9 no. 8, Aug 1966; ACM DL id 3291288) and named NATO's
+1968 conference; Hamilton herself wrote that the work "would become known years later as 'software engineering'"
+(IEEE Software, 2018: https://wehackthemoon.com/sites/default/files/2019-07/what-the-errors-tell-us-3%20%281%29.pdf p. 1).
+Restore it here as a footnote if the owner wants it in the post. -->
 
-Two quirks hide in that table. **P63 and P64 mean different things in the two spacecraft**: in the lunar module P63 is the landing's braking phase; in the command module it is entry initialisation. And the command module carried **mirror-image rendezvous programs** (P72 to P75) so that if *Eagle* could not reach orbit properly, Collins could fly *Columbia* down to fetch it.
+So, engineering or faith? Her team's answer was engineering: plan for every failure you can imagine, and test until the plan holds. What that looked like in the code is the subject of posts 7 to 9 ([Carry On, The Only Way Home, "Never Would Happen"](05-when-to-give-up.md)).
 
-Times are mission elapsed time from range zero, 13:32:00 GMT on 16 July 1969 (Mission Report). Eastern times are that clock minus four hours.
+We can read their work because people typed it back in. The Virtual AGC project transcribed the MIT printouts by hand, page by page, so the full source of both programs can now be read, assembled and run.
 
-## 2. Where the computers were
+## 3. Four computers on one rocket
 
 Apollo 11 actually flew four digital computers, not two.
 
@@ -116,9 +177,13 @@ Apollo 11 actually flew four digital computers, not two.
 </figure>
 ```
 
-## 3. How it worked
+In the command module, the AGC sat under the floor of the lower equipment bay, near the navigator's station, with one DSKY on the main control panel and a second in the lower bay (Tomayko, pp. 34 and 53). The lunar module had one AGC and one DSKY between the two crewmen, plus a separate, smaller backup computer built by TRW, the Abort Guidance System. The Saturn V had its own computer, built by IBM, in the ring on top of the rocket stages; it flew the rocket from launch to the push toward the Moon, and the AGC watched.
 
-The AGC sat in the middle of a loop: read the sensors, do the math, command the engines and thrusters, show the crew what it was doing, and do it again, on a beat. The lunar module's navigation cycle ran every two seconds; its autopilot ran ten times a second.
+The two AGCs were the same machine with different programs. How alike those two programs are is a story of its own ([Two Spacecraft, One Program](../article.md)).
+
+## 4. What it did all day
+
+The AGC sat in the middle of a loop: read the sensors, do the math, command the engines and thrusters, show the crew what it was doing, and do it again, on a fixed beat.
 
 ```{=html}
 <figure>
@@ -159,17 +224,13 @@ The AGC sat in the middle of a loop: read the sensors, do the math, command the 
 <text x="450" y="318" text-anchor="middle" font-size="13" fill="#444">Interrupts break in when something can't wait: a timer, a key press, a radar reading, a downlink word.</text>
 <text x="450" y="340" text-anchor="middle" font-size="13" fill="#444">Every job that couldn't finish in time could be restarted from a saved checkpoint.</text>
 </svg>
-<figcaption>The AGC's loop. "Math in Slices" (draft 03) shows the Executive and Waitlist at work in a live emulator.</figcaption>
+<figcaption>The AGC's loop. <a href="03-math-in-slices.md">Math Against the Clock</a> shows the Executive and Waitlist at work in a live emulator.</figcaption>
 </figure>
 ```
 
-Three words you will meet in every Apollo computer story:
+How one processor fitted long navigation math and urgent split-second chores onto that beat is told in [Math Against the Clock](03-math-in-slices.md). The slow but compact math language is [A Computer Inside the Computer](09-computer-inside.md).
 
-- **Job and task.** A job is long work (navigation, guidance) run by priority from one of a few job slots; a task is a short chore that must happen at an exact time. The Executive runs jobs; the Waitlist runs tasks.
-- **Restart.** When the computer ran out of room for new jobs, it did not freeze. It threw away the work in progress, went back to the last saved checkpoint, and carried on. That is what alarms 1201 and 1202 meant on the way down ([Program Alarm](04-program-alarm.md)).
-- **Interpreter.** Navigation math on 15-bit words is long-winded in machine code. MIT wrote a small language for vectors and matrices, stored compactly, and an interpreter that ran it. It traded speed for memory, the scarcest thing on board.
-
-## 4. Memory you could hold: core rope
+## 5. Programs you could hold: core rope
 
 The programs lived in **core rope memory**. Each bit was decided by a wire: thread a sense wire *through* a small magnetic ring and that bit reads 1; route it *around* the ring and it reads 0. Many wires passed each ring, so one ring held bits of many different words.
 
@@ -197,33 +258,36 @@ The programs lived in **core rope memory**. Each bit was decided by a wire: thre
 </figure>
 ```
 
-Ropes were woven by hand at Raytheon, mostly by women; Hugh Blair-Smith, who was there, remembered "white-haired ladies with gentle voices and an infinitely patient dexterity", and many had come from the local textile industry and the Waltham Watch Company (Ken Shirriff's history). Machines pointed them to the next ring. Software "had to be delivered months before a scheduled mission so that the rope could be properly manufactured and tested" (Tomayko), so the program had to be finished long before launch. A rope cannot be changed in flight, which is also what made it safe: no stray signal, power cut or radiation could rewrite the programs.
+Ropes were woven by hand at Raytheon, mostly by women. Hugh Blair-Smith, who was there, remembered "white-haired ladies with gentle voices and an infinitely patient dexterity", and many had come from the local textile industry and the Waltham Watch Company (Ken Shirriff's history). Machines pointed them to the next ring. Software "had to be delivered months before a scheduled mission so that the rope could be properly manufactured and tested" (Tomayko, p. 38), so the program had to be finished long before launch. A rope cannot be changed in flight. That is also what made it safe: no stray signal, power cut or radiation could rewrite the programs.
 
-The 4 KB of working memory was ordinary **magnetic core memory**: rings that could be flipped either way and kept their state with the power off.
+The 4 KB of working memory was different: ordinary magnetic core, rings that could be flipped either way, and that kept their state with the power off. How 2,048 words were shared by everything that needed them is [Two Thousand Words, Many Tenants](08-many-tenants.md).
 
-## 5. "Pinball": how the crew talked to the computer
+The printout of the lunar module program that we read today is stamped with the date it was assembled: 16:27 on 14 July 1969, two days before launch. (The date is written on the printed listing; Virtual AGC records it in a note at the top of each file.) That is the date of the printout, not of the rope, which had to be woven long before.
 
-The crew talked to the AGC through the DSKY, and the program behind the DSKY was called, in the source itself, **PINBALL GAME BUTTONS AND LIGHTS**. The name was a programmers' joke about a box of buttons and blinking lights. It is one of the largest routines on board: 2,460 lines of code in Luminary 099 (not counting blank lines and comments), plus a noun table of 589 more.
+## 6. Talking to it: Pinball, verbs and nouns
+
+The crew talked to the AGC through the DSKY, and the program behind the DSKY was called, in the source itself, "PINBALL GAME BUTTONS AND LIGHTS" ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:46](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L46)). The name was a programmers' joke about a box of buttons and blinking lights. It is the second-largest file in Luminary 099: 2,460 lines of code (not counting blank lines and comments), plus a noun table of 589 more. Together that is about one line in every thirteen of the whole program.
 
 Every command was a two-word sentence: a **verb** (what to do) and a **noun** (what to do it to). Each is a two-digit number. To watch the slant range to the landing site, the crew keyed:
 
 > VERB 1 6 NOUN 6 8 ENTR
 
-Verb 16 is "monitor decimal" (update the display about once a second); noun 68 is "slant range to landing site", with time to go in the braking phase and the radar-versus-computer altitude difference. The computer used the same grammar to talk back. When it needed the crew, it **flashed** a verb and noun: V50 ("please perform"), V99 ("please enable engine").
+Verb 16 is "monitor decimal" (update the display about once a second); noun 68 is "slant range to landing site", with time to go in the braking phase and the difference between the radar's altitude and the computer's. The landing code gets that display ready itself: `STOVL DELTAH # INITIALIZE DELTAH FOR V16N68 DISPLAY` ([THE_LUNAR_LANDING.agc:111](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L111)). What that display meant on the way down is [Program Alarm](04-program-alarm.md).
 
-The programmers knew how this sounded. Above Pinball's code they left a Shakespeare quotation, attributed to the wrong act and scene (a Virtual AGC note gives the correct citation: *Henry VI*, Part 2, Act IV, Scene VII):
+The computer used the same grammar to talk back. When it needed the crew, it **flashed** a verb and noun: verb 50, "PLEASE PERFORM", or verb 99, "PLEASE ENABLE ENGINE" (Luminary 099's verb list, [ASSEMBLY_AND_OPERATION_INFORMATION.agc, lines 228](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L228) and [278](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L278)).
+
+The programmers knew how this sounded. Above Pinball's code they left a Shakespeare quotation, attributed to the wrong act and scene (a Virtual AGC note gives the right one: *Henry VI*, Part 2, Act IV, Scene VII):
 
 ```
 # THE FOLLOWING QUOTATION IS PROVIDED THROUGH THE COURTESY OF THE AUTHORS.
 #
 # ::IT WILL BE PROVED TO THY FACE THAT THOU HAST MEN ABOUT THEE THAT
 # USUALLY TALK OF A NOUN AND A VERB, AND SUCH ABOMINABLE WORDS AS NO
-## Page 393
 # CHRISTIAN EAR CAN ENDURE TO HEAR.::
 #					HENRY 6, ACT 2, SCENE 4
 ```
 
-<small>[PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:226-232](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L226-L232)</small>
+<small>[PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:226-232](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L226-L232) (a transcriber's page mark inside the range is left out)</small>
 
 ### Verbs and nouns: the combinations
 
@@ -239,6 +303,8 @@ Verbs come in families. The second digit often says how many components (numbers
 | 40 to 99 | extended | start a routine (align, radar, update, engine fail, "please perform"); the routine puts up its own display |
 
 Nouns 01 to 39 are "normal" nouns (one kind of number, repeated), such as machine addresses, alarm codes and clock times. Nouns 40 to 99 are "mixed" nouns: up to three different quantities shown together, which is how one landing display could show speed, altitude rate and altitude at once.
+
+Extended verbs reached well beyond the display. In the command module, verb 46 is "ESTABLISH G+C CONTROL" (Comanche 055's verb list, [ASSEMBLY_AND_OPERATION_INFORMATION.agc:202](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L202)), and with the right settings it could even hand the Saturn rocket's steering to the crew (see the flight, below).
 
 Some combinations the flight software put up itself:
 
@@ -353,90 +419,217 @@ $('vn-vsel').value=16; $('vn-nsel').value=68; show();
 </script>
 ```
 
-## 6. How much memory is that?
+## 7. The flight, moment by moment
 
-Each square below is one kilobyte. The working memory is the four orange squares. The 72 blue squares held every program that flew the lunar module: navigation, landing guidance, the autopilot, rendezvous, the self-tests, the alarm handling and Pinball.
-
-```{=html}
-<figure>
-<svg viewBox="0 0 900 190" role="img" aria-labelledby="k-t k-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
-<title id="k-t">The AGC's memory in kilobytes</title>
-<desc id="k-d">Four squares for 4 KB of erasable working memory, and seventy-two squares for 72 KB of fixed rope memory.</desc>
-<g><rect x="20" y="32" width="20" height="20" rx="3" fill="#e08a3c"/><rect x="44" y="32" width="20" height="20" rx="3" fill="#e08a3c"/><rect x="68" y="32" width="20" height="20" rx="3" fill="#e08a3c"/><rect x="92" y="32" width="20" height="20" rx="3" fill="#e08a3c"/><rect x="20" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="44" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="68" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="92" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="116" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="140" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="164" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="188" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="212" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="236" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="260" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="284" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="308" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="332" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="356" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="380" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="404" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="428" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="452" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="476" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="500" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="524" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="548" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="572" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="596" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="620" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="644" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="668" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="692" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="716" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="740" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="764" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="788" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="812" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="836" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="860" y="102" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="20" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="44" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="68" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="92" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="116" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="140" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="164" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="188" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="212" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="236" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="260" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="284" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="308" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="332" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="356" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="380" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="404" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="428" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="452" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="476" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="500" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="524" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="548" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="572" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="596" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="620" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="644" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="668" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="692" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="716" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="740" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="764" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="788" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="812" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="836" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/><rect x="860" y="126" width="20" height="20" rx="3" fill="#4a8fd4"/></g>
-<text x="20" y="22" font-size="14" font-weight="bold" fill="#b5651d">Working memory (erasable core): 2,048 words, about 4 KB</text>
-<text x="20" y="92" font-size="14" font-weight="bold" fill="#2a6db0">Program memory (fixed rope): 36,864 words, about 72 KB</text>
-</svg>
-<figcaption>One square = 1 KB (1,024 bytes, counting each 16-bit word as two bytes, parity included).</figcaption>
-</figure>
-```
-
-Now against things you know. The bars use a log scale: each step to the right is ten times bigger.
+Here is the whole flight as a cartoon. It is not to scale: the Moon is about 30 Earth-widths away, and the spacecraft would be invisible at any honest scale. What the picture does get right is the program numbers. Each one is a real program in the code that flew. Under the picture, the same flight in words, with the line of code that belongs to each moment.
 
 ```{=html}
 <figure>
-<svg viewBox="0 0 900 300" role="img" aria-labelledby="m-t m-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
-<title id="m-t">AGC memory compared with everyday data, log scale</title>
-<desc id="m-d">Bars on a log scale: one emoji 4 bytes; AGC working memory 4,096 bytes; AGC program memory 73,728 bytes; this page's mission GIF about 2 MB; a phone photo about 3 MB; a phone's 8 GB of working memory.</desc>
-<g font-size="13"><line x1="250.0" y1="20" x2="250.0" y2="258" stroke="#eee"/><text x="250.0" y="276" text-anchor="middle" fill="#888" font-size="11">1 B</text><line x1="303.3" y1="20" x2="303.3" y2="258" stroke="#eee"/><line x1="356.7" y1="20" x2="356.7" y2="258" stroke="#eee"/><line x1="410.0" y1="20" x2="410.0" y2="258" stroke="#eee"/><text x="410.0" y="276" text-anchor="middle" fill="#888" font-size="11">1 KB</text><line x1="463.3" y1="20" x2="463.3" y2="258" stroke="#eee"/><line x1="516.7" y1="20" x2="516.7" y2="258" stroke="#eee"/><line x1="570.0" y1="20" x2="570.0" y2="258" stroke="#eee"/><text x="570.0" y="276" text-anchor="middle" fill="#888" font-size="11">1 MB</text><line x1="623.3" y1="20" x2="623.3" y2="258" stroke="#eee"/><line x1="676.7" y1="20" x2="676.7" y2="258" stroke="#eee"/><line x1="730.0" y1="20" x2="730.0" y2="258" stroke="#eee"/><text x="730.0" y="276" text-anchor="middle" fill="#888" font-size="11">1 GB</text><line x1="783.3" y1="20" x2="783.3" y2="258" stroke="#eee"/><g><title>One emoji, as text: 4 bytes</title><rect x="0" y="22" width="900" height="34" fill="transparent"/><text x="240" y="43" text-anchor="end" fill="#222">One emoji, as text</text><rect x="250" y="28" width="32.1" height="20" rx="4" fill="#a9b4c4"/><text x="290.1" y="43" fill="#222">4 bytes</text></g><g><title>AGC working memory: 4,096 bytes</title><rect x="0" y="60" width="900" height="34" fill="transparent"/><text x="240" y="81" text-anchor="end" fill="#222">AGC working memory</text><rect x="250" y="66" width="192.7" height="20" rx="4" fill="#2a6db0"/><text x="450.7" y="81" fill="#222">4 KB</text></g><g><title>AGC program memory: 73,728 bytes</title><rect x="0" y="98" width="900" height="34" fill="transparent"/><text x="240" y="119" text-anchor="end" fill="#222">AGC program memory</text><rect x="250" y="104" width="259.6" height="20" rx="4" fill="#2a6db0"/><text x="517.6" y="119" fill="#222">72 KB</text></g><g><title>The mission GIF on this page: 2,176,513 bytes</title><rect x="0" y="136" width="900" height="34" fill="transparent"/><text x="240" y="157" text-anchor="end" fill="#222">The mission GIF on this page</text><rect x="250" y="142" width="338.0" height="20" rx="4" fill="#a9b4c4"/><text x="596.0" y="157" fill="#222">2.2 MB</text></g><g><title>A phone photo (typical): 3,000,000 bytes</title><rect x="0" y="174" width="900" height="34" fill="transparent"/><text x="240" y="195" text-anchor="end" fill="#222">A phone photo (typical)</text><rect x="250" y="180" width="345.4" height="20" rx="4" fill="#a9b4c4"/><text x="603.4" y="195" fill="#222">about 3 MB</text></g><g><title>A phone’s working memory: 8,589,934,592 bytes</title><rect x="0" y="212" width="900" height="34" fill="transparent"/><text x="240" y="233" text-anchor="end" fill="#222">A phone’s working memory</text><rect x="250" y="218" width="529.8" height="20" rx="4" fill="#a9b4c4"/><text x="787.8" y="233" fill="#222">8 GB</text></g></g>
-</svg>
-<figcaption>Log scale. Hover a bar for the exact byte count. The emoji is the 4 bytes it takes as text (UTF-8); the phone photo is a typical 12-megapixel JPEG.</figcaption>
+<video src="img/06-mission.mp4" controls muted loop playsinline preload="metadata" width="960" height="560" style="width:100%;height:auto" aria-label="Cartoon of the Apollo 11 mission: launch, Earth orbit, coast to the Moon, lunar orbit, undocking, powered descent with program alarms, landing, liftoff, rendezvous, the trip home and splashdown. A panel under each scene shows the mission time and what the command module and lunar module computers were running."></video>
+<figcaption>Apollo 11, launch to splashdown, with the program each computer was running (about one minute, no sound). The command module computer is blue, the lunar module computer orange. Not to scale.</figcaption>
 </figure>
 ```
 
-Put plainly:
+Times are mission elapsed time (MET), counted from launch, and US Eastern time (EDT in July 1969). All are from the Apollo 11 Mission Report.
 
-- The **animated GIF at the top of this page is about 30 times** the size of all the program memory that landed on the Moon.
-- **One phone photo is about 40 times** the whole flight program.
-- A phone's working memory is about **two million times** the AGC's 4 KB.
-- A single emoji, as text, is 4 bytes: the AGC had room for about 18,000 of them. Its programs were small, not *that* small.
+**1. Launch: MET 000:00:00, Wednesday 16 July, 9:32 AM.** The command module computer runs P11, which watches the climb to Earth orbit. The Saturn V's own computer flies the rocket. The lunar module is switched off, folded inside its adapter.
 
-Part of how it fit: no operating system as we know it, no files, no text. Numbers were fixed-point fractions with the scale kept in the programmers' heads (see [Mathematics Against the Clock](../math-against-the-clock.md)). Vector math ran through the compact interpreter. And every routine was budgeted for words the way the spacecraft was budgeted for kilograms.
+**2. The push toward the Moon (TLI): MET 002:44:16, 12:16 PM.** The Saturn fires the burn; the AGC monitors. While they coasted with the Saturn's third stage still attached, the crew could have steered the rocket by hand, through the command module computer. Comanche 055 describes it:
 
-## 7. Listen
+```
+#	DURING THE COASTING PHASE OF SIVB ATTACHED, THE
+#	ASTRONAUT MAY REQUEST SATURN TAKEOVER THROUGH
+#	EXTENDED VERB 46 (BITS 13,14 OF DAPDATR1 SET ).
+#	THE CMC REGARDS RHC COMMANDS AS BODY-AXES RATE
+#	COMMANDS AND IT TRANSMITS THESE TO SATURN AS DC
+#	VOLTAGES.  THE VALUE OF THE CONSTANT RATE COMMAND
+#	IS 0.5 DEG/SEC.  AN ABSENCE OF RHC ACTIVITY RE-
+#	SULTS IN A ZERO RATE COMMAND.
+```
 
-- **BBC World Service, *13 Minutes to the Moon*, season 1, episode 5: "The fourth astronaut"** (2019). The story of the Apollo Guidance Computer; Margaret Hamilton is among the people interviewed in the series. <https://www.bbc.com/audio/play/w3csz4dn>
+<small>[P11.agc:795-803](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P11.agc#L795-L803) (Comanche 055; a transcriber's page mark is left out)</small>
+
+The pilot's hand controller becomes a steering stick for the rocket, asked for with an extended verb. That is what the code allowed; we found no record that the Apollo 11 crew used it.
+
+**3. Coasting out: days 1 to 3.** The command module computer takes star sightings (P23), realigns its platform (P52) and steers small course corrections (P40). The lunar module stays off. Standing by all along is P37, the command module's way home from anywhere on the trip:
+
+```
+# PROGRAM DESCRIPTION - P37, RETURN TO EARTH
+#
+# DESCRIPTION
+#	A RETURN TO EARTH TRAJECTORY IS COMPUTED PROVIDED THE CSM IS OUTSIDE THE LUNAR SPHERE OF INFLUENCE AT THE
+#	TIME OF IGNITION.  INITIALLY A CONIC TRAJECTORY IS DETERMINED AND RESULTING IGNITION AND REENTRY PARAMETERS ARE
+```
+
+<small>[P37,P70.agc:50-54](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P37,P70.agc#L50-L54) (Comanche 055)</small>
+
+Its answer was handed to the big engine's program, P40, or the thrusters' program, P41. Houston called P37 "a Return-to-Earth program in the computer for use in an abort situation", kept sending it fresh numbers, and on day 2 Collins briefly called it up ([Apollo Flight Journal, day 1](https://apollojournals.org/afj/ap11fj/04nav-housekeep.html); [day 2](https://apollojournals.org/afj/ap11fj/06day2-tv.html)). No abort was needed.
+
+**4. Into lunar orbit (LOI): MET 075:49:50, Saturday 19 July, 1:21 PM.** The command module computer runs P40 for the service engine burn behind the Moon, out of radio contact with Earth.
+
+**5. Undocking: MET 100:12:00, Sunday 20 July, 1:44 PM.** The command module tracks (P20, P22). The lunar module wakes up: P52 aligns its platform, then P40 runs the burn that starts the descent.
+
+**6. Powered descent: MET 102:33:05, 4:05 PM.** The lunar module runs P63 (braking), P64 (approach) and P66 (rate of descent), with program alarms 1202 and 1201 on the way down. The story of those alarms is [Program Alarm](04-program-alarm.md); what they mean is [Math Against the Clock](03-math-in-slices.md). Below about 25,000 feet, the landing radar starts measuring the real height above the surface:
+
+```
+# LRHTASK IS A WAITLIST TASK SET BY READACCS DURING THE DESCENT BRAKING
+# PHASE WHEN THE ALT TO THE LUNAR SURFACE IS LESS THAN 25,000 FT.  THIS
+# TASK CLEARS THE ALTITUDE MEASUREMENT MADE DISCRETE AND INITIATES THE
+# LANDING RADAR MEASUREMENT JOB (LRHJOB) TO TAKE A ALTITUDE MEASUREMENT
+# 50 MS PRIOR TO THE NEXT READACCS TASK.
+```
+
+<small>[SERVICER.agc:663-667](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L663-L667) (Luminary 099)</small>
+
+**7. Landing: MET 102:45:40, 4:17 PM.** Collins, alone in orbit, is on radio relay; his computer's searches for *Eagle* through the sextant (P22) begin on the next pass. In the lunar module, a whole program exists for this one event:
+
+```
+#	****************************************
+#	P68: LANDING CONFIRMATION
+#	****************************************
+```
+
+<small>[THE_LUNAR_LANDING.agc:282-284](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L282-L284) (Luminary 099)</small>
+
+P68 sets a flag that says "we are on the surface" (SURFFLAG), and clears another (what clearing LETABORT means is [The Only Way Home](05-when-to-give-up.md)):
+
+```
+		SET	CLEAR
+			SURFFLAG
+			LETABORT
+```
+
+<small>[THE_LUNAR_LANDING.agc:303-305](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L303-L305) (Luminary 099)</small>
+
+It works out where they landed and keeps it for the trip home: `SETPD VLOAD # COMPUTE RLS AND STORE IT AWAY` ([THE_LUNAR_LANDING.agc:314](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L314); RLS is the landing site's position). Then it flashes V06 N43, latitude, longitude and altitude, with the comment `ASTRONAUT: NOW LOOK WHERE YOU ENDED UP` ([THE_LUNAR_LANDING.agc:323](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L323)).
+
+From then on, other parts of the program ask that flag. The navigation routine, for one, checks it before working out how much fuel the engine has burned:
+
+```
+MASSMON		CS	FLAGWRD8	# ARE WE ON THE SURFACE?
+		MASK	SURFFBIT
+		EXTEND
+		BZF	MOONSPOT	# YES:  BYPASS MASS MESS
+```
+
+<small>[SERVICER.agc:208-211](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L208-L211) (Luminary 099)</small>
+
+Sitting on the Moon, there is no engine burning and nothing to count, so it skips what its authors called the "MASS MESS".
+
+**8. Liftoff from the Moon: MET 124:22:00, Monday 21 July, 1:54 PM,** after 21 hours 36 minutes on the surface. The lunar module runs P12, powered ascent, on its one ascent engine ([The Only Way Home](05-when-to-give-up.md)). The command module tracks it (P20), with mirror-image programs P72 to P75 ready to fly *Columbia* down to fetch *Eagle* if it could not reach orbit properly.
+
+**9. Rendezvous and docking: MET 128:03:00, 5:35 PM.** The lunar module's radar (P20) and its rendezvous burns (P32 to P35) bring it back to *Columbia*, which tracks it (P20).
+
+**10. Heading home (TEI): MET 135:23:42, Tuesday 22 July, 12:55 AM.** The command module's P40 runs the service engine burn behind the Moon. The lunar module's ascent stage is left behind in lunar orbit.
+
+**11. Coasting home: days 6 to 8.** Star sightings (P23), platform alignment (P52) and one small course correction (P40).
+
+**12. Entry and splashdown: MET 195:03:06 to 195:18:35, Thursday 24 July, 12:35 to 12:50 PM.** The command module runs entry guidance, P61 to P67. It keeps track of how far is left to the splash point:
+
+```
+#		RTGO	THETAH/360		RANGE ANGLE TO SPLASH FROM EMSALT	EMSALT IS PAD LOADED
+```
+
+<small>[P61-P67.agc:63](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L63) (Comanche 055)</small>
+
+It picks how to fly the entry from the speed, in feet per second:
+
+```
+#		2.  SELECT FINAL PHASE P67 IF V < 27000 FPS WHEN .2G OCCURS.
+#		4.  SELECT FINAL PHASE  P67  IF NO UP-CONTROL SOLUTION EXISTS WITH VL > 18000 FPS.
+```
+
+<small>[P61-P67.agc:358-362](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L358-L362) (Comanche 055; lines 358 and 362)</small>
+
+And at the end it lets go:
+
+```
+# PROGRAM-	P67
+# MOD NO.-	0	MAR. 16, 1967
+# MOD BY-	R. HIRSCHKOP
+# FUNCTION-	TO TERMINATE STEERING WHEN THE CM VELOCITY WRT EARTH = 1000 FT/SEC
+# CALLING SEQUENCE-
+# EXIT-		TO POOH
+```
+
+<small>[P61-P67.agc:458-463](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L458-L463) (Comanche 055)</small>
+
+When the spacecraft has slowed to 1,000 feet per second, the guidance stops steering and goes back to POOH, the idle program. The rest of the way down belongs to the parachutes.
+
+Two quirks hide in the program numbers. **P63 and P64 mean different things in the two spacecraft**: in the lunar module P63 is the landing's braking phase; in the command module it is entry initialisation. And the command module carried **mirror-image rendezvous programs** (P72 to P75), so that Collins could go and fetch *Eagle* if he had to.
+
+The whole flight in one table:
+
+| Phase | Mission time (MET) | Eastern time (EDT, 1969) | Command module computer | Lunar module computer |
+|---|---|---|---|---|
+| Launch | 000:00:00 | Wed 16 Jul, 9:32 AM | P11, Earth orbit insertion monitor (the Saturn V's own computer flies the rocket) | off |
+| Push toward the Moon (TLI) | 002:44:16 | Wed 16 Jul, 12:16 PM | monitoring; the Saturn's computer fires the burn | off |
+| Coasting out | days 1 to 3 | | P23 star sightings, P52 platform alignment, P40 course corrections; P37 on standby | off |
+| Braking into lunar orbit (LOI) | 075:49:50 | Sat 19 Jul, 1:21 PM | P40, service engine burn behind the Moon | off |
+| Undocking | 100:12:00 | Sun 20 Jul, 1:44 PM | P20/P22 tracking | P52 alignment, then P40 for the descent orbit burn |
+| Powered descent | 102:33:05 | Sun 20 Jul, 4:05 PM | Collins alone in orbit | P63 braking, P64 approach, P66 rate of descent; alarms 1202 and 1201 |
+| Landing | 102:45:40 | Sun 20 Jul, 4:17 PM | Collins in orbit; P22 searches for *Eagle* begin on the next pass | P68 landing confirmation, P57 alignment on the surface |
+| Liftoff from the Moon | 124:22:00 | Mon 21 Jul, 1:54 PM | P20 tracking; mirror programs P72 to P75 ready for a rescue | P12, powered ascent |
+| Rendezvous and docking | 128:03:00 | Mon 21 Jul, 5:35 PM | P20 tracking | P20 radar, P32 to P35 rendezvous burns |
+| Heading home (TEI) | 135:23:42 | Tue 22 Jul, 12:55 AM | P40, service engine burn behind the Moon | left behind in lunar orbit |
+| Coasting home | days 6 to 8 | | P23, P52, one small P40 correction | |
+| Entry and splashdown | 195:03:06 to 195:18:35 | Thu 24 Jul, 12:35 to 12:50 PM | P61 to P67, entry guidance | |
+
+Mission times are from the [Mission Report](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=18), Table 3-I, counted from range zero, 13:32:00 GMT on 16 July 1969. Eastern times are that clock minus four hours.
+
+After eight days, the fourth astronaut's last act was to let go.
+
+All of that (the navigation, the landing, the rendezvous, the trip home) had to fit in 72 KB. One trick made it fit: a third of the code was written for a computer that didn't exist. That is the next post, [A Computer Inside the Computer](09-computer-inside.md).
+
+## Listen
+
+This post takes its title from a BBC radio episode:
+
+- **BBC World Service, *13 Minutes to the Moon*, season 1, episode 5: "The fourth astronaut"** (first broadcast 12 June 2019). The story of the Apollo Guidance Computer; Margaret Hamilton is among the people interviewed. <https://www.bbc.com/audio/play/w3csz4dn>
 - **Science Friday, "The Women Who Brought Us Apollo 11"** (22 July 2016, about 12 minutes). Ira Flatow talks with Nathalia Holt, author of *Rise of the Rocket Girls*, about the women behind Apollo, including Hamilton and the 1201/1202 alarms. <https://www.sciencefriday.com/segments/the-women-who-brought-us-apollo-11/>
 
-<!-- EDITOR: link check 2026-12-02 (see "Before publishing"):
-- BBC: episode 5 title confirmed via podcast listings; bbc.com blocks automated fetches, so the w3csz4dn link is unchecked. No listing confirms Jack Garman in the episode; dropped from the description until heard.
-- Science Friday: Hamilton is NOT interviewed (guest is Nathalia Holt), and the page does not tell the daughter/P01 simulator story. Descriptions rewritten to match. For the Lauren/P01 story, cite Hamilton's own account (see 05-when-to-give-up.md sources).
-- Radiolab "Mixtapes to the Moon" (24 May 2024) is about cassette tapes and the cassette documentary, not Apollo audio, and does not mention "400,000 people". Left out. If the owner meant another episode, find it. -->
-
-## Glossary
-
-- **AGC**: Apollo Guidance Computer. Two flew on Apollo 11; the one in the command module is often called the CMC, the one in the lunar module the LGC.
-- **DSKY**: display and keyboard, the crew's window into the AGC.
-- **Pinball**: the program that ran the DSKY: keys, verbs, nouns, displays.
-- **Verb / noun**: two-digit codes for an action and the data it acts on.
-- **P-number**: a program (major mode), such as P63 for the landing's braking phase. V37 changes it.
-- **Rope memory**: woven, read-only program memory. **Core memory**: rewritable working memory.
-- **MET**: mission elapsed time, counted from launch.
-- **IMU**: inertial measurement unit, the gyro-stabilised platform that knew which way was which.
-- **AGS**: Abort Guidance System, the lunar module's separate backup computer.
-- **TLI, LOI, TEI**: trans-lunar injection (leave Earth orbit), lunar orbit insertion, trans-Earth injection (leave the Moon).
+<!-- METHODS PAGE: glossary moved out of the post, per the outline. Text kept here until that page exists:
+- AGC: Apollo Guidance Computer. Two flew on Apollo 11; the one in the command module is often called the CMC, the one in the lunar module the LGC.
+- DSKY: display and keyboard, the crew's window into the AGC.
+- Pinball: the program that ran the DSKY: keys, verbs, nouns, displays.
+- Verb / noun: two-digit codes for an action and the data it acts on.
+- P-number: a program (major mode), such as P63 for the landing's braking phase. V37 changes it.
+- Rope memory: woven, read-only program memory. Core memory: rewritable working memory.
+- MET: mission elapsed time, counted from launch.
+- IMU: inertial measurement unit, the gyro-stabilised platform that knew which way was which.
+- AGS: Abort Guidance System, the lunar module's separate backup computer.
+- TLI, LOI, TEI: trans-lunar injection (leave Earth orbit), lunar orbit insertion, trans-Earth injection (leave the Moon).
+Also for that page: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-to-Eastern rule. -->
 
 ## Before publishing
 
-- [x] Hardware figures checked: MIT R-700 Vol. III, Table 2-I (p. 27): 15 bits + parity, 36,864 fixed / 2,048 erasable words, 11.7 µs cycle, 70 lb, 55 W; 19 keys in Tomayko p. 53. Note: Tomayko p. 34 gives 70 W, R-700 gives 55 W; we use R-700 and cite it.
-- [x] Raytheon built it (Tomayko p. 39); women weavers (Blair-Smith's first-hand annotations); textile and Waltham Watch origin is secondary (Shirriff, citing Fishman and the 1965 film *Computers for Apollo*); "months before a scheduled mission" (Tomayko p. 38). Text reworded to match. Mindell not checked (not online).
-- [x] Hamilton: title from her IEEE Software 2018 bio and MIT News (no source dates the Division title to 1969, so the text says "later"); her "began to use the term" (MIT News) vs "would become known years later" (IEEE Software 2018) both quoted; earlier use: Oettinger, CACM Aug 1966; NATO 1968 conference.
-- [x] Hamilton's death linked: MIT News, 7 October 2026.
-- [x] Mission times in the phase table: every MET (and the Eastern times) checked against the Mission Report's Table 3-I, "Sequence of events", pp. 3-4 to 3-5; all match, undocking 100:12:00 included. Cite: [Mission Report](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=18).
-- [x] Where things sat: CM computer in the lower equipment bay and two CM DSKYs (Tomayko pp. 34, 53); LVDC in the Instrument Unit and AGS by TRW (Virtual AGC LVDC and yaAGS pages). "LM computer behind the crew" found in no primary source, so removed from the diagram.
-- [ ] LM "navigation every two seconds, autopilot ten times a second": already cited in draft 03; link there.
+- [x] Hardware figures checked: MIT R-700 Vol. III, Table 2-I (p. 27): 15 bits + parity, 36,864 fixed / 2,048 erasable words, 11.7 µs cycle, 23.4 µs addition, 70 lb, 55 W; 19 keys in Tomayko p. 53 (also R-700 p. 111). Tomayko p. 34 gives 70 W; we use R-700 and say so in a footnote.
+- [x] Raytheon built it (Tomayko p. 39); women weavers (Blair-Smith's first-hand annotations; he met "3 or 4", so "mostly by women" rests on Shirriff); textile and Waltham Watch origin is secondary (Shirriff); "months before a scheduled mission" (Tomayko p. 38). Mindell not checked (not online).
+- [x] Hamilton: "began to use the term" (MIT News, 2026); Division title from her IEEE Software 2018 bio. The "in use by 1966 / NATO 1968" nuance moved to the methods page (comment above).
+- [x] Hamilton's death: MIT News, 7 October 2026, and AP (via KSAT, 8 October 2026), both confirmed in the fact check of 3 December 2026.
+- [x] Mission times: every MET and Eastern time checked against the Mission Report, Table 3-I, pp. 3-4 to 3-5; liftoff "after staying on the surface for 21 hours 36.35 minutes" (MR §7.4.7, p. 7-4).
+- [x] Landing row: Collins was on relay at touchdown (ALSJ 102:58:12); the first P22 update came at 103:06:11. Table, walk and animation say so.
+- [x] Where things sat: CM computer in the lower equipment bay and two CM DSKYs (Tomayko pp. 34, 53); AGS by TRW (Tomayko ch. 2); LVDC in the Instrument Unit (Virtual AGC LVDC page).
+- [x] Pinball size re-counted on Virtual AGC b2608ca, definition A (not blank, not only a comment): 2,460 code lines (second of 89 files; P20-P25 is first with 3,377), noun table 589; together 3,049 of 40,039, about 1 in 13. The outline's 3,798 / 906 were raw line counts on the mirror.
+- [x] Emoji picture measured: Noto Emoji 3D rocket, 512 px PNG, 210,440 bytes at googlefonts/noto-emoji commit 99701e0 (size also given by the GitHub API); 2.85 times 73,728. 2D version 36,067 bytes; font bitmap 3,273 bytes (fonts-noto-color-emoji 2.047).
+- [x] Mission video: `img/06-mission.mp4`, 455,624 bytes, 960 by 560, 58 s (H.264), made by `tools/mission_gif.py`; 6.2 times 73,728. The GIF (about 2.1 MB) is still generated but no longer used on the page.
+- [x] P37 on Apollo 11: standing abort program, data uplinked, called up once on day 2, no abort burn (AFJ). TEI was P40.
+- [x] Saturn takeover: in the code (Comanche 055 P11.agc:795-803); no use found in the Mission Report or AFJ, so the text says "could".
+- [x] Radiolab item dropped (wrong episode).
+- [ ] OWNER: the emoji opening (see the OWNER note under it): keep the named 3D picture, show it on the page (Apache-2.0 attribution needed), or choose another image.
 - [ ] Phone comparisons (12 MP JPEG about 3 MB; 8 GB phone RAM): state as typical figures or pick a named phone.
-- [x] BBC w3csz4dn confirmed: *13 Minutes to the Moon* episode 5, "The fourth astronaut", first broadcast 12 June 2019; Garman is not in the episode's credits (archive audio at series level only), so he stays out of the description.
-- [ ] Decide what replaces the Radiolab item, if anything.
 - [ ] The verb/noun picker: spot-check ten verdicts against the Virtual AGC simulator (yaAGC + DSKY).
-- [ ] The GIF: owner check for cheesiness level; the MP4 is a lighter alternative (about 0.4 MB vs 2 MB).
+- [ ] The animation: owner check for cheesiness level. NEW idea from the outline, not built: a clickable phase strip that shows each phase's line of code.
+- [ ] Retarget links to other posts when the series is published (see the note at the top).
 
 ## Sources
 
 - MIT Charles Stark Draper Laboratory, [R-700, *MIT's Role in Project Apollo*, Vol. III: Computer Subsystem](https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf) (August 1972), Table 2-I "Computer Characteristics", p. 27.
 - James Tomayko, [*Computers in Spaceflight: The NASA Experience*](https://ntrs.nasa.gov/citations/19880069935), NASA CR-182505 (1988), chapter 2. (It gives the cycle time as "11.7 milliseconds": a typo for microseconds.)
 - Hugh Blair-Smith, [annotations to Eldon Hall's *Journey to the Moon*](https://www.ibiblio.org/apollo/hrst/HughBlairSmithsAnnotations.html); Ken Shirriff, ["Software woven into wire"](https://www.righto.com/2019/07/software-woven-into-wire-core-rope-and.html) (2019).
-
+- [MIT News](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007), 7 October 2026; [AP via KSAT](https://www.ksat.com/tech/2026/10/08/margaret-hamilton-who-led-a-software-team-for-nasas-apollo-program-dies-at-90/), 8 October 2026.
+- *Apollo 11 Mission Report*, MSC-00171, November 1969 ([PDF](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf)): mission times.
+- Apollo Flight Journal, Apollo 11, [day 1](https://apollojournals.org/afj/ap11fj/04nav-housekeep.html) and [day 2](https://apollojournals.org/afj/ap11fj/06day2-tv.html) (P37); Apollo Lunar Surface Journal, [post-landing](https://apollojournals.org/alsj/a11/a11.postland.html) (Collins on relay).
 - Luminary099 and Comanche055 source (Virtual AGC transcription), [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit b2608ca (file names and line links are that commit's), and the [Virtual AGC project](https://www.ibiblio.org/apollo/).
-- *Apollo 11 Mission Report*, MSC-00171, November 1969 (mission times).
-- Companion drafts: [Two Spacecraft, One Program](../article.md), [Mathematics Against the Clock](../math-against-the-clock.md), [Math in Slices](03-math-in-slices.md), [Program Alarm](04-program-alarm.md), [When to Give Up](05-when-to-give-up.md).
+- Google, [Noto Emoji](https://github.com/googlefonts/noto-emoji) at commit 99701e0 (the rocket picture measured in the opening).
 - Generated here: `tools/mission_gif.py` (the animation), `tools/verbnoun_data.py` (the verb and noun tables for the picker).
