@@ -26,7 +26,7 @@ METHODS PAGE (moved out of the body 2026-12-04): the ten give-up places with the
   The 22 CCSHOLE traps: 10 Executive, 5 display program, 3 interpreter, 2 jet logic, 1 timer interrupt, 1 IMU test.
   The 100-point "your team's time" exercise from the old draft (shares 93 / 3.6 / 0.7 / 1.0 / 0.2 / 0.8 / 0.3 / 0.9%).
 EDITOR: links to other posts point at the current drafts: post 1 = 06-the-fourth-astronaut.md, post 4 =
-../math-against-the-clock.md, post 5 = 03-math-in-slices.md, post 6 = 04-program-alarm.md, post 8 =
+15-every-bit-had-a-price.md, post 5 = 16-math-against-the-clock.md, post 6 = 04-program-alarm.md, post 8 =
 13-the-only-way-home.md. Retarget them when the series is published.
 Conventions: AGC quotes copied exactly from Virtual AGC b2608ca and linked to their lines; anything not from the code
 names its source; "EDITOR" notes are for us and come out before publishing.

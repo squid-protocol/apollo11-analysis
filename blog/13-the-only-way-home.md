@@ -15,7 +15,7 @@ Tone (owner): somber. No jokes, no personality eggs; the "BURN, BABY, BURN" name
 Conventions: AGC quotes copied exactly from Virtual AGC b2608ca and linked to their lines; "##" transcriber lines
 never quoted; mission times from the Mission Report (MR), Table 3-I, in US Eastern (EDT = GMT-4; range zero
 13:32:00 GMT, 16 July 1969); "EDITOR" notes come out before publishing.
-EDITOR: links to other posts point at the current drafts: post 2 = 09-computer-inside.md, post 5 = 03-math-in-slices.md,
+EDITOR: links to other posts point at the current drafts: post 2 = 09-computer-inside.md, post 5 = 16-math-against-the-clock.md,
 post 6 = 04-program-alarm.md, post 7 = 12-carry-on.md, post 9 = 14-never-would-happen.md, post 1 =
 06-the-fourth-astronaut.md. Retarget when the series is published.
 METHODS PAGE (moved out of the body 2026-12-04):
