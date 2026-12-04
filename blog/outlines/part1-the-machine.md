@@ -34,7 +34,7 @@ Alternative hook if the GIF moves to the top: open on the GIF itself as a silent
 - ¶1 The claim. Two copies of the same small computer, one per spacecraft; each with about 72 KB of program memory and 4 KB of working memory; everything the spacecraft knew about position, pointing and engine timing went through those few kilobytes. (Draft 06 ¶1.)
 - ¶2 The squares figure: one square = 1 KB; 4 orange (erasable, 2,048 words), 72 blue (fixed rope, 36,864 words = 36 banks of 1,024). Bank count from the code: fixed banks 00 to 43 octal in Luminary 099. Hardware figures: MIT R-700 Vol. III, Table 2-I, p. 27. **Figure: existing kilobyte-squares SVG (draft §6).**
 - ¶3 The log-scale bar chart and the plain list: GIF ~30x the program memory; one phone photo ~40x; phone working memory (8 GB) ~2 million x the 4 KB; one emoji = 4 bytes, room for ~18,000. **Figure: existing log-scale SVG.** Keep the honest caveat line "Its programs were small, not *that* small."
-- ¶4 One sentence on how it fit, as a signpost to the rest of Part 1: no operating system, no files, no text; a compact made-up language for the vector maths (→ post 2); working memory shared in turns (→ post 3); numbers as fixed-point fractions with every step timed (→ post 4).
+- ¶4 One sentence on how it fit, as a signpost to the rest of Part 1: no operating system, no files, no text; a compact made-up language for the vector maths (→ post 2); working memory shared in turns (→ post 3); numbers as fixed-point fractions with hand-placed scales (→ post 4), and every step timed (→ post 5).
 - ¶5 At-a-glance table (keep from draft): two AGCs, Comanche 055 / Luminary 099, 72 KB / 4 KB, 16-bit word (15 data + parity), 11.7 µs memory cycle (~40,000 additions a second), ~32 kg (70 lb), ~55 W (R-700; Tomayko p. 34 says 70 W: footnote), DSKY with 19 keys (Tomayko p. 53).
 
 **B. Who built it** (short; keep Hamilton, cut the debate)
@@ -143,7 +143,7 @@ The last line of the flight software's job: P67 "TO TERMINATE STEERING WHEN THE 
 ### Owns / links out
 
 - **Owns:** memory sizes (72 KB / 4 KB; 36,864 / 2,048 words), hardware table, phone/GIF/emoji comparisons; where the four computers sat; core rope and its weavers; DSKY, Pinball, verb/noun grammar, OPR ERR, picker; the mission GIF and phase table with METs/EDT; the nine moved eggs; the Shakespeare quote; the assembly date of the Luminary listing.
-- **Links:** post 2 (interpreter), post 3 (sharing the 4 KB), post 4 (fixed-point, timed maths), post 5 (beat, scheduler, restarts, what 1201/1202 mean), post 6 (landing, N68, radar), post 8 (ascent, LETABORT, P72-P75 rescue), post 10 (how alike the two programs are), post 12 (the rest of the eggs).
+- **Links:** post 2 (interpreter), post 3 (sharing the 4 KB), post 4 (fixed point), post 5 (timed maths, beat, scheduler, restarts, what 1201/1202 mean), post 6 (landing, N68, radar), post 8 (ascent, LETABORT, P72-P75 rescue), post 10 (how alike the two programs are), post 12 (the rest of the eggs).
 
 ### Moves out
 
@@ -182,7 +182,7 @@ The last line of the flight software's job: P67 "TO TERMINATE STEERING WHEN THE 
 
 **A. Two languages in one routine** (hook)
 
-- ¶1 The DELTIME excerpt and a plain reading, line by line: EXIT (leave the imaginary machine), TC POLY (real machine code, fast polynomial), TC INTPRET (back in), STODL (store the result), EXIT again. It is called on every pass of the Kepler loop (just say "the orbit-prediction loop"; the Kepler timing is post 4's, link).
+- ¶1 The DELTIME excerpt and a plain reading, line by line: EXIT (leave the imaginary machine), TC POLY (real machine code, fast polynomial), TC INTPRET (back in), STODL (store the result), EXIT again. It is called on every pass of the Kepler loop (just say "the orbit-prediction loop"; the Kepler timing is post 5's, link).
 - ¶2 The scale of it: about a third of the code is for a machine that never physically existed; programmers stepped in and out by which suited the job.
 - ¶3 At-a-glance table (keep, from `interpreter/summary.json` via `tools/interpreter_census.py`): rope used 36,539 / 36,504 of 36,864 (99.1% / 99.0%); native 20,732 / 18,027 words; interpretive **11,275 / 13,622** words; data 4,066 / 4,307; interpretive share of code **35% (LM) / 43% (CM)**; operations written 8,263 / 9,863; interpreter itself 2,076 words (5.6%) / 2,074. **Figure: `img/09-languages.svg`** (exists). Move the "decoded and checked 9,171 of 9,171" row and the "~140 unclassified words" note to the methods page.
 
@@ -213,8 +213,8 @@ The last line of the flight software's job: P67 "TO TERMINATE STEERING WHEN THE 
 **E. What it cost: time** (draft §4)
 
 - ¶14 Every operation pays the dispatcher before any maths, then runs as a chain of native calls. Virtual AGC manual: "required far more execution time than implementing the same functionality directly in AGC assembly language."
-- ¶15 MIT's numbers: "A double-precision add order in basic machine language takes about 35 microseconds to be executed, while the analogous interpretive language order has been estimated to take about 660 microseconds" (R-700 Vol. III p. 156): nearly 20x. Muntz's guide: `VXV` 4.90 ms (R-489 p. 54; 1965 design figures). This is post 2's own timing evidence. The Kepler ".083 SECONDS FOR EACH ITERATION" quote is **post 4's**: replace the draft's quotation with one linking sentence ("post 4 shows the programmers pricing whole routines this way, down to .083 seconds per pass").
-- ¶16 So they chose per job. `TC	INTPRET		# TO INTERPRETIVE AS TIME IS NOT CRITICAL` (`THE_LUNAR_LANDING.agc:302`), just after touchdown. And DELTIME steps out of the interpreter for its two polynomials, the hottest arithmetic. (One home for "TIME IS NOT CRITICAL" in the argument: here. Post 4 links; post 12 keeps the egg.)
+- ¶15 MIT's numbers: "A double-precision add order in basic machine language takes about 35 microseconds to be executed, while the analogous interpretive language order has been estimated to take about 660 microseconds" (R-700 Vol. III p. 156): nearly 20x. Muntz's guide: `VXV` 4.90 ms (R-489 p. 54; 1965 design figures). This is post 2's own timing evidence. The Kepler ".083 SECONDS FOR EACH ITERATION" quote is **post 5's** (recut 2026-12-03): replace the draft's quotation with one linking sentence ("post 5 shows the programmers pricing whole routines this way, down to .083 seconds per pass").
+- ¶16 So they chose per job. `TC	INTPRET		# TO INTERPRETIVE AS TIME IS NOT CRITICAL` (`THE_LUNAR_LANDING.agc:302`), just after touchdown. And DELTIME steps out of the interpreter for its two polynomials, the hottest arithmetic. (One home for "TIME IS NOT CRITICAL" in the argument: here. Post 5 links; post 12 keeps the egg.)
 - ¶17 NEW, the strongest example of the choice: the same routine written both ways. `TRNSPSPD` (transpose a matrix on the push-down list) is interpretive in the CM (`Comanche055/ANGLFIND.agc:298`: `TRNSPSPD	DLOAD	PDDL		# ENTER WITH MATRIX IN PD LIST`) and was rewritten in native code in the LM (`Luminary099/ATTITUDE_MANEUVER_ROUTINE.agc:682`: `TRNSPSPD	EXIT			# ENTER WITH MATRIX AT 0 IN PD LIST`, then a run of `INDEX FIXLOC` / `DXCH`). Source: `twins_v1_literals_offsets/FINDING.md` line 54. OPEN: why (LM attitude maneuvers more time-critical?); say only what the code shows unless a source explains it.
 
 **F. What it saved: memory (a bracketed estimate)** (draft §5)
@@ -253,17 +253,19 @@ Key sentence: "The interpreter wasn't an elegance. It was how the software fitte
 ### Owns / links out
 
 - **Owns:** interpretive share (35% / 43%), words per kind, interpreter size; word format and decode; DANZIG, VXV cost; R-700 35 µs vs 660 µs; R-489 4.90 ms and its trade-off sentence; "TIME IS NOT CRITICAL" as the per-job choice; DELTIME hook; memory-saving bracket; where each language lives; TRNSPSPD (NEW).
-- **Links:** post 1 (72 KB, rope), post 3 (erasable banks), post 4 (Kepler .083 s timing and fixed-point), post 5 (the two-second beat; how interpretive jobs yield and why they need VAC areas), post 10 (interpreter identical in both craft).
+- **Links:** post 1 (72 KB, rope), post 3 (erasable banks), post 4 (fixed point; POLY), post 5 (Kepler .083 s timing; the two-second beat; how interpretive jobs yield and why they need VAC areas), post 10 (interpreter identical in both craft).
 
 ### Moves out
 
-- Kepler ".061 / .065 / .083 SECONDS" quote (draft §4) → post 4; replace with a link.
+- Kepler ".061 / .065 / .083 SECONDS" quote (draft §4) → post 5; replace with a link.
 - "post 03 showed how tightly the computer's two-second cycle was packed" → link to post 5 (renumbered).
 - §8 "Can we trust the numbers?" (listing match 99.1%, 9,171/9,171 decode, classifier rules incl. the `TC`-named variable, ~140 unclassified words) → methods page.
 - Glossary, Before publishing → methods page.
 - "Decoded and checked" row of the at-a-glance table → methods page.
 
 ### Ideas and gaps
+
+- CHECKED 2026-12-03 (independent blind recount, checked against the yaYUL assembler): interpretive share is 35.1% (LM) / 43.0% (CM) of instruction words, matching ¶3. Of all assembled words it is 30.9% / 37.5%, and of all definition-A code lines 28.2% / 34.4%. So "about a third" holds for words; if the post ever says "a third of the code lines", the LM figure is closer to 28%. Say "of the instructions".
 
 - OPEN: calibrate the 2-3 native words per operation with three hand-written native versions (scalar, vector, matrix formula) (draft checklist). NEW shortcut: TRNSPSPD exists in both forms in the flown code; count its words in both listings as a first real data point.
 - OPEN: reader test: can someone who hasn't read posts 1 (and 3) follow §B-§D?
@@ -373,7 +375,7 @@ Three jobs, no conflict, because you don't rendezvous while you land and you don
 
 ### Closer
 
-¶30's question, then a bridge to post 4: "Memory was one budget. Time was the other: every step of the navigation maths had a price in seconds, and the programmers wrote the price next to the code."
+¶30's question, then a bridge to post 4: "Memory was one budget. Precision was another: every number got 15 or 28 bits, and the programmers decided by hand where its decimal point sat." (Recut 2026-12-03: time is now post 5's, after post 4.)
 
 ### Owns / links out
 
@@ -391,6 +393,9 @@ Three jobs, no conflict, because you don't rendezvous while you land and you don
 
 ### Ideas and gaps
 
+- NEW 2026-12-03 (recount): in Luminary 099, 260 of 917 erasable words (28%) carry two or more names that code actually uses; 254 of them have users in different routines, 204 in different files. The busiest is address 2200 (E4) with 8 names: AGSBUFF, ALPHASB, HPERMIN, PITCHANG, RANGE, RR-AZ, RSTACK, WWPOS. It is a different measure from ¶12's 36% (names, base address only, vs tenants over whole ERASE blocks), so use it as a vivid example, not a second headline number.
+- NEW 2026-12-03 (fact check): LNY-81 was raised against Luminary 99 itself: Apollo 11 flew with a known erasable conflict and a crew workaround. Stronger than ¶18's LNY-44 (caught before flight). Add it to ¶18 as the payoff: "planned on paper" was still being checked by people when the rope was already woven. Source in the fact-check file; also note LNY-44 was filed by NASA staff, so do not call it "MIT's own".
+
 - OPEN: §F claim that E5,1610's five tenants are never active together: confirm against a program-phase table (draft checklist). Needed for the NEW timeline figure too.
 - OPEN: reader test without posts 1-2.
 - OPEN: unread leads: LNY-20 "V85 Erasable Conflict", L-1D-08 (draft checklist). LNY-74 is cited in the checklist but not in the text: decide whether to add it.
@@ -399,115 +404,88 @@ Three jobs, no conflict, because you don't rendezvous while you land and you don
 
 ---
 
-## Post 4. Every Calculation Had a Price
+## Post 4. Every Bit Had a Price
 
-(Source: `math-against-the-clock.md`, repo root, draft 2026-12-02.)
+(Source: `math-against-the-clock.md`, repo root, draft 2026-12-02: its fixed-point, approximation and precision sections. **Recut 2026-12-03:** the draft's timing half (the conic price list, the Kepler search and its twenty-try cap, "Why they timed it") moved to post 5, "Math Against the Clock", which now owns everything about seconds. This post owns everything about bits. The recut is a proposal for the owner; the previous post 4 outline is in git at a8d0942.)
 
-**Title / subtitle.** New title per series plan: "Every Calculation Had a Price". Subtitle (NEW): "No floating point, a fraction of a second per step, twenty tries at most: how Apollo 11 budgeted its mathematics like fuel." (Old title "Mathematics Against the Clock" could become a section head.)
+**Title / subtitle.** SUGGESTED title: "Every Bit Had a Price" (keeps the series' "price" idea; the old "Every Calculation Had a Price" now fits post 5 better). Alternatives: "No Floating Point"; "Where the Decimal Point Goes". SUGGESTED subtitle: "No floating point and 28 bits for a number: how Apollo 11's programmers placed every decimal point by hand and spent precision like fuel."
 
-**Message.** With no floating point and every step priced in seconds, Apollo's orbital maths was budgeted like fuel.
+**Message.** With no floating point, the programmers decided by hand where every number's binary point sat, used short recipes instead of exact functions, and spent precision only where it was needed.
 
-**Reader takeaway.** "The programmers wrote the cost of each calculation into the code, in seconds; they chose where each number's decimal point sat by hand; they used short approximations and capped the number of tries; and they saved bits by computing only the small difference from a simple orbit. Precision was something you spent."
+**Reader takeaway.** "Every number in the AGC was a fraction with an invisible exponent that the programmer chose and wrote in a comment. They picked scales so every feasible trajectory fit, used the shortest formula that was good enough, and saved bits by computing only the small difference from a simple orbit. Precision was something you spent."
 
-**Opening (hook).** The draft's own recommended lead, the Lambert comment pair: a mathematician's guarantee beside a stopwatch.
-- `# LY .105 SECONDS FOR INITIALIZATION, .069 SECONDS FOR FINAL COMPUTATIONS, PLUS .205 SECONDS FOR EACH ITERATION.` (`Luminary099/CONIC_SUBROUTINES.agc:193`; the line before ends "THE AGC COMPUTATION TIME IS APPROXIMATE-")
-- `TWENTY ITERATIONS ARE SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS.` (line 226)
-Arithmetic: .105 + 20 x .205 + .069 = 4.274 s, "about 4.3 seconds" of a computer that also had to fly the spacecraft. Key sentence: "Twenty iterations is four seconds."
+**Opening (hook).** The scale comment, repeated 194 times: `STCALL	R1S		# STORE R SCALED AT 2(+24) M.` (`SERVICER.agc:1065`). One line of plain English: the computer stored a fraction; the comment is the only place that says it means metres times 2^24. Then the twist: if a number outgrew its scale, the code's own warning was "THE RESULTING SOLUTION WILL BE MEANINGLESS." (`CONIC_SUBROUTINES.agc:92`). ALTERNATIVE hook: the Earth/Moon table (¶4): the same 28 bits buy four times the precision near the Moon.
 
 ### Paragraph outline
 
-**A. The price list** (draft "The question", expanded: NEW)
+**A. The machine had no decimal point** (old §A ¶5 + §B ¶6)
 
-- ¶1 The hook (Lambert), plain-English: Lambert's problem = what velocity gets me from here to there in a given time.
-- ¶2 Kepler, the routine that predicts where a spacecraft will be: `# GUESS, XKFPNEW.  THE AGC COMPUTATION TIME IS APPROXIMATELY .061 SECONDS FOR INITIALIZATION, .065 SECONDS FOR THE` / `# FINAL COMPUTATIONS, PLUS .083 SECONDS FOR EACH ITERATION.` (lines 95-96; "XKFPNEW" [sic]: Virtual AGC reads XKFPNEW too, and so does Comanche's copy of the same comment (`Comanche055/CONIC_SUBROUTINES.agc:100`); the variable itself is XKEPNEW (line 113). Both programs in both transcriptions, so the slip is probably in the 1969 listing: mark [sic]). **Post 4 is the one home for this quote** (post 2 links here).
-- ¶3 NEW: the whole conic price list. Every subroutine in the section is priced (`CONIC_SUBROUTINES.agc`, LM): Kepler (.061 + .083/iteration + .065; 95-96), Lambert (.105 + .205/iteration + .069; 192-193), Time-theta ".292 SECONDS" (311), Time-radius ".363 SECONDS" (420), Apsides ".103 SECONDS" (537). Section headers: `PROGRAM DESCRIPTION - TIME-THETA SUBROUTINE` (293), `TIME-RADIUS` (395), `APSIDES` (519). **Figure NEW: a "menu" or receipt graphic** listing each routine and its price, with a bar against the two-second beat.
-- ¶4 Why a price list at all, in one sentence: long maths never ran alone; it shared the computer with a two-second navigation beat and urgent work, so designers had to know whether an answer would be ready in time (full mechanism → post 5; see bridge §F).
-- ¶5 The machine in one line, linking post 1 for sizes: 15-bit words, ones'-complement, **no floating point**, ~40,000 additions a second. (Drop the draft's three-bullet machine spec: post 1 owns it.)
+- ¶1 The machine in one line, linking post 1 for sizes: 15-bit words, ones'-complement, **no floating point**, ~40,000 additions a second. (Post 1 owns the machine spec.)
+- ¶2 The programmer fixes each quantity's binary point in advance; the stored value is a fraction between -1 and +1; the comment records the scale (the hook line). Formula: real value = stored fraction x 2^k. Count of "SCALED AT" in Luminary 099: **194** occurrences of the phrase, on 191 lines, over all its program files (every `.agc` except HeaderTemplate, MAIN, CONTRACT_AND_APPROVALS; none in `##` notes); Comanche 055: 68. Recounted on Virtual AGC 2026-12-03; the mirror gives the same. (The draft's 239 had no traceable method and is corrected to 194 in math-against-the-clock.md.)
 
-**B. No floating point: every number carries an invisible exponent** (draft §"Fixed point")
+**B. One scale for the Earth, another for the Moon** (old §B ¶7-9)
 
-- ¶6 The programmer fixes each quantity's binary point in advance; the stored value is a fraction between -1 and +1; the comment records the scale: `STCALL	R1S		# STORE R SCALED AT 2(+24) M.` (`SERVICER.agc:1065`). Formula: real value = stored fraction x 2^k. Count of "SCALED AT" in Luminary 099: **194** occurrences of the phrase, on 191 lines, over all its program files (every `.agc` except HeaderTemplate, MAIN, CONTRACT_AND_APPROVALS; none in `##` notes); Comanche 055: 68. Recounted on Virtual AGC 2026-12-03; the mirror gives the same. The draft's 239 had no traceable method and is corrected to 194 in math-against-the-clock.md.
-- ¶7 Double precision: two words, 28 bits. The scale changes with the body orbited (`INTEGRATION_INITIALIZATION.agc:120-127`, the EARTH/MOON exponent columns: position 2^29 / 2^27 m, velocity 2^7 / 2^5 m/cs, time 2^28 cs). Keep the draft table: position range ~537,000 km at Earth vs ~134,000 km at Moon, smallest step 2 m vs 0.5 m; velocity 12,800 vs 3,200 m/s; time ~31 days, 1 cs. Point: Earth scale just reaches the Moon (384,000 km); near the Moon the same bits buy four times the precision.
-- ¶8 One code, any body: the section header says "ONLY ONE SET OF CODING IS USED, WHETHER THE / EARTH, MOON, OR ANY OTHER CELESTIAL BODY IS SPECIFIED AS THE CENTRAL BODY OF THE PROBLEM, PROVIDED ONE OBSERVES / THE INHERENT SCALE CHANGE REQUIRED IN POSITION, VELOCITY, MU, AND TIME" (`CONIC_SUBROUTINES.agc:48-50`, NEW quote, stronger than the draft's line 80 "ACCEPTING THE INHERENT SCALE FACTOR CHANGES IN POSITION AND VELOCITY"; use one).
-- ¶9 The cost of a wrong scale: "ANY OF THESE LIMITS ARE EXCEEDED, THE RESULTING SOLUTION WILL BE MEANINGLESS." (`CONIC_SUBROUTINES.agc:92`); and the section's restriction "THE ONLY LIMITATION ... IS THE SCALING / LIMIT OF EACH PARAMETER ... THESE SCALING LIMITS WERE CHOSEN SO THAT ALL FEASIBLE TRAJEC- / TORIES COULD BE HANDLED." (`CONIC_SUBROUTINES.agc:59-61`, NEW). The overflow guard: `# MOD. NO. - 4 (JAN 1969) BY ROBERTSON:  CLEAR OVFIND AT KEPLER ENTRY` (`CONIC_SUBROUTINES.agc:73`): a fix made six months before the flight. Triple precision exists where 28 bits weren't enough (`INTERPRETER.agc:310`, `# 01 - TRIPLE PRECISION ADD TO MPAC.`).
-- ¶10 **Interactive "Pick your scale"** (to build): slide the exponent k for position; watch resolution and maximum range change; flip Earth/Moon; push a value over the top and see "MEANINGLESS".
+- ¶3 Double precision: two words, 28 bits. The scale changes with the body orbited (`INTEGRATION_INITIALIZATION.agc:120-127`, the EARTH/MOON exponent columns: position 2^29 / 2^27 m, velocity 2^7 / 2^5 m/cs, time 2^28 cs).
+- ¶4 Keep the draft table: position range ~537,000 km at Earth vs ~134,000 km at Moon, smallest step 2 m vs 0.5 m; velocity 12,800 vs 3,200 m/s; time ~31 days, 1 cs. Point: Earth scale just reaches the Moon (384,000 km); near the Moon the same bits buy four times the precision.
+- ¶5 One code, any body: "ONLY ONE SET OF CODING IS USED, WHETHER THE / EARTH, MOON, OR ANY OTHER CELESTIAL BODY IS SPECIFIED AS THE CENTRAL BODY OF THE PROBLEM, PROVIDED ONE OBSERVES / THE INHERENT SCALE CHANGE REQUIRED IN POSITION, VELOCITY, MU, AND TIME" (`CONIC_SUBROUTINES.agc:48-50`; stronger than the draft's line 80 "ACCEPTING THE INHERENT SCALE FACTOR CHANGES IN POSITION AND VELOCITY"; use one).
+- ¶6 The cost of a wrong scale: "ANY OF THESE LIMITS ARE EXCEEDED, THE RESULTING SOLUTION WILL BE MEANINGLESS." (`CONIC_SUBROUTINES.agc:92`); and the section's restriction "THE ONLY LIMITATION ... IS THE SCALING / LIMIT OF EACH PARAMETER ... THESE SCALING LIMITS WERE CHOSEN SO THAT ALL FEASIBLE TRAJEC- / TORIES COULD BE HANDLED." (`CONIC_SUBROUTINES.agc:59-61`). The overflow guard: `# MOD. NO. - 4 (JAN 1969) BY ROBERTSON:  CLEAR OVFIND AT KEPLER ENTRY` (`CONIC_SUBROUTINES.agc:73`): a fix made six months before the flight. Triple precision exists where 28 bits weren't enough (`INTERPRETER.agc:310`, `# 01 - TRIPLE PRECISION ADD TO MPAC.`).
+- ¶7 **Interactive "Pick your scale"** (to build): slide the exponent k for position; watch resolution and maximum range change; flip Earth/Moon; push a value over the top and see "MEANINGLESS".
 
-**C. Good enough, then stop: short recipes** (draft §"Approximation", first half)
+**C. Good enough, then stop: short recipes** (old §C)
 
-- ¶11 No function is exact; each is a short recipe tuned for the range it will see.
-- ¶12 Single-precision sine: three-term odd polynomial x(C1 + C3x² + C5x⁴), four multiplies, two adds (`SINGLE_PRECISION_SUBROUTINES.agc`, `SPSIN` line 40, `POLLEY` line 54); cosine is sine shifted by a half: `SPCOS		AD	HALF		# ARGUMENTS SCALED AT PI` (line 39).
-- ¶13 Double-precision sine: fold into ±90°, then `SN1		EXTEND			# SET UP TO EVALUATE HASTINGS POLYNOMIAL` (`INTERPRETER.agc:2682`); Cecil Hastings, *Approximations for Digital Computers* (1955) (OPEN: verify book title/year).
-- ¶14 Square root: one of two straight lines as a first guess, then Newton refinement (`INTERPRETER.agc`, `SQRTSUB` line 2505 onward). "KEEP HONEST FOR SQRT" is not in INTERPRETER.agc: the exact words are Comanche's (`Comanche055/P61-P67.agc:1100`, the egg → post 12); Luminary's is `TIME_OF_FREE_FALL.agc:191` (`VSQ	DCOMP		# KEEP MPAC+2 HONEST FOR SQRT.`). Both are callers of SQRT. (Fixed in the math draft.)
-- ¶15 One engine for all: the interpreter's `POLY` evaluates any power series from a coefficient table (`INTERPRETER.agc:1039`; the "DOUBLE PRECISION POLYNOMIAL EVALUATOR" header is at `INTERPRETER.agc:1006`). POLY is basic machine code, called with `TC POLY`, not an interpretive opcode. (Fixed in the math draft.)
-- ¶16 **Interactive "How many terms of sine?"** (to build): add/drop terms, see error curve vs instructions spent.
+- ¶8 No function is exact; each is a short recipe tuned for the range it will see.
+- ¶9 Single-precision sine: three-term odd polynomial x(C1 + C3x² + C5x⁴), four multiplies, two adds (`SINGLE_PRECISION_SUBROUTINES.agc`, `SPSIN` line 40, `POLLEY` line 54); cosine is sine shifted by a half: `SPCOS		AD	HALF		# ARGUMENTS SCALED AT PI` (line 39).
+- ¶10 Double-precision sine: fold into ±90°, then `SN1		EXTEND			# SET UP TO EVALUATE HASTINGS POLYNOMIAL` (`INTERPRETER.agc:2682`); Cecil Hastings, *Approximations for Digital Computers* (1955) (OPEN: verify book title/year).
+- ¶11 Square root: one of two straight lines as a first guess, then Newton refinement (`INTERPRETER.agc`, `SQRTSUB` line 2505 onward). "KEEP HONEST FOR SQRT" is Comanche's (`Comanche055/P61-P67.agc:1100`, the egg → post 12); Luminary's is `TIME_OF_FREE_FALL.agc:191` (`VSQ	DCOMP		# KEEP MPAC+2 HONEST FOR SQRT.`). Both are callers of SQRT.
+- ¶12 One engine for all: `POLY` evaluates any power series from a coefficient table (`INTERPRETER.agc:1039`; the "DOUBLE PRECISION POLYNOMIAL EVALUATOR" header is at `INTERPRETER.agc:1006`). POLY is basic machine code, called with `TC POLY`, not an interpretive opcode. It is also the fast step inside DELTIME (post 2 opens on it; post 5 shows the search that calls it).
+- ¶13 **Interactive "How many terms of sine?"** (to build): add/drop terms, see error curve vs instructions spent. The cost axis can be in instructions here; post 5 turns instructions into seconds.
 
-**D. Searching with a budget: Kepler's loop** (draft §"Approximation", second half)
+**D. Spend bits only on what is small** (old §E)
 
-- ¶17 Kepler's equation has no closed form, so it is solved by search on a universal variable x (works for circles, ellipses, hyperbolas). Each pass of `KEPLOOP		DLOAD	DSQ` (line 711) turns x into a flight time with an 8th-degree series (`DELTIME`, line 876; link to post 2, which opens on DELTIME), compares with the time wanted, and pulls in one side of a bracket: `STORE	XMAX		# MOVE MAX BOUND IN` (line 744) or `STORE	XMIN		# MOVE MIN BOUND IN` (764). Stops when the time error is under EPSILONT.
-- ¶18 Budget rule 1: a good first guess is worth more than a faster algorithm; pass the last answer; a bad one is replaced "BY KEPLER TO A POOR BUT VALID GUESS." (`CONIC_SUBROUTINES.agc:118`).
-- ¶19 Budget rule 2: a hard cap. Back to the hook: "TWENTY ITERATIONS ARE SUFFICIENT ..." = ~4.3 s.
-- ¶20 **Interactive "Beat the clock"** (to build; the draft's best idea, and the post's centrepiece): solve a Kepler problem inside a two-second bar; each iteration spends 0.083 s; toggle "start from last answer" vs "poor but valid guess"; watch the bracket close. Engine: the ~40-line Python port of KEPLOOP from "What we could build", ported to JS, with an option to run in emulated 28-bit fixed point at Earth/Moon scales, and the AGC source line shown beside each step.
+- ¶14 Encke: the path is almost a perfect conic (which Kepler computes; post 5 times it); integrate only the small difference (the pull of the flattened Earth or Moon). `# CSMPREC AND LEMPREC PERFORM ORBIT INTEGRATION BY THE ENCKE METHOD TO THE TIME INDICATED IN TDEC1` / `# ACCELERATIONS DUE TO OBLATENESS ARE INCLUDED.  NO W-MATRIX INT. IS DONE.` (`INTEGRATION_INITIALIZATION.agc:478-479`).
+- ¶15 Why it matters in fixed point: a small number can sit at a small scale, so the same 28 bits resolve it far more finely. (This is §B's Earth/Moon point again, applied inside one calculation.)
+- ¶16 Rectification, when the difference grows: `RECTEST` (`ORBITAL_INTEGRATION.agc:531-542`, comments split across lines; quote as it stands): "1) EITHER TDELTAV OR TNUV EQUALS OR … EXCEEDS 3/4 IN MAGNITUDE" ... "OR" ... "2) ABVAL(TDELTAV) EQUALS OR EXCEEDS / .01(ABVAL(RCV))": near overflow, or the position deviation reaches 1% of the distance from the body's centre. Start over from a fresh conic.
+- ¶17 Same thinking for the Moon's position: no table, a formula. `# THE SIMPLIFIED POSITION VECTOR OF THE MOON IS` (`LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc:69`): mean longitude growing steadily, minus two periodic corrections with periods 27.5545 and 32 days (line 74). Constants: "FUDGE FACTORS TO MINIMIZE THE DEVIATION" (line 59), and each sine/cosine pair stored as one constant (same line: "THEY ARE STORED AS ONE CONSTANT (CMOD), SINCE").
+- ¶18 Constants loaded for the year: "LOS  (RAD) IS THE LONGITUDE OF THE SUN FOR MIDNIGHT JUNE 30TH OF THE PARTICULAR YEAR." (line 48; the mirror's "MIGNIGHT" is not in Virtual AGC, so no [sic]). Drop the "assembled 16:27 JULY 14, 1969" line (post 1 owns it; link).
+- ¶19 **Interactive "Encke vs brute force"** (to build, lower priority): integrate a lunar orbit in 28-bit fixed point both ways; drag the 1% rectification threshold.
 
-**E. Spend bits only on what is small** (draft §"Precision against capacity")
+**E. The modern parallel: AI models in 8 and 4 bits** (old §G, short closer)
 
-- ¶21 Encke: the path is almost a perfect conic (which Kepler computes); integrate only the small difference (the pull of the flattened Earth or Moon). `# CSMPREC AND LEMPREC PERFORM ORBIT INTEGRATION BY THE ENCKE METHOD TO THE TIME INDICATED IN TDEC1` / `# ACCELERATIONS DUE TO OBLATENESS ARE INCLUDED.  NO W-MATRIX INT. IS DONE.` (`INTEGRATION_INITIALIZATION.agc:478-479`).
-- ¶22 Why it matters in fixed point: a small number can sit at a small scale, so the same 28 bits resolve it far more finely.
-- ¶23 Rectification, when the difference grows: `RECTEST` (`ORBITAL_INTEGRATION.agc:531-542`, comments split across lines; quote as it stands): "1) EITHER TDELTAV OR TNUV EQUALS OR … EXCEEDS 3/4 IN MAGNITUDE" ... "OR" ... "2) ABVAL(TDELTAV) EQUALS OR EXCEEDS / .01(ABVAL(RCV))": near overflow, or the position deviation reaches 1% of the distance from the body's centre. Start over from a fresh conic.
-- ¶24 Same thinking for the Moon's position: no table, a formula. `# THE SIMPLIFIED POSITION VECTOR OF THE MOON IS` (`LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc:69`): mean longitude growing steadily, minus two periodic corrections with periods 27.5545 and 32 days (line 74). Constants: "FUDGE FACTORS TO MINIMIZE THE DEVIATION" (line 59), and each sine/cosine pair stored as one constant (same line: "THEY ARE STORED AS ONE CONSTANT (CMOD), SINCE").
-- ¶25 Constants loaded for the year: "LOS  (RAD) IS THE LONGITUDE OF THE SUN FOR MIDNIGHT JUNE 30TH OF THE PARTICULAR YEAR." (line 48; the mirror's "MIGNIGHT" is not in Virtual AGC, so no [sic]). Drop the "assembled 16:27 JULY 14, 1969" line (post 1 owns it; link).
-- ¶26 **Interactive "Encke vs brute force"** (to build, lower priority): integrate a lunar orbit in 28-bit fixed point both ways; drag the 1% rectification threshold.
-
-**F. Bridge: why the time mattered** (the draft's "Why they timed it" collapses to ONE paragraph; its content belongs to post 5)
-
-- ¶27 One paragraph: these prices existed because a Kepler or Lambert solve was a low-priority job that the computer paused and resumed many times while urgent work cut in; the navigation loop woke every two seconds and everything had to fit around it. "How the computer cut long maths into slices, and what happened on Apollo 11 when the slices ran out, is the next part of the story (post 5)." Optionally one teaser quote, kept here because it is about the maths, not the scheduler: Comanche "KEPLER MUST NOT BE CALLED DIRECTLY SINCE AN INTERRUPTION OF IT WOULD DESTROY THE ERASABLES IT NEEDS TO COMPLETE" (`Comanche055/CONIC_SUBROUTINES.agc:136`); or the Luminary section rule "THE CONIC SUBROUTINES CANNOT BE ALLOWED / TO INTERRUPT EACH OTHER.  IT IS UP TO THE USER TO GUARANTEE THIS CONDITION." (Luminary099 `CONIC_SUBROUTINES.agc:64-65`, NEW). Owner's call; if used here, post 5 links back rather than repeating it.
-
-**G. The modern parallel: AI models in 8 and 4 bits** (short closer, per brief)
-
-- ¶28 The closest living descendant of "SCALED AT 2(+24) M" is a quantized AI model: numbers cut from 32-bit floats to 8 or 4 bits, each block carrying a scale factor: the AGC's invisible exponent, now stored with the data instead of in a comment.
-- ¶29 Three-row mapping (trim the draft's four-row table): per-quantity scale ↔ per-block scale; overflow "MEANINGLESS" ↔ outlier values needing special handling; Encke's small deviation at fine scale ↔ low-precision corrections to a base model. Drop the "two-second beat, eight job slots ↔ tokens per second" row (scheduler is post 5's).
-- ¶30 Closing key sentence (keep, it's the message): "Precision is not a property of the mathematics. It is a budget you spend, and the Apollo programmers wrote down where they spent every bit and every second."
+- ¶20 The closest living descendant of "SCALED AT 2(+24) M" is a quantized AI model: numbers cut from 32-bit floats to 8 or 4 bits, each block carrying a scale factor: the AGC's invisible exponent, now stored with the data instead of in a comment.
+- ¶21 Three-row mapping: per-quantity scale ↔ per-block scale; overflow "MEANINGLESS" ↔ outlier values needing special handling; Encke's small deviation at fine scale ↔ low-precision corrections to a base model.
+- ¶22 Closing key sentence: "Precision is not a property of the mathematics. It is a budget you spend, and the Apollo programmers wrote down where they spent every bit." (The old ending "...every bit and every second" splits: "every second" is post 5's closing.)
 - (Cut or footnote: SGP4 satellite tracking and drone flight controllers. Keep one if the owner wants a second parallel; SGP4 ↔ LSPOS's "SIMPLIFIED POSITION VECTOR" is the neater one.)
 
 ### Interactive / figures
 
 | Where | What | Reader does | Status |
 |---|---|---|---|
-| §A | Price list ("receipt" of conic routines vs a 2-s bar) | reads/hover | NEW, static SVG, easy |
-| §B | Fixed-point scale table | reads | exists (markdown table) |
-| §B | Pick your scale | slides k, flips Earth/Moon, overflows | to build (from "What we could build") |
-| §C | How many terms of sine? | adds/drops terms, sees error vs cost | to build |
-| §D | **Beat the clock** (Kepler in a 2-s bar, guess toggle, bracket animation, 28-bit option, source line per step) | runs the solve | to build; centrepiece; Python port of KEPLOOP proposed in draft is the engine |
-| §E | Encke vs brute force | drags 1% threshold | to build, optional |
-| — | Staged-computation emulator | — | already built (`emulator/index.html`), but it belongs to post 5; link only from §F |
+| §B | Fixed-point scale table (Earth vs Moon) | reads | exists (markdown table) |
+| §B | Pick your scale | slides k, flips Earth/Moon, overflows | to build (from "What we could build"); the post's centrepiece |
+| §C | How many terms of sine? | adds/drops terms, sees error vs instructions | to build |
+| §D | Encke vs brute force | drags 1% threshold | to build, optional |
 
 ### Closer
 
-¶30 sentence. Bridge to Part 2 / post 5: "A four-second Lambert solve on a computer that had to fly the spacecraft every two seconds: the answer was to cut the maths into slices. Next: how one processor shared itself, and what happened when the slices ran out during the landing."
+¶22 sentence. Bridge to Part 2 / post 5: "Bits were one budget. The other was seconds: every one of these calculations had to finish while the computer was also flying the spacecraft, and the programmers wrote that price into the code too."
 
 ### Owns / links out
 
-- **Owns:** Kepler and Lambert timing comments (.061/.083/.065; .105/.205/.069; twenty iterations; ~4.3 s); the full conic price list (NEW); fixed-point scaling, the Earth/Moon scale table, "SCALED AT" count, MEANINGLESS, OVFIND fix, triple precision; sine/cosine/Hastings/sqrt/POLY recipes; KEPLOOP bracket, POOR BUT VALID GUESS; Encke and rectification; LSPOS, fudge factors, year-specific Sun constant; the AI-quantization parallel.
-- **Links:** post 1 (machine sizes, listing date), post 2 (DELTIME, interpreter speed cost, "TIME IS NOT CRITICAL"), post 5 (two-second beat, Executive, yield points, core sets/VAC, restarts, emulator), post 12 (KEEP HONEST egg).
+- **Owns:** fixed-point scaling, the "SCALED AT" count (194 / 68), the Earth/Moon scale table, "ONLY ONE SET OF CODING", MEANINGLESS and the scaling-limit rule, the OVFIND fix (Jan 1969), triple precision; sine/cosine/Hastings/sqrt/POLY recipes; Encke and rectification; LSPOS, fudge factors, year-specific Sun constant; the AI-quantization parallel.
+- **Links:** post 1 (machine sizes, listing date), post 2 (DELTIME, the interpreter as a double-precision vector machine), post 5 (Kepler and Lambert timings, the price list, the two-second beat), post 12 (KEEP HONEST egg).
 
 ### Moves out
 
-- "The machine, in round numbers" bullets → post 1 (link).
-- **"Execution budgets: the two-second heartbeat"** section → post 5: "WAIT TWO SECONDS FOR READACCS" (`SERVICER.agc:82`), core sets / VAC areas table, "EIGHT SETS OF 12 REGISTERS EACH" (`ERASABLE_ASSIGNMENTS.agc:395`), 1202 "NO CORE SETS AVAILABLE" (`EXECUTIVE.agc:212`), 1201 "NO VAC AREAS" (`EXECUTIVE.agc:152`), the out-of-date "SEVEN SETS OF ELEVEN REGISTERS EACH" comment (`EXECUTIVE.agc:162`; `NO.CORES DEC 7` LM line 167 vs `DEC 6` CM line 168) (a nice finding post 5 should keep), "budget alarms" framing.
-- "TO INTERPRETIVE AS TIME IS NOT CRITICAL" paragraph → post 2 (link). Both now cite `THE_LUNAR_LANDING.agc:302`.
-- **"Why they timed it"** four layers (Waitlist/READACCS "SET UP SERVICER JOB" `SERVICER.agc:109`, "APPROXIMATELY 70 MILLISECONDS" `SERVICER.agc:91`, Executive priorities, yield point `INTERPRETER.agc:92` "SEE IF A JOB OF HIGHER PRIORITY IS", checkpoints `SERVICER.agc:184` "RESTART REREADAC + SERVICER", basic code checking NEWJOB at `R30.agc:281` / `P20-P25.agc:2720`) → post 5, leaving the one-paragraph bridge (§F).
-- "What we could build" → mined into the interactives table above; the planning text itself → drop from the post (keep in repo notes).
-- "Built: the staged-computation emulator" → post 5.
+- **To post 5 (recut 2026-12-03):** the hook (Lambert's ".205 SECONDS FOR EACH ITERATION" and "TWENTY ITERATIONS ARE SUFFICIENT"); the Kepler timing quote (.061/.083/.065); the whole conic price list and its "receipt" figure; KEPLOOP's bracket search, "POOR BUT VALID GUESS", the twenty-try cap and the 4.3 s arithmetic; the "Beat the clock" interactive; the old §F bridge (now unnecessary: the same post explains why the time mattered); the conic-subroutine "CANNOT BE ALLOWED TO INTERRUPT EACH OTHER" rule.
+- Earlier moves still stand: "The machine, in round numbers" → post 1; "Execution budgets: the two-second heartbeat" and "Why they timed it" → post 5; "TO INTERPRETIVE AS TIME IS NOT CRITICAL" → post 2; "Built: the staged-computation emulator" → post 5; "What we could build" → mined into the interactives (planning text stays in repo notes).
 
 ### Ideas and gaps
 
-- NEW: the price list figure (§A) and the section-header quotes (¶8, ¶9, ¶27) found in `CONIC_SUBROUTINES.agc:39-65`.
-- NEW: OVFIND clear was "JAN 1969", six months before the flight: a small human beat about a late fix.
-- RESOLVED 2026-12-03: "SCALED AT" count is 194 (see ¶6 for what is counted); the math draft is corrected.
-- RESOLVED 2026-12-03: "XKFPNEW" is in Virtual AGC too, in both programs' copies of the comment (Luminary 95, Comanche 100); keep it with [sic]. Only a check of the scanned page could say whether 1969 or both transcribers wrote it.
-- RESOLVED 2026-12-03: `POLY` is `INTERPRETER.agc:1039`; "KEEP HONEST FOR SQRT" is Comanche `P61-P67.agc:1100` (Luminary's variant `TIME_OF_FREE_FALL.agc:191`); both fixed in the math draft.
-- OPEN: the draft's own header says "Background facts not taken from the code (machine specifications, the Hastings book, the modern parallels) are approximate and still to be checked": Hastings 1955 title; quantization claims (keep general); SGP4 if kept.
-- OPEN: the ~4.3 s figure assumes all twenty iterations plus init and final; say "at most about 4.3 seconds".
-- OPEN: Does any code or document show a Lambert solve actually hitting the cap in flight? If not, say it's the budgeted worst case.
+- NEW: the OVFIND clear was "JAN 1969", six months before the flight: a small human beat about a late fix.
+- RESOLVED 2026-12-03: "SCALED AT" count is 194 (see ¶2 for what is counted); the math draft is corrected.
+- RESOLVED 2026-12-03: `POLY` is `INTERPRETER.agc:1039`; "KEEP HONEST FOR SQRT" is Comanche `P61-P67.agc:1100` (Luminary's variant `TIME_OF_FREE_FALL.agc:191`).
+- OPEN: background facts not taken from the code (Hastings 1955 title; quantization claims, keep general; SGP4 if kept).
+- OPEN, after the recut: this post is now shorter than its neighbours and its interactives are all "to build". If "Pick your scale" is not built, the post can still stand on the Earth/Moon table, but owner may prefer to fold §C into post 2 (the interpreter's own arithmetic) and make this a short post.
 - The draft has no "Before publishing" list or sources section; it needs one in the same form as the other drafts (R-700 for machine figures; Hastings; any quantization reference).
 
 ---
@@ -517,5 +495,5 @@ Arithmetic: .105 + 20 x .205 + .069 = 4.274 s, "about 4.3 seconds" of a computer
 - Post 1: hardware figure sources and the 55 W vs 70 W note; Hamilton/"software engineering" provenance; verb/noun picker method and its disclaimer; glossary (AGC/CMC/LGC, DSKY, Pinball, P-number, MET, IMU, AGS, TLI/LOI/TEI); time conversion rule (MET + range zero 13:32:00 GMT).
 - Post 2: listing match (99.1% of words placed), 9,171/9,171 decode check, classifier rules (operand words, the variable named `TC`), ~140 unclassified words, the native-cost model for the saving bracket, R-489 timing caveat.
 - Post 3: address check (1,464 / 1,475, 0 differ), excluded names (constants, I/O channels, flag bits), tenant definition and its errors both ways (R-OTHER/R(CSM), V-OTHER/V(CSM), MODECADR/OPTCADR), the PRM check (1 of 99 CM, 26 of 77 LM; 23 planned overlays), the section check (96.8% / 95.2%; 20 and 35 words), Rankin comparison.
-- Post 4: how "SCALED AT" was counted; the 4.3 s arithmetic; fixed-point resolution table derivation.
+- Post 4: how "SCALED AT" was counted; fixed-point resolution table derivation. (The 4.3 s arithmetic moved to post 5's methods items.)
 - Series-wide: which transcription and commit every line number refers to (see top of this file).
