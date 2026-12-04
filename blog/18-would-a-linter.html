@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Would a Linter Have Saved Apollo 11?</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../tools/article.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Would a Linter Have Saved Apollo 11?</h1>
+<p class="subtitle">Three simple modern checks, run on the code that
+flew, catch 4 of its 25 known faults and leave 1,411 flags to
+settle.</p>
+</header>
+<!--
+DRAFT for gitgalaxy.io: series post 14, split from post 13 ("The Bugs That Flew to the Moon") on the owner's call,
+2026-12-04, following the publisher review. Text reviewed by the seven-reviewer team as a section of post 13
+(blog/reviews/post13-the-bugs-that-flew-2026-12-04/); this post's new framing paragraphs have not been reviewed yet.
+Evidence: research/modern-checks/ (REGISTRATION.md 7a253dc, RESULTS.md, AMENDMENT-1.md, AMENDMENT-2.md,
+sample-sort.md, amend2.json). Methods: blog/methods/13-the-bugs-that-flew.md, section "The three-checks study".
+Credit rule: the faults are MIT's and its reviewers' findings from 1969; the checks and the counts are ours.
+-->
+<blockquote>
+<p><strong>Draft.</strong> The answer key is MIT’s own record of 25
+faults in Apollo 11’s lunar module program, written down in 1969 and
+fixed by Apollo 12. The checks were written down before we ran them, and
+two later corrections are dated and published.</p>
+</blockquote>
+<h2 id="a-bug-a-linter-would-flag">A bug a linter would flag</h2>
+<p>In the program that landed Apollo 11 sits the line
+<code>ZOOM = P40ZOOMA</code>, which gives one routine a second name. A
+restart in the first 26 seconds of the landing burn would have followed
+that name to the wrong code and left the engine at low thrust. MIT knew.
+The contractor TRW had flagged it from a printed listing, and Don Eyles
+wrote out a 16-keystroke recovery for the crew (<a
+href="17-the-bugs-that-flew.html">The Bugs That Flew to the Moon</a> tells
+the story).</p>
+<p>A modern linter would flag a line like that on the first build. That
+raises a fair question about the whole program. Apollo 11’s lunar module
+flew with 25 faults that MIT’s memos record and Apollo 12’s program
+fixed. How many would today’s automatic checks have caught, and at what
+cost?</p>
+<h2 id="three-checks-written-down-first">Three checks, written down
+first</h2>
+<p>Modern teams run automatic checks over their code every time they
+build it. The checks run on the developers’ machines, so they add
+nothing to the flight computer’s load, and they would suit Apollo 11’s
+hardware as well as any. We wrote down three such checks before running
+them on the program that flew:</p>
+<ul>
+<li><strong>Two names for one routine</strong>, the pattern behind
+<code>ZOOM = P40ZOOMA</code>.</li>
+<li><strong>A cancel or a restart aimed at no scheduled task</strong>,
+where <code>ZOOM</code> led.</li>
+<li><strong>Shared memory with two writers</strong>, meaning two names
+for the same memory, each written by a different part of the
+program.</li>
+</ul>
+<p>These are simple checks. Modern tools also include model checkers and
+timing analysis, which we did not try.</p>
+<h2 id="what-they-caught">What they caught</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Flown faults it found</th>
+<th>Flags raised</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Two names for one routine</td>
+<td>LNY-63 and LNY-64</td>
+<td>57</td>
+</tr>
+<tr class="even">
+<td>Cancel or restart aimed at no scheduled task</td>
+<td>LNY-63, and LNY-64’s restart entry</td>
+<td>22</td>
+</tr>
+<tr class="odd">
+<td>Shared memory with two writers</td>
+<td>LNY-66 and LNY-74, two memory clashes</td>
+<td>1,332</td>
+</tr>
+<tr class="even">
+<td><strong>All three</strong></td>
+<td><strong>4 of 25</strong></td>
+<td><strong>1,411</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Each check found the faults it was built for, and the flags that
+pinpoint them are gone in Apollo 12’s program. That is the easy half,
+since we designed the checks knowing those four bugs. The fair test is
+the other 21 faults in the flown code, and the checks found none of
+them. Most were mistakes of logic and timing, such as a display that
+overwrote another, a step left out, or a guard that asked the wrong
+question. Two were design choices. A text pattern cannot show any of
+those. Even one memory clash slipped through, Jack Garman’s LNY-81,
+because it involved one name, <code>TANG</code>, written both by a radar
+routine and by the crew’s keyboard.</p>
+<h2 id="the-work-they-make">The work they make</h2>
+<p>The checks also create work. They raised 1,411 flags, and each needs
+a person to decide it. The memory flags are pairs of names, and they
+fall into 87 groups, so an engineer would face about 166 separate
+questions: 57 aliases, 22 task references and 87 memory groups. We read
+a random sample of 65 flags. One was a real hazard, the known
+<code>ZOOM</code> restart entry. Of 20 memory flags, 14 were harmless by
+design and 6 we could not settle from the code. Weighted across the
+checks, about seven flags in ten were harmless.</p>
+<p>Most of that work comes from the memory check. With 2,048 words of
+erasable memory, MIT laid whole sections of memory over one another on
+purpose, because their owners never ran together (<a
+href="08-many-tenants.html">Many Tenants</a> maps them). Whether two
+programs can run at the same time is written in mission plans and crew
+procedures, and the code does not say. Every rule we tried for thinning
+the flags automatically also threw out a real fault. Requiring two fully
+separate writers, for instance, dropped the clash behind LNY-74, because
+one file writes both of its names. A modern team would settle each group
+by hand and then write the answer into the code, overlay by overlay.</p>
+<h2 id="the-trade">The trade</h2>
+<p>On these three checks, the trade comes out like this. Four of the 25
+flown faults would probably have been stopped before a listing was
+printed, at the price of about 166 questions for engineers who knew
+which programs could run together. The other 21 were found in 1969 by
+tests, simulators and outside reviewers.</p>
+<h2 id="can-we-trust-the-numbers">Can we trust the numbers?</h2>
+<ul>
+<li><strong>The checks are ours and simple.</strong> They read the
+source text; they do not run the program. A team with a model checker or
+timing analysis would aim at the logic and timing faults these missed,
+and we did not try those tools.</li>
+<li><strong>We knew four answers.</strong> Two checks were designed
+around the <code>ZOOM</code> bugs and one around the two memory clashes,
+so those catches show only that the checks work. The 21 other faults are
+the fair test.</li>
+<li><strong>Two corrections came after the run</strong>, both dated.
+Amendment 1 read each “catch” by hand and found that every catch among
+the 21 was a flag that only sat near a fault. Amendment 2 fixed a gap in
+our scheduler list, which removed 5 false flags, and grouped the memory
+flags. The registered numbers (1,416 flags) are kept alongside.</li>
+<li><strong>One person read the sample</strong>, 65 flags, without
+blinding. Of the 20 memory flags read, 6 could not be settled from the
+code, and the sample cannot rule out that up to about 17% of memory
+flags are real.</li>
+<li><strong>Some writes are invisible to the checks</strong>, such as
+writes through index registers, subroutines or the crew’s keyboard.
+Number scaling and overflow were not checked.</li>
+</ul>
+<p>The <a
+href="methods/13-the-bugs-that-flew.html#the-three-checks-study">methods
+page</a> gives the rules, both amendments, the counts, and links to
+every flag.</p>
+<h2 id="before-publishing">Before publishing</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Owner: placement (drafted as post
+14, after “The Bugs That Flew to the Moon”).</label></li>
+<li><label><input type="checkbox" />Review the new framing paragraphs
+(“A bug a linter would flag”, “Can we trust the numbers?”); the rest was
+reviewed as part of post 13.</label></li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>How we measured: <a href="methods/13-the-bugs-that-flew.html">methods
+for posts 13 and 14</a>, and <a href="methods/index.html">the rules for
+the whole series</a>; terms are in the <a
+href="methods/glossary.html">glossary</a>.</li>
+<li>The study, in this repo: <a
+href="../research/modern-checks/REGISTRATION.html">registration</a>
+(committed before the run), <a
+href="../research/modern-checks/RESULTS.html">results</a>, <a
+href="../research/modern-checks/AMENDMENT-1.html">Amendment 1</a>, <a
+href="../research/modern-checks/AMENDMENT-2.html">Amendment 2</a>, <a
+href="../research/modern-checks/sample-sort.html">sample</a>; code
+<code>tools/modern_checks.py</code>,
+<code>tools/modern_checks_amend2.py</code>.</li>
+<li>The answer key: <a
+href="../research/fixes-after-apollo11/catalogue-099-116.html">catalogue-099-116.md</a>,
+from LUMINARY memos #87-#108 and MIT/IL Software Anomaly Reports
+(ibiblio).</li>
+<li>Virtual AGC, source code of Luminary 099 (Apollo 11) and Luminary
+116 (Apollo 12), commit b2608ca: <a
+href="https://github.com/virtualagc/virtualagc"
+class="uri">https://github.com/virtualagc/virtualagc</a>.</li>
+<li>MIT/IL Software Anomaly Report LNY-64 (C. Schulenberg, 28 April
+1969, citing TRW memo A-201 of 23 April 1969): <a
+href="https://www.ibiblio.org/apollo/Documents/LNY-64.pdf"
+class="uri">https://www.ibiblio.org/apollo/Documents/LNY-64.pdf</a>;
+LNY-81: <a href="https://www.ibiblio.org/apollo/Documents/LNY-81.pdf"
+class="uri">https://www.ibiblio.org/apollo/Documents/LNY-81.pdf</a>.</li>
+</ul>
+</body>
+</html>

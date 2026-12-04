@@ -1,6 +1,6 @@
 ---
 title: "The Bugs That Flew to the Moon"
-subtitle: "MIT wrote them down, most before launch, and gave the crew workarounds. Here is the 1969 code, line by line."
+subtitle: "About two dozen known faults flew on Apollo 11. One caused the landing alarms."
 ---
 
 <!--
@@ -109,30 +109,9 @@ The reports name the finders, and they were many. TRW engineers read the listing
 
 Each fault was fenced in. A program note, an avoidance procedure or a crew workaround covered it until a fix could be built, tested and released. Most of these faults needed a restart in a particular window, a failed engine or radar, or a rare sequence of keys, and no document says the flight produced those conditions. The two exceptions are above: the radar that stole time in the descent, and the uplink in LNY-89.
 
-## Would three simple checks have caught them?
+## Would today's tools have caught them?
 
-Modern teams run automatic checks over their code every time they build it. The checks run on the developers' machines, so they add nothing to the flight computer's load, and they would suit Apollo 11's hardware as well as any. We wrote down three such checks before running them on the program that flew:
-
-- **Two names for one routine**, the pattern behind `ZOOM = P40ZOOMA`.
-- **A cancel or a restart aimed at no scheduled task**, where `ZOOM` led.
-- **Shared memory with two writers**, meaning two names for the same memory, each written by a different part of the program.
-
-These are simple checks. Modern tools also include model checkers and timing analysis, which we did not try.
-
-| Check | Flown faults it found | Flags raised |
-|---|---|---|
-| Two names for one routine | LNY-63 and LNY-64 | 57 |
-| Cancel or restart aimed at no scheduled task | LNY-63, and LNY-64's restart entry | 22 |
-| Shared memory with two writers | LNY-66 and LNY-74, two memory clashes | 1,332 |
-| **All three** | **4 of 25** | **1,411** |
-
-Each check found the faults it was built for, and the flags that pinpoint them are gone in Apollo 12's program. That is the easy half, since we designed the checks knowing those four bugs. The fair test is the other 21 faults in the flown code, and the checks found none of them. Most were mistakes of logic and timing, such as a display that overwrote another, a step left out, or a guard that asked the wrong question. Two were design choices. A text pattern cannot show any of those. Even one memory clash slipped through, Jack Garman's LNY-81, because it involved one name, `TANG`, written both by a radar routine and by the crew's keyboard.
-
-The checks also create work. They raised 1,411 flags, and each needs a person to decide it. The memory flags are pairs of names, and they fall into 87 groups, so an engineer would face about 166 separate questions: 57 aliases, 22 task references and 87 memory groups. We read a random sample of 65 flags. One was a real hazard, the known `ZOOM` restart entry. Of 20 memory flags, 14 were harmless by design and 6 we could not settle from the code. Weighted across the checks, about seven flags in ten were harmless.
-
-Most of that work comes from the memory check. With 2,048 words of erasable memory, MIT laid whole sections of memory over one another on purpose, because their owners never ran together ([Many Tenants](08-many-tenants.md) maps them). Whether two programs can run at the same time is written in mission plans and crew procedures, and the code does not say. Every rule we tried for thinning the flags automatically also threw out a real fault. Requiring two fully separate writers, for instance, dropped the clash behind LNY-74, because one file writes both of its names. A modern team would settle each group by hand and then write the answer into the code, overlay by overlay.
-
-On these three checks, the trade comes out like this. Four of the 25 flown faults would probably have been stopped before a listing was printed, at the price of about 166 questions for engineers who knew which programs could run together. The other 21 were found in 1969 by tests, simulators and outside reviewers. The [methods page](methods/13-the-bugs-that-flew.md) gives the rules, both amendments, the counts, and links to every flag.
+We ran three simple automatic checks, of the kind modern teams run on every build, over the program that flew. They caught the four bugs they were built for and none of the other 21, and they raised 1,411 flags for engineers to settle. [Would a Linter Have Saved Apollo 11?](18-would-a-linter.md) has the study.
 
 ## Try it: the bugs in the flown code
 
@@ -150,8 +129,8 @@ The [bug viewer](../bugs/index.html) lays out each bug as above. It shows the fl
 ## Before publishing
 
 - [ ] Owner: placement in the series (drafted as post 13, closing "The code as a record").
-- [ ] Owner: title and subtitle. Subtitle corrected 2026-12-04 ("MIT knew about them" was untrue for four faults found during or after the flight); the publisher suggests stating the finding instead, e.g. "About two dozen known faults flew on Apollo 11. One caused the landing alarms."
-- [ ] Owner: keep the three-checks study here or move it to its own post (publisher's suggestion: "Would a Linter Have Saved Apollo 11?").
+- [x] Owner 2026-12-04: follow the publisher; the subtitle states the finding (the earlier "MIT knew about them" was untrue for four faults found during or after the flight).
+- [x] Owner 2026-12-04: three-checks study moved to its own post, 18-would-a-linter.md (post 14).
 - [x] 2026-12-04 team review (seven reviewers, blog/reviews/post13-the-bugs-that-flew-2026-12-04/) applied: PCR 848 added as the fault that struck (the old "none touched the landing" was wrong); LNY-64 credited to TRW's 23 April memo (report image checked); "too late for Apollo 11" replaced by the report's own disposition; restart explanation corrected; Apollo 12 excerpt cut to the LNY-64 fix (548-550); counts reconciled (37 repairs, 23 touching flown code, 25 faults); checks section rescoped to three simple checks with Amendment 2 counts (1,411 flags, 166 questions, weighted sample, LNY-81 missed); "some minutes", simulator "crews" and quote punctuation fixed.
 - [x] 2026-12-04: viewer entry 14 (PCR 848) added from Memo #103 and Program Alarm. Viewer entries 2-13 written from the anomaly reports' page images (Memo #97, #91, #94, #103, #107 quotes from text copies); each day field claims only what a document says.
 - [x] 2026-12-04: still of the viewer made (img/17-bug-viewer.png).

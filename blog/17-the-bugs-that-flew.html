@@ -27,8 +27,8 @@
 <body>
 <header id="title-block-header">
 <h1 class="title">The Bugs That Flew to the Moon</h1>
-<p class="subtitle">MIT wrote them down, most before launch, and gave
-the crew workarounds. Here is the 1969 code, line by line.</p>
+<p class="subtitle">About two dozen known faults flew on Apollo 11. One
+caused the landing alarms.</p>
 </header>
 <!--
 DRAFT for gitgalaxy.io: series post 13 (placement is the owner's call; it closes "The code as a record").
@@ -240,95 +240,13 @@ released. Most of these faults needed a restart in a particular window,
 a failed engine or radar, or a rare sequence of keys, and no document
 says the flight produced those conditions. The two exceptions are above:
 the radar that stole time in the descent, and the uplink in LNY-89.</p>
-<h2 id="would-three-simple-checks-have-caught-them">Would three simple
-checks have caught them?</h2>
-<p>Modern teams run automatic checks over their code every time they
-build it. The checks run on the developers’ machines, so they add
-nothing to the flight computer’s load, and they would suit Apollo 11’s
-hardware as well as any. We wrote down three such checks before running
-them on the program that flew:</p>
-<ul>
-<li><strong>Two names for one routine</strong>, the pattern behind
-<code>ZOOM = P40ZOOMA</code>.</li>
-<li><strong>A cancel or a restart aimed at no scheduled task</strong>,
-where <code>ZOOM</code> led.</li>
-<li><strong>Shared memory with two writers</strong>, meaning two names
-for the same memory, each written by a different part of the
-program.</li>
-</ul>
-<p>These are simple checks. Modern tools also include model checkers and
-timing analysis, which we did not try.</p>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Check</th>
-<th>Flown faults it found</th>
-<th>Flags raised</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Two names for one routine</td>
-<td>LNY-63 and LNY-64</td>
-<td>57</td>
-</tr>
-<tr class="even">
-<td>Cancel or restart aimed at no scheduled task</td>
-<td>LNY-63, and LNY-64’s restart entry</td>
-<td>22</td>
-</tr>
-<tr class="odd">
-<td>Shared memory with two writers</td>
-<td>LNY-66 and LNY-74, two memory clashes</td>
-<td>1,332</td>
-</tr>
-<tr class="even">
-<td><strong>All three</strong></td>
-<td><strong>4 of 25</strong></td>
-<td><strong>1,411</strong></td>
-</tr>
-</tbody>
-</table>
-<p>Each check found the faults it was built for, and the flags that
-pinpoint them are gone in Apollo 12’s program. That is the easy half,
-since we designed the checks knowing those four bugs. The fair test is
-the other 21 faults in the flown code, and the checks found none of
-them. Most were mistakes of logic and timing, such as a display that
-overwrote another, a step left out, or a guard that asked the wrong
-question. Two were design choices. A text pattern cannot show any of
-those. Even one memory clash slipped through, Jack Garman’s LNY-81,
-because it involved one name, <code>TANG</code>, written both by a radar
-routine and by the crew’s keyboard.</p>
-<p>The checks also create work. They raised 1,411 flags, and each needs
-a person to decide it. The memory flags are pairs of names, and they
-fall into 87 groups, so an engineer would face about 166 separate
-questions: 57 aliases, 22 task references and 87 memory groups. We read
-a random sample of 65 flags. One was a real hazard, the known
-<code>ZOOM</code> restart entry. Of 20 memory flags, 14 were harmless by
-design and 6 we could not settle from the code. Weighted across the
-checks, about seven flags in ten were harmless.</p>
-<p>Most of that work comes from the memory check. With 2,048 words of
-erasable memory, MIT laid whole sections of memory over one another on
-purpose, because their owners never ran together (<a
-href="08-many-tenants.html">Many Tenants</a> maps them). Whether two
-programs can run at the same time is written in mission plans and crew
-procedures, and the code does not say. Every rule we tried for thinning
-the flags automatically also threw out a real fault. Requiring two fully
-separate writers, for instance, dropped the clash behind LNY-74, because
-one file writes both of its names. A modern team would settle each group
-by hand and then write the answer into the code, overlay by overlay.</p>
-<p>On these three checks, the trade comes out like this. Four of the 25
-flown faults would probably have been stopped before a listing was
-printed, at the price of about 166 questions for engineers who knew
-which programs could run together. The other 21 were found in 1969 by
-tests, simulators and outside reviewers. The <a
-href="methods/13-the-bugs-that-flew.html">methods page</a> gives the
-rules, both amendments, the counts, and links to every flag.</p>
+<h2 id="would-todays-tools-have-caught-them">Would today’s tools have
+caught them?</h2>
+<p>We ran three simple automatic checks, of the kind modern teams run on
+every build, over the program that flew. They caught the four bugs they
+were built for and none of the other 21, and they raised 1,411 flags for
+engineers to settle. <a href="18-would-a-linter.html">Would a Linter Have
+Saved Apollo 11?</a> has the study.</p>
 <h2 id="try-it-the-bugs-in-the-flown-code">Try it: the bugs in the flown
 code</h2>
 <p>The <a href="../bugs/index.html">bug viewer</a> lays out each bug as
@@ -356,14 +274,13 @@ alt="The bug viewer, open at bug 1: the flown Apollo 11 lines lit in amber, with
 <ul class="task-list">
 <li><label><input type="checkbox" />Owner: placement in the series
 (drafted as post 13, closing “The code as a record”).</label></li>
-<li><label><input type="checkbox" />Owner: title and subtitle. Subtitle
-corrected 2026-12-04 (“MIT knew about them” was untrue for four faults
-found during or after the flight); the publisher suggests stating the
-finding instead, e.g. “About two dozen known faults flew on Apollo 11.
-One caused the landing alarms.”</label></li>
-<li><label><input type="checkbox" />Owner: keep the three-checks study
-here or move it to its own post (publisher’s suggestion: “Would a Linter
-Have Saved Apollo 11?”).</label></li>
+<li><label><input type="checkbox" checked="" />Owner 2026-12-04: follow
+the publisher; the subtitle states the finding (the earlier “MIT knew
+about them” was untrue for four faults found during or after the
+flight).</label></li>
+<li><label><input type="checkbox" checked="" />Owner 2026-12-04:
+three-checks study moved to its own post, 18-would-a-linter.md (post
+14).</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-04 team review
 (seven reviewers, blog/reviews/post13-the-bugs-that-flew-2026-12-04/)
 applied: PCR 848 added as the fault that struck (the old “none touched

@@ -42,7 +42,8 @@ Terms used across the series (rope, erasable, interpreter, core set, VAC area, r
 | 10. [Two Spacecraft, One Program](../11-two-spacecraft-one-program.md) | [Twin layers, link lengths, renamed routines](10-two-spacecraft-one-program.md) |
 | 11. [Frequent Flyers](../07-frequent-flyers.md) | [Reuse across missions, the Rankin check, reconstructions](11-frequent-flyers.md) |
 | 12. [The People in the Code](../10-the-people-in-the-code.md) | none yet |
-| 13. [The Bugs That Flew to the Moon](../17-the-bugs-that-flew.md) | [The bug catalogue, the viewer, the three-checks study](13-the-bugs-that-flew.md) |
+| 13. [The Bugs That Flew to the Moon](../17-the-bugs-that-flew.md) | [The bug catalogue and the viewer](13-the-bugs-that-flew.md) |
+| 14. [Would a Linter Have Saved Apollo 11?](../18-would-a-linter.md) | [The three-checks study](13-the-bugs-that-flew.md#the-three-checks-study) |
 
 ## What we could not check
 
