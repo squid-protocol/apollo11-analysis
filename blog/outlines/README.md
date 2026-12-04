@@ -65,7 +65,7 @@ Each post's outline has the same nine parts: title, message and reader takeaway,
    9. Cold-reader test of posts 3, 5 and 10 before publishing.
    10. "First": keep "not that we found"; cite Rankin 1972, Shape of Code 2025, AGC-Bench 2026 (drafts done).
    - Owner edits from the review doc (emoji opening for post 1, post 2 message, post 4 AI parallel deleted plus a worked-example idea, post 5's 2 s vs 4 s question, post 9 interactive deleted, post 10 §H deleted) are written at the top of each post's outline.
-   - Still open: the Rankin ratio to print (0.97-1.37x inside routines vs 1.19-1.68x whole program).
+   - DECIDED (owner, 2026-12-03 late): the Rankin check prints the ratio counting **lines inside routines, 0.97-1.37x**; the whole-program 1.19-1.68x goes to the methods page with the reason (whole-program lines include erasable assignments, which hold no memory words).
 
 0. **DECIDED (2026-12-03): posts 4 and 5 recut along bits vs seconds.**
    - The old post 4 ("Every Calculation Had a Price") and post 5 ("Math in Slices") told one story twice: post 4 priced the math and handed over a "why the time mattered" bridge; post 5 opened by linking back to those prices to explain why they existed.
