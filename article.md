@@ -43,19 +43,18 @@ Apollo 11 flew two computers running two programs: Comanche055 in the command mo
 
 **Audio artifacts:**
 
-- **BBC World Service, *13 Minutes to the Moon*, "The fourth astronaut"** ([bbc.com/audio/play/w3csz4dn](https://www.bbc.com/audio/play/w3csz4dn)): the definitive audio history of the Apollo Guidance Computer, the "fourth astronaut", with interviews with Margaret Hamilton and Jack Garman.
-- **Science Friday, "The Women Who Brought Us Apollo 11"** ([sciencefriday.com](https://www.sciencefriday.com/segments/the-women-who-brought-us-apollo-11/)): Hamilton on how she came to use the term "software engineering", and on the human side of the lab.
-  - She brought her daughter to the lab, and her daughter, playing with the simulator, launched a pre-launch program (P01) in mid-flight and crashed it. That exposed a mistake that could wipe the spacecraft's navigation data.
-- **Radiolab, "Mixtapes to the Moon"** ([radiolab.org](https://radiolab.org/podcast/mixtapes-to-the-moon)): less about the code, more the human texture of the mission (the audio tapes, the feeling of some 400,000 people working in sync). It shows how humans can work together as a collective to achieve the impossible.
+- **BBC World Service, *13 Minutes to the Moon*, season 1, episode 5: "The fourth astronaut"** (2019; [bbc.com/audio/play/w3csz4dn](https://www.bbc.com/audio/play/w3csz4dn)). The story of the Apollo Guidance Computer, the "fourth astronaut". The BBC credits Ramon Alonso, Elaine Denniston, Charlie Duke, Don Eyles, Eldon Hall, Margaret Hamilton and Dan Lickly.
+- **Science Friday, "The Women Who Brought Us Apollo 11"** (22 July 2016, about 12 minutes; [sciencefriday.com](https://www.sciencefriday.com/segments/the-women-who-brought-us-apollo-11/)). Ira Flatow talks with Nathalia Holt, author of *Rise of the Rocket Girls*, about the women behind Apollo, including Hamilton and the 1201/1202 alarms. Hamilton is not interviewed, and the segment does not tell the P01 story.
+  - The P01 story: her daughter Lauren, then four, playing with the command module simulator, selected the pre-launch program P01 in mid-flight and crashed it. Sources: MIT News (7 Oct 2026), MIT Technology Review (2019), Hamilton's 2001 talk (see [When to Give Up](blog/05-when-to-give-up.md)).
 
 **Fact-check notes before publishing:**
 
 - **Memory:** 2,048 words of erasable memory and 36,864 words of fixed rope, at 16 bits per word including parity. That is about 4 KB and 72 KB.
 - **"Less than one emoji":** an emoji is 4 bytes, so 72 KB is about 18,000 emoji. The comparison works with a photo, as written above.
 - **"Coined the term":** "software engineering" was in print by 1966–68 (Oettinger 1966; the 1968 NATO conference). The safe claim is that Hamilton championed and popularised it. That is how she tells it, and how NASA and MIT describe it.
-- **The daughter's bug:** the fix was at first ruled out because "astronauts would never make that mistake". Then Jim Lovell did, on Apollo 8, wiping navigation data, and Hamilton's team wrote the procedure to recover it. Check the details against the Science Friday segment.
-- **Episode details to confirm:** the BBC episode title and guests, and whether the Radiolab episode exists under that title. Open each link before publishing.
-- **"400,000 people"** is the commonly cited total Apollo workforce; cite a NASA source.
+- **The daughter's bug:** the fix was at first ruled out because "astronauts would never make that mistake". Then Jim Lovell did, on Apollo 8, wiping navigation data, and Hamilton's team wrote the procedure to recover it. <!-- OWNER (fact-check 2026-12-03, PARTLY CONFIRMED): MIT News 2026 confirms the navigation data vanished; the AFJ shows the realignment procedure read up by the ground (Collins as CAPCOM). No source found says Hamilton's team wrote it. Suggested: drop that clause unless sourced. -->
+- **Episode details (checked 2026-12-03):** the BBC episode credits above are from bbc.co.uk/programmes/w3csz4dn (no Jack Garman). Radiolab's "Mixtapes to the Moon" (24 May 2024) is about cassette tapes, not Apollo, and does not mention 400,000 people, so it is dropped.
+- **"400,000 people"** is the commonly cited total Apollo workforce. NASA: "About 400,000 men and women worked on Apollo" ([nasa.gov, We Hack the Moon](https://www.nasa.gov/specials/apollo50th/wehackthemoon.html)).
 
 **How this frames our findings:** Hamilton's team built one shared core (executive, waitlist, interpreter, restart protection, the display system) that both spacecraft flew on. The symmetry we measure is that discipline, visible in the code itself.
 
@@ -190,15 +189,15 @@ The same store-then-continue written two ways: Comanche's `STCALL` also leaves a
 
 The way down had an exit. If anything went wrong in the descent, the crew could press ABORT or ABORT STAGE, and two whole programs, P70 and P71 (439 lines, 319 of them instructions), flew them back to orbit. Once the lunar module was down, the code switched that exit off: landing confirmation sets the on-the-surface flag and clears LETABORT, the "abort programs allowed" flag (Luminary099 [`THE_LUNAR_LANDING.agc`, lines 303-305](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L303-L305)). From the surface there was nothing to abort to.
 
-The ascent engine was the way home, and there was no second one. Its backup was its design: pressure-fed, with propellants that ignite on contact, and no pumps. The guidance had a backup computer (the Abort Guidance System); the engine did not.
+The ascent engine was the way home, and there was no second one. Its backup was its design: pressure-fed, with propellants that ignite on contact, and no pumps (NASA MSC, *Apollo Spacecraft Liquid Primary Propulsion Systems*, Working Paper No. 1195, 1966, pp. 2-3: "The engines are pressure-fed to eliminate complexities associated with pump fed engines."). The guidance had a backup computer (the Abort Guidance System); the engine did not.
 
 So what does the software plan for if that engine fails on the way up? Count the lines:
 
 - **Ascent guidance's own failure handling: two lines.** [`ASCENT_GUIDANCE.agc`, lines 371-372](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASCENT_GUIDANCE.agc#L371-L372), "BYPASS DISPLAYS IF ENGINE FAILURE IS … INDICATED." (one comment, split across two instructions)
 - **The thrust check (DVMON, in [`SERVICER.agc`](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L271), from line 271), shared by every burn:** about 41 instructions. P12, the liftoff program, arms it ([`P12.agc:62`](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P12.agc#L62), "INITIALIZE DVMON"). On each pass it compares the speed actually gained with a threshold. After two weak passes, it starts COMFAIL.
-- **COMFAIL, the engine-failure routine ([`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc`, lines 604-654](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L604-L654)): 44 instructions.**
+- **COMFAIL, the engine-failure routine ([`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc`, lines 604-654](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L604-L654)): 44 lines of code, 31 of them instructions (the other 13 are address and constant words), with five entry points (COMFAIL and COMFAIL1 to COMFAIL4).**
 
-**Before you read it, a question for you.** You have about 44 instructions. The engine is the only way off the Moon, and the computer has just seen it lose thrust. What would you write?
+**Before you read it, a question for you.** You have 44 lines of code (31 instructions). The engine is the only way off the Moon, and the computer has just seen it lose thrust. What would you write?
 
 Here is what MIT wrote (one page-break marker the transcribers added, `## Page 743`, left out):
 
@@ -390,17 +389,18 @@ Three numbers published earlier from older scans are wrong and must not be reuse
 
 **Is "one operating system, two mission layers" historically right? Largely yes.**
 
-- **MIT's own final report** (R-700, "MIT's Role in Project Apollo", 1971) says the 1964–67 test ropes each "contained various interface routines common to all": INTERPRETER, EXECUTIVE, WAITLIST, phase table maintenance, fresh start and restart, T4RUPT with DSKY servicing, uplink and downlink, alarm and abort, inflight alignment, PINBALL and self-check. That is almost exactly the system layer the scan finds 90–100% shared.
+- **MIT's own final report** (R-700, "MIT's Role in Project Apollo", Vol. I, J. A. Hand, ed., October 1971, §10.1, p. 148) says the 1964–67 test ropes each "contained various interface routines common to all": INTERPRETER, EXECUTIVE, WAITLIST, phase table maintenance, fresh start and restart, T4RUPT with DSKY servicing, uplink and downlink, alarm and abort, inflight alignment, PINBALL and self-check. That is almost exactly the system layer the scan finds 90–100% shared.
+  <!-- OWNER (fact-check 2026-12-03): the list above drops six of the report's routines: IMU TURN-ON, FAILURE MONITOR, OPTICS servicing, IMU MODE SWITCHING, OPTICS MARKING, EXTENDED VERBS. The ropes (SUNRISE, AURORA, SUNDIAL, Nov 1964 to Mar 1967) were "manufactured to support the prelaunch checkout". Full text: "Each of the test ropes contained various interface routines common to all. Such routines included INTERPRETER, EXECUTIVE, WAITLIST, PHASE TABLE MAINTENANCE, FRESH START and RESTART, T4RUPT including DSKY servicing, IMU TURN-ON, FAILURE MONITOR, OPTICS servicing, IMU MODE SWITCHING, OPTICS MARKING, EXTENDED VERBS, UPLINK and DOWNLINK, ALARM and ABORT, INFLIGHT ALIGNMENT, PINBALL, AND AGC SELF-CHECK." Does the full list still support "almost exactly the system layer"? Give the full list or mark the cuts. -->
   - **Caveat:** the report describes the test ropes (AURORA for the LM, SUNDIAL for the CM), not Comanche and Luminary directly.
 - **The lunar module line grew out of command module code.** Retread marks the switch "from writing CM code to writing LM code" (Virtual AGC, Luminary page).
 - **Code kept flowing between the two lines.** The Virtual AGC project rebuilt Comanche 55 partly from Luminary 131 files and calls the overlap "high". No source found gives a figure for how much was shared.
 - **Process:** a Software Configuration Control Board controlled on-board software changes from 1967 (NASA, "Computers in Spaceflight"). No source found describes how a shared-code change was carried from one line to the other.
-- **A review of Eyles' *Sunburst and Luminary*** says the hardware, basic operating system and navigation support were "identical", with mission software customised per vehicle. That is the reviewer's wording; the book itself is not yet checked.
+- **A review of Eyles' *Sunburst and Luminary*** says the hardware, basic operating system and navigation support were "identical", with mission software customised per vehicle. That is the reviewer's wording; the book itself is not yet checked. <!-- UNVERIFIED (fact-check 2026-12-03): the review could not be identified (Ganssle's review URL redirects to his home page). Name the review or cut. -->
 
-**Has anyone measured this symmetry before? Not that we found.**
+**Has anyone measured this symmetry before? Not that we found.** <!-- OWNER (fact-check 2026-12-03): "first" wording kept as "not that we found". Nearest work: Rankin 1972 (per-release counts); Derek Jones, Shape of Code, 9 Feb 2025 (re-plots Rankin; "wondered about how much code was shared"); AGC-Bench preprint, 2026 (Akash Raj; verbatim routine appearance in Comanche055/Luminary099; URL unverified). Mindell and Sunburst and Luminary not searched. -->
 
 - Virtual AGC notes the overlap but publishes no comparison.
-- JUXT (2026) found a bug present in both programs, using a specification language, and says no static analysis of the flight code had been published.
+- JUXT (2026) found a bug present in both programs, using a specification language, and says no static analysis of the flight code had been published. <!-- UNVERIFIED (fact-check 2026-12-03): seen only as a citation in the AGC-Bench preprint; read the JUXT post before citing. -->
 - Otherwise there are descriptive overviews (Averill, arXiv 2022, unread), line counts, and GitGalaxy's own earlier teardown, which listed the two programs side by side without matching routines across them.
 
 **Novelty: the application is new, the methods are not.** Cite them as:

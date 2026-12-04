@@ -46,14 +46,15 @@ open.</p>
 </blockquote>
 <h2 id="the-short-version">The short version</h2>
 <p>The Apollo 11 lunar module had one processor, slower than a modern
-pocket calculator, and many jobs that all wanted it at once: steering,
-navigation, displays, radar reads, and long orbit calculations. It
-managed by taking turns by rank. Urgent jobs went first; long math ran
-in the gaps, sliced into pieces that could stop and resume. Every job
-needed a slot to wait in. When the slots ran out, the computer raised
-alarm 1202 (no job slot) or 1201 (no scratch pad), dropped everything,
-and restarted the important work from its last checkpoint, in a fraction
-of a second.</p>
+pocket calculator
+<!-- UNVERIFIED (fact-check 2026-12-03): no source given; cut, as the outline suggests, or source it. -->,
+and many jobs that all wanted it at once: steering, navigation,
+displays, radar reads, and long orbit calculations. It managed by taking
+turns by rank. Urgent jobs went first; long math ran in the gaps, sliced
+into pieces that could stop and resume. Every job needed a slot to wait
+in. When the slots ran out, the computer raised alarm 1202 (no job slot)
+or 1201 (no scratch pad), dropped everything, and restarted the
+important work from its last checkpoint, in a fraction of a second.</p>
 <p>This page lets you watch that happen.</p>
 <h2 id="at-a-glance">At a glance</h2>
 <table>
@@ -350,9 +351,10 @@ design would have done</h2>
 chose priority over a timetable on purpose. Eyles describes what he
 avoided: in a “boxcar” executive, “the computations must be divided up
 explicitly between time slices”, every change to any function can force
-the whole timetable to be redone, and “worst of all, a boxcar executive
-is a brittle system during operation. It breaks down completely as soon
-as any function takes longer than the time it is allocated.”</p>
+the whole timetable to be redone, and “[w]orst of all, a boxcar
+executive is a brittle system during operation. It breaks down
+completely as soon as any function takes longer than the time it is
+allocated.”</p>
 <p>The priority design had its own price, and Eyles names it: it “was
 not deterministic in the sense that what executed when could be
 determined a priori”. You could not write down in advance which

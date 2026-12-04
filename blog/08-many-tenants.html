@@ -285,12 +285,13 @@ nothing is free, the computer says so, loudly, with an alarm and a
 restart. Planning is checked by people: if two tenants ever did run at
 once, nothing would sound. One would quietly overwrite the other. That
 is why the planned half carries so much writing.</p>
-<p>That is not hypothetical. MIT’s own software anomaly reports record
-overlay clashes caught in simulation before flight. In March 1969,
-rendezvous runs on the lunar module simulator hit “An erasable conflict
-between R65 and MIDTOAVE”, with the symptom “1201 Alarm, possibly
-followed by other anomalous behavior”; the fix was “Unshare R65 and
-MIDTOAVE erasables” (<a
+<p>That is not hypothetical. MIT’s own software anomaly reports
+<!-- OWNER (fact-check 2026-12-03): "MIT's own" is loose: LNY-44 was filed by NASA staff (Robert Force, MSC/FCSD) on an MIT/IL form, LNY-81 by Garman (NASA). -->
+record overlay clashes caught in simulation before flight. In March
+1969, rendezvous runs on the lunar module simulator hit “An erasable
+conflict between R65 and MIDTOAVE”, with the symptom “1201 Alarm,
+possibly followed by other anomalous behavior”; the fix was “Unshare R65
+and MIDTOAVE erasables” (<a
 href="https://www.ibiblio.org/apollo/Documents/LNY-44.pdf">LNY-44</a>).
 In May 1969: “Indeterminate Program behavior occurs when R04 or R77 is
 run simultaneously with P25”, cause “Erasable overlay” (<a
@@ -299,10 +300,11 @@ In June 1969 Jack Garman, of the 1202 call in post 04, logged one from
 an ascent simulation: “Sharing of erasables between the radar reposition
 task … and Noun 73” (<a
 href="https://www.ibiblio.org/apollo/Documents/LNY-81.pdf">LNY-81</a>).
+<!-- OWNER (fact-check 2026-12-03): LNY-81 was raised against LUMINARY rev. 99 itself ("Mission effect: None"; "Work around in LUMINARY 1A. Fix in LUMINARY 1B."), so Apollo 11 flew with this known conflict and a crew workaround. Worth saying? -->
 We found none reported in flight. Rankin, who studied the lab’s process
 in 1972, put the cost plainly: “It is a major task to assure that no
 unforeseen conflicts arise from such intensive usage. Even minor changes
-in coding dictate comprehensive retesting.”</p>
+in coding dictate comprehensive retesting.” (p. 69)</p>
 <h2 id="five-tenants-in-one-word">5. Five tenants in one word</h2>
 <p>The busiest words show how far the planning went. In the command
 module, word E5,1610 had five tenants, each from a different part of the

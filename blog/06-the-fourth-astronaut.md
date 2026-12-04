@@ -61,7 +61,7 @@ Not to scale: the Moon is about 30 Earth-widths away, and the spacecraft would b
 | Braking into lunar orbit (LOI) | 075:49:50 | Sat 19 Jul, 1:21 PM | P40, service engine burn behind the Moon | off |
 | Undocking | 100:12:00 | Sun 20 Jul, 1:44 PM | P20/P22 tracking | P52 alignment, then P40 for the descent orbit burn |
 | Powered descent | 102:33:05 | Sun 20 Jul, 4:05 PM | Collins alone in orbit | P63 braking, P64 approach, P66 rate of descent; alarms 1202 and 1201 |
-| Landing | 102:45:40 | Sun 20 Jul, 4:17 PM | P22, Collins searching for *Eagle* | P68 landing confirmation, P57 alignment on the surface |
+| Landing | 102:45:40 | Sun 20 Jul, 4:17 PM | Collins in orbit; P22 searches for *Eagle* begin on the next pass | P68 landing confirmation, P57 alignment on the surface |
 | Liftoff from the Moon | 124:22:00 | Mon 21 Jul, 1:54 PM | P20 tracking; mirror programs P72 to P75 ready for a rescue | P12, powered ascent |
 | Rendezvous and docking | 128:03:00 | Mon 21 Jul, 5:35 PM | P20 tracking | P20 radar, P32 to P35 rendezvous burns |
 | Heading home (TEI) | 135:23:42 | Tue 22 Jul, 12:55 AM | P40, service engine burn behind the Moon | left behind in lunar orbit |

@@ -357,8 +357,9 @@ the autopilot drift. It switches to the other set of thruster jets,
 fires the small ullage thrusters that push the fuel back to the bottom
 of the tanks, and starts the ignition countdown again from five seconds
 before ignition (<code>TIG-5</code>). It tries once more.</p>
-<p>That is all of it. The whole engine-failure routine is 44
-instructions; it is printed and walked through in <a
+<p>That is all of it. The whole engine-failure routine is 44 lines of
+code (31 instructions, with five entry points); it is printed and walked
+through in <a
 href="../article.html#leaving-the-moon-how-long-is-the-unhappy-path">Leaving
 the Moon</a>. Software cannot fix an engine. The rest of the plan was
 the engine’s own simplicity (pressure-fed, propellants that ignite on
@@ -753,20 +754,23 @@ href="https://www.technologyreview.com/2019/08/16/579/margaret-hamilton/">MIT
 Technology Review, 2019</a>). Hamilton wanted the program to guard
 against it. “Never would happen, they said,” she recalled in 2001; the
 protection was not allowed, and a note went into the documentation
-instead: “Do not select PO1 mid course.” (her spelling) (<a
+instead: “Do not select PO1 mid course.” (her spelling)
+<!-- OWNER (fact-check 2026-12-03): the same 2001 talk also quotes the note as "do not select PO1 during flight." Keep "mid course" and footnote the other, or pick one. -->
+(<a
 href="https://wayback.archive-it.org/9060/20230418124557/https://authors.library.caltech.edu/5456/1/hrst.mit.edu/hrs/apollo/public/conference1/hamilton-intro.htm">AGC
 History Project conference</a>). “It happened.” On Apollo 8, on the way
 home from the Moon, Jim Lovell keyed a star number where a program
 number belonged, and the computer went into P01. The command module lost
 its platform alignment, its record of which way it was pointing; the
-crew realigned on the stars over the next twenty minutes (<a
+crew realigned on the stars within about twenty minutes and finished the
+fine alignment about half an hour after the error (<a
 href="https://apollojournals.org/afj/ap08fj/24day5_green.html">Apollo 8
-Flight Journal</a>, 106:27:28). Every team draws a line between “protect
-against it in code” and “train people not to”. That line is a guess
-about people under stress.</p>
+Flight Journal</a>, 106:27:28 to 107:00:38). Every team draws a line
+between “protect against it in code” and “train people not to”. That
+line is a guess about people under stress.</p>
 <p><strong>And the plan for what nobody foresaw was people.</strong> On
-Apollo 14, a stray piece of solder floating inside the ABORT switch kept
-sending the abort signal before the descent (<a
+Apollo 14, probably a stray piece of solder floating inside the ABORT
+switch kept sending the abort signal before the descent (<a
 href="https://apollojournals.org/alsj/a14/a14.landing.html">Apollo Lunar
 Surface Journal</a>). Had it fired after ignition, the computer would
 have aborted the landing. The rope could not change, but erasable memory
@@ -774,8 +778,9 @@ could. Don Eyles, who had written the code that watched that switch,
 worked out a procedure that made the program believe an abort was
 already in progress, so it would ignore the switch: 61 keystrokes (<a
 href="https://www.doneyles.com/LM/Tales.html">Eyles, “Tales”</a>). The
-crew keyed the first entry just before ignition and the rest in the
-first minute of the descent, with the engine burning.</p>
+crew keyed the first entry about four minutes before ignition and the
+rest in about the first 90 seconds of the burn, with the engine
+running.</p>
 <h2 id="your-turn-plan-for-the-worst">Your turn: plan for the worst</h2>
 <p>You lead the team. The program must fit in 36,864 words of memory
 that cannot be changed once it is woven, and work in 2,048 words that
@@ -1075,10 +1080,16 @@ page</a>).</li>
 <li><a
 href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"><em>Apollo
 11 Mission Report</em></a>, MSC-00171, NASA, 1969: descent firing 756.3
-s, ascent firing 435 s.</li>
+s (p. 9-22), ascent firing 435 s (p. 9-27).</li>
+<li>NASA Manned Spacecraft Center, <a
+href="https://ntrs.nasa.gov/api/citations/19700026405/downloads/19700026405.pdf"><em>Apollo
+Spacecraft Liquid Primary Propulsion Systems</em></a>, Working Paper
+No. 1195, 7 February 1966, pp. 2-3: the engines are pressure-fed and the
+propellants hypergolic.</li>
 <li>MIT Instrumentation Laboratory, <a
 href="https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf">LUMINARY
-Memo #225</a> (P. Volante, 1971): causes of a hardware restart.</li>
+Memo #225</a> (P. Volante, 8 July 1971): causes of a hardware
+restart.</li>
 <li>Virtual AGC project, <a
 href="https://www.ibiblio.org/apollo/ForDummies.html">AGC for
 dummies</a>: memory sizes, the Abort Guidance System.</li>
