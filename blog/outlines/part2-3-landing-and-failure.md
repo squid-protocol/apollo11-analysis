@@ -11,6 +11,10 @@ Three fact problems turned up in the drafts. Each is flagged where it occurs:
 
 ## Post 5. Math Against the Clock
 
+**OWNER EDITS (review doc, 2026-12-03 evening; follow these over anything below):**
+- DECIDED: title "Math Against the Clock".
+- Owner: say it plainly up front: the computer loops every 2 seconds, but one calculation can need 4 seconds. How do you fit it? That is the post's question; the Lambert hook sets it up.
+
 **Recut 2026-12-03 (proposal for the owner).** This post merges the old post 4's timing half (the conic price list, the Kepler search and its twenty-try cap; from `math-against-the-clock.md`) with the old post 5, "Math in Slices" (from draft 03 plus 02's scheduler section). They were one story told twice: post 4 showed the prices and handed over a one-paragraph "why the time mattered" bridge; post 5 opened by linking back to those prices to explain why they were written. Now one post carries the thread: price → the beat it had to fit → slices → what happened when the slices ran out. Post 4 keeps the bits (fixed point, recipes, Encke). The previous outlines are in git at a8d0942.
 
 ### 1. Title / subtitle
@@ -423,6 +427,9 @@ Three fact problems turned up in the drafts. Each is flagged where it occurs:
 ---
 
 ## Post 9. "Never Would Happen"
+
+**OWNER EDITS (review doc, 2026-12-03 evening; follow these over anything below):**
+- DELETED by owner: the interactives (side-by-side Apollo 8 vs Apollo 11 code viewer, "make the mistake on a DSKY"). The post has no interactive; quote the GTSCPSS guard inline as a short code block.
 
 ### 1. Title / subtitle
 - **"Never Would Happen"** (agreed; Hamilton's words, 2001). SUGGESTED subtitle: "Where Apollo's programmers drew the line between guarding against a mistake in code and training people not to make it, and what happened when they guessed wrong."

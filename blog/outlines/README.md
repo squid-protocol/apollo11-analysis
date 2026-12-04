@@ -15,7 +15,7 @@ Each post's outline has the same nine parts: title, message and reader takeaway,
 | # | Post | Draft it comes from | Message | Interactive |
 |---|---|---|---|---|
 | **Part 1** | **The machine** | | | |
-| 1 | The Fourth Astronaut | 06 | A 72 KB computer you talked to in verbs and nouns flew the Moon landing. | mission GIF, verb/noun picker |
+| 1 | The Fourth Astronaut | 06 | A 72 KB computer you talked to in verbs and nouns flew the Moon landing. | mission MP4, verb/noun picker |
 | 2 | A Computer Inside the Computer | 09 | A third of the code was written for an imaginary vector machine, trading speed for space so the software fit. | interpreter viewer |
 | 3 | Two Thousand Words, Many Tenants | 08 | A spacecraft's working data fit in 4 KB because jobs took turns in the same words, planned on paper and written in the margins. | memory map |
 | 4 | Every Bit Had a Price | math-against-the-clock (fixed point, recipes, Encke) | No floating point: the programmers placed every decimal point by hand and spent precision like fuel. | "Pick your scale" (to build) |
@@ -53,7 +53,21 @@ Each post's outline has the same nine parts: title, message and reader takeaway,
 
 ## Decisions for the owner
 
-0. **PROPOSED (2026-12-03, owner asked for it to be looked at): posts 4 and 5 recut along bits vs seconds.**
+**DECIDED (owner, 2026-12-03 evening): all ten recommendations taken.**
+   1. Posts 4/5 recut kept (decision 0 below).
+   2. Post 4 title: "Every Bit Had a Price".
+   3. Post 5 title: "Math Against the Clock".
+   4. `math-against-the-clock.md` stays until posts 4 and 5 are drafted.
+   5. Post 10 leads with 81% of links, then "about half" of code lines with its rule.
+   6. R-700: "most of", full list restored (article.md done).
+   7. Hamilton's note: "mid course", her written spelling (draft 05 done).
+   8. Mission animation: MP4, not GIF.
+   9. Cold-reader test of posts 3, 5 and 10 before publishing.
+   10. "First": keep "not that we found"; cite Rankin 1972, Shape of Code 2025, AGC-Bench 2026 (drafts done).
+   - Owner edits from the review doc (emoji opening for post 1, post 2 message, post 4 AI parallel deleted plus a worked-example idea, post 5's 2 s vs 4 s question, post 9 interactive deleted, post 10 §H deleted) are written at the top of each post's outline.
+   - Still open: the Rankin ratio to print (0.97-1.37x inside routines vs 1.19-1.68x whole program).
+
+0. **DECIDED (2026-12-03): posts 4 and 5 recut along bits vs seconds.**
    - The old post 4 ("Every Calculation Had a Price") and post 5 ("Math in Slices") told one story twice: post 4 priced the math and handed over a "why the time mattered" bridge; post 5 opened by linking back to those prices to explain why they existed.
    - Now **post 5, "Math Against the Clock"**, carries the whole time thread: the price list → the two-second beat → priorities → slices (with Kepler's capped search beside the slicing that made the cap matter) → 1201/1202 → the restart → timetable vs priority. "Beat the clock" becomes a panel of the existing emulator, not a second tool.
    - **Post 4, "Every Bit Had a Price"**, keeps the precision thread: fixed point, Earth/Moon scales, short recipes, Encke, the AI-quantization closer.

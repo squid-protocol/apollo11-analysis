@@ -8,6 +8,11 @@ Repo read: `live/sym-blog10/` (article.md, blog/07-frequent-flyers.md, every `*/
 
 ## Post 10. Two Spacecraft, One Program
 
+**OWNER EDITS (review doc, 2026-12-03 evening; follow these over anything below):**
+- DECIDED: lead with 81% of links ("of the links between routines GitGalaxy finds in both programs"), then "about half" of code lines with its rule stated (51.4% / 52.3%; 45% counting same-named files only).
+- DECIDED: R-700 claim softened to "most of" with the report's full list restored (done in article.md).
+- DELETED by owner: §H "Did the twins last? Apollo 12". The post ends at §G. The Apollo 12 finding (8 twin routines changed together; 645 of 690 full twins still identical) is unplaced; at most one line in post 11 §D if wanted.
+
 ### 1. Title / subtitle
 - **Title:** Two Spacecraft, One Program (keep).
 - **Subtitle (SUGGESTED, replaces "Draft framework"):** "Apollo 11's command module and lunar module ran two programs. Underneath, they were one operating system with two different missions on top."

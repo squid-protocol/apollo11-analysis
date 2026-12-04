@@ -18,6 +18,11 @@ Every AGC quote and line number below is from Virtual AGC, commit b2608ca (`live
 
 ## Post 1. The Fourth Astronaut
 
+**OWNER EDITS (review doc, 2026-12-03 evening; follow these over anything below):**
+- Opening: replace the GIF size comparison with an emoji: "this emoji is X times larger than all the program memory that flew". Owner's framing lines to use: "When 72KB of code is the only thing standing between three humans and the void, does programming become an act of engineering, or an act of faith? Would you go to space armed with less than one emoji's worth of data?" CHECK before writing: an emoji character is only 4 bytes; only an emoji *image* is bigger than 72 KB. Name the exact image (set, size, format) and measure it, or the line is false.
+- Beat A must say which memory is which: 72 KB is the fixed program memory (36,864 words of core rope, woven by hand, read-only); 4 KB is the working memory (2,048 words of rewritable magnetic core). Each word is 16 bits (15 data + 1 parity), i.e. 2 bytes.
+- DECIDED: the mission animation ships as MP4, not GIF (the GIF is 2 MB).
+
 **Title / subtitle.** Keep "The Fourth Astronaut". Suggested subtitle (NEW): "Apollo 11 was flown by a 72 KB computer that you talked to in verbs and nouns. Where it sat, what it was made of, how the crew spoke to it, and what its code was saying at each moment of the flight." (The draft's subtitle lists topics; this one states the message.)
 
 **Message.** A computer with 72 KB of program memory, spoken to in two-digit verbs and nouns, flew Apollo 11 from launch to splashdown.
@@ -169,6 +174,9 @@ The last line of the flight software's job: P67 "TO TERMINATE STEERING WHEN THE 
 ---
 
 ## Post 2. A Computer Inside the Computer
+
+**OWNER EDITS (review doc, 2026-12-03 evening; follow these over anything below):**
+- Message reworded by owner: "About a third of the code was written for an imaginary vector machine, sacrificing speed to save space so the software fits."
 
 **Title / subtitle.** Keep title. Suggested shorter subtitle (NEW): "A third of Apollo 11's code was written for an imaginary vector machine. It ran about twenty times slower, and without it the software would not have fitted."
 
@@ -405,6 +413,11 @@ Three jobs, no conflict, because you don't rendezvous while you land and you don
 ---
 
 ## Post 4. Every Bit Had a Price
+
+**OWNER EDITS (review doc, 2026-12-03 evening; follow these over anything below):**
+- DECIDED: posts 4/5 recut kept; title "Every Bit Had a Price"; math-against-the-clock.md stays in the repo until posts 4 and 5 are drafted.
+- DELETED by owner: §E, the AI-quantization parallel (8- and 4-bit models). The post needs a new closer: end on the key sentence "Precision is not a property of the mathematics. It is a budget you spend, and the Apollo programmers wrote down where they spent every bit."
+- NEW (owner idea): a worked example that shows the problem. Take one typical calculation and show it the way we would do it normally (floating point), then the way the AGC did it (scaled fractions, interpreter steps), step by step like a proof, with the precision climbing to acceptable as steps or terms are added. Strong candidate for the opening or the centrepiece; it can absorb the "How many terms of sine?" interactive. Pick a calculation the code actually does (e.g. SPSIN's three-term sine, or one Kepler pass).
 
 (Source: `math-against-the-clock.md`, repo root, draft 2026-12-02: its fixed-point, approximation and precision sections. **Recut 2026-12-03:** the draft's timing half (the conic price list, the Kepler search and its twenty-try cap, "Why they timed it") moved to post 5, "Math Against the Clock", which now owns everything about seconds. This post owns everything about bits. The recut is a proposal for the owner; the previous post 4 outline is in git at a8d0942.)
 
