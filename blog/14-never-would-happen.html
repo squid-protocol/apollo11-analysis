@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Never Would Happen</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../tools/article.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Never Would Happen</h1>
+<p class="subtitle">Margaret Hamilton was told Apollo’s astronauts would
+never call up the launch-pad program in flight. On Apollo 8, one did.
+The command module’s code before and after shows what changed.</p>
+</header>
+<!--
+DRAFT SHELL for gitgalaxy.io: series post 9 of 12 (Part 3, "Failure"), file 14. Planning copy, kept in the repo.
+Outline: blog/outlines/part2-3-landing-and-failure.md, 'Post 9. "Never Would Happen"', with the owner's edits of
+2026-12-03 evening (no interactive; the GTSCPSS guard quoted inline as a short code block).
+Source material: blog/05-when-to-give-up.md "What it says about hope" (the Hamilton paragraph and the Apollo 14
+paragraph move here; draft 05 keeps a one-line pointer). Fact check: blog/outlines/fact-check-2026-12-03.md rows 94-99.
+Owns (one home per fact): Hamilton, Lauren and P01; "Never would happen"; Lovell's Apollo 8 entry; the NODOP01 guard
+(Comanche 055) and its absence (Colossus 237/249); the Apollo 14 solder and Eyles's 61 keystrokes.
+Code: every AGC quote is from Virtual AGC at commit b2608ca, checked with tools/check_quotes.py; "##" transcriber
+lines are left out of quotes and code blocks. Provenance: Colossus 237 and 249, Comanche 055, Artemis 072 and
+Luminary 131 are original listings; Comanche 045 (Apollo 10) and Luminary 178 (Apollo 14) are reconstructions
+whose checksums match NASA's drawings, so we cite their instructions and never quote their comments
+(earlier_missions/FINDING.md, later_missions/FINDING.md).
+Memory overlap (W-matrix vs P01 storage) checked by assembling Colossus 237 with the Virtual AGC assembler (yaYUL from
+the same checkout, 0 fatal errors): W = E5,1400-1641; P01/system-test storage starts at E5,1400 (AZIMUTH), LENGTHOT
+E5,1412, GENPL E5,1444.
+Revised 2026-12-04 after four reviews (blog/reviews/post09-never-would-happen-2026-12-04.md).
+Conventions as in the other drafts: "EDITOR" notes are for us and come out before publishing.
+-->
+<blockquote>
+<p><strong>Draft.</strong> Part 9 of 12. The code is quoted from the
+Virtual AGC transcription of the Apollo flight programs (commit b2608ca)
+and linked to its lines. Before-and-after comparisons use listings typed
+from original printouts unless the text says a program is a
+reconstruction. People’s words come from transcripts and interviews,
+cited where they appear.</p>
+</blockquote>
+<p>Margaret Hamilton led the software work for the command module at
+MIT’s Instrumentation Laboratory, and she often brought her daughter
+Lauren to the lab on nights and weekends. As Hamilton has told it,
+Lauren, then four, was playing astronaut at a simulator one day and
+crashed it. She had called up P01, a program meant only for the launch
+pad, “in the middle of the mission”, in Hamilton’s words (<a
+href="https://www.technologyreview.com/2019/08/16/579/margaret-hamilton/">MIT
+Technology Review, 2019</a>; <a
+href="https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007">MIT
+News, 2026</a>). Hamilton wanted the flight software to refuse. On
+Christmas Day 1968, on the way home from the Moon, an astronaut made the
+same keystroke. The listings for Apollo 8 and Apollo 11 show what the
+program did before that day, and what it did after.</p>
+<!-- EDITOR: the Lauren story is second-hand in every version we have (TR 2019 quoting her; MIT News 2026; the FT obituary). TR says "the team's simulators", MIT News "the command module simulator". Check Lauren's age against the dates: if she was born in 1959, "four" would put the incident before the Apollo flight-software work. -->
+<p>Programs on the Apollo computer had numbers. A crewman asked for one
+by typing Verb 37, the program number and ENTER on the <a
+href="06-the-fourth-astronaut.html">keyboard</a>. P01 was the first step
+of readying the spacecraft’s guidance platform before launch. The
+platform is a set of gyroscopes on gimbals that holds still in space
+while the spacecraft turns around it, so the computer can always tell
+which way the ship is pointing. On the pad, P01 let the platform find
+its bearings against the spinning Earth. In flight, with the platform
+already lined up on the stars, starting P01 throws that alignment
+away.</p>
+<p>In 2001, at the first conference of MIT’s Apollo Guidance Computer
+History Project, Hamilton described the argument this way (<a
+href="http://web.archive.org/web/2005/http://hrst.mit.edu/hrs/apollo/public/conference1/hamilton-intro.htm">transcript</a>):</p>
+<blockquote>
+<p>“And one of the things I remember trying very hard to do was to get
+permission to be able to put more error detection and recovery into the
+software. So that if the astronaut made a mistake, the software would
+come back and say”You can’t do that.” But we were forbidden to put that
+software in because it was more software to debug, to work with. So one
+of the things that we were really worried about is what if the astronaut
+made a mistake – We were also told that the astronauts would never make
+any mistakes, because they were trained never to make mistakes.
+(Laughter) So we were very worried that what if the astronaut, during
+mid-course, would select pre-launch, for example? Never would happen,
+they said. Never would happen. (Laughter) It happened.”</p>
+</blockquote>
+<p>What went in instead was a sentence in the documentation. In the same
+talk she quoted it from memory: “Do not select PO1 mid course.” Of that
+note, after Apollo 8, she said: “I was so happy that that [sic] it was
+in there.”
+<!-- DECIDED (owner 2026-12-03): "mid course", her spelling "PO1". In the same talk she also gives it as "do not select PO1 during flight." Wired (2015) prints "Do not select P01 during flight." --></p>
+<p>Hamilton died on 30 September 2026, at 90 (<a
+href="https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007">MIT
+News</a>). Her team’s habit of asking what a person at the keyboard
+might do wrong runs through the programs this series reads. This post
+follows one of those warnings into the code.</p>
+<h2 id="christmas-day-1968">Christmas Day, 1968</h2>
+<p>Apollo 8 was the first crewed flight to the Moon. Four days after
+launch it had left lunar orbit and was coasting home, and Jim Lovell,
+the command module pilot, was taking star sightings for navigation. In
+Houston it was Christmas Day (“How was Christmas at your house today?”
+Bill Anders asked the ground at 102:08:16). At 106 hours 27 minutes into
+the flight, Lovell called down (<a
+href="https://apollojournals.org/afj/ap08fj/24day5_green.html">Apollo 8
+Flight Journal, day 5</a>):</p>
+<blockquote>
+<p>106:27:28 Lovell: Roger. For some reason, we suddenly got a Program
+01 and a ‘No Attitude’ light on our computer.</p>
+</blockquote>
+<p>The “No Attitude” light meant the computer no longer knew which way
+the ship was pointing. Michael Collins, the capsule communicator that
+day, who would fly to the Moon on Apollo 11 seven months later, asked
+whether the crew had keyed “Verb 37 Enter. 01 Enter” (106:30:04). Half
+an hour later Lovell had worked it out:</p>
+<blockquote>
+<p>107:01:02 Lovell: It was my goof; I must have put in 3701 instead of
+3723 and star 01.</p>
+</blockquote>
+<p>He meant to call up P23, the star-sighting program, and then name
+star 01. The 01 was the next thing he would type anyway; it went in one
+step early, as the program number.</p>
+<p>The recovery took the rest of the hour. On Houston’s instructions the
+crew realigned the platform on two stars, and Frank Borman reported it
+done at 106:48:29, about 21 minutes after the error. The ground then
+radioed up a reference orientation and Lovell fine-tuned the platform to
+it, finishing at about 107:00:38. The spacecraft’s estimate of its own
+position and velocity was untouched (“your state vector is just fine;
+it’s still tickety-poo,” Collins said at 107:05:51). Popular accounts,
+including the 2019 magazine article and the 2026 obituary, say Apollo
+8’s navigation data vanished. The transcript does not support that.</p>
+<p>One thing had been damaged. Collins at 107:38:44: “Your W-matrix
+shared some memory locations with P01; therefore, the W-matrix that you
+have right now is not a good one”. The W-matrix is the computer’s
+running estimate of how far to trust its own navigation, the weighting
+that decides how much each new star sighting moves the answer. Houston
+read up a short procedure to reset it to the values loaded earlier in
+the flight, and at 108:09:56 Collins confirmed it was “the only thing in
+the computer memory that is changed”.</p>
+<p>“Shared some memory locations” is a claim about the code, and we
+checked it. The command module had 2,048 words of memory it could write
+to, and programs that never ran at the same time were laid on top of
+each other in it (<a href="08-many-tenants.html">Many Tenants</a> tells
+that story). In Colossus 237, the program Apollo 8 flew, the W-matrix
+and P01’s working numbers are assigned to the same block (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ERASABLE_ASSIGNMENTS.agc#L2627-L2632">ERASABLE_ASSIGNMENTS.agc,
+lines 2627-2632</a> and <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ERASABLE_ASSIGNMENTS.agc#L2819-L2821">lines
+2819-2821</a>). We assembled the program with Virtual AGC’s assembler to
+be sure, and both start at the same address. The memory plan made the
+same bet as the missing check: P01 would never run once the ship had
+left the pad.</p>
+<h2 id="apollo-8s-program-and-apollo-11s">Apollo 8’s program, and Apollo
+11’s</h2>
+<p>Here is where Verb 37 sent the computer when the program number was
+01, in Colossus 237:</p>
+<pre><code>GTSCPSS     CAF ONE     # CALLED BY V37.
+        TS  GEOCOMP1    # THIS IS THE LEAD IN FOR COMPASS.</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/IMU_CALIBRATION_AND_ALIGNMENT.agc#L856-L857">Colossus237,
+IMU_CALIBRATION_AND_ALIGNMENT.agc, lines 856-857</a></small></p>
+<p>It sets the gyrocompass going. Nothing asks whether the spacecraft is
+still on the pad. We searched the whole path from the keyboard to these
+lines for a check somewhere else, and there is none. Colossus 249, the
+next command module program, flown on Apollo 9, opens P01 the same way
+(<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc#L882">line
+882</a>). That has a simple explanation in MIT’s own records: Colossus
+249 was released to the rope manufacturer in October 1968, two months
+before Apollo 8 flew (MIT R-700, Vol. III, Table 4-II). It was finished
+before anyone had made the mistake for real.</p>
+<p>Comanche 055, the program in Apollo 11’s command module, starts P01
+differently:</p>
+<pre><code>GTSCPSS     CA  FLAGWRD1    # CALLED BY V37
+        MASK    NOP01BIT
+        EXTEND
+        BZF GTSCPSSA
+        TC  POODOO
+        OCT 1521        # NODO ALARM FOR P01 - P11 ALREADY DONE</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/IMU_CALIBRATION_AND_ALIGNMENT.agc#L870-L876">Comanche055,
+IMU_CALIBRATION_AND_ALIGNMENT.agc, lines 870-876</a> (one transcriber’s
+page mark inside the range is left out)</small></p>
+<p>It looks at one bit in a word of flags. If the bit is clear, it
+carries on into the old gyrocompass code. If it is set, it raises alarm
+1521 and gives up the request through POODOO, the computer’s “abandon
+this program” routine (<a href="12-carry-on.html">Carry On</a> describes
+it). The bit is called NODOP01, “P01 NOT ALLOWED” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L512-L513">ERASABLE_ASSIGNMENTS.agc,
+lines 512-513</a>), and it is set by P11, the program that starts at
+liftoff (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P11.agc#L233-L234">P11.agc,
+lines 233-234</a>). From the moment the rocket leaves the pad, P01 is
+locked out, and nothing in the program unlocks it. The programmers made
+sure the lock survives even the crew’s own full reset, which in Apollo
+8’s program put every switch back to its starting value:
+<code>MASK    NOP01BIT    # LEAVE NODOP01 FLAG UNTOUCHED</code> (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_START_AND_RESTART.agc#L238-L241">FRESH_START_AND_RESTART.agc,
+lines 238-241</a>). The same lock covers P07, a ground test of the
+platform, and the alarm list names the mistake outright: “P01 ILLEGALLY
+SELECTED” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L982">ASSEMBLY_AND_OPERATION_INFORMATION.agc,
+line 982</a>).</p>
+<details>
+<summary>
+For the curious: the full before and after
+</summary>
+<ul>
+<li><strong>Apollo 8’s other guards.</strong> Verb 37 in Colossus 237
+did refuse new programs at awkward moments, with alarm 1520 (“V37
+REQUEST NOT PERMITTED AT THIS TIME”), and switched to the idle program
+if the engine was burning (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L784-L832">FRESH_START_AND_RESTART.agc,
+lines 784-832</a>; <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L912">alarm
+list, line 912</a>). None of them looks at which program was asked for.
+P01 is in the table of programs Verb 37 accepts (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L1205">line
+1205</a>), which sends it through a one-line lead-in (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/SYSTEM_TEST_STANDARD_LEAD_INS.agc#L131">SYSTEM_TEST_STANDARD_LEAD_INS.agc,
+line 131</a>) to the lines above. NODOP01 and alarm 1521 appear nowhere
+in Colossus 237 or 249.</li>
+<li><strong>The reset.</strong> Colossus 237’s fresh start resets all
+the flag words (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L206-L224">FRESH_START_AND_RESTART.agc,
+lines 206-224</a>).</li>
+<li><strong>P07.</strong> In Colossus 237, Verb 92 checked only that the
+computer was idle (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/EXTENDED_VERBS.agc#L462">EXTENDED_VERBS.agc,
+line 462</a>). Comanche 055 adds “IS NODOP01 FLAGBIT ON? (SET BY P11)”
+(<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXTENDED_VERBS.agc#L492-L498">EXTENDED_VERBS.agc,
+lines 492-498</a>).</li>
+<li><strong>The size of the change.</strong> Six files: the P01 entry,
+the flag definition, P11, the fresh start, Verb 92 and the alarm
+list.</li>
+<li><strong>Later programs.</strong> Artemis 072, the command module
+program for Apollo 15 to 17, opens P01 with the same check under a new
+alarm number, 21521 (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Artemis072/IMU_CALIBRATION_AND_ALIGNMENT.agc#L702-L707">IMU_CALIBRATION_AND_ALIGNMENT.agc,
+lines 702-707</a>), listed as “P01 OR P07 ILLEGALLY SELECTED” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Artemis072/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L996">line
+996</a>); the new number belongs to a renumbering of the whole
+list.</li>
+</ul>
+</details>
+<p>When did the lock arrive? MIT’s records list Comanche 44 (February
+1969) and Comanche 45 Rev. 2 (April 1969, flown on Apollo 10) as the
+next command module releases after Colossus 249 (R-700, Table 4-II),
+though that table lists releases to the manufacturer, not every internal
+revision. Neither original listing has survived. Virtual AGC rebuilt
+Comanche 44, and then 45, starting from Comanche 055, and the rebuilt
+045 matches NASA’s recorded checksums; its P01 entry has the same
+instructions (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche045/IMU_CALIBRATION_AND_ALIGNMENT.agc#L847-L853">IMU_CALIBRATION_AND_ALIGNMENT.agc,
+lines 847-853</a>). Because it was built partly from the very program we
+are comparing it with, it is weak evidence on its own. So the lock was
+certainly on Apollo 11 and probably on Apollo 10.</p>
+<p>What the code cannot tell us is why. MIT’s obituary of Hamilton says
+that after Apollo 8 “her proposed changes were integrated into the
+program” (<a
+href="https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007">MIT
+News, 2026</a>). The listings agree on timing: no lock in the two
+programs finished before the flight, a lock in the ones we can read from
+after it. But the same obituary repeats the vanished-navigation story
+the transcript contradicts, and we have not found the change request
+that ordered the lock, or Hamilton describing it in her own words.
+<!-- UNVERIFIED: that the guard was added because of Apollo 8. MIT News asserts it; the code shows only before and after. --></p>
+<p>The objection she reported deserves its due. Every check in a flight
+program cost words of a memory that could not be changed once it was
+woven into rope, time on a busy processor, and the testing Hamilton
+names. Astronauts trained for months on these keyboards, so leaving P01
+unguarded was not a foolish bet. In the lunar module the question never
+came up: Luminary 099, Apollo 11’s lunar module program, has no program
+01 in its Verb 37 table at all (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L1125-L1155">FRESH_START_AND_RESTART.agc,
+lines 1125-1155</a>), so the same keystrokes there would only have lit
+the operator error light.</p>
+<h2 id="the-other-way-round-apollo-14">The other way round: Apollo
+14</h2>
+<p>On Apollo 14, two years later, the fault was in the hardware and the
+protection had to come from people. The night before the landing, with
+Alan Shepard and Edgar Mitchell in the lunar module <em>Antares</em>,
+Houston saw the computer reading the ABORT button as pressed. Nobody had
+pressed it. When the crew tapped the panel next to the button the signal
+went away, then came back, which “suggested that the abort switch
+problem was caused by a stray piece of solder floating around in the
+switch” (<a
+href="https://apollojournals.org/alsj/a14/a14.landing.html">Apollo Lunar
+Surface Journal, Apollo 14 landing</a>).</p>
+<p>During the descent, the abort monitor (<a
+href="13-the-only-way-home.html">The Only Way Home</a> describes it) would
+have taken a single false press as a real one, and the landing would
+have been over. The monitor, though, skips the button if the program
+already running is P71, the abort program, since there is no point
+starting an abort during an abort. So MIT worked out a procedure that
+told the computer an abort was already running. Don Eyles, who had
+written the monitor, put it this way: “The workaround simply changed a
+few registers, first to fool the abort monitor into thinking that an
+abort was already in progress, and then to clean up afterward so that
+the landing could continue unaffected. The procedure radioed up and
+flawlessly executed by the astronauts involved 61 DSKY keystrokes.” (<a
+href="https://www.doneyles.com/LM/Tales.html">Eyles, “Tales from the
+Lunar Module Guidance Computer”, 2004</a>).</p>
+<details>
+<summary>
+The check the trick relied on
+</summary>
+<pre><code>10,11       CA  FLAGWRD9    # IS THE LETABORT FLAG SET ?
+        MASK    LETABBIT
+        EXTEND
+        BZF LANDISP     # NO. PROCEED TO R10.
+
+P71NOW?     CS  MODREG      # YES.  ARE WE IN P71 NOW?
+        AD  1DEC71
+        EXTEND
+        BZF LANDISP     # YES.  PROCEED TO R10.</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary131/P70-P71.agc#L62-L70">Luminary131,
+P70-P71.agc, lines 62-70</a>: the Apollo 13 program, the last lunar
+module listing typed from a printout before Apollo 14. MODREG holds the
+number of the running program. Apollo 14’s own program, Luminary 178,
+survives only as a reconstruction, with the same check (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary178/P70-P71.agc#L68-L74">lines
+68-74</a>).</small></p>
+</details>
+<p>About four minutes before ignition, Shepard read out the first entry
+and Mitchell keyed it: “NOUN 62 is VERB 21, NOUN 01 ENTER, 10 10, ENTER;
+107, ENTER” (107:58:11). The 107 is P71’s number, written in the octal
+digits the keyboard used for raw memory. The descent engine lit at
+108:02:29. Mitchell keyed the rest of the entries with the engine
+burning, ending by putting the real landing program’s number back, and
+told Shepard “you can reduce your Throttle to Minimum” (108:03:32). At
+108:03:57: “Okay, Houston. The procedure is complete.”
+<!-- EDITOR: the expert review (2026-12-04) reads the ALSJ commentary (Fjeld at 107:28:19; 108:02:54 citing Mission Report Table 8-V) as: the MODREG trick stopped the automatic throttle-up, and Shepard advanced the throttle by hand at about 27 s. Confirm in the ALSJ before stating the manual throttle-up outright. ALSJ times: first entry 107:58:11-107:58:26, ignition 108:02:29, remaining entries 108:02:58-108:03:57. --></p>
+<p>The rope could not change. The memory that could, the same 2,048
+words that had cost Apollo 8 its W-matrix, was the only way in, and the
+protection came from people at a keyboard typing into it with the engine
+running. Eyles notes that the lesson stuck. By Apollo 17 he was testing
+“erasable memory programs”, snippets of code that could be loaded into
+spare working memory “to handle certain malfunctions — an idea that was
+a legacy of the Apollo 14 incident” (Eyles, “Tales”).
+<!-- EDITOR: the dash in this quote is the HTML entity &#151; in Eyles's page (an em dash). --></p>
+<h2 id="what-nobody-foresaw">What nobody foresaw</h2>
+<p>The flight programs could guard only against what someone had
+imagined. A child at a simulator showed one mistake a trained crew could
+make, and the programs that flew after Apollo 8 refused it. Hamilton had
+wanted that refusal before the flight. What she was allowed was a
+sentence in the documentation, and more than thirty years later she said
+she was glad it had been there.</p>
+<!-- EDITOR: the 2001 talk, per the expert review, also says controllers went back to "read the program notes" after Apollo 8; the full block could not be re-fetched. Proof the whole 2001 quote and this sentence against the transcript by hand. -->
+<p>Knowing only what Lauren had done, would you have spent the memory on
+the check in 1968?</p>
+<p>Part 4 reads the code as a record, beginning with <a
+href="11-two-spacecraft-one-program.html">Two Spacecraft, One
+Program</a>.</p>
+<h2 id="before-publishing">Before publishing</h2>
+<ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-04 review
+fixes: Lauren hedged as Hamilton’s telling and split from the 2001 talk;
+“extra sightings” cut (Collins 107:38:44 resets the W-matrix to the
+post-TEI values); Comanche 44/45 provenance corrected (both rebuilt from
+055; MAIN.agc header “Created from Comanche 44”); “Comanche 45 Rev. 2,
+April 1969” per R-700; vanished-navigation story flagged against the
+AFJ; “lied” and “went to full throttle” removed; Apollo 14 fix credited
+to MIT; RCS aside and the summary section cut.</label></p></li>
+<li><p><label><input type="checkbox" />Lauren’s age vs the dates (see
+EDITOR note under the opening).</label></p></li>
+<li><p><label><input type="checkbox" />Proof the full 2001 block quote
+by hand (the expert could check fragments only).</label></p></li>
+<li><p><label><input type="checkbox" />Apollo 14 manual throttle-up:
+confirm in the ALSJ before stating it (EDITOR note).</label></p></li>
+<li><p><label><input type="checkbox" />Owner call: keep the one-line
+closing question (publisher) or cut it (HN).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />Hamilton’s 2001 words
+copied from the conference transcript (archived hrst.mit.edu page, 27
+July 2001); spelling “PO1” and “mid course” kept (owner decision
+2026-12-03). The talk does not mention Lauren.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />Lauren: Hamilton’s own
+words “in the middle of the mission” are from MIT Technology Review
+(Cara Giaimo, 16 August 2019); MIT News 2026 tells the same story. Both
+are articles quoting her; we found no account in her own writing (her
+IEEE Software 2018 article does not tell it).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />Apollo 8 times and
+words from the Apollo 8 Flight Journal, day 5 (Green Team): 106:27:28,
+106:30:04, 106:48:29, 106:55:08, 107:00:38, 107:01:02, 107:05:51,
+107:38:44, 108:09:56; Christmas from 102:08:16.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />W-matrix overlap:
+Colossus 237 ERASABLE_ASSIGNMENTS.agc 2623-2632 and 2817-2831; assembled
+with yaYUL from the b2608ca checkout (0 fatal errors): W at E5,1400 (162
+words), system-test storage from E5,1400.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />Guard absent: Colossus
+237 IMU_CALIBRATION_AND_ALIGNMENT.agc:856, Colossus 249 :882; no NODOP01
+or OCT 1521 anywhere in either (grep). V37 path checked
+(FRESH_START_AND_RESTART.agc 775-850, table 1153/1205, lead-in
+SYSTEM_TEST_STANDARD_LEAD_INS.agc:131).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />Guard present:
+Comanche 055 IMU_CALIBRATION_AND_ALIGNMENT.agc 870-876,
+ERASABLE_ASSIGNMENTS.agc 512-513, P11.agc 233-234,
+FRESH_START_AND_RESTART.agc 238-241, EXTENDED_VERBS.agc 492-498,
+ASSEMBLY_AND_OPERATION_INFORMATION.agc 982. Comanche 045
+(reconstruction) 847-853; Artemis 072 (original) 702-707 and 996;
+Comanche 067/072 and Skylark 048 (reconstructed or disassembled) also
+have it.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />Release dates: R-700
+Vol. III (Hall, August 1972), Table 4-II, printed p. 153: Colossus 249
+to manufacturer Oct. 1968; Comanche 44 Feb. 1969, Comanche 45 Mar. 1969.
+EDITOR: eyeball the page number on the ibiblio scan (we read the
+Computer History Museum copy).</label></p></li>
+<li><p><label><input type="checkbox" />OPEN: was the guard added because
+of Apollo 8? MIT News (2026) says so; the code agrees on timing only.
+Look for the Colossus 2 / Comanche program change request (PCR) list,
+Hamilton’s oral histories, or <em>Sunburst and Luminary</em>. Until then
+the text says “the code cannot tell us why”.</label></p></li>
+<li><p><label><input type="checkbox" />OPEN: “Comanche 44 was the first
+CM release after Apollo 8” reads Table 4-II, which lists releases to the
+manufacturer, not every internal revision.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />Apollo 14: solder
+hedged (“suggested”, ALSJ); 61 keystrokes and “I had written the code”
+in Eyles’s own text (Tales, 2004); times from the ALSJ transcript;
+MODREG check in Luminary 131 P70-P71.agc 62-70 (original), Luminary 178
+68-74 (reconstruction), Luminary 099 78-87.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />Date dropped (“the
+night before the landing”): the abort bit was seen at 104:29:57, late 4
+Feb Houston time (expert).</label></p></li>
+<li><p><label><input type="checkbox" />ALSJ attributes the MODREG plan
+to MIT through Paul Fjeld’s commentary; the “backside pass” wording is
+the Journal’s. Eyles’s own longer account (<em>Sunburst and
+Luminary</em>, 2018) is not read.</label></p></li>
+<li><p><label><input type="checkbox" />Link targets: posts 7 and 8
+(<code>12-carry-on.md</code>, <code>13-the-only-way-home.md</code>) are
+being drafted in parallel; check the LETABORT and POODOO ladder wording
+matches them.</label></p></li>
+<li><p><label><input type="checkbox" />Reader test: can someone who has
+not read posts 1, 3, 7 and 8 follow it?</label></p></li>
+<li><p><label><input type="checkbox" />Retarget links to other posts
+when the series is published.</label></p></li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Margaret Hamilton, remarks, Apollo Guidance Computer History
+Project, first conference, MIT, 27 July 2001: <a
+href="http://web.archive.org/web/2005/http://hrst.mit.edu/hrs/apollo/public/conference1/hamilton-intro.htm">archived
+transcript</a> (also at <a
+href="https://wayback.archive-it.org/9060/20230418124557/https://authors.library.caltech.edu/5456/1/hrst.mit.edu/hrs/apollo/public/conference1/hamilton-intro.htm">archive-it</a>).</li>
+<li>Cara Giaimo, <a
+href="https://www.technologyreview.com/2019/08/16/579/margaret-hamilton/">“Margaret
+Hamilton”</a>, <em>MIT Technology Review</em>, 16 August 2019 (Lauren
+and P01, in Hamilton’s words).</li>
+<li><a
+href="https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007">“Margaret
+Hamilton, computing pioneer who led software development for the Apollo
+program, dies at 90”</a>, MIT News, 7 October 2026.</li>
+<li>Robert McMillan, <a
+href="https://www.wired.com/2015/10/margaret-hamilton-nasa-apollo/">“Her
+Code Got Humans on the Moon—And Invented Software Itself”</a>,
+<em>Wired</em>, 13 October 2015 (the note’s “during flight”
+wording).</li>
+<li>Apollo Flight Journal, <a
+href="https://apollojournals.org/afj/ap08fj/24day5_green.html">Apollo 8,
+day 5: the Green Team</a>.</li>
+<li>Apollo Lunar Surface Journal, <a
+href="https://apollojournals.org/alsj/a14/a14.landing.html">Apollo 14:
+landing at Fra Mauro</a>.</li>
+<li>Don Eyles, <a href="https://www.doneyles.com/LM/Tales.html">“Tales
+from the Lunar Module Guidance Computer”</a>, AAS 04-064, 6 February
+2004.</li>
+<li>Eldon C. Hall, <a
+href="https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf">R-700,
+<em>MIT’s Role in Project Apollo</em>, Vol. III: Computer Subsystem</a>,
+MIT Charles Stark Draper Laboratory, August 1972, Table 4-II,
+p. 153.</li>
+<li>Virtual AGC, source code of Colossus 237 and 249, Comanche 045 and
+055, Artemis 072, Luminary 099, 131 and 178, commit b2608ca: <a
+href="https://github.com/virtualagc/virtualagc"
+class="uri">https://github.com/virtualagc/virtualagc</a>; provenance
+from the <a
+href="https://www.ibiblio.org/apollo/Colossus.html">Colossus</a> and <a
+href="https://www.ibiblio.org/apollo/Luminary.html">Luminary</a> pages
+and this repo’s <code>earlier_missions/FINDING.md</code> and
+<code>later_missions/FINDING.md</code>.</li>
+</ul>
+</body>
+</html>
