@@ -232,7 +232,7 @@ The programmers wrote down what every long calculation cost, and they built a co
 
 ## Sources
 
-- How we measured: [methods for this post](methods/05-math-against-the-clock.md), and [the rules for the whole series](methods/index.md).
+- How we measured: [methods for this post](methods/05-math-against-the-clock.md), and [the rules for the whole series](methods/index.md); terms are in the [glossary](methods/glossary.md).
 - Luminary 099 and Comanche 055 source (Virtual AGC transcription), [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit b2608ca. File names and line links are that commit's.
 - Don Eyles, ["Tales from the Lunar Module Guidance Computer"](https://www.doneyles.com/LM/Tales.html), AAS 04-064, 2004: Laning's Executive, the boxcar comparison, "took turns", variable SERVICER.
 - NASA, *Apollo 11 Mission Report*, MSC-00171, November 1969, Table 5-I (first 1202 at 102:38:22 mission time; launch 13:32:00 GMT on 16 July 1969, so 4:10:22 PM EDT on 20 July).

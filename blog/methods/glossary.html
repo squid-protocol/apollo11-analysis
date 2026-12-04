@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Glossary</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../../tools/article.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Glossary</h1>
+<p class="subtitle">The words the Apollo 11 series uses for the computer
+and its code, one definition each.</p>
+</header>
+<!--
+One definition per term for the whole series (plan step 3, 2026-12-04). Definitions are taken from the posts'
+own wording, so a post and this page never disagree; if a post's definition changes, change it here too.
+Not quoted 1969 text; the posts carry the quotes and their line links.
+-->
+<p>Each post explains its terms where they first appear. This page
+collects them in one place, in the series’ words.</p>
+<h2 id="the-machine">The machine</h2>
+<ul>
+<li><strong>AGC (Apollo Guidance Computer):</strong> the computer built
+for Apollo, one in each spacecraft. The command module’s is sometimes
+called the CMC, the lunar module’s the LGC.</li>
+<li><strong>CM, LM:</strong> the command module (<em>Columbia</em> on
+Apollo 11), which carried the crew to the Moon and back, and the lunar
+module (<em>Eagle</em>), which landed.</li>
+<li><strong>Word:</strong> one cell of the computer’s memory, 15 bits
+plus a check bit. Most instructions take one word.</li>
+<li><strong>Erasable memory (working memory):</strong> the 2,048 words
+that held everything that changed in flight: where the spacecraft was,
+how fast it was going, which program was running.</li>
+<li><strong>Fixed memory, core rope:</strong> the 36,864 words that held
+the programs, woven by hand into rope before launch and impossible to
+change in flight.</li>
+<li><strong>Octal:</strong> numbers in base 8, the way the programmers
+wrote addresses and machine words.</li>
+<li><strong>Fixed point, scale:</strong> the computer had no decimal
+point it could move. Each number was stored as a fraction, and the
+programmer chose, and wrote in the margin, what range it stood for (<a
+href="../15-every-bit-had-a-price.html">Every Bit Had a Price</a>).</li>
+<li><strong>DSKY (display and keyboard):</strong> the crew’s
+calculator-like panel of keys, digits and lamps.</li>
+</ul>
+<h2 id="the-programs">The programs</h2>
+<ul>
+<li><strong>Comanche 055, Luminary 099:</strong> the programs that flew
+on Apollo 11, Comanche in the command module and Luminary in the lunar
+module. The number is the revision.</li>
+<li><strong>Program number (P-number):</strong> a mission program,
+called up by number: P00 is the idle program, P63 to P66 the landing,
+P70 and P71 the aborts.</li>
+<li><strong>Verb and noun:</strong> the crew’s grammar at the keyboard.
+The verb is the action (Verb 16, “monitor decimal”: show a value and
+update it about once a second; Verb 37: change program), the noun the
+thing acted on. Buzz Aldrin’s Verb 16 Noun 68 watched DELTAH, the gap
+between the landing radar’s altitude and the computer’s.</li>
+<li><strong>Pinball:</strong> the part of the program that runs the
+keyboard and display.</li>
+<li><strong>Native code:</strong> instructions the computer’s hardware
+runs directly.</li>
+<li><strong>Interpreter:</strong> a program, about 2,000 words of native
+code, that reads instructions written for an imaginary machine and
+carries each one out using native code. There was no second processor
+(<a href="../09-computer-inside.html">A Computer Inside the
+Computer</a>).</li>
+<li><strong>Interpretive code:</strong> the instructions for that
+imaginary machine, written in the same source files; entered with
+<code>TC INTPRET</code> and left with <code>EXIT</code>.</li>
+</ul>
+<h2 id="running-many-things-at-once">Running many things at once</h2>
+<ul>
+<li><strong>Job:</strong> a piece of work the computer runs when it has
+time, in order of priority.</li>
+<li><strong>Task:</strong> a short piece of work that must run at a set
+moment.</li>
+<li><strong>Executive:</strong> the part of the program that gives each
+job a priority and decides which job runs next.</li>
+<li><strong>Waitlist:</strong> the list of timed tasks, each booked to
+run at its moment.</li>
+<li><strong>Core set:</strong> the block of 12 words a job needs to run
+in. The lunar module had eight, so no more than eight jobs could wait at
+once.</li>
+<li><strong>VAC area:</strong> a scratch pad for the vectors of a job
+written in interpretive code. The lunar module had five.</li>
+<li><strong>SERVICER:</strong> the navigation and guidance job that ran
+every two seconds during a burn: read the accelerometers, update
+position and speed, steer.</li>
+<li><strong>Tenant:</strong> our word, not the programmers’, for a
+variable that shares a word of working memory with others at different
+times (<a href="../08-many-tenants.html">Two Thousand Words, Many
+Tenants</a>).</li>
+</ul>
+<h2 id="when-things-go-wrong">When things go wrong</h2>
+<ul>
+<li><strong>Program alarm:</strong> a numbered code the computer shows
+when something is wrong. 1202 meant the Executive had run out of core
+sets, 1201 out of VAC areas.</li>
+<li><strong>Restart (software restart):</strong> the computer drops all
+work in progress and starts again the jobs marked as worth bringing
+back, from their last checkpoints.</li>
+<li><strong>Checkpoint (phase change):</strong> a note a program writes
+as it runs, saying where to resume after a restart.</li>
+<li><strong>POODOO:</strong> the routine that abandons the current
+program after an alarm.</li>
+</ul>
+<h2 id="time">Time</h2>
+<ul>
+<li><strong>MET (mission elapsed time):</strong> hours, minutes and
+seconds since launch. The series also gives US Eastern time (EDT in July
+1969).</li>
+</ul>
+</body>
+</html>

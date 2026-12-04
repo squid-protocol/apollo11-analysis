@@ -235,7 +235,7 @@ Bits were one budget. The other was time, and [Math Against the Clock](16-math-a
 
 ## Sources
 
-- How we measured: [methods for this post](methods/04-every-bit-had-a-price.md), and [the rules for the whole series](methods/index.md).
+- How we measured: [methods for this post](methods/04-every-bit-had-a-price.md), and [the rules for the whole series](methods/index.md); terms are in the [glossary](methods/glossary.md).
 - Luminary099 and Comanche055 source (Virtual AGC transcription), [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit b2608ca; file names and line links are that commit's.
 - Eldon C. Hall, [R-700, *MIT's Role in Project Apollo*, Vol. III: Computer Subsystem](https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf), MIT Charles Stark Draper Laboratory, August 1972, Table 2-I, p. 27 (word length and machine figures).
 - Cecil Hastings Jr., *Approximations for Digital Computers*, Princeton University Press, 1955.

@@ -177,7 +177,7 @@ The interpreter saved program memory. Working memory was tighter still, 2,048 wo
 
 ## Sources
 
-- How we measured: [methods for this post](methods/02-computer-inside.md), and [the rules for the whole series](methods/index.md).
+- How we measured: [methods for this post](methods/02-computer-inside.md), and [the rules for the whole series](methods/index.md); terms are in the [glossary](methods/glossary.md).
 - Charles A. Muntz, [*Users Guide to the Block II AGC/LGC Interpreter*](https://www.ibiblio.org/apollo/hrst/archive/1687.pdf), MIT Instrumentation Laboratory R-489, April 1965 (purpose, p. 1; timing table §X, pp. 54-55, VXV on p. 55).
 - MIT Draper Laboratory, [R-700, *MIT's Role in Project Apollo*, Vol. III](https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf) (1972): Table 2-I; interpretive vs basic add times, p. 157.
 

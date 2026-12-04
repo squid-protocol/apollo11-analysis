@@ -1,24 +1,47 @@
-# Blog drafts (planned for gitgalaxy.io)
+# Apollo 11, read from its code (blog drafts for gitgalaxy.io)
 
-Article shells: prose, facts, factoids, data tables and the interactive pages, kept here while the pieces are planned. Each draft ends with a "Before publishing" checklist; `<!-- EDITOR -->` comments are notes for us and come out before publishing.
+A 12-post series of popular-science articles about the software that flew Apollo 11, each built on the 1969 source code itself. Every code quotation is copied from the Virtual AGC transcription and linked to its line, and every number has a methods page saying how it was counted. The rest of this repository is the research behind the posts.
 
-| # | Draft | Story | Interactive |
-|---|---|---|---|
-| 01 | [Two Spacecraft, One Program](../article.md) | How alike the command module and lunar module programs are, routine by routine (lives at the repo root) | [twin viewer](../viewer/index.html) |
-| 02 | [Mathematics Against the Clock](../math-against-the-clock.md) | Fixed-point scales, short approximations, iteration budgets and the two-second beat (lives at the repo root) | none |
-| 03 | [Math in Slices](03-math-in-slices.md) | How the AGC shared one processor: priorities, the 2-second beat, job slots, Kepler math in slices, what 1201 and 1202 mean, the restart, and the priority-versus-timetable design choice | [scheduler emulator](../emulator/index.html) |
-| 04 | [Program Alarm](04-program-alarm.md) | The Apollo 11 landing second by second: the radar switch and the power flaw, Noun 68, the five alarms, the restarts, P64 to P66, model versus flight | [landing replay](../emulator/landing.html) |
-| 05 | [When to Give Up](05-when-to-give-up.md) | The worst cases the lunar module computer was written to face, in mission order (overload, guidance with no answer, overflow mid-burn, abort, ascent-engine failure, a missed thruster failure, damaged checkpoints, the impossible, giving up), each told plainly and then shown in the code that flew; the alarm ladder; a reader exercise on deciding failures and dividing a team's time | none (quiz in the page) |
-| 06 | [The Fourth Astronaut](06-the-fourth-astronaut.md) | A field guide for the general reader: where Apollo 11's four computers sat, how the AGC worked (sensors, scheduler, interpreter, outputs), core rope, Pinball and the verb/noun grammar (real pairs from the code, the combinations Pinball refused), and how small 72 KB is; the mission as a cartoon with the program each computer ran | mission GIF (`tools/mission_gif.py`), verb/noun picker (`tools/verbnoun_data.py`) |
-| 07 | [Frequent Flyers](07-frequent-flyers.md) | Code recycling across Apollo: how much of Apollo 11's code flew on Apollo 8-10 and 12-17 (and Skylab), what the two spacecraft shared, code that crossed from the LM to the CM, the routines that went to the Moon 16 times, and a check against MIT's 1972 release counts | [lineage viewer](../lineage/index.html) (`tools/lineage_data.py`), Moon-trips chart (`tools/moontrips_chart.py`) |
-| 08 | [Two Thousand Words, Many Tenants](08-many-tenants.md) | How Apollo 11 shared 2,048 words of working memory: a map of every word's tenants (names checked against the assembled listing), the programmers' sharing rules (PRM/TMP, EQUALS vs =), run-time lending vs planned overlays, and the people in the margin comments | [memory map](../memory/index.html) (`tools/erasable_map.py`), tenants chart (`tools/memory_chart.py`) |
-| 09 | [A Computer Inside the Computer](09-computer-inside.md) | The interpreter: why a third of Apollo 11's code is written for an imaginary vector machine, how two opcodes fit in one word (decoded and checked on all 9,171 interpretive words), what it cost in time, a bracketed estimate of the memory it saved, and where each language lives | [interpreter viewer](../interpreter/index.html) (`tools/interpreter_census.py`), languages chart (`tools/interpreter_chart.py`) |
-| 10 | [The People in the Code](10-the-people-in-the-code.md) | Interactive-first series closer (planned post 12): the programmers' personality in the flight code, in four voices (childish jokes, grand quotes, thinking out loud, snark); short prose around the viewer; jokes shared across both spacecraft | [easter-egg viewer](../eggs/index.html) (`tools/eggs_data.py`: 52 eggs by voice; the 'weight of it' eggs moved to posts 1, 6 and 8, numbers retired) |
-| 11 | [Two Spacecraft, One Program](11-two-spacecraft-one-program.md) | Planned post 10, drafted from 01 (article.md, which stays for the material other posts take): the command module and lunar module programs as one shared system with two mission layers; 81% of links vs about half of code lines, and why both are true; the four kinds of difference; renamed twins | [twin viewer](../viewer/index.html); per-file chart `figures/4_file_overlap.png` (`tools/fig4_png.py`) |
+Status as of 2026-12-04: all 12 posts drafted, reviewed (four reviewer personas each, a sentence pass, a proofread, a blind A/B check) and fact-checked against the source; owner calls and figures still open. Gate status per post: [STATUS.md](STATUS.md). Plan: [PLAN-publication-2026-12-04.md](PLAN-publication-2026-12-04.md).
 
-**How we measured** (methods pages, one per post, plus the series-wide rules): [methods/index.md](methods/index.md). Counting rules, model settings and checks go there, not in the posts.
+## The series, in reading order
 
-**Series plan and detailed outlines** (12 posts in 4 parts, one home per fact, decisions pending): [outlines/README.md](outlines/README.md).
+| # | Post | File | In one line | Interactive |
+|---|---|---|---|---|
+| | **Part 1. The machine** | | | |
+| 1 | [The Fourth Astronaut](06-the-fourth-astronaut.md) (full field guide) | `06-the-fourth-astronaut.md` | Apollo 11 was flown by a 72 KB computer that you talked to in verbs and nouns. | mission GIF, verb/noun picker |
+| 1s | [The Fourth Astronaut, short version](06-the-fourth-astronaut-short.md) | `06-the-fourth-astronaut-short.md` | The same story at series length; facts and quotes come from the full version. | |
+| 2 | [A Computer Inside the Computer](09-computer-inside.md) | `09-computer-inside.md` | About a third of Apollo 11's code was written for an imaginary vector machine, to save memory. | [interpreter viewer](../interpreter/index.html) |
+| 3 | [Two Thousand Words, Many Tenants](08-many-tenants.md) | `08-many-tenants.md` | All the working data of a Moon landing fit in 2,048 words, because jobs took turns in the same words. | [memory map](../memory/index.html) |
+| 4 | [Every Bit Had a Price](15-every-bit-had-a-price.md) | `15-every-bit-had-a-price.md` | The computer couldn't move a decimal point; its programmers fixed every one by hand. | |
+| | **Part 2. The landing** | | | |
+| 5 | [Math Against the Clock](16-math-against-the-clock.md) | `16-math-against-the-clock.md` | Steering on a two-second beat: what each calculation cost, and what to throw away when time ran out. | [scheduler emulator](../emulator/index.html) |
+| 6 | [Program Alarm](04-program-alarm.md) | `04-program-alarm.md` | The landing, alarm by alarm: what overloaded the computer, why it kept flying, how small the margin was. | [landing replay](../emulator/landing.html) |
+| | **Part 3. Failure** | | | |
+| 7 | [Carry On](12-carry-on.md) | `12-carry-on.md` | For every failure they could foresee, the programmers decided in advance what the computer would do. | |
+| 8 | [The Only Way Home](13-the-only-way-home.md) | `13-the-only-way-home.md` | One engine had to lift two men off the Moon; 31 instructions for the moment it failed. | |
+| 9 | ["Never Would Happen"](14-never-would-happen.md) | `14-never-would-happen.md` | An astronaut was never supposed to call up the launch-pad program in flight. On Apollo 8, one did. | |
+| | **Part 4. The code as a record** | | | |
+| 10 | [Two Spacecraft, One Program](11-two-spacecraft-one-program.md) | `11-two-spacecraft-one-program.md` | Two spacecraft, two programs, one shared operating system and about half their code. | [twin viewer](../viewer/index.html) |
+| 11 | [Frequent Flyers](07-frequent-flyers.md) | `07-frequent-flyers.md` | Most of Apollo 11's code had flown before and flew again: every routine across 15 programs. | [lineage viewer](../lineage/index.html) |
+| 12 | [The People in the Code](10-the-people-in-the-code.md) | `10-the-people-in-the-code.md` | The programmers left themselves in the code: jokes, grand quotes, half-typed thoughts. | [easter-egg viewer](../eggs/index.html) |
+
+File numbers are the order the drafts were started in, not the reading order; the reading order is above (and in `tools/proof.sh`).
+
+**How we measured:** [methods/index.md](methods/index.md), one page per post plus the series rules and a [glossary](methods/glossary.md). Counting rules, model settings and checks go there, not in the posts.
+
+**Reviews:** `reviews/` (four personas per post), `reviews/sentences/`, `reviews/proofread/`, `reviews/blind/`. Briefs: `reviews/sentence-reviewer.md`, `reviews/proofread-brief.md`.
+
+**Series plan and detailed outlines:** [outlines/README.md](outlines/README.md).
+
+## Superseded drafts (kept as source material, not part of the series)
+
+| Draft | Where its material went |
+|---|---|
+| [`../article.md`](../article.md) (Two Spacecraft, One Program, first version) | post 10; "Leaving the Moon" to post 8 |
+| [`../math-against-the-clock.md`](../math-against-the-clock.md) (Mathematics Against the Clock) | fixed point and precision to post 4; timing to post 5 |
+| [`03-math-in-slices.md`](03-math-in-slices.md) (Math in Slices) | post 5; its emulator tables to the post 5 methods page |
+| [`05-when-to-give-up.md`](05-when-to-give-up.md) (When to Give Up) | posts 7, 8 and 9 (the Safire memo opens post 8) |
 
 ## Rules for these drafts
 

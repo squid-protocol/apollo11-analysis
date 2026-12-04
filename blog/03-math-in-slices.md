@@ -11,6 +11,8 @@ Conventions: every AGC quote is copied exactly from the Virtual AGC transcriptio
 anything not from the code says where it came from; "EDITOR" notes are for us and come out before publishing.
 -->
 
+> **Superseded draft, kept as source material.** This is not part of the published series; its material now lives in post 5 ([Math Against the Clock](16-math-against-the-clock.md)). The series and its reading order: [README.md](README.md).
+
 > **Draft.** Prose is first-pass. Facts marked with a code link were checked against the 1969 source. Model numbers come from the emulator on this site. Items under "Before publishing" are still open.
 
 ## The short version

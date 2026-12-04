@@ -173,6 +173,7 @@ Part 4 reads the code as a record, beginning with [Two Spacecraft, One Program](
 
 ## Sources
 
+- Terms used across the series: [glossary](methods/glossary.md); how the series measures and quotes: [methods](methods/index.md).
 - Margaret Hamilton, remarks, Apollo Guidance Computer History Project, first conference, MIT, 27 July 2001: [archived transcript](http://web.archive.org/web/2005/http://hrst.mit.edu/hrs/apollo/public/conference1/hamilton-intro.htm) (also at [archive-it](https://wayback.archive-it.org/9060/20230418124557/https://authors.library.caltech.edu/5456/1/hrst.mit.edu/hrs/apollo/public/conference1/hamilton-intro.htm)).
 - Cara Giaimo, ["Margaret Hamilton"](https://www.technologyreview.com/2019/08/16/579/margaret-hamilton/), *MIT Technology Review*, 16 August 2019 (Lauren and P01, in Hamilton's words).
 - ["Margaret Hamilton, computing pioneer who led software development for the Apollo program, dies at 90"](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007), MIT News, 7 October 2026.

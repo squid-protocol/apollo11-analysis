@@ -67,6 +67,7 @@ Open the listing and the people are still there.
 
 ## Sources
 
+- Terms used across the series: [glossary](methods/glossary.md); how the series measures and quotes: [methods](methods/index.md).
 - Apollo 11 flight programs Luminary 099 and Comanche 055, Virtual AGC transcription ([virtualagc/virtualagc](https://github.com/virtualagc/virtualagc), commit b2608ca, the series source), as shown in the viewer with file and line.
 - William Shakespeare, *Henry VI, Part 2*, Act 4, Scene 7 (Cade to Lord Say). The program's own attribution says Act 2, Scene 4; Virtual AGC's transcriber notes the correction in the file.
 - T. S. Eliot, "The Hollow Men" (1925): "This is the way the world ends / Not with a bang but a whimper."

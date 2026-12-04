@@ -170,7 +170,7 @@ The full method, every check and the reconstructions table are on [this post's m
 
 ## Next
 
-Next: the names, jokes and people in the comments, some of which flew 16 times too: [The People in the Code](10-the-people-in-the-code.md).
+Apollo 11's software was not built for one flight. `CALCTFF` went to the Moon 16 times with every code line on board, because it never knew which body it was falling toward. Next: the names, jokes and people in the comments, some of which flew 16 times too: [The People in the Code](10-the-people-in-the-code.md).
 
 ## Before publishing
 
@@ -192,7 +192,7 @@ Next: the names, jokes and people in the comments, some of which flew 16 times t
 
 ## Sources
 
-- How we measured: [methods for this post](methods/11-frequent-flyers.md), and [the rules for the whole series](methods/index.md).
+- How we measured: [methods for this post](methods/11-frequent-flyers.md), and [the rules for the whole series](methods/index.md); terms are in the [glossary](methods/glossary.md).
 - Virtual AGC, source code of all 15 programs, commit b2608ca: <https://github.com/virtualagc/virtualagc>; program pages: [Colossus](https://www.ibiblio.org/apollo/Colossus.html), [Luminary](https://www.ibiblio.org/apollo/Luminary.html).
 - Daniel A. Rankin, *A model of the cost of software development for the Apollo spacecraft computer*, MIT Sloan School M.S. thesis, 1972, Table 1 (pp. 34-35), Figure 6 (p. 33), quote p. 36: [DSpace](https://dspace.mit.edu/handle/1721.1/14107), [full text](https://ibiblio.org/apollo/hrst/archive/1728.pdf).
 - G. W. Cherry, Luminary Memo #75, 1 April 1969: <https://www.ibiblio.org/apollo/Documents/LUM75_text.pdf>.

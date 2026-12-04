@@ -192,7 +192,7 @@ Memory was one budget. Precision was another, and [Every Bit Had a Price](15-eve
 
 ## Sources
 
-- How we measured: [methods for this post](methods/03-many-tenants.md), and [the rules for the whole series](methods/index.md).
+- How we measured: [methods for this post](methods/03-many-tenants.md), and [the rules for the whole series](methods/index.md); terms are in the [glossary](methods/glossary.md).
 - Daniel A. Rankin, [*A model of the cost of software development for the Apollo spacecraft computer*](https://dspace.mit.edu/handle/1721.1/14107), M.S. thesis, MIT, 1972, pp. 37 and 69.
 - Software anomaly reports (MIT/IL forms; LNY-44 filed by R. Force and LNY-81 by J. Garman, both NASA) [LNY-44](https://www.ibiblio.org/apollo/Documents/LNY-44.pdf), [LNY-66](https://www.ibiblio.org/apollo/Documents/LNY-66.pdf), [LNY-81](https://www.ibiblio.org/apollo/Documents/LNY-81.pdf) (1969); R. Norton, TRW, ["Erasable Memory Conflicts in Luminary 163"](https://www.ibiblio.org/apollo/Documents/norton_700523_lum163_emem_conflicts.pdf) (23 May 1970).
 - MIT Draper Laboratory, [R-700 Vol. III](https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf), Table 2-I.

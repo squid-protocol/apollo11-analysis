@@ -13,6 +13,8 @@ code blocks are filled from the source by tools/fill_snippets.py from blog/src/0
 "EDITOR" notes are for us and come out before publishing.
 -->
 
+> **Superseded draft, kept as source material.** This is not part of the published series; its material now lives in posts 7 ([Carry On](12-carry-on.md)), 8 ([The Only Way Home](13-the-only-way-home.md)) and 9 (["Never Would Happen"](14-never-would-happen.md)). The series and its reading order: [README.md](README.md).
+
 > Code blocks are copied line for line from Luminary 1A, build 099, the program that flew in Apollo 11's lunar module, and link to their lines. Everything else names its source; the sources are listed at the end.
 
 ## Before the landing

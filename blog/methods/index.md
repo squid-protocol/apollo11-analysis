@@ -8,6 +8,8 @@ which these pages replace. "EDITOR" notes are for us and come out before publish
 
 > **Draft.** These pages hold the detail the posts leave out: how each number was counted, what was checked and how, what a model assumes, and what we could not check. Each post links to its own page.
 
+Terms used across the series (rope, erasable, interpreter, core set, VAC area, restart and the rest) are defined once, in the series' own words, in the [glossary](glossary.md).
+
 ## Rules for every post
 
 **The source.** Every code quote and line number comes from the Virtual AGC transcription of the programs, [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit b2608ca. Luminary 099 is the lunar module's program for Apollo 11; Comanche 055 is the command module's. Volunteers typed these back in from printouts of the 1969 listings. Lines that begin `##` are the transcribers' notes and are never quoted as 1969 text.

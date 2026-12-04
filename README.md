@@ -1,9 +1,9 @@
 # apollo11-analysis
 
-How alike are the two computers' programs that flew Apollo 11? Comanche055 (command module) vs Luminary099 (lunar module), measured routine by routine.
+**Apollo 11, read from its code.** A 12-post series of popular-science articles about the software that flew Apollo 11, and the research behind it. The articles are in [`blog/`](blog/README.md), in reading order, each with a methods page; this repository is their laboratory: every number in them is rebuilt by a script here, and every code quotation is checked against the 1969 source.
 
-Exploratory analysis behind the article "Two Spacecraft, One Program"
-(`article.md`, rendered as `article.html`).
+It began as one question, still answered in post 10: how alike are the two computers' programs that flew Apollo 11? Comanche055 (command module) vs Luminary099 (lunar module), measured routine by routine. The first version of that article (`article.md`) is kept as source material.
+
 Built with [GitGalaxy](https://github.com/squid-protocol/gitgalaxy) (AGC support: gitgalaxy#9972) and sfs, the structural fingerprint scanner.
 The source of every program (Apollo 11's Comanche055 and Luminary099 and the 13 others, Apollo 8 to Skylab) is the Virtual AGC transcription, [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit `b2608ca` (public domain).
 

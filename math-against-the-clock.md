@@ -3,6 +3,8 @@ title: "Mathematics Against the Clock"
 subtitle: "How do you calculate orbital trajectories when computation itself is a scarce resource?"
 ---
 
+> **Superseded draft, kept as source material.** This is not part of the published series; its material now lives in posts 4 ([Every Bit Had a Price](blog/15-every-bit-had-a-price.md)) and 5 ([Math Against the Clock](blog/16-math-against-the-clock.md)). The series and its reading order: [README.md](blog/README.md).
+
 *Draft, 2026-12-02. Every quote from the flight code is from Luminary099 (lunar module) unless marked Comanche055 (command module), with file and line in the Virtual AGC transcription ([virtualagc/virtualagc](https://github.com/virtualagc/virtualagc/tree/b2608ca), commit b2608ca). Background facts not taken from the code were checked against outside sources on 2026-12-03: machine specifications from R-700 Vol. III, Table 2-I, p. 27; the Hastings book from Princeton University Press. The modern parallels are general knowledge.*
 
 ## The question

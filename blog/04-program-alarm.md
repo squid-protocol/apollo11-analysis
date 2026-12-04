@@ -62,7 +62,10 @@ So navigation stopped finishing its two-second passes. Each unfinished copy kept
 
 ## Act one: braking
 
-<!-- EDITOR: figure here (static SVG, alt text): spare time along the mission clock, 15% -> 13% -> 10% or less -> under 10% in P64 -> more in P66, against a 13% drain line, with the five alarms as ticks and the two Noun 68 keyings marked. -->
+<figure>
+<img src="img/04-spare-time.svg" width="100%" alt="Timeline of the Apollo 11 landing from ignition at 102:33 to touchdown at 102:45:40. The computer's spare time starts above 15%, falls to about 13% when landing-radar data arrives, and to 10% or less once Aldrin keys Verb 16 Noun 68, staying under 10% in P64. A dashed line at 13% marks the rendezvous radar's drain; from 102:38 the spare time sits below it, and the five alarms (1202, 1202, 1201, 1202, 1202) fall inside that stretch. In P66 the load eased and no alarm followed.">
+<figcaption>Spare time is Eyles's estimate for each stage and is given as a bound (over 15%, 10% or less), not a measurement; the arrows show which way each bound points. Alarm and phase times are from the Mission Report; the two Noun 68 keyings are approximate (Eyles). In P66 Eyles says the load eased but gives no figure. Drawn by <code>tools/fig_spare_time.py</code> from the numbers in this post.</figcaption>
+</figure>
 
 | Mission time | Eastern | What happened |
 |---|---|---|
@@ -176,7 +179,7 @@ On 20 July the overload ended in five alarms, five restarts and five decisions t
 
 ## Sources
 
-- How we measured: [methods for this post](methods/06-program-alarm.md), and [the rules for the whole series](methods/index.md).
+- How we measured: [methods for this post](methods/06-program-alarm.md), and [the rules for the whole series](methods/index.md); terms are in the [glossary](methods/glossary.md).
 - *Apollo 11 Mission Report*, MSC-00171, NASA, 1969: [Table 5-I, lunar descent event times, p. 5-13](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=62); [§16.2.5, computer alarms during descent, pp. 16-12 to 16-13](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=291); [§13.1, checklist changes, p. 13-1](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=269); §12.1, crew heart rates, pp. 12-1 to 12-2.
 - Jack Garman, [NASA Johnson Space Center oral history](https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf), 27 March 2001. <!-- UNVERIFIED (fact-check 2026-12-03): not re-read (archive.org refuses automated fetching); spot-check by hand. -->
 - Allan Klumpp, [LUMINARY Memo #140](https://www.ibiblio.org/apollo/Documents/LUM140_text.pdf), "A Collection of the Known Manifestations of Time Loss in Luminary Revision 131 and LM131 revision 001", 4 March 1970.

@@ -221,6 +221,10 @@ Where this code came from, and where it went after Apollo 11, is the next post: 
 
 Not that we found. Daniel Rankin's 1972 MIT thesis counted how many words changed in each release of the programs. Derek Jones re-plotted Rankin's counts on *The Shape of Code* in 2025 and, in the comments, wondered how much code the two spacecraft shared. AGC-Bench (Raj, 2026) checks whether its benchmark routines appear word for word in Comanche 055 and Luminary 099, but does not compare the two programs. Virtual AGC notes the overlap but publishes no comparison. The methods we use are not new: matching call graphs is how binary-diffing tools work, and comparing products copied from one code base is a known kind of study. We have not seen them applied to Apollo. <!-- EDITOR: AGC-Bench URL unverified (fact-check 2026-12-03); preprint not fully read. Mindell and Sunburst and Luminary not yet searched. Never say "first". -->
 
+## Next
+
+Apollo 11 flew two programs, and underneath they were one: the same operating system, the same keyboard code and about half the same lines, with a different mission written on top of each. That shared base did not begin with Apollo 11. [Frequent Flyers](07-frequent-flyers.md) follows it back to Apollo 8 and forward to Skylab.
+
 ## Before publishing
 
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post10-two-spacecraft-one-program-2026-12-04.md): 4 corrections; one dangling modifier, "kind" made "group" to match the four groups, "nineteen" as a numeral.
@@ -241,7 +245,7 @@ Not that we found. Daniel Rankin's 1972 MIT thesis counted how many words change
 
 ## Sources
 
-- How we measured: [methods for this post](methods/10-two-spacecraft-one-program.md), and [the rules for the whole series](methods/index.md).
+- How we measured: [methods for this post](methods/10-two-spacecraft-one-program.md), and [the rules for the whole series](methods/index.md); terms are in the [glossary](methods/glossary.md).
 - Apollo 11 flight programs Comanche 055 (command module) and Luminary 099 (lunar module), Virtual AGC transcription: [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc), commit b2608ca; [Luminary page](https://www.ibiblio.org/apollo/Luminary.html) (Retread note).
 - J. A. Hand, ed., *MIT's Role in Project Apollo*, Final Report R-700, Vol. I, MIT Charles Stark Draper Laboratory, October 1971, §10.1, p. 148: [PDF](https://web.mit.edu/digitalapollo/Documents/Chapter5/mitroleapollovi.pdf).
 - Apollo Lunar Surface Journal, Apollo 11 post-landing (Collins on relay, the P22 update): <https://apollojournals.org/alsj/a11/a11.postland.html>.

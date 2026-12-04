@@ -3,6 +3,8 @@ title: "Two Spacecraft, One Program: the Symmetry of Apollo 11's Flight Software
 subtitle: "Draft framework · 2026-12-02"
 ---
 
+> **Superseded draft, kept as source material.** This is not part of the published series; its material now lives in posts 10 ([Two Spacecraft, One Program](blog/11-two-spacecraft-one-program.md)) and 8 ([The Only Way Home](blog/13-the-only-way-home.md)). The series and its reading order: [README.md](blog/README.md).
+
 ## Thesis
 
 Apollo 11 flew two computers running two programs: Comanche055 in the command module and Luminary099 in the lunar module. They read as two programs, but measured routine by routine they are one shared operating system with two different mission layers on top. Between the routines both programs contain, 81% of the call and jump links are identical.
