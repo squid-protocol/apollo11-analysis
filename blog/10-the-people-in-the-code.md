@@ -13,13 +13,13 @@ Rebuild the viewer: python3 -I tools/eggs_data.py <dir with src_*> eggs/eggs.jso
 Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos kept, [sic]) with their lines; "EDITOR" notes come out before publishing.
 -->
 
-> **Draft.** Every quote below is copied from Luminary 099 (lunar module) or Comanche 055 (command module), the programs that flew on Apollo 11, and every egg in the viewer opens on its line in the source.
+> **Draft.** Every quote below comes from Luminary 099 (lunar module) or Comanche 055 (command module), the programs that flew on Apollo 11. Every easter egg in the viewer opens on its line in the source.
 
 ## Written by people
 
-The program's table of contents lists the code that lights the lunar module's engine as "BURN, BABY, BURN". Its header carries the motto of the Order of the Garter, "HONI SOIT QUI MAL Y PENSE", the authors' names ("(NOTA BENE) IS MAINTAINED BY ADLER AND EYLES"), and a Latin warning to anyone tempted to touch it: "NOLI SE TANGERE". A few files away, in the code that lands the spacecraft, a programmer marked a call "TEMPORARY, I HOPE HOPE HOPE". It flew to the Moon.
+The program's table of contents lists the code that lights the lunar module's engine as "BURN, BABY, BURN". That code's header carries the motto of the Order of the Garter, "HONI SOIT QUI MAL Y PENSE", and the authors' names: "(NOTA BENE) IS MAINTAINED BY ADLER AND EYLES". It also carries a Latin warning to anyone tempted to touch it: "NOLI SE TANGERE". A few files away, in the code that lands the spacecraft, a programmer marked a call "TEMPORARY, I HOPE HOPE HOPE". It flew to the Moon.
 
-The Apollo flight programs were tested in simulation before every flight and then woven by hand into rope memory that could not be changed after launch. And they are full of people. They are not in a credits file. They are in the comments and the names, in the margins of the code that had to work.
+The Apollo flight programs were tested in simulation before every flight and then woven by hand into rope memory that could not be changed after launch. And they are full of people. You find them in the comments and the names, in the margins of the code that had to work.
 
 We sorted what they left into four voices.
 
@@ -27,7 +27,7 @@ We sorted what they left into four voices.
 
 **Childish jokes.** The restart code empties the computer with routines called ENEMA, KLEENEX and MR.KLEAN, and drops back to the idle program, P00, through GOTOPOOH. The engine-burn program says "HELLO THERE." when you enter it and "GOODBYE.  COME AGAIN SOON." when you leave. Two counters in the final landing phase are named ELVIRA and ZERLINA, probably after the women Don Giovanni chases in Mozart's opera. <!-- UNVERIFIED (fact-check 2026-12-03): no source names Mozart; keep "probably". Eyles's LUMINARY Memo #139 names an offline revision "ZERLINA revision 3", so the name was used beyond these counters. -->
 
-**Grand quotes.** The keyboard-and-display code opens with Shakespeare, attributed "THROUGH THE COURTESY OF THE AUTHORS": "IT WILL BE PROVED TO THY FACE THAT THOU HAST MEN ABOUT THEE THAT USUALLY TALK OF A NOUN AND A VERB". The crew talked to this computer in verbs and nouns. The abort path passes through WHIMPER, as in T. S. Eliot's "not with a bang but a whimper", and the routine that watches the commander's hands during the landing explains itself by "THE PHILOSOPHY OF GUILDENSTERN".
+**Grand quotes.** The keyboard-and-display code opens with Shakespeare: "IT WILL BE PROVED TO THY FACE THAT THOU HAST MEN ABOUT THEE THAT USUALLY TALK OF A NOUN AND A VERB". The credit line reads "THROUGH THE COURTESY OF THE AUTHORS". The crew talked to this computer in verbs and nouns. The abort path passes through WHIMPER, as in T. S. Eliot's "not with a bang but a whimper", and the routine that watches the commander's hands during the landing explains itself with "THE PHILOSOPHY OF GUILDENSTERN".
 
 **Thinking out loud.** Some comments read as if typed mid-thought. "6,5, AND LAST BUT NOT LEAST (PERHAPS NOT / IN IMPORTANCE ANYWAY. BIT 4" never closes its bracket. "HOPEFULLY ?GUIDSUB DID NOT / CLOBBER RATT1 AND VATT1". "BETTER THAN A NOOP, PERHAPS". The plan for sharing the computer's 2,048 words of working memory is full of hunches: "THESE PROBABLY CAN SHARE MID-COURSE VARIABLES."
 
@@ -43,18 +43,20 @@ We sorted what they left into four voices.
 
 ## Shared along with the code
 
-Many of these lines are in both programs. "HUGH BLAIR-SMITH WARNS US", the apology "SORRY.", the Shakespeare passage, MR.KLEAN and the dare in the restart code all appear in the command module's program as well as the lunar module's. The two spacecraft shared most of their system code (see [Two Spacecraft, One Program](../article.md)), and the jokes came with it.
+Many of these lines flew in both spacecraft. The Shakespeare passage, MR.KLEAN, "HUGH BLAIR-SMITH WARNS US", the apology "SORRY." and the dare in the restart code all appear in the command module's program as well as the lunar module's. The two spacecraft shared most of their system code (see [Two Spacecraft, One Program](11-two-spacecraft-one-program.md)), and the jokes came with it.
 
 ## Why it matters
 
-None of this was needed to fly. It survived review, was woven into the rope, and went to the Moon anyway. That tells you something about how the work was done. It was serious, and it was done by people who were tired, unsure, proud and funny, and who wrote that down next to the code that had to work.
+None of this was needed to fly. It survived review and went to the Moon anyway. The work was serious, and the people who did it were tired, unsure, proud and funny, and wrote that down next to the code that had to work.
 
-The machine is often described as cold arithmetic in a box. Open the listing and the people are still there.
+Open the listing and the people are still there.
 
 <!-- EDITOR: the closing line is a placeholder. Alternatives: end on "TEMPORARY, I HOPE HOPE HOPE" (it flew), or on the
 "(SLOWLY)" fix in the thruster monitor (the crew told, in a comment, to flip a switch back slowly). -->
 
 ## Before publishing
+
+- [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post12-the-people-in-the-code-2026-12-04.md): dropped the "woven into the rope" claim for comments, cut the "credits file" and "cold arithmetic" setups and "That tells you something", split the Garter and Shakespeare sentences, "easter egg" named, Two Spacecraft link fixed.
 
 - [ ] Pick the deep-linked eggs (EDITOR note above) and link them.
 - [ ] ELVIRA and ZERLINA: the Don Giovanni reading is ours ("probably"). Look for an MIT recollection that names the source before saying more.

@@ -41,24 +41,24 @@ Rebuild the viewer: python3 -I tools/eggs_data.py <dir with src_*> eggs/eggs.jso
 Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos kept, [sic]) with their lines; "EDITOR" notes come out before publishing.
 -->
 <blockquote>
-<p><strong>Draft.</strong> Every quote below is copied from Luminary 099
+<p><strong>Draft.</strong> Every quote below comes from Luminary 099
 (lunar module) or Comanche 055 (command module), the programs that flew
-on Apollo 11, and every egg in the viewer opens on its line in the
+on Apollo 11. Every easter egg in the viewer opens on its line in the
 source.</p>
 </blockquote>
 <h2 id="written-by-people">Written by people</h2>
 <p>The program’s table of contents lists the code that lights the lunar
-module’s engine as “BURN, BABY, BURN”. Its header carries the motto of
-the Order of the Garter, “HONI SOIT QUI MAL Y PENSE”, the authors’ names
-(“(NOTA BENE) IS MAINTAINED BY ADLER AND EYLES”), and a Latin warning to
-anyone tempted to touch it: “NOLI SE TANGERE”. A few files away, in the
-code that lands the spacecraft, a programmer marked a call “TEMPORARY, I
-HOPE HOPE HOPE”. It flew to the Moon.</p>
+module’s engine as “BURN, BABY, BURN”. That code’s header carries the
+motto of the Order of the Garter, “HONI SOIT QUI MAL Y PENSE”, and the
+authors’ names: “(NOTA BENE) IS MAINTAINED BY ADLER AND EYLES”. It also
+carries a Latin warning to anyone tempted to touch it: “NOLI SE
+TANGERE”. A few files away, in the code that lands the spacecraft, a
+programmer marked a call “TEMPORARY, I HOPE HOPE HOPE”. It flew to the
+Moon.</p>
 <p>The Apollo flight programs were tested in simulation before every
 flight and then woven by hand into rope memory that could not be changed
-after launch. And they are full of people. They are not in a credits
-file. They are in the comments and the names, in the margins of the code
-that had to work.</p>
+after launch. And they are full of people. You find them in the comments
+and the names, in the margins of the code that had to work.</p>
 <p>We sorted what they left into four voices.</p>
 <h2 id="four-voices">Four voices</h2>
 <p><strong>Childish jokes.</strong> The restart code empties the
@@ -70,13 +70,13 @@ and ZERLINA, probably after the women Don Giovanni chases in Mozart’s
 opera.
 <!-- UNVERIFIED (fact-check 2026-12-03): no source names Mozart; keep "probably". Eyles's LUMINARY Memo #139 names an offline revision "ZERLINA revision 3", so the name was used beyond these counters. --></p>
 <p><strong>Grand quotes.</strong> The keyboard-and-display code opens
-with Shakespeare, attributed “THROUGH THE COURTESY OF THE AUTHORS”: “IT
-WILL BE PROVED TO THY FACE THAT THOU HAST MEN ABOUT THEE THAT USUALLY
-TALK OF A NOUN AND A VERB”. The crew talked to this computer in verbs
-and nouns. The abort path passes through WHIMPER, as in T. S. Eliot’s
-“not with a bang but a whimper”, and the routine that watches the
-commander’s hands during the landing explains itself by “THE PHILOSOPHY
-OF GUILDENSTERN”.</p>
+with Shakespeare: “IT WILL BE PROVED TO THY FACE THAT THOU HAST MEN
+ABOUT THEE THAT USUALLY TALK OF A NOUN AND A VERB”. The credit line
+reads “THROUGH THE COURTESY OF THE AUTHORS”. The crew talked to this
+computer in verbs and nouns. The abort path passes through WHIMPER, as
+in T. S. Eliot’s “not with a bang but a whimper”, and the routine that
+watches the commander’s hands during the landing explains itself with
+“THE PHILOSOPHY OF GUILDENSTERN”.</p>
 <p><strong>Thinking out loud.</strong> Some comments read as if typed
 mid-thought. “6,5, AND LAST BUT NOT LEAST (PERHAPS NOT / IN IMPORTANCE
 ANYWAY. BIT 4” never closes its bracket. “HOPEFULLY ?GUIDSUB DID NOT /
@@ -97,38 +97,43 @@ voice, click through, or press “Surprise me”. Each egg shows the lines
 around it, so you can see what the joke sits next to.</p>
 <!-- EDITOR: once the viewer is final, pick 3-4 eggs to deep-link from the prose above (#egg-N), e.g. #egg-52 Shakespeare, #egg-64 "let's see you do better", #egg-69 ELVIRA and ZERLINA. -->
 <h2 id="shared-along-with-the-code">Shared along with the code</h2>
-<p>Many of these lines are in both programs. “HUGH BLAIR-SMITH WARNS
-US”, the apology “SORRY.”, the Shakespeare passage, MR.KLEAN and the
-dare in the restart code all appear in the command module’s program as
-well as the lunar module’s. The two spacecraft shared most of their
-system code (see <a href="../article.html">Two Spacecraft, One
+<p>Many of these lines flew in both spacecraft. The Shakespeare passage,
+MR.KLEAN, “HUGH BLAIR-SMITH WARNS US”, the apology “SORRY.” and the dare
+in the restart code all appear in the command module’s program as well
+as the lunar module’s. The two spacecraft shared most of their system
+code (see <a href="11-two-spacecraft-one-program.html">Two Spacecraft, One
 Program</a>), and the jokes came with it.</p>
 <h2 id="why-it-matters">Why it matters</h2>
-<p>None of this was needed to fly. It survived review, was woven into
-the rope, and went to the Moon anyway. That tells you something about
-how the work was done. It was serious, and it was done by people who
-were tired, unsure, proud and funny, and who wrote that down next to the
-code that had to work.</p>
-<p>The machine is often described as cold arithmetic in a box. Open the
-listing and the people are still there.</p>
+<p>None of this was needed to fly. It survived review and went to the
+Moon anyway. The work was serious, and the people who did it were tired,
+unsure, proud and funny, and wrote that down next to the code that had
+to work.</p>
+<p>Open the listing and the people are still there.</p>
 <!-- EDITOR: the closing line is a placeholder. Alternatives: end on "TEMPORARY, I HOPE HOPE HOPE" (it flew), or on the
 "(SLOWLY)" fix in the thruster monitor (the crew told, in a comment, to flip a switch back slowly). -->
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
-<li><label><input type="checkbox" />Pick the deep-linked eggs (EDITOR
-note above) and link them.</label></li>
-<li><label><input type="checkbox" />ELVIRA and ZERLINA: the Don Giovanni
-reading is ours (“probably”). Look for an MIT recollection that names
-the source before saying more.</label></li>
-<li><label><input type="checkbox" />WHIMPER and Eliot: same; keep “as
-in”, not “named after”, unless a source says so.</label></li>
-<li><label><input type="checkbox" checked="" />Source settled (owner,
+<li><p><label><input type="checkbox" checked="" />2026-12-04 sentence
+pass applied
+(blog/reviews/sentences/post12-the-people-in-the-code-2026-12-04.md):
+dropped the “woven into the rope” claim for comments, cut the “credits
+file” and “cold arithmetic” setups and “That tells you something”, split
+the Garter and Shakespeare sentences, “easter egg” named, Two Spacecraft
+link fixed.</label></p></li>
+<li><p><label><input type="checkbox" />Pick the deep-linked eggs (EDITOR
+note above) and link them.</label></p></li>
+<li><p><label><input type="checkbox" />ELVIRA and ZERLINA: the Don
+Giovanni reading is ours (“probably”). Look for an MIT recollection that
+names the source before saying more.</label></p></li>
+<li><p><label><input type="checkbox" />WHIMPER and Eliot: same; keep “as
+in”, not “named after”, unless a source says so.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />Source settled (owner,
 2026-12-03): Virtual AGC b2608ca. The viewer was rebuilt from it and
 every egg re-verified; post 08’s line numbers already
-match.</label></li>
-<li><label><input type="checkbox" />Decide which “both programs”
+match.</label></p></li>
+<li><p><label><input type="checkbox" />Decide which “both programs”
 examples to name; the viewer’s “also in” line lists every
-one.</label></li>
+one.</label></p></li>
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>

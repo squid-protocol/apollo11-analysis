@@ -117,10 +117,10 @@ of all the distinct names). Of the links between those routines, 81% are
 identical: the same routine calls or jumps to the same other
 routine.</li>
 </ul>
-<p>GitGalaxy read every routine, call and jump in both programs. How it
-counts, and how much the answers move when the rules change, is in “How
-we counted” below. The main figures were also checked by a separate
-recount written without it.
+<p>GitGalaxy read every routine, call and jump in both programs. “How we
+counted” below explains the rules, and how much the answers move when
+they change. A separate recount, written without GitGalaxy, checked the
+main figures.
 <!-- EDITOR: the old line "checked against hand readings of every file" is gone: those keys (8,860 of 8,861 calls, 5,826 of 5,838 jumps) were graded on the older mirror copy. Methods page, with that caveat, until re-graded on Virtual AGC. --></p>
 <h2 id="the-shared-skeleton">The shared skeleton</h2>
 <p>Figure 1 shows, file by file, how many routine names the two programs
@@ -175,14 +175,14 @@ servicing, IMU MODE SWITCHING, OPTICS MARKING, EXTENDED VERBS, UPLINK
 and DOWNLINK, ALARM and ABORT, INFLIGHT ALIGNMENT, PINBALL, AND AGC
 SELF-CHECK” (R-700, Vol. I, J. A. Hand, ed., October 1971, §10.1,
 p. 148). Most of that list is the shared layer we measure. The report
-describes those early test programs, not Comanche and Luminary, so this
-is the shared layer’s ancestry, not a description of the flown code.
-From that common base the two lines grew apart flight by flight:
-Colossus and then Comanche for the command module, Sundance and then
-Luminary for the lunar module (<a href="07-frequent-flyers.html">Frequent
-Flyers</a> traces the family tree). Virtual AGC adds that an early lunar
-module program, Retread, marks the point where MIT went “from writing CM
-code to writing LM code”.</p>
+describes those early test programs, not Comanche and Luminary, so the
+list shows the shared layer’s ancestry. From that common base the two
+lines grew apart flight by flight: Colossus and then Comanche for the
+command module, Sundance and then Luminary for the lunar module (<a
+href="07-frequent-flyers.html">Frequent Flyers</a> traces the family
+tree). Virtual AGC adds that an early lunar module program, Retread,
+marks the point where MIT went “from writing CM code to writing LM
+code”.</p>
 <h2 id="how-we-counted">How we counted</h2>
 <p><strong>Code lines.</strong> A code line is a line of source that is
 not blank and not only a comment. Each file is paired with one partner
@@ -229,16 +229,16 @@ flies one particular vehicle (autopilots, re-entry, landing) has almost
 nothing in common with the other craft, and that holds the share near
 half.</p>
 <p><strong>Links.</strong> The 81% counts only links between the 967
-routines both programs have under the same name: 1,861 links are in
-both, 209 only in the command module and 227 only in the lunar module,
-so 1,861 of 2,297. It leaves out every routine only one program has,
+routines both programs have under the same name. Of those 2,297 links,
+1,861 are in both, 209 only in the command module and 227 only in the
+lunar module. The count leaves out every routine only one program has,
 every renamed routine, and what the instructions say. Which labels count
 as routines matters too. The separate recount, written without
 GitGalaxy, draws routine boundaries two other ways and gets 79-85% on
 the same measure. Its report and scripts are in <a
 href="../recount/README.html"><code>recount/</code></a>.
 <!-- EDITOR: post 11 (Frequent Flyers) links here for this reconciliation. Methods page: the recount's per-side figures (87-93%) are identical / one side, not identical / all, so they are not comparable with 81%. Still owed: a baseline, the identical-link share between two releases of the same line. --></p>
-<p><strong>Twins.</strong> A shared name does not mean shared code, so
+<p><strong>Twins.</strong> A shared name does not mean shared code. So
 we compared each of the 967 name pairs layer by layer: the instructions,
 the shape of the code, the comments, the data it touches, its calls and
 its place in the file. 690 pairs (71%) are full twins, matching on the
@@ -259,9 +259,9 @@ Blue: routines both programs have; orange: routines only one
 has.</figcaption>
 </figure>
 <p>Drawn on its own, each program’s web of routines and links is a
-tangle, and the two tangles look nothing alike. That says little: the
-layout software puts the same structure somewhere different every time
-it runs.</p>
+tangle, and the two tangles look nothing alike. That says little,
+because the layout software puts the same structure somewhere different
+every time it runs.</p>
 <figure>
 <img src="../figures/2_luminary_on_comanche_sfs.png"
 alt="Figure 3. Luminary 099 placed on Comanche 055’s layout, matched by structure only (name-blind)" />
@@ -278,8 +278,8 @@ though, 382 agree on nothing but shape, so many of those are probably
 wrong. On the borrowed map the lunar module’s links are about a third as
 long (0.35) as when the same routines are placed at random, and none of
 1,000 random placements came close. Matching by link shape helps produce
-that, so read the picture as an illustration of the shared wiring; the
-81% above is the measurement.
+that result. Read the picture as an illustration of the shared wiring;
+the 81% above is the measurement.
 <!-- EDITOR: methods page: Figure 4 (Comanche on Luminary, ../figures/3_comanche_on_luminary_sfs.png, ratio 0.347), the name-matched maps (ratio 0.245 / 0.28), z = 24 to 40, Figures 2b/3b; data link_length_vs_random.json. A stronger null (degree-preserving shuffle, or an unrelated program) is owed before any claim beyond illustration. --></p>
 <h2 id="where-the-two-programs-differ-and-why">Where the two programs
 differ, and why</h2>
@@ -287,11 +287,11 @@ differ, and why</h2>
 to different wording.</p>
 <h3 id="different-missions-different-code">1. Different missions,
 different code</h3>
-<p>This is the biggest. After pairing renamed files, 21 command module
-files and 26 lunar module files have no counterpart at all. On one side:
-re-entry, thrust-vector control and the command module’s autopilots. On
-the other: landing, ascent, the throttle and the lunar module’s
-autopilots, in files with names like
+<p>This group is the biggest. After pairing renamed files, 21 command
+module files and 26 lunar module files have no counterpart at all. On
+one side: re-entry, thrust-vector control and the command module’s
+autopilots. On the other: landing, ascent, the throttle and the lunar
+module’s autopilots. Their files have names like
 <code>BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc</code> and
 <code>THE_LUNAR_LANDING.agc</code> (the people behind those names are in
 <a href="10-the-people-in-the-code.html">The People in the Code</a>).</p>
@@ -338,7 +338,7 @@ final roll” and then falls into its own <code>WCALC</code>. The command
 module’s version also turns the rates into its own control axes, with a
 “ROTATION MATRIX FROM S/C AXES TO CONTROL” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L83-L83">Comanche055,
-line 83</a>), and adds an “ATTITUDE ERROR BIAS TO PREVENT OVERSHOOT” (<a
+line 83</a>). It adds an “ATTITUDE ERROR BIAS TO PREVENT OVERSHOOT” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L65-L65">line
 65</a>). The lunar module’s has neither.</p>
 <p>The two menus of turning speeds differ. The command module offers
@@ -360,8 +360,8 @@ helpers, which turn a direction between the spacecraft’s own axes and
 the guidance platform’s. The two programs reach them through different
 doors. The lunar module calls the short entries <code>CDU*SMNB</code>,
 <code>TRG*SMNB</code> and <code>CDU*NBSM</code> in ten places in its
-landing, alignment, rendezvous and burn code, for example “ROTATE LOS AT
-MARKTIME FROM SM TO NB.” in rendezvous navigation (<a
+landing, alignment, rendezvous and burn code. One is in rendezvous
+navigation: “ROTATE LOS AT MARKTIME FROM SM TO NB.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P20-P25.agc#L3426-L3426">Luminary099
 <code>P20-P25.agc</code>, line 3426</a>). The command module never uses
 those three entries. It reaches the same conversion through others,
@@ -439,8 +439,8 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ATTITUDE
         DXCH    16
         INDEX   FIXLOC
         DXCH    12</code></pre>
-<p>Which version came first, the source does not say: each line keeps
-its own from Apollo 8 and 9 on. (<a href="09-computer-inside.html">A
+<p>The source does not say which version came first: each program line
+keeps its own from Apollo 8 and 9 on. (<a href="09-computer-inside.html">A
 Computer Inside the Computer</a> explains the two languages.)</p>
 <h2 id="renamed-files-and-routines">Renamed files and routines</h2>
 <p>Nine files that a name match misses pair up on their content or their
@@ -450,18 +450,18 @@ job. The rendezvous programs (<code>P32-P33,_P72-P73</code> and
 renamed with most of their code. The command module’s star tables sit,
 almost whole, inside the lunar module’s
 <code>CONTROLLED_CONSTANTS</code>, and one command module file was split
-into two. The other four do the same job for a different vehicle and
-were largely rewritten, so they pair by role more than by code: sextant
-and telescope marking (<code>SXTMARK</code> and <code>AOTMARK</code>),
-the two geometry files, the two <code>SERVICER</code> files and the two
-S-band antenna files.</p>
+into two. The other four were largely rewritten to do the same job for a
+different vehicle, so they pair by role more than by code. They are
+sextant and telescope marking (<code>SXTMARK</code> and
+<code>AOTMARK</code>), the two geometry files, the two
+<code>SERVICER</code> files and the two S-band antenna files.</p>
 <p>Routines were renamed too. The matcher that never reads names finds
 41 routine pairs with different names whose code or shape still agree.
 <code>R60CSM</code> and <code>R60LEM</code> are the same
-attitude-maneuver routine, renamed for each vehicle; they keep five
-layers out of six measurable (shape, comments, data, calls and place in
-the file). <code>P40BLNKR</code> and <code>P41BLANK</code> are another
-pair.
+attitude-maneuver routine, renamed for each vehicle; they agree on five
+of the six layers we could measure (shape, comments, data, calls and
+place in the file). <code>P40BLNKR</code> and <code>P41BLANK</code> are
+another pair.
 <!-- EDITOR: the renamed-files table (code and name scores) goes to the methods page. Not R62DISP/R62FLASH: Luminary keeps R62DISP as an alias (`R62DISP EQUALS R62FLASH`, R60,R62.agc:576), so it is not a clean rename. --></p>
 <h2 id="read-them-yourself">Read them yourself</h2>
 <p>The twin viewer puts any routine from one program beside its twin in
@@ -495,39 +495,46 @@ in Comanche 055 and Luminary 099, but does not compare the two programs.
 Virtual AGC notes the overlap but publishes no comparison. The methods
 we use are not new: matching call graphs is how binary-diffing tools
 work, and comparing products copied from one code base is a known kind
-of study. Applying them to Apollo is what we have not seen before.
+of study. We have not seen them applied to Apollo.
 <!-- EDITOR: AGC-Bench URL unverified (fact-check 2026-12-03); preprint not fully read. Mindell and Sunburst and Luminary not yet searched. Never say "first". --></p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
-<li><label><input type="checkbox" />Cold-reader test (owner decision 9):
-can someone who has not read the other posts follow “How alike? Two
-numbers, two questions”?</label></li>
-<li><label><input type="checkbox" />AGC-Bench: find and verify the URL;
-read the preprint before citing it.</label></li>
-<li><label><input type="checkbox" />Check <em>Digital Apollo</em>
+<li><p><label><input type="checkbox" checked="" />2026-12-04 sentence
+pass applied
+(blog/reviews/sentences/post10-two-spacecraft-one-program-2026-12-04.md):
+long sentences split (links count, recount, gimbal, coordinate entries,
+renamed files), pronouns fixed, 96.5% moved up, pseudo-cleft and double
+“not” removed.</label></p></li>
+<li><p><label><input type="checkbox" />Cold-reader test (owner decision
+9): can someone who has not read the other posts follow “How alike? Two
+numbers, two questions”?</label></p></li>
+<li><p><label><input type="checkbox" />AGC-Bench: find and verify the
+URL; read the preprint before citing it.</label></p></li>
+<li><p><label><input type="checkbox" />Check <em>Digital Apollo</em>
 (Mindell) and <em>Sunburst and Luminary</em> (Eyles) before any claim
 about how MIT kept the two programs in step. No source found yet
 describes how a shared-code change was carried from one program to the
-other.</label></li>
-<li><label><input type="checkbox" checked="" />The label-by-label link
-count (87-93% identical) now cites the independent recount in
+other.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />The label-by-label
+link count (87-93% identical) now cites the independent recount in
 <code>recount/</code> (report, scripts, <code>analyse.out</code>), owner
-decision 2026-12-03.</label></li>
-<li><label><input type="checkbox" />Re-grade the hand readings (the 39
-blind answer keys) against the Virtual AGC scans, or say on the methods
-page that they were graded on the older copy.</label></li>
-<li><label><input type="checkbox" checked="" />Viewer deep links now go
-by routine name (<code>#r=NAME</code>, <code>#cm=CM&amp;lm=LM</code>),
-so they survive a rebuild of <code>viewer/data.json</code>; old
-<code>#p&lt;n&gt;</code> links still work.</label></li>
-<li><label><input type="checkbox" />Methods page: the full twin-layer
+decision 2026-12-03.</label></p></li>
+<li><p><label><input type="checkbox" />Re-grade the hand readings (the
+39 blind answer keys) against the Virtual AGC scans, or say on the
+methods page that they were graded on the older copy.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />Viewer deep links now
+go by routine name (<code>#r=NAME</code>,
+<code>#cm=CM&amp;lm=LM</code>), so they survive a rebuild of
+<code>viewer/data.json</code>; old <code>#p&lt;n&gt;</code> links still
+work.</label></p></li>
+<li><p><label><input type="checkbox" />Methods page: the full twin-layer
 table, the renamed-files table, Figures 2b/3b (matched by name), the
 link-length table, the corrections (PINBALL 15 files, FALTON 14/10,
-R60CALL 46 lines).</label></li>
-<li><label><input type="checkbox" checked="" />Figure 1 (per-file chart)
-redrawn from <code>figures/4_file_overlap_chart.json</code> with
-<code>tools/fig4_png.py</code> (48 files).</label></li>
-<li><label><input type="checkbox" checked="" />Review pass 2026-12-03
+R60CALL 46 lines).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />Figure 1 (per-file
+chart) redrawn from <code>figures/4_file_overlap_chart.json</code> with
+<code>tools/fig4_png.py</code> (48 files).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />Review pass 2026-12-03
 (<code>reviews/post10-two-spacecraft-one-program-2026-12-03.md</code>)
 applied, each error checked against b2608ca: CM reaches the shared
 transform through
@@ -539,16 +546,16 @@ analyse.out), “original assembler” dropped; hand-readings claim removed;
 shown maps’ ratio 0.35, 382 of 470 different-name pairs flagged; restart
 routine and Pinball main file named; AGS-aware “guidance computers”;
 counting table with the controls; lineage paragraph; formula headings
-and recaps removed.</label></li>
-<li><label><input type="checkbox" />Owner call kept: the title “Two
+and recaps removed.</label></p></li>
+<li><p><label><input type="checkbox" />Owner call kept: the title “Two
 Spacecraft, One Program” (HN says it overclaims; the subtitle now says
-“about half their code”).</label></li>
-<li><label><input type="checkbox" />Baseline for the 81%: identical-link
-share between two releases of the same line (e.g. Luminary 069 vs
-099).</label></li>
-<li><label><input type="checkbox" checked="" />Numbers moved to the
+“about half their code”).</label></p></li>
+<li><p><label><input type="checkbox" />Baseline for the 81%:
+identical-link share between two releases of the same line
+(e.g. Luminary 069 vs 099).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />Numbers moved to the
 Virtual AGC re-run (outlines/post10-virtual-agc-before-after.md,
-outlines/numbers-rerun-2026-12-03.md).</label></li>
+outlines/numbers-rerun-2026-12-03.md).</label></p></li>
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>

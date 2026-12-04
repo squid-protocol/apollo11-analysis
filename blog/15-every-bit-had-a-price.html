@@ -96,10 +96,10 @@ down toward the Sea of Tranquility, its computer kept working out where
 the spacecraft was. It could not store that position the way a laptop
 would. The Apollo Guidance Computer had no floating point, the circuitry
 that lets a machine slide a number’s point wherever it needs to go.
-Every number it held was a fraction between minus one and one. Turning a
-fraction into metres was the job of the programmers at MIT’s
-Instrumentation Laboratory, done in advance and by hand, and recorded in
-one place, a comment beside the code:</p>
+Every number it held was a fraction between minus one and one. The
+programmers at MIT’s Instrumentation Laboratory turned each fraction
+into metres in advance, by hand, and recorded the choice in one place, a
+comment beside the code:</p>
 <pre><code>        STCALL  R1S     # STORE R SCALED AT 2(+24) M.</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1065">SERVICER.agc,
@@ -123,7 +123,7 @@ href="06-the-fourth-astronaut.html">The Fourth Astronaut</a> describes the
 rest of the machine). One of the 15 gave the sign, and the other 14 the
 size, so a single word could tell apart 16,384 steps between zero and
 one, about four decimal digits. A negative number was stored by flipping
-every bit of the positive one, a scheme called one’s complement, which
+every bit of the positive one, a scheme called one’s complement. It
 leaves the machine with two zeros, a plus zero and a minus zero.</p>
 <p>A pocket calculator copes with 0.0003 and 3,000,000 alike because
 each number carries a small extra count saying where its point goes.
@@ -150,28 +150,28 @@ called this double precision. At 2<sup>24</sup> metres it gives a range
 of about 16,800 km and a step of about 6 cm.</p>
 <p>The phrase “SCALED AT” appears 194 times in Luminary 099 and 68 times
 in Comanche 055, by our count. The programmers wrote scales in other
-ways too, and in places they tracked the power of two line by line, one
+ways too. In places they tracked the power of two line by line, one
 figure for an Earth orbit and one for a lunar orbit, as in
 <code>E:(-29+NR) M:(-27+NR)</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/TIME_OF_FREE_FALL.agc#L189">TIME_OF_FREE_FALL.agc,
-line 189</a>), so the real number of scale notes is well above 194. Read
+line 189</a>). So the real number of scale notes is well above 194. Read
 enough of the source and each comment starts to look like part of the
 number beside it.</p>
 <p>The bookkeeping never stopped. Multiply a quantity scaled at
 2<sup>3</sup> by another scaled at 2<sup>3</sup> and the product is
-scaled at 2<sup>6</sup>; the programmer tracked that by hand and shifted
+scaled at 2<sup>6</sup>. The programmer tracked that by hand and shifted
 the result back to where the next line expected it. If a result grew
 past its scale it overflowed, meaning it no longer fit in its word. The
 hardware noticed when that happened, and code could test for it. Where
 nobody tested, the answer was simply wrong.</p>
 <h2 id="an-earth-scale-and-a-moon-scale">An Earth scale and a Moon
 scale</h2>
-<p>A scale has to fit the biggest value a quantity will ever reach, and
-for a spacecraft going to the Moon the biggest position is far bigger
-near the Earth than in lunar orbit. So the navigation code kept two sets
-of scales and switched between them. The orbit integration’s header
-lists them; each small number is a power of two, typed on the line above
-its 2:</p>
+<p>A scale has to fit the biggest value a quantity will ever reach. For
+a spacecraft going to the Moon the biggest position is far bigger near
+the Earth than in lunar orbit. So the navigation code kept two sets of
+scales and switched between them. The orbit integration’s header lists
+them; each small number is a power of two, typed on the line above its
+2:</p>
 <pre><code>#                                       EARTH   MOON
 #                                        29  27
 #   RRECTCSM(LEM)   -   RECTIFIED POSITION VECTOR   METERS      2   2
@@ -231,29 +231,29 @@ is a hundredth of a second):</p>
 </table>
 <p>The Moon is about 384,000 km from the Earth, so the Earth scale has
 room for the whole trip. Near the Moon the distances are smaller, and
-the same 28 bits buy four times the precision. The conic routines, which
-work out the simple curved path a spacecraft follows under one body’s
-pull, say that a single program serves both: “ONLY ONE SET OF CODING IS
-USED, WHETHER THE / EARTH, MOON, OR ANY OTHER CELESTIAL BODY IS
-SPECIFIED AS THE CENTRAL BODY OF THE PROBLEM, PROVIDED ONE OBSERVES /
-THE INHERENT SCALE CHANGE REQUIRED IN POSITION, VELOCITY, MU, AND TIME”
-(<a
+the same 28 bits buy four times the precision. The conic routines work
+out the simple curved path a spacecraft follows under one body’s pull.
+Their header says one program serves both the Earth and the Moon: “ONLY
+ONE SET OF CODING IS USED, WHETHER THE / EARTH, MOON, OR ANY OTHER
+CELESTIAL BODY IS SPECIFIED AS THE CENTRAL BODY OF THE PROBLEM, PROVIDED
+ONE OBSERVES / THE INHERENT SCALE CHANGE REQUIRED IN POSITION, VELOCITY,
+MU, AND TIME” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L48-L50">CONIC_SUBROUTINES.agc,
 lines 48-50</a>). Mu is the strength of the central body’s gravity. The
 same header says the scales “WERE CHOSEN SO THAT ALL FEASIBLE TRAJEC- /
 TORIES COULD BE HANDLED” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L59-L61">lines
-59-61</a>), and the Kepler routine, which predicts where a spacecraft
-will be after a given time, is the one that warns of a meaningless
-answer outside them.</p>
+59-61</a>). Outside them, the Kepler routine, which predicts where a
+spacecraft will be after a given time, warns that its answer is
+meaningless.</p>
 <!-- EDITOR: "Pick your scale" interactive goes here (spec in the comment at the top). The publisher review recommends a static "bit ruler" figure in its place for launch: one 28-bit bar against Earth (537,000 km, 2 m), Moon (134,000 km, 0.5 m), landing (16,800 km, 6 cm) and the Encke deviation (about 1 mm). -->
 <p>The interpreter, the program inside the computer that ran most of the
-navigation maths, kept an overflow indicator, OVFIND, set whenever one
-of its results overflowed and left set until something tested it (<a
+navigation maths, kept an overflow indicator called OVFIND. Any overflow
+in its results set it, and it stayed set until something tested it (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L784">INTERPRETER.agc,
-line 784</a>). Kepler tests it at several points to steer its search.
-Its change log ends with “MOD. NO. - 4 (JAN 1969) BY ROBERTSON: CLEAR
-OVFIND AT KEPLER ENTRY” (<a
+line 784</a>). The Kepler routine tests it at several points to steer
+its search. Its change log ends with “MOD. NO. - 4 (JAN 1969) BY
+ROBERTSON: CLEAR OVFIND AT KEPLER ENTRY” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L73">CONIC_SUBROUTINES.agc,
 line 73</a>), and the routine’s first instruction now does exactly that.
 The log gives no reason. Our reading is that before the change, an
@@ -261,18 +261,18 @@ overflow left over from the caller’s own arithmetic could have been
 taken for one of Kepler’s.</p>
 <p>Time shows where 28 bits ran out. At one centisecond per step they
 cover about 31 days, plenty for the time stamp on a position. The Sun
-and Moon routine, though, needs the time from midnight on the 1 July
-before launch, and a launch late in the year would put that months away.
+and Moon routine, though, counts time from midnight on the 1 July before
+launch, and for a launch late in the year that midnight lay months back.
 The code keeps it as a three-word number scaled at 2<sup>42</sup>
 centiseconds, “CSEC B-42 (TRIPLE PRECISION)” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L981">ERASABLE_ASSIGNMENTS.agc,
-line 981</a>), a range of about 1,400 years.</p>
+line 981</a>). Three words cover about 1,400 years.</p>
 <h2 id="working-out-a-sine-step-by-step">Working out a sine, step by
 step</h2>
 <p>The sine of an angle comes up wherever a spacecraft turns. In the
-lunar module, the autopilot turned the angles of the gimbals (the rings
-that hold the guidance platform) into sines and cosines, in a routine
-whose header says it runs “4 TIMES A SECOND” (<a
+lunar module, the autopilot turned the angles of the gimbals, the rings
+that hold the guidance platform, into sines and cosines. Its routine’s
+header says it runs “4 TIMES A SECOND” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/T4RUPT_PROGRAM.agc#L1307">T4RUPT_PROGRAM.agc,
 line 1307</a>). On a laptop the sine of 30 degrees is one call, and
 Python returns 0.49999999999999994, itself an approximation carried to
@@ -356,9 +356,9 @@ the word holds 2,731/16,384)</td>
 </tbody>
 </table>
 <p>The true answer is 0.5, and the AGC’s comes out two steps of its last
-bit high. Most of that comes from step 1, where 30 degrees could not be
-stored exactly; the formula’s shape, the rounding of its constants and
-the cutting of each product account for the rest.</p>
+bit high. Most of the error comes from step 1, where 30 degrees could
+not be stored exactly. The rest comes from the formula’s shape, its
+rounded constants and the cut after each product.</p>
 <p>Each extra term in a formula like this costs one more multiplication
 and addition. The textbook recipe (the Taylor series, which builds the
 sine from its behaviour near zero) shows how fast precision climbs as
@@ -414,9 +414,9 @@ between −90 and +90 degrees is:</p>
 <p>The AGC’s constants are not the textbook ones. They were fitted to
 keep the error small across the whole range instead of perfect near
 zero, the kind of recipe Cecil Hastings published in his 1955 book
-<em>Approximations for Digital Computers</em>. In exact arithmetic its
-three terms beat four textbook ones. As the machine ran them, the worst
-error is about four steps of the last bit, near 88 degrees, and above
+<em>Approximations for Digital Computers</em>. In exact arithmetic the
+AGC’s three terms beat four textbook ones. As the machine ran them, the
+worst error is about four steps of the last bit, near 88 degrees. Above
 about 88.6 degrees the doubled answer would no longer fit in the word.
 The routine expects that overflow: it catches it and returns the largest
 value a word can hold, just under one (<a
@@ -431,9 +431,9 @@ lines 2682-2697</a>). In ordinary arithmetic it is within about five
 billionths of the true sine, close to the finest step 28 bits allow.</p>
 <p>The navigation loop during engine burns, the landing included, used
 the short sine anyway. Its routine QUICTRIG is “INTENDED FOR GUIDANCE
-CYCLE USE WHERE TIME IS CRITICAL”, and it calls the three-term routine,
-then halves each answer and stores it as a two-word number, “SCALE DOWN
-TO MATCH INTERPRETER OUTPUTS” (<a
+CYCLE USE WHERE TIME IS CRITICAL”. It calls the three-term routine, then
+halves each answer and stores it as a two-word number, “SCALE DOWN TO
+MATCH INTERPRETER OUTPUTS” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L127-L143">POWERED_FLIGHT_SUBROUTINES.agc,
 lines 127-143</a>). The angles it starts from are the gimbal readings,
 each a single word, so a longer sine could not have recovered digits the
@@ -450,27 +450,27 @@ Other recipes in the program
 the method usually credited to Newton (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2561-L2573">INTERPRETER.agc,
 lines 2561-2573</a>). Rounding can leave a quantity that should be zero
-slightly below it, so the routine treats a tiny negative number as zero;
-anything more negative stops the job with alarm 1302 (<a
+slightly below it, so the routine treats a tiny negative number as zero.
+Anything more negative stops the job with alarm 1302 (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2508-L2546">lines
 2508-2546</a>). POLY, the “DOUBLE PRECISION POLYNOMIAL EVALUATOR”, works
 out any polynomial from a table of constants placed right after the call
 (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L1007-L1039">lines
-1007-1039</a>); the double-precision sine uses it, and <a
+1007-1039</a>). The double-precision sine uses it, and <a
 href="09-computer-inside.html">A Computer Inside the Computer</a> opens on
 another of its callers.</p>
 </details>
 <h2 id="spending-bits-on-the-small-part">Spending bits on the small
 part</h2>
-<p>Following an orbit over hours shows another trick. A spacecraft
-coasting around the Moon follows almost exactly the ellipse that the
-Moon’s pull alone would give it, and Kepler can work that out directly.
-In lunar orbit the small extra tug comes mostly from the Moon not being
-a perfect sphere; between the Earth and the Moon the integration also
-adds the pull of the other body and the Sun. The method named after the
-astronomer Johann Encke follows the ellipse with Kepler and adds up,
-step by step, only the difference (<a
+<p>A spacecraft coasting around the Moon follows almost exactly the
+ellipse that the Moon’s pull alone would give it, and the Kepler routine
+can work that out directly. In lunar orbit the small extra tug comes
+mostly from the Moon not being a perfect sphere. Between the Earth and
+the Moon, the integration also adds the Sun’s pull and that of whichever
+body is not at the centre. The method named after the astronomer Johann
+Encke follows the ellipse with Kepler and adds up, step by step, only
+the difference (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L478-L479">INTEGRATION_INITIALIZATION.agc,
 lines 478-479</a>).</p>
 <p>On a fixed-point machine a small number can live at a small scale.
@@ -479,13 +479,14 @@ metres gives the position difference at 2<sup>22</sup> and
 2<sup>18</sup> metres (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L131-L133">lines
 131-133</a>). Its smallest step is about 1.6 cm near the Earth, 128
-times finer than the 2 m of the whole position, and about 1 mm near the
-Moon, 512 times finer.</p>
+times finer than the 2 m of the whole position. Near the Moon it is
+about 1 mm, 512 times finer.</p>
 <p>That only works while the difference stays small. Before each step
-the integration checks it and starts over from a fresh ellipse if the
-difference in position or velocity is three-quarters of the way to
-overflowing its scale, or if the position difference reaches one per
-cent of the distance to the centre of the Earth or Moon (<a
+the integration checks the difference. It starts over from a fresh
+ellipse if the position or velocity difference is three-quarters of the
+way to overflowing its scale. It also starts over if the position
+difference reaches one per cent of the distance to the centre of the
+Earth or Moon (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_INTEGRATION.agc#L531-L542">ORBITAL_INTEGRATION.agc,
 lines 531-542</a>). In a low lunar orbit, roughly 1,850 km from the
 Moon’s centre, that second test fires once the drift reaches about 18
@@ -495,16 +496,17 @@ There is no table of the Moon’s positions in memory. A routine called
 LSPOS works out the directions to both from short formulas, “THE
 SIMPLIFIED POSITION VECTOR OF THE MOON” in its header’s words (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc#L69">LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc,
-line 69</a>), with constants it calls “FUDGE FACTORS TO MINIMIZE THE
+line 69</a>). Its constants are “FUDGE FACTORS TO MINIMIZE THE
 DEVIATION” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc#L59-L61">lines
-59-61</a>) and a reminder that “ALL CONSTANTS ARE UPDATED BY YEAR.” (<a
+59-61</a>), and its header reminds the reader that “ALL CONSTANTS ARE
+UPDATED BY YEAR.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc#L82">line
 82</a>).</p>
 <h2 id="where-the-bits-went">Where the bits went</h2>
 <p>The short sine got three terms and one word, even inside the
 navigation loop; the interpreter’s got five terms and two. Positions got
-two words at a scale that changed with the body below, the slow drift
+two words at a scale that changed with the body below. The slow drift
 away from an ideal orbit got its own much finer scale, and the date got
 three words.</p>
 <p>Precision is not a property of the mathematics. It is a budget you
@@ -515,6 +517,12 @@ href="16-math-against-the-clock.html">Math Against the Clock</a> follows
 the seconds.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-04 sentence
+pass applied
+(blog/reviews/sentences/post04-every-bit-had-a-price-2026-12-04.md):
+long citation sentences split (86, 119, 123, 129, 180, 185, 191, 195,
+197), “the Kepler routine” named, unclear pronouns fixed, pseudo-cleft
+cut; closing sentence untouched.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-04 review
 fixes, each checked in the source: sine table split into
 exact-arithmetic and machine rows (stored constants FIXED-FIXED

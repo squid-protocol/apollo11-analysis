@@ -21,16 +21,16 @@ posts 7 to 9 to 05-when-to-give-up.md.
 
 > **Draft.** Program numbers, verb and noun meanings and code quotes come from the two programs that flew on Apollo 11: Comanche 055 in the command module and Luminary 099 in the lunar module (Virtual AGC transcription, commit b2608ca). Hardware figures and mission times name their sources.
 
-Each of Apollo 11's two guidance computers held its programs in 72 KB of memory, woven into wire before launch and impossible to change in flight. When that is the code your life depends on, does programming become an act of engineering, or an act of faith? Would you go to space armed with less than one emoji's worth of data?
+Each of Apollo 11's two guidance computers held its programs in 72 KB of memory, woven into wire before launch and impossible to change in flight. If your life depended on that code, would its programming be engineering, or faith? Would you go to space armed with less than one emoji's worth of data?
 
-The crew of Apollo 11 did, depending on which emoji you mean. Typed as text, an emoji is tiny: 4 bytes. The picture a screen draws for it can be far bigger. Google's free Noto Emoji set has a 3D-style rocket; at 512 by 512 pixels, saved as a PNG file, it is 210,440 bytes. All the program memory in each guidance computer was 73,728 bytes. That one picture of a rocket is almost three times the size of the programs that flew Apollo 11's spacecraft to the Moon and back.[^emoji]
+The crew of Apollo 11 did, if you count the emoji's picture. Typed as text, an emoji is tiny: 4 bytes. The picture a screen draws for it can be far bigger. Google's free Noto Emoji set has a 3D-style rocket; at 512 by 512 pixels, saved as a PNG file, it is 210,440 bytes. All the program memory in each guidance computer was 73,728 bytes. That one picture of a rocket is almost three times the size of the programs that flew Apollo 11's spacecraft to the Moon and back.[^emoji]
 
 <figure>
 <img src="img/06-rocket-emoji-noto-3d-512.png" width="160" alt="A cartoon rocket emoji, blue and silver with orange flames">
 <figcaption>This picture of a rocket: 210,440 bytes. The programs that flew each of Apollo 11's spacecraft: 73,728. Rocket emoji from Google's <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, Apache License 2.0.</figcaption>
 </figure>
 
-[^emoji]: How big the picture is depends on the emoji set and the size. We measured the file `3D/png/512/emoji_u1f680.png` (U+1F680, ROCKET) in Google's [noto-emoji repository](https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png) at commit 99701e0 (26 October 2026): 210,440 bytes, and 210,440 ÷ 73,728 = 2.85. The 73,728 counts every bit of the AGC's program memory, including a check bit in each word (see the next note). Other versions of the same rocket are smaller: the flat (2D) picture at the same size is 36,067 bytes, about half the program memory, and the small rocket built into the Noto Color Emoji font (version 2.047, as installed on Ubuntu 24.04) is 3,273 bytes.
+[^emoji]: How big the picture is depends on the emoji set and the size. We measured the file `3D/png/512/emoji_u1f680.png` (U+1F680, ROCKET) in Google's [noto-emoji repository](https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png) at commit 99701e0 (26 October 2026): 210,440 bytes, and 210,440 ÷ 73,728 = 2.85. The 73,728 counts every bit of the AGC's program memory, including a check bit in each word (see the next note). Other versions of the same rocket are smaller. The flat (2D) picture at the same size is 36,067 bytes, about half the program memory. The small rocket built into the Noto Color Emoji font (version 2.047, as installed on Ubuntu 24.04) is 3,273 bytes.
 
 ## 1. Smaller than an emoji
 
@@ -115,7 +115,7 @@ The hardware figures are from MIT's own account, R-700 Vol. III, Table 2-I (p. 2
 
 ## 2. Who built it
 
-The computers were designed at the MIT Instrumentation Laboratory and built by Raytheon (Tomayko, p. 39). They were among the first computers built from integrated circuits, chosen while such chips were still new. The logic was one kind of chip used over and over: about 2,800 of them, each a sliver of silicon holding two three-input NOR gates, sealed in a flat package with ten leads (R-700 Vol. III, pp. 12-13 and Table 2-I).
+The computers were designed at the MIT Instrumentation Laboratory and built by Raytheon (Tomayko, p. 39). They were among the first computers built from integrated circuits, at a time when such chips were still new. The logic used one kind of chip over and over, about 2,800 of them. Each was a sliver of silicon holding two three-input NOR gates, sealed in a flat package with ten leads (R-700 Vol. III, pp. 12-13 and Table 2-I).
 
 The programs were written at MIT. Margaret Hamilton led the lab's onboard flight software, later as director of its Software Engineering Division. In her words, she "began to use the term 'software engineering' to distinguish it from hardware and other kinds of engineering" ([MIT News](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)). She died on 30 September 2026, at 90 ([MIT News](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007); [AP](https://www.ksat.com/tech/2026/10/08/margaret-hamilton-who-led-a-software-team-for-nasas-apollo-program-dies-at-90/)).
 
@@ -125,7 +125,7 @@ elsewhere by 1966 (Oettinger, president's letter, CACM vol. 9 no. 8, Aug 1966; A
 (IEEE Software, 2018: https://wehackthemoon.com/sites/default/files/2019-07/what-the-errors-tell-us-3%20%281%29.pdf p. 1).
 Restore it here as a footnote if the owner wants it in the post. -->
 
-So, engineering or faith? Her team's answer was engineering: plan for every failure you can imagine, and test until the plan holds. What that looked like in the code is the subject of posts 7 to 9 ([Carry On, The Only Way Home, "Never Would Happen"](05-when-to-give-up.md)).
+Her team chose engineering over faith. They planned for every failure they could imagine, and tested until the plan held. What that looked like in the code is the subject of posts 7 to 9 ([Carry On, The Only Way Home, "Never Would Happen"](05-when-to-give-up.md)).
 
 We can read their work because people typed it back in. The Virtual AGC project transcribed the MIT printouts by hand, page by page, so the full source of both programs can now be read, assembled and run.
 
@@ -173,11 +173,11 @@ Apollo 11 actually flew four digital computers.
 </figure>
 ```
 
-In the command module, the AGC sat in the lower equipment bay, near the navigator's station, with one DSKY on the main control panel and a second in the lower bay (Tomayko, pp. 34 and 53). The lunar module had one AGC and one DSKY between the two crewmen, plus a separate, smaller backup computer built by TRW, the Abort Guidance System, which the crew could check against the main one. The Saturn V had its own computer, built by IBM, in the ring on top of the rocket stages; it flew the rocket from launch to the push toward the Moon, and the AGC watched.
+In the command module, the AGC sat in the lower equipment bay, near the navigator's station. One DSKY was on the main control panel and a second in the lower bay (Tomayko, pp. 34 and 53). The lunar module had one AGC and one DSKY between the two crewmen, plus a separate, smaller backup computer built by TRW, the Abort Guidance System, which the crew could check against the main one. The Saturn V had its own computer, built by IBM, in the ring on top of the rocket stages; it flew the rocket from launch to the push toward the Moon, and the AGC watched.
 
 The two AGCs were the same machine with different programs. How alike those two programs are is a story of its own ([Two Spacecraft, One Program](../article.md)).
 
-Nor was the AGC a lone box. It was the brain of the primary guidance, navigation and control system: the inertial platform that kept track of which way was which, the sextant and telescope or the radars, and the electronics that tied them to the computer. Houston also tracked the spacecraft by radio and sent fresh positions up to the AGC, so the computer was never the only judge of where the spacecraft was.
+The AGC was not a lone box. It was the brain of the primary guidance, navigation and control system. The rest of that system was the inertial platform that kept track of which way was which, the sextant and telescope or the radars, and the electronics that tied them to the computer. Houston also tracked the spacecraft by radio and sent fresh positions up to the AGC, so the computer was never the only judge of where the spacecraft was.
 
 ## 4. What it did all day
 
@@ -254,25 +254,27 @@ The programs lived in **core rope memory**. Each bit was decided by a wire: thre
 </figure>
 ```
 
-Ropes were woven by hand at Raytheon, mostly by women. Hugh Blair-Smith, who was there, remembered "white-haired ladies with gentle voices and an infinitely patient dexterity", and many had come from the local textile industry and the Waltham Watch Company (Ken Shirriff's history). Machines pointed them to the next ring. Software "had to be delivered months before a scheduled mission so that the rope could be properly manufactured and tested" (Tomayko, p. 38), so the program had to be finished long before launch. A rope cannot be changed in flight, which also meant that nothing in flight, not even a power cut, could corrupt the programs.
+Ropes were woven by hand at Raytheon, mostly by women. Hugh Blair-Smith, who was there, remembered "white-haired ladies with gentle voices and an infinitely patient dexterity", and many had come from the local textile industry and the Waltham Watch Company (Ken Shirriff's history). Machines pointed them to the next ring. Software "had to be delivered months before a scheduled mission so that the rope could be properly manufactured and tested" (Tomayko, p. 38), so the program had to be finished long before launch. A rope cannot be changed in flight. Nothing in flight, not even a power cut, could corrupt the programs.
 
-The 4 KB of working memory was different: ordinary magnetic core, rings that could be flipped either way, and that kept their state with the power off.
+The 4 KB of working memory was different: ordinary magnetic core, rings that could be flipped either way and that kept their state with the power off.
 
-The printout of the lunar module program that we read today is stamped with the date it was assembled: 16:27 on 14 July 1969, two days before launch. (The date is written on the printed listing; Virtual AGC records it in a note at the top of each file.) That is the date of the printout, not of the rope, which had to be woven long before.
+The printout of the lunar module program that we read today is stamped with the date it was assembled: 16:27 on 14 July 1969, two days before launch.[^stamp] The rope itself had been woven long before.
+
+[^stamp]: The date is written on the printed listing; Virtual AGC records it in a note at the top of each file.
 
 ## 6. Talking to it: Pinball, verbs and nouns
 
-The crew talked to the AGC through the DSKY, and the program behind the DSKY was called, in the source itself, "PINBALL GAME BUTTONS AND LIGHTS" ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:46](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L46)). The name was a programmers' joke about a box of buttons and blinking lights. It is the second-largest of Luminary 099's 89 source files (each file is one section of the printed listing): 2,460 lines of code (not counting blank lines and comments), plus a noun table of 589 more. Together that is about one line in every thirteen of the whole program.
+The crew talked to the AGC through the DSKY, and the program behind the DSKY was called, in the source itself, "PINBALL GAME BUTTONS AND LIGHTS" ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:46](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L46)). The name was a programmers' joke about a box of buttons and blinking lights. The Pinball file is the second-largest of Luminary 099's 89 source files, each one section of the printed listing. It has 2,460 lines of code, not counting blank lines and comments, plus a noun table of 589 more. Together that is about one line in every thirteen of the whole program.
 
 Every command was a two-word sentence: a **verb** (what to do) and a **noun** (what to do it to). Each is a two-digit number. To watch the slant range to the landing site, the crew keyed:
 
 > VERB 1 6 NOUN 6 8 ENTR
 
-Verb 16 is "monitor decimal" (update the display about once a second); noun 68 is "slant range to landing site", with time to go in the braking phase and the difference between the radar's altitude and the computer's. The landing code gets that display ready itself: `STOVL DELTAH # INITIALIZE DELTAH FOR V16N68 DISPLAY` ([THE_LUNAR_LANDING.agc:111](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L111)). What that display meant on the way down is [Program Alarm](04-program-alarm.md).
+Verb 16 is "monitor decimal", which updates the display about once a second. Noun 68 is "slant range to landing site", shown with time to go in the braking phase and the difference between the radar's altitude and the computer's. The landing code gets that display ready itself: `STOVL DELTAH # INITIALIZE DELTAH FOR V16N68 DISPLAY` ([THE_LUNAR_LANDING.agc:111](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L111)). What that display meant on the way down is [Program Alarm](04-program-alarm.md).
 
 The computer used the same grammar to talk back. When it needed the crew, it **flashed** a verb and noun: verb 50, "PLEASE PERFORM", or verb 99, "PLEASE ENABLE ENGINE" (Luminary 099's verb list, [ASSEMBLY_AND_OPERATION_INFORMATION.agc, lines 228](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L228) and [278](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L278)).
 
-A real exchange, just before an engine burn: five seconds before ignition, the computer flashes V99. Its comment says so: `DISPLAY; IT IS INITIATED AT TIG-5 SEC.` ([BURN, BABY, BURN:782-783](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L782-L783)). If the crew presses PRO (proceed), the code records that the astronaut has agreed and goes on to ignite the engine ([lines 823-826](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L823-L826)). Keying V34, "terminate", would have ended the program instead.
+A real exchange comes just before an engine burn. Five seconds before ignition, the computer flashes V99. Its comment says so: `DISPLAY; IT IS INITIATED AT TIG-5 SEC.` ([BURN, BABY, BURN:782-783](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L782-L783)). If the crew presses PRO (proceed), the code records that the astronaut has agreed and goes on to ignite the engine ([lines 823-826](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L823-L826)). Keying V34, "terminate", would have ended the program instead.
 
 The programmers knew how this sounded. Above Pinball's code they left a Shakespeare quotation, attributed to the wrong act and scene (a Virtual AGC note gives the right one: *Henry VI*, Part 2, Act IV, Scene VII):
 
@@ -304,7 +306,7 @@ Verbs come in families. The second digit often says how many components (numbers
 
 Nouns 01 to 39 are "normal" nouns (one kind of number, repeated), such as machine addresses, alarm codes and clock times. Nouns 40 to 99 are "mixed" nouns: up to three different quantities shown together, which is how one landing display could show speed, altitude rate and altitude at once.
 
-Extended verbs reached well beyond the display. In the command module, verb 46 is "ESTABLISH G+C CONTROL" (Comanche 055's verb list, [ASSEMBLY_AND_OPERATION_INFORMATION.agc:202](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L202)), and with the right settings it could even hand the Saturn rocket's steering to the crew (see the flight, below).
+Extended verbs reached well beyond the display. In the command module, verb 46 is "ESTABLISH G+C CONTROL" (Comanche 055's verb list, [ASSEMBLY_AND_OPERATION_INFORMATION.agc:202](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L202)). With the right settings it could even hand the Saturn rocket's steering to the crew (see the flight, below).
 
 Some combinations the flight software put up itself:
 
@@ -435,7 +437,7 @@ Times are mission elapsed time (MET), counted from launch, and US Eastern time (
 
 **1. Launch: MET 000:00:00, Wednesday 16 July, 9:32 AM.** The command module computer runs P11, which watches the climb to Earth orbit. The Saturn V's own computer flies the rocket. The lunar module is switched off, folded inside its adapter.
 
-**2. The push toward the Moon (TLI): MET 002:44:16, 12:16 PM.** The Saturn fires the burn; the AGC monitors. While they coasted with the Saturn's third stage still attached, the crew could have steered the rocket by hand, through the command module computer. Comanche 055 describes it below. In plain words: while the rocket's last stage coasts, the pilot's hand controller steers it at half a degree a second, and letting go of the controller stops the turn.
+**2. The push toward the Moon (TLI): MET 002:44:16, 12:16 PM.** The Saturn fires the burn; the AGC monitors. While the spacecraft coasted with the Saturn's third stage still attached, the crew could have steered the rocket by hand through the command module computer. Comanche 055 describes it below. While the rocket's last stage coasts, the pilot's hand controller steers it at half a degree a second, and letting go of the controller stops the turn.
 
 ```
 #	DURING THE COASTING PHASE OF SIVB ATTACHED, THE
@@ -454,21 +456,21 @@ That is what the code allowed; we found no record that the Apollo 11 crew used i
 
 **3. Coasting out: days 1 to 3.** The command module computer takes star sightings (P23), realigns its platform (P52) and steers one course correction with the service engine (P40): 20.9 ft/s at MET 026:44:58. The other planned corrections were not needed. The lunar module stays off. Standing by all along is P37, the command module's way home from anywhere on the trip; its header reads `P37, RETURN TO EARTH` ([P37,P70.agc:50](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P37,P70.agc#L50)).
 
-Its answer was handed to the big engine's program, P40, or the thrusters' program, P41. Houston called P37 "a Return-to-Earth program in the computer for use in an abort situation", kept sending it fresh numbers, and on day 2 Collins briefly called it up ([Apollo Flight Journal, day 1](https://apollojournals.org/afj/ap11fj/04nav-housekeep.html); [day 2](https://apollojournals.org/afj/ap11fj/06day2-tv.html)). No abort was needed.
+P37 handed its answer to the big engine's program, P40, or the thrusters' program, P41. Houston called P37 "a Return-to-Earth program in the computer for use in an abort situation" and kept sending it fresh numbers. On day 2 Collins briefly called it up ([Apollo Flight Journal, day 1](https://apollojournals.org/afj/ap11fj/04nav-housekeep.html); [day 2](https://apollojournals.org/afj/ap11fj/06day2-tv.html)). No abort was needed.
 
-**4. Into lunar orbit (LOI): MET 075:49:50, Saturday 19 July, 1:21 PM.** The command module computer runs P40 for the service engine burn behind the Moon, out of radio contact with Earth.
+**4. Into lunar orbit (LOI): MET 075:49:50, Saturday 19 July, 1:21 PM.** Behind the Moon, out of radio contact with Earth, the command module computer runs P40 for the service engine burn.
 
 **5. Undocking: MET 100:12:00, Sunday 20 July, 1:44 PM.** The command module tracks (P20, P22). The lunar module wakes up and P52 aligns its platform. At MET 101:36:14, about an hour and a half later, its P40 fires the descent engine for the burn that lowers its orbit toward the landing site.
 
-**6. Powered descent: MET 102:33:05, 4:05 PM.** The lunar module runs P63 (braking), P64 (approach) and P66 (rate of descent), with program alarms 1202 and 1201 on the way down. The story of those alarms is [Program Alarm](04-program-alarm.md). On the way down the landing radar measured the real height above the surface, and the computer blended its readings into its own estimate.
+**6. Powered descent: MET 102:33:05, 4:05 PM.** The lunar module runs P63 (braking), P64 (approach) and P66 (rate of descent), with program alarms 1202 and 1201 on the way down. The story of those alarms is [Program Alarm](04-program-alarm.md). On the way down the landing radar measured the real height above the surface, and the computer blended the radar's readings into its own estimate.
 
-**7. Landing: MET 102:45:40, 4:17 PM.** Collins, alone in orbit, is on radio relay; his computer's searches for *Eagle* through the sextant (P22) begin on the next pass. In the lunar module, a whole program exists for this one event: `P68: LANDING CONFIRMATION` ([THE_LUNAR_LANDING.agc:283](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L283)).
+**7. Landing: MET 102:45:40, 4:17 PM.** Collins, alone in orbit, is on radio relay. On the next pass, his computer starts searching for *Eagle* through the sextant (P22). In the lunar module, a whole program exists for this one event: `P68: LANDING CONFIRMATION` ([THE_LUNAR_LANDING.agc:283](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L283)).
 
 P68 sets a flag that says "we are on the surface" (SURFFLAG) and clears another, LETABORT ([THE_LUNAR_LANDING.agc:303-305](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L303-L305)); what clearing it means is [The Only Way Home](05-when-to-give-up.md).
 
 It works out where they landed and keeps it for the trip home: `SETPD VLOAD # COMPUTE RLS AND STORE IT AWAY` ([THE_LUNAR_LANDING.agc:314](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L314); RLS is the landing site's position). Then it flashes V06 N43, latitude, longitude and altitude, with the comment `ASTRONAUT: NOW LOOK WHERE YOU ENDED UP` ([THE_LUNAR_LANDING.agc:323](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L323)).
 
-From then on, other parts of the program ask that flag. The navigation routine, for one, checks it before working out how much fuel the engine has burned. In plain words: are we on the surface? If so, skip the fuel sums.
+From then on, other parts of the program check SURFFLAG. The navigation routine, for one, checks it before working out how much fuel the engine has burned. Are we on the surface? If so, skip the fuel sums.
 
 ```
 MASSMON		CS	FLAGWRD8	# ARE WE ON THE SURFACE?
@@ -479,11 +481,11 @@ MASSMON		CS	FLAGWRD8	# ARE WE ON THE SURFACE?
 
 <small>[SERVICER.agc:208-211](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L208-L211) (Luminary 099)</small>
 
-Sitting on the Moon, there is no engine burning and nothing to count, so it skips what its authors called the "MASS MESS". Comments like this are the best part of reading the source: written for the colleague at the next desk, not for history.
+On the Moon no engine is burning and there is nothing to count, so the routine skips what its authors called the "MASS MESS". Comments like this were written for the colleague at the next desk.
 
 <!-- EDITOR: the "best part of reading the source" line was added in the 2026-12-03 review pass for a first-person voice; owner to keep, change or cut. -->
 
-**8. Liftoff from the Moon: MET 124:22:00, Monday 21 July, 1:54 PM,** after 21 hours 36 minutes on the surface. The lunar module runs P12, powered ascent, on its one ascent engine. The command module tracks it (P20). Its computer carried the rendezvous programs in two versions: P32 to P35 for when it is the active vehicle, chasing the other craft, and P72 to P75 for when it is the passive one, working out *Eagle*'s burns so Collins could check them ([P34-P35,_P74-P75.agc:127-131](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P34-P35,_P74-P75.agc#L127-L131)). Had *Eagle* not reached a proper orbit, the active versions were how *Columbia* could go and fetch it.
+**8. Liftoff from the Moon: MET 124:22:00, Monday 21 July, 1:54 PM,** after 21 hours 36 minutes on the surface. The lunar module runs P12, powered ascent, on its one ascent engine. The command module tracks it (P20). The command module's computer carried the rendezvous programs in two versions. P32 to P35 are for when it is the active vehicle, chasing the other craft. P72 to P75 are for when it is the passive one, working out *Eagle*'s burns so Collins could check them ([P34-P35,_P74-P75.agc:127-131](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P34-P35,_P74-P75.agc#L127-L131)). Had *Eagle* not reached a proper orbit, the active versions were how *Columbia* could go and fetch it.
 
 **9. Rendezvous and docking: MET 128:03:00, 5:35 PM.** The lunar module's radar (P20) and its rendezvous burns (P32 to P35) bring it back to *Columbia*, which tracks it (P20).
 
@@ -491,7 +493,7 @@ Sitting on the Moon, there is no engine burning and nothing to count, so it skip
 
 **11. Coasting home: days 6 to 8.** Star sightings (P23), platform alignment (P52) and one small course correction, made with the thrusters (P41): 4.8 ft/s at MET 150:29:57, the only one needed on the way home.
 
-**12. Entry and splashdown: MET 195:03:06 to 195:18:35, Thursday 24 July, 12:35 to 12:50 PM.** The command module runs entry guidance, P61 to P67. (Its P63 and P64 are entry programs; in the lunar module the same numbers are the landing's braking and approach phases.) It keeps track of the range left to the splash point ([P61-P67.agc:63](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L63)) and picks how to fly the entry from the spacecraft's speed ([lines 358-362](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L358-L362)). At the end it lets go. In plain words: stop steering when the spacecraft has slowed to 1,000 feet per second, then hand back to the idle program.
+**12. Entry and splashdown: MET 195:03:06 to 195:18:35, Thursday 24 July, 12:35 to 12:50 PM.** The command module runs entry guidance, P61 to P67. Its P63 and P64 are entry programs; in the lunar module the same numbers are the landing's braking and approach phases. It keeps track of the range left to the splash point ([P61-P67.agc:63](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L63)) and picks how to fly the entry from the spacecraft's speed ([lines 358-362](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L358-L362)). The last of them, P67, stops steering when the spacecraft has slowed to 1,000 feet per second, then hands back to the idle program.
 
 ```
 # PROGRAM-	P67
@@ -554,6 +556,7 @@ And: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-
 
 ## Before publishing
 
+- [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post01-the-fourth-astronaut-2026-12-04.md): long sentences split, pronouns fixed, "In plain words" frames and colon setups cut, printout-date aside moved to a footnote.
 - [x] Hardware figures checked: MIT R-700 Vol. III, Table 2-I (p. 27): 15 bits + parity, 36,864 fixed / 2,048 erasable words, 11.7 µs cycle, 23.4 µs addition, 70 lb, 55 W; 19 keys in Tomayko p. 53 (also R-700 p. 111). Tomayko p. 34 gives 70 W; we use R-700 and say so in a footnote.
 - [x] Raytheon built it (Tomayko p. 39); women weavers (Blair-Smith's first-hand annotations; he met "3 or 4", so "mostly by women" rests on Shirriff); textile and Waltham Watch origin is secondary (Shirriff); "months before a scheduled mission" (Tomayko p. 38). Mindell not checked (not online).
 - [x] Hamilton: "began to use the term" (MIT News, 2026); Division title from her IEEE Software 2018 bio. The "in use by 1966 / NATO 1968" nuance moved to the methods page (comment above).
