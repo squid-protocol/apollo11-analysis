@@ -2,15 +2,15 @@
  "summary": {
   "a": "Comanche055",
   "b": "Comanche067",
-  "n_a": 1411,
+  "n_a": 1412,
   "n_b": 1416,
-  "matched": 1373,
-  "coverage": 0.9730687455705174,
+  "matched": 1374,
+  "coverage": 0.9730878186968839,
   "seeds": 208,
-  "keyed": 1366,
-  "right_by_name": 1350,
-  "shared_names_total": 1524,
-  "secs": 11.7
+  "keyed": 1372,
+  "right_by_name": 1355,
+  "shared_names_total": 1530,
+  "secs": 49.2
  },
  "pairs": [
   {
@@ -87,7 +87,7 @@
    "a": "TESTBIT",
    "b": "TESTBIT",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -154,18 +154,18 @@
    "fb": "Comanche067/INTERPRETER.agc"
   },
   {
-   "a": "GOTOPOOH",
-   "b": "GOTOPOOH",
-   "tier": 0,
-   "fa": "Comanche055/FRESH_START_AND_RESTART.agc",
-   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
-  },
-  {
    "a": "REPLACER",
    "b": "REPLACER",
    "tier": 0,
    "fa": "Comanche055/JET_SELECTION_LOGIC.agc",
    "fb": "Comanche067/JET_SELECTION_LOGIC.agc"
+  },
+  {
+   "a": "GOTOPOOH",
+   "b": "GOTOPOOH",
+   "tier": 0,
+   "fa": "Comanche055/FRESH_START_AND_RESTART.agc",
+   "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
   },
   {
    "a": "CMDSETUP",
@@ -248,15 +248,8 @@
    "a": "VBRQEXEC",
    "b": "VBRQEXEC",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "REP11",
-   "b": "REP11",
-   "tier": 0,
-   "fa": "Comanche055/P11.agc",
-   "fb": "Comanche067/P11.agc"
   },
   {
    "a": "PINBRNCH",
@@ -264,6 +257,13 @@
    "tier": 0,
    "fa": "Comanche055/DISPLAY_INTERFACE_ROUTINES.agc",
    "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "REP11",
+   "b": "REP11",
+   "tier": 0,
+   "fa": "Comanche055/P11.agc",
+   "fb": "Comanche067/P11.agc"
   },
   {
    "a": "PRECHECK",
@@ -297,7 +297,7 @@
    "a": "DSPDCGET",
    "b": "DSPDCGET",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -311,7 +311,7 @@
    "a": "NVSUBSY1",
    "b": "NVSUBSY1",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -322,7 +322,7 @@
    "fb": "Comanche067/DOWN-TELEMETRY_PROGRAM.agc"
   },
   {
-   "a": "ZOPFIN1",
+   "a": "ZOPFINI",
    "b": "ZOPFINI",
    "tier": 0,
    "fa": "Comanche055/T4RUPT_PROGRAM.agc",
@@ -336,18 +336,25 @@
    "fb": "Comanche067/P40-P47.agc"
   },
   {
-   "a": "SLEFT5",
-   "b": "SLEFT5",
-   "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
    "a": "GOFLASHR",
    "b": "GOFLASHR",
    "tier": 0,
    "fa": "Comanche055/DISPLAY_INTERFACE_ROUTINES.agc",
    "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "LONGCYCL",
+   "b": "LONGCYCL",
+   "tier": 0,
+   "fa": "Comanche055/WAITLIST.agc",
+   "fb": "Comanche067/WAITLIST.agc"
+  },
+  {
+   "a": "SLEFT5",
+   "b": "SLEFT5",
+   "tier": 0,
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "TARGETNG",
@@ -362,13 +369,6 @@
    "tier": 0,
    "fa": "Comanche055/RESTARTS_ROUTINE.agc",
    "fb": "Comanche067/RESTARTS_ROUTINE.agc"
-  },
-  {
-   "a": "LONGCYCL",
-   "b": "LONGCYCL",
-   "tier": 0,
-   "fa": "Comanche055/WAITLIST.agc",
-   "fb": "Comanche067/WAITLIST.agc"
   },
   {
    "a": "MAKEPLAY",
@@ -388,7 +388,7 @@
    "a": "UPRUPT",
    "b": "UPRUPT",
    "tier": 0,
-   "fa": "Comanche055/KEYRUPT_UPRUPT.agc",
+   "fa": "Comanche055/KEYRUPT,_UPRUPT.agc",
    "fb": "Comanche067/KEYRUPT,_UPRUPT.agc"
   },
   {
@@ -402,7 +402,7 @@
    "a": "CHARIN2",
    "b": "CHARIN2",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -427,6 +427,13 @@
    "fb": "Comanche067/WAITLIST.agc"
   },
   {
+   "a": "DSPOUTSB",
+   "b": "DSPOUTSB",
+   "tier": 0,
+   "fa": "Comanche055/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
    "a": "XCHNYLOC",
    "b": "XCHNYLOC",
    "tier": 0,
@@ -434,11 +441,11 @@
    "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
   },
   {
-   "a": "DSPOUTSB",
-   "b": "DSPOUTSB",
+   "a": "PRERRORS",
+   "b": "PRERRORS",
    "tier": 0,
-   "fa": "Comanche055/T4RUPT_PROGRAM.agc",
-   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+   "fa": "Comanche055/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
    "a": "ADRSCHK",
@@ -448,11 +455,11 @@
    "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
-   "a": "PRERRORS",
-   "b": "PRERRORS",
+   "a": "CDUINC",
+   "b": "CDUINC",
    "tier": 0,
-   "fa": "Comanche055/AGC_BLOCK_TWO_SELF-CHECK.agc",
-   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+   "fa": "Comanche055/RTB_OP_CODES.agc",
+   "fb": "Comanche067/RTB_OP_CODES.agc"
   },
   {
    "a": "CORANGOV",
@@ -467,13 +474,6 @@
    "tier": 0,
    "fa": "Comanche055/INTERPRETER.agc",
    "fb": "Comanche067/INTERPRETER.agc"
-  },
-  {
-   "a": "CDUINC",
-   "b": "CDUINC",
-   "tier": 0,
-   "fa": "Comanche055/RT8_OP_CODES.agc",
-   "fb": "Comanche067/RTB_OP_CODES.agc"
   },
   {
    "a": "BIASEDZ",
@@ -493,7 +493,7 @@
    "a": "CHKLINUS",
    "b": "CHKLINUS",
    "tier": 0,
-   "fa": "Comanche055/R60_62.agc",
+   "fa": "Comanche055/R60,R62.agc",
    "fb": "Comanche067/R60,R62.agc"
   },
   {
@@ -546,13 +546,6 @@
    "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
   },
   {
-   "a": "ENDIDLE",
-   "b": "ENDIDLE",
-   "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
    "a": "3DDZ",
    "b": "3DDZ",
    "tier": 0,
@@ -567,6 +560,13 @@
    "fb": "Comanche067/P11.agc"
   },
   {
+   "a": "MONITOR",
+   "b": "MONITOR",
+   "tier": 0,
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
    "a": "R52J",
    "b": "R52J",
    "tier": 0,
@@ -574,17 +574,10 @@
    "fb": "Comanche067/P51-P53.agc"
   },
   {
-   "a": "MONITOR",
-   "b": "MONITOR",
-   "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
    "a": "BLANKSUB",
    "b": "BLANKSUB",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -612,7 +605,7 @@
    "a": "DSPCOM3",
    "b": "DSPCOM3",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -623,11 +616,11 @@
    "fb": "Comanche067/SERVICE_ROUTINES.agc"
   },
   {
-   "a": "RTRNCADR",
-   "b": "RTRNCADR",
+   "a": "ENDIDLE",
+   "b": "ENDIDLE",
    "tier": 0,
-   "fa": "Comanche055/RESTARTS_ROUTINE.agc",
-   "fb": "Comanche067/RESTARTS_ROUTINE.agc"
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "OCDUFTST",
@@ -635,6 +628,13 @@
    "tier": 0,
    "fa": "Comanche055/T4RUPT_PROGRAM.agc",
    "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "RTRNCADR",
+   "b": "RTRNCADR",
+   "tier": 0,
+   "fa": "Comanche055/RESTARTS_ROUTINE.agc",
+   "fb": "Comanche067/RESTARTS_ROUTINE.agc"
   },
   {
    "a": "POSOPCMD",
@@ -647,7 +647,7 @@
    "a": "R61TEST",
    "b": "R61TEST",
    "tier": 0,
-   "fa": "Comanche055/R60_62.agc",
+   "fa": "Comanche055/R60,R62.agc",
    "fb": "Comanche067/R60,R62.agc"
   },
   {
@@ -672,18 +672,18 @@
    "fb": "Comanche067/RCS-CSM_DIGITAL_AUTOPILOT.agc"
   },
   {
-   "a": "SETXTACT",
-   "b": "SETXTACT",
-   "tier": 0,
-   "fa": "Comanche055/EXTENDED_VERBS.agc",
-   "fb": "Comanche067/EXTENDED_VERBS.agc"
-  },
-  {
    "a": "TIG-0",
    "b": "TIG-0",
    "tier": 0,
    "fa": "Comanche055/P40-P47.agc",
    "fb": "Comanche067/P40-P47.agc"
+  },
+  {
+   "a": "SETXTACT",
+   "b": "SETXTACT",
+   "tier": 0,
+   "fa": "Comanche055/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
   },
   {
    "a": "COARS1",
@@ -700,18 +700,25 @@
    "fb": "Comanche067/CM_BODY_ATTITUDE.agc"
   },
   {
-   "a": "OPDEGOUT",
-   "b": "OPDEGOUT",
-   "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
    "a": "R60CSM",
    "b": "R60CSM",
    "tier": 0,
-   "fa": "Comanche055/R60_62.agc",
+   "fa": "Comanche055/R60,R62.agc",
    "fb": "Comanche067/R60,R62.agc"
+  },
+  {
+   "a": "OPDEGOUT",
+   "b": "OPDEGOUT",
+   "tier": 0,
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TMFAIL2",
+   "b": "TMFAIL2",
+   "tier": 0,
+   "fa": "Comanche055/KEYRUPT,_UPRUPT.agc",
+   "fb": "Comanche067/KEYRUPT,_UPRUPT.agc"
   },
   {
    "a": "CKLFTBTS",
@@ -719,13 +726,6 @@
    "tier": 0,
    "fa": "Comanche055/EXTENDED_VERBS.agc",
    "fb": "Comanche067/EXTENDED_VERBS.agc"
-  },
-  {
-   "a": "TMFAIL2",
-   "b": "TMFAIL2",
-   "tier": 0,
-   "fa": "Comanche055/KEYRUPT_UPRUPT.agc",
-   "fb": "Comanche067/KEYRUPT,_UPRUPT.agc"
   },
   {
    "a": "UPOUT",
@@ -756,6 +756,13 @@
    "fb": "Comanche067/SYSTEM_TEST_STANDARD_LEAD_INS.agc"
   },
   {
+   "a": "ISWCALL",
+   "b": "ISWCALL",
+   "tier": 0,
+   "fa": "Comanche055/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
    "a": "MATRXJOB",
    "b": "MATRXJOB",
    "tier": 0,
@@ -773,22 +780,8 @@
    "a": "DSPCOM2",
    "b": "DSPCOM2",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "P34/P74A",
-   "b": "P34/P74A",
-   "tier": 0,
-   "fa": "Comanche055/P34-35_P74-75.agc",
-   "fb": "Comanche067/P34-P35,_P74-P75.agc"
-  },
-  {
-   "a": "ISWCALL",
-   "b": "ISWCALL",
-   "tier": 0,
-   "fa": "Comanche055/INTER-BANK_COMMUNICATION.agc",
-   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
   },
   {
    "a": "NEG",
@@ -796,6 +789,13 @@
    "tier": 0,
    "fa": "Comanche055/INTERPRETER.agc",
    "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "P34/P74A",
+   "b": "P34/P74A",
+   "tier": 0,
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "DOTICK",
@@ -819,6 +819,13 @@
    "fb": "Comanche067/P40-P47.agc"
   },
   {
+   "a": "NVMONOPT",
+   "b": "NVMONOPT",
+   "tier": 0,
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
    "a": "IMUPULSE",
    "b": "IMUPULSE",
    "tier": 0,
@@ -826,46 +833,32 @@
    "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
-   "a": "NVMONOPT",
-   "b": "NVMONOPT",
-   "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
    "a": "NOUNTEST",
    "b": "NOUNTEST",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "VBFANDIR",
    "b": "VBFANDIR",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPIN1",
    "b": "DSPIN1",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ERCOM",
    "b": "ERCOM",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "XSTORE",
-   "b": "XSTORE",
-   "tier": 0,
-   "fa": "Comanche055/INTERPRETER.agc",
-   "fb": "Comanche067/INTERPRETER.agc"
   },
   {
    "a": "STICKCHK",
@@ -878,8 +871,22 @@
    "a": "VBRELDSP",
    "b": "VBRELDSP",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "XSTORE",
+   "b": "XSTORE",
+   "tier": 0,
+   "fa": "Comanche055/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "P3XORP7X",
+   "b": "P3XORP7X",
+   "tier": 0,
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
+   "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "MARKRUPT",
@@ -889,13 +896,6 @@
    "fb": "Comanche067/SXTMARK.agc"
   },
   {
-   "a": "P3XORP7X",
-   "b": "P3XORP7X",
-   "tier": 0,
-   "fa": "Comanche055/P34-35_P74-75.agc",
-   "fb": "Comanche067/P34-P35,_P74-P75.agc"
-  },
-  {
    "a": "EXRSTRT",
    "b": "EXRSTRT",
    "tier": 0,
@@ -903,10 +903,17 @@
    "fb": "Comanche067/TVCRESTARTS.agc"
   },
   {
+   "a": "IMUZERO",
+   "b": "IMUZERO",
+   "tier": 0,
+   "fa": "Comanche055/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
    "a": "ERPLUS",
    "b": "ERPLUS",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -915,13 +922,6 @@
    "tier": 0,
    "fa": "Comanche055/CM_ENTRY_DIGITAL_AUTOPILOT.agc",
    "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
-  },
-  {
-   "a": "TIMEDIDR",
-   "b": "TIMEDIDR",
-   "tier": 0,
-   "fa": "Comanche055/UPDATE_PROGRAM.agc",
-   "fb": "Comanche067/UPDATE_PROGRAM.agc"
   },
   {
    "a": "RESTEST1",
@@ -938,18 +938,11 @@
    "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
   },
   {
-   "a": "IMUZERO",
-   "b": "IMUZERO",
+   "a": "TIMEDIDR",
+   "b": "TIMEDIDR",
    "tier": 0,
-   "fa": "Comanche055/IMU_MODE_SWITCHING_ROUTINES.agc",
-   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
-  },
-  {
-   "a": "REDO5.5",
-   "b": "REDO5.5",
-   "tier": 0,
-   "fa": "Comanche055/SERVICER207.agc",
-   "fb": "Comanche067/SERVICER207.agc"
+   "fa": "Comanche055/UPDATE_PROGRAM.agc",
+   "fb": "Comanche067/UPDATE_PROGRAM.agc"
   },
   {
    "a": "EJ1",
@@ -957,6 +950,13 @@
    "tier": 0,
    "fa": "Comanche055/EXECUTIVE.agc",
    "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "REDO5.5",
+   "b": "REDO5.5",
+   "tier": 0,
+   "fa": "Comanche055/SERVICER207.agc",
+   "fb": "Comanche067/SERVICER207.agc"
   },
   {
    "a": "P23.15",
@@ -980,8 +980,8 @@
    "fb": "Comanche067/SXTMARK.agc"
   },
   {
-   "a": "SETINTG",
-   "b": "SETINTG",
+   "a": "V06N9933",
+   "b": "V06N9933",
    "tier": 0,
    "fa": "Comanche055/P20-P25.agc",
    "fb": "Comanche067/P20-P25.agc"
@@ -990,12 +990,19 @@
    "a": "DPTEST",
    "b": "DPTEST",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
-   "a": "V06N9933",
-   "b": "V06N9933",
+   "a": "NEXTCDU",
+   "b": "NEXTCDU",
+   "tier": 0,
+   "fa": "Comanche055/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "SETINTG",
+   "b": "SETINTG",
    "tier": 0,
    "fa": "Comanche055/P20-P25.agc",
    "fb": "Comanche067/P20-P25.agc"
@@ -1008,24 +1015,24 @@
    "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
   },
   {
-   "a": "NEXTCDU",
-   "b": "NEXTCDU",
-   "tier": 0,
-   "fa": "Comanche055/IMU_MODE_SWITCHING_ROUTINES.agc",
-   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
-  },
-  {
    "a": "SIGNTEST",
    "b": "SIGNTEST",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "POSTJUMP",
+   "b": "POSTJUMP",
+   "tier": 0,
+   "fa": "Comanche055/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
   },
   {
    "a": "RECAL1",
    "b": "RECAL1",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -1034,13 +1041,6 @@
    "tier": 0,
    "fa": "Comanche055/IMU_MODE_SWITCHING_ROUTINES.agc",
    "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
-  },
-  {
-   "a": "POSTJUMP",
-   "b": "POSTJUMP",
-   "tier": 0,
-   "fa": "Comanche055/INTER-BANK_COMMUNICATION.agc",
-   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
   },
   {
    "a": "ALSIGNAG",
@@ -1057,18 +1057,18 @@
    "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
   },
   {
-   "a": "HANG20",
-   "b": "HANG20",
-   "tier": 0,
-   "fa": "Comanche055/T4RUPT_PROGRAM.agc",
-   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
-  },
-  {
    "a": "WAIT2",
    "b": "WAIT2",
    "tier": 0,
    "fa": "Comanche055/WAITLIST.agc",
    "fb": "Comanche067/WAITLIST.agc"
+  },
+  {
+   "a": "HANG20",
+   "b": "HANG20",
+   "tier": 0,
+   "fa": "Comanche055/T4RUPT_PROGRAM.agc",
+   "fb": "Comanche067/T4RUPT_PROGRAM.agc"
   },
   {
    "a": "IMPLCONT",
@@ -1078,13 +1078,6 @@
    "fb": "Comanche067/P40-P47.agc"
   },
   {
-   "a": "CHEKAVEG",
-   "b": "CHEKAVEG",
-   "tier": 0,
-   "fa": "Comanche055/SERVICER207.agc",
-   "fb": "Comanche067/SERVICER207.agc"
-  },
-  {
    "a": "ABORT2",
    "b": "ABORT2",
    "tier": 0,
@@ -1092,11 +1085,39 @@
    "fb": "Comanche067/ALARM_AND_ABORT.agc"
   },
   {
+   "a": "CHEKAVEG",
+   "b": "CHEKAVEG",
+   "tier": 0,
+   "fa": "Comanche055/SERVICER207.agc",
+   "fb": "Comanche067/SERVICER207.agc"
+  },
+  {
+   "a": "NEWPHASE",
+   "b": "NEWPHASE",
+   "tier": 0,
+   "fa": "Comanche055/RESTART_TABLES.agc",
+   "fb": "Comanche067/RESTART_TABLES.agc"
+  },
+  {
    "a": "XCHSLEEP",
    "b": "XCHSLEEP",
    "tier": 0,
    "fa": "Comanche055/DISPLAY_INTERFACE_ROUTINES.agc",
    "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "DSPMM",
+   "b": "DSPMM",
+   "tier": 0,
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DANZIG",
+   "b": "DANZIG",
+   "tier": 0,
+   "fa": "Comanche055/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
   },
   {
    "a": "S40.8",
@@ -1113,25 +1134,11 @@
    "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
-   "a": "DANZIG",
-   "b": "DANZIG",
-   "tier": 0,
-   "fa": "Comanche055/INTERPRETER.agc",
-   "fb": "Comanche067/INTERPRETER.agc"
-  },
-  {
    "a": "CSI/B23",
    "b": "CSI/B23",
    "tier": 0,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
-  },
-  {
-   "a": "COMPOS",
-   "b": "COMPOS",
-   "tier": 0,
-   "fa": "Comanche055/IMU_MODE_SWITCHING_ROUTINES.agc",
-   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
    "a": "CON2",
@@ -1141,18 +1148,25 @@
    "fb": "Comanche067/PHASE_TABLE_MAINTENANCE.agc"
   },
   {
-   "a": "NEEDLER",
-   "b": "NEEDLER",
+   "a": "COMPOS",
+   "b": "COMPOS",
    "tier": 0,
-   "fa": "Comanche055/RCS-CSM_DIGITAL_AUTOPILOT.agc",
-   "fb": "Comanche067/RCS-CSM_DIGITAL_AUTOPILOT.agc"
+   "fa": "Comanche055/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
    "a": "CSINEXT3",
    "b": "CSINEXT3",
    "tier": 0,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "NEEDLER",
+   "b": "NEEDLER",
+   "tier": 0,
+   "fa": "Comanche055/RCS-CSM_DIGITAL_AUTOPILOT.agc",
+   "fb": "Comanche067/RCS-CSM_DIGITAL_AUTOPILOT.agc"
   },
   {
    "a": "TERMP03",
@@ -1165,7 +1179,7 @@
    "a": "RECALTST",
    "b": "RECALTST",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -1183,18 +1197,11 @@
    "fb": "Comanche067/INTERPRETER.agc"
   },
   {
-   "a": "POINTAXS",
-   "b": "POINTAXS",
+   "a": "TRACKTRM",
+   "b": "TRACKTRM",
    "tier": 0,
-   "fa": "Comanche055/P20-P25.agc",
-   "fb": "Comanche067/P20-P25.agc"
-  },
-  {
-   "a": "PIPFREE",
-   "b": "PIPFREE",
-   "tier": 0,
-   "fa": "Comanche055/IMU_MODE_SWITCHING_ROUTINES.agc",
-   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+   "fa": "Comanche055/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
   },
   {
    "a": "SCALPREP",
@@ -1204,17 +1211,24 @@
    "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
-   "a": "TRACKTRM",
-   "b": "TRACKTRM",
+   "a": "PIPFREE",
+   "b": "PIPFREE",
    "tier": 0,
-   "fa": "Comanche055/EXTENDED_VERBS.agc",
-   "fb": "Comanche067/EXTENDED_VERBS.agc"
+   "fa": "Comanche055/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "POINTAXS",
+   "b": "POINTAXS",
+   "tier": 0,
+   "fa": "Comanche055/P20-P25.agc",
+   "fb": "Comanche067/P20-P25.agc"
   },
   {
    "a": "ERROR",
    "b": "ERROR",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -1225,11 +1239,11 @@
    "fb": "Comanche067/INTERPRETER.agc"
   },
   {
-   "a": "DSPMM",
-   "b": "DSPMM",
+   "a": "MARKOK",
+   "b": "MARKOK",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+   "fa": "Comanche055/SXTMARK.agc",
+   "fb": "Comanche067/SXTMARK.agc"
   },
   {
    "a": "ALARM",
@@ -1239,11 +1253,11 @@
    "fb": "Comanche067/ALARM_AND_ABORT.agc"
   },
   {
-   "a": "MARKOK",
-   "b": "MARKOK",
+   "a": "WAITLIST",
+   "b": "WAITLIST",
    "tier": 0,
-   "fa": "Comanche055/SXTMARK.agc",
-   "fb": "Comanche067/SXTMARK.agc"
+   "fa": "Comanche055/WAITLIST.agc",
+   "fb": "Comanche067/WAITLIST.agc"
   },
   {
    "a": "SETGWLST",
@@ -1253,6 +1267,13 @@
    "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
   },
   {
+   "a": "ATERJOB",
+   "b": "ATERJOB",
+   "tier": 0,
+   "fa": "Comanche055/P11.agc",
+   "fb": "Comanche067/P11.agc"
+  },
+  {
    "a": "INTSTALL",
    "b": "INTSTALL",
    "tier": 0,
@@ -1260,17 +1281,17 @@
    "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
   },
   {
-   "a": "WAITLIST",
-   "b": "WAITLIST",
+   "a": "UPFLAG",
+   "b": "UPFLAG",
    "tier": 0,
-   "fa": "Comanche055/WAITLIST.agc",
-   "fb": "Comanche067/WAITLIST.agc"
+   "fa": "Comanche055/SERVICE_ROUTINES.agc",
+   "fb": "Comanche067/SERVICE_ROUTINES.agc"
   },
   {
    "a": "CDULOGIC",
    "b": "CDULOGIC",
    "tier": 0,
-   "fa": "Comanche055/RT8_OP_CODES.agc",
+   "fa": "Comanche055/RTB_OP_CODES.agc",
    "fb": "Comanche067/RTB_OP_CODES.agc"
   },
   {
@@ -1281,25 +1302,11 @@
    "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
   },
   {
-   "a": "ATERJOB",
-   "b": "ATERJOB",
-   "tier": 0,
-   "fa": "Comanche055/P11.agc",
-   "fb": "Comanche067/P11.agc"
-  },
-  {
    "a": "TSTAB",
    "b": "TSTAB",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "UPFLAG",
-   "b": "UPFLAG",
-   "tier": 0,
-   "fa": "Comanche055/SERVICE_ROUTINES.agc",
-   "fb": "Comanche067/SERVICE_ROUTINES.agc"
   },
   {
    "a": "R52F",
@@ -1330,6 +1337,13 @@
    "fb": "Comanche067/ALARM_AND_ABORT.agc"
   },
   {
+   "a": "SIGNMPAC",
+   "b": "SIGNMPAC",
+   "tier": 0,
+   "fa": "Comanche055/RTB_OP_CODES.agc",
+   "fb": "Comanche067/RTB_OP_CODES.agc"
+  },
+  {
    "a": "ALLOOP1",
    "b": "ALLOOP1",
    "tier": 0,
@@ -1337,10 +1351,17 @@
    "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
   },
   {
+   "a": "GENTRAN",
+   "b": "GENTRAN",
+   "tier": 0,
+   "fa": "Comanche055/SERVICE_ROUTINES.agc",
+   "fb": "Comanche067/SERVICE_ROUTINES.agc"
+  },
+  {
    "a": "REDOMANC",
    "b": "REDOMANC",
    "tier": 0,
-   "fa": "Comanche055/R60_62.agc",
+   "fa": "Comanche055/R60,R62.agc",
    "fb": "Comanche067/R60,R62.agc"
   },
   {
@@ -1351,32 +1372,25 @@
    "fb": "Comanche067/PINBALL_NOUN_TABLES.agc"
   },
   {
-   "a": "GENTRAN",
-   "b": "GENTRAN",
-   "tier": 0,
-   "fa": "Comanche055/SERVICE_ROUTINES.agc",
-   "fb": "Comanche067/SERVICE_ROUTINES.agc"
-  },
-  {
-   "a": "DSPIN",
-   "b": "DSPIN",
-   "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "P51",
-   "b": "P51",
-   "tier": 0,
-   "fa": "Comanche055/P51-P53.agc",
-   "fb": "Comanche067/P51-P53.agc"
-  },
-  {
    "a": "BRANCH",
    "b": "BRANCH",
    "tier": 0,
    "fa": "Comanche055/INTERPRETER.agc",
    "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
+   "a": "DSPIN",
+   "b": "DSPIN",
+   "tier": 0,
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "GWAKE",
+   "b": "GWAKE",
+   "tier": 0,
+   "fa": "Comanche055/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
    "a": "REDORCS",
@@ -1386,11 +1400,11 @@
    "fb": "Comanche067/RCS-CSM_DIGITAL_AUTOPILOT.agc"
   },
   {
-   "a": "GWAKE",
-   "b": "GWAKE",
+   "a": "P51",
+   "b": "P51",
    "tier": 0,
-   "fa": "Comanche055/IMU_MODE_SWITCHING_ROUTINES.agc",
-   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
+   "fa": "Comanche055/P51-P53.agc",
+   "fb": "Comanche067/P51-P53.agc"
   },
   {
    "a": "LIMITL/D",
@@ -1403,7 +1417,7 @@
    "a": "TSTFORDP",
    "b": "TSTFORDP",
    "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -1414,18 +1428,11 @@
    "fb": "Comanche067/EXTENDED_VERBS.agc"
   },
   {
-   "a": "DNDUMP",
-   "b": "DNDUMP",
+   "a": "BOTHSGN",
+   "b": "BOTHSGN",
    "tier": 0,
-   "fa": "Comanche055/DOWN-TELEMETRY_PROGRAM.agc",
-   "fb": "Comanche067/DOWN-TELEMETRY_PROGRAM.agc"
-  },
-  {
-   "a": "SIGNMPAC",
-   "b": "SIGNMPAC",
-   "tier": 0,
-   "fa": "Comanche055/RT8_OP_CODES.agc",
-   "fb": "Comanche067/RTB_OP_CODES.agc"
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "2PHSCHNG",
@@ -1433,6 +1440,13 @@
    "tier": 0,
    "fa": "Comanche055/PHASE_TABLE_MAINTENANCE.agc",
    "fb": "Comanche067/PHASE_TABLE_MAINTENANCE.agc"
+  },
+  {
+   "a": "DNDUMP",
+   "b": "DNDUMP",
+   "tier": 0,
+   "fa": "Comanche055/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Comanche067/DOWN-TELEMETRY_PROGRAM.agc"
   },
   {
    "a": "V97E40.6",
@@ -1447,20 +1461,6 @@
    "tier": 0,
    "fa": "Comanche055/INTEGRATION_INITIALIZATION.agc",
    "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
-  },
-  {
-   "a": "BOTHSGN",
-   "b": "BOTHSGN",
-   "tier": 0,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "NEWPHASE",
-   "b": "NEWPHASE",
-   "tier": 0,
-   "fa": "Comanche055/RESTART_TABLES.agc",
-   "fb": "Comanche067/RESTART_TABLES.agc"
   },
   {
    "a": "TESTXACT",
@@ -1519,6 +1519,13 @@
    "fb": "Comanche067/P20-P25.agc"
   },
   {
+   "a": "IBNKCALL",
+   "b": "IBNKCALL",
+   "tier": 1,
+   "fa": "Comanche055/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
    "a": "TIG-5",
    "b": "TIG-5",
    "tier": 1,
@@ -1573,13 +1580,6 @@
    "tier": 1,
    "fa": "Comanche055/SERVICER207.agc",
    "fb": "Comanche067/SERVICER207.agc"
-  },
-  {
-   "a": "IBNKCALL",
-   "b": "IBNKCALL",
-   "tier": 1,
-   "fa": "Comanche055/INTER-BANK_COMMUNICATION.agc",
-   "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
   },
   {
    "a": "BAILOUT",
@@ -1669,14 +1669,14 @@
    "a": "COMPTGO",
    "b": "COMPTGO",
    "tier": 1,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
    "a": "P30/P31",
    "b": "P30/P31",
    "tier": 1,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
@@ -1750,13 +1750,6 @@
    "fb": "Comanche067/SXTMARK.agc"
   },
   {
-   "a": "CM/DAPON",
-   "b": "CM/DAPON",
-   "tier": 1,
-   "fa": "Comanche055/CM_ENTRY_DIGITAL_AUTOPILOT.agc",
-   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
-  },
-  {
    "a": "SETJTAG",
    "b": "SETJTAG",
    "tier": 1,
@@ -1776,6 +1769,13 @@
    "tier": 1,
    "fa": "Comanche055/INTER-BANK_COMMUNICATION.agc",
    "fb": "Comanche067/INTER-BANK_COMMUNICATION.agc"
+  },
+  {
+   "a": "BPL/BMN",
+   "b": "BPL/BMN",
+   "tier": 1,
+   "fa": "Comanche055/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
   },
   {
    "a": "BZE/GOTO",
@@ -1816,14 +1816,14 @@
    "a": "FALTON",
    "b": "FALTON",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "POSGN",
    "b": "POSGN",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -1879,7 +1879,7 @@
    "a": "DISP45",
    "b": "DISP45",
    "tier": 1,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
@@ -1925,18 +1925,18 @@
    "fb": "Comanche067/P20-P25.agc"
   },
   {
+   "a": "CM/DAPON",
+   "b": "CM/DAPON",
+   "tier": 1,
+   "fa": "Comanche055/CM_ENTRY_DIGITAL_AUTOPILOT.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
    "a": "GLOCKMON",
    "b": "GLOCKMON",
    "tier": 1,
    "fa": "Comanche055/T4RUPT_PROGRAM.agc",
    "fb": "Comanche067/T4RUPT_PROGRAM.agc"
-  },
-  {
-   "a": "REINIT",
-   "b": "REINIT",
-   "tier": 1,
-   "fa": "Comanche055/RCS-CSM_DIGITAL_AUTOPILOT.agc",
-   "fb": "Comanche067/RCS-CSM_DIGITAL_AUTOPILOT.agc"
   },
   {
    "a": "CMDSOUT",
@@ -1953,6 +1953,13 @@
    "fb": "Comanche067/P20-P25.agc"
   },
   {
+   "a": "REINIT",
+   "b": "REINIT",
+   "tier": 1,
+   "fa": "Comanche055/RCS-CSM_DIGITAL_AUTOPILOT.agc",
+   "fb": "Comanche067/RCS-CSM_DIGITAL_AUTOPILOT.agc"
+  },
+  {
    "a": "CM/DAPIC",
    "b": "CM/DAPIC",
    "tier": 1,
@@ -1965,6 +1972,13 @@
    "tier": 1,
    "fa": "Comanche055/T4RUPT_PROGRAM.agc",
    "fb": "Comanche067/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "SETUPER1",
+   "b": "SETUPER1",
+   "tier": 1,
+   "fa": "Comanche055/IMU_CALIBRATION_AND_ALIGNMENT.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
   },
   {
    "a": "S22ABDE",
@@ -1986,13 +2000,6 @@
    "tier": 1,
    "fa": "Comanche055/P20-P25.agc",
    "fb": "Comanche067/P20-P25.agc"
-  },
-  {
-   "a": "SETUPER1",
-   "b": "SETUPER1",
-   "tier": 1,
-   "fa": "Comanche055/IMU_CALIBRATION_AND_ALIGNMENT.agc",
-   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
   },
   {
    "a": "ATTACHIT",
@@ -2026,15 +2033,8 @@
    "a": "P30",
    "b": "P30",
    "tier": 1,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
-  },
-  {
-   "a": "BPL/BMN",
-   "b": "BPL/BMN",
-   "tier": 1,
-   "fa": "Comanche055/INTERPRETER.agc",
-   "fb": "Comanche067/INTERPRETER.agc"
   },
   {
    "a": "DAD",
@@ -2089,7 +2089,7 @@
    "a": "MONREQ",
    "b": "MONREQ",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -2208,35 +2208,35 @@
    "a": "P31",
    "b": "P31",
    "tier": 1,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
    "a": "CSI/B2",
    "b": "CSI/B2",
    "tier": 1,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
    "a": "INTINT",
    "b": "INTINT",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "VNPOOH",
    "b": "VNPOOH",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "DISPLAYE",
    "b": "DISPLAYE",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -2250,14 +2250,14 @@
    "a": "VERBFAN",
    "b": "VERBFAN",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "PULSEIMU",
    "b": "PULSEIMU",
    "tier": 1,
-   "fa": "Comanche055/RT8_OP_CODES.agc",
+   "fa": "Comanche055/RTB_OP_CODES.agc",
    "fb": "Comanche067/RTB_OP_CODES.agc"
   },
   {
@@ -2301,6 +2301,13 @@
    "tier": 1,
    "fa": "Comanche055/EXECUTIVE.agc",
    "fb": "Comanche067/EXECUTIVE.agc"
+  },
+  {
+   "a": "ALINTIME",
+   "b": "ALINTIME",
+   "tier": 1,
+   "fa": "Comanche055/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
   },
   {
    "a": "OPTCOARK",
@@ -2357,6 +2364,13 @@
    "tier": 1,
    "fa": "Comanche055/IMU_CALIBRATION_AND_ALIGNMENT.agc",
    "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
+   "a": "CAGETSTJ",
+   "b": "CAGETSTJ",
+   "tier": 1,
+   "fa": "Comanche055/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
    "a": "COARS2",
@@ -2502,14 +2516,14 @@
    "a": "P20FLGON",
    "b": "P20FLGON",
    "tier": 1,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
    "a": "N45PROC",
    "b": "N45PROC",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -2586,42 +2600,42 @@
    "a": "TSTLTS3",
    "b": "TSTLTS3",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ISCADR+0",
    "b": "ISCADR+0",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ISLIST+0",
    "b": "ISLIST+0",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "BLNKSUB1",
    "b": "BLNKSUB1",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "LOADLV",
    "b": "LOADLV",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "NEGSGN",
    "b": "NEGSGN",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -2642,7 +2656,7 @@
    "a": "R62DISP",
    "b": "R62DISP",
    "tier": 1,
-   "fa": "Comanche055/R60_62.agc",
+   "fa": "Comanche055/R60,R62.agc",
    "fb": "Comanche067/R60,R62.agc"
   },
   {
@@ -2775,7 +2789,7 @@
    "a": "P370GOFR",
    "b": "P370GOFR",
    "tier": 1,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
@@ -2803,7 +2817,7 @@
    "a": "TSTLTS4",
    "b": "TSTLTS4",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -2852,7 +2866,7 @@
    "a": "VECPOINT",
    "b": "VECPOINT",
    "tier": 1,
-   "fa": "Comanche055/R60_62.agc",
+   "fa": "Comanche055/R60,R62.agc",
    "fb": "Comanche067/R60,R62.agc"
   },
   {
@@ -2929,7 +2943,7 @@
    "a": "P33/P73A",
    "b": "P33/P73A",
    "tier": 1,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
@@ -2957,8 +2971,15 @@
    "a": "DPMODE",
    "b": "DPMODE",
    "tier": 1,
-   "fa": "Comanche055/RT8_OP_CODES.agc",
+   "fa": "Comanche055/RTB_OP_CODES.agc",
    "fb": "Comanche067/RTB_OP_CODES.agc"
+  },
+  {
+   "a": "AHFNOROT",
+   "b": "AHFNOROT",
+   "tier": 1,
+   "fa": "Comanche055/AUTOMATIC_MANEUVERS.agc",
+   "fb": "Comanche067/AUTOMATIC_MANEUVERS.agc"
   },
   {
    "a": "MOVEPLEM",
@@ -2971,7 +2992,7 @@
    "a": "P78",
    "b": "P78",
    "tier": 1,
-   "fa": "Comanche055/STABLE_ORBIT.agc",
+   "fa": "Comanche055/STABLE_ORBIT_-_P38-P39.agc",
    "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
   },
   {
@@ -3055,7 +3076,7 @@
    "a": "HMSIN",
    "b": "HMSIN",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -3094,13 +3115,6 @@
    "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
-   "a": "AHFNOROT",
-   "b": "AHFNOROT",
-   "tier": 1,
-   "fa": "Comanche055/AUTOMATIC_MANEUVERS.agc",
-   "fb": "Comanche067/AUTOMATIC_MANEUVERS.agc"
-  },
-  {
    "a": "IGNITION",
    "b": "IGNITION",
    "tier": 1,
@@ -3136,24 +3150,17 @@
    "fb": "Comanche067/P40-P47.agc"
   },
   {
-   "a": "JAMTERM",
-   "b": "JAMTERM",
-   "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
    "a": "RELINUS",
    "b": "RELINUS",
    "tier": 1,
-   "fa": "Comanche055/R60_62.agc",
+   "fa": "Comanche055/R60,R62.agc",
    "fb": "Comanche067/R60,R62.agc"
   },
   {
    "a": "M/SNORM",
    "b": "M/SNORM",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -3167,7 +3174,7 @@
    "a": "NUM",
    "b": "NUM",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -3192,17 +3199,10 @@
    "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
-   "a": "ALINTIME",
-   "b": "ALINTIME",
-   "tier": 1,
-   "fa": "Comanche055/EXTENDED_VERBS.agc",
-   "fb": "Comanche067/EXTENDED_VERBS.agc"
-  },
-  {
    "a": "MONIT2",
    "b": "MONIT2",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -3262,6 +3262,13 @@
    "fb": "Comanche067/P11.agc"
   },
   {
+   "a": "JAMTERM",
+   "b": "JAMTERM",
+   "tier": 1,
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
    "a": "E6SETTER",
    "b": "E6SETTER",
    "tier": 1,
@@ -3307,7 +3314,7 @@
    "a": "RELDSP",
    "b": "RELDSP",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -3321,7 +3328,7 @@
    "a": "P21PROG1",
    "b": "P21PROG1",
    "tier": 1,
-   "fa": "Comanche055/GROUND_TRACKING_DETERMINATION_PROGRAM.agc",
+   "fa": "Comanche055/GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21.agc",
    "fb": "Comanche067/GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21.agc"
   },
   {
@@ -3346,17 +3353,10 @@
    "fb": "Comanche067/EXTENDED_VERBS.agc"
   },
   {
-   "a": "CAGETSTJ",
-   "b": "CAGETSTJ",
-   "tier": 1,
-   "fa": "Comanche055/IMU_MODE_SWITCHING_ROUTINES.agc",
-   "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
-  },
-  {
    "a": "UPTEST",
    "b": "UPTEST",
    "tier": 1,
-   "fa": "Comanche055/KEYRUPT_UPRUPT.agc",
+   "fa": "Comanche055/KEYRUPT,_UPRUPT.agc",
    "fb": "Comanche067/KEYRUPT,_UPRUPT.agc"
   },
   {
@@ -3370,7 +3370,7 @@
    "a": "SGNAGREE",
    "b": "SGNAGREE",
    "tier": 1,
-   "fa": "Comanche055/RT8_OP_CODES.agc",
+   "fa": "Comanche055/RTB_OP_CODES.agc",
    "fb": "Comanche067/RTB_OP_CODES.agc"
   },
   {
@@ -3405,21 +3405,21 @@
    "a": "PERIAPO1",
    "b": "PERIAPO1",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "VECSHIFT",
    "b": "VECSHIFT",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "WDAGAIN",
    "b": "WDAGAIN",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -3430,25 +3430,11 @@
    "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
-   "a": "CNTRLOOP",
-   "b": "CNTRLOOP",
-   "tier": 1,
-   "fa": "Comanche055/AGC_BLOCK_TWO_SELF-CHECK.agc",
-   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
-  },
-  {
    "a": "JETS",
    "b": "JETS",
    "tier": 1,
    "fa": "Comanche055/AUTOMATIC_MANEUVERS.agc",
    "fb": "Comanche067/AUTOMATIC_MANEUVERS.agc"
-  },
-  {
-   "a": "CM/FDAIR",
-   "b": "CM/FDAIR",
-   "tier": 1,
-   "fa": "Comanche055/CM_ENTRY_DIGITAL_AUTOPILOT.agc",
-   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
   },
   {
    "a": "EXDAP4",
@@ -3622,7 +3608,7 @@
    "a": "SELECTMU",
    "b": "SELECTMU",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -3650,21 +3636,21 @@
    "a": "TSTLTS2",
    "b": "TSTLTS2",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ALMCYCLE",
    "b": "ALMCYCLE",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "LODSAMPT",
    "b": "LODSAMPT",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -3759,13 +3745,6 @@
    "fb": "Comanche067/CSM_GEOMETRY.agc"
   },
   {
-   "a": "COPIES2",
-   "b": "COPIES2",
-   "tier": 1,
-   "fa": "Comanche055/DISPLAY_INTERFACE_ROUTINES.agc",
-   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
-  },
-  {
    "a": "GOPERF2R",
    "b": "GOPERF2R",
    "tier": 1,
@@ -3799,13 +3778,6 @@
    "tier": 1,
    "fa": "Comanche055/EXECUTIVE.agc",
    "fb": "Comanche067/EXECUTIVE.agc"
-  },
-  {
-   "a": "STABLISH",
-   "b": "STABLISH",
-   "tier": 1,
-   "fa": "Comanche055/EXTENDED_VERBS.agc",
-   "fb": "Comanche067/EXTENDED_VERBS.agc"
   },
   {
    "a": "DAPDISP",
@@ -3925,6 +3897,13 @@
    "tier": 1,
    "fa": "Comanche055/FRESH_START_AND_RESTART.agc",
    "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "GCOMPVER",
+   "b": "GCOMPVER",
+   "tier": 1,
+   "fa": "Comanche055/IMU_CALIBRATION_AND_ALIGNMENT.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
   },
   {
    "a": "GEOIMUTT",
@@ -4119,14 +4098,14 @@
    "a": "KEYRUPT1",
    "b": "KEYRUPT1",
    "tier": 1,
-   "fa": "Comanche055/KEYRUPT_UPRUPT.agc",
+   "fa": "Comanche055/KEYRUPT,_UPRUPT.agc",
    "fb": "Comanche067/KEYRUPT,_UPRUPT.agc"
   },
   {
    "a": "KEYCOM",
    "b": "KEYCOM",
    "tier": 1,
-   "fa": "Comanche055/KEYRUPT_UPRUPT.agc",
+   "fa": "Comanche055/KEYRUPT,_UPRUPT.agc",
    "fb": "Comanche067/KEYRUPT,_UPRUPT.agc"
   },
   {
@@ -4231,84 +4210,84 @@
    "a": "AVFLAGA",
    "b": "AVFLAGA",
    "tier": 1,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
    "a": "CNTNUP30",
    "b": "CNTNUP30",
    "tier": 1,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
    "a": "AVFLAGP",
    "b": "AVFLAGP",
    "tier": 1,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
    "a": "CSI/B1",
    "b": "CSI/B1",
    "tier": 1,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
    "a": "CLUPDATE",
    "b": "CLUPDATE",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "PRECSET",
    "b": "PRECSET",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "GET45",
    "b": "GET45",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "R36",
    "b": "R36",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "RTENCK2",
    "b": "RTENCK2",
    "tier": 1,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
    "a": "P370ALRM",
    "b": "P370ALRM",
    "tier": 1,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
    "a": "P370GOF",
    "b": "P370GOF",
    "tier": 1,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
    "a": "RTENCK1",
    "b": "RTENCK1",
    "tier": 1,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
@@ -4420,119 +4399,119 @@
    "a": "M/SOUT",
    "b": "M/SOUT",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "TSTLTS1",
    "b": "TSTLTS1",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "MMCHANG",
    "b": "MMCHANG",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "HMSOUT",
    "b": "HMSOUT",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ABLOAD",
    "b": "ABLOAD",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPMMJB",
    "b": "DSPMMJB",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "SGNTST1",
    "b": "SGNTST1",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "SFRUTNOR",
    "b": "SFRUTNOR",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "11DSPIN",
    "b": "11DSPIN",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "MIXNN1",
    "b": "MIXNN1",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "VBPROC",
    "b": "VBPROC",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "KILLMON",
    "b": "KILLMON",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "KILMONON",
    "b": "KILMONON",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "RELDSPON",
    "b": "RELDSPON",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "FLASHON",
    "b": "FLASHON",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "UPDAT1",
    "b": "UPDAT1",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "GOVNUPDT",
    "b": "GOVNUPDT",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -4567,28 +4546,28 @@
    "a": "TPMODE",
    "b": "TPMODE",
    "tier": 1,
-   "fa": "Comanche055/RT8_OP_CODES.agc",
+   "fa": "Comanche055/RTB_OP_CODES.agc",
    "fb": "Comanche067/RTB_OP_CODES.agc"
   },
   {
    "a": "V1STO2S",
    "b": "V1STO2S",
    "tier": 1,
-   "fa": "Comanche055/RT8_OP_CODES.agc",
+   "fa": "Comanche055/RTB_OP_CODES.agc",
    "fb": "Comanche067/RTB_OP_CODES.agc"
   },
   {
    "a": "TRANSP1",
    "b": "TRANSP1",
    "tier": 1,
-   "fa": "Comanche055/RT8_OP_CODES.agc",
+   "fa": "Comanche055/RTB_OP_CODES.agc",
    "fb": "Comanche067/RTB_OP_CODES.agc"
   },
   {
    "a": "TRANSP2",
    "b": "TRANSP2",
    "tier": 1,
-   "fa": "Comanche055/RT8_OP_CODES.agc",
+   "fa": "Comanche055/RTB_OP_CODES.agc",
    "fb": "Comanche067/RTB_OP_CODES.agc"
   },
   {
@@ -4609,7 +4588,7 @@
    "a": "VNDSPLY",
    "b": "VNDSPLY",
    "tier": 1,
-   "fa": "Comanche055/STABLE_ORBIT.agc",
+   "fa": "Comanche055/STABLE_ORBIT_-_P38-P39.agc",
    "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
   },
   {
@@ -4767,7 +4746,7 @@
    "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
   },
   {
-   "a": "P00KLEAN",
+   "a": "POOKLEAN",
    "b": "POOKLEAN",
    "tier": 1,
    "fa": "Comanche055/FRESH_START_AND_RESTART.agc",
@@ -4795,6 +4774,13 @@
    "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
   },
   {
+   "a": "1/GYRO",
+   "b": "1/GYRO",
+   "tier": 1,
+   "fa": "Comanche055/IMU_COMPENSATION_PACKAGE.agc",
+   "fb": "Comanche067/IMU_COMPENSATION_PACKAGE.agc"
+  },
+  {
    "a": "COMNEG",
    "b": "COMNEG",
    "tier": 1,
@@ -4802,7 +4788,7 @@
    "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
-   "a": "POOHCHK",
+   "a": "P00HCHK",
    "b": "P00HCHK",
    "tier": 1,
    "fa": "Comanche055/INTEGRATION_INITIALIZATION.agc",
@@ -4973,42 +4959,42 @@
    "a": "P32STRT",
    "b": "P32STRT",
    "tier": 1,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
    "a": "INTINT2C",
    "b": "INTINT2C",
    "tier": 1,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
    "a": "VN1645",
    "b": "VN1645",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "PERIAPO",
    "b": "PERIAPO",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "ACTIVE",
    "b": "ACTIVE",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "SHIFTR1",
    "b": "SHIFTR1",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -5061,94 +5047,87 @@
    "fb": "Comanche067/PHASE_TABLE_MAINTENANCE.agc"
   },
   {
-   "a": "89TEST",
-   "b": "89TEST",
-   "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
    "a": "CLEAR",
    "b": "CLEAR",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "CHARIN",
    "b": "CHARIN",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "NEGOPT",
    "b": "NEGOPT",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "UNSUSPEN",
    "b": "UNSUSPEN",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "GETCOMP",
    "b": "GETCOMP",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
-   "a": "DSPOCTWO",
+   "a": "DSPOCTWD",
    "b": "DSPOCTWD",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "2INTOUT",
    "b": "2INTOUT",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "PASTEOPT",
    "b": "PASTEOPT",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "CHARALRM",
    "b": "CHARALRM",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "NOUN",
    "b": "NOUN",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPA",
    "b": "DSPA",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "VERB",
    "b": "VERB",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5253,7 +5232,7 @@
    "a": "ACCEPTUP",
    "b": "ACCEPTUP",
    "tier": 1,
-   "fa": "Comanche055/KEYRUPT_UPRUPT.agc",
+   "fa": "Comanche055/KEYRUPT,_UPRUPT.agc",
    "fb": "Comanche067/KEYRUPT,_UPRUPT.agc"
   },
   {
@@ -5267,7 +5246,7 @@
    "a": "DPOUT",
    "b": "DPOUT",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5288,7 +5267,7 @@
    "a": "HAVEGUES",
    "b": "HAVEGUES",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -5297,13 +5276,6 @@
    "tier": 1,
    "fa": "Comanche055/INTEGRATION_INITIALIZATION.agc",
    "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
-  },
-  {
-   "a": "HUNTEST",
-   "b": "HUNTEST",
-   "tier": 1,
-   "fa": "Comanche055/REENTRY_CONTROL.agc",
-   "fb": "Comanche067/REENTRY_CONTROL.agc"
   },
   {
    "a": "STARTENT",
@@ -5351,8 +5323,15 @@
    "a": "K2.",
    "b": "K2.",
    "tier": 1,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
+   "a": "HUNTEST",
+   "b": "HUNTEST",
+   "tier": 1,
+   "fa": "Comanche055/REENTRY_CONTROL.agc",
+   "fb": "Comanche067/REENTRY_CONTROL.agc"
   },
   {
    "a": "CALCGTA",
@@ -5360,6 +5339,13 @@
    "tier": 1,
    "fa": "Comanche055/INFLIGHT_ALIGNMENT_ROUTINES.agc",
    "fb": "Comanche067/INFLIGHT_ALIGNMENT_ROUTINES.agc"
+  },
+  {
+   "a": "R34ANG",
+   "b": "R34ANG",
+   "tier": 1,
+   "fa": "Comanche055/R31.agc",
+   "fb": "Comanche067/R31.agc"
   },
   {
    "a": "RECTOUT",
@@ -5372,21 +5358,21 @@
    "a": "S33/34.1",
    "b": "S33/34.1",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "CDHMVR",
    "b": "CDHMVR",
    "tier": 1,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
    "a": "P34/P74E",
    "b": "P34/P74E",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -5397,24 +5383,17 @@
    "fb": "Comanche067/ANGLFIND.agc"
   },
   {
-   "a": "R34ANG",
-   "b": "R34ANG",
-   "tier": 1,
-   "fa": "Comanche055/R31.agc",
-   "fb": "Comanche067/R31.agc"
-  },
-  {
    "a": "FLASHOFF",
    "b": "FLASHOFF",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "CSINEXT2",
    "b": "CSINEXT2",
    "tier": 1,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
@@ -5442,7 +5421,7 @@
    "a": "P37",
    "b": "P37",
    "tier": 1,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
@@ -5470,14 +5449,14 @@
    "a": "P32/P72A",
    "b": "P32/P72A",
    "tier": 1,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
    "a": "RTENCK3",
    "b": "RTENCK3",
    "tier": 1,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
@@ -5519,7 +5498,7 @@
    "a": "CSI/B",
    "b": "CSI/B",
    "tier": 1,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
@@ -5544,10 +5523,17 @@
    "fb": "Comanche067/IMU_COMPENSATION_PACKAGE.agc"
   },
   {
+   "a": "CM/FDAIR",
+   "b": "CM/FDAIR",
+   "tier": 1,
+   "fa": "Comanche055/CM_ENTRY_DIGITAL_AUTOPILOT.agc",
+   "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
    "a": "ABCLOAD",
    "b": "ABCLOAD",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5565,13 +5551,6 @@
    "fb": "Comanche067/P51-P53.agc"
   },
   {
-   "a": "1/GYRO",
-   "b": "1/GYRO",
-   "tier": 1,
-   "fa": "Comanche055/IMU_COMPENSATION_PACKAGE.agc",
-   "fb": "Comanche067/IMU_COMPENSATION_PACKAGE.agc"
-  },
-  {
    "a": "INITIALW",
    "b": "INITIALW",
    "tier": 1,
@@ -5586,11 +5565,11 @@
    "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
   },
   {
-   "a": "GCOMPVER",
-   "b": "GCOMPVER",
+   "a": "FIXCW",
+   "b": "FIXCW",
    "tier": 1,
-   "fa": "Comanche055/IMU_CALIBRATION_AND_ALIGNMENT.agc",
-   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+   "fa": "Comanche055/TVCMASSPROP.agc",
+   "fb": "Comanche067/TVCMASSPROP.agc"
   },
   {
    "a": "LMPOS",
@@ -5652,7 +5631,7 @@
    "a": "DSPDCWD1",
    "b": "DSPDCWD1",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5666,7 +5645,7 @@
    "a": "PARAM30",
    "b": "PARAM30",
    "tier": 1,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
@@ -5712,6 +5691,13 @@
    "fb": "Comanche067/INTEGRATION_INITIALIZATION.agc"
   },
   {
+   "a": "COPIES2",
+   "b": "COPIES2",
+   "tier": 1,
+   "fa": "Comanche055/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
    "a": "CHKCOMED",
    "b": "CHKCOMED",
    "tier": 1,
@@ -5726,18 +5712,18 @@
    "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
   },
   {
+   "a": "CNTRLOOP",
+   "b": "CNTRLOOP",
+   "tier": 1,
+   "fa": "Comanche055/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Comanche067/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
    "a": "DONOUN47",
    "b": "DONOUN47",
    "tier": 1,
    "fa": "Comanche055/EXTENDED_VERBS.agc",
    "fb": "Comanche067/EXTENDED_VERBS.agc"
-  },
-  {
-   "a": "FIXCW",
-   "b": "FIXCW",
-   "tier": 1,
-   "fa": "Comanche055/TVCMASSPROP.agc",
-   "fb": "Comanche067/TVCMASSPROP.agc"
   },
   {
    "a": "STATINT1",
@@ -5750,14 +5736,21 @@
    "a": "1TO2SUB",
    "b": "1TO2SUB",
    "tier": 1,
-   "fa": "Comanche055/RT8_OP_CODES.agc",
+   "fa": "Comanche055/RTB_OP_CODES.agc",
    "fb": "Comanche067/RTB_OP_CODES.agc"
   },
   {
    "a": "5BLANK",
    "b": "5BLANK",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "89TEST",
+   "b": "89TEST",
+   "tier": 1,
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5813,7 +5806,7 @@
    "a": "DSPDCPUT",
    "b": "DSPDCPUT",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5827,7 +5820,7 @@
    "a": "PUTNORM",
    "b": "PUTNORM",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5838,17 +5831,24 @@
    "fb": "Comanche067/P40-P47.agc"
   },
   {
+   "a": "STABLISH",
+   "b": "STABLISH",
+   "tier": 1,
+   "fa": "Comanche055/EXTENDED_VERBS.agc",
+   "fb": "Comanche067/EXTENDED_VERBS.agc"
+  },
+  {
    "a": "DSPDPDEC",
    "b": "DSPDPDEC",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "PUTCOM",
    "b": "PUTCOM",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5911,7 +5911,7 @@
    "a": "PROG21",
    "b": "GOPOOFIX",
    "tier": 1,
-   "fa": "Comanche055/GROUND_TRACKING_DETERMINATION_PROGRAM.agc",
+   "fa": "Comanche055/GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21.agc",
    "fb": "Comanche067/FRESH_START_AND_RESTART.agc"
   },
   {
@@ -5957,7 +5957,7 @@
    "fb": "Comanche067/EXTENDED_VERBS.agc"
   },
   {
-   "a": "GOP00FIX",
+   "a": "GOPOOFIX",
    "b": "PROG21",
    "tier": 1,
    "fa": "Comanche055/FRESH_START_AND_RESTART.agc",
@@ -5981,7 +5981,7 @@
    "a": "DSPOCTIN",
    "b": "DSPOCTIN",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5995,7 +5995,7 @@
    "a": "KILCLOCK",
    "b": "KILCLOCK",
    "tier": 1,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -6016,7 +6016,7 @@
    "a": "PROCKEY",
    "b": "PROCKEY",
    "tier": 1,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -6030,7 +6030,7 @@
    "a": "LOADTIME",
    "b": "LOADTIME",
    "tier": 2,
-   "fa": "Comanche055/RT8_OP_CODES.agc",
+   "fa": "Comanche055/RTB_OP_CODES.agc",
    "fb": "Comanche067/RTB_OP_CODES.agc"
   },
   {
@@ -6058,7 +6058,7 @@
    "a": "RTEVN",
    "b": "RTEVN",
    "tier": 2,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
@@ -6097,13 +6097,6 @@
    "fb": "Comanche067/P51-P53.agc"
   },
   {
-   "a": "GOMARKFR",
-   "b": "GOMARKFR",
-   "tier": 2,
-   "fa": "Comanche055/DISPLAY_INTERFACE_ROUTINES.agc",
-   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
-  },
-  {
    "a": "CHKPOOH",
    "b": "CHKPOOH",
    "tier": 2,
@@ -6121,7 +6114,7 @@
    "a": "P35/P75A",
    "b": "P35/P75A",
    "tier": 2,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -6160,6 +6153,13 @@
    "fb": "Comanche067/INTERPRETER.agc"
   },
   {
+   "a": "GOMARKFR",
+   "b": "GOMARKFR",
+   "tier": 2,
+   "fa": "Comanche055/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Comanche067/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
    "a": "INTWAKE1",
    "b": "INTWAKE1",
    "tier": 2,
@@ -6177,7 +6177,7 @@
    "a": "DSPDCEND",
    "b": "DSPDCEND",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -6226,36 +6226,29 @@
    "a": "DCTSTCYC",
    "b": "DCTSTCYC",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPALARM",
    "b": "DSPALARM",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "REQDATZ",
    "b": "REQDATZ",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "READLO",
    "b": "READLO",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "JUNCTN2",
-   "b": "JUNCTN2",
-   "tier": 2,
-   "fa": "Comanche055/STABLE_ORBIT.agc",
-   "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
   },
   {
    "a": "MARKDIF",
@@ -6272,10 +6265,17 @@
    "fb": "Comanche067/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
+   "a": "JUNCTN2",
+   "b": "JUNCTN2",
+   "tier": 2,
+   "fa": "Comanche055/STABLE_ORBIT_-_P38-P39.agc",
+   "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
+  },
+  {
    "a": "CHEKAXIS",
    "b": "CHEKAXIS",
    "tier": 2,
-   "fa": "Comanche055/R60_62.agc",
+   "fa": "Comanche055/R60,R62.agc",
    "fb": "Comanche067/R60,R62.agc"
   },
   {
@@ -6289,7 +6289,7 @@
    "a": "R36A",
    "b": "R36A",
    "tier": 2,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -6300,18 +6300,18 @@
    "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
   },
   {
+   "a": "P33/P73C",
+   "b": "P33/P73C",
+   "tier": 2,
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
+   "fb": "Comanche067/P32-P33,_P72-P73.agc"
+  },
+  {
    "a": "1/PIPA",
    "b": "1/PIPA",
    "tier": 2,
    "fa": "Comanche055/IMU_COMPENSATION_PACKAGE.agc",
    "fb": "Comanche067/IMU_COMPENSATION_PACKAGE.agc"
-  },
-  {
-   "a": "P33/P73C",
-   "b": "P33/P73C",
-   "tier": 2,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
-   "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
    "a": "RSTGTS1",
@@ -6328,6 +6328,13 @@
    "fb": "Comanche067/PLANETARY_INERTIAL_ORIENTATION.agc"
   },
   {
+   "a": "POLY",
+   "b": "POLY",
+   "tier": 2,
+   "fa": "Comanche055/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
    "a": "FAZAB3",
    "b": "FAZAB3",
    "tier": 2,
@@ -6338,21 +6345,14 @@
    "a": "P39/P79A",
    "b": "P39/P79A",
    "tier": 2,
-   "fa": "Comanche055/STABLE_ORBIT.agc",
+   "fa": "Comanche055/STABLE_ORBIT_-_P38-P39.agc",
    "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
-  },
-  {
-   "a": "POLY",
-   "b": "POLY",
-   "tier": 2,
-   "fa": "Comanche055/INTERPRETER.agc",
-   "fb": "Comanche067/INTERPRETER.agc"
   },
   {
    "a": "UPDATVB",
    "b": "UPDATVB",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -6384,10 +6384,17 @@
    "fb": "Comanche067/INTERPRETER.agc"
   },
   {
+   "a": "DMP",
+   "b": "DMP",
+   "tier": 2,
+   "fa": "Comanche055/INTERPRETER.agc",
+   "fb": "Comanche067/INTERPRETER.agc"
+  },
+  {
    "a": "DISDVLVC",
    "b": "DISDVLVC",
    "tier": 2,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
@@ -6401,21 +6408,21 @@
    "a": "DSP2DEC",
    "b": "DSP2DEC",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "REQMM",
    "b": "REQMM",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPDECVN",
    "b": "DSPDECVN",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -6499,21 +6506,21 @@
    "a": "ADVANCE",
    "b": "ADVANCE",
    "tier": 2,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
    "a": "R36TAG2",
    "b": "R36TAG2",
    "tier": 2,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "S34/35.5",
    "b": "S34/35.5",
    "tier": 2,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -6541,7 +6548,7 @@
    "a": "GETINREL",
    "b": "GETINREL",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -6632,7 +6639,7 @@
    "a": "PASSIVE",
    "b": "PASSIVE",
    "tier": 2,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -6653,28 +6660,28 @@
    "a": "2BLANK",
    "b": "2BLANK",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "1STO2S",
    "b": "1STO2S",
    "tier": 2,
-   "fa": "Comanche055/RT8_OP_CODES.agc",
+   "fa": "Comanche055/RTB_OP_CODES.agc",
    "fb": "Comanche067/RTB_OP_CODES.agc"
   },
   {
    "a": "PREC/TT",
    "b": "PREC/TT",
    "tier": 2,
-   "fa": "Comanche055/STABLE_ORBIT.agc",
+   "fa": "Comanche055/STABLE_ORBIT_-_P38-P39.agc",
    "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
   },
   {
    "a": "DSPLY81",
    "b": "DSPLY81",
    "tier": 2,
-   "fa": "Comanche055/STABLE_ORBIT.agc",
+   "fa": "Comanche055/STABLE_ORBIT_-_P38-P39.agc",
    "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
   },
   {
@@ -6692,10 +6699,17 @@
    "fb": "Comanche067/CONIC_SUBROUTINES.agc"
   },
   {
+   "a": "NORMLOP",
+   "b": "NORMLOP",
+   "tier": 2,
+   "fa": "Comanche055/IMU_CALIBRATION_AND_ALIGNMENT.agc",
+   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
+  },
+  {
    "a": "V2T100",
    "b": "V2T100",
    "tier": 2,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
@@ -6716,7 +6730,7 @@
    "a": "RTE360",
    "b": "RTE360",
    "tier": 2,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
@@ -6741,24 +6755,17 @@
    "fb": "Comanche067/TPI_SEARCH.agc"
   },
   {
-   "a": "NORMLOP",
-   "b": "NORMLOP",
-   "tier": 2,
-   "fa": "Comanche055/IMU_CALIBRATION_AND_ALIGNMENT.agc",
-   "fb": "Comanche067/IMU_CALIBRATION_AND_ALIGNMENT.agc"
-  },
-  {
    "a": "S30.1",
    "b": "S30.1",
    "tier": 2,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
    "a": "S31.1",
    "b": "S31.1",
    "tier": 2,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
@@ -6821,7 +6828,7 @@
    "a": "INTRPVP",
    "b": "INTRPVP",
    "tier": 2,
-   "fa": "Comanche055/STABLE_ORBIT.agc",
+   "fa": "Comanche055/STABLE_ORBIT_-_P38-P39.agc",
    "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
   },
   {
@@ -6835,7 +6842,7 @@
    "a": "PUTCOM2",
    "b": "PUTCOM2",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -6849,7 +6856,14 @@
    "a": "LEGALTST",
    "b": "LEGALTST",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ALLDC/OC",
+   "b": "ALLDC/OC",
+   "tier": 2,
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -6858,13 +6872,6 @@
    "tier": 2,
    "fa": "Comanche055/R30.agc",
    "fb": "Comanche067/R30.agc"
-  },
-  {
-   "a": "ALLDC/OC",
-   "b": "ALLDC/OC",
-   "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "STARTSUB",
@@ -6884,15 +6891,8 @@
    "a": "SFRUTMIX",
    "b": "SFRUTMIX",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "DMP",
-   "b": "DMP",
-   "tier": 2,
-   "fa": "Comanche055/INTERPRETER.agc",
-   "fb": "Comanche067/INTERPRETER.agc"
   },
   {
    "a": "RANGERD4",
@@ -6968,28 +6968,28 @@
    "a": "S34/35.2",
    "b": "S34/35.2",
    "tier": 2,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "REQADD",
    "b": "REQADD",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DECTEST",
    "b": "DECTEST",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "PUTDECSF",
    "b": "PUTDECSF",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -7026,6 +7026,13 @@
    "tier": 2,
    "fa": "Comanche055/CM_ENTRY_DIGITAL_AUTOPILOT.agc",
    "fb": "Comanche067/CM_ENTRY_DIGITAL_AUTOPILOT.agc"
+  },
+  {
+   "a": "LOG",
+   "b": "LOG",
+   "tier": 2,
+   "fa": "Comanche055/CSM_GEOMETRY.agc",
+   "fb": "Comanche067/CSM_GEOMETRY.agc"
   },
   {
    "a": "SXTANG",
@@ -7220,35 +7227,35 @@
    "a": "END45",
    "b": "END45",
    "tier": 2,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
    "a": "INTINT3P",
    "b": "INTINT3P",
    "tier": 2,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
    "a": "GET+MGA",
    "b": "GET+MGA",
    "tier": 2,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "CSMSTORE",
    "b": "CSMSTORE",
    "tier": 2,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "P37GFRB1",
    "b": "P37GFRB1",
    "tier": 2,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
@@ -7304,98 +7311,98 @@
    "a": "SIZETST",
    "b": "SIZETST",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "MIXNN2",
    "b": "MIXNN2",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "RELDSP1",
    "b": "RELDSP1",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "INTMCTBS",
    "b": "INTMCTBS",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "CLPASHI",
    "b": "CLPASHI",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "MPACTST",
    "b": "MPACTST",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "SEPMIN",
    "b": "SEPMIN",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "BLOAD",
    "b": "BLOAD",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "CLOAD",
    "b": "CLOAD",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "+ON",
    "b": "+ON",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPFMEM",
    "b": "DSPFMEM",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPDC2NR",
    "b": "DSPDC2NR",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "NVCOM",
    "b": "NVCOM",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "CLEAR1",
    "b": "CLEAR1",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -7472,14 +7479,14 @@
    "a": "DISPMGA",
    "b": "DISPMGA",
    "tier": 2,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
    "a": "37BLANK",
    "b": "37BLANK",
    "tier": 2,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
@@ -7500,7 +7507,7 @@
    "a": "SETNCADR",
    "b": "SETNCADR",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -7521,7 +7528,7 @@
    "a": "DECDSP3",
    "b": "DECDSP3",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -7556,7 +7563,7 @@
    "a": "PREC100",
    "b": "PREC100",
    "tier": 2,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
@@ -7570,7 +7577,7 @@
    "a": "INVC100",
    "b": "INVC100",
    "tier": 2,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
@@ -7668,22 +7675,15 @@
    "a": "OCTBACK",
    "b": "OCTBACK",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "MONDO",
    "b": "MONDO",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "LOG",
-   "b": "LOG",
-   "tier": 2,
-   "fa": "Comanche055/CSM_GEOMETRY.agc",
-   "fb": "Comanche067/CSM_GEOMETRY.agc"
   },
   {
    "a": "S41.1",
@@ -7703,7 +7703,7 @@
    "a": "RECAL2",
    "b": "RECAL2",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -7717,21 +7717,21 @@
    "a": "ALOAD",
    "b": "ALOAD",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "COMPTST1",
    "b": "COMPTST1",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "LEFT5",
    "b": "LEFT5",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -7766,7 +7766,7 @@
    "a": "BLANKDSP",
    "b": "BLANKDSP",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -7822,14 +7822,14 @@
    "a": "CSI/A",
    "b": "CSI/A",
    "tier": 2,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
    "a": "P75",
    "b": "P79",
    "tier": 2,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
   },
   {
@@ -7857,77 +7857,77 @@
    "a": "ENTER",
    "b": "ENTER",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ENDNMTST",
    "b": "ENDNMTST",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "UPDATNN",
    "b": "UPDATNN",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "MIXNOUN",
    "b": "MIXNOUN",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ARTHINSF",
    "b": "ARTHINSF",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "M/SLIMIT",
    "b": "M/SLIMIT",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "PASTEVB",
    "b": "PASTEVB",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "-ON",
    "b": "-ON",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "RND/TST",
    "b": "RND/TST",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "REQUESTC",
    "b": "REQUESTC",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "RELDSP2",
    "b": "RELDSP2",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -7955,7 +7955,7 @@
    "a": "P79",
    "b": "P75",
    "tier": 2,
-   "fa": "Comanche055/STABLE_ORBIT.agc",
+   "fa": "Comanche055/STABLE_ORBIT_-_P38-P39.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -8148,6 +8148,13 @@
    "fb": "Comanche067/INTERPRETER.agc"
   },
   {
+   "a": "ZEROEROR",
+   "b": "ZEROEROR",
+   "tier": 2,
+   "fa": "Comanche055/KALCMANU_STEERING.agc",
+   "fb": "Comanche067/KALCMANU_STEERING.agc"
+  },
+  {
    "a": "LOADYZ",
    "b": "LOADYZ",
    "tier": 2,
@@ -8200,42 +8207,42 @@
    "a": "DELRSPL",
    "b": "DELRSPL",
    "tier": 2,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
    "a": "S32/33.1",
    "b": "S32/33.1",
    "tier": 2,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
    "a": "S34/35.1",
    "b": "S34/35.1",
    "tier": 2,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "P35",
    "b": "P35",
    "tier": 2,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "GOINT",
    "b": "GOINT",
    "tier": 2,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "LEMSTORE",
    "b": "LEMSTORE",
    "tier": 2,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -8263,84 +8270,84 @@
    "a": "DSPSIGN",
    "b": "DSPSIGN",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "PRSHRTMP",
    "b": "PRSHRTMP",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ALL3DEC",
    "b": "ALL3DEC",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "TESTOFUF",
    "b": "TESTOFUF",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "VBTSTLTS",
    "b": "VBTSTLTS",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "USEADD",
    "b": "USEADD",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPDECWD",
    "b": "DSPDECWD",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "PUTDPCOM",
    "b": "PUTDPCOM",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "RIGHT5",
    "b": "RIGHT5",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "BIASCOM",
    "b": "BIASCOM",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DP3OUTSF",
    "b": "DP3OUTSF",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "FORCEV25",
    "b": "FORCEV25",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8389,7 +8396,7 @@
    "a": "P39",
    "b": "P39",
    "tier": 2,
-   "fa": "Comanche055/STABLE_ORBIT.agc",
+   "fa": "Comanche055/STABLE_ORBIT_-_P38-P39.agc",
    "fb": "Comanche067/STABLE_ORBIT_-_P38-P39.agc"
   },
   {
@@ -8470,6 +8477,13 @@
    "fb": "Comanche067/INTERPRETER.agc"
   },
   {
+   "a": "STOPYZ",
+   "b": "STOPYZ",
+   "tier": 2,
+   "fa": "Comanche055/KALCMANU_STEERING.agc",
+   "fb": "Comanche067/KALCMANU_STEERING.agc"
+  },
+  {
    "a": "GETERAD",
    "b": "GETERAD",
    "tier": 2,
@@ -8494,7 +8508,7 @@
    "a": "S34/35.3",
    "b": "S34/35.3",
    "tier": 2,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -8522,49 +8536,49 @@
    "a": "TESTNN",
    "b": "TESTNN",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ENTPAS0",
    "b": "ENTPAS0",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "SEPSEC",
    "b": "SEPSEC",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "MORNUM",
    "b": "MORNUM",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DECTOBIN",
    "b": "DECTOBIN",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ACCEPTWD",
    "b": "ACCEPTWD",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DECDSP",
    "b": "DECDSP",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8613,7 +8627,7 @@
    "a": "SETRAD",
    "b": "SETRAD",
    "tier": 2,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -8676,7 +8690,7 @@
    "a": "DVCALC",
    "b": "DVCALC",
    "tier": 2,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
@@ -8690,7 +8704,7 @@
    "a": "GETARG",
    "b": "GETARG",
    "tier": 2,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
@@ -8750,6 +8764,13 @@
    "fb": "Comanche067/T4RUPT_PROGRAM.agc"
   },
   {
+   "a": "AX*SR*T",
+   "b": "AX*SR*T",
+   "tier": 2,
+   "fa": "Comanche055/POWERED_FLIGHT_SUBROUTINES.agc",
+   "fb": "Comanche067/POWERED_FLIGHT_SUBROUTINES.agc"
+  },
+  {
    "a": "1SHOTCHK",
    "b": "1SHOTCHK",
    "tier": 2,
@@ -8764,17 +8785,10 @@
    "fb": "Comanche067/P20-P25.agc"
   },
   {
-   "a": "AX*SR*T",
-   "b": "AX*SR*T",
-   "tier": 2,
-   "fa": "Comanche055/POWERED_FLIGHT_SUBROUTINES.agc",
-   "fb": "Comanche067/POWERED_FLIGHT_SUBROUTINES.agc"
-  },
-  {
    "a": "SFCONUM",
    "b": "SFCONUM",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8795,21 +8809,21 @@
    "a": "OPTDEGIN",
    "b": "OPTDEGIN",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "SEPSECNR",
    "b": "SEPSECNR",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "SIGNFIX",
    "b": "SIGNFIX",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8830,7 +8844,7 @@
    "a": "SGNCOM",
    "b": "SGNCOM",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8865,7 +8879,7 @@
    "a": "PUTDCSF2",
    "b": "PUTDCSF2",
    "tier": 2,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8883,13 +8897,6 @@
    "fb": "Comanche067/SERVICER207.agc"
   },
   {
-   "a": "STOPYZ",
-   "b": "STOPYZ",
-   "tier": 2,
-   "fa": "Comanche055/KALCMANU_STEERING.agc",
-   "fb": "Comanche067/KALCMANU_STEERING.agc"
-  },
-  {
    "a": "P61.1",
    "b": "STALLOOP",
    "tier": 2,
@@ -8900,7 +8907,7 @@
    "a": "DEGINSF2",
    "b": "DEGINSF2",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8935,35 +8942,35 @@
    "a": "NVSUB2",
    "b": "NVSUB2",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DECEND",
    "b": "DECEND",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "MIDGIM",
    "b": "MIDGIM",
    "tier": 3,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "NVSUB1",
    "b": "NVSUB1",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "SETEBANK",
    "b": "SETEBANK",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -9012,14 +9019,14 @@
    "a": "S32/33.X",
    "b": "S32/33.X",
    "tier": 3,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
    "a": "LOMAT",
    "b": "LOMAT",
    "tier": 3,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -9040,7 +9047,7 @@
    "a": "BINROUND",
    "b": "BINROUND",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -9075,14 +9082,14 @@
    "a": "DCOMPTST",
    "b": "DCOMPTST",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DPINSF",
    "b": "DPINSF",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -9103,14 +9110,14 @@
    "a": "GAMDV10",
    "b": "GAMDV10",
    "tier": 3,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
    "a": "RTEDISP",
    "b": "RTEDISP",
    "tier": 3,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
@@ -9124,7 +9131,7 @@
    "a": "ARTOUTSF",
    "b": "ARTOUTSF",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -9152,7 +9159,7 @@
    "a": "TPLEFTN",
    "b": "TPLEFTN",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -9243,98 +9250,98 @@
    "a": "S34/35.4",
    "b": "S34/35.4",
    "tier": 3,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
    "a": "XT1LIM",
    "b": "XT1LIM",
    "tier": 3,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
    "a": "DEGINSF",
    "b": "DEGINSF",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPRND",
    "b": "DSPRND",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DEGCOM",
    "b": "DEGCOM",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "2ROUND",
    "b": "2ROUND",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DEGOUTSF",
    "b": "DEGOUTSF",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "AROUT1SF",
    "b": "AROUT1SF",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "CONUMNOR",
    "b": "CONUMNOR",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DPINSF2",
    "b": "DPINSF4",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DPINSF4",
    "b": "DPINSF2",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "LIMITCOM",
    "b": "LIMITCOM",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "+LIMIT",
    "b": "+LIMIT",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ARTIN1SF",
    "b": "ARTIN1SF",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -9404,14 +9411,14 @@
    "a": "ROTATE",
    "b": "ROTATE",
    "tier": 3,
-   "fa": "Comanche055/P32-P33_P72-P73.agc",
+   "fa": "Comanche055/P32-P33,_P72-P73.agc",
    "fb": "Comanche067/P32-P33,_P72-P73.agc"
   },
   {
    "a": "TMRAD100",
    "b": "TMRAD100",
    "tier": 3,
-   "fa": "Comanche055/P37_P70.agc",
+   "fa": "Comanche055/P37,P70.agc",
    "fb": "Comanche067/P37,P70.agc"
   },
   {
@@ -9432,21 +9439,21 @@
    "a": "SGNTO1",
    "b": "SGNTO1",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "TPSL1",
    "b": "TPSL1",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "VBRQWAIT",
    "b": "VBRQWAIT",
    "tier": 3,
-   "fa": "Comanche055/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Comanche055/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Comanche067/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -9509,7 +9516,7 @@
    "a": "AUGEKUGL",
    "b": "AUGEKUGL",
    "tier": 3,
-   "fa": "Comanche055/P30-P37.agc",
+   "fa": "Comanche055/P30,P37.agc",
    "fb": "Comanche067/P30,P37.agc"
   },
   {
@@ -9544,7 +9551,7 @@
    "a": "S3435.25",
    "b": "S3435.25",
    "tier": 3,
-   "fa": "Comanche055/P34-35_P74-75.agc",
+   "fa": "Comanche055/P34-P35,_P74-P75.agc",
    "fb": "Comanche067/P34-P35,_P74-P75.agc"
   },
   {
@@ -9621,7 +9628,7 @@
    "a": "QUALITY1",
    "b": "MATRIX",
    "tier": 3,
-   "fa": "Comanche055/RT8_OP_CODES.agc",
+   "fa": "Comanche055/RTB_OP_CODES.agc",
    "fb": "Comanche067/ORBITAL_INTEGRATION.agc"
   }
  ]

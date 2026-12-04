@@ -1,35 +1,35 @@
 {
  "cutoffs_p99_random": {
   "T": 0.6,
-  "B": 0.78,
+  "B": 0.798,
   "C": 0.15,
   "L": 0.0,
-  "D": 0.176,
+  "D": 0.173,
   "W": 0.333,
   "P": 0.5
  },
  "n_pairs": {
   "name": 967,
-  "sfs": 475
+  "sfs": 470
  },
  "name": {
   "layer_kept_of_observable": {
    "T": "kept 711, tie 0, of 933",
-   "B": "kept 361, tie 193, of 665",
-   "C": "kept 735, tie 31, of 860",
+   "B": "kept 360, tie 192, of 666",
+   "C": "kept 738, tie 34, of 860",
    "L": "kept 148, tie 13, of 221",
-   "D": "kept 769, tie 70, of 920",
+   "D": "kept 767, tie 71, of 920",
    "W": "kept 515, tie 49, of 593",
-   "P": "kept 735, tie 42, of 967"
+   "P": "kept 777, tie 43, of 967"
   },
   "kinds": [
    [
     "full twin",
-    691
+    690
    ],
    [
     "annotated namesake",
-    104
+    106
    ],
    [
     "edited twin",
@@ -37,7 +37,7 @@
    ],
    [
     "rewired/re-coded namesake",
-    57
+    56
    ],
    [
     "namesake (name only)",
@@ -47,48 +47,48 @@
  },
  "sfs": {
   "layer_kept_of_observable": {
-   "T": "kept 10, tie 0, of 475",
-   "B": "kept 45, tie 10, of 379",
-   "C": "kept 26, tie 0, of 419",
-   "L": "kept 9, tie 4, of 256",
-   "D": "kept 23, tie 5, of 472",
-   "W": "kept 44, tie 50, of 255",
-   "P": "kept 5, tie 5, of 475"
+   "T": "kept 10, tie 0, of 470",
+   "B": "kept 36, tie 13, of 379",
+   "C": "kept 26, tie 0, of 412",
+   "L": "kept 5, tie 5, of 244",
+   "D": "kept 26, tie 6, of 468",
+   "W": "kept 44, tie 46, of 251",
+   "P": "kept 5, tie 5, of 470"
   },
   "kinds": [
    [
     "structural guess (no layer agrees)",
-    383
-   ],
-   [
-    "disguised copy (renamed)",
-    50
+    382
    ],
    [
     "renamed, context only",
-    42
+    47
+   ],
+   [
+    "disguised copy (renamed)",
+    41
    ]
   ]
  },
  "name_system": {
   "n": 642,
   "layer_kept_of_observable": {
-   "T": "kept 542, tie 0, of 618",
-   "B": "kept 225, tie 152, of 413",
-   "C": "kept 540, tie 16, of 580",
+   "T": "kept 544, tie 0, of 618",
+   "B": "kept 224, tie 151, of 414",
+   "C": "kept 543, tie 16, of 580",
    "L": "kept 93, tie 5, of 112",
-   "D": "kept 534, tie 59, of 613",
+   "D": "kept 532, tie 60, of 613",
    "W": "kept 357, tie 32, of 401",
-   "P": "kept 550, tie 31, of 642"
+   "P": "kept 585, tie 31, of 642"
   },
   "kinds": [
    [
     "full twin",
-    528
+    529
    ],
    [
     "annotated namesake",
-    51
+    52
    ],
    [
     "edited twin",
@@ -96,7 +96,7 @@
    ],
    [
     "rewired/re-coded namesake",
-    20
+    18
    ],
    [
     "namesake (name only)",
@@ -107,22 +107,22 @@
  "name_mission/guidance": {
   "n": 325,
   "layer_kept_of_observable": {
-   "T": "kept 169, tie 0, of 315",
+   "T": "kept 167, tie 0, of 315",
    "B": "kept 136, tie 41, of 252",
-   "C": "kept 195, tie 15, of 280",
+   "C": "kept 195, tie 18, of 280",
    "L": "kept 55, tie 8, of 109",
    "D": "kept 235, tie 11, of 307",
    "W": "kept 158, tie 17, of 192",
-   "P": "kept 185, tie 11, of 325"
+   "P": "kept 192, tie 12, of 325"
   },
   "kinds": [
    [
     "full twin",
-    163
+    161
    ],
    [
     "annotated namesake",
-    53
+    54
    ],
    [
     "edited twin",
@@ -130,7 +130,7 @@
    ],
    [
     "rewired/re-coded namesake",
-    37
+    38
    ],
    [
     "namesake (name only)",

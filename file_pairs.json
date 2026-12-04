@@ -48,7 +48,7 @@
    "routines_l": 45,
    "name_jaccard": 0.88,
    "code_jaccard": 0.95,
-   "code_containment": 0.98
+   "code_containment": 0.97
   },
   {
    "comanche": "DOWNLINK_LISTS",
@@ -77,7 +77,7 @@
    "routines_c": 0,
    "routines_l": 0,
    "name_jaccard": null,
-   "code_jaccard": 0.15,
+   "code_jaccard": 0.16,
    "code_containment": 0.3
   },
   {
@@ -87,8 +87,8 @@
    "routines_c": 14,
    "routines_l": 14,
    "name_jaccard": 1.0,
-   "code_jaccard": 0.89,
-   "code_containment": 0.94
+   "code_jaccard": 0.91,
+   "code_containment": 0.96
   },
   {
    "comanche": "EXTENDED_VERBS",
@@ -118,7 +118,7 @@
    "routines_l": 19,
    "name_jaccard": 0.7,
    "code_jaccard": 0.29,
-   "code_containment": 0.46
+   "code_containment": 0.47
   },
   {
    "comanche": "GIMBAL_LOCK_AVOIDANCE",
@@ -131,8 +131,8 @@
    "code_containment": 0.43
   },
   {
-   "comanche": "GROUND_TRACKING_DETERMINATION_PROGRAM",
-   "luminary": "GROUND_TRACKING_DETERMINATION_PROGRAM",
+   "comanche": "GROUND_TRACKING_DETERMINATION_PROGRAM_P21",
+   "luminary": "GROUND_TRACKING_DETERMINATION_PROGRAM_P21",
    "tier": "same name",
    "routines_c": 2,
    "routines_l": 2,
@@ -147,8 +147,8 @@
    "routines_c": 7,
    "routines_l": 11,
    "name_jaccard": 0.64,
-   "code_jaccard": 0.53,
-   "code_containment": 0.75
+   "code_jaccard": 0.54,
+   "code_containment": 0.76
   },
   {
    "comanche": "IMU_MODE_SWITCHING_ROUTINES",
@@ -157,7 +157,7 @@
    "routines_c": 44,
    "routines_l": 44,
    "name_jaccard": 0.96,
-   "code_jaccard": 0.91,
+   "code_jaccard": 0.92,
    "code_containment": 0.96
   },
   {
@@ -187,8 +187,18 @@
    "routines_c": 107,
    "routines_l": 110,
    "name_jaccard": 0.94,
-   "code_jaccard": 0.97,
+   "code_jaccard": 0.98,
    "code_containment": 0.99
+  },
+  {
+   "comanche": "INTERPRETIVE_CONSTANTS",
+   "luminary": "INTERPRETIVE_CONSTANTS",
+   "tier": "same name",
+   "routines_c": 0,
+   "routines_l": 0,
+   "name_jaccard": null,
+   "code_jaccard": 0.74,
+   "code_containment": 0.85
   },
   {
    "comanche": "INTERRUPT_LEAD_INS",
@@ -207,16 +217,16 @@
    "routines_c": 11,
    "routines_l": 11,
    "name_jaccard": 0.83,
-   "code_jaccard": 0.87,
-   "code_containment": 0.94
+   "code_jaccard": 0.95,
+   "code_containment": 0.97
   },
   {
    "comanche": "KALCMANU_STEERING",
    "luminary": "KALCMANU_STEERING",
    "tier": "same name",
-   "routines_c": 12,
+   "routines_c": 13,
    "routines_l": 6,
-   "name_jaccard": 0.38,
+   "name_jaccard": 0.36,
    "code_jaccard": 0.19,
    "code_containment": 0.36
   },
@@ -227,8 +237,8 @@
    "routines_c": 6,
    "routines_l": 5,
    "name_jaccard": 0.83,
-   "code_jaccard": 0.74,
-   "code_containment": 0.86
+   "code_jaccard": 0.78,
+   "code_containment": 0.88
   },
   {
    "comanche": "LATITUDE_LONGITUDE_SUBROUTINES",
@@ -249,16 +259,6 @@
    "name_jaccard": 0.67,
    "code_jaccard": 0.0,
    "code_containment": 0.0
-  },
-  {
-   "comanche": "MAIN",
-   "luminary": "MAIN",
-   "tier": "same name",
-   "routines_c": 0,
-   "routines_l": 0,
-   "name_jaccard": null,
-   "code_jaccard": 0.11,
-   "code_containment": 0.21
   },
   {
    "comanche": "MEASUREMENT_INCORPORATION",
@@ -301,8 +301,8 @@
    "code_containment": 0.25
   },
   {
-   "comanche": "P34_35_P74_75",
-   "luminary": "P34_35_P74_75",
+   "comanche": "P34_P35_P74_P75",
+   "luminary": "P34_P35_P74_P75",
    "tier": "same name",
    "routines_c": 43,
    "routines_l": 42,
@@ -347,7 +347,7 @@
    "routines_c": 9,
    "routines_l": 10,
    "name_jaccard": 0.9,
-   "code_jaccard": 0.8,
+   "code_jaccard": 0.81,
    "code_containment": 0.91
   },
   {
@@ -387,8 +387,8 @@
    "routines_c": 10,
    "routines_l": 14,
    "name_jaccard": 0.5,
-   "code_jaccard": 0.52,
-   "code_containment": 0.81
+   "code_jaccard": 0.55,
+   "code_containment": 0.83
   },
   {
    "comanche": "R30",
@@ -397,8 +397,8 @@
    "routines_c": 14,
    "routines_l": 12,
    "name_jaccard": 0.86,
-   "code_jaccard": 0.81,
-   "code_containment": 0.93
+   "code_jaccard": 0.84,
+   "code_containment": 0.95
   },
   {
    "comanche": "R31",
@@ -411,8 +411,8 @@
    "code_containment": 0.3
   },
   {
-   "comanche": "R60_62",
-   "luminary": "R60_62",
+   "comanche": "R60_R62",
+   "luminary": "R60_R62",
    "tier": "same name",
    "routines_c": 8,
    "routines_l": 13,
@@ -441,6 +441,16 @@
    "code_containment": 0.28
   },
   {
+   "comanche": "RTB_OP_CODES",
+   "luminary": "RTB_OP_CODES",
+   "tier": "same name",
+   "routines_c": 14,
+   "routines_l": 14,
+   "name_jaccard": 0.56,
+   "code_jaccard": 0.58,
+   "code_containment": 0.97
+  },
+  {
    "comanche": "SERVICE_ROUTINES",
    "luminary": "SERVICE_ROUTINES",
    "tier": "same name",
@@ -461,8 +471,8 @@
    "code_containment": 0.94
   },
   {
-   "comanche": "STABLE_ORBIT",
-   "luminary": "STABLE_ORBIT",
+   "comanche": "STABLE_ORBIT_P38_P39",
+   "luminary": "STABLE_ORBIT_P38_P39",
    "tier": "same name",
    "routines_c": 10,
    "routines_l": 10,
@@ -485,14 +495,14 @@
    "luminary": "T4RUPT_PROGRAM",
    "tier": "same name",
    "routines_c": 52,
-   "routines_l": 29,
-   "name_jaccard": 0.45,
+   "routines_l": 26,
+   "name_jaccard": 0.47,
    "code_jaccard": 0.47,
    "code_containment": 0.74
   },
   {
-   "comanche": "TAGS_FOR_RELATIVE_SETLOC",
-   "luminary": "TAGS_FOR_RELATIVE_SETLOC",
+   "comanche": "TAGS_FOR_RELATIVE_SETLOC_AND_BLANK_BANK_CARDS",
+   "luminary": "TAGS_FOR_RELATIVE_SETLOC_AND_BLANK_BANK_CARDS",
    "tier": "same name",
    "routines_c": 0,
    "routines_l": 0,
@@ -507,8 +517,8 @@
    "routines_c": 7,
    "routines_l": 7,
    "name_jaccard": 1.0,
-   "code_jaccard": 0.98,
-   "code_containment": 0.99
+   "code_jaccard": 0.88,
+   "code_containment": 0.94
   },
   {
    "comanche": "UPDATE_PROGRAM",
@@ -517,8 +527,8 @@
    "routines_c": 13,
    "routines_l": 12,
    "name_jaccard": 0.92,
-   "code_jaccard": 0.9,
-   "code_containment": 0.97
+   "code_jaccard": 0.88,
+   "code_containment": 0.95
   },
   {
    "comanche": "WAITLIST",
@@ -537,28 +547,8 @@
    "routines_c": 24,
    "routines_l": 24,
    "name_jaccard": 0.66,
-   "code_jaccard": 0.64,
-   "code_containment": 0.78
-  },
-  {
-   "comanche": "INTERPRETIVE_CONSTANTS",
-   "luminary": "INTERPRETIVE_CONSTANT",
-   "tier": "renamed",
-   "routines_c": 0,
-   "routines_l": 0,
-   "name_jaccard": null,
-   "code_jaccard": 0.59,
-   "code_containment": 0.74
-  },
-  {
-   "comanche": "RT8_OP_CODES",
-   "luminary": "RTB_OP_CODES",
-   "tier": "renamed (transcription spelling)",
-   "routines_c": 14,
-   "routines_l": 14,
-   "name_jaccard": 0.56,
-   "code_jaccard": 0.58,
-   "code_containment": 0.97
+   "code_jaccard": 0.63,
+   "code_containment": 0.77
   },
   {
    "comanche": "ANGLFIND",
@@ -582,7 +572,7 @@
   },
   {
    "comanche": "IMU_CALIBRATION_AND_ALIGNMENT",
-   "luminary": "IMU_PERFORMANCE_TEST_2",
+   "luminary": "IMU_PERFORMANCE_TESTS_2",
    "tier": "split (one CM file, two LM files)",
    "routines_c": 56,
    "routines_l": 21,
@@ -645,7 +635,6 @@
   "AUTOMATIC_MANEUVERS",
   "CM_BODY_ATTITUDE",
   "CM_ENTRY_DIGITAL_AUTOPILOT",
-  "CONTRACT_AND_APPROVALS",
   "ENTRY_LEXICON",
   "JET_SELECTION_LOGIC",
   "LUNAR_LANDMARK_SELECTION_FOR_CM",
@@ -674,15 +663,15 @@
   "DAP_INTERFACE_SUBROUTINES",
   "FINDCDUW_GUIDAP_INTERFACE",
   "FLAGWORD_ASSIGNMENTS",
-  "GENERAL_LAMBERT_AIMPOINT_GUIDANCE",
   "INPUT_OUTPUT_CHANNEL_BIT_DESCRIPTIONS",
   "KALMAN_FILTER",
+  "LAMBERT_AIMPOINT_GUIDANCE",
   "LANDING_ANALOG_DISPLAYS",
   "LUNAR_LANDING_GUIDANCE_EQUATIONS",
   "P12",
   "P70_P71",
   "P_AXIS_RCS_AUTOPILOT",
-  "Q_R_AXIS_RCS_AUTOPILOT",
+  "Q_R_AXES_RCS_AUTOPILOT",
   "R63",
   "RADAR_LEADIN_ROUTINES",
   "RCS_FAILURE_MONITOR",

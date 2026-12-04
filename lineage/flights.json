@@ -438,5 +438,28 @@
    "lm_landings": 6,
    "programs": "Colossus237 Colossus249 Comanche045 Comanche055 Comanche067 Comanche072 Artemis072 Skylark048 Sundance306ish Luminary069 Luminary099 Luminary116 Luminary131 Luminary178 Luminary210"
   }
- ]
+ ],
+ "all_moon_trips_by_program": {
+  "Comanche055": {
+   "routines": 446,
+   "code_lines": 5350
+  },
+  "Luminary099": {
+   "routines": 447,
+   "code_lines": 5290
+  }
+ },
+ "lm_routines_all_6_landings": {
+  "routines": 1170,
+  "of": 1460,
+  "code_lines": 20286
+ },
+ "definition_A_code_lines": {
+  "Comanche055": 39787,
+  "Luminary099": 40039
+ },
+ "code_lines_inside_routines": {
+  "Comanche055": 33418,
+  "Luminary099": 33967
+ }
 }
