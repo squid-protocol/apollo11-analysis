@@ -18,6 +18,8 @@ Every AGC quote and line number below is from Virtual AGC, commit b2608ca (`live
 
 ## Post 1. The Fourth Astronaut
 
+**DRAFTED 2026-12-03:** `blog/06-the-fourth-astronaut.md` (commit 7d5b32b). The draft supersedes this outline where they differ. Opening emoji: Noto 3D rocket U+1F680, 512 px PNG, 210,440 bytes = 2.85x the 72 KB (named in a footnote). Mission animation is MP4 (455 KB); its landing panel now says Collins was on relay. P37 placed under the outbound coast. Open: show the emoji picture (Apache-2.0 credit)?; phone-photo and phone-memory sizes unsourced; picker spot-check vs yaAGC.
+
 **OWNER EDITS (review doc, 2026-12-03 evening; follow these over anything below):**
 - Opening: replace the GIF size comparison with an emoji: "this emoji is X times larger than all the program memory that flew". Owner's framing lines to use: "When 72KB of code is the only thing standing between three humans and the void, does programming become an act of engineering, or an act of faith? Would you go to space armed with less than one emoji's worth of data?" CHECK before writing: an emoji character is only 4 bytes; only an emoji *image* is bigger than 72 KB. Name the exact image (set, size, format) and measure it, or the line is false.
 - Beat A must say which memory is which: 72 KB is the fixed program memory (36,864 words of core rope, woven by hand, read-only); 4 KB is the working memory (2,048 words of rewritable magnetic core). Each word is 16 bits (15 data + 1 parity), i.e. 2 bytes.
@@ -167,7 +169,7 @@ The last line of the flight software's job: P67 "TO TERMINATE STEERING WHEN THE 
 - OPEN: Saturn takeover: available on Apollo 11, used? (Mission Report.)
 - OPEN: phone comparisons stated as "typical" (12 MP JPEG ~3 MB; 8 GB RAM) or a named phone (draft checklist).
 - OPEN: verb/noun picker spot-check vs yaAGC (draft checklist).
-- OPEN: Pinball 3,798 lines / 906-line noun table <!-- NUMBERS: re-run -->, re-count on Virtual AGC.
+- RESOLVED (draft 7d5b32b): on Virtual AGC, definition A, Pinball is 2,460 code lines (second-largest of 89 files) plus a 589-line noun table; the old 3,798 / 906 were raw mirror line counts.
 - OPEN: GIF cheesiness check by the owner; GIF vs MP4.
 - Length note: the post will be long because of figures; text beats in §G are short (one or two lines each) by design.
 

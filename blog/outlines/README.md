@@ -136,7 +136,7 @@ Each post's outline has the same nine parts: title, message and reader takeaway,
 - **Post 8:** the abort-allowed flag (LETABORT) is set in exactly one place, at descent ignition, and never again after landing. The engine-failure routine (COMFAIL) runs at priority 25, above navigation's 20, with its own restart checkpoint.
 - **Post 2:** TRNSPSPD is interpreter code in the command module (ANGLFIND.agc:293) and machine code in the lunar module (ATTITUDE_MANEUVER_ROUTINE.agc:676). That is a real same-routine-both-ways pair, and a first data point for the memory-saving estimate. The interpreter itself is 99.7% identical in both spacecraft.
 - **Post 4:** a price list for every conic routine: Kepler, Lambert, time-theta .292 s, time-radius .363 s, apsides .103 s (CONIC_SUBROUTINES.agc:302/411/528).
-- **Post 1:** P68 sets the on-the-surface flag (THE_LUNAR_LANDING.agc:298), and SERVICER asks "ARE WE ON THE SURFACE?" (SERVICER.agc:199). Two moved eggs become one small story.
+- **Post 1:** P68 sets the on-the-surface flag (THE_LUNAR_LANDING.agc:298), and SERVICER asks "ARE WE ON THE SURFACE?" (SERVICER.agc:208). Two moved eggs become one small story.
 - **Post 10:** the closer from apollo12/FINDING.md: 8 twin routines changed together in Apollo 12, the same edit made in both spacecraft.
 - **Post 12:** ELVIRA and ZERLINA, two counters in P64, probably named for Don Giovanni.
 

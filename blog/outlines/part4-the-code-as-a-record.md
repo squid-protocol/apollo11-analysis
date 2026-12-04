@@ -8,6 +8,8 @@ Repo read: `live/sym-blog10/` (article.md, blog/07-frequent-flyers.md, every `*/
 
 ## Post 10. Two Spacecraft, One Program
 
+**DRAFTED 2026-12-03:** new file `blog/11-two-spacecraft-one-program.md` (commit ce82412); `article.md` unchanged and still the source for post 8 and the methods page. The draft supersedes this outline where they differ: whole-program sizes; POWERED_FLIGHT 81%; 21 CM-only files; hand-reading counts moved to methods; Figure 4 redrawn by `tools/fig4_png.py` (48 files). Open: the 87-93% label-by-label figure comes from the independent recount (handoffs/agc-apollo-independent-recount-2026-12-03.md), not a repo output; viewer pair links break on rebuild (decision 7).
+
 **OWNER EDITS (review doc, 2026-12-03 evening; follow these over anything below):**
 - DECIDED: lead with 81% of links ("of the links between routines GitGalaxy finds in both programs"), then "about half" of code lines with its rule stated (51.4% / 52.3%; 45% counting same-named files only).
 - DECIDED: R-700 claim softened to "most of" with the report's full list restored (done in article.md).
@@ -147,6 +149,8 @@ Last beat: ¶24 (same edit, both programs, four months later). Then the bridge: 
 
 ## Post 11. Frequent Flyers
 
+**DRAFTED 2026-12-03:** `blog/07-frequent-flyers.md` (commit 5f89bce). The draft supersedes this outline where they differ: P32-P33 transfer 85% / 87% holds on definition A too; STARTP66 already exists in Luminary 099 (reworked for the J missions, not added); transcriber headers are 3 (INTERPRETER, P32-P33, P76), not 2. Open owner questions: keep the one Apollo 12 sentence in §D (stable-orbit file gone by Luminary 116)?; print "below Rankin once, by 3% (Luminary 069)"?
+
 ### 1. Title / subtitle
 - **Title:** Frequent Flyers (keep).
 - **Subtitle (SUGGESTED, shorter):** "Apollo's software was recycled, not rewritten: most of Apollo 11's code had flown before, and most of it flew again." (The draft's subtitle also lists "what the two spacecraft shared"; drop it, because post 10 now owns that.)
@@ -180,7 +184,7 @@ SUGGESTED alternative: open on the 91% first ("When Apollo 8 left for the Moon i
 
 **C. Before Apollo 11: 91% already written**
 - ¶7 Chart `img/07-lineage.svg`, read from the middle: Apollo 11 = 100% by definition, earlier programs to the left, later to the right.
-- ¶8 Command module: Colossus 237 (Apollo 8) 91%, Colossus 249 (Apollo 9) 92%; Comanche 045 (Apollo 10) 99.6%, but it is a reconstruction built from the Apollo 11 program, so near 100% by construction.
+- ¶8 Command module: Colossus 237 (Apollo 8) 91%, Colossus 249 (Apollo 9) 92%; Comanche 045 (Apollo 10) 99.3%, but it is a reconstruction built from the Apollo 11 program, so near 100% by construction.
 - ¶9 Lunar module: Luminary 069 (Apollo 10) 93% (Apollo 10 actually flew LUM69 revision 2, which added a new lunar gravity model and changed 2 of 36 banks; its source does not survive; Virtual AGC Luminary page; Luminary Memo #75). Sundance (Apollo 9) 78%, but an unconfirmed reconstruction (hollow dot; read as an upper bound, rankin_check).
 - ¶10 What was new for the first landing (the last 7-8%):
   - LM: `LUNAR_LANDING_GUIDANCE_EQUATIONS` 340 new lines (35% of the file); `TRIM_GIMBAL_CONTROL_SYSTEM` (131 new lines), `R31` (123), `POWERED_FLIGHT_SUBROUTINES` (114); `FLESHPOT`, 108 lines, absent from Luminary 069. Its comment: `# ROUTINE FLESHPOT COMPUTES THE BODY-STABLE MEMBER TRANSFORMATION MATRIX (COMMONLY CALLED XNB) AND STORES` (Luminary099 `POWERED_FLIGHT_SUBROUTINES.agc:315`, as the draft says). Keep the draft's EDITOR caution: say "the routine is new", not "the capability is new".
@@ -203,11 +207,11 @@ Decision: post 10 owns what the two craft shared in Apollo 11 and the 81%-vs-54%
 **F. The frequent flyers**
 - ¶20 Count trips like an airline counts miles: every time a computer carrying all of a routine's code lines went to the Moon. CM: Apollo 8, 10, 11, 12, 13, 15, 16, 17; LM: Apollo 10-17. 16 trips we can check (Apollo 14's CM program is lost).
 - ¶21 Chart `img/07-moontrips.svg`, the peaks:
-  - 16 trips: 10,640 lines (16%), every trip, both craft, Apollo 8 to 17. Among them: the interpreter's arithmetic (`ROUND`, `UNIT`), the conic solver `GETX`, orbital integration (`DIFEQ+2`), rendezvous targeting (`S33/34.1`, 200 lines), `CALCTFF`.
+  - 16 trips (RESOLVED in draft: about 450 routines and about 5,300 lines in each program, 13% of code lines; was "10,640 lines (16%)"), every trip, both craft, Apollo 8 to 17. Among them: the interpreter's arithmetic (`ROUND`, `UNIT`), the conic solver `GETX`, orbital integration (`DIFEQ+2`), rendezvous targeting (`S33/34.1`, 200 lines), `CALCTFF`.
   - 8 trips: 9,580 lines, every trip in its own spacecraft only; mostly LM.
   - 5 trips (CM): flew Apollo 8-13, reworked for Artemis.
   - 1 trip (LM): changed right after Apollo 11. "Apollo 11's lunar module program was a one-off in its details, even though it was 97% the same as the next."
-- ¶22 Landings: the LM landed six times (Apollo 11, 12, 14, 15, 16, 17); 1,848 Apollo 11 routines' code touched down all six times. Fix the wording (see OPEN below: 1,170 are LM routines, 678 are CM routines whose code also rode in the LM).
+- ¶22 Landings: the LM landed six times (Apollo 11, 12, 14, 15, 16, 17); (RESOLVED in draft: 1,170 of the 1,460 LM routines, 20,286 lines; was "1,848") touched down all six times. Fix the wording (see OPEN below: 1,170 are LM routines, 678 are CM routines whose code also rode in the LM).
 
 **G. Try it**
 - ¶23 The lineage viewer (`lineage/index.html`, iframe preset `#Luminary099/CALCTFF@Colossus237`): load a routine from any of the 15 programs, pick another program, see the closest routine lined up row by row with matching runs coloured; the flight strip shows the routine's match in every program by mission. The five suggested links (draft section 6): CALCTFF vs Apollo 8; CSINEXT3 vs Sundance CSI/B2; FLESHPOT vs Apollo 10; CONCAUL vs Artemis; STARTP66 (Luminary 210) vs Apollo 11.
@@ -229,7 +233,7 @@ Decision: post 10 owns what the two craft shared in Apollo 11 and the 81%-vs-54%
 Last beat (SUGGESTED, new): back to CALCTFF: "It never knew which body it orbited, so it never had to change." Then the bridge to post 12: the code that travelled carried more than math: names, jokes and the people who wrote them flew too, sixteen times in some cases. "Next: the people in the code."
 
 ### 7. Owns / links out
-- **Owns:** recycling across missions: 91% (Apollo 8), 93% (Apollo 10 LM), 91% (Apollo 15-17 LM), 83%/69% (CM J missions/Skylab); what was new for Apollo 11; what changed after it; the CM-LM sharing *trend* over missions; the LM-to-CM P32-P33 crossing; Moon trips (CALCTFF, 16 trips, 893 routines/10,640 lines, 1,848 landings); the Rankin check (headline); Rankin's 143,000 words.
+- **Owns:** recycling across missions: 91% (Apollo 8), 93% (Apollo 10 LM), 91% (Apollo 15-17 LM), 81%/68% (CM J missions/Skylab); what was new for Apollo 11; what changed after it; the CM-LM sharing *trend* over missions; the LM-to-CM P32-P33 crossing; Moon trips (CALCTFF, 16 trips, 893 routines/10,640 lines, 1,848 landings); the Rankin check (headline); Rankin's 143,000 words.
 - **Links out:** post 10 (what the two craft shared in Apollo 11 and the 81%-vs-54% paragraph); post 4 (fixed-point scales, if CALCTFF's scale levels are mentioned); post 5 (Kepler/Lambert timing); post 2 (interpreter, for `ROUND`, `UNIT`); post 6 (P66, for STARTP66 if the viewer link is explained); post 12 (people); methods page (layer verdicts, reconstructions table, all checks, glossary).
 
 ### 8. Moves out (from blog/07)
@@ -245,8 +249,8 @@ Last beat (SUGGESTED, new): back to CALCTFF: "It never knew which body it orbite
 ### 9. Ideas and gaps
 
 - CHECKED 2026-12-03 (recount): Luminary 099's CALCTFF block (165 code lines, label to the line before `T(X)`) is identical in 14 of the 15 programs. The exception is Sundance 306 (Apollo 9 LM, Earth orbit only), which has a slightly different version (167 lines). So "every lunar mission we can check" holds; do not widen it to "every mission". Carry-overs 92/93/91% also agree (recount 91.3 / 93.2 / 90.4% in order on definition A).
-- **OPEN, wording fix: "893 routines" and "10,640 lines (16%)" double-count shared code.** `lineage/flights.csv` has one row per routine *per program*: the 893 sixteen-trip routines are 447 Luminary 099 + 446 Comanche 055 rows, mostly twins of each other, and 10,640 lines is 16% of both programs' lines added together (33,418 + 33,967). Say "893 routines across the two programs (about 450 pieces of code, each in both spacecraft)", or count distinct code.
-- **OPEN, wording fix: "1,848 of Apollo 11's routines touched down all six times"** is 1,170 LM routines + 678 CM routines whose code was also in the LM program on all six landings (flights.csv). The LM program has only 1,460 routines, so the sentence as drafted reads as if impossible. Say so, or count LM routines only (1,170 of 1,460).
+- **RESOLVED in draft 5f89bce. Was OPEN, wording fix: "893 routines" and "10,640 lines (16%)" double-count shared code.** `lineage/flights.csv` has one row per routine *per program*: the 893 sixteen-trip routines are 447 Luminary 099 + 446 Comanche 055 rows, mostly twins of each other, and 10,640 lines is 16% of both programs' lines added together (33,418 + 33,967). Say "893 routines across the two programs (about 450 pieces of code, each in both spacecraft)", or count distinct code.
+- **RESOLVED in draft 5f89bce. Was OPEN, wording fix: "1,848 of Apollo 11's routines touched down all six times"** is 1,170 LM routines + 678 CM routines whose code was also in the LM program on all six landings (flights.csv). The LM program has only 1,460 routines, so the sentence as drafted reads as if impossible. Say so, or count LM routines only (1,170 of 1,460).
 - **OPEN:** count mismatch for the transcription check. shared_code/FINDING.md says only 2 of Comanche 055's 85 files were started from Luminary 131 files. Virtual AGC b2608ca has 3 such headers: two say "Adapted from the Luminary131/ file" (`INTERPRETER.agc:11`, `P32-P33,_P72-P73.agc:11`) and one says "Adapting from the Luminary131/ file" (`P76.agc:11`). The FINDING's 2 probably matched the word "Adapted" only; recount on the content, not the wording.
 - **OPEN:** Rankin quote page numbers and the 143,000 figure (draft cites Table 1 and Figure 6, pp. 33-35).
 - **OPEN:** "first" claims: the literature check beyond the web (Scholar, Mindell, Eyles) is still undone; no "first" until it is.
