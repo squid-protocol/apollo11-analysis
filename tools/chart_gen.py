@@ -1,10 +1,13 @@
-import json, sys
+"""Figure 4 chart component (file overlap) from tools/sym_files.py rows. usage: python3 -I tools/chart_gen.py ROWS_JSON OUT_JSON"""
+import json, re, sys
 rows=[r for r in json.load(open(sys.argv[1])) if r[1]+r[2]>0]
 rows.sort(key=lambda r:(-r[5], r[0]))
 def nice(n):
-    t=n.replace('_',' ').title()
-    for a,b in (('Agc','AGC'),('Imu','IMU'),('P20 P25','P20-P25'),('P30 P37','P30-P37'),('P40 P47','P40-P47'),('P51 P53','P51-P53'),('P34 35 P74 75','P34-35/P74-75'),('R60 62','R60-62')): t=t.replace(a,b)
-    return t
+    """Display name from a Virtual AGC file stem: '_' -> space, ',' -> ', ', words capitalised; words with digits
+    (P30, T4RUPT) and AGC/IMU/CM/LM stay upper case. P30,P37 -> 'P30, P37'; P34-P35,_P74-P75 -> 'P34-P35, P74-P75'."""
+    t = re.sub(r'\s+', ' ', re.sub(r',_?', ', ', n).replace('_', ' ')).strip()
+    up = {'AGC', 'IMU', 'CM', 'LM', 'CSM', 'LEM', 'RCS', 'TVC', 'DAP', 'TFF'}
+    return re.sub(r"[A-Za-z0-9*']+", lambda m: m[0] if (any(c.isdigit() for c in m[0]) or m[0].upper() in up) else m[0].capitalize(), t)
 data=','.join("{file:'%s', pct:%d, c:%d, l:%d}"%(nice(r[0]),round(r[5]*100),r[1],r[2]) for r in rows)
 code=("export default () => <claude.Visualize data-claude-component='file-overlap' sources={{rows:{kind:'data', data:["+data+"]}}}>{({rows, datum}) => { const x0 = 300, w = 340, y0 = 92, h = 17; const same = rows.filter(r => r.pct >= 90).length; const H = y0 + rows.length * h + 40; "
 "return <svg viewBox={`0 0 760 ${H}`} role='img' aria-label='Shared system files match routine for routine; mission files do not' fontSize='11'>"

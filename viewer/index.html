@@ -341,7 +341,7 @@ function show(i, fromhash) {
     const sc = s === 'unobs' || v === '' ? 'no score' : 'score ' + (+v).toFixed(2) + ' · ' + bar;
     return '<div class="lay ' + s + '"><span class="nm"' + tipA(LDEF[k]) + '>' + LN[k] + '</span><span class="st"' + tipA(SDEF[s]) + '>' + ST[s] + '</span><span class="sc">' + sc + '</span></div>'; }).join('');
   const sf = Object.entries(p.sfs);
-  let sfs = sf.length ? 'picked this pair: ' + sf.map(([d, m]) => esc(d.replace('->', ' → ')) + ' at tier ' + esc(m.tier) + (m.sufficient ? ' with sufficient evidence' : ' with weak evidence')).join('; ') + '.'
+  let sfs = sf.length ? 'picked this pair: ' + sf.map(([d, m]) => esc(d.replace('->', ' → ')) + ' at tier ' + esc(m.tier) + (m.sufficient === undefined ? '' : m.sufficient ? ' with sufficient evidence' : ' with weak evidence')).join('; ') + '.'
     : 'did not pair these two routines in either direction.';
   if (p.kind.startsWith('structural guess')) sfs += ' But none of the seven tests above agrees.';
   $('dsky').innerHTML = '<p class="pairname">' + esc(a.name) + (a.name === b.name ? '' : ' ↔ ' + esc(b.name)) + '</p>'

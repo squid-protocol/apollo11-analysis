@@ -1,5 +1,8 @@
 """Data for the twin viewer: every routine pair from twins/twin_layers.csv with GitGalaxy facts, sfs facts, layer
-profile and both routines' source (header comments + body). usage: python3 viewer_data.py SYM_DIR OUT_JSON"""
+profile and both routines' source (header comments + body). usage: python3 -I tools/viewer_data.py SYM_DIR OUT_JSON
+sfs pairs: sfs_<A>_to_<B>.json from tools/sfs_pairs.py (SFS_ALIGN=1). Its output has no 'sufficient' flag (only the old
+local sfs edit behind tools/sfs_match.py wrote one); the viewer gets the flag only when the file has it.
+Every twin_layers.csv row must resolve to a routine in the scans, or the run stops."""
 import csv, json, re, sqlite3, sys
 from collections import defaultdict
 from pathlib import Path
@@ -41,7 +44,7 @@ sfs = {}
 for a, b in (P, P[::-1]):
     for m in json.load(open(SYM / f'sfs_{a}_to_{b}.json'))['pairs']:
         k = (m['a'], m['b']) if a == P[0] else (m['b'], m['a'])
-        sfs.setdefault(k, {})[f'{a[:8]}->{b[:8]}'] = dict(tier=m['tier'], sufficient=m['sufficient'])
+        sfs.setdefault(k, {})[f'{a[:8]}->{b[:8]}'] = dict(tier=m['tier'], **({'sufficient': m['sufficient']} if 'sufficient' in m else {}))
 routines = {p: {} for p in P}
 def rid(p, stem, name):
     i = data[p][1].get((stem, name))
@@ -54,7 +57,7 @@ pairs = []
 LAY = ['T', 'B', 'C', 'L', 'D', 'W', 'P']
 for r in csv.DictReader(open(SYM / 'twins' / 'twin_layers.csv')):
     i, j = rid(P[0], r['file_a'], r['a']), rid(P[1], r['file_b'], r['b'])
-    if i is None or j is None: continue
+    if i is None or j is None: raise SystemExit(f"twin_layers.csv row {r['a']} ({r['file_a']}) / {r['b']} ({r['file_b']}) is not in the scans")
     pairs.append(dict(c=i, l=j, source=r['source'], kind=r['kind'],
                       layers={L: [r[L], r[L + '_state']] for L in LAY}, sfs=sfs.get((r['a'], r['b']), {})))
 fp = json.load(open(SYM / 'file_pairs.json'))
