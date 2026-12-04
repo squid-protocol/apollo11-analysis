@@ -179,7 +179,7 @@ def _(d, u):
         draw_saturn(d, x, y, heading(p_outbound, uu))
 
 
-@phase('3. Three days coasting out', met(3, 17), 'P23 star sightings  ·  P52 platform realign  ·  P40 course corrections', 'off (powered up briefly on day 3 for checks)', n=40, clock=('coasting', 'days 1-3 (timeline position approximate)'))
+@phase('3. Three days coasting out', met(3, 17), 'P23 star sightings  ·  P52 platform realign  ·  one P40 course correction', 'off (powered up briefly on day 3 for checks)', n=40, clock=('coasting', 'days 1-3 (timeline position approximate)'))
 def _(d, u):
     uu = 0.12 + u * 0.88
     x, y = p_outbound(uu)
@@ -223,7 +223,7 @@ def _(d, u):
     d.rectangle([LAND[0] + 30, LAND[1] - 34, LAND[0] + 46, LAND[1] - 25], fill=(200, 60, 60))
 
 
-@phase('8. Liftoff from the Moon', met(124, 22), 'P20  tracking, with mirror programs P72-P75 ready to rescue', 'P12  powered ascent: one engine, no backup engine', n=30, scene='moon')
+@phase('8. Liftoff from the Moon', met(124, 22), 'P20  tracking  ·  P72-P75 check Eagle\'s burns', 'P12  powered ascent: one engine, no backup engine', n=30, scene='moon')
 def _(d, u):
     d.rectangle([LAND[0] - 12, LAND[1] - 12, LAND[0] + 12, LAND[1]], fill=GOLD)   # descent stage stays
     p = bez((LAND[0], LAND[1] - 24), (LAND[0], LAND[1] - 0.8 * MOON[2]), (MOON[0] - 1.5 * MOON[2], MOON[1] - 0.4 * MOON[2]), orbit(MOON, M_ORB - 10, math.pi * 1.0), u)
@@ -246,7 +246,7 @@ def docked_lm_pos(x, y, h):
     return x + 19 * SC * math.cos(h), y + 19 * SC * math.sin(h)
 
 
-@phase('9. Rendezvous and docking', met(128, 3), 'P20  tracking  ·  P72-P75 standing by', 'P20 radar  ·  P32 CSI  ·  P33 CDH  ·  P34 TPI  ·  P35', n=40, scene='moon')
+@phase('9. Rendezvous and docking', met(128, 3), 'P20  tracking  ·  P72-P75 check Eagle\'s burns', 'P20 radar  ·  P32 CSI  ·  P33 CDH  ·  P34 TPI  ·  P35', n=40, scene='moon')
 def _(d, u):
     c = A8 + 1.7 * u
     x, y = orbit(MOON, M_ORB, c)
@@ -302,7 +302,7 @@ def _(d, u):
         draw_lm(d, xm, ym, A10 + 0.6 + w * 0.6 * math.pi + math.pi / 2, ascent_only=True)
 
 
-@phase('11. Coasting home', met(150, 0), 'P23 star sightings  ·  P52 realign  ·  one small P40 correction', '—', n=36, clock=('coasting', 'days 6-8 (timeline position approximate)'))
+@phase('11. Coasting home', met(150, 0), 'P23 star sightings  ·  P52 realign  ·  one small P41 thruster correction', '—', n=36, clock=('coasting', 'days 6-8 (timeline position approximate)'))
 def _(d, u):
     uu = 0.25 + u * 0.73
     x, y = p_return(uu)

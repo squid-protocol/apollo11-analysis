@@ -1,6 +1,6 @@
 # Post 1, "The Fourth Astronaut": three reviewer personas (2026-12-03)
 
-Draft reviewed: `blog/06-the-fourth-astronaut.md` at integrate-2026-12-03 08eb368. The three reviews were run independently (none saw the others or the outline). Nothing below has been applied yet.
+Draft reviewed: `blog/06-the-fourth-astronaut.md` at integrate-2026-12-03 08eb368. The three reviews were run independently (none saw the others or the outline). APPLIED 2026-12-03 (see the post's Before publishing list); owner calls took the middle path.
 
 ## Verdicts
 
