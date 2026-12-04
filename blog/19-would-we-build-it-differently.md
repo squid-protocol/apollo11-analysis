@@ -1,5 +1,5 @@
 ---
-title: "Would We Build It Differently Today?"
+title: "Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?"
 subtitle: "Read through a modern lens, the core of Apollo 11's software still stands. Hardware retired the parts built to save memory, and modern teams added walls, spares and checks around the rest."
 ---
 
@@ -98,10 +98,11 @@ Apollo 11's lunar module could not take new code in flight; its program was wove
 
 ## Before publishing
 
-- [ ] Owner: title (publisher suggests a statement, e.g. "Faster Chips, Same Problems"), subtitle and placement (drafted as post 15).
+- [x] Owner 2026-12-04: title "Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?".
+- [ ] Owner: placement (drafted as post 15).
 - [x] 2026-12-04: fact-check applied (Pathfinder per Jones and Reeves 1997; Power of 10 rules 2-3; Liu and Layland; Candea and Fox; IEEE 754 format; Perseverance RAD750 memory ratios; restart-kept-autopilot claim removed; core sets lent from a fixed pool).
 - [ ] Verify claims added in the rewrite, after the fact-check: F Prime and cFS fixed-rate groups, ARINC 653 partitioning, Shuttle four-plus-one computers, the lunar module's Abort Guidance System role, SPIN, Ariane 5 (1996) and Mars Climate Orbiter (1999) causes, robotic safe-mode behavior, interpreters flown for command scripts. Add sources.
-- [ ] "One reviewer's reading ... five or six ... several more": keep as a labeled guess, or replace with a two-reader sort of all 25 faults (owner's call).
+- [ ] Replace the "one reviewer's reading" guess with the registered two-reader fault sort (research/fault-sort/), owner's call 2026-12-04.
 - [x] 2026-12-04: eight-reviewer pass applied (structure, concessions, Kepler lock, hardware watchdog, P64 restart limit, language claim scoped, "millions" removed, "five times" confirmed against Program Alarm).
 
 ## Sources

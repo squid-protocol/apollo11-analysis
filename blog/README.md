@@ -27,7 +27,7 @@ Status as of 2026-12-04: all 12 posts drafted, reviewed (four reviewer personas 
 | 12 | [The People in the Code](10-the-people-in-the-code.md) | `10-the-people-in-the-code.md` | The programmers left themselves in the code: jokes, grand quotes, half-typed thoughts. | [easter-egg viewer](../eggs/index.html) |
 | 13 | [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) | `17-the-bugs-that-flew.md` | MIT's own bug reports, matched to the lines Apollo 11 flew; one caused the landing alarms and one showed up in flight. Draft; placement is the owner's call. | [bug viewer](../bugs/index.html) |
 | 14 | [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md) | `18-would-modern-tooling-have-helped.md` | Three simple modern checks on the code that flew: 4 of 25 known faults caught, 1,411 flags (about 166 decisions) to settle. Draft. | none |
-| 15 | [Would We Build It Differently Today?](19-would-we-build-it-differently.md) | `19-would-we-build-it-differently.md` | Apollo 11's architecture through a modern lens: scheduling, slots, checkpoints and load shedding held up; hardware retired the rest. Draft, not yet reviewed. | none |
+| 15 | [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md) | `19-would-we-build-it-differently.md` | Apollo 11's architecture through a modern lens: scheduling, slots, checkpoints and load shedding held up; hardware retired the rest. Draft, not yet reviewed. | none |
 
 File numbers are the order the drafts were started in, not the reading order; the reading order is above (and in `tools/proof.sh`).
 
