@@ -42,6 +42,7 @@ main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;p
 .status{display:inline-block;font:600 12px "IBM Plex Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:3px}
 .status.flew{background:var(--amber);color:#2a1a00}
 .status.waived{background:#4a514d;color:#fff}
+.status.seen{background:var(--warn);color:#2a0d00}
 h2{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.01em;margin:6px 0 6px;color:#fff;text-wrap:balance}
 .summary{margin:0;color:#e4ebe4;max-width:75ch}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -84,7 +85,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 <body>
 <header>
   <h1>The bugs that flew to the Moon</h1>
-  <p class="lede">Apollo 11's computer was not perfect, and its programmers knew it. Each bug here was written down by MIT in 1969 or 1970; for each one you can read the lines that flew, see the fix that came after, and read who reported it and when. None of them struck on the day.</p>
+  <p class="lede">Apollo 11's computer was not perfect, and its programmers knew it. Each bug here was written down by MIT in 1969 or 1970; for each one you can read the lines that flew, see the fix that came after, and read who reported it and when. One of them showed up during the flight; none touched the landing.</p>
   <div class="cats" id="cats" role="group" aria-label="Show"></div>
 </header>
 <main>
@@ -99,7 +100,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
       <div class="wide"><h3>What could go wrong</h3><p id="what"></p></div>
       <div><h3>When</h3><p id="when"></p></div>
       <div><h3>How likely</h3><p id="odds"></p></div>
-      <div class="wide"><h3>On 20 July 1969</h3><p id="day"></p></div>
+      <div class="wide"><h3>On Apollo 11</h3><p id="day"></p></div>
     </div>
     <figure class="doc"><q id="quote"></q><figcaption id="cite"></figcaption></figure>
     <div>
@@ -122,8 +123,8 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 <script>
 {
 const B = window.BUGS, $ = id => document.getElementById(id);
-const FILTERS = [['all', 'All'], ['flew', 'Flew to the Moon'], ['waived', 'Known, left in']];
-const STATUS = {flew: 'Flew on Apollo 11', waived: 'Known, left in for Apollo 11'};
+const FILTERS = [['all', 'All'], ['seen', 'Happened on Apollo 11'], ['flew', 'Flew, never triggered'], ['waived', 'Known, left in']];
+const STATUS = {seen: 'Happened on Apollo 11', flew: 'Flew on Apollo 11, never triggered', waived: 'Known, left in for Apollo 11'};
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const two = n => String(n).padStart(2, '0');
 const GH = 'https://github.com/virtualagc/virtualagc/blob/b2608ca/';

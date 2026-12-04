@@ -6,7 +6,8 @@ the 1969-70 MIT document that recorded it. For every code excerpt the spec names
 text each highlighted range must contain; the build fails if the source does not match, so a quoted line cannot drift.
 
 spec.json entries:
-  n, status ("flew" = faulty code confirmed in the flown program; "waived" = known, deliberately left in for Apollo 11),
+  n, status ("seen" = happened during Apollo 11 per an MIT report; "flew" = faulty code confirmed in the flown program;
+  "waived" = known, deliberately left in for Apollo 11),
   title, summary (one line), what (what could go wrong), when (mission phase), odds (how likely, per the documents),
   day (what happened on Apollo 11), doc {id, author, date, title, quote, url},
   flown: [{program, file, hl: [[a, b, "must contain", "label"], ...]}, ...], fix: [...] or [], fixnote.
@@ -39,7 +40,7 @@ def main():
     spec = json.loads((root / 'bugs' / 'spec.json').read_text(encoding='utf-8'))
     out = []
     for b in spec:
-        assert b['status'] in ('flew', 'waived'), b['n']
+        assert b['status'] in ('seen', 'flew', 'waived'), b['n']
         e = {k: v for k, v in b.items() if k not in ('flown', 'fix')}
         e['flown'] = [excerpt(src, p) for p in b['flown']]
         e['fix'] = [excerpt(src, p) for p in b.get('fix') or []]
@@ -48,7 +49,7 @@ def main():
     (root / 'bugs' / 'bugs.json').write_text(data, encoding='utf-8')
     tpl = (root / 'bugs' / 'template.html').read_text(encoding='utf-8')
     (root / 'bugs' / 'index.html').write_text(tpl.replace('__DATA__', data.replace('</', '<\\/')), encoding='utf-8')
-    print(len(out), 'bugs:', {s: sum(x['status'] == s for x in out) for s in ('flew', 'waived')})
+    print(len(out), 'bugs:', {s: sum(x['status'] == s for x in out) for s in ('seen', 'flew', 'waived')})
 
 
 if __name__ == '__main__':

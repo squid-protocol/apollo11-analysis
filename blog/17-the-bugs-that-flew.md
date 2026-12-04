@@ -115,18 +115,19 @@ Each fault was fenced in. A program note, an avoidance procedure or a crew worka
 The [bug viewer](../bugs/index.html) lays out each bug as above. It shows the flown lines lit in amber, Apollo 12's fix in green, and the 1969 report that recorded it, with what could go wrong, when, how likely the documents thought it was, and what happened on the day.
 
 - [The throttle that would not come up](../bugs/index.html#bug-1) (LNY-64)
-- [The one that showed up](../bugs/index.html#bug-2) (LNY-89)
-- [One line, two bugs](../bugs/index.html#bug-3) (LNY-63)
+- [Navigation run backwards in time](../bugs/index.html#bug-2) (LNY-89), the one that showed up
+- [A throttle-up that could come too soon](../bugs/index.html#bug-3) (LNY-63)
+- [The side-to-side rock MIT chose to leave](../bugs/index.html#bug-5) (LNY-79)
 - Filter by "Known, left in" for the faults MIT chose to fly with.
 
-<!-- EDITOR: still of the viewer (bug 1, code view) wanted under this section; not yet made. -->
+[![The bug viewer, open at bug 1: the flown Apollo 11 lines lit in amber, with Eyles's memo above them](img/17-bug-viewer.png)](../bugs/index.html#bug-1)
 
 ## Before publishing
 
 - [ ] Owner: placement in the series (drafted as post 13, closing "The code as a record").
 - [ ] Owner: title and subtitle (chosen to avoid clickbait framing; see the session note of 2026-12-04).
-- [ ] Viewer entries 2-13 checked against their reports (being drafted; LNY-63 and LNY-89 read from page images).
-- [ ] Still of the viewer for the Try it section.
+- [x] 2026-12-04: viewer entries 2-13 written from the anomaly reports' page images (Memo #97, #91, #94, #103, #107 quotes from text copies); each day field claims only what a document says.
+- [x] 2026-12-04: still of the viewer made (img/17-bug-viewer.png).
 - [ ] Confirm the 37-repair and 23-in-flown-code counts against the catalogue after its YES rows are spot-checked.
 
 ## Sources

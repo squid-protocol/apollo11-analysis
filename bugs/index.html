@@ -42,6 +42,7 @@ main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;p
 .status{display:inline-block;font:600 12px "IBM Plex Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:3px}
 .status.flew{background:var(--amber);color:#2a1a00}
 .status.waived{background:#4a514d;color:#fff}
+.status.seen{background:var(--warn);color:#2a0d00}
 h2{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.01em;margin:6px 0 6px;color:#fff;text-wrap:balance}
 .summary{margin:0;color:#e4ebe4;max-width:75ch}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -84,7 +85,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 <body>
 <header>
   <h1>The bugs that flew to the Moon</h1>
-  <p class="lede">Apollo 11's computer was not perfect, and its programmers knew it. Each bug here was written down by MIT in 1969 or 1970; for each one you can read the lines that flew, see the fix that came after, and read who reported it and when. None of them struck on the day.</p>
+  <p class="lede">Apollo 11's computer was not perfect, and its programmers knew it. Each bug here was written down by MIT in 1969 or 1970; for each one you can read the lines that flew, see the fix that came after, and read who reported it and when. One of them showed up during the flight; none touched the landing.</p>
   <div class="cats" id="cats" role="group" aria-label="Show"></div>
 </header>
 <main>
@@ -99,7 +100,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
       <div class="wide"><h3>What could go wrong</h3><p id="what"></p></div>
       <div><h3>When</h3><p id="when"></p></div>
       <div><h3>How likely</h3><p id="odds"></p></div>
-      <div class="wide"><h3>On 20 July 1969</h3><p id="day"></p></div>
+      <div class="wide"><h3>On Apollo 11</h3><p id="day"></p></div>
     </div>
     <figure class="doc"><q id="quote"></q><figcaption id="cite"></figcaption></figure>
     <div>
@@ -278,13 +279,2023 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 ]
 }
 ]
+},
+{
+"n": 2,
+"status": "seen",
+"title": "Navigation run backwards in time",
+"summary": "During Apollo 11 the lunar module's computer integrated an old position-and-velocity record backwards in time while the ground uplinked a new one, and MIT's team in Mission Control recognized it.",
+"what": "The computer keeps a state vector: its record of the spacecraft's position and velocity at a stated time. In P00, the idle program, an integration job brings that record up to the present. It was meant never to step backwards in time, but the guard (P00HCHK) refused a backward step only when MODREG, the register holding the current program number, read 0. During P27, the program that takes in data uplinked from the ground, MODREG reads 27, so the guard let backward integration through. In the report's words, P00's ten-minute loop 'checks only for MODREG = O to prevent backwards integration.'",
+"when": "While the ground uplinked a new state vector with P27. The report's case was the power-up sequence, with the old vector's time preset to the largest positive value.",
+"odds": "It happened once, on the flight itself. The report gives no likelihood. Its advice for later flights: 'Do not select POO or V96 prior to uplink in power up sequence.' (V96 is the keyboard verb that stops the integration.)",
+"day": "Seen. The report (B. McCoy, 23 July 1969) describes its run as the 'Flight of Apollo 11' and says the problem was recognized by 'MIT/AGC support at Mission Control Center in Houston during Apollo 11.' The cost it records was time: V96E to stop the integration, then select P00 and uplink again. The report does not say when in the mission it happened.",
+"doc": {
+"id": "Software anomaly report LNY-89",
+"author": "B. McCoy (MIT/IL)",
+"date": "23 July 1969",
+"title": "MIT/IL Software Anomaly Report LNY-89",
+"quote": "Flight of Apollo 11 -- state vector time pad-loaded as pos-max. A P27 was used to uplink a new vector and integration started to bring the old vector to present time.",
+"url": "https://www.ibiblio.org/apollo/Documents/LNY-89.pdf"
+},
+"fixnote": "Repaired in LUMINARY revision 109 ('Anomaly LNY89 was repaired', Memo #103, 6 August 1969), after the flight; Memo #103 names the new flag POOHFLAG. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"flown": [
+{
+"program": "Luminary099",
+"file": "INTEGRATION_INITIALIZATION.agc",
+"first": 749,
+"code": [
+"MAXDT\t\tDLOAD\tPDDL\t\t# EXCHANGE DT/2MAX WITH COMPUTED MAX.",
+"\t\t\tDT/2MAX",
+"\t\tGOTO",
+"\t\t\tDT/2COMP",
+"GETMAXDT\tRTB",
+"\t\t\tSIGNMPAC",
+"\t\tSTCALL\tDT/2",
+"\t\t\tUSEMAXDT",
+"P00HCHK\t\tDLOAD\tABS",
+"\t\t\tDT/2",
+"\t\tDSU\tBMN",
+"\t\t\tDT/2MIN",
+"\t\t\tA-PCHK",
+"\t\tSLOAD\tBHIZ",
+"\t\t\tMODREG",
+"\t\t\t+3",
+"\t\tGOTO",
+"\t\t\tTIMESTEP",
+"\t\tBON\t\t\t# WAS THIS CALL VIA CSM(LEM)PREC",
+"\t\t\tPRECIFLG",
+"\t\t\tTIMESTEP\t# YES",
+"\t\tDLOAD\tDSU",
+"\t\t\tDT/2",
+"\t\t\t12D",
+"\t\tBMN\tBOFCLR",
+"\t\t\tA-PCHK"
+],
+"hl": [
+[
+757,
+761,
+"P00HCHK: is the step small enough to stop?"
+],
+[
+762,
+766,
+"the bug: unless the program number is 0, step on, even backwards"
+]
+]
+}
+],
+"fix": [
+{
+"program": "Luminary116",
+"file": "INTEGRATION_INITIALIZATION.agc",
+"first": 284,
+"code": [
+"                                LOADTIME",
+"                STORE           TDEC1",
+"## Page 1201",
+"                CALL",
+"                                INTSTALL",
+"                SET             CALL",
+"                                NODOFLAG",
+"                                SETIFLGS",
+"                SET     GOTO",
+"                                POOHFLAG",
+"                                STATEUP",
+"600SECS         2DEC            60000",
+"",
+"ENDINT          CLEAR           EXIT",
+"                                STATEFLG",
+"                TC              PHASCHNG",
+"                OCT             20032",
+"                EXTEND",
+"                DCA             600SECS"
+],
+"hl": [
+[
+292,
+294,
+"Apollo 12: P00's integration job sets a new flag, POOHFLAG"
+]
+]
+},
+{
+"program": "Luminary116",
+"file": "INTEGRATION_INITIALIZATION.agc",
+"first": 741,
+"code": [
+"                                SIGNMPAC",
+"                STCALL          DT/2",
+"                                USEMAXDT",
+"P00HCHK         DLOAD           ABS",
+"                                DT/2",
+"                DSU             BMN",
+"                                DT/2MIN",
+"                                A-PCHK",
+"                BOFF            BON                            # NO BACKWARDS INTEGRATION",
+"                                POOHFLAG                       # WHEN IN POO",
+"                                TIMESTEP",
+"                                PRECIFLG",
+"                                TIMESTEP",
+"                DLOAD           DSU",
+"                                DT/2",
+"                                12D",
+"                BMN             BOFCLR",
+"                                A-PCHK",
+"                                NEWIFLG",
+"                                TIMESTEP",
+"                DLOAD           DSU"
+],
+"hl": [
+[
+749,
+753,
+"and the guard tests that flag instead of the program number"
+]
+]
+}
+]
+},
+{
+"n": 3,
+"status": "flew",
+"title": "A throttle-up that could come too soon",
+"summary": "After a descent-engine failure in P40, a relight could throttle the engine up within seconds instead of at the planned time, because the cleanup code cancelled the wrong task.",
+"what": "P40 is the program for a burn of the descent engine (DPS) other than the landing. At ignition it books a task, P40ZOOM, to throttle up to full 26 seconds later (ZOOMTIME). If the engine fails, the crew sees a flashing V97N40, the engine-fail display; their ENTER runs code meant to cancel the waiting throttle-up with KILLTASK. But KILLTASK is told to kill ZOOM, and in this program ZOOM is only another name for P40ZOOMA, a different place. The P40ZOOM task survives. On a relight (ENTER to V97N40, then PROCEED to the flashing V99N40, the request to enable the engine), the old task can fire and throttle up early. The same line, ZOOM = P40ZOOMA, causes the throttle bug in entry 1.",
+"when": "A descent-engine burn in P40, only if the engine failed to light or failed before throttle-up, and the crew then relit it.",
+"odds": "The report gives no likelihood. The danger it names: 'Possible loss of attitude control, if trim gimbal is located too far from center-of-gravity.' Its workaround: wait at least 12 seconds between the first flashing V97N40 and keying PROCEED to V99N40. TRW found it reading the program listing (memo A-201, 23 April 1969).",
+"day": "No document used here reports a descent-engine failure on Apollo 11, the condition this fault needed.",
+"doc": {
+"id": "Software anomaly report LNY-63",
+"author": "C. Schulenberg (MIT/IL)",
+"date": "28 April 1969",
+"title": "MIT/IL Software Anomaly Report LNY-63",
+"quote": "If the DPS engine fails to ignite in P40 or if the DPS fails in P40 prior to the time throttle-up was to occur (normally 26 seconds after ignition), then an attempt to relight the DPS by keying in ENTER to the flashing V97N40 followed by a PROCEED to the flashing V99N40 may cause the DPS to throttle-up within a few seconds of ignition instead of at the nominal time.",
+"url": "https://www.ibiblio.org/apollo/Documents/LNY-63.pdf"
+},
+"fixnote": "Repaired in LUMINARY revision 100 ('Anomalies LNY-63 and LNY-64 were repaired', Memo #91, 7 July 1969), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"flown": [
+{
+"program": "Luminary099",
+"file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+"first": 477,
+"code": [
+"\t\tCA\tTWO",
+"\t\tTS\tFLPASS0",
+"",
+"\t\tTCF\tP42IGN",
+"P40IGN\t\tCS\tFLAGWRD5\t# (13)",
+"\t\tMASK\tNOTHRBIT",
+"\t\tEXTEND",
+"\t\tBZF\tP42IGN",
+"\t\tCA\tZOOMTIME",
+"\t\tTC\tWAITLIST",
+"\t\tEBANK=\tDVCNTR",
+"\t\t2CADR\tP40ZOOM",
+"",
+"P63IGN1\t\tTC\t2PHSCHNG",
+"\t\tOCT\t40033\t\t# 3.3SPOT FOR ZOOM RESTART.",
+"\t\tOCT\t05014\t\t# TYPE C RESTARTS HERE IMMEDIATELY",
+"\t\tOCT\t77777",
+"",
+"## Page 740",
+"\t\tTCF\tP42IGN"
+],
+"hl": [
+[
+485,
+488,
+"P40 books the task P40ZOOM for ZOOMTIME after ignition"
+]
+]
+},
+{
+"program": "Luminary099",
+"file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+"first": 573,
+"code": [
+"P63ZOOM\t\tEXTEND",
+"\t\tDCA\tLUNLANAD",
+"\t\tDXCH\tAVEGEXIT",
+"",
+"\t\tTC\tIBNKCALL",
+"\t\tCADR\tFLATOUT",
+"\t\tTCF\tP40ZOOMA",
+"",
+"P40ZOOM\t\tCAF\tBIT13",
+"\t\tTS\tTHRUST",
+"\t\tCAF\tBIT4",
+"",
+"\t\tEXTEND",
+"\t\tWOR\tCHAN14",
+"",
+"P40ZOOMA\tTC\tPHASCHNG",
+"\t\tOCT\t3",
+"\t\tTCF\tTASKOVER",
+"",
+"\t\tEBANK=\tDVCNTR",
+"LUNLANAD\t2CADR\tLUNLAND",
+"",
+"## Page 742",
+"ZOOM\t\t=\tP40ZOOMA",
+"\t\tBANK\t36",
+"\t\tSETLOC\tP40S",
+"\t\tBANK",
+"\t\tCOUNT*\t$$/P40",
+"",
+"#\t****************************************",
+"",
+"COMFAIL\t\tTC\tUPFLAG\t\t# (15)"
+],
+"hl": [
+[
+581,
+586,
+"P40ZOOM, the task that waits: command full thrust"
+],
+[
+596,
+596,
+"the bug: ZOOM means P40ZOOMA, not P40ZOOM"
+]
+]
+},
+{
+"program": "Luminary099",
+"file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+"first": 630,
+"code": [
+"\t\tADRES\tIDLEFLAG",
+"\t\tTC\tDOWNFLAG\t# PERMIT GUIDANCE LOOP DISPLAYS",
+"\t\tADRES\tFLUNDISP",
+"\t\tTCF\tENDOFJOB",
+"",
+"COMFAIL2\tTC\tPHASCHNG\t# KILL ZOOM RESTART PROTECTION",
+"\t\tOCT\t00003",
+"",
+"\t\tINHINT",
+"\t\tTC\tKILLTASK\t# KILL ZOOM, IN CASE IT'S STILL TO COME",
+"\t\tCADR\tZOOM",
+"\t\tTC\tIBNKCALL\t# COMMAND ENGINE OFF",
+"\t\tCADR\tENGINOF4",
+"\t\tTC\tUPFLAG\t\t# SET THE DRIFT BIT FOR THE DAP.",
+"\t\tADRES\tDRIFTDFL",
+"## Page 743",
+"\t\tTC\tINVFLAG\t\t# USE OTHER RCS SYSTEM",
+"\t\tADRES\tAORBTFLG",
+"\t\tTC\tUPFLAG\t\t# TURN ON ULLAGE"
+],
+"hl": [
+[
+638,
+640,
+"engine fail: kill the task called ZOOM; P40ZOOM is missed"
+]
+]
+}
+],
+"fix": [
+{
+"program": "Luminary116",
+"file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+"first": 449,
+"code": [
+"                CA              TWO",
+"                TS              FLPASS0",
+"",
+"                TCF             P42IGN",
+"P40IGN          CS              FLAGWRD5                        # (13)",
+"                MASK            NOTHRBIT",
+"                EXTEND",
+"                BZF             P42IGN",
+"                CA              ZOOMTIME",
+"                TC              WAITLIST",
+"                EBANK=          DVCNTR",
+"                2CADR           ZOOM",
+"",
+"P63IGN1         TC              2PHSCHNG",
+"## Page 732",
+"                OCT             40033                           # 3.3SPOT FOR ZOOM RESTART.",
+"                OCT             05014                           # TYPE C RESTARTS HERE IMMEDIATELY",
+"                OCT             77777",
+"",
+"                TCF             P42IGN"
+],
+"hl": [
+[
+457,
+460,
+"Apollo 12: P40 books the task under the name ZOOM"
+]
+]
+},
+{
+"program": "Luminary116",
+"file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+"first": 540,
+"code": [
+"",
+"                TC              PHASCHNG",
+"                OCT             6                               # KILL GROUP 6.",
+"",
+"                TCF             TASKOVER",
+"",
+"#       ****************************************",
+"",
+"ZOOM            TC              CHECKMM                         # P40 OR P63?",
+"                DEC             63",
+"                TCF             P40ZOOM",
+"",
+"P63ZOOM         TC              UPFLAG                          # INDICATE THAT THROTTLE-UP HAS COME",
+"                ADRES           ZOOMFLAG",
+"",
+"                TC              IBNKCALL",
+"                CADR            FLATOUT",
+"                TCF             P40ZOOMA",
+""
+],
+"hl": [
+[
+548,
+550,
+"ZOOM is now a real entry that leads to P40ZOOM"
+]
+]
+},
+{
+"program": "Luminary116",
+"file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+"first": 604,
+"code": [
+"                TC              DOWNFLAG                        # PERMIT GUIDANCE LOOP DISPLAYS",
+"                ADRES           FLUNDISP",
+"                TCF             ENDOFJOB",
+"",
+"COMFAIL2        TC              PHASCHNG                        # KILL ZOOM RESTART PROTECTION",
+"                OCT             00003",
+"## Page 735",
+"",
+"                INHINT",
+"                TC              KILLTASK                        # KILL ZOOM, IN CASE IT'S STILL TO COME",
+"                CADR            ZOOM",
+"                TC              IBNKCALL                        # COMMAND ENGINE OFF",
+"                CADR            ENGINOF4",
+"                TC              UPFLAG                          # SET THE DRIFT BIT FOR THE DAP.",
+"                ADRES           DRIFTDFL",
+"                TC              INVFLAG                         # USE OTHER RCS SYSTEM",
+"                ADRES           AORBTFLG",
+"                TC              UPFLAG                          # TURN ON ULLAGE",
+"                ADRES           ULLAGFLG"
+],
+"hl": [
+[
+612,
+614,
+"so the same KILLTASK now finds the waiting task"
+]
+]
+}
+]
+},
+{
+"n": 4,
+"status": "flew",
+"title": "An engine-fail warning that kept being wiped",
+"summary": "If the descent engine failed in the 26 seconds between landing ignition and throttle-up, the flashing engine-fail display was overwritten every two seconds, so the crew's answer to it could be lost.",
+"what": "Between ignition for the landing (TIG, in P63) and throttle-up 26 seconds later, the landing guidance is not yet connected, and Servicer, the two-second navigation loop, only posts the static V06N63 display. At ignition its exit was set to an entry two lines above P63DISPS, which goes straight to that display and skips the test of FLUNDISP, the flag that the engine-fail code sets 'TO SUPPRESS CONFLICTING DISPLAY'. If the engine failed in that window, the flashing V97N63 (engine fail) and the static V06N63 took turns on the screen.",
+"when": "Powered descent, between ignition (P63) and throttle-up 26 seconds later, only if the engine failed then.",
+"odds": "The report gives no likelihood. Its cost: 'Longer time required to respond to V97 in P63.' Recovery: 'Respond to V97 again, as often as necessary.' It was found by reading the code ('Inspect coding'), the day before launch.",
+"day": "Ignition was at 102:33:05 (Mission Report). No document used here reports an engine failure in the 26 seconds after it.",
+"doc": {
+"id": "Software anomaly report LNY-90",
+"author": "R. Covelli and P. Weissman (MIT/IL)",
+"date": "15 July 1969",
+"title": "MIT/IL Software Anomaly Report LNY-90",
+"quote": "If an engine fail occurs in P63 between TIG and throttle up, the flashing V97N63 display will be overwritten by the static V06N63 display. The V97 display comes up once per second, while the V06 display comes up once per two seconds; so that a response to the V97 display can be lost.",
+"url": "https://www.ibiblio.org/apollo/Documents/LNY-90.pdf"
+},
+"fixnote": "Repaired in LUMINARY revision 109 ('Anomaly LNY-90 was repaired', Memo #103, 6 August 1969), after the flight; Memo #103 describes the new ZOOMFLAG, set at TIG +26 by the throttle-up task. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"flown": [
+{
+"program": "Luminary099",
+"file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+"first": 443,
+"code": [
+"## Page 739",
+"\t\tCS\tFLUNDBIT\t# PERMIT GUIDANCE LOOP DISPLAYS",
+"\t\tMASK\tFLAGWRD8",
+"\t\tTS\tFLAGWRD8",
+"",
+"\t\tINDEX\tWHICH",
+"\t\tTCF\t13",
+"",
+"P63IGN\t\tEXTEND\t\t\t# (13)\tINITIATE BURN DISPLAYS",
+"\t\tDCA\tDSP2CADR",
+"\t\tDXCH\tAVGEXIT",
+"",
+"\t\tCA\tZ\t\t# ASSASSINATE CLOKTASK",
+"\t\tTS\tDISPDEX",
+"",
+"\t\tCS\tFLAGWRD9\t# SET FLAG FOR P70-P71",
+"\t\tMASK\tLETABBIT",
+"\t\tADS\tFLAGWRD9",
+"\t\t"
+],
+"hl": [
+[
+451,
+453,
+"at ignition, Servicer's exit is set to DSP2CADR"
+]
+]
+},
+{
+"program": "Luminary099",
+"file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+"first": 596,
+"code": [
+"ZOOM\t\t=\tP40ZOOMA",
+"\t\tBANK\t36",
+"\t\tSETLOC\tP40S",
+"\t\tBANK",
+"\t\tCOUNT*\t$$/P40",
+"",
+"#\t****************************************",
+"",
+"COMFAIL\t\tTC\tUPFLAG\t\t# (15)",
+"\t\tADRES\tIDLEFLAG",
+"\t\tTC\tUPFLAG\t\t# SET FLAG TO SUPPRESS CONFLICTING DISPLAY",
+"\t\tADRES\tFLUNDISP",
+"\t\tCAF\tFOUR\t\t# RESET DVMON",
+"\t\tTS\tDVCNTR",
+"\t\tCCS\tPHASE6\t\t# CLOCKTASK ACTIVE?",
+"\t\tTCF\t+3\t\t# YES",
+"\t\tTC\tBANKCALL\t# OTHERWISE, START IT UP",
+"\t\tCADR\tSTCLOK1",
+" +3\t\tCS\tVB97DEX",
+"\t\tTS\tDISPDEX"
+],
+"hl": [
+[
+604,
+607,
+"engine fail sets FLUNDISP to hold other displays back"
+]
+]
+},
+{
+"program": "Luminary099",
+"file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+"first": 948,
+"code": [
+"",
+"P40ADRES\tADRES\tP40TABLE",
+"",
+"P41ADRES\tADRES\tP41TABLE -5",
+"",
+"P42ADRES\tADRES\tP42TABLE",
+"",
+"\t\tEBANK=\tDVCNTR",
+"DSP2CADR\t2CADR\tP63DISPS -2",
+"",
+"\t\tEBANK=\tDVCNTR",
+"ATMAGADR\t2CADR\tATMAG",
+"",
+"?\t\t=\tGOTOPOOH",
+"",
+"D29.9SEC\t2DEC\t2990",
+""
+],
+"hl": [
+[
+956,
+956,
+"DSP2CADR points two lines above P63DISPS"
+]
+]
+},
+{
+"program": "Luminary099",
+"file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+"first": 841,
+"code": [
+"# ****************************************************************************************************************",
+"# GUIDANCE LOOP DISPLAYS",
+"# ****************************************************************************************************************",
+"",
+"DISPEXIT\tEXTEND\t\t\t# KILL GROUP 3:  DISPLAYS WILL BE",
+"\t\tDCA\tNEG0\t\t#\tRESTORED BY NEXT GUIDANCE CYCLE",
+"\t\tDXCH\t-PHASE3",
+"",
+" +3\t\tCS\tFLAGWRD8\t# IF FLUNDISP IS SET, NO DISPLAY THIS PASS",
+"\t\tMASK\tFLUNDBIT",
+"\t\tEXTEND",
+"\t\tBZF\tENDLLJOB\t# TO PICK UP THE TAG",
+"",
+"\t\tINDEX\tWCHPHOLD",
+"\t\tTCF\tWHATDISP",
+"\t\t",
+" -2\t\tTC\tPHASCHNG\t# KILL GROUP 5",
+"\t\tOCT\t00035",
+"",
+"P63DISPS\tCAF\tV06N63",
+"DISPCOMN\tTC\tBANKCALL",
+"\t\tCADR\tREGODSPR",
+"\t\t",
+"ENDLLJOB\tTCF\tENDOFJOB",
+"",
+"P64DISPS\tCA\tTREDES\t\t# HAS TREDES REACHED ZERO?",
+"\t\tEXTEND",
+"\t\tBZF\tRED-OVER\t# YES: CLEAR REDESIGNATION FLAG",
+"",
+"\t\tCS\tFLAGWRD6\t# NO:  IS REDFLAG SET?"
+],
+"hl": [
+[
+849,
+852,
+"the FLUNDISP test, which that entry skips"
+],
+[
+857,
+862,
+"the entry used: post V06N63 every pass, no test"
+]
+]
+}
+],
+"fix": [
+{
+"program": "Luminary116",
+"file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+"first": 419,
+"code": [
+"",
+"                CS              FLUNDBIT                        # PERMIT GUIDANCE LOOP DISPLAYS",
+"                MASK            FLAGWRD8",
+"                TS              FLAGWRD8",
+"",
+"                INDEX           WHICH",
+"                TCF             13",
+"",
+"P63IGN          EXTEND                                          # (13)  INITIATE BURN DISPLAYS",
+"                DCA             LUNLANAD",
+"                DXCH            AVGEXIT",
+"",
+"                CA              Z                               # ASSASSINATE CLOKTASK",
+"                TS              DISPDEX",
+"",
+"                CS              FLAGWRD9                        # SET FLAG FOR P70-P71",
+"                MASK            LETABBIT",
+"                ADS             FLAGWRD9",
+""
+],
+"hl": [
+[
+427,
+429,
+"Apollo 12: the landing guidance is connected at ignition"
+]
+]
+},
+{
+"program": "Luminary116",
+"file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+"first": 108,
+"code": [
+"                TS              NGUIDSUB",
+"                TCF             GUILDRET        +2",
+"",
+"GUIDSUB         TS              NGUIDSUB                        # ON SUCEEDING PASSES SKIP TTFINCR",
+"                TCF             CALCRGVG",
+"",
+"# NORMAL ENTRY:  CONTROL COMES HERE FROM SERVOUT",
+"",
+"LUNLAND         TC              PHASCHNG",
+"                OCT             00035                           # GROUP 5:  RETAIN ONLY PIPA TASK",
+"                CA              FLAGWRD5                        # HAS THROTTLE-UP COME YET?",
+"                MASK            ZOOMBIT",
+"                EXTEND",
+"                BZF             DISPEXIT        +3              # NO:   DO DISPLAYS ONLY",
+"## Page 793",
+"                TC              PHASCHNG                        # YES:  DO GUIDANCE",
+"                OCT             05023",
+"                OCT             20000",
+"",
+"#****************************************************************************************************************",
+"# GUILDENSTERN:  AUTO-MODES MONITOR (R13)",
+"#****************************************************************************************************************"
+],
+"hl": [
+[
+116,
+121,
+"before throttle-up it shows displays through the tested path"
+]
+]
+}
+]
+},
+{
+"n": 5,
+"status": "waived",
+"title": "The side-to-side rock MIT chose to leave",
+"summary": "A late change of landing site or a landing-radar noise spike near the end of P64 could start the lunar module rocking in roll; MIT recommended no change for Apollo 11.",
+"what": "In P64, the approach phase, the crew could move the landing site (a redesignation) with the landing point designator (LPD). The autopilot lets attitude drift within a deadband, an allowed error, before firing jets: 1 degree in the flown program, set when P63 began and left alone by P64. TRW found that late in P64 'a lateral redesignation of 6° or a landing radar, lateral velocity noise spike of 7.5 f/s will cause attitude oscillations in roll' (Memo #97), 'with an amplitude on the order of 10 deg' (the report). Memo #97 gives the mechanism: 'deadband overshoot coupled with guidance sensitivity (due to a small TGO)', TGO being the time to go.",
+"when": "The last minute of P64, the approach phase, and P65, the automatic vertical descent.",
+"odds": "MIT's own runs (Memo #97): 'Although in one run undamped behavior did result, this was late enough in P64 that P65 had to take over before rates exceeded one or two degrees per second - assuming that the landing is still at this point completely automatic, which itself is doubtful.' The report adds: 'Practically, no oscillations due to a site redesignation were observed at MIT.' Cost: 'Small increase in RCS propellant consumption and LPD use degradation.'",
+"day": "MIT's answer, delivered at the flight software readiness review: 'No change in the deadband for the landing; and no change in the guidance equations was recommended for the program that would fly Apollo 11.' The report's disposition: 'Inform crew for LUMINARY 1A'; its avoidance: select P66 at 500 feet or steer manually. On the day, P64 began at 102:41:32; Armstrong took manual attitude control at 102:43:13 and selected P66 at 102:43:22 (Mission Report). The documents do not say whether any oscillation was seen.",
+"doc": {
+"id": "Software anomaly report LNY-79, with LUMINARY Memo #97",
+"author": "K. W. Krause (TRW); memo by D. Eyles",
+"date": "20 June 1969 (memo 16 July 1969)",
+"title": "MIT/IL Software Anomaly Report LNY-79; Memo #97, Anomaly 79 Test Data",
+"quote": "The attitude oscillations are mainly caused by a DAP deadband overshoot (see AG letter No. 347-69).",
+"url": "https://www.ibiblio.org/apollo/Documents/LNY-79.pdf"
+},
+"fixnote": "Not a coding error: a known behaviour kept for Apollo 11 (Memo #97, D. Eyles, 16 July 1969, the day of launch). The 0.3-degree P64 deadband is item 8 of Memo #94 (14 July 1969, revision 107, LUMINARY 1B), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"flown": [
+{
+"program": "Luminary099",
+"file": "THE_LUNAR_LANDING.agc",
+"first": 225,
+"code": [
+"\t\tSTOVL\tPOINTVSM",
+"\t\t\tUNITX",
+"\t\tSTORE\tSCAXIS",
+"\t\tEXIT",
+"",
+"\t\tCAF\tEBANK7",
+"\t\tTS\tEBANK",
+"",
+"\t\tINHINT",
+"\t\tTC\tIBNKCALL",
+"\t\tCADR\tPFLITEDB",
+"## Page 789",
+"\t\tRELINT",
+"",
+"\t\tTC\tBANKCALL",
+"\t\tCADR\tR60LEM",
+"",
+"\t\tTC\tPHASCHNG\t# PREVENT RECALLING R60",
+"\t\tOCT\t04024"
+],
+"hl": [
+[
+233,
+235,
+"P63 calls PFLITEDB"
+]
+]
+},
+{
+"program": "Luminary099",
+"file": "DAP_INTERFACE_SUBROUTINES.agc",
+"first": 102,
+"code": [
+"\t\tTC\tRUPTREG1\t# RETURN TO CALLER.",
+"",
+"SETMINDB\tCAF\tNARROWDB\t# SET 0.3 DEGREE DEADBAND.",
+"\t\tTCF\tSETMAXDB +1",
+"",
+"PFLITEDB\tEXTEND\t\t\t# THE RETURN FROM CALLACCS IS TO RUPTREG1.",
+"\t\tQXCH\tRUPTREG1",
+"\t\tTC\tZATTEROR\t# ZERO THE ERRORS AND COMMANDED RATES.",
+"\t\tCAF\tPOWERDB\t\t# SET DB TO 1.0 DEG.",
+"\t\tTS\tDB",
+"\t\tTCF\tCALLACCS\t# SET UP 1/ACCS AND RETURN TO CALLER.",
+"NARROWDB\tOCTAL\t00155\t\t# 0.3 DEGREE SCALED AT 45.",
+"## Page 1408",
+"WIDEDB\t\tOCTAL\t03434\t\t# 5.0 DEGREES SCALED AT 45.",
+"POWERDB\t\tDEC\t.02222\t\t# 1.0 DEGREE SCALED AT 45.",
+"",
+"ZATTEROR\tCAF\tEBANK6",
+"\t\tXCH\tEBANK"
+],
+"hl": [
+[
+110,
+111,
+"which sets the deadband (DB) to 1 degree"
+]
+]
+},
+{
+"program": "Luminary099",
+"file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+"first": 261,
+"code": [
+"P65START\tTC\tNEWMODEX",
+"\t\tDEC\t65",
+"\t\tCS\tTWO",
+"\t\tTS\tWCHVERT",
+"\t\tTC\tDOWNFLAG\t# PERMIT X-AXIS OVERRIDE",
+"\t\tADRES\tXOVINFLG",
+"\t\tTCF\tTTFINCR",
+"",
+"STARTP64\tTC\tNEWMODEX",
+"\t\tDEC\t64",
+"\t\tCA\tDELTTFAP\t# AUGMENT TTF/8",
+"\t\tADS\tTTF/8TMP",
+"\t\tCA\tBIT12\t\t# ENABLE RUPT10",
+"\t\tEXTEND",
+"\t\tWOR\tCHAN13",
+"\t\tTC\tDOWNFLAG\t# INITIALIZE REDESIGNATION FLAG",
+"\t\tADRES\tREDFLAG",
+"\t\t",
+"",
+"#\t\t(CONTINUE TO TTFINCR)",
+"",
+"# ****************************************************************************************************************",
+"# INCREMENT TTF/8, UPDATE LAND FOR LUNAR ROTATION, DO OTHER USEFUL THINGS",
+"# ****************************************************************************************************************",
+"#"
+],
+"hl": [
+[
+269,
+277,
+"P64 starts without touching DB: the 1 degree stays"
+]
+]
+}
+],
+"fix": [
+{
+"program": "Luminary116",
+"file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+"first": 271,
+"code": [
+"                CA              DELTTFAP                        # AUGMENT TTF/8",
+"                ADS             TTF/8TMP",
+"                INHINT",
+"                TC              C13STALL",
+"                CA              BIT12                           # ENABLE RUPT10",
+"                EXTEND",
+"## Page 796",
+"                WOR             CHAN13",
+"                CAF             P64DB",
+"                TS              DB",
+"                TC              DOWNFLAG                        # INITIALIZE REDESIGNATION FLAG",
+"                ADRES           REDFLAG",
+"",
+"",
+"#               (CONTINUE TO TTFINCR)",
+"",
+"# ****************************************************************************************************************",
+"# INCREMENT TTF/8, UPDATE LAND FOR LUNAR ROTATION, DO OTHER USEFUL THINGS"
+],
+"hl": [
+[
+279,
+280,
+"Apollo 12: P64 sets its own deadband"
+]
+]
+},
+{
+"program": "Luminary116",
+"file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+"first": 1516,
+"code": [
+"# ****************************************************************************************************************",
+"# LUNAR LANDING CONSTANTS",
+"# ***************************************************************************************************************",
+"",
+"TABLTTFL        ADRES           TABLTTF         +3              # ADDRESS FOR REFERENCING TTF TABLE",
+"TTFSCALE        =               BIT12",
+"TSCALINV        =               BIT4",
+"-DEC103         DEC             -103",
+"P64DB           OCT             00155                           # 0.3 DEGREES SCALED AT CDU SCALING",
+"+DEC99          DEC             +99",
+"TREDESCL        DEC             -.08",
+"180DEGS         DEC             +180",
+"1/2DEG          DEC             +.00278",
+"PROJMAX         DEC             .42262          B-3             # SIN(25')/8 TO COMPARE WITH PROJ",
+"PROJMIN         DEC             .25882          B-3             # SIN(15')/8 TO COMPARE WITH PROJ",
+"V06N63          VN              0663                            # P63",
+"V06N64          VN              0664                            # P64"
+],
+"hl": [
+[
+1524,
+1524,
+"P64DB is 0.3 degree"
+]
+]
+}
+]
+},
+{
+"n": 6,
+"status": "flew",
+"title": "A surface alignment that could come out wrong",
+"summary": "In P57, the alignment on the lunar surface, some uses of the Sun, Earth or Moon as sighting targets gave a bad alignment, because two routines shared the same memory.",
+"what": "P57 aligns the guidance platform (the IMU, the computer's fixed sense of direction) while the lunar module sits on the Moon. P57 kept a direction vector in VEC1. VEC1 was declared on the same six words as VMOON, where LOCSAM, the routine that works out where the Sun, Earth and Moon are, stores its result. The report's cause: 'Erasable conflict when LOCSAM, i.e., LSPOS'. It lists the cases: technique 2 with the Sun, Earth or Moon for both sightings, or a star first and then the Sun, Earth or Moon; technique 3 with the Sun, Earth or Moon.",
+"when": "On the lunar surface, in P57 alignment technique 2 or 3 with the Sun, Earth or Moon as a target.",
+"odds": "The report gives no likelihood; its mission effect reads 'Unknown'. Workaround: key in the Sun or Earth direction under planet code 00, or in technique 2 sight the Sun or Earth first. Recovery: 'Redo alignment'. It was found by reading the code ('Eye ball').",
+"day": "Apollo 11's crew did align the platform on the surface. No document used here says which technique or targets they used, or that an alignment was affected.",
+"doc": {
+"id": "Software anomaly report LNY-74",
+"author": "D. Millard (MIT/IL)",
+"date": "20 May 1969",
+"title": "MIT/IL Software Anomaly Report LNY-74",
+"quote": "In P57 a bad alignment will result in the following cases: ... For alignment technique 3: If the star code is for Sun, Earth or Moon.",
+"url": "https://www.ibiblio.org/apollo/Documents/LNY-74.pdf"
+},
+"fixnote": "Repaired in LUMINARY revision 100 (Memo #91, 7 July 1969: LNY-74 'repaired by moving the two erasables' VEC1 and VEC2 'to overlay KALCMANU storage'), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"flown": [
+{
+"program": "Luminary099",
+"file": "ERASABLE_ASSIGNMENTS.agc",
+"first": 1463,
+"code": [
+"",
+"# P57 ALIGNMENT (OVERLAY OF ALIGNMENT/SYSTEST COMMON STORAGE)\t(12D)",
+"",
+"GACC\t\t=\tSTARAD\t\t# (6) SS",
+"GOUT\t\t=\tSTARAD +6\t# (6) SS",
+"",
+"# OVERLAYS WITHIN ALIGNMENT/SYSTEST COMMON STORAGE\t(24D)",
+"",
+"VEARTH\t\tEQUALS\tSTARAD\t\t# (6)TMP",
+"VSUN\t\tEQUALS\tVEARTH +6\t# (6)TMP",
+"VMOON\t\tEQUALS\tVSUN +6\t\t# (6)TMP",
+"SAX\t\tEQUALS\tVMOON +6\t# (6)TMP",
+"",
+"# P50'S, R50'S Q STORES.\t\t\t\t(2D)",
+"",
+"QMIN\t\tEQUALS\tMGC +2\t\t# B(1)TMP",
+"QMAJ\t\tEQUALS\tQMIN +1\t\t# B(1)TMP",
+"",
+"# **** USED IN P50S **** (SCATTERED OVERLAYS)",
+"",
+"XSCI\t\tEQUALS\tSTARAD",
+"YSCI\t\tEQUALS\tXSCI +6",
+"## Page 124",
+"ZSCI\t\tEQUALS\tYSCI",
+"CULTRIX\t\tEQUALS\tVEARTH\t\t# VEARTH, VSUN, VMOON",
+"VEC1\t\tEQUALS\tSTARAD +12D",
+"VEC2\t\tEQUALS\tSTAR",
+"",
+"# ALIGNMENT STORAGE.\t\t\t\t(23D)",
+"",
+"OGCT\t\tEQUALS\tQMAJ +1\t\t# I(6)",
+"BESTI\t\tEQUALS\tOGCT +6\t\t# I(1)",
+"BESTJ\t\tEQUALS\tBESTI +1",
+"STARIND\t\tEQUALS\tBESTJ +1"
+],
+"hl": [
+[
+1471,
+1473,
+"VMOON is STARAD +12, six words"
+],
+[
+1488,
+1488,
+"the bug: P57's VEC1 is also STARAD +12"
+]
+]
+},
+{
+"program": "Luminary099",
+"file": "P51-P53.agc",
+"first": 370,
+"code": [
+"# SUBROUTINES - LSPOS, LEMPREC",
+"#",
+"# DEBRIS - VAC AREA, TSIGHT",
+"",
+"## Page 935",
+"\t\tCOUNT*\t$$/LOSAM",
+"",
+"S50\t\t= \tLOCSAM",
+"LOCSAM\t\tSTQ",
+"\t\t\tQMIN",
+"\t\tSTCALL\tTSIGHT",
+"\t\t\tLSPOS",
+"\t\tDLOAD",
+"\t\t\tTSIGHT",
+"\t\tSTCALL\tTDEC1",
+"\t\t\tLEMPREC",
+"\t\tSSP\tTIX,2",
+"\t\t\tS2",
+"\t\t\t0",
+"\t\t\tMOONCNTR",
+"EARTCNTR\tVLOAD\tVXSC",
+"\t\t\tVMOON",
+"\t\t\tRSUBEM",
+"\t\tVSL1\tVSU",
+"\t\t\tRATT",
+"\t\tUNIT",
+"\t\tSTOVL\tVMOON",
+"\t\t\tRATT",
+"\t\tUNIT\tVCOMP",
+"\t\tSTODL\tVEARTH",
+"\t\t\tRSUBE",
+"\t\tCALL",
+"\t\t\tOCCOS",
+"\t\tSTODL\tCEARTH",
+"\t\t\tCSS5"
+],
+"hl": [
+[
+378,
+381,
+"LOCSAM calls LSPOS for the Sun and Moon positions"
+],
+[
+396,
+396,
+"and stores a result in VMOON"
+]
+]
+}
+],
+"fix": [
+{
+"program": "Luminary116",
+"file": "ERASABLE_ASSIGNMENTS.agc",
+"first": 2179,
+"code": [
+"# *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *",
+"",
+"# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *",
+"",
+"# STORAGE FOR P57",
+"",
+"#          OVERLAYING KALCMANU AND FINDCDUW STORAGE:                      (12D)",
+"",
+"VEC1            EQUALS          MIS                             # I(6)TMP",
+"VEC2            EQUALS          VEC1            +6              # I(6)TMP",
+"",
+"# END OF P57 ERASABLES",
+"",
+"# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *",
+"## Page 138",
+"# THE FOLLOWING ARE THE DAP REPLACEMENTS FOR THE ITEMPS AND RUPTREGS,NEEDED BECAUSE DAP IS NOW A TOB,JASK,JAB,TOSK",
+"# ...ANYWAY, THE DAP CAN NOW BE INTERRUPTED.                              (18D)",
+""
+],
+"hl": [
+[
+2187,
+2188,
+"Apollo 12: VEC1 and VEC2 moved onto KALCMANU storage"
+]
+]
+}
+]
+},
+{
+"n": 7,
+"status": "flew",
+"title": "An altitude readout that lagged in the last phase",
+"summary": "In P66, the final phase of the landing, the altitude on the Noun 60 display changed only every two seconds instead of every second.",
+"what": "In P66 the computer shows Noun 60, three numbers: horizontal velocity, altitude rate and altitude, meant to refresh once a second. The noun table pointed the third number at HCALC instead of HCALC1 ('the wrong erasable register', in the report). So 'R3 (altitude) will be updated only once every two seconds.'",
+"when": "P66, the last phase of the landing, flown with the rate of descent set by the commander.",
+"odds": "Whenever P66 ran. The report's mission effect: 'Negligible.' Workaround: key V16N63E on entering P66; Noun 63 shows the same altitude and altitude rate, refreshed once a second.",
+"day": "The flown program had this fault in P66. Apollo 11 was in P66 from 102:43:22 to touchdown at 102:45:40 (Mission Report). The documents do not say whether the crew watched Noun 60 or noticed the slow altitude.",
+"doc": {
+"id": "Software anomaly report LNY-76",
+"author": "C. Schulenberg (MIT/IL)",
+"date": "9 June 1969",
+"title": "MIT/IL Software Anomaly Report LNY-76",
+"quote": "During P66 only R1 (horizontal velocity) and R2 (altitude rate) of noun 60 will be updated at the advertised frequency of once per second. Due to a program error R3 (altitude) will be updated only once every two seconds.",
+"url": "https://www.ibiblio.org/apollo/Documents/LNY-76.pdf"
+},
+"fixnote": "Repaired in LUMINARY revision 102 ('Anomaly LNY-76 was repaired', Memo #91, 7 July 1969), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"flown": [
+{
+"program": "Luminary099",
+"file": "PINBALL_NOUN_TABLES.agc",
+"first": 716,
+"code": [
+"\t\tOCT\t0\t\t\t# 57\tSPARE COMPONENT",
+"\t\tOCT\t0\t\t\t# 57\tSPARE COMPONENT",
+"\t\tECADR\tPOSTTPI\t\t\t# 58\tPOS4\t\t\tDP3",
+"\t\tECADR\tDELVTPI\t\t\t# 58\tVEL3\t\t\tDP3",
+"\t\tECADR\tDELVTPF\t\t\t# 58\tVEL3\t\t\tDP3",
+"\t\tECADR\tDVLOS\t\t\t# 59\tVEL3\t\t\tDP3",
+"\t\tECADR\tDVLOS +2\t\t# 59\tVEL3\t\t\tDP3",
+"\t\tECADR\tDVLOS +4\t\t# 59\tVEL3\t\t\tDP3",
+"\t\tECADR\tVHORIZ\t\t\t# 60\tVEL3\t\t\tDP3",
+"\t\tECADR\tHDOTDISP\t\t# 60\tVEL3\t\t\tDP3",
+"\t\tECADR\tHCALC\t\t\t# 60\tCOMP ALT\t\tDP1",
+"\t\tECADR\tTTFDISP\t\t\t# 61\tMIN/SEC\t\t\tM/S",
+"\t\tECADR\tTTOGO\t\t\t# 61\tMIN/SEC\t\t\tM/S",
+"\t\tECADR\tOUTOFPLN\t\t# 61\tPOS7\t\t\tDP4",
+"\t\tECADR\tABVEL\t\t\t# 62\tVEL3\t\t\tDP3",
+"\t\tECADR\tTTOGO\t\t\t# 62\tMIN/SEC\t\t\tM/S",
+"\t\tECADR\tDVTOTAL\t\t\t# 62\tVEL3\t\t\tDP3",
+"\t\tECADR\tABVEL\t\t\t# 63\tVEL3\t\t\tDP3",
+"\t\tECADR\tHDOTDISP\t\t# 63\tVEL3\t\t\tDP3"
+],
+"hl": [
+[
+724,
+726,
+"noun 60: the altitude line reads HCALC"
+]
+]
+}
+],
+"fix": [
+{
+"program": "Luminary116",
+"file": "PINBALL_NOUN_TABLES.agc",
+"first": 707,
+"code": [
+"                ECADR           POSTTPI                         # 58    POS4                    DP3",
+"                ECADR           DELVTPI                         # 58    VEL3                    DP3",
+"                ECADR           DELVTPF                         # 58    VEL3                    DP3",
+"                ECADR           DVLOS                           # 59    VEL3                    DP3",
+"                ECADR           DVLOS           +2              # 59    VEL3                    DP3",
+"                ECADR           DVLOS           +4              # 59    VEL3                    DP3",
+"                ECADR           VHORIZ                          # 60    VEL3                    DP3",
+"                ECADR           HDOTDISP                        # 60    VEL3                    DP3",
+"                ECADR           HCALC1                          # 60    COMP ALT                DP1",
+"                ECADR           TTFDISP                         # 61    MIN/SEC                 M/S",
+"                ECADR           TTOGO                           # 61    MIN/SEC                 M/S",
+"                ECADR           OUTOFPLN                        # 61    POS7                    DP4",
+"                ECADR           ABVEL                           # 62    VEL3                    DP3",
+"                ECADR           TTOGO                           # 62    MIN/SEC                 M/S",
+"                ECADR           DVTOTAL                         # 62    VEL3                    DP3",
+"                ECADR           ABVEL                           # 63    VEL3                    DP3",
+"                ECADR           HDOTDISP                        # 63    VEL3                    DP3"
+],
+"hl": [
+[
+715,
+715,
+"Apollo 12: it reads HCALC1"
+]
+]
+}
+]
+},
+{
+"n": 8,
+"status": "flew",
+"title": "A stray downward jet pulse in ascent",
+"summary": "In powered ascent from the Moon, a coding slip in the autopilot could fire one or two short pulses of a downward-pushing jet.",
+"what": "During the climb from the Moon the autopilot fires small RCS jets (the reaction control thrusters) to hold attitude. Its ERRTEST step asks whether the attitude error, E, is three degrees beyond the deadband, which calls for maximum jets. Its branch instruction (CCS) has four ways out; when E was exactly zero (+0 or -0) the code skipped subtracting the 3 degrees. If FIREDB was also negative, the autopilot could enter the 'MAXJETS' section 'and command an unwanted 2 jet firing about the axis' (the report). The report says FIREDB < 0 'can occur only if ABSAOS > 11.25°/sec²' (an acceleration term) and two other quantities share a sign.",
+"when": "Powered ascent from the lunar surface, with an off-nominal centre of gravity.",
+"odds": "'For nominal mission anomaly will not occur.' In the off-nominal case, '1 or 2 extra firings of a downward forcing jet may occur during 430-second powered ascent', costing about .09 ft/s or '.05 lbs of fuel'. It was found in a simulated ascent with the centre of gravity drifting off the ascent engine's thrust axis, to about 2.5 inches by cutoff.",
+"day": "The report says it would not occur on a nominal mission. No document used here reports such a firing during Apollo 11's ascent.",
+"doc": {
+"id": "Software anomaly report LNY-69",
+"author": "R. D. Goss (MIT/IL)",
+"date": "14 May 1969",
+"title": "MIT/IL Software Anomaly Report LNY-69",
+"quote": "A spurious commanded firing of a downward forcing RCS jet in powered ascent.",
+"url": "https://www.ibiblio.org/apollo/Documents/LNY-69.pdf"
+},
+"fixnote": "Repaired in LUMINARY revision 101 ('Anomaly LNY-69 was repaired', Memo #91, 7 July 1969), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"flown": [
+{
+"program": "Luminary099",
+"file": "TJET_LAW.agc",
+"first": 149,
+"code": [
+"",
+"\t\tCAE\tEDOT\t\t# COMPUTE (EDOT)(EDOT)",
+"\t\tEXTEND",
+"\t\tSQUARE\t\t\t# PRODUCT SCALED AT PI(2)/2(10) RAD/SEC.",
+"\t\tEXTEND",
+"\t\tMP\tBIT13\t\t# SHIFT RIGHT TWO BITS TO RESCALE EDOTSQ",
+"\t\tTS\tEDOTSQ\t\t#\tTO PI(2)/2(8) RAD(2)/SEC(2).",
+"",
+"ERRTEST\t\tCCS\tE\t\t# DOES BIG ERROR (THREE DEG BEYOND THE",
+"\t\tAD\t-3DEG\t\t# DEADBAND) REQUIRE MAXIMUM JETS?",
+"\t\tTCF\t+2",
+"\t\tAD\t-3DEG",
+"\t\tEXTEND",
+"\t\tINDEX\tADRSDIF1",
+"\t\tSU\tFIREDB",
+"\t\tEXTEND",
+"\t\tBZMF\tSENSTEST\t# IF NOT:  ARE UNBALANCED JETS PREFERRED|",
+"MAXJETS\t\tCAF\tTWO\t\t# IF YES:  INCREMENT ADDRESS LOCATOR AND",
+"\t\tADS\tADRSDIF2\t#\t   SET SWITCH FOR JET SELECT LOGIC TO 4.",
+"\t\tCAF\tFOUR\t\t#\t   (ALWAYS DO THIS FOR P-AXIS)",
+"\t\tTCF\tTJCALC",
+"SENSTEST\tCCS\tSENSETYP\t# DOES TRANSLATION PREFER MIN JETS.",
+"\t\tTCF\tTJCALC\t\t# YES.  USE MIN-JET PARAMETERS.",
+"\t\tTCF\tMAXJETS\t\t# NO.  GET MAX-JET PARAMETERS.",
+"TJCALC\t\tTS\tNUMBERT\t\t# SET TO +0,1,4 FOR (U,V-AXES) JET SELECT.",
+""
+],
+"hl": [
+[
+157,
+160,
+"the bug: E = +0 or -0 skips the AD -3DEG"
+],
+[
+166,
+166,
+"MAXJETS, where the unwanted firing comes from"
+]
+]
+}
+],
+"fix": [
+{
+"program": "Luminary116",
+"file": "TJET_LAW.agc",
+"first": 136,
+"code": [
+"",
+"                CAE             EDOT                            # COMPUTE (EDOT)(EDOT)",
+"                EXTEND",
+"                SQUARE                                          # PRODUCT SCALED AT PI(2)/2(10) RAD/SEC.",
+"                EXTEND",
+"                MP              BIT13                           # SHIFT RIGHT TWO BITS TO RESCALE EDOTSQ",
+"                TS              EDOTSQ                          #   TO PI(2)/2(8) RAD(2)/SEC(2).",
+"",
+"ERRTEST         CCS             E                               # DOES BIG ERROR (THREE DEG BEYOND THE",
+"                TCF             +3                              # DEADBAND) REQUIRE MAXIMUM JETS?",
+"                TCF             +2",
+"                TCF             +1",
+"                AD              -3DEG",
+"                EXTEND",
+"                INDEX           ADRSDIF1",
+"                SU              FIREDB",
+"                EXTEND",
+"                BZMF            SENSTEST                        # IF NOT: ARE UNBALANCED JETS PREFERRED|",
+"MAXJETS         CAF             TWO                             # IF YES : INCREMENT ADDRESS LOCATOR AND",
+"                ADS             ADRSDIF2                        #   SET SWITCH FOR JET SELECT LOGIC TO 4.",
+"                CAF             FOUR                            #   (ALWAYS DO THIS FOR P-AXIS)"
+],
+"hl": [
+[
+144,
+148,
+"Apollo 12: every case of E reaches AD -3DEG"
+]
+]
+}
+]
+},
+{
+"n": 9,
+"status": "flew",
+"title": "An alarm light that would not stay off",
+"summary": "If the landing radar's antenna failed to reach its second position and the crew dismissed the 523 alarm, another check kept lighting the program alarm every two seconds.",
+"what": "The landing radar antenna is moved to position 2 during the descent. If the computer gets no sign that it arrived, the repositioning routine shows priority alarm 523. Keying V32E to that display was meant to end R12, the landing-radar routine, and its alarms. In the flown code V32E just ended the job, while Servicer kept checking the antenna position on every pass and, finding it wrong, raised alarm 511. The report: '511 is not a prio alarm, but it does turn on the program alarm light every 2 seconds.' The crew then 'cannot tell what is causing the program alarm light.'",
+"when": "Descent, only if the landing radar antenna failed to reach position 2.",
+"odds": "The report gives no likelihood; it needs a failed antenna move. Avoidance: 'Don't try to land without LR in position 2.' Recovery: a keyboard entry (V21N01) that sets the LRBYPASS flag 'and stops all use of LR'. It was found on a landing run in the Cape LMS, the lunar module simulator, reported by Bob Pearson.",
+"day": "No document used here reports a 523 alarm on Apollo 11. The alarms in the descent were 1201 and 1202 (Mission Report).",
+"doc": {
+"id": "Software anomaly report LNY-72",
+"author": "G. W. Cherry (MIT/IL)",
+"date": "20 May 1969",
+"title": "MIT/IL Software Anomaly Report LNY-72",
+"quote": "Unfortunately, there is another check of the antenna position discretes in coding which is not terminated by the V32E response to the priority display of 523. This check turns on the program alarm light and stores alarm code 511.",
+"url": "https://www.ibiblio.org/apollo/Documents/LNY-72.pdf"
+},
+"fixnote": "Repaired in LUMINARY revision 100 ('Anomaly LNY-72 was repaired', Memo #91, 7 July 1969). For Apollo 11, which flew revision 99, the report's disposition was a 'Program note in LUMINARY 1A'. The code was then rewritten under PCR 839 (revision 108, Memo #103), and a bug in that rewrite was corrected in revision 116 (Memo #107); the Apollo 12 code shown is that last version. Apollo 12 flew revision 116.",
+"flown": [
+{
+"program": "Luminary099",
+"file": "SERVICER.agc",
+"first": 741,
+"code": [
+"\t\tMASK\tFLGWRD11",
+"\t\tEXTEND",
+"\t\tBZF\tXORCHK\t\t# NO - TEST THIS PASS",
+"HITEST\t\tCAF\tPSTHIBIT\t# CHECK FOR HIGATE",
+"\t\tMASK\tFLGWRD11",
+"\t\tEXTEND",
+"\t\tBZF\tHIGATCHK\t# NOT AT HIGATE LAST CYCLE-CHK THIS CYCLE",
+"",
+"POS2CHK\t\tCAF\tBIT7\t\t# VERIFY LR IN POS2",
+"\t\tEXTEND",
+"\t\tRAND\tCHAN33",
+"\t\tEXTEND",
+"\t\tBZF\tUPDATCHK\t# IT IS-CHECK FOR LR UPDATE",
+"\t\tCAF\tBIT13\t\t# NOT IN POS2-MAYBE REPOSITIONING",
+"\t\tEXTEND",
+"\t\tRAND\tCHAN12",
+"\t\tEXTEND",
+"\t\tBZF\tLRPOSALM\t# LR NOT IN POS2 OR REPOSITIONING-BAD",
+"\t\tTCF\tCONTSERV\t# LR BEING REPOSITIONED-CONTINUE SERV",
+"",
+"HIGATCHK\tCA\tTTF/8\t\t# IS TTF > CRITERION?  (TTF IS NEGATIVE)",
+"\t\tAD\tRPCRTIME",
+"\t\tEXTEND",
+"\t\tBZMF\tPOS1CHK\t\t# NO",
+"",
+"\t\tCA\tEBANK4\t\t# MUST SWITCH EBANKS",
+"\t\tXCH\tEBANK",
+"\t\tTS\tL\t\t# SAVE IN L",
+"",
+"\t\tEBANK=\tXNBPIP",
+"\t\tCS\tXNBPIP\t\t# UXBXP IN GSOP CH5",
+"\t\tEBANK=\tDVCNTR",
+"\t\tLXCH\tEBANK\t\t# RESTORE EBANK",
+"\t\tAD\tRPCRTQSW\t# QSW - UXBXP",
+"## Page 875",
+"",
+"\t\tEXTEND",
+"\t\tBZMF\tHIGATASK\t# IF UXBXP > QSW, THEN REPOSITION",
+"",
+"POS1CHK\t\tCAF\tBIT6\t\t# HIGATE NOT IN SIGHT-DO POS1 CHK",
+"\t\tEXTEND",
+"\t\tRAND\t33",
+"\t\tEXTEND\t",
+"\t\tBZF\tUPDATCHK\t# LR IN POS1-CHECK FOR LR UPDATE",
+"",
+"LRPOSALM\tTC\tALARM\t\t# LR NOT IN PROPER POS-ALARM-BYPASS UPDATE",
+"\t\tOCT\t511\t\t# AND CONTINUE SERVICER",
+"CONTSERV\tINHINT",
+"\t\tCS\tBITS4-7",
+"\t\tMASK\tFLGWRD11\t# CLEAR LR MEASUREMENT MADE DISCRETES.",
+"\t\tTS\tFLGWRD11",
+"",
+"\t\tTC\tIBNKCALL\t# SET LR LITES PROPERLY",
+"\t\tCADR\tR12LITES",
+""
+],
+"hl": [
+[
+749,
+759,
+"Servicer checks the antenna position every pass"
+],
+[
+786,
+787,
+"and raises alarm 511 when it is wrong"
+]
+]
+},
+{
+"program": "Luminary099",
+"file": "SERVICER.agc",
+"first": 1639,
+"code": [
+"\t\tTC\tPRIOCHNG",
+"",
+"\t\tTC\tSETPOS2\t\t# LR IN POS2 - SET UP TRANSFORMATIONS",
+"",
+"\t\tTC\tDOWNFLAG",
+"\t\tADRES\tNOLRREAD\t# RESET NOLRREAD FLAG TO ENABLE LR READING",
+"\t\tTC\tENDOFJOB",
+"",
+"POSALARM\tCA\tOCT523",
+"\t\tTC\tBANKCALL",
+"\t\tCADR\tPRIOLARM\t# FLASH ALARM CODE",
+"\t\tTCF\tGOTOPOOH\t# TERMINATE",
+"\t\tTCF\t+3\t\t# PROCEED - TRY AGAIN",
+"\t\tTCF\tENDOFJOB\t# V 32 E    TERMINATE R12",
+"\t\tTC\tENDOFJOB",
+"",
+" +3\t\tCA\tBIT7\t\t# SEE IF IN POS2 YET",
+"\t\tEXTEND",
+"\t\tRAND\tCHAN33",
+"\t\tEXTEND",
+"\t\tBZF\tPOSGOOD\t\t# POS2 ACHIEVED   SET UP ANTENNA BEAMS",
+"\t\tTCF\tPOSALARM\t# STILL DIDN'T MAKE IT   REALARM"
+],
+"hl": [
+[
+1647,
+1652,
+"the bug: V32E to the 523 alarm only ends the job"
+]
+]
+}
+],
+"fix": [
+{
+"program": "Luminary116",
+"file": "SERVICER.agc",
+"first": 747,
+"code": [
+"",
+"                CCS             A",
+"                TCF             R12                             # ALTITUDE > 30KFT",
+"                TC              UPFLAG                          # ALTITUDE < 30KFT SET X-AXIS OVERRIDE",
+"                ADRES           XOVINFLG",
+"                TC              UPFLAG",
+"                ADRES           XORFLG",
+"",
+"R12             CS              FLGWRD11",
+"                MASK            NOLRRBIT",
+"                EXTEND",
+"                BZF             CONTSERV",
+"",
+"                CS              FLGWRD11",
+"                MASK            NO511BIT",
+"                EXTEND",
+"                BZF             UPDATCHK                        # IF N0511BIT SET,DO NOT CHECK OR POSITION",
+"",
+"HITEST          CS              FLGWRD11",
+"                MASK            PSTHIBIT",
+"                EXTEND",
+"                BZF             POS2CHK",
+"HIGATCHK        CA              TTF/8                           # IS TTF > CRITERION?   (TTF IS NEGATIVE)",
+"                AD              RPCRTIME",
+"                EXTEND"
+],
+"hl": [
+[
+755,
+763,
+"Apollo 12: flags let Servicer skip the antenna checks"
+]
+]
+},
+{
+"program": "Luminary116",
+"file": "SERVICER.agc",
+"first": 1631,
+"code": [
+"                ADRES           LPOS2FLG",
+"ENDPOS          TC              DOWNFLAG",
+"                ADRES           NOLRREAD                        # RESET NOLRREAD FLAG TO ENABLE LR READING",
+"LRRESTRT        TC              PHASCHNG",
+"",
+"                OCT             1",
+"                TC              ENDOFJOB",
+"",
+"POSALARM        CA              OCT523",
+"                TC              BANKCALL",
+"                CADR            PRIOLARM                        # FLASH ALARM CODE",
+"                TCF             LRRESTRT                        # V34-TERMINATE R12 (NOLRRBIT SET)",
+"                TCF             P1CHK                           # PROCEED",
+"                TCF             P2CHK                           # V32E",
+"                TC              ENDOFJOB",
+"",
+"P1CHK           TC              UPFLAG",
+"                ADRES           NO511FLG",
+"                CA              BIT6",
+"                TC              POSTST",
+"                TC              ENDPOS",
+"                TCF             POSGOOD                         # NOT POS1 - CHANGE TO POS2",
+""
+],
+"hl": [
+[
+1639,
+1645,
+"the 523 alarm handling as rewritten by PCR 839"
+]
+]
+}
+]
+},
+{
+"n": 10,
+"status": "flew",
+"title": "A restart in the middle of a radar mark",
+"summary": "A restart while the computer was folding a rendezvous-radar measurement into its navigation could give a wrong update to its position and velocity record.",
+"what": "In P20 (rendezvous navigation) and P22, the computer takes rendezvous-radar marks, a shaft and a trunnion angle, and uses each to correct the state vector, its position-and-velocity record. A restart, a reset by hardware or software, resumes work from the last restart point. In the flown code each angle's processing called RADARANG, which sets index register X1, and then set a restart point (GRP2PC). The report's cause: 'An Index Register is not properly Restart protected.' The crew might see Noun 49, the display that asks them to accept a state-vector update, 'when it shouldn't have (this may or may not happen)'.",
+"when": "Rendezvous navigation (P20, or P22), only if a restart came while a mark was being incorporated.",
+"odds": "The report gives no likelihood. It was found in a Luminary 69 level-6 test of a rendezvous, where selecting another program (V37) while P20 ran caused it. Avoidance: do not select another program while P20 is incorporating a mark. Recovery: 'If a Noun 49 Display occurs following a Restart, key in Recycle to reject the mark.'",
+"day": "No document used here reports a restart during rendezvous navigation on Apollo 11. The restarts that are documented came with the 1201 and 1202 alarms in the descent.",
+"doc": {
+"id": "Software anomaly report LNY-61",
+"author": "P. Volante (MIT/IL)",
+"date": "24 April 1969",
+"title": "MIT/IL Software Anomaly Report LNY-61",
+"quote": "If a Restart (Hardware or Software) occurs during the Trunnion or Shaft incorporations of P20 Rendezvous Navigation (or P22), an incorrect State Vector Update can occur.",
+"url": "https://www.ibiblio.org/apollo/Documents/LNY-61.pdf"
+},
+"fixnote": "Memo #91 (7 July 1969) says only 'Anomalies LNY-61 and LNY-71 were repaired' in LUMINARY revision 100; the change shown is matched to this report by its cause, not named in the memo. Not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"flown": [
+{
+"program": "Luminary099",
+"file": "P20-P25.agc",
+"first": 3821,
+"code": [
+"\t\tVXM\tVSL1",
+"\t\t\tREFSMMAT",
+"\t\tSTOVL\tMY",
+"\t\t\tUNITZ",
+"\t\tCALL",
+"\t\t\t*NBSM*",
+"\t\tVXM\tVSL1",
+"\t\t\tREFSMMAT",
+"SHAFTBQ\t\tSTCALL\tMZ",
+"\t\t\tRADARANG",
+"\t\tSSP\tCALL\t\t# STORE SHAFT CODE (3) FOR R3 IN NOUN 49",
+"\t\t\tWHCHREAD",
+"\t\tDEC\t3",
+"\t\t\tGRP2PC",
+"\t\tVLOAD\tDOT\t\t# COMPUTE DELTAQ,B VECTORS FOR SHAFT ANG.",
+"\t\t\tULC",
+"\t\t\tMX",
+"\t\tSL1",
+"\t\tSTOVL\tSINTH\t\t# 18D",
+"\t\t\tULC",
+"\t\tDOT\tSL1",
+"\t\t\tMZ"
+],
+"hl": [
+[
+3829,
+3834,
+"shaft mark: RADARANG, then a restart point (GRP2PC)"
+]
+]
+},
+{
+"program": "Luminary099",
+"file": "P20-P25.agc",
+"first": 3883,
+"code": [
+"\t\t\t0 -2,1",
+"\t\t\t0,2",
+"\t\tSR*\tRTB",
+"\t\t\t0,2",
+"\t\t\tTPMODE\t\t# STORE VARIANCE TRIPLE PRECISION",
+"\t\tSTCALL\tVARIANCE\t# B-40",
+"\t\t\tLGCUPDTE",
+"\t\t\t",
+"\t\tCALL",
+"\t\t\tGRP2PC",
+"TRUNBQ\t\tCALL",
+"\t\t\tRADARANG",
+"\t\tSSP\tCALL\t\t# STORE TRUNNION CODE (4) FOR R3 IN N49",
+"\t\t\tWHCHREAD",
+"\t\tDEC\t4",
+"\t\t\tGRP2PC",
+"\t\tVLOAD\tVXV",
+"\t\t\tULC",
+"\t\t\tMY",
+"\t\tVSL1\tVXV",
+"\t\t\tULC",
+"\t\tVSL1\t\t\t# (ULC X MY) X ULC",
+"\t\tBOFF\tVCOMP\t\t# B0, COMP. IF CSM BEING CORRECTED",
+"\t\t\tVEHUPFLG"
+],
+"hl": [
+[
+3891,
+3898,
+"trunnion mark: restart point, RADARANG, restart point"
+]
+]
+},
+{
+"program": "Luminary099",
+"file": "P20-P25.agc",
+"first": 4125,
+"code": [
+"\t\tVCOMP\tDOT",
+"\t\t\tMY",
+"\t\tSL1R\tPUSH\t\t# SIN THETA TO PD6",
+"\t\tSTORE\tSINTHETA",
+"\t\tDSQ\tBDSU",
+"\t\t\tDP1/4TH\t\t# 1-(SIN THETA)**2",
+"\t\tSQRT\tDMP",
+"\t\t\t36D",
+"\t\tSL1\tNORM",
+"\t\t\tX1\t\t# SET SHIFT COUNTER IN X1",
+"\t\tSTORE\tRXZ",
+"\t\tGOTO\t\t\t# EXIT",
+"\t\t\tRDRET",
+"LGCUPDTE\tSTQ\tCALL",
+"\t\t\tLGRET",
+"\t\t\tINCORP1",
+"\t\tVLOAD\tABVAL",
+"\t\t\tDELTAX +6"
+],
+"hl": [
+[
+4133,
+4134,
+"RADARANG sets index register X1"
+]
+]
+}
+],
+"fix": [
+{
+"program": "Luminary116",
+"file": "P20-P25.agc",
+"first": 3825,
+"code": [
+"                VXM             VSL1",
+"                                REFSMMAT",
+"                STOVL           MY",
+"                                UNITZ",
+"                CALL",
+"                                *NBSM*",
+"                VXM             VSL1",
+"                                REFSMMAT",
+"SHAFTBQ         STCALL          MZ",
+"                                RADARANG",
+"                SSP             VLOAD                           # STORE SHAFT CODE (3) FOR R3 IN NOUN 49",
+"                                WHCHREAD",
+"                DEC             3",
+"                                ULC",
+"                DOT             SL1",
+"                                MX",
+"                STOVL           SINTH                           # 18D",
+"                                ULC",
+"                DOT             SL1",
+"                                MZ",
+"                STCALL          COSTH                           # 16D",
+"                                ARCTAN"
+],
+"hl": [
+[
+3833,
+3838,
+"Apollo 12: no restart point after RADARANG (shaft)"
+]
+]
+},
+{
+"program": "Luminary116",
+"file": "P20-P25.agc",
+"first": 3886,
+"code": [
+"                                0               -2,1",
+"                                0,2",
+"                SR*             RTB",
+"                                0,2",
+"                                TPMODE                          # STORE VARIANCE TRIPLE PRECISION",
+"                STCALL          VARIANCE                        # B-40",
+"                                LGCUPDTE",
+"",
+"                CALL",
+"                                GRP2PC",
+"TRUNBQ          CALL",
+"                                RADARANG",
+"                SSP             VLOAD                           # STORE TRUNNION CODE (4) FOR R3 IN N49",
+"                                WHCHREAD",
+"                DEC             4",
+"                                ULC",
+"                VXV             VSL1",
+"                                MY",
+"                VXV             VSL1                            # (ULC X MY) X ULC",
+"                                ULC",
+"                BOFF            VCOMP                           # B0, COMP. IF CSM BEING CORRECTED",
+"                                VEHUPFLG",
+"                                +1",
+"                STOVL           BVECTOR"
+],
+"hl": [
+[
+3894,
+3901,
+"nor for the trunnion: a restart goes back before RADARANG"
+]
+]
+}
+]
+},
+{
+"n": 11,
+"status": "flew",
+"title": "Radar test and tracking in the same memory",
+"summary": "Running a radar test routine while P25 was tracking the command module could upset the program, because both used the same memory.",
+"what": "R04 and R77 are radar test routines (the report's run: 'enter R04 or R77 to read radar data'). P25 points the lunar module at the command module and holds that tracking attitude. The report's cause: 'Erasable overlay between R65 and R04, R77.' In the flown memory map, LPS20.1's storage for the LM's position and velocity (LMPOS, LMVEL; the Apollo 12 listing notes LPS20.1 is 'CALLED BY R65') sat on the same words as the radar-test storage: 'LMPOS EQUALS RTSTDEX'. The result: 'Indeterminate Program behavior'.",
+"when": "Only if R04 or R77 was started while P25 was tracking.",
+"odds": "The report gives no likelihood. The crew would see 'Anomalous program behavior; perhaps a restart.' Avoidance: 'Do not enter R04 or R77 with P25 running.'",
+"day": "No document used here says R04 or R77 was run during P25 on Apollo 11.",
+"doc": {
+"id": "Software anomaly report LNY-66",
+"author": "J. Kernan (MIT/IL)",
+"date": "13 May 1969",
+"title": "MIT/IL Software Anomaly Report LNY-66",
+"quote": "Indeterminate Program behavior occurs when R04 or R77 is run simultaneously with P25.",
+"url": "https://www.ibiblio.org/apollo/Documents/LNY-66.pdf"
+},
+"fixnote": "Repaired in LUMINARY revision 100 (Memo #91, 7 July 1969: LNY-66 'repaired by moving' RTSTDEX, RTSTMAX, RTSTBASE, RTSTLOC, RSAMPDT and RFAILCNT 'to unshared memory'), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"flown": [
+{
+"program": "Luminary099",
+"file": "ERASABLE_ASSIGNMENTS.agc",
+"first": 1257,
+"code": [
+"FDAIX\t\tERASE\t\t\t# I(1)",
+"FDAIY\t\tERASE\t\t\t# I(1)",
+"FDAIZ\t\tERASE\t\t\t# I(1)",
+"",
+"# P34-P35 STORAGE.  DOWNLINKED.\t\t\t(2D)",
+"",
+"DELVTPF\t\tERASE\t+1\t\t# I(2) DELTA V FOR TPF",
+"",
+"# SOME R04(V62)-R77 RADAR TEST STORAGE\t\t(6D)",
+"## Page 119",
+"RTSTDEX\t\tERASE\t\t\t# (1)",
+"RTSTMAX\t\tERASE\t\t\t# (1)",
+"RTSTBASE\tERASE\t\t\t# (1)",
+"RTSTLOC\t\tERASE\t\t\t# (1)",
+"RSTKLOC\t\t=\tRTSTLOC",
+"RSAMPDT\t\tERASE\t\t\t# (1)",
+"RFAILCNT\tERASE\t\t\t# (1)",
+"",
+"# LPS20.1 STORAGE  \t\t\t\t(12D)",
+"",
+"LMPOS\t\tEQUALS RTSTDEX\t\t# I(6)TEMP.  STORAGE FOR LM POS. VECTOR.",
+"LMVEL\t\tEQUALS LMPOS +6\t\t# I(6)TEMP.  STORAGE FOR LM VEL. VECTOR.",
+"",
+"# INITVEL STORAGE.  ALSO USED BY P31,34,35,74,75,S40.1 AND DOWNLINKED.\t(6D)",
+"",
+"DELVEET3\tEQUALS\tLMVEL +6\t# I(6) DELTA V IN INERTIAL COORDINATES.",
+"",
+"",
+"END-E4\t\tEQUALS\t\t\t# FIRST UNUSED LOCATION IN E4",
+""
+],
+"hl": [
+[
+1265,
+1273,
+"radar-test storage for R04 and R77"
+],
+[
+1275,
+1278,
+"the bug: LPS20.1 storage declared on the same words"
+]
+]
+}
+],
+"fix": [
+{
+"program": "Luminary116",
+"file": "ERASABLE_ASSIGNMENTS.agc",
+"first": 1349,
+"code": [
+"FDAIZ           ERASE                                           # I(1)",
+"#",
+"",
+"#          P34-P35 STORAGE.  DOWNLINKED.                                  (2D)",
+"",
+"DELVTPF         ERASE           +1                              # I(2) DELTA V FOR TPF",
+"#",
+"",
+"#          LPS20.1 STORAGE.  CALLED BY R65.                               (12D)",
+"",
+"LMPOS           ERASE           +5                              # I(6) TEMP. STORAGE FOR LM POS. VECTOR.",
+"LMVEL           ERASE           +5                              # I(6) TEMP. STORAGE FOR LM VEL. VECTOR.",
+"#",
+"# INITVEL STORAGE.  ALSO USED BY P31,34,35,74,75,S40.1 AND DOWNLINKED.    (6D)",
+"",
+"DELVEET3        ERASE           +5                              # I(6) DELTA V IN INERTIAL COORDINATES.",
+"",
+"## Page 120",
+"#          SOME R04(V63)-R77 STORAGE.                                     (6D)",
+"",
+"RTSTDEX         ERASE                                           # B(1)",
+"RTSTMAX         ERASE                                           # B(1)",
+"RTSTBASE        ERASE                                           # B(1)",
+"RTSTLOC         ERASE                                           # B(1)",
+"RSAMPDT         ERASE                                           # B(1)",
+"RFAILCNT        EQUALS          PBODY           +101D           # B(1)",
+"#",
+"",
+"END-E4          EQUALS                                          # FIRST UNUSED LOCATION IN E4",
+"",
+"#          SECOND DPS GUIDANCE (LUNAR LANDING)  (OVERLAY P32-35,INITVEL)  (14D)",
+"",
+"VHORIZ          EQUALS          PIPTEM          +3              # I(2) DISPLAY",
+"ANGTERM         EQUALS          VHORIZ          +2              # I(6) GUIDANCE"
+],
+"hl": [
+[
+1357,
+1360,
+"Apollo 12: LMPOS and LMVEL get their own words"
+],
+[
+1367,
+1374,
+"and the radar-test storage is separate"
+]
+]
+}
+]
+},
+{
+"n": 12,
+"status": "flew",
+"title": "Abort programs that kept the wrong deadband",
+"summary": "After one display sequence late in a descent, the abort program P71 could fly with a 0.3- or 5-degree attitude deadband instead of the nominal 1 degree.",
+"what": "P70 and P71 abort a landing and climb back to orbit, P70 on the descent engine and P71 on the ascent engine. The deadband is how far attitude may drift before the autopilot fires jets. The abort programs never set it; they kept whatever was in force. The report's sequence: P70 selected so late that the descent fuel runs out, a flashing V97N63 (engine failure), ENTER, a flashing V99N63, then ENTER again, which restores the deadband last set by the crew through R03 (V48), '.3 degrees or 5 degrees'. 'If P71 is selected now, it will run with one of these deadbands rather than the nominal 1 degree.'",
+"when": "A late abort: P70 with the descent fuel running out, then P71, after that display sequence.",
+"odds": "The report gives no likelihood; it arises only in that procedure. Effect: P71 'would ... probably either have a greater-than-nominal RCS fuel expenditure, if the .3 degree deadband is specified, or greater-than-nominal cutoff errors, if the 5 degree deadband is specified.' Avoidance: look at the residuals with V16N85E instead. Recovery: key the deadband in with V21N01.",
+"day": "Apollo 11 landed at 102:45:40 without an abort (Mission Report), so P70 and P71 were not used in the descent.",
+"doc": {
+"id": "Software anomaly report LNY-62",
+"author": "C. Schulenberg (MIT/IL)",
+"date": "28 April 1969",
+"title": "MIT/IL Software Anomaly Report LNY-62",
+"quote": "Thus the anomaly is that if the astronaut uses the above-mentioned procedure to obtain a display of his residuals (Noun 85), a subsequent selection of P71 will cause the abort program to execute with an off-nominal deadband.",
+"url": "https://www.ibiblio.org/apollo/Documents/LNY-62.pdf"
+},
+"fixnote": "Repaired in LUMINARY revision 100 ('Anomaly LNY-62 was repaired', Memo #91, 7 July 1969), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"flown": [
+{
+"program": "Luminary099",
+"file": "P70-P71.agc",
+"first": 146,
+"code": [
+"\t\tTS\tMODREG",
+"",
+"\t\tTS\tDISPDEX\t\t# INSURE DISPDEX IS POSITIVE.",
+"",
+"\t\tCCS\tQ\t\t# SET APSFLAG IF P71.",
+"\t\tCS\tFLGWRD10\t# SET APSFLAG PRIOR TO THE ENEMA.",
+"\t\tMASK\tAPSFLBIT",
+"\t\tADS\tFLGWRD10",
+"\t\tCS\tDAPBITS\t\t# DAPBITS = OCT 640 = BITS 6, 8, 9",
+"\t\tMASK\tDAPBOOLS\t# (TURN OFF: ULLAGE, DRIFT, AND XOVINHIB )",
+"\t\tTS\tDAPBOOLS",
+"",
+"\t\tCS\tFLAGWRD5\t# SET ENGONFLG.",
+"\t\tMASK\tENGONBIT",
+"\t\tADS\tFLAGWRD5",
+"",
+"\t\tCS\tPRIO30\t\t# INSURE THAT THE ENGINE IS ON, IF ARMED.",
+"\t\tEXTEND",
+"\t\tRAND\tDSALMOUT",
+"\t\tAD\tBIT13",
+"\t\tEXTEND",
+"\t\tWRITE\tDSALMOUT",
+""
+],
+"hl": [
+[
+154,
+160,
+"the abort set-up resets autopilot bits but never sets DB"
+]
+]
+}
+],
+"fix": [
+{
+"program": "Luminary116",
+"file": "P70-P71.agc",
+"first": 135,
+"code": [
+"                CCS             Q                               # SET APSFLAG IF P71.",
+"                CS              FLGWRD10                        # SET APSFLAG PRIOR TO THE ENEMA.",
+"                MASK            APSFLBIT",
+"                ADS             FLGWRD10",
+"                CS              DAPBITS                         # DAPBITS = OCT 40640 = BITS 6,8,9,15",
+"                MASK            DAPBOOLS                        # RESET ULLAGE,DRIFT,XOVRIINH,AND PULSES",
+"                TS              DAPBOOLS",
+"",
+"                CAF             1DEGDB                          # INSURE DAP DEADBAND IS SET TO 1 DEGREE",
+"                TS              DB",
+"",
+"                CS              FLAGWRD5                        # SET ENGONFLG.",
+"                MASK            ENGONBIT",
+"                ADS             FLAGWRD5",
+"",
+"                CS              PRIO30                          # INSURE THAT THE ENGINE IS ON, IF ARMED.",
+"                EXTEND",
+"                RAND            DSALMOUT"
+],
+"hl": [
+[
+143,
+144,
+"Apollo 12: the abort sets the deadband to 1 degree"
+]
+]
+}
+]
+},
+{
+"n": 13,
+"status": "flew",
+"title": "A landing program that could die before it began",
+"summary": "Grossly bad starting data could make P63's ignition algorithm exit abnormally, leaving P63 dead behind a frozen display.",
+"what": "When P63 is selected, an ignition algorithm works out when to light the descent engine, calling the landing guidance as a subroutine. In the flown program that path also ran the guidance's phase-switching logic. Bad starting conditions could satisfy the switching test, advance the phase indices, and make the guidance exit 'using a path appropriate to the powered part of the phase: the strange display is posted, then TCF ENDOFJOB.' The crew sees a non-flashing V06N63 instead of the flashing V06N61, and 'in fact P63 is dead, although 63 remains in the mode lights.'",
+"when": "At P63 selection, before ignition, only with grossly bad initial conditions.",
+"odds": "'This phenomenon has frequently been observed on NASA and Grumman simulators.' Eyles calls it 'innocuous'. Recovery: 'correct the initial conditions if you can and reselect the program.'",
+"day": "P63 went on to ignition at 102:33:05 (Mission Report). No document used here reports the abnormal exit on Apollo 11.",
+"doc": {
+"id": "LUMINARY Memo #80 (ACB L2)",
+"author": "D. Eyles",
+"date": "24 April 1969",
+"title": "Abnormal Exit from Landing Ignition Algorithm",
+"quote": "Grossly bad initial conditions can cause the landing igntion algorithm to terminate abnormally. This phenomenon has frequently been observed on NASA and Grumman simulators.",
+"url": "https://www.ibiblio.org/apollo/Documents/LUM80_text.pdf"
+},
+"fixnote": "Assembly Control Board request L2, implemented in LUMINARY revision 102 'to prevent the possibility of taking the abnormal exit from the P63 ignition algorithm that is described in LUMINARY Memo #80' (Memo #91, 7 July 1969), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"flown": [
+{
+"program": "Luminary099",
+"file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+"first": 73,
+"code": [
+"",
+"\t\tTCF\tTTF/8CL\t\t# IGNALG",
+"WHATGUID\tTCF\tTTF/8CL\t\t# BRAKQUAD",
+"\t\tTCF\tTTF/8CL\t\t# APPRQUAD",
+"\t\tTCF\tVERTGUID\t# VERTICAL",
+"",
+"# POST GUIDANCE EQUATION COMPUTATIONS:",
+"",
+"\t\tTCF\tCGCALC\t\t# IGNALG",
+"AFTRGUID\tTCF\tCGCALC\t\t# BRAKQUAD",
+"\t\tTCF\tCGCALC\t\t# APPRQUAD",
+"\t\tTCF\tSTEER?\t\t# VERTICAL",
+"\t\t",
+"## Page 799",
+"# WINDOW VECTOR COMPUTATIONS:",
+"",
+"\t\tTCF\tEXGSUB\t\t# IGNALG",
+"WHATEXIT\tTCF\tEXBRAK\t\t# BRAKQUAD",
+"\t\tTCF\tEXNORM\t\t# APPRQUAD"
+],
+"hl": [
+[
+81,
+83,
+"after guidance, all three, ignition algorithm included, go to CGCALC"
+]
+]
+},
+{
+"program": "Luminary099",
+"file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+"first": 656,
+"code": [
+"\t\tINDEX\tTARGTDEX",
+"\t\tDCA\tTCGFBRAK",
+"\t\tINCR\tBBANK",
+"\t\tINCR\tBBANK",
+"\t\tEBANK=\tTTF/8",
+"\t\tAD\tTTF/8",
+"\t\tXCH\tL",
+"\t\tAD\tTTF/8",
+"\t\tCCS\tA",
+"\t\tCCS\tL",
+"\t\tTCF\tEXTLOGIC",
+"\t\tTCF\tEXTLOGIC",
+"\t\tNOOP",
+"",
+"\t\tTC\tINTPRETX",
+"\t\tVLOAD\tUNIT",
+"\t\t\tLAND",
+"\t\tSTODL\tCG",
+"\t\t\tTTF/8",
+"\t\tDMP*\tVXSC",
+"\t\t\tGAINBRAK,1\t# NUMERO MYSTERIOSO",
+"\t\t\tANGTERM",
+"\t\tVAD",
+"\t\t\tLAND",
+"\t\tVSU\tRTB",
+"\t\t\tR",
+"\t\t\tNORMUNIT",
+"## Page 811",
+"\t\tVXV\tRTB",
+"\t\t\tLAND",
+"\t\t\tNORMUNIT",
+"\t\tSTOVL\tCG +6\t\t# SECOND ROW",
+"\t\t\tCG",
+"\t\tVXV\tVSL1",
+"\t\t\tCG +6",
+"\t\tSTORE\tCG +14",
+"\t\tEXIT",
+"",
+"#\t\t(CONTINUE TO EXTLOGIC)",
+"#",
+"# ****************************************************************************************************************",
+"# PREPARE TO EXIT",
+"# ****************************************************************************************************************",
+"#",
+"# DECIDE (1) HOW TO EXIT, AND (2) WHETHER TO SWITCH PHASES",
+"#",
+"EXTLOGIC\tINDEX\tWCHPHASE\t# WCHPHASE = 1   APPRQUAD",
+"\t\tCA\tTENDBRAK\t# WCHPHASE = 0   BRAKQUAD",
+"\t\tAD\tTTF/8",
+"\t\t",
+"EXSPOT1\t\tEXTEND",
+"\t\tINDEX\tWCHPHASE",
+"\t\tBZMF\tWHATEXIT",
+"\t\t",
+"\t\tTC\tFASTCHNG",
+"\t\t",
+"\t\tCA\tWCHPHOLD",
+"\t\tAD\tONE",
+"\t\tTS\tWCHPHASE",
+"\t\tCA\tZERO",
+"\t\tTS\tFLPASS0\t\t# RESET FLPASS0",
+"\t\t",
+"\t\tINDEX\tWCHPHOLD",
+"\t\tTCF\tWHATEXIT\t\t",
+"",
+"# ****************************************************************************************************************",
+"# ROUTINES FOR EXITING FROM LANDING GUIDANCE",
+"# ****************************************************************************************************************",
+"#",
+"# 1.\tEXGSUB IS THE RETURN WHEN GUIDSUB IS CALLED BY THE IGNITION ALGORITHM.",
+"# 2.\tEXBRAK IN THE EXIT USED DURING THE BRAKING PHASE.  IN THIS CASE UNIT(R) IS THE WINDOW POINTING VECTOR.",
+"# 3.\tEXNORM IS THE EXIT USED AT OTHER TIMES DURING THE BURN."
+],
+"hl": [
+[
+664,
+667,
+"CGCALC goes on to EXTLOGIC"
+],
+[
+702,
+719,
+"EXTLOGIC: switch phase (WCHPHASE) and take the exit"
+]
+]
+}
+],
+"fix": [
+{
+"program": "Luminary116",
+"file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+"first": 62,
+"code": [
+"",
+"                TCF             TTF/8CL                         # IGNALG",
+"WHATGUID        TCF             TTF/8CL                         # BRAKQUAD",
+"                TCF             TTF/8CL                         # APPRQUAD",
+"                TCF             VERTGUID                        # VERTICAL",
+"",
+"# POST GUIDANCE EQUATION COMPUTATIONS:",
+"",
+"                TCF             CGCALC                          # IGNALG",
+"AFTRGUID        TCF             EXTLOGIC                        # BRAKQUAD",
+"                TCF             EXTLOGIC                        # APPRQUAD",
+"                TCF             STEER?                          # VERTICAL",
+"",
+"## Page 792",
+"# WINDOW VECTOR COMPUTATIONS:",
+"",
+"                TCF             EXGSUB                          # IGNALG",
+"WHATEXIT        TCF             EXBRAK                          # BRAKQUAD",
+"                TCF             EXNORM                          # APPRQUAD"
+],
+"hl": [
+[
+70,
+72,
+"Apollo 12: only the guidance phases go to EXTLOGIC"
+]
+]
+},
+{
+"program": "Luminary116",
+"file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+"first": 680,
+"code": [
+"BRSPOT4         INDEX           WCHPHASE",
+"                TCF             AFTRGUID",
+"",
+"# ****************************************************************************************************************",
+"# NEW PHASE NOW?",
+"## Page 804",
+"# ****************************************************************************************************************",
+"",
+"EXTLOGIC        INDEX           WCHPHASE                        # IS TTF NEARER ZERO THAN CRITERION?",
+"                CA              TENDBRAK",
+"                AD              TTF/8",
+"                EXTEND",
+"                BZMF            CGCALC                          # NO",
+"",
+"                TC              FASTCHNG                        # YES:  INCREMENT WCHPHASE, ZERO FLPASS0",
+"",
+"                CA              WCHPHOLD",
+"                AD              ONE",
+"                TS              WCHPHASE",
+"                CAF             ZERO",
+"                TS              FLPASS0",
+"",
+"#               (CONTINUE TO CGCALC)",
+"",
+"# ***************************************************************************************************************",
+"# ERECT GUIDANCE-STABLE MEMBER TRANSFORMATION MATRIX",
+"# ***************************************************************************************************************",
+"",
+"CGCALC          CAF             EBANK5"
+],
+"hl": [
+[
+688,
+700,
+"the phase switch now sits before CGCALC, off that path"
+]
+]
+}
+]
 }
 ];</script>
 <script>
 {
 const B = window.BUGS, $ = id => document.getElementById(id);
-const FILTERS = [['all', 'All'], ['flew', 'Flew to the Moon'], ['waived', 'Known, left in']];
-const STATUS = {flew: 'Flew on Apollo 11', waived: 'Known, left in for Apollo 11'};
+const FILTERS = [['all', 'All'], ['seen', 'Happened on Apollo 11'], ['flew', 'Flew, never triggered'], ['waived', 'Known, left in']];
+const STATUS = {seen: 'Happened on Apollo 11', flew: 'Flew on Apollo 11, never triggered', waived: 'Known, left in for Apollo 11'};
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const two = n => String(n).padStart(2, '0');
 const GH = 'https://github.com/virtualagc/virtualagc/blob/b2608ca/';
