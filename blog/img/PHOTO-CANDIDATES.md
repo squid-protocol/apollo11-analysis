@@ -29,3 +29,22 @@ Caption caution for pick 1: the stack is usually described as listings of the Ap
 | 2 | [Apollo DSKY from CM Simulator (6378253427).jpg](https://commons.wikimedia.org/wiki/File:Apollo_DSKY_from_CM_Simulator_(6378253427).jpg), the DSKY from the main command module simulator at Johnson Space Center | CC BY 2.0 | Photo: Steve Jurvetson, CC BY 2.0, via Wikimedia Commons. |
 | 3 | [Dsky.jpg](https://commons.wikimedia.org/wiki/File:Dsky.jpg), DSKY in a command module's control panel | Public domain (the uploader's own work, 2007) | Photo: Brandrodungswanderfeldhackbau. Public domain, via Wikimedia Commons. |
 | diagram | [Apollo DSKY interface.svg](https://commons.wikimedia.org/wiki/File:Apollo_DSKY_interface.svg), every lamp and key labeled; good for post 1's verb/noun section | Public domain | Diagram: Oona Räisänen, after NASA. Public domain. |
+
+## The Instrumentation Lab and the people of the era (searched 2026-12-04)
+
+Wikimedia Commons and NASA's image library hold almost no freely licensed photos of programmers at work at the MIT Instrumentation Laboratory. The well-known pictures (people at keypunches and listings, the lab's rooms) belong to Draper and the MIT Museum; using them means asking those archives for permission. The Hamilton listings photo above is the exception, released by Draper.
+
+| Pick | File | License | Credit line / caution |
+|---|---|---|---|
+| **1** | [Charles Draper and Instrumentation Laboratory picketers 1969-04-22.jpg](https://commons.wikimedia.org/wiki/File:Charles_Draper_and_Instrumentation_Laboratory_picketers_1969-04-22.jpg): Draper, head of the lab, speaks to students picketing it ("STOP WAR RESEARCH"), three months before Apollo 11 | Public domain (no copyright notice; Digital Commonwealth) | Photo: Dennis Brearley, 1969. Public domain, via Digital Commonwealth. A strong picture of the lab's world in 1969; the caption should say what the protest was about, from a cited source. |
+| 2 | [Charles Stark Draper in 1966.agr.jpg](https://commons.wikimedia.org/wiki/File:Charles_Stark_Draper_in_1966.agr.jpg) | Public domain (US government, NIST) | Photo: National Institute of Science and Technology. |
+| 3 | [Apollo 11 Mission Control Center - landing trajectory.jpg](https://commons.wikimedia.org/wiki/File:Apollo_11_Mission_Control_Center_-_landing_trajectory.jpg), NASA S69-40021: the descent plots on Mission Control's screens | Public domain (NASA) | Photo: NASA. Suits Program Alarm. |
+| 4 | [Steve bales.jpg](https://commons.wikimedia.org/wiki/File:Steve_bales.jpg): Bales, 26, receiving a plaque from Iowa's governor, August 1969 | CC0 (released by the rights holder, Commons permission ticket 2013101610017552) | From *The Fremont Gazette*, 28 August 1969. Grainy newspaper print. |
+| 5 | [Jack Garman NASA award.jpg](https://commons.wikimedia.org/wiki/File:Jack_Garman_NASA_award.jpg): Garman receiving an award from Chris Kraft for the Apollo 11 landing | Public domain (NASA; via klabs.org) | Photo: NASA. |
+
+Avoid, or check first:
+- [Saydean Zeldin and Margaret H Hamilton.png](https://commons.wikimedia.org/wiki/File:Saydean_Zeldin_and_Margaret_H_Hamilton.png): labeled "NASA flyer", date guessed (1972), only 291x386 pixels. Its source and date are uncertain.
+- [DavidHoagNASA.jpg](https://commons.wikimedia.org/wiki/File:DavidHoagNASA.jpg): a 1971 photo uploaded as the uploader's "own work". The license claim is doubtful.
+- [J. Halcombe Laning.gif](https://commons.wikimedia.org/wiki/File:J._Halcombe_Laning.gif): a Draper photo labeled as NASA's. The claim is doubtful and the image is tiny.
+- Commons' "Don Eyles" photos (Wellcome Collection) show a different man, a malaria researcher.
+- Eldon Hall with an AGC (2004, NASA, public domain) is real but not from the era.
