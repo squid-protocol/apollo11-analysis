@@ -25,6 +25,7 @@ Status as of 2026-12-04: all 12 posts drafted, reviewed (four reviewer personas 
 | 10 | [Two Spacecraft, One Program](11-two-spacecraft-one-program.md) | `11-two-spacecraft-one-program.md` | Two spacecraft, two programs, one shared operating system and about half their code. | [twin viewer](../viewer/index.html) |
 | 11 | [Frequent Flyers](07-frequent-flyers.md) | `07-frequent-flyers.md` | Most of Apollo 11's code had flown before and flew again: every routine across 15 programs. | [lineage viewer](../lineage/index.html) |
 | 12 | [The People in the Code](10-the-people-in-the-code.md) | `10-the-people-in-the-code.md` | The programmers left themselves in the code: jokes, grand quotes, half-typed thoughts. | [easter-egg viewer](../eggs/index.html) |
+| 13 | [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) | `17-the-bugs-that-flew.md` | MIT's own bug reports, matched to the lines Apollo 11 flew; one showed up in flight. Draft; placement is the owner's call. | [bug viewer](../bugs/index.html) |
 
 File numbers are the order the drafts were started in, not the reading order; the reading order is above (and in `tools/proof.sh`).
 
@@ -67,6 +68,7 @@ python3 -I tools/interpreter_census.py ../sym-later <listing dir> <opcode table>
 python3 -I tools/interpreter_chart.py .   # blog/img/09-languages.svg
 python3 -I tools/alarm_ladder.py .      # the counts in "When to Give Up" (add --sites for every alarm call)
 python3 -I tools/eggs_data.py ../sym eggs/eggs.json   # needs the src_* transcriptions; then replace __DATA__ in eggs/template.html -> eggs/index.html
+python3 -I tools/bugs_data.py <virtualagc checkout> .   # bugs/spec.json -> bugs/bugs.json + bugs/index.html (asserts every highlighted line)
 ```
 
 Drafts with a template in `blog/src/` (05) are generated: edit the template, then run fill_snippets before build_blog.

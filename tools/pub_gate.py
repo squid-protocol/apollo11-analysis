@@ -23,6 +23,7 @@ SERIES = [  # reading order: (part, number, file)
     ('Failure', '7', '12-carry-on'), ('Failure', '8', '13-the-only-way-home'), ('Failure', '9', '14-never-would-happen'),
     ('The code as a record', '10', '11-two-spacecraft-one-program'), ('The code as a record', '11', '07-frequent-flyers'),
     ('The code as a record', '12', '10-the-people-in-the-code'),
+    ('The code as a record', '13', '17-the-bugs-that-flew'),
 ]
 
 
