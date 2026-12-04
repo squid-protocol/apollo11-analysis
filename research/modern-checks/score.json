@@ -1,0 +1,1496 @@
+{
+ "registration": "research/modern-checks/REGISTRATION.md @ 7a253dc",
+ "tolerance_lines": 2,
+ "checks": {
+  "C1": {
+   "flags_099": 57,
+   "flags_116": 57,
+   "caught_rows": [
+    6,
+    7,
+    11,
+    24
+   ],
+   "caught": 4,
+   "caught_designed_for": [
+    6,
+    7
+   ],
+   "designed_for_rows": [
+    6,
+    7
+   ],
+   "caught_held_out": [
+    11,
+    24
+   ],
+   "held_out_rows": 23,
+   "caught_coding_faults": [
+    6,
+    7,
+    11,
+    24
+   ],
+   "caught_held_out_coding_faults": [
+    11,
+    24
+   ],
+   "held_out_coding_fault_rows": 21,
+   "flags_catching_a_row": 4,
+   "unconfirmed": 53,
+   "unconfirmed_persisting_in_116": 53,
+   "control_116": {
+    "6": [
+     {
+      "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+      "line": 596,
+      "names": [
+       "ZOOM",
+       "P40ZOOMA"
+      ],
+      "in_116": false
+     }
+    ],
+    "7": [
+     {
+      "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+      "line": 596,
+      "names": [
+       "ZOOM",
+       "P40ZOOMA"
+      ],
+      "in_116": false
+     }
+    ],
+    "11": [
+     {
+      "file": "IMU_MODE_SWITCHING_ROUTINES.agc",
+      "line": 854,
+      "names": [
+       "IMUFIN20",
+       "IMUFINE"
+      ],
+      "in_116": true
+     }
+    ],
+    "24": [
+     {
+      "file": "T4RUPT_PROGRAM.agc",
+      "line": 1363,
+      "names": [
+       "NORRGMON",
+       "DAPT4S",
+       "GPMATRIX"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "T4RUPT_PROGRAM.agc",
+      "line": 1364,
+      "names": [
+       "ENDDAPT4",
+       "RESUME"
+      ],
+      "in_116": true
+     }
+    ]
+   },
+   "sample": [
+    {
+     "file": "P40-P47.agc",
+     "line": 627,
+     "names": [
+      "ACADN85",
+      "P41TABLE"
+     ],
+     "detail": "ACADN85 = P41TABLE +2; P41TABLE is code (BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:113 TCF)"
+    },
+    {
+     "file": "T4RUPT_PROGRAM.agc",
+     "line": 1331,
+     "names": [
+      "DAPT4S",
+      "GPMATRIX"
+     ],
+     "detail": "DAPT4S = GPMATRIX; GPMATRIX is code (T4RUPT_PROGRAM.agc:1335 CAE)"
+    },
+    {
+     "file": "DISPLAY_INTERFACE_ROUTINES.agc",
+     "line": 1421,
+     "names": [
+      "GOXDSPF",
+      "GOMARKF"
+     ],
+     "detail": "GOXDSPF = GOMARKF; GOMARKF is code (DISPLAY_INTERFACE_ROUTINES.agc:524 TS)"
+    },
+    {
+     "file": "DISPLAY_INTERFACE_ROUTINES.agc",
+     "line": 1420,
+     "names": [
+      "GOXDSPR",
+      "GOMARKR"
+     ],
+     "detail": "GOXDSPR = GOMARKR; GOMARKR is code (DISPLAY_INTERFACE_ROUTINES.agc:541 TS)"
+    },
+    {
+     "file": "TAGS_FOR_RELATIVE_SETLOC_AND_BLANK_BANK_CARDS.agc",
+     "line": 336,
+     "names": [
+      "ATOPOTH",
+      "ATOPCSM"
+     ],
+     "detail": "ATOPOTH = ATOPCSM; ATOPCSM is code (INTEGRATION_INITIALIZATION.agc:341 STQ)"
+    },
+    {
+     "file": "ASCENT_GUIDANCE.agc",
+     "line": 432,
+     "names": [
+      "SETXFLAG",
+      "CHECKYAW"
+     ],
+     "detail": "SETXFLAG = CHECKYAW; CHECKYAW is code (ASCENT_GUIDANCE.agc:434 SET)"
+    },
+    {
+     "file": "LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc",
+     "line": 113,
+     "names": [
+      "LUNPOS",
+      "LSPOS"
+     ],
+     "detail": "LUNPOS = LSPOS; LSPOS is code (LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc:115 SETPD)"
+    },
+    {
+     "file": "EXTENDED_VERBS.agc",
+     "line": 150,
+     "names": [
+      "TERMEXTV",
+      "ENDEXT",
+      "ENDMARK"
+     ],
+     "detail": "TERMEXTV = ENDEXT; ENDMARK is code (DISPLAY_INTERFACE_ROUTINES.agc:489 TC)"
+    },
+    {
+     "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+     "line": 192,
+     "names": [
+      "P63SPOT",
+      "P41SPOT"
+     ],
+     "detail": "P63SPOT = P41SPOT; P41SPOT is code (BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:197 TC)"
+    },
+    {
+     "file": "T4RUPT_PROGRAM.agc",
+     "line": 1086,
+     "names": [
+      "GLOCKOK",
+      "RESUME"
+     ],
+     "detail": "GLOCKOK = RESUME; RESUME is code (WAITLIST.agc:446 EXTEND)"
+    },
+    {
+     "file": "TIME_OF_FREE_FALL.agc",
+     "line": 664,
+     "names": [
+      "TCDANZIG",
+      "ENDT(X)"
+     ],
+     "detail": "TCDANZIG = ENDT(X); ENDT(X) is code (TIME_OF_FREE_FALL.agc:662 TC)"
+    },
+    {
+     "file": "DISPLAY_INTERFACE_ROUTINES.agc",
+     "line": 1406,
+     "names": [
+      "GOAGIN",
+      "PINBRNCH"
+     ],
+     "detail": "GOAGIN = PINBRNCH; PINBRNCH is code (DISPLAY_INTERFACE_ROUTINES.agc:1033 RELINT)"
+    },
+    {
+     "file": "TAGS_FOR_RELATIVE_SETLOC_AND_BLANK_BANK_CARDS.agc",
+     "line": 335,
+     "names": [
+      "ATOPTHIS",
+      "ATOPLEM"
+     ],
+     "detail": "ATOPTHIS = ATOPLEM; ATOPLEM is code (INTEGRATION_INITIALIZATION.agc:396 STQ)"
+    },
+    {
+     "file": "PHASE_TABLE_MAINTENANCE.agc",
+     "line": 67,
+     "names": [
+      "TCQ",
+      "Q+2",
+      "NEG"
+     ],
+     "detail": "TCQ = Q+2 +1; NEG is code (INTERPRETER.agc:759 INDEX)"
+    },
+    {
+     "file": "SERVICER.agc",
+     "line": 390,
+     "names": [
+      "OUTGOAVE",
+      "AVERTRN"
+     ],
+     "detail": "OUTGOAVE = AVERTRN; AVERTRN is code (SERVICER.agc:387 CA)"
+    },
+    {
+     "file": "DISPLAY_INTERFACE_ROUTINES.agc",
+     "line": 1419,
+     "names": [
+      "GOXDSP",
+      "GOMARK"
+     ],
+     "detail": "GOXDSP = GOMARK; GOMARK is code (DISPLAY_INTERFACE_ROUTINES.agc:518 TS)"
+    },
+    {
+     "file": "R60,R62.agc",
+     "line": 576,
+     "names": [
+      "R62DISP",
+      "R62FLASH"
+     ],
+     "detail": "R62DISP = R62FLASH; R62FLASH is code (R60,R62.agc:578 CAF)"
+    },
+    {
+     "file": "DISPLAY_INTERFACE_ROUTINES.agc",
+     "line": 1422,
+     "names": [
+      "GOXDSPFR",
+      "GOMARKFR"
+     ],
+     "detail": "GOXDSPFR = GOMARKFR; GOMARKFR is code (DISPLAY_INTERFACE_ROUTINES.agc:546 TS)"
+    },
+    {
+     "file": "EXTENDED_VERBS.agc",
+     "line": 152,
+     "names": [
+      "ENDEXTVB",
+      "ENDEXT",
+      "ENDMARK"
+     ],
+     "detail": "ENDEXTVB = ENDEXT; ENDMARK is code (DISPLAY_INTERFACE_ROUTINES.agc:489 TC)"
+    },
+    {
+     "file": "DISPLAY_INTERFACE_ROUTINES.agc",
+     "line": 1456,
+     "names": [
+      "LINUS",
+      "BLANKET"
+     ],
+     "detail": "LINUS = BLANKET; BLANKET is code (DISPLAY_INTERFACE_ROUTINES.agc:481 TS)"
+    }
+   ]
+  },
+  "C2a": {
+   "flags_099": 6,
+   "flags_116": 5,
+   "caught_rows": [
+    6
+   ],
+   "caught": 1,
+   "caught_designed_for": [
+    6
+   ],
+   "designed_for_rows": [
+    6,
+    7
+   ],
+   "caught_held_out": [],
+   "held_out_rows": 23,
+   "caught_coding_faults": [
+    6
+   ],
+   "caught_held_out_coding_faults": [],
+   "held_out_coding_fault_rows": 21,
+   "flags_catching_a_row": 1,
+   "unconfirmed": 5,
+   "unconfirmed_persisting_in_116": 5,
+   "control_116": {
+    "6": [
+     {
+      "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+      "line": 639,
+      "names": [
+       "ZOOM",
+       "P40ZOOMA"
+      ],
+      "in_116": false
+     }
+    ]
+   },
+   "sample": [
+    {
+     "file": "P20-P25.agc",
+     "line": 4312,
+     "names": [
+      "DESLOOP",
+      "STDESIG"
+     ],
+     "detail": "KILLTASK DESLOOP +2 -> STDESIG: not handed to WAITLIST/TWIDDLE/LONGCALL/FINDVAC/NOVAC/SPVAC/JOBWAKE anywhere"
+    },
+    {
+     "file": "P20-P25.agc",
+     "line": 2717,
+     "names": [
+      "DESLOOP",
+      "STDESIG"
+     ],
+     "detail": "KILLTASK DESLOOP +2 -> STDESIG: not handed to WAITLIST/TWIDDLE/LONGCALL/FINDVAC/NOVAC/SPVAC/JOBWAKE anywhere"
+    },
+    {
+     "file": "P20-P25.agc",
+     "line": 1008,
+     "names": [
+      "STDESIG"
+     ],
+     "detail": "KILLTASK STDESIG -> STDESIG: not handed to WAITLIST/TWIDDLE/LONGCALL/FINDVAC/NOVAC/SPVAC/JOBWAKE anywhere"
+    },
+    {
+     "file": "P20-P25.agc",
+     "line": 3218,
+     "names": [
+      "DESLOOP",
+      "STDESIG"
+     ],
+     "detail": "KILLTASK DESLOOP +2 -> STDESIG: not handed to WAITLIST/TWIDDLE/LONGCALL/FINDVAC/NOVAC/SPVAC/JOBWAKE anywhere"
+    },
+    {
+     "file": "P20-P25.agc",
+     "line": 4390,
+     "names": [
+      "DESLOOP",
+      "STDESIG"
+     ],
+     "detail": "KILLTASK DESLOOP +2 -> STDESIG: not handed to WAITLIST/TWIDDLE/LONGCALL/FINDVAC/NOVAC/SPVAC/JOBWAKE anywhere"
+    }
+   ]
+  },
+  "C2b": {
+   "flags_099": 21,
+   "flags_116": 21,
+   "caught_rows": [],
+   "caught": 0,
+   "caught_designed_for": [],
+   "designed_for_rows": [
+    6,
+    7
+   ],
+   "caught_held_out": [],
+   "held_out_rows": 23,
+   "caught_coding_faults": [],
+   "caught_held_out_coding_faults": [],
+   "held_out_coding_fault_rows": 21,
+   "flags_catching_a_row": 0,
+   "unconfirmed": 21,
+   "unconfirmed_persisting_in_116": 20,
+   "control_116": {},
+   "sample": [
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 246,
+     "names": [
+      "GOPOOFIX"
+     ],
+     "detail": "2CADR GOPOOFIX -> GOPOOFIX: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 174,
+     "names": [
+      "ZOOM",
+      "P40ZOOMA"
+     ],
+     "detail": "-2CADR ZOOM -> P40ZOOMA: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 160,
+     "names": [
+      "REDO2.17"
+     ],
+     "detail": "-2CADR REDO2.17 -> REDO2.17: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 117,
+     "names": [
+      "TASKOVER"
+     ],
+     "detail": "2CADR TASKOVER -> TASKOVER: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 242,
+     "names": [
+      "P71A"
+     ],
+     "detail": "2CADR P71A -> P71A: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 196,
+     "names": [
+      "GOABORT"
+     ],
+     "detail": "2CADR GOABORT -> GOABORT: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 281,
+     "names": [
+      "REDO5.5"
+     ],
+     "detail": "-2CADR REDO5.5 -> REDO5.5: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 238,
+     "names": [
+      "P70A"
+     ],
+     "detail": "2CADR P70A -> P70A: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 301,
+     "names": [
+      "REDO6.7"
+     ],
+     "detail": "2CADR REDO6.7 -> REDO6.7: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 263,
+     "names": [
+      "REREADAC"
+     ],
+     "detail": "-2CADR REREADAC -> REREADAC: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 277,
+     "names": [
+      "REREADAC"
+     ],
+     "detail": "-2CADR REREADAC -> REREADAC: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 297,
+     "names": [
+      "TIMEDIDR"
+     ],
+     "detail": "2CADR TIMEDIDR -> TIMEDIDR: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 267,
+     "names": [
+      "REREADAC"
+     ],
+     "detail": "-2CADR REREADAC -> REREADAC: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 200,
+     "names": [
+      "ULLAGOFF"
+     ],
+     "detail": "-2CADR ULLAGOFF -> ULLAGOFF: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 250,
+     "names": [
+      "GOPOODOO"
+     ],
+     "detail": "2CADR GOPOODOO -> GOPOODOO: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 286,
+     "names": [
+      "BIBIBIAS"
+     ],
+     "detail": "-2CADR BIBIBIAS -> BIBIBIAS: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 190,
+     "names": [
+      "REDO4.2"
+     ],
+     "detail": "-2CADR REDO4.2 -> REDO4.2: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 152,
+     "names": [
+      "RELINUS"
+     ],
+     "detail": "2CADR RELINUS -> RELINUS: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 156,
+     "names": [
+      "R22RSTRT"
+     ],
+     "detail": "2CADR R22RSTRT -> R22RSTRT: not a scheduled name"
+    },
+    {
+     "file": "RESTART_TABLES.agc",
+     "line": 113,
+     "names": [
+      "ENDOFJOB"
+     ],
+     "detail": "2CADR ENDOFJOB -> ENDOFJOB: not a scheduled name"
+    }
+   ]
+  },
+  "C3": {
+   "flags_099": 1332,
+   "flags_116": 1313,
+   "caught_rows": [
+    1,
+    2,
+    5,
+    7,
+    12,
+    14,
+    19,
+    21,
+    22
+   ],
+   "caught": 9,
+   "caught_designed_for": [
+    1,
+    5
+   ],
+   "designed_for_rows": [
+    1,
+    5
+   ],
+   "caught_held_out": [
+    2,
+    7,
+    12,
+    14,
+    19,
+    21,
+    22
+   ],
+   "held_out_rows": 23,
+   "caught_coding_faults": [
+    1,
+    2,
+    5,
+    7,
+    12,
+    14,
+    21,
+    22
+   ],
+   "caught_held_out_coding_faults": [
+    2,
+    7,
+    12,
+    14,
+    21,
+    22
+   ],
+   "held_out_coding_fault_rows": 21,
+   "flags_catching_a_row": 63,
+   "unconfirmed": 1269,
+   "unconfirmed_persisting_in_116": 1248,
+   "control_116": {
+    "1": [
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1331,
+      "names": [
+       "ATP",
+       "LMVEL"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1330,
+      "names": [
+       "ATR",
+       "LMPOS"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1330,
+      "names": [
+       "ATR",
+       "LMVEL"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1330,
+      "names": [
+       "ATR",
+       "RFAILCNT"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1329,
+      "names": [
+       "ATY",
+       "LMPOS"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1329,
+      "names": [
+       "ATY",
+       "RSAMPDT"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1329,
+      "names": [
+       "ATY",
+       "RTSTLOC"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1327,
+      "names": [
+       "LMPOS",
+       "PRATE"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1277,
+      "names": [
+       "LMPOS",
+       "RFAILCNT"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1277,
+      "names": [
+       "LMPOS",
+       "RSAMPDT"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1277,
+      "names": [
+       "LMPOS",
+       "RTSTBASE"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1277,
+      "names": [
+       "LMPOS",
+       "RTSTDEX"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1277,
+      "names": [
+       "LMPOS",
+       "RTSTLOC"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1277,
+      "names": [
+       "LMPOS",
+       "RTSTMAX"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1328,
+      "names": [
+       "LMPOS",
+       "YRATE"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1333,
+      "names": [
+       "LMVEL",
+       "PITCH"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1332,
+      "names": [
+       "LMVEL",
+       "YAW"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1327,
+      "names": [
+       "PRATE",
+       "RTSTDEX"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1328,
+      "names": [
+       "RTSTBASE",
+       "YRATE"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1328,
+      "names": [
+       "RTSTMAX",
+       "YRATE"
+      ],
+      "in_116": false
+     }
+    ],
+    "2": [
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2596,
+      "names": [
+       "ALTSAVE",
+       "MZ"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2599,
+      "names": [
+       "DALTRATE",
+       "MZ"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2598,
+      "names": [
+       "DT",
+       "MZ"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2380,
+      "names": [
+       "MUASTEER",
+       "MZ"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2499,
+      "names": [
+       "MZ",
+       "P21ALT"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2498,
+      "names": [
+       "MZ",
+       "P21GAM"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2497,
+      "names": [
+       "MZ",
+       "P21VEL"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2601,
+      "names": [
+       "MZ",
+       "QAXIS"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2380,
+      "names": [
+       "MZ",
+       "RMAG"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2600,
+      "names": [
+       "MZ",
+       "UHYP"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2380,
+      "names": [
+       "MZ",
+       "VG"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2605,
+      "names": [
+       "RUNIT",
+       "WHCHREAD"
+      ],
+      "in_116": false
+     }
+    ],
+    "5": [
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1472,
+      "names": [
+       "GOUT",
+       "VSUN"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1574,
+      "names": [
+       "OMEGAM1",
+       "VSUN"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1575,
+      "names": [
+       "OMEGAM2",
+       "VEC1"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1575,
+      "names": [
+       "OMEGAM2",
+       "VMOON"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1576,
+      "names": [
+       "OMEGAM3",
+       "SAX"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1576,
+      "names": [
+       "OMEGAM3",
+       "VEC2"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1535,
+      "names": [
+       "SAX",
+       "SNTH"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1535,
+      "names": [
+       "SNTH",
+       "VEC2"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1471,
+      "names": [
+       "STARAD",
+       "VEARTH"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1532,
+      "names": [
+       "U2",
+       "VSUN"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1534,
+      "names": [
+       "UR1",
+       "VEC1"
+      ],
+      "in_116": false
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1534,
+      "names": [
+       "UR1",
+       "VMOON"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1569,
+      "names": [
+       "VARIANCE",
+       "VEARTH"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1530,
+      "names": [
+       "VEARTH",
+       "VTARGET"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1488,
+      "names": [
+       "VEC1",
+       "VMOON"
+      ],
+      "in_116": false
+     }
+    ],
+    "7": [
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 673,
+      "names": [
+       "AVEGEXIT",
+       "AVGEXIT"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 672,
+      "names": [
+       "AVEGEXIT",
+       "GDT/2"
+      ],
+      "in_116": true
+     }
+    ],
+    "12": [
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1898,
+      "names": [
+       "ABSEDOTP",
+       "EDOTSQ"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1898,
+      "names": [
+       "ABSTJ",
+       "EDOTSQ"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2047,
+      "names": [
+       "DAPTEMP1",
+       "EDOTSQ"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1898,
+      "names": [
+       "EDOTSQ",
+       "K2THETA"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1898,
+      "names": [
+       "EDOTSQ",
+       "ROTEMP1"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 1898,
+      "names": [
+       "EDOTSQ",
+       "TEMP31"
+      ],
+      "in_116": true
+     }
+    ],
+    "14": [
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2534,
+      "names": [
+       "DELVIMU",
+       "FLPASS0"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2534,
+      "names": [
+       "FLPASS0",
+       "ZSMD"
+      ],
+      "in_116": true
+     }
+    ],
+    "19": [
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2510,
+      "names": [
+       "MKDEX",
+       "TTF/8TMP"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2510,
+      "names": [
+       "PLANVEC",
+       "TTF/8TMP"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2510,
+      "names": [
+       "RPASS3",
+       "TTF/8TMP"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 2510,
+      "names": [
+       "TTF/8TMP",
+       "VN1"
+      ],
+      "in_116": true
+     }
+    ],
+    "21": [
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 673,
+      "names": [
+       "AVEGEXIT",
+       "AVGEXIT"
+      ],
+      "in_116": true
+     },
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 673,
+      "names": [
+       "AVGEXIT",
+       "GDT/2"
+      ],
+      "in_116": true
+     }
+    ],
+    "22": [
+     {
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "line": 598,
+      "names": [
+       "MODEA",
+       "TANG"
+      ],
+      "in_116": true
+     }
+    ]
+   },
+   "sample": [
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 2435,
+     "names": [
+      "ABVEL",
+      "VACT1"
+     ],
+     "detail": "ABVEL (0o3471, 2w, line 2435) and VACT1 (0o3471, 6w, line 2200) share 2 cell(s) from 0o3471; ABVEL written in ['BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE', 'SERVICER'], VACT1 in ['P32-P35,_P72-P75']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 1341,
+     "names": [
+      "/LAND/",
+      "VINIT"
+     ],
+     "detail": "/LAND/ (0o2332, 2w, line 1341) and VINIT (0o2330, 6w, line 1252) share 2 cell(s) from 0o2332; /LAND/ written in ['P12'], VINIT in ['LAMBERT_AIMPOINT_GUIDANCE', 'P34-P35,_P74-P75', 'P40-P47']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 1305,
+     "names": [
+      "DELVEET1",
+      "TBUP"
+     ],
+     "detail": "DELVEET1 (0o2266, 6w, line 1175) and TBUP (0o2270, 2w, line 1305) share 2 cell(s) from 0o2270; DELVEET1 written in ['P32-P35,_P72-P75'], TBUP in ['ASCENT_GUIDANCE', 'P12', 'P70-P71']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 377,
+     "names": [
+      "CODE",
+      "DXCRIT"
+     ],
+     "detail": "CODE (0o124, 1w, line 284) and DXCRIT (0o124, 1w, line 377) share 1 cell(s) from 0o124; CODE written in ['PINBALL_GAME__BUTTONS_AND_LIGHTS'], DXCRIT in ['LUNAR_LANDING_GUIDANCE_EQUATIONS']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 2349,
+     "names": [
+      "SAVLEMV",
+      "VEX"
+     ],
+     "detail": "SAVLEMV (0o3737, 6w, line 2349) and VEX (0o3742, 2w, line 2310) share 2 cell(s) from 0o3742; SAVLEMV written in ['P20-P25'], VEX in ['P40-P47']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 1746,
+     "names": [
+      "EDOTR",
+      "RRATEDIF"
+     ],
+     "detail": "EDOTR (0o3037, 1w, line 1744) and RRATEDIF (0o3037, 1w, line 1746) share 1 cell(s) from 0o3037; EDOTR written in ['P-AXIS_RCS_AUTOPILOT'], RRATEDIF in ['Q,R-AXES_RCS_AUTOPILOT']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 1100,
+     "names": [
+      "BASEOTV",
+      "HPERX"
+     ],
+     "detail": "BASEOTV (0o2117, 6w, line 1100) and HPERX (0o2121, 2w, line 1086) share 2 cell(s) from 0o2121; BASEOTV written in ['R31'], HPERX in ['R30']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 1115,
+     "names": [
+      "RANGE",
+      "RTHETA"
+     ],
+     "detail": "RANGE (0o2200, 18w, line 1113) and RTHETA (0o2204, 2w, line 1115) share 2 cell(s) from 0o2204; RANGE written in ['P34-P35,_P74-P75', 'R31'], RTHETA in ['P34-P35,_P74-P75', 'R31']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 1223,
+     "names": [
+      "RONE",
+      "RPASS36"
+     ],
+     "detail": "RONE (0o2206, 6w, line 1116) and RPASS36 (0o2206, 6w, line 1223) share 6 cell(s) from 0o2206; RONE written in ['R30', 'R31', 'R63'], RPASS36 in ['P34-P35,_P74-P75']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 2344,
+     "names": [
+      "SS",
+      "UYVECT"
+     ],
+     "detail": "SS (0o3732, 2w, line 2296) and UYVECT (0o3725, 6w, line 2344) share 1 cell(s) from 0o3732; SS written in ['P40-P47'], UYVECT in ['P20-P25']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 2497,
+     "names": [
+      "LOSDESRD",
+      "P21VEL"
+     ],
+     "detail": "LOSDESRD (0o3711, 6w, line 2342) and P21VEL (0o3711, 2w, line 2497) share 2 cell(s) from 0o3711; LOSDESRD written in ['P20-P25'], P21VEL in ['GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 2497,
+     "names": [
+      "MY",
+      "P21VEL"
+     ],
+     "detail": "MY (0o3704, 6w, line 2379) and P21VEL (0o3711, 2w, line 2497) share 1 cell(s) from 0o3711; MY written in ['P20-P25'], P21VEL in ['GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 1291,
+     "names": [
+      "DELVEET2",
+      "HBEAMNB"
+     ],
+     "detail": "DELVEET2 (0o2274, 6w, line 1176) and HBEAMNB (0o2272, 6w, line 1291) share 4 cell(s) from 0o2274; DELVEET2 written in ['P32-P35,_P72-P75'], HBEAMNB in ['SERVICER']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 2596,
+     "names": [
+      "ALTSAVE",
+      "P21VEL"
+     ],
+     "detail": "ALTSAVE (0o3712, 2w, line 2596) and P21VEL (0o3711, 2w, line 2497) share 1 cell(s) from 0o3712; ALTSAVE written in ['LANDING_ANALOG_DISPLAYS'], P21VEL in ['GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 1523,
+     "names": [
+      "DIFEQCNT",
+      "XPREV"
+     ],
+     "detail": "DIFEQCNT (0o1500, 44w, line 910) and XPREV (0o1552, 2w, line 1523) share 2 cell(s) from 0o1552; DIFEQCNT written in ['INTEGRATION_INITIALIZATION', 'ORBITAL_INTEGRATION'], XPREV in ['CONIC_SUBROUTINES']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 1761,
+     "names": [
+      "DXERROR",
+      "DZERROR"
+     ],
+     "detail": "DXERROR (0o3046, 6w, line 1759) and DZERROR (0o3052, 1w, line 1761) share 1 cell(s) from 0o3052; DXERROR written in ['P-AXIS_RCS_AUTOPILOT'], DZERROR in ['P-AXIS_RCS_AUTOPILOT', 'Q,R-AXES_RCS_AUTOPILOT']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 2638,
+     "names": [
+      "NIGNLOOP",
+      "VGVECT"
+     ],
+     "detail": "NIGNLOOP (0o3646, 1w, line 2559) and VGVECT (0o3645, 6w, line 2638) share 1 cell(s) from 0o3646; NIGNLOOP written in ['THE_LUNAR_LANDING'], VGVECT in ['ASCENT_GUIDANCE']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 1582,
+     "names": [
+      "TDESIRED",
+      "TEMPVAR"
+     ],
+     "detail": "TDESIRED (0o2670, 2w, line 1526) and TEMPVAR (0o2667, 3w, line 1582) share 2 cell(s) from 0o2670; TDESIRED written in ['P34-P35,_P74-P75'], TEMPVAR in ['MEASUREMENT_INCORPORATION']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 729,
+     "names": [
+      "ATTCADR",
+      "ATTPRIO"
+     ],
+     "detail": "ATTCADR (0o1307, 3w, line 728) and ATTPRIO (0o1311, 1w, line 729) share 1 cell(s) from 0o1311; ATTCADR written in ['FRESH_START_AND_RESTART', 'IMU_MODE_SWITCHING_ROUTINES', 'KALCMANU_STEERING'], ATTPRIO in ['IMU_MODE_SWITCHING_ROUTINES']"
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "line": 1545,
+     "names": [
+      "LANDLONG",
+      "RTNTR"
+     ],
+     "detail": "LANDLONG (0o2710, 1w, line 1452) and RTNTR (0o2710, 1w, line 1545) share 1 cell(s) from 0o2710; LANDLONG written in ['P51-P53'], RTNTR in ['CONIC_SUBROUTINES']"
+    }
+   ]
+  }
+ },
+ "C2_info": {
+  "Luminary099": {
+   "scheduler_call_forms": {
+    "TC WAITLIST / EBANK= / 2CADR NAME": 44,
+    "TC FINDVAC / EBANK= / 2CADR NAME": 41,
+    "TC NOVAC / EBANK= / 2CADR NAME": 30,
+    "TC TWIDDLE / ADRES NAME": 22,
+    "TC JOBWAKE, no named target": 11,
+    "TC LONGCALL / EBANK= / 2CADR NAME": 4,
+    "TC TWIDDLE / EBANK= / ADRES NAME": 4,
+    "TC SPVAC, no named target": 2,
+    "CAF K / TC SPVAC  (K GENADR NAME)": 1,
+    "TC FINDVAC / EBANK= / SBANK= / 2CADR NAME": 1,
+    "TC FINDVAC, target in A (no named CADR)": 1,
+    "CAF K / TC JOBWAKE  (K CADR NAME)": 1,
+    "CA K / TC JOBWAKE  (K CADR NAME)": 1,
+    "TC NOVAC, no named target": 1,
+    "TC WAITLIST, no named target": 1,
+    "TC FINDVAC, no named target": 1
+   },
+   "scheduler_calls": 166,
+   "scheduled_names": 134,
+   "killtask_sites": 11,
+   "killtask_unnamed": 0,
+   "restart_entries": 38
+  },
+  "Luminary116": {
+   "scheduler_call_forms": {
+    "TC WAITLIST / EBANK= / 2CADR NAME": 44,
+    "TC FINDVAC / EBANK= / 2CADR NAME": 41,
+    "TC NOVAC / EBANK= / 2CADR NAME": 30,
+    "TC TWIDDLE / ADRES NAME": 22,
+    "TC JOBWAKE, no named target": 11,
+    "TC LONGCALL / EBANK= / 2CADR NAME": 4,
+    "TC TWIDDLE / EBANK= / ADRES NAME": 4,
+    "TC SPVAC, no named target": 2,
+    "CAF K / TC SPVAC  (K GENADR NAME)": 1,
+    "TC FINDVAC / EBANK= / SBANK= / 2CADR NAME": 1,
+    "TC FINDVAC, target in A (no named CADR)": 1,
+    "CAF K / TC JOBWAKE  (K CADR NAME)": 1,
+    "CA K / TC JOBWAKE  (K CADR NAME)": 1,
+    "TC NOVAC, no named target": 1,
+    "TC WAITLIST, no named target": 1,
+    "TC FINDVAC, no named target": 1
+   },
+   "scheduler_calls": 166,
+   "scheduled_names": 133,
+   "killtask_sites": 11,
+   "killtask_unnamed": 0,
+   "restart_entries": 39
+  }
+ },
+ "C3_info": {
+  "Luminary099": {
+   "erasable_names": 1520,
+   "overlapping_pairs": 2303,
+   "names_written": 1102,
+   "write_lines": 4746,
+   "write_forms": {
+    "basic TS": 2071,
+    "basic DXCH": 672,
+    "interp STORE": 475,
+    "basic XCH": 357,
+    "interp STOVL": 221,
+    "basic ADS": 217,
+    "interp STODL": 157,
+    "basic DAS": 133,
+    "interp STCALL": 127,
+    "basic INCR": 108,
+    "basic LXCH": 106,
+    "interp STQ (first of line, exact)": 72,
+    "interp SSP (second of line, exact)": 27,
+    "interp SSP (first of line, exact)": 25,
+    "basic DIM": 10,
+    "interp STQ (second of line, exact)": 5,
+    "basic AUG": 4,
+    "interp STODL*": 3,
+    "interp SSP unresolved": 2,
+    "interp STOVL*": 1
+   }
+  },
+  "Luminary116": {
+   "erasable_names": 1529,
+   "overlapping_pairs": 2284,
+   "names_written": 1104,
+   "write_lines": 4740,
+   "write_forms": {
+    "basic TS": 2085,
+    "basic DXCH": 665,
+    "interp STORE": 466,
+    "basic XCH": 360,
+    "basic ADS": 217,
+    "interp STOVL": 216,
+    "interp STODL": 151,
+    "basic DAS": 137,
+    "interp STCALL": 126,
+    "basic LXCH": 109,
+    "basic INCR": 108,
+    "interp STQ (first of line, exact)": 71,
+    "interp SSP (second of line, exact)": 28,
+    "interp SSP (first of line, exact)": 21,
+    "basic DIM": 11,
+    "interp STQ (second of line, exact)": 5,
+    "basic AUG": 4,
+    "interp STODL*": 3,
+    "interp SSP unresolved": 2,
+    "interp STOVL*": 1
+   }
+  }
+ }
+}

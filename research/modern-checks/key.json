@@ -1,0 +1,453 @@
+{
+ "source": "research/fixes-after-apollo11/catalogue-099-116.md, section \"Faults in the flown Apollo 11 program, confirmed in code\"",
+ "note": "Line ranges are Luminary099 (Virtual AGC b2608ca). Rows 18 and 19 are not coding faults (registration). designed_for: the checks built knowing that row (registration \"Bias\").",
+ "rows": [
+  {
+   "row": 1,
+   "id": "LNY-66",
+   "title": "LNY-66, radar-test storage shared with P25 tracking",
+   "source": "ERASABLE_ASSIGNMENTS 1267-1277",
+   "ranges": [
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "start": 1267,
+     "end": 1277
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": [
+    "C3"
+   ]
+  },
+  {
+   "row": 2,
+   "id": "LNY-61",
+   "title": "LNY-61, restart during P20/P22 mark incorporation",
+   "source": "P20-P25 3829-3834, 3893-3898",
+   "ranges": [
+    {
+     "file": "P20-P25.agc",
+     "start": 3829,
+     "end": 3834
+    },
+    {
+     "file": "P20-P25.agc",
+     "start": 3893,
+     "end": 3898
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 3,
+   "id": "LNY-71",
+   "title": "LNY-71, P22 pre-designate branches into basic code",
+   "source": "P20-P25 966-971",
+   "ranges": [
+    {
+     "file": "P20-P25.agc",
+     "start": 966,
+     "end": 971
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 4,
+   "id": "LNY-72",
+   "title": "LNY-72, unstoppable 511 alarms after rejecting the 523 alarm",
+   "source": "SERVICER 1647-1652, 749-787",
+   "ranges": [
+    {
+     "file": "SERVICER.agc",
+     "start": 1647,
+     "end": 1652
+    },
+    {
+     "file": "SERVICER.agc",
+     "start": 749,
+     "end": 787
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 5,
+   "id": "LNY-74",
+   "title": "LNY-74, P57 lunar-surface alignment storage clash",
+   "source": "ERASABLE_ASSIGNMENTS 1471-1473, 1488-1489",
+   "ranges": [
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "start": 1471,
+     "end": 1473
+    },
+    {
+     "file": "ERASABLE_ASSIGNMENTS.agc",
+     "start": 1488,
+     "end": 1489
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": [
+    "C3"
+   ]
+  },
+  {
+   "row": 6,
+   "id": "LNY-63",
+   "title": "LNY-63, throttle-up task not cancelled after a P40 engine failure",
+   "source": "BURN,_BABY,_BURN 488, 596, 639-640",
+   "ranges": [
+    {
+     "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+     "start": 488,
+     "end": 488
+    },
+    {
+     "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+     "start": 596,
+     "end": 596
+    },
+    {
+     "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+     "start": 639,
+     "end": 640
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": [
+    "C1",
+    "C2a",
+    "C2b"
+   ]
+  },
+  {
+   "row": 7,
+   "id": "LNY-64",
+   "title": "LNY-64, restart between P63 ignition and throttle-up",
+   "source": "BURN,_BABY,_BURN 403-412, 573-596",
+   "ranges": [
+    {
+     "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+     "start": 403,
+     "end": 412
+    },
+    {
+     "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+     "start": 573,
+     "end": 596
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": [
+    "C1",
+    "C2a",
+    "C2b"
+   ]
+  },
+  {
+   "row": 8,
+   "id": "LNY-73",
+   "title": "LNY-73, Recycle on the P63 V06N61 display goes to the engine-fail routine",
+   "source": "BURN,_BABY,_BURN 762-767",
+   "ranges": [
+    {
+     "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+     "start": 762,
+     "end": 767
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 9,
+   "id": "LNY-62",
+   "title": "LNY-62, abort programs keep the last deadband",
+   "source": "P70-P71 154-158",
+   "ranges": [
+    {
+     "file": "P70-P71.agc",
+     "start": 154,
+     "end": 158
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 10,
+   "id": "LNY-58",
+   "title": "LNY-58, radar verbs not locked out during R12",
+   "source": "EXTENDED_VERBS 813-816",
+   "ranges": [
+    {
+     "file": "EXTENDED_VERBS.agc",
+     "start": 813,
+     "end": 816
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 11,
+   "id": "LNY-67",
+   "title": "LNY-67, wrong alarm class for a KALCMANU conflict",
+   "source": "IMU_MODE_SWITCHING_ROUTINES 855-860",
+   "ranges": [
+    {
+     "file": "IMU_MODE_SWITCHING_ROUTINES.agc",
+     "start": 855,
+     "end": 860
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 12,
+   "id": "LNY-69",
+   "title": "LNY-69, spurious downward RCS firing in ascent",
+   "source": "TJET_LAW 157-160",
+   "ranges": [
+    {
+     "file": "TJET_LAW.agc",
+     "start": 157,
+     "end": 160
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 13,
+   "id": "ACB L1",
+   "title": "ACB L1, P66 with the DAP in AUTO",
+   "source": "LUNAR_LANDING_GUIDANCE_EQUATIONS 203-207",
+   "ranges": [
+    {
+     "file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+     "start": 203,
+     "end": 207
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 14,
+   "id": "ACB L2",
+   "title": "ACB L2, abnormal exit from the P63 ignition algorithm",
+   "source": "LUNAR_LANDING_GUIDANCE_EQUATIONS 81-83, 664-667, 702-719",
+   "ranges": [
+    {
+     "file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+     "start": 81,
+     "end": 83
+    },
+    {
+     "file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+     "start": 664,
+     "end": 667
+    },
+    {
+     "file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+     "start": 702,
+     "end": 719
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 15,
+   "id": "LNY-76",
+   "title": "LNY-76, Noun 60 altitude updated every 2 seconds in P66",
+   "source": "PINBALL_NOUN_TABLES 726",
+   "ranges": [
+    {
+     "file": "PINBALL_NOUN_TABLES.agc",
+     "start": 726,
+     "end": 726
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 16,
+   "id": "LNY-68",
+   "title": "LNY-68, P57 gyro torquing collides with IMU compensation",
+   "source": "P51-P53 1839-1848",
+   "ranges": [
+    {
+     "file": "P51-P53.agc",
+     "start": 1839,
+     "end": 1848
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 17,
+   "id": "LNY-87",
+   "title": "LNY-87, unwanted V50N72 in P22",
+   "source": "P20-P25 934-936",
+   "ranges": [
+    {
+     "file": "P20-P25.agc",
+     "start": 934,
+     "end": 936
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 18,
+   "id": "RCS jets on the lunar surface",
+   "title": "RCS jets on the lunar surface",
+   "source": "THE_LUNAR_LANDING 295-302; Memo #94 item 7",
+   "ranges": [
+    {
+     "file": "THE_LUNAR_LANDING.agc",
+     "start": 295,
+     "end": 302
+    }
+   ],
+   "coding_fault": false,
+   "designed_for": []
+  },
+  {
+   "row": 19,
+   "id": "P64 deadband and LNY-79 roll oscillation",
+   "title": "P64 deadband and LNY-79 roll oscillation",
+   "source": "LUNAR_LANDING_GUIDANCE_EQUATIONS 269-277 with the 1-degree PFLITEDB",
+   "ranges": [
+    {
+     "file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+     "start": 269,
+     "end": 277
+    }
+   ],
+   "coding_fault": false,
+   "designed_for": []
+  },
+  {
+   "row": 20,
+   "id": "LNY-89",
+   "title": "LNY-89, backwards state-vector integration in P00/P27 (seen on Apollo 11)",
+   "source": "INTEGRATION_INITIALIZATION 762-766",
+   "ranges": [
+    {
+     "file": "INTEGRATION_INITIALIZATION.agc",
+     "start": 762,
+     "end": 766
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 21,
+   "id": "LNY-90",
+   "title": "LNY-90, V97 engine-fail display overwritten before throttle-up",
+   "source": "BURN,_BABY,_BURN 451-453, 956; LUNAR_LANDING_GUIDANCE_EQUATIONS 849-862",
+   "ranges": [
+    {
+     "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+     "start": 451,
+     "end": 453
+    },
+    {
+     "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+     "start": 956,
+     "end": 956
+    },
+    {
+     "file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+     "start": 849,
+     "end": 862
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 22,
+   "id": "LNY-81",
+   "title": "LNY-81, RR desired-angle load overwritten",
+   "source": "P20-P25 2609-2622, 4817-4820",
+   "ranges": [
+    {
+     "file": "P20-P25.agc",
+     "start": 2609,
+     "end": 2622
+    },
+    {
+     "file": "P20-P25.agc",
+     "start": 4817,
+     "end": 4820
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 23,
+   "id": "PCR 847",
+   "title": "PCR 847, possible pitchover lock-out in ascent",
+   "source": "ASCENT_GUIDANCE 443-455",
+   "ranges": [
+    {
+     "file": "ASCENT_GUIDANCE.agc",
+     "start": 443,
+     "end": 455
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 24,
+   "id": "PCR 848",
+   "title": "PCR 848, RR CDUs stealing memory cycles",
+   "source": "T4RUPT_PROGRAM 1290, 1363",
+   "ranges": [
+    {
+     "file": "T4RUPT_PROGRAM.agc",
+     "start": 1290,
+     "end": 1290
+    },
+    {
+     "file": "T4RUPT_PROGRAM.agc",
+     "start": 1363,
+     "end": 1363
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  },
+  {
+   "row": 25,
+   "id": "LNY-91",
+   "title": "LNY-91, false CDU-fail alarm in P20 during an RR CDU zero",
+   "source": "T4RUPT_PROGRAM 1207-1210",
+   "ranges": [
+    {
+     "file": "T4RUPT_PROGRAM.agc",
+     "start": 1207,
+     "end": 1210
+    }
+   ],
+   "coding_fault": true,
+   "designed_for": []
+  }
+ ]
+}
