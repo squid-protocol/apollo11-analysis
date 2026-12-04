@@ -9,105 +9,119 @@ Three fact problems turned up in the drafts. Each is flagged where it occurs:
 
 ---
 
-## Post 5. Math in Slices
+## Post 5. Math Against the Clock
+
+**Recut 2026-12-03 (proposal for the owner).** This post merges the old post 4's timing half (the conic price list, the Kepler search and its twenty-try cap; from `math-against-the-clock.md`) with the old post 5, "Math in Slices" (from draft 03 plus 02's scheduler section). They were one story told twice: post 4 showed the prices and handed over a one-paragraph "why the time mattered" bridge; post 5 opened by linking back to those prices to explain why they were written. Now one post carries the thread: price → the beat it had to fit → slices → what happened when the slices ran out. Post 4 keeps the bits (fixed point, recipes, Encke). The previous outlines are in git at a8d0942.
 
 ### 1. Title / subtitle
-- Title: **Math in Slices** (keep).
-- Subtitle: keep the draft's, or tighter (SUGGESTION): "How Apollo 11's computer took turns by rank, cut long math into pieces, and restarted on purpose when it ran out of room."
+- Title: **Math Against the Clock** (the owner's original title for the math piece; it now names the whole thread). Alternatives: "Every Calculation Had a Price" (old post 4's title); "Math in Slices" (old post 5's; good as a section head for E).
+- Subtitle (SUGGESTION): "Every calculation priced in seconds, cut into slices around a two-second beat, and thrown away on purpose when the slices ran out."
 
 ### 2. Message / takeaway
-- **Message:** The computer took turns by rank, cut long math into slices, and when it ran out of room it restarted on purpose, keeping only the work that had left a checkpoint.
-- **Reader takeaway:** "Apollo's computer didn't do everything at once. It ran the most urgent job first, paused long calculations and picked them up later, and had a planned way to throw work away when it was overloaded. That's what 1201 and 1202 meant: no room left, so start over from the checkpoints."
+- **Message:** Long math was priced in seconds because it had to fit, in slices, around a navigation beat that never waited; when the slices ran out, the computer threw work away on purpose and kept only what had left a checkpoint.
+- **Reader takeaway:** "The programmers wrote the cost of each calculation into the code, capped the number of tries, and let urgent work cut in between any two steps. The computer ran the most urgent job first and had a planned way to throw work away when it was overloaded. That's what 1201 and 1202 meant: no room left, so start over from the checkpoints."
 
 ### 3. Opening (hook)
-- **Primary:** open on the clock that never waits. `CA 2SECS # WAIT TWO SECONDS FOR READACCS` (L SERVICER.agc:82). Every two seconds, whatever else was going on, a hardware timer started a fresh copy of navigation. Then pose the post's question: one processor, a beat that never waits, and much more work than fits. How do you share?
-- **Alternative** (draft EDITOR note): the DSKY's COMP ACTY light flickering during descent. This needs a source (crew debrief or ALSJ commentary), so it is OPEN.
+- **Primary:** the Lambert comment pair, a mathematician's guarantee beside a stopwatch.
+  - `# LY .105 SECONDS FOR INITIALIZATION, .069 SECONDS FOR FINAL COMPUTATIONS, PLUS .205 SECONDS FOR EACH ITERATION.` (L `CONIC_SUBROUTINES.agc:193`; the line before ends "THE AGC COMPUTATION TIME IS APPROXIMATE-")
+  - `TWENTY ITERATIONS ARE SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS.` (line 226)
+  - Arithmetic: .105 + 20 x .205 + .069 = 4.274 s, "at most about 4.3 seconds". Key sentence: "Twenty iterations is four seconds, on a computer that had to fly the spacecraft every two."
+- **Then turn** to the clock that never waits: `CA 2SECS # WAIT TWO SECONDS FOR READACCS` (L SERVICER.agc:82). The post's question: one processor, a beat that never waits, a four-second calculation. How do you share?
+- **Alternative** (draft EDITOR note): the DSKY's COMP ACTY light flickering during descent. Needs a source (crew debrief or ALSJ commentary), so it is OPEN.
 - **Alternative B:** the interpreter's sentence `CCS NEWJOB # SEE IF A JOB OF HIGHER PRIORITY IS` / `PRESENT, AND IF SO, CHANGE JOBS.` (L INTERPRETER.agc:92-93), "the sentence the computer said to itself before every vector instruction". Calling it the most-executed line is an unchecked claim, so do not say that.
 
 ### 4. Paragraph outline
 
-**A. The short version** (keep the draft's summary box, revised)
-- ¶1. One processor, many jobs, one rule: take turns by rank. Long math runs in the gaps, in slices. Every waiting job needs a slot. When the slots run out you get alarm 1202 (no core set) or 1201 (no VAC area), then a planned restart from checkpoints, in a fraction of a second. Drop "slower than a modern pocket calculator" unless it is sourced (draft's own OPEN). The machine figures (cycle time, memory) belong to posts 1 and 4: link, don't restate.
+**A. The short version** (old 5 §A, extended)
+- ¶1. One summary box: every long calculation had a price in seconds; one processor, many jobs, one rule: take turns by rank. Long math runs in the gaps, in slices. Every waiting job needs a slot. When the slots run out you get alarm 1202 (no core set) or 1201 (no VAC area), then a planned restart from checkpoints, in a fraction of a second. Drop "slower than a modern pocket calculator" unless sourced. Machine figures belong to post 1: link, don't restate.
 
-**B. One processor, many jobs** (draft §1)
-- ¶2. Every job had a priority number. The Executive ran the highest-priority ready job. A newcomer took over only if it ranked **strictly higher**, and only when the running job checked in. Source: L EXECUTIVE.agc:197-200 ("THIS INDEX INSTRUCTION INSURES THAT THE / HIGHEST ACTIVE PRIORITY WILL BE COMPARED / WITH THE NEW PRIORITY TO SEE IF NEWJOB / SHOULD BE SET TO SIGNAL A SWITCH.").
-- ¶3. The landing's job list by rank, as a small inline table or ladder graphic. SERVICER 20 (biggest, so lowest; it gets what is left). 1/GYRO 21 ("PRIO GREATER THAN SERVICER", L IMU_COMPENSATION_PACKAGE.agc:111). Keystrokes and displays 30 (`CHRPRIO OCT 30000 # EXEC PRIORITY OF CHARIN`, L PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:3428). Radar reads 32. The orbit display job at 7 (`CAF PRIO7 # LESS THAN LAMBERT`, L R30.agc:275): it ranks itself against other math, not against other jobs. Do NOT give the full descent job table: post 6 owns it.
-- ¶4. Plant the paradox, payoff in post 6: looking at a number on the display (30) outranked flying the spacecraft (20). One sentence, then a link to post 6.
-- ¶5. A one-sentence pointer to the design choice: "The other way to share a processor is a timetable. Section F comes back to why MIT didn't." Keep the boxcar out of here (see the placement decision under F).
+**B. The price list** (old 4 §A)
+- ¶2. Lambert's problem in plain English: what velocity gets me from here to there in a given time (the hook's routine).
+- ¶3. Kepler, the routine that predicts where a spacecraft will be: `# GUESS, XKFPNEW.  THE AGC COMPUTATION TIME IS APPROXIMATELY .061 SECONDS FOR INITIALIZATION, .065 SECONDS FOR THE` / `# FINAL COMPUTATIONS, PLUS .083 SECONDS FOR EACH ITERATION.` (L lines 95-96; "XKFPNEW" [sic]: Virtual AGC reads XKFPNEW too, and so does Comanche's copy (`Comanche055/CONIC_SUBROUTINES.agc:100`); the variable is XKEPNEW (line 113); mark [sic]). **This post is the one home for this quote** (post 2 links here).
+- ¶4. The whole conic price list. Every subroutine in the section is priced (L `CONIC_SUBROUTINES.agc`): Kepler (.061 + .083/iteration + .065; 95-96), Lambert (.105 + .205/iteration + .069; 192-193), Time-theta ".292 SECONDS" (311), Time-radius ".363 SECONDS" (420), Apsides ".103 SECONDS" (537). Section headers: `PROGRAM DESCRIPTION - TIME-THETA SUBROUTINE` (293), `TIME-RADIUS` (395), `APSIDES` (519). **Figure: a "receipt"** listing each routine and its price, with a bar against the two-second beat. The bar is the bridge to C.
+- ¶5. Why a price list at all: "Designers needed to know how many seconds of computer time it would take, so they could tell whether the answer would be ready before a burn or before the crew needed a display" (from the math draft's "Why they timed it"). The rest of the post is the reason.
 
-**C. A clock that never waits** (draft §2, plus layer 1 of "Why they timed it")
+**C. A clock that never waits** (old 5 §C)
 - ¶6. Waitlist tasks: tiny timed routines fired by a hardware clock. They jump ahead of every job and get out fast.
-- ¶7. READACCS, every two seconds. It reads the accelerometers, then hands the real work to a job: `CA PRIO20` / `TC FINDVAC` / `2CADR SERVICER # SET UP SERVICER JOB` (L SERVICER.agc:106-109).
-- ¶8. A detail that shows how tight the timing was: READACCS nudges its own timer so the autopilot's interrupt falls "APPROXIMATELY 70 MILLISECONDS" later, "SO THAT THE PAXIS / RUPT WOULD NOT OCCUR SIMULTANEOUSLY / WITH ANY OF THE 8 SUBSEQUENT R10,R11 / INTERRUPTS" (L SERVICER.agc:88-97).
-- ¶9. The seed sentence (keep from the draft): READACCS ran on time whether or not the last SERVICER had finished. "That is the seed of every alarm in this story."
+- ¶7. READACCS, every two seconds (the hook line). It reads the accelerometers, then hands the real work to a job: `CA PRIO20` / `TC FINDVAC` / `2CADR SERVICER # SET UP SERVICER JOB` (L SERVICER.agc:106-109).
+- ¶8. How tight the timing was: READACCS nudges its own timer so the autopilot's interrupt falls "APPROXIMATELY 70 MILLISECONDS" later, "SO THAT THE PAXIS / RUPT WOULD NOT OCCUR SIMULTANEOUSLY / WITH ANY OF THE 8 SUBSEQUENT R10,R11 / INTERRUPTS" (L SERVICER.agc:88-97).
+- ¶9. The seed sentence: READACCS ran on time whether or not the last SERVICER had finished. "That is the seed of every alarm in this story."
 
-**D. Two kinds of room** (draft §3, plus the core-set factoid)
-- ¶10. A waiting job needs somewhere to keep its place: a **core set**. The LM had **8** of 12 registers each: "EIGHT SETS OF 12 REGISTERS EACH" (L ERASABLE_ASSIGNMENTS.agc:395) and `COREINC DEC 12 # 12 REGISTERS PER CORE SET.` (L EXECUTIVE.agc:323). The restart frees all eight, `PRIORITY` to `PRIORITY +84D` (L FRESH_START_AND_RESTART.agc:516-524).
-- ¶11. Interpreter jobs also need a **VAC area**: 5 of them, 43 words each plus a busy word, 220 words in all (`# VAC AREAS. - BE CAREFUL OF PLACEMENT-	(220D)`, L ERASABLE_ASSIGNMENTS.agc:444-455).
-- ¶12. The two alarms, defined once for the whole series. **1201** = `OCT 1201 # NO VAC AREAS.` (L EXECUTIVE.agc:151-152). **1202** = `TC BAILOUT1 # NO CORE SETS AVAILABLE.` / `OCT 1202` (L EXECUTIVE.agc:212-213). The plain-words line: "more work was waiting than the computer had room to hold."
-- ¶13. Sidebar or footnote, "the comment that was out of date". The code says `CAF NO.CORES # SEVEN SETS OF ELEVEN REGISTERS EACH.` (L EXECUTIVE.agc:162) but `NO.CORES DEC 7` (:167) is a loop count, so the search checks eight. Comanche has seven, with `NO.CORES DEC 6`: the LM got one more core set and the old comment came along. Use the cleaner explanation from math-against-the-clock.md. This is also the home of the myth "the AGC had seven job slots", which post 6's myth list can link to. Comanche's count (C EXECUTIVE.agc:161-168) is cited in draft 03's table.
+**D. Taking turns by rank** (old 5 §B)
+- ¶10. Every job had a priority number. The Executive ran the highest-priority ready job. A newcomer took over only if it ranked **strictly higher**, and only when the running job checked in. Source: L EXECUTIVE.agc:197-200 ("THIS INDEX INSTRUCTION INSURES THAT THE / HIGHEST ACTIVE PRIORITY WILL BE COMPARED / WITH THE NEW PRIORITY TO SEE IF NEWJOB / SHOULD BE SET TO SIGNAL A SWITCH.").
+- ¶11. The landing's job list by rank, as a small ladder graphic. SERVICER 20 (biggest, so lowest; it gets what is left). 1/GYRO 21 ("PRIO GREATER THAN SERVICER", L IMU_COMPENSATION_PACKAGE.agc:111). Keystrokes and displays 30 (`CHRPRIO OCT 30000 # EXEC PRIORITY OF CHARIN`, L PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:3428). Radar reads 32. The orbit display job at 7 (`CAF PRIO7 # LESS THAN LAMBERT`, L R30.agc:275): math ranked against other math. Do NOT give the full descent job table: post 6 owns it.
+- ¶12. Plant the paradox, payoff in post 6: looking at a number on the display (30) outranked flying the spacecraft (20). One sentence, then a link.
+- ¶13. One-sentence foreshadow: "The other way to share a processor is a timetable. Section H comes back to why MIT didn't."
 
-**E. Long math in slices** (draft §4, plus layers 3-4 of "Why they timed it", which move here)
-- ¶14. Why time matters at all, a short bridge: post 4 priced the math (Kepler .083 s per pass, Lambert .205 s). Do NOT restate the numbers table. One clause and a link: "post 4 shows the stopwatch comments; here is why they were written". The paragraph from "Why they timed it", "Designers needed to know how many seconds of computer time it would take, so they could tell whether the answer would be ready before a burn or before the crew needed a display", lands here.
-- ¶15. The yield point before every interpretive instruction: `CCS NEWJOB` (L INTERPRETER.agc:92-93). A Lambert or Kepler solve can pause between any two vector operations, mid-iteration, and resume intact. Say it plainly: the pausing is cooperative. The code checks a flag; the hardware does not force it off.
-- ¶16. Basic (machine) code gets no automatic yield points and must check NEWJOB itself. Outside the Executive and interpreter, Luminary does that in only a handful of places, for example L R30.agc:281 (`CCS NEWJOB # WITHOLD V16 N44 UNTIL FIRST ORBIT CALC` [sic: WITHOLD]) and L P20-P25.agc:2720. Hence the design rule: keep basic code short, and put long math in the interpreter, where it can be cut into pieces. NEW: a count of NEWJOB references by file (EXECUTIVE 21, R30 2, INTERPRETER 2, P20-P25 1, plus self-check, AOSTASK, FRESH_START) could back "a handful". This is a raw grep and includes definitions, so give it to the methods page.
-- ¶17. Slicing yes, sharing no. Quote C CONIC_SUBROUTINES.agc:136-138 in full (resolves the draft's checkbox): "KEPLER MUST NOT BE CALLED DIRECTLY SINCE AN INTERRUPTION OF IT WOULD DESTROY THE ERASABLES IT NEEDS TO COMPLETE / THE INTERRUPTED JOB.  THEREFORE THE USER MUST CALL CSMCONIC OR LEMCONIC WHICH GUARANTEES NO INTERRUPTS AND WHICH / ALSO CALLS KEPPREP TO COMPUTE A GUESS OF XKEPNEW." Explain that Kepler kept its working values in fixed places, so only one job could be inside it at a time. See the caveat at the top (INTSTALL is a lock).
-- ¶18. **Emulator data** (keep the draft's table: Coasting / Powered descent / Overload; 0.28 s of math stretches to 1.0 s of clock time; under overload it never finishes, "9 thrown away by restarts"). Key sentence: "The same 0.28 seconds of math stretches to a full second of clock time during powered descent."
-- ¶19. Honesty box (keep): during the real descent no orbit job was running (Eyles's job list has none). The emulator pairs the descent beat with R30's orbit job to show slicing. The landing replay (post 6) uses the real list.
+**E. Long math in slices** (old 5 §E + old 4 §D: the search and its cap now sit beside the slicing that made the cap matter)
+- ¶14. The yield point before every interpretive instruction: `CCS NEWJOB` (L INTERPRETER.agc:92-93). A Lambert or Kepler solve can pause between any two vector operations, mid-iteration, and resume intact. The pausing is cooperative: the code checks a flag; the hardware does not force it off.
+- ¶15. Basic (machine) code gets no automatic yield points and must check NEWJOB itself; outside the Executive and interpreter Luminary does that in a handful of places, e.g. L R30.agc:281 (`CCS NEWJOB # WITHOLD V16 N44 UNTIL FIRST ORBIT CALC` [sic: WITHOLD]) and L P20-P25.agc:2720. The design rule: keep basic code short, put long math in the interpreter where it can be cut into pieces (post 2 explains the interpreter).
+- ¶16. What a slice looks like inside Kepler. Kepler's equation has no closed form, so it is solved by search on a universal variable x (circles, ellipses, hyperbolas alike). Each pass of `KEPLOOP		DLOAD	DSQ` (line 711) turns x into a flight time with an 8th-degree series (`DELTIME`, line 876; link post 2, which opens on it; post 4 for POLY), compares with the time wanted, and pulls in one side of a bracket: `STORE	XMAX		# MOVE MAX BOUND IN` (line 744) or `STORE	XMIN		# MOVE MIN BOUND IN` (764). Stops when the time error is under EPSILONT. Every pass can be interrupted.
+- ¶17. Budget rule 1: a good first guess is worth more than a faster algorithm; pass the last answer; a bad one is replaced "BY KEPLER TO A POOR BUT VALID GUESS." (`CONIC_SUBROUTINES.agc:118`).
+- ¶18. Budget rule 2: a hard cap. Back to the hook: "TWENTY ITERATIONS ARE SUFFICIENT ..." = at most about 4.3 s. Now the reader can see why a cap matters: a search that might run forever on a machine that is paused every two seconds is a search whose answer may never be ready.
+- ¶19. Slicing yes, sharing no. The Luminary section rule: "THE CONIC SUBROUTINES CANNOT BE ALLOWED / TO INTERRUPT EACH OTHER.  IT IS UP TO THE USER TO GUARANTEE THIS CONDITION." (L `CONIC_SUBROUTINES.agc:64-65`), and the Comanche warning in full: "KEPLER MUST NOT BE CALLED DIRECTLY SINCE AN INTERRUPTION OF IT WOULD DESTROY THE ERASABLES IT NEEDS TO COMPLETE / THE INTERRUPTED JOB.  THEREFORE THE USER MUST CALL CSMCONIC OR LEMCONIC WHICH GUARANTEES NO INTERRUPTS AND WHICH / ALSO CALLS KEPPREP TO COMPUTE A GUESS OF XKEPNEW." (C CONIC_SUBROUTINES.agc:136-138). Use one, probably Luminary's (Apollo 11 LM is the series' main program). Kepler kept its working values in fixed places, so only one job could be inside it at a time. Caveat: INTSTALL is a lock (see OPEN), so say "one job at a time", not "no interrupts".
+- ¶20. **Interactive, first use: the emulator** (`emulator/index.html`), with the Kepler solve visible. Emulator data (keep the old table: Coasting / Powered descent / Overload; 0.28 s of math stretches to 1.0 s of clock time; under overload it never finishes, "9 thrown away by restarts"). Key sentence: "The same 0.28 seconds of math stretches to a full second of clock time during powered descent." Things to try 1-5. **"Beat the clock"** (the old post 4's planned interactive: Kepler in a two-second bar, guess toggle, bracket closing, 28-bit option, source line per step) becomes a panel of this emulator, not a second tool: the reader watches one solve's bracket close while the scheduler cuts it into slices. See interactives below.
+- ¶21. Honesty box: during the real descent no orbit job was running (Eyles's job list has none). The emulator pairs the descent beat with R30's orbit job to show slicing. The landing replay (post 6) uses the real list.
 
-**Interactive placement:** the emulator (`emulator/index.html`) goes **after ¶19**, once the reader knows priority, slots and slices, not at the top as in the draft. Use the draft's "Things to try" 1-5 here. Try-it 6 (scheduler-design switch) moves to section G.
+**F. Two kinds of room** (old 5 §D)
+- ¶22. A waiting job needs somewhere to keep its place: a **core set**. The LM had **8** of 12 registers each: "EIGHT SETS OF 12 REGISTERS EACH" (L ERASABLE_ASSIGNMENTS.agc:395) and `COREINC DEC 12 # 12 REGISTERS PER CORE SET.` (L EXECUTIVE.agc:323). The restart frees all eight, `PRIORITY` to `PRIORITY +84D` (L FRESH_START_AND_RESTART.agc:516-524).
+- ¶23. Interpreter jobs also need a **VAC area**: 5 of them, 43 words each plus a busy word, 220 words in all (`# VAC AREAS. - BE CAREFUL OF PLACEMENT-	(220D)`, L ERASABLE_ASSIGNMENTS.agc:444-455). Link post 3 (bank E1 is almost all VAC areas).
+- ¶24. The two alarms, defined once for the whole series. **1201** = `OCT 1201 # NO VAC AREAS.` (L EXECUTIVE.agc:151-152). **1202** = `TC BAILOUT1 # NO CORE SETS AVAILABLE.` / `OCT 1202` (L EXECUTIVE.agc:212-213). Plain words: "more work was waiting than the computer had room to hold."
+- ¶25. Sidebar, "the comment that was out of date": `CAF NO.CORES # SEVEN SETS OF ELEVEN REGISTERS EACH.` (L EXECUTIVE.agc:162), but `NO.CORES DEC 7` (:167) is a loop count, so the search checks eight. Comanche has seven, with `NO.CORES DEC 6`: the LM got one more core set and the old comment came along. Home of the myth "the AGC had seven job slots" (post 6's myth list links here; post 10 uses the comment as proof of copying, link only).
 
-**F. How the alarms happen, and the restart** (draft §5-6; this post's climax)
-- ¶20. Raise navigation's work past two seconds and the next READACCS starts a new SERVICER before the old one has finished. The old copy holds its core set and VAC area. Same priority, so neither can push the other aside, and the Executive runs whichever sits in the lowest-numbered slot (EJSCAN, L EXECUTIVE.agc:393-403, with its own `TC CCSHOLE` traps, a hook for post 7). Unfinished copies pile up one per beat until a request finds no room: `BAILOUT1` (L ALARM_AND_ABORT.agc:194).
-- ¶21. Emulator overload numbers: first alarm 7.7 s in, then about one every 13 s (model output, labelled).
-- ¶22. The restart: losing work on purpose. BAILOUT → WHIMPER → `CADR ENEMA` (the software restart; L ALARM_AND_ABORT.agc:138-154 is the path; show 2-3 lines only, since post 7 owns the full ladder). The restart marks every core set free (L FRESH_START_AND_RESTART.agc:516-524: `CS ZERO # MAKE ALL EXECUTIVE REGISTER SETS` / `TS PRIORITY # AVAILABLE.`). It then rebuilds only jobs that registered a checkpoint. **Fix:** drop the REDOCTR sentence, or reword it to "a hardware restart also adds one to a counter, REDOCTR (:215); the software restart path (ENEMA, :290) does not". See the top of the file.
-- ¶23. The checkpoint: SERVICER's first instruction is `SERVICER TC PHASCHNG # RESTART REREADAC + SERVICER` (L SERVICER.agc:184). What survives: the newest navigation pass. What is thrown away: unfinished copies, the orbit solve, any display the crew keyed in (no checkpoint; post 6 pays this off with Noun 68).
-- ¶24. **The checkpoint count lives here (one home):** 131 checkpoint calls (120 `PHASCHNG`, 10 `2PHSCHNG`, 1 `NEWPHASE`) in 21 of the program's 90 source files (tools/alarm_ladder.py). Every author of a critical program had to write them in by hand, or their program would not survive a restart. Post 7 links here instead of restating.
-- ¶25. Warning in the code itself: `# DO NOT USE GOPROG2 OR ENEMA WITHOUT CONSULTING POOH PEOPLE` (L FRESH_START_AND_RESTART.agc:362). NEW, optional: it shows the restart was guarded machinery, owned by a team. Check that the personality angle doesn't collide with post 12.
-- ¶26. Key line: "The restart scheme was designed to protect against hardware glitches. On Apollo 11 it also shed an overload no one had planned for." Keep it short and point to post 6 for the flight.
+**G. When the slices run out: the alarms and the restart** (old 5 §F; the post's climax)
+- ¶26. Raise navigation's work past two seconds and the next READACCS starts a new SERVICER before the old one has finished. The old copy holds its core set and VAC area. Same priority, so neither can push the other aside, and the Executive runs whichever sits in the lowest-numbered slot (EJSCAN, L EXECUTIVE.agc:393-403, with its own `TC CCSHOLE` traps, a hook for post 7). Unfinished copies pile up one per beat until a request finds no room: `BAILOUT1` (L ALARM_AND_ABORT.agc:194).
+- ¶27. Emulator overload numbers: first alarm 7.7 s in, then about one every 13 s (model output, labelled).
+- ¶28. The restart: losing work on purpose. BAILOUT → WHIMPER → `CADR ENEMA` (the software restart; L ALARM_AND_ABORT.agc:138-154; show 2-3 lines, post 7 owns the ladder). The restart marks every core set free (L FRESH_START_AND_RESTART.agc:516-524: `CS ZERO # MAKE ALL EXECUTIVE REGISTER SETS` / `TS PRIORITY # AVAILABLE.`). It then rebuilds only jobs that registered a checkpoint. **Fix:** no REDOCTR sentence, or "a hardware restart also adds one to a counter, REDOCTR (:215); the software restart path (ENEMA, :290) does not".
+- ¶29. The checkpoint: SERVICER's first instruction is `SERVICER TC PHASCHNG # RESTART REREADAC + SERVICER` (L SERVICER.agc:184). What survives: the newest navigation pass. What is thrown away: unfinished copies, the orbit solve (all those slices), any display the crew keyed in (no checkpoint; post 6 pays this off with Noun 68).
+- ¶30. **The checkpoint count lives here (one home):** 131 checkpoint calls in 21 files. State the rule with the number: 120 `TC PHASCHNG` + 10 `TC 2PHSCHNG` + 1 `TC PHSCHNGA` (independent recount 2026-12-03; the earlier note said "1 NEWPHASE": the scripts re-run is checking which is right). Luminary's 9 `TC FASTCHNG` calls in the landing guidance are a specialised form; with them, 140. Every author of a critical program had to write them in by hand. Post 7 links here.
+- ¶31. Warning in the code itself: `# DO NOT USE GOPROG2 OR ENEMA WITHOUT CONSULTING POOH PEOPLE` (L FRESH_START_AND_RESTART.agc:362). Optional; check it doesn't collide with post 12.
+- ¶32. Key line: "The restart scheme was designed to protect against hardware glitches. On Apollo 11 it also shed an overload no one had planned for." Point to post 6 for the flight.
 
-**G. Priority or timetable: the design choice** (draft §7-8)
-- **Placement decision:** after the restart, as the post's closing argument, with only a one-line foreshadow in B ¶5. Reason: the reader needs priority, slots, the fixed beat and the restart to understand "bend vs break", and the comparison doubles as the bridge to post 6 (its middle row is the Apollo 11 drain).
-- ¶27. Laning chose priority over a timetable (draft; Eyles "Tales"). The Eyles quotes on the boxcar: "the computations must be divided up explicitly between time slices"; "worst of all, a boxcar executive is a brittle system during operation. It breaks down completely as soon as any function takes longer than the time it is allocated."
-- ¶28. The price of priority, per Eyles: it "was not deterministic in the sense that what executed when could be determined a priori".
-- ¶29. **The AGC was a mix** (key paragraph, keep): jobs ran by priority, but navigation was tied to a fixed two-second beat. The alarms come from exactly that join. The timed part kept asking for work; the priority part had no room left to queue it.
-- ¶30. The third way, actually built: Variable SERVICER, LUMINARY Memo #139 (Eyles, 3 March 1970): "The READACCS task has disappeared ... Because Servicer is only one long job, not a series of jobs, it can never overlap itself." It used `PGMIN`, two seconds. It ran in ZERLINA and never flew: no `PGMIN` in Luminary 099, 116, 131, 178 or 210 (draft checklist, done).
-- ¶31. **Interactive, second use:** emulator "Scheduler design" switch (try-it 6). Then the three-design table (Powered descent / Apollo 11 drain / Overload by As flown / Boxcar / Variable SERVICER). Mention the "Apollo 11 drain" row's inputs (13% stolen, 10% spare) only as "the drain measured on Apollo 11, explained in the next post".
-- ¶32. What the runs show, four bullets (keep): the boxcar falls off a cliff; as flown, it bends; variable SERVICER rides it out; the boxcar protects the orbit math.
-- ¶33. How far to trust the runs (keep, condensed): boxcar is our sketch; variable SERVICER is not free (slower steering updates); one deterministic run, so read the ranking. The full assumptions table (draft §8) moves to the methods page.
-- ¶34. Verdict sentence (keep): "A strict timetable would have stopped producing guidance outright. A stretchable beat would have landed without alarms. The design that flew sat in between: it alarmed, then recovered."
+**H. Priority or timetable: the design choice** (old 5 §G; the closing argument)
+- ¶33. Laning chose priority over a timetable (Eyles "Tales"). The boxcar quotes: "the computations must be divided up explicitly between time slices"; "worst of all, a boxcar executive is a brittle system during operation. It breaks down completely as soon as any function takes longer than the time it is allocated."
+- ¶34. Tie-back to B: in a boxcar, the price list would have been a contract (every routine must finish in its slot); under priority it was an estimate (the routine finishes when it finishes, in as many slices as it takes). That is why the comments say "APPROXIMATELY". NEW framing from the merge; check it against Eyles before using.
+- ¶35. The price of priority, per Eyles: it "was not deterministic in the sense that what executed when could be determined a priori".
+- ¶36. **The AGC was a mix** (key paragraph): jobs ran by priority, but navigation was tied to a fixed two-second beat. The alarms come from exactly that join. The timed part kept asking for work; the priority part had no room left to queue it.
+- ¶37. The third way, actually built: Variable SERVICER, LUMINARY Memo #139 (Eyles, 3 March 1970): "The READACCS task has disappeared ... Because Servicer is only one long job, not a series of jobs, it can never overlap itself." It used `PGMIN`, two seconds. It ran in ZERLINA and never flew: no `PGMIN` in Luminary 099, 116, 131, 178 or 210.
+- ¶38. **Interactive, second use:** emulator "Scheduler design" switch (try-it 6). Then the three-design table (Powered descent / Apollo 11 drain / Overload by As flown / Boxcar / Variable SERVICER). Mention the "Apollo 11 drain" row's inputs (13% stolen, 10% spare) only as "the drain measured on Apollo 11, explained in the next post".
+- ¶39. What the runs show, four bullets: the boxcar falls off a cliff; as flown, it bends; variable SERVICER rides it out; the boxcar protects the orbit math.
+- ¶40. How far to trust the runs (condensed): boxcar is our sketch; variable SERVICER is not free (slower steering updates); one deterministic run, so read the ranking. The full assumptions table moves to the methods page.
+- ¶41. Verdict sentence: "A strict timetable would have stopped producing guidance outright. A stretchable beat would have landed without alarms. The design that flew sat in between: it alarmed, then recovered."
 
 ### 5. Interactive / figures
-- **Emulator** (`emulator/index.html`, exists): embed after E ¶19. Its scheduler-design switch is reused in G ¶31. Two-minute tour exists. Open: iframe vs link (draft checkbox).
-- **Figure, NEW, small, needs building:** a priority ladder graphic (7, 20, 21, 30, 32, plus Waitlist tasks "above all jobs"). Static SVG.
-- **Figure, NEW, optional:** "a job's life" strip. READACCS fires, SERVICER takes core set 3 and VAC 2, gets paused by a keystroke job, resumes, ends. Could be a still from the emulator rather than a new build.
-- The four-layer list from "Why they timed it" (interrupts / jobs / yield points / checkpoints) could become the post's one diagram: four stacked bands, each with its code line. NEW, needs building.
+- **Price "receipt"** (§B, NEW, static SVG, easy): conic routines and their prices against a two-second bar.
+- **Emulator** (`emulator/index.html`, exists): embed in E ¶20; its scheduler-design switch is reused in H ¶38. Open: iframe vs link.
+- **"Beat the clock" as an emulator panel** (to build; was old post 4's centrepiece): Kepler's bracket closing pass by pass, 0.083 s per pass, guess toggle ("start from last answer" vs "poor but valid guess"), the twenty-pass cap, the AGC source line beside each step; the scheduler view shows where each pass was cut. Engine: the ~40-line Python port of KEPLOOP from the math draft's "What we could build", ported to JS (optional 28-bit fixed-point mode, which then links back to post 4's "Pick your scale"). Recommended over a separate tool: one interactive, two zoom levels (one solve; the whole processor). If building it inside the emulator is too much, ship the emulator alone and add the panel later.
+- **Priority ladder** (§D, NEW, static SVG): 7, 20, 21, 30, 32, plus Waitlist tasks "above all jobs".
+- Optional: "a job's life" strip (READACCS fires, SERVICER takes core set 3 and VAC 2, is paused by a keystroke job, resumes, ends), possibly an emulator still; or the four-layer diagram (interrupts / jobs / yield points / checkpoints), each band with its code line.
 
 ### 6. Closer
-- Last beat: the AGC was built to bend, not break, and it bent by throwing work away. The bridge: "On 20 July 1969, about seven minutes above the Moon, it had to." Link to post 6.
+- Last beat: the AGC was built to bend, not break, and it bent by throwing work away. Closing sentence carried over from old post 4 (its "every second" half): "The programmers wrote down what every calculation cost in seconds, and they built a computer that could drop the calculation when the seconds ran out." Bridge: "On 20 July 1969, about seven minutes above the Moon, it had to." Link to post 6.
 
 ### 7. Owns / links out
-- **Owns:** the Executive and priority rule; Waitlist and READACCS; core sets (8 LM / 7 CM, the stale comment); VAC areas (5, 220 words); the meaning of 1201/1202; the restart (BAILOUT→ENEMA, frees core sets, checkpoint survivors); PHASCHNG and the **131 checkpoints in 21 files**; the interpreter yield point; Kepler's one-job-at-a-time rule; the boxcar / priority / variable SERVICER comparison; Memo 139.
-- **Links out:** post 4 (Kepler/Lambert timings, the two-second beat as budget); post 6 (the flight, Noun 68, the 13% drain); post 7 (the alarm ladder, CCSHOLE); post 2 (the interpreter, for readers who want to know what it is); post 1 (machine size).
+- **Owns:** Kepler and Lambert timing comments (.061/.083/.065; .105/.205/.069; twenty iterations; at most ~4.3 s); the full conic price list; KEPLOOP's bracket search, POOR BUT VALID GUESS; the Executive and priority rule; Waitlist and READACCS; the interpreter yield point; the conic one-job-at-a-time rule; core sets (8 LM / 7 CM, the stale comment); VAC areas (5, 220 words); the meaning of 1201/1202; the restart (BAILOUT→ENEMA, frees core sets, checkpoint survivors); PHASCHNG and the **131 checkpoints in 21 files**; the boxcar / priority / variable SERVICER comparison; Memo 139; the emulator and "Beat the clock".
+- **Links out:** post 4 (fixed point, POLY, the 28-bit scales behind Beat the clock's fixed-point mode); post 6 (the flight, Noun 68, the 13% drain, the full descent job table); post 7 (the alarm ladder, CCSHOLE); post 2 (the interpreter, DELTIME); post 3 (VAC areas in bank E1); post 1 (machine size).
 
 ### 8. Moves out
-- The "At a glance" rows for Kepler .061/.083 and Lambert .205 → post 4 (keep only a link).
-- The "Display outranks navigation" factoid → stays as the ¶4 setup, but post 6 owns the payoff.
-- Draft §8 "What the emulator assumes" table, and the priority-check simplification → methods page.
-- 06-style machine specs (word size, cycle time), if anyone adds them → post 1 / post 4.
-- From math-against-the-clock.md "Why they timed it": layers 1-4, the Kepler warning and the basic-code paragraph all move **into** this post (C, E, F). The opening paragraph ("Designers needed to know how many seconds...") is the bridge sentence in ¶14.
-- math-against-the-clock.md's slot table (core sets / VAC areas / alarms) → deleted there, home here.
+- The "At a glance" rows of draft 03 for Kepler .061/.083 and Lambert .205: now this post's own §B (no longer a link).
+- The "Display outranks navigation" factoid: stays as the ¶12 setup; post 6 owns the payoff.
+- Draft 03 §8 "What the emulator assumes" table, the priority-check simplification, and the 4.3 s arithmetic → methods page.
+- Machine specs (word size, cycle time), if anyone adds them → post 1.
+- math-against-the-clock.md: its timing half (price list, Kepler search, "Why they timed it" layers 1-4, the slot table) lands here; its fixed-point and approximation half goes to post 4. The repo-root file stays as the owner's earlier standalone article until the series replaces it (OWNER: retire it, or keep it as a "director's cut" link?).
 
 ### 9. Ideas and gaps
 - **OPEN, fix:** the REDOCTR claim (see the top of the file).
-- **OPEN, fix:** the checkpoint count, reconciled to 131/21. Recount Comanche on the same rule (PHASCHNG + 2PHSCHNG + NEWPHASE) before quoting "111".
-- **OPEN:** INTSTALL semantics (lock, not interrupt inhibit). Read C INTEGRATION_INITIALIZATION.agc INTSTALL before writing ¶17.
+- **OPEN, fix:** the checkpoint rule: the recount found the 131st call is `TC PHSCHNGA`, not `NEWPHASE`; the scripts re-run (branch vagc-tools) is confirming. Recount Comanche on the same rule before quoting "111".
+- **OPEN:** INTSTALL semantics (lock, not interrupt inhibit). Read C INTEGRATION_INITIALIZATION.agc INTSTALL before writing ¶19.
 - **OPEN:** source for the COMP ACTY hook, or drop it.
+- **OPEN:** does any code or document show a Lambert solve actually hitting the twenty-pass cap in flight? If not, call it the budgeted worst case.
 - **OPEN (draft):** a boxcar cut-off rule reviewer; re-run the data table if the emulator changes.
-- **NEW:** the "POOH PEOPLE" warning (¶25).
-- **NEW:** the EJSCAN `TC CCSHOLE` lines. The scheduler itself carries "cannot happen" traps; post 7 counts ten of the 22 in the Executive. A one-line hand-off.
-- **NEW, idea:** a "slice counter" overlay in the emulator showing how many pieces the current solve has been cut into. It exists as data ("pieces per solve"); a visible counter would need building.
-- Editor's modern-parallel paragraph (fixed partitions vs rate-monotonic): keep out unless sourced. If sourced, it fits after ¶34.
+- **OPEN, length:** this is now the series' longest outline (41 beats, two interactive uses). If it reads long in draft, the cleanest cut is §H (the design comparison) as a short follow-on or a methods-page appendix, not a return to the old split: the old split broke the price list away from the reason for it.
+- **NEW:** ¶34, price list as estimate (priority) vs contract (boxcar). Check against Eyles.
+- **NEW:** the "POOH PEOPLE" warning (¶31); the EJSCAN `TC CCSHOLE` lines (hand-off to post 7).
+- **NEW, idea:** a "slice counter" overlay in the emulator (data exists as "pieces per solve"); folds naturally into the Beat the clock panel.
+- Editor's modern-parallel paragraph (fixed partitions vs rate-monotonic): keep out unless sourced. If sourced, it fits after ¶41.
 
 ---
 
@@ -323,10 +337,10 @@ Three fact problems turned up in the drafts. Each is flagged where it occurs:
 ## Post 8. The Only Way Home
 
 ### 1. Title / subtitle
-- **The Only Way Home** (agreed). SUGGESTED subtitle: "After Eagle landed there was no abort left, one engine to leave on, and 44 instructions for the moment it failed."
+- **The Only Way Home** (agreed). SUGGESTED subtitle: "After Eagle landed there was no abort left, one engine to leave on, and 31 instructions for the moment it failed."
 
 ### 2. Message / takeaway
-- **Message:** After landing there was no abort left and one engine home, and the code for that engine failing was 44 instructions.
+- **Message:** After landing there was no abort left and one engine home, and the code for that engine failing was 31 instructions.
 - **Reader takeaway:** "On the way down, the lunar module could always abort back to orbit. Once it landed, the software switched that option off: there was nothing to abort to. The only way home was one ascent engine with no backup, and if it failed, the computer could only stop, ask the crew, and offer to try lighting it once more. The rest was the engine's simple design, and the two men."
 
 ### 3. Opening (hook)
@@ -358,10 +372,10 @@ Three fact problems turned up in the drafts. Each is flagged where it occurs:
 - ¶13. Ascent guidance's own engine-failure handling: two lines, the **egg "If the ascent engine fails"**: `CA FLAGWRD8 # BYPASS DISPLAYS IF ENGINE FAILURE IS` / `MASK FLUNDBIT # INDICATED.` (L ASCENT_GUIDANCE.agc:371-372). The guidance doesn't try to fix anything; it stops talking.
 - ¶14. The thrust check, DVMON, shared by every burn: about 41 instructions in SERVICER. P12 arms it: `CAF THRESH2 # INITIALIZE DVMON` (L P12.agc:62). Each pass compares speed gained with a threshold (`DVMON CS DVTHRUSH` / `AD ABDELV` / `BZMF LOTHRUST`, L SERVICER.agc:271-274). `DVCNTSET CAF ONE # ALLOW TWO PASSES MAXIMUM NOW THAT` / `THRUST HAS BEEN DETECTED.` (:280-282). After the weak passes run out, it starts COMFAIL.
 - ¶15. **NEW, from the code:** how COMFAIL is started. `TC PHASCHNG # 4.37SPOT FOR COMFAIL.` / `CAF PRIO25` / `TC NOVAC` / `2CADR COMFAIL` (L SERVICER.agc:316-322). It is restart-protected and runs at priority 25, above navigation's 20 (post 5's ranks). Only one runs: `CCS PHASE4 # COMFAIL JOB ACTIVE?` / `TCF SERVOUT # YES  WON'T NEED ANOTHER.` (:313-314). While thrust is low, `# IF THRUST IS LOW, NO STEERING IS DONE` / `# AND THE DESIRED RATES ARE SET TO ZERO.` (:331-333).
-- ¶16. COMFAIL itself: **44 instructions** (L BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:604-654). Key number of the post.
+- ¶16. COMFAIL itself: **31 instructions** (44 code lines: the other 13 are address and constant words), across five entry points, COMFAIL and COMFAIL1-4 (L BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:604-654). Key number of the post. CORRECTED 2026-12-03: "44 instructions" counted lines; the independent recount and a hand check of the Virtual AGC text agree on 31 + 13. The first entry alone (COMFAIL to its `TCF ENDOFJOB`, :604-618) is 11 instructions + 4 parameter words: it sets two flags, resets DVMON, starts the clock task and puts up Verb 97; COMFAIL1-4 act on the crew's answer.
 
-**E. Your 44 instructions** (the article's reader question, kept)
-- ¶17. "Before you read it, a question for you. You have about 44 instructions. The engine is the only way off the Moon, and the computer has just seen it lose thrust. What would you write?" This could be an optional text box (no grading) or just a pause line before the code.
+**E. Your 31 instructions** (the article's reader question, kept)
+- ¶17. "Before you read it, a question for you. You have about 31 instructions. The engine is the only way off the Moon, and the computer has just seen it lose thrust. What would you write?" This could be an optional text box (no grading) or just a pause line before the code.
 - ¶18. The full COMFAIL listing (article.md block, L :604-654). Annotate the margin, not the prose.
 - ¶19. In plain words (article.md's three steps):
   1. Stop the thrust check from firing again and silence the guidance displays (`SET FLAG TO SUPPRESS CONFLICTING DISPLAY`).
@@ -377,16 +391,16 @@ Three fact problems turned up in the drafts. Each is flagged where it occurs:
 - ¶23. The engine worked. OPEN: the liftoff MET and EDT (Mission Report) and time on the surface. Neither is in the drafts; source both before use. Then a return to Safire: the statement was never read. End on fact, not triumph.
 
 ### 5. Interactive / figures
-- **"Your 44 instructions"**: a text-entry pause before the code (no grading, optional reveal). NEW, small; or plain prose.
-- **Figure, NEW:** "the unhappy path, counted". Three bars on one scale: ascent guidance's failure handling (2 lines), DVMON (~41 instructions), COMFAIL (44), next to P70-P71 (319 instructions) for the descent. It shows the asymmetry between the way down (an exit) and the way up (a plan to ask). Static SVG.
+- **"Your 31 instructions"**: a text-entry pause before the code (no grading, optional reveal). NEW, small; or plain prose.
+- **Figure, NEW:** "the unhappy path, counted". Three bars on one scale: ascent guidance's failure handling (2 lines), DVMON (~41 instructions), COMFAIL (31), next to P70-P71 (319 instructions) for the descent. It shows the asymmetry between the way down (an exit) and the way up (a plan to ask). Static SVG.
 - **Figure, optional:** the Safire memo page image (National Archives, public domain; link to the exhibit page).
 - The code listing should render with line numbers linked to the source.
 
 ### 6. Closer
-- Last beat: the 44 instructions end with `TCF ENDOFJOB`: the program hands the decision to the crew. Then the bridge to post 9: "The whole design rested on one assumption: that the people at the keyboard would do the right thing under stress. Sometimes they did not, and the programmers had argued about how far to protect against that." → post 9.
+- Last beat: COMFAIL's first entry ends with `TCF ENDOFJOB`: the program hands the decision to the crew. Then the bridge to post 9: "The whole design rested on one assumption: that the people at the keyboard would do the right thing under stress. Sometimes they did not, and the programmers had argued about how far to protect against that." → post 9.
 
 ### 7. Owns / links out
-- **Owns:** LETABORT (set only at ignition, cleared on landing, disallowed after ascent); P70/P71 and the abort switches; the AGS as a guidance backup; the ascent engine (no backup, pressure-fed); 435 s ascent; DVMON; COMFAIL (44 instructions) and Verb 97; COMFAIL's PRIO25/restart point; the Safire memo. Eggs: P70-P71.agc:102, :162; THE_LUNAR_LANDING.agc:302; CONTROLLED_CONSTANTS.agc:74; ASCENT_GUIDANCE.agc:371.
+- **Owns:** LETABORT (set only at ignition, cleared on landing, disallowed after ascent); P70/P71 and the abort switches; the AGS as a guidance backup; the ascent engine (no backup, pressure-fed); 435 s ascent; DVMON; COMFAIL (31 instructions in 44 code lines) and Verb 97; COMFAIL's PRIO25/restart point; the Safire memo. Eggs: P70-P71.agc:102, :162; THE_LUNAR_LANDING.agc:302; CONTROLLED_CONSTANTS.agc:74; ASCENT_GUIDANCE.agc:371.
 - **Links out:** post 5 (priority ranks, PHASCHNG); post 6 (the radar overload that drove the ascent checklist change); post 7 (the ladder; "only the crew can shut down the engine"); post 10 (article.md "Leaving the Moon" now lives here; post 10 keeps only a link); post 9.
 
 ### 8. Moves out
@@ -402,7 +416,7 @@ Three fact problems turned up in the drafts. Each is flagged where it occurs:
 - **OPEN:** Safire memo, further lines (e.g. the instructions about the President calling the "widows-to-be" and the clergyman). Verify against the National Archives PDF before quoting anything beyond the first sentence.
 - **OPEN:** liftoff MET/EDT and surface stay duration (Mission Report).
 - **OPEN:** "pressure-fed, propellants that ignite on contact, no pumps". Needs a citation (it is in article.md without one).
-- **OPEN:** the DVMON instruction count "about 41". Re-count with the same rule as COMFAIL's 44 and state the rule on the methods page.
+- **OPEN:** the DVMON instruction count "about 41". Re-count with the same rule as COMFAIL's 31 (instructions only; parameter words separate) and state the rule on the methods page.
 - **OPEN:** COMFAIL's "Terminate / Proceed / Enter" mapping to COMFAIL1/3/4/2 via `INDEX WHICH`. The article's reading is plausible, but trace `WHICH` before publishing.
 - **OPEN, tone:** don't use the "Burn, baby, burn" egg here even though COMFAIL lives in that file (post 12 owns it; it would break the tone).
 
@@ -495,7 +509,8 @@ Three fact problems turned up in the drafts. Each is flagged where it occurs:
 - The checkpoint count rule: PHASCHNG + 2PHSCHNG + NEWPHASE as TC/TCF call sites, comments excluded → 131 in 21 files (Luminary099). The Comanche recount on the same rule.
 - The alarm-ladder counting rules (tools/alarm_ladder.py; which routines map to which rung; how 1210's two sites are counted; WHIMPER as the 115th).
 - The "code line" definition (38,675) and the failure-share table's file grouping; FRESH_START's V37 overstatement; DVMON uncounted.
-- Instruction counts: COMFAIL 44, DVMON ~41, P70-P71 319 instructions vs 294 code lines, with one stated rule.
+- Instruction counts: COMFAIL 31 instructions + 13 parameter words = 44 code lines (:604-654), DVMON ~41 (recount on the same rule), P70-P71 319 instructions vs 294 code lines, with one stated rule.
 - The NEWJOB check-site count (raw grep, includes definitions) if post 5 uses "a handful".
+- Post 5: the Lambert 4.3 s arithmetic (.105 + 20 x .205 + .069 = 4.274 s, the worst case at the cap); the price-list sources (CONIC_SUBROUTINES.agc line for each price).
 - Program provenance for post 9's comparison: which listings are original scans (Colossus 237, Comanche 055, Luminary 099) and which are reconstructions (Comanche 045, Luminary 178, Colossus 249 status to confirm).
 - Mission-time conventions (MET → EDT; range zero 13:32:00 GMT, 16 July 1969) and the ALSJ timing caveat.

@@ -18,13 +18,13 @@ Each post's outline has the same nine parts: title, message and reader takeaway,
 | 1 | The Fourth Astronaut | 06 | A 72 KB computer you talked to in verbs and nouns flew the Moon landing. | mission GIF, verb/noun picker |
 | 2 | A Computer Inside the Computer | 09 | A third of the code was written for an imaginary vector machine, trading speed for space so the software fit. | interpreter viewer |
 | 3 | Two Thousand Words, Many Tenants | 08 | A spacecraft's working data fit in 4 KB because jobs took turns in the same words, planned on paper and written in the margins. | memory map |
-| 4 | Every Calculation Had a Price | math-against-the-clock | No floating point, every step priced in seconds: math was budgeted like fuel. | "Beat the clock" (to build) |
+| 4 | Every Bit Had a Price | math-against-the-clock (fixed point, recipes, Encke) | No floating point: the programmers placed every decimal point by hand and spent precision like fuel. | "Pick your scale" (to build) |
 | **Part 2** | **The landing** | | | |
-| 5 | Math in Slices | 03 + 02's scheduler section | The computer took turns by rank, sliced long math, and restarted on purpose when it ran out of room. | scheduler emulator |
+| 5 | Math Against the Clock | math-against-the-clock (timing) + 03 + 02's scheduler section | Long math was priced in seconds and cut into slices around a two-second beat; when the slices ran out, the computer threw work away on purpose. | scheduler emulator + "Beat the clock" panel |
 | 6 | Program Alarm | 04 | A radar switch and a power flaw overloaded the computer, and it kept flying because it was built to drop work. | landing replay |
 | **Part 3** | **Failure** | | | |
 | 7 | Carry On | 05 core | For every failure the programmers decided in advance what to do, and they almost always chose "carry on". | the quiz, as a pre-test |
-| 8 | The Only Way Home | article.md "Leaving the Moon" + 05 cases 4-5 | After landing there was no abort left and one engine home, and the code for that engine failing was 44 instructions. | "your 44 instructions" exercise |
+| 8 | The Only Way Home | article.md "Leaving the Moon" + 05 cases 4-5 | After landing there was no abort left and one engine home, and the code for that engine failing was 31 instructions. | "your 31 instructions" exercise |
 | 9 | "Never Would Happen" | 05 "What it says about hope" | Where to protect against a mistake in code, and where to trust training, was a guess about people under stress, and the code shows the guess being revised. | none yet |
 | **Part 4** | **The code as a record** | | | |
 | 10 | Two Spacecraft, One Program | article.md core | Two programs, but underneath one shared system with two mission layers on top. | twin viewer |
@@ -39,11 +39,12 @@ Each post's outline has the same nine parts: title, message and reader takeaway,
 | 72 KB / 4 KB, phone-photo comparison, DSKY, verb/noun, core rope | 1 | one line + link |
 | The interpreter, two opcodes per word, "TIME IS NOT CRITICAL" | 2 | link |
 | Erasable sharing, overlays, PRM/TMP | 3 | link |
-| Kepler/Lambert timing comments, fixed-point scales | 4 | link (2 and 5 no longer quote ".083 s") |
+| Fixed-point scales, "SCALED AT", approximation recipes, Encke | 4 | link |
+| Kepler/Lambert timing comments, the conic price list, the twenty-try cap | 5 | link (2 no longer quotes ".083 s") |
 | Scheduler, core sets and VAC areas, what 1201/1202 mean, restarts, checkpoint counts, the "seven sets" comment | 5 | link (3, 6, 7 no longer re-explain) |
 | Landing timeline, radar switch, Noun 68, Bales and Garman | 6 | link |
 | Alarm ladder (115 calls), how much of the program is failure | 7 | link |
-| LETABORT, ascent engine, DVMON, COMFAIL's 44 instructions, Safire memo | 8 | link |
+| LETABORT, ascent engine, DVMON, COMFAIL (44 code lines, 31 instructions), Safire memo | 8 | link |
 | P01 story (Hamilton, Lauren, Lovell), Apollo 14 solder | 9 | link |
 | CM vs LM: 81% of links, 54% of code lines, and why both are true | 10 | 11 keeps a one-line pointer |
 | Recycling across missions (92% / 91% / CALCTFF's 16 trips), Rankin check, code that changed spacecraft | 11 | link |
@@ -51,6 +52,14 @@ Each post's outline has the same nine parts: title, message and reader takeaway,
 | "Can we trust the numbers?", model vs flight, emulator assumptions, glossaries, at-a-glance tables | How we measured | link |
 
 ## Decisions for the owner
+
+0. **PROPOSED (2026-12-03, owner asked for it to be looked at): posts 4 and 5 recut along bits vs seconds.**
+   - The old post 4 ("Every Calculation Had a Price") and post 5 ("Math in Slices") told one story twice: post 4 priced the math and handed over a "why the time mattered" bridge; post 5 opened by linking back to those prices to explain why they existed.
+   - Now **post 5, "Math Against the Clock"**, carries the whole time thread: the price list → the two-second beat → priorities → slices (with Kepler's capped search beside the slicing that made the cap matter) → 1201/1202 → the restart → timetable vs priority. "Beat the clock" becomes a panel of the existing emulator, not a second tool.
+   - **Post 4, "Every Bit Had a Price"**, keeps the precision thread: fixed point, Earth/Moon scales, short recipes, Encke, the AI-quantization closer.
+   - Why not merge both whole: the result would carry two messages (bits and seconds) and about 60 beats. Bits are a property of the machine (Part 1); seconds lead straight into the landing (Part 2).
+   - Trade-offs: post 5 becomes the longest outline (41 beats; if it reads long, cut §H the design comparison, not the price list); post 4 gets shorter and all its interactives are still to build (option: fold its recipes into post 2 and make it short).
+   - Series count stays 12. Cross-references in posts 1-3, 11 and the methods lists are updated. Previous outlines: git a8d0942.
 
 1. **DECIDED (owner, 2026-12-03): the series source is Virtual AGC, commit b2608ca** (github.com/virtualagc/virtualagc).
    - The chrislgarry mirror is no longer cited.
