@@ -5,9 +5,9 @@ Reads the registered run's flag files (unchanged) and the source, and recounts u
   C2a+FIX  a KILLTASK target is also "scheduled" when it is the label right after `TC FIXDELAY` + its delay word, or
            right after `TC VARDELAY` (both make the running task wait and resume at that label).
   C3-own   a pair counts only when no file writes both names (the writer-file sets are disjoint).
-  C3-der   additionally drop pairs where one name is defined from the other through an EQUALS/= chain
-           (e.g. TRAPEDQ = TRAPEDP +1): same storage by construction, not two owners.
-  clusters connected groups of names linked by the remaining C3 pairs: one engineer decision per group, at most.
+  C3-der   (reported only) pairs where one name is defined from the other through an EQUALS/= chain. NOT used to
+           cut the count: LNY-74's real clash (VEC1/VMOON) and MIT's deliberate overlays are written the same way.
+  clusters connected groups of names linked by the C3-own pairs: a rough count of separate questions to settle.
 Usage: python3 -I tools/modern_checks_amend2.py VIRTUALAGC_DIR research/modern-checks
 Writes research/modern-checks/amend2.json.
 """
@@ -60,6 +60,19 @@ def derived(a, b, base):
     return b in chain(a) or a in chain(b)
 
 
+def ngroups(pairs):
+    p = {}
+    def find(k):
+        p.setdefault(k, k)
+        while p[k] != k:
+            p[k] = p[p[k]]; k = p[k]
+        return k
+    for x in pairs:
+        a, b = (find(n) for n in x['names'])
+        if a != b: p[a] = b
+    return len({find(n) for x in pairs for n in x['names']})
+
+
 def run(prog):
     flags = json.loads((OUT / f'flags-{prog}.json').read_text())['flags']
     fx = fixdelay_targets(prog)
@@ -75,19 +88,19 @@ def run(prog):
         while parent[k] != k:
             parent[k] = parent[parent[k]]; k = parent[k]
         return k
-    for x in der:
+    for x in own:
         a, b = (find(n) for n in x['names'])
         if a != b: parent[a] = b
     groups = defaultdict(set)
-    for x in der:
+    for x in own:
         for n in x['names']: groups[find(n)].add(n)
     sizes = sorted((len(g) for g in groups.values()), reverse=True)
-    key_hits = sorted({r for x in der for r in x.get('caught_rows', [])})
+    key_hits = sorted({r for x in own for r in x.get('caught_rows', [])})
     c1 = sum(x['check'] == 'C1' for x in flags); c2b = sum(x['check'] == 'C2b' for x in flags)
     return dict(C1=c1, C2a_registered=len(c2a), C2a_fixdelay=len(c2a_left), C2a_left=[x['names'] for x in c2a_left],
-                C2b=c2b, C3_registered=len(c3), C3_disjoint_owners=len(own), C3_no_derived=len(der),
-                C3_clusters=len(groups), C3_cluster_sizes_top=sizes[:8], C3_key_rows_still_hit=key_hits,
-                vec1_vmoon_kept=any(set(x['names']) == {'VEC1', 'VMOON'} for x in der),
+                C2b=c2b, C3_registered=len(c3), C3_registered_clusters=ngroups(c3), questions_fixdelay_only=c1 + len(c2a_left) + c2b + ngroups(c3), flags_fixdelay_only=c1 + len(c2a_left) + c2b + len(c3), C3_disjoint_owners=len(own), C3_no_derived=len(der),
+                C3_clusters=len(groups), total_flags_after=c1 + len(c2a_left) + c2b + len(own), C3_cluster_sizes_top=sizes[:8], C3_key_rows_still_hit=key_hits,
+                vec1_vmoon_kept=any(set(x['names']) == {'VEC1', 'VMOON'} for x in own), lmpos_rtst_kept=any(x['names'][0] == 'LMPOS' and x['names'][1].startswith('RTST') for x in own),
                 total_registered=len(flags), total_items_after=c1 + len(c2a_left) + c2b + len(groups))
 
 

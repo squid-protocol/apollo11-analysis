@@ -85,7 +85,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 <body>
 <header>
   <h1>The bugs that flew to the Moon</h1>
-  <p class="lede">Apollo 11's computer was not perfect, and its programmers knew it. Each bug here was written down by MIT in 1969 or 1970; for each one you can read the lines that flew, see the fix that came after, and read who reported it and when. One of them showed up during the flight; none touched the landing.</p>
+  <p class="lede">Apollo 11's computer was not perfect, and its programmers knew it. Each bug here was written down by MIT or its reviewers in 1969; for each one you can read the lines that flew, see the fix that came after, and read who reported it and when. One of them caused the landing's 1201 and 1202 alarms, and one more showed up during the flight.</p>
   <div class="cats" id="cats" role="group" aria-label="Show"></div>
 </header>
 <main>
@@ -137,7 +137,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "quote": "Due to some stupid coding in the \"master ignition routine\" if a hardware or software restart occurs between P63 commanded ignition and throttle-up (26 seconds, or ZOOMTIME, later) the LGC will fail to take two important actions",
 "url": "https://www.ibiblio.org/apollo/Documents/LUM88_text.pdf"
 },
-"fixnote": "Repaired in LUMINARY revision 100 ('Anomalies LNY-63 and LNY-64 were repaired', Memo #91, 7 July 1969), too late for Apollo 11, which flew revision 99. Apollo 12 flew revision 116.",
+"fixnote": "TRW's listing review flagged it on 23 April 1969, and MIT's report (LNY-64, 28 April) recommended fixing the program or being ready with the recovery procedure. The fix went into LUMINARY revision 100 ('Anomalies LNY-63 and LNY-64 were repaired', Memo #91, 7 July 1969). Apollo 11 flew revision 99 with the recovery procedure; Apollo 12 flew revision 116. (Lines 551-553 of Apollo 12's code add a flag from a later, separate fix, LNY-90.)",
 "flown": [
 {
 "program": "Luminary099",
@@ -261,20 +261,13 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "                TC              IBNKCALL",
 "                CADR            FLATOUT",
 "                TCF             P40ZOOMA",
-"",
-"P40ZOOM         CAF             BIT13",
-"                TS              THRUST",
-"                CAF             BIT4",
-"## Page 734",
-"",
-"                EXTEND",
-"                WOR             CHAN14"
+""
 ],
 "hl": [
 [
 548,
-557,
-"Apollo 12: ZOOM is a real entry that throttles up and flags the guidance on"
+550,
+"Apollo 12: ZOOM is a real entry that goes to the right throttle-up code"
 ]
 ]
 }
@@ -2289,6 +2282,90 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 ]
 }
 ]
+},
+{
+"n": 14,
+"status": "seen",
+"title": "The radar that stole the computer's time",
+"summary": "The rendezvous radar's angle counters stole about 13% of the computer's time during the landing, behind the 1201 and 1202 alarms; the flown program had no defense, and the defense came three days after the landing.",
+"what": "The rendezvous radar, switched on but not in use during the descent, reported its antenna angles to the computer through counters. With the radar's mode switch away from its computer setting, the counters' power ran out of step with the computer's, so they ticked constantly, and every tick took a memory cycle from whatever the computer was doing. In the flown program, the timer routine's NORRGMON step is only another name for the next autopilot step, so nothing stopped the counters.",
+"when": "Any time the rendezvous radar was powered with its mode switch out of the computer setting; on Apollo 11, the powered descent.",
+"odds": "It happened. The fault began in the interface document between the radar electronics and the computer; it had been seen in ground tests of an earlier lunar module and written up, but not corrected (Program Alarm has the sources).",
+"day": "Happened. The stolen time, about 13% of the machine, is behind the five 1201 and 1202 alarms between 102:38:22 and 102:42:58. Program Alarm tells that story.",
+"doc": {
+"id": "LUMINARY Memo #103 (PCR 848)",
+"author": "C. Schulenberg",
+"date": "6 August 1969",
+"title": "LUMINARY Revisions 108 - 113",
+"quote": "PCR 848 was implemented. (Prevent RR ECDUs from Stealing LGC Memory Cycles).",
+"url": "https://www.ibiblio.org/apollo/Documents/LUM103_text.pdf"
+},
+"fixnote": "Eyles wrote the change request, PCR 848, dated 23 July 1969, three days after the landing. Memo #103 lists it as implemented in the revisions 108-113 batch; Apollo 12 flew revision 116.",
+"flown": [
+{
+"program": "Luminary099",
+"file": "T4RUPT_PROGRAM.agc",
+"first": 1355,
+"code": [
+"\t\tTS\tM32\t\t\t# SCALED AT 1 (ALSO IS MR23)",
+"\t\t",
+"\t\tEXTEND",
+"\t\tMP\tCOSMG\t\t\t# COS(OG)COS(MG)",
+"\t\tTS\tM21\t\t\t# SCALED AT 1",
+"\t\t",
+"\t\tTC\tRESUME",
+"",
+"NORRGMON\tEQUALS\tDAPT4S\t\t",
+"ENDDAPT4\tEQUALS\tRESUME",
+""
+],
+"hl": [
+[
+1363,
+1363,
+"Apollo 11: NORRGMON does nothing about the radar counters"
+]
+]
+}
+],
+"fix": [
+{
+"program": "Luminary116",
+"file": "T4RUPT_PROGRAM.agc",
+"first": 1270,
+"code": [
+"                EXTEND                                          ",
+"                WAND            CHAN12                          ",
+"",
+"                CAF             TWO                             ",
+"                TC              WAITLIST                        ",
+"                EBANK=          LOSCOUNT                        ",
+"                2CADR           DORREPOS                        ",
+"",
+"NORRGMON\tCA\t\tRADMODES\t\t\t# IF SELECT SWITCH IS NOT IN LGC, SEND RR",
+"\t\tMASK\t\tAUTOMBIT\t\t\t#  CDU ZERO BIT TO PREVENT MEMORY CYCLE",
+"\t\tCCS\t\tA\t\t\t\t#  SNATCHING BY MANIC RR CDUS.  BIT2 OF",
+"\t\tNOOP\t\t\t\t\t\t#  RADMODES AGREES WITH BIT2 OF CHANNEL",
+"\t\tEXTEND\t\t\t\t\t\t#  33.  FOR THIS CODING, WHICH ASSUMES",
+"\t\tWOR\t\tCHAN12\t\t\t\t#  AUTOMBIT = BIT2, THANKS TO HUGH B-S.",
+"\t\tTCF\t\tENDRRMON",
+"\t\t",
+"ENDRRMON\tEQUALS\t\tDAPT4S",
+"",
+"OCT32002        OCT             32002                           ",
+"OCT20002        OCT             20002                           ",
+"OCT02100        OCT             02100                           # P20, P22 MASK BITS",
+""
+],
+"hl": [
+[
+1278,
+1283,
+"Apollo 12: zero the radar counters when the switch is out of the computer setting"
+]
+]
+}
+]
 }
 ];</script>
 <script>
@@ -2322,7 +2399,7 @@ function listing(p) {
     return (tags[no] ? '<span class="ln"><em></em><span class="tag">' + esc(tags[no]) + '</span></span>' : '') +
       '<span class="ln' + (lit(no) ? ' hit' : '') + '"><em>' + no + '</em><span>' + esc(code) + '<span class="c">' + esc(com) + '</span></span></span>';
   }).join('');
-  return '<p class="where"><b>' + esc(PROG[p.program] || p.program) + '</b>, ' + esc(p.file) + ' · <a href="' + GH + p.program + '/' + encodeURI(p.file) + '#L' + a + '-L' + z + '" target="_blank" rel="noopener">lines ' + a + (z > a ? '-' + z : '') + ' on GitHub</a></p><div class="listing"><pre>' + rows + '</pre></div>';
+  return '<p class="where"><b>' + esc(PROG[p.program] || p.program) + '</b>, ' + esc(p.file) + ' · <a href="' + GH + p.program + '/' + encodeURI(p.file) + '#L' + a + '-L' + z + '" target="_blank" rel="noopener">' + (z > a ? 'lines ' + a + '-' + z : 'line ' + a) + ' on GitHub</a></p><div class="listing"><pre>' + rows + '</pre></div>';
 }
 function drawCode(b) {
   const parts = view === 'fix' ? b.fix : b.flown;

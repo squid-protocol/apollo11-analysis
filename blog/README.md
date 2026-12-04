@@ -25,7 +25,7 @@ Status as of 2026-12-04: all 12 posts drafted, reviewed (four reviewer personas 
 | 10 | [Two Spacecraft, One Program](11-two-spacecraft-one-program.md) | `11-two-spacecraft-one-program.md` | Two spacecraft, two programs, one shared operating system and about half their code. | [twin viewer](../viewer/index.html) |
 | 11 | [Frequent Flyers](07-frequent-flyers.md) | `07-frequent-flyers.md` | Most of Apollo 11's code had flown before and flew again: every routine across 15 programs. | [lineage viewer](../lineage/index.html) |
 | 12 | [The People in the Code](10-the-people-in-the-code.md) | `10-the-people-in-the-code.md` | The programmers left themselves in the code: jokes, grand quotes, half-typed thoughts. | [easter-egg viewer](../eggs/index.html) |
-| 13 | [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) | `17-the-bugs-that-flew.md` | MIT's own bug reports, matched to the lines Apollo 11 flew; one showed up in flight. Draft; placement is the owner's call. | [bug viewer](../bugs/index.html) |
+| 13 | [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) | `17-the-bugs-that-flew.md` | MIT's own bug reports, matched to the lines Apollo 11 flew; one caused the landing alarms, one showed up in flight, and three simple modern checks catch 4 of 25. Draft; placement is the owner's call. | [bug viewer](../bugs/index.html) |
 
 File numbers are the order the drafts were started in, not the reading order; the reading order is above (and in `tools/proof.sh`).
 

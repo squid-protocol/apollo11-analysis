@@ -11,30 +11,38 @@
   ],
   "C2b": 21,
   "C3_registered": 1332,
+  "C3_registered_clusters": 87,
+  "questions_fixdelay_only": 166,
+  "flags_fixdelay_only": 1411,
   "C3_disjoint_owners": 1173,
   "C3_no_derived": 886,
-  "C3_clusters": 59,
+  "C3_clusters": 69,
+  "total_flags_after": 1252,
   "C3_cluster_sizes_top": [
    88,
    69,
-   55,
+   69,
+   56,
+   40,
    35,
-   32,
-   18,
-   18,
-   17
+   27,
+   18
   ],
   "C3_key_rows_still_hit": [
    1,
    2,
    5,
+   7,
    12,
    14,
-   19
+   19,
+   21,
+   22
   ],
   "vec1_vmoon_kept": false,
+  "lmpos_rtst_kept": true,
   "total_registered": 1416,
-  "total_items_after": 138
+  "total_items_after": 148
  },
  "Luminary116": {
   "C1": 57,
@@ -43,22 +51,27 @@
   "C2a_left": [],
   "C2b": 21,
   "C3_registered": 1313,
+  "C3_registered_clusters": 89,
+  "questions_fixdelay_only": 167,
+  "flags_fixdelay_only": 1391,
   "C3_disjoint_owners": 1159,
   "C3_no_derived": 870,
-  "C3_clusters": 61,
+  "C3_clusters": 71,
+  "total_flags_after": 1237,
   "C3_cluster_sizes_top": [
    88,
    68,
-   54,
+   55,
+   40,
+   40,
    33,
    31,
-   18,
-   17,
-   12
+   28
   ],
   "C3_key_rows_still_hit": [],
   "vec1_vmoon_kept": false,
+  "lmpos_rtst_kept": false,
   "total_registered": 1396,
-  "total_items_after": 139
+  "total_items_after": 149
  }
 }

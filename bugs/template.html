@@ -85,7 +85,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 <body>
 <header>
   <h1>The bugs that flew to the Moon</h1>
-  <p class="lede">Apollo 11's computer was not perfect, and its programmers knew it. Each bug here was written down by MIT in 1969 or 1970; for each one you can read the lines that flew, see the fix that came after, and read who reported it and when. One of them showed up during the flight; none touched the landing.</p>
+  <p class="lede">Apollo 11's computer was not perfect, and its programmers knew it. Each bug here was written down by MIT or its reviewers in 1969; for each one you can read the lines that flew, see the fix that came after, and read who reported it and when. One of them caused the landing's 1201 and 1202 alarms, and one more showed up during the flight.</p>
   <div class="cats" id="cats" role="group" aria-label="Show"></div>
 </header>
 <main>
@@ -151,7 +151,7 @@ function listing(p) {
     return (tags[no] ? '<span class="ln"><em></em><span class="tag">' + esc(tags[no]) + '</span></span>' : '') +
       '<span class="ln' + (lit(no) ? ' hit' : '') + '"><em>' + no + '</em><span>' + esc(code) + '<span class="c">' + esc(com) + '</span></span></span>';
   }).join('');
-  return '<p class="where"><b>' + esc(PROG[p.program] || p.program) + '</b>, ' + esc(p.file) + ' · <a href="' + GH + p.program + '/' + encodeURI(p.file) + '#L' + a + '-L' + z + '" target="_blank" rel="noopener">lines ' + a + (z > a ? '-' + z : '') + ' on GitHub</a></p><div class="listing"><pre>' + rows + '</pre></div>';
+  return '<p class="where"><b>' + esc(PROG[p.program] || p.program) + '</b>, ' + esc(p.file) + ' · <a href="' + GH + p.program + '/' + encodeURI(p.file) + '#L' + a + '-L' + z + '" target="_blank" rel="noopener">' + (z > a ? 'lines ' + a + '-' + z : 'line ' + a) + ' on GitHub</a></p><div class="listing"><pre>' + rows + '</pre></div>';
 }
 function drawCode(b) {
   const parts = view === 'fix' ? b.fix : b.flown;
