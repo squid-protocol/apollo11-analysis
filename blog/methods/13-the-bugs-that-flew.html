@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>13-the-bugs-that-flew</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../../tools/article.css" />
+</head>
+<body>
+<h1 id="methods-the-bugs-that-flew-to-the-moon">Methods: The Bugs That
+Flew to the Moon</h1>
+<p>Back to <a href="../17-the-bugs-that-flew.html">the post</a> · <a
+href="index.html">series methods</a> · <a
+href="glossary.html">glossary</a></p>
+<h2 id="the-bug-list">The bug list</h2>
+<ul>
+<li><strong>Source.</strong> LUMINARY memos #87-#108 and MIT/IL Software
+Anomaly Reports LNY-58 to LNY-92 (ibiblio), matched by hand to Virtual
+AGC commit b2608ca: Luminary 099 (Apollo 11) and Luminary 116 (Apollo
+12).</li>
+<li><strong>Catalogue.</strong> Every memo item between revisions 100
+and 116, its kind and its code lines: <a
+href="../../research/fixes-after-apollo11/catalogue-099-116.html">catalogue-099-116.md</a>.
+37 items are repairs; for 23 of them (25 rows, since two items each
+repair two anomalies) the code repaired is in the flown program.</li>
+<li><strong>Quotes.</strong> Report quotes were read from the page
+images, since the text layers are OCR; memo quotes come from the text
+copies.</li>
+<li><strong>The viewer.</strong> <code>tools/bugs_data.py</code> builds
+<code>bugs/index.html</code> from <code>bugs/spec.json</code> and fails
+if any highlighted range lacks its stated text.</li>
+</ul>
+<h2 id="the-modern-checks-study">The modern-checks study</h2>
+<ul>
+<li><strong>Registration.</strong> <a
+href="../../research/modern-checks/REGISTRATION.html">REGISTRATION.md</a>,
+committed (7a253dc) before any checker was written. The answer key is
+the 25 catalogue rows.</li>
+<li><strong>Checks.</strong> <code>tools/modern_checks.py</code>:
+<ul>
+<li>C1 flags code labels defined as another code label.</li>
+<li>C2a flags KILLTASK targets that, after aliases are followed, are no
+scheduled task.</li>
+<li>C2b does the same for restart-table entries.</li>
+<li>C3 flags pairs of overlapping erasable names each written in a
+different source file. Addresses come from
+<code>tools/erasable_map.py</code>, which matches yaYUL’s listing for
+all 1,464 symbols compared.</li>
+</ul></li>
+<li><strong>Results.</strong> <a
+href="../../research/modern-checks/RESULTS.html">RESULTS.md</a>, generated
+from the flag files. In the flown program: C1 57 flags, C2a 6, C2b 21,
+C3 1,332; 1,416 in all. Luminary 116: 57, 5, 21, 1,313.</li>
+<li><strong>Reading.</strong> The registered rule credits a flag within
+2 lines of a fault. Read one by one (<a
+href="../../research/modern-checks/AMENDMENT-1.html">Amendment 1</a>),
+every held-out “catch” was a flag that only sat near a fault, so the
+post reports 0 of 21. LNY-64’s restart-table cause was flagged by C2b
+but falls outside the key’s line range; the post counts it as found, as
+the amendment does.</li>
+<li><strong>Sample.</strong> 65 flags outside the key, up to 20 per
+check, drawn with <code>random.Random(1969)</code> and read by hand (<a
+href="../../research/modern-checks/sample-sort.html">sample-sort.md</a>):
+1 real hazard, 58 harmless by design, 6 undecided.</li>
+<li><strong>Limits.</strong>
+<ul>
+<li>Writes through index registers or subroutines are not seen.</li>
+<li>Two interpretive store operands were unresolved, and four rely on a
+guess about the push-down list.</li>
+<li>Scaling and overflow were not checked, since the scale factors live
+only in comments.</li>
+<li>Three checks are not “modern tooling” in general; a model checker or
+a timing analysis might find more, at a cost we did not measure.</li>
+</ul></li>
+</ul>
+</body>
+</html>

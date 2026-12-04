@@ -110,6 +110,29 @@ The reports name the finders, and they were many. TRW engineers read the listing
 
 Each fault was fenced in. A program note, an avoidance procedure or a crew workaround covered it until a fix could be built, tested and released. Most of these faults needed a restart in a particular window, a failed engine or radar, or a rare sequence of keys. The flight never produced those conditions, apart from the uplink in LNY-89.
 
+## Would today's tools have caught them?
+
+A modern team would run automatic checks over code like this every time it was built. The checks run on a desktop machine, cost the flight computer nothing, and would work on Apollo 11's hardware unchanged. So we tried three, written down before we ran them, on the program that flew:
+
+- **Two names for one routine**, the mistake behind `ZOOM = P40ZOOMA`.
+- **A cancel or a restart that points at no scheduled task**, where `ZOOM` led.
+- **Two parts of the program writing the same memory under different names.** Two of the flown faults were clashes like this.
+
+| Check | Known faults it found | Flags to read |
+|---|---|---|
+| Two names for one routine | 2 (the `ZOOM` pair) | 57 |
+| Cancel or restart with no scheduled task | the same 2 | 27 |
+| Shared memory, two writers | 2 (the radar-test and alignment clashes) | 1,332 |
+| **All three** | **4 of 25** | **1,416** |
+
+Each check found every fault it was built to find, and in Apollo 12's program those flags are gone. That part works. It is also the easy part, since we designed the checks knowing those four bugs. The fair test is the other 21 known faults in the flown code, and none of the three checks found any of them. They were mistakes of logic and timing: a display that overwrote another, a step left out, a guard that asked the wrong question. A pattern in the text cannot show them.
+
+The bigger result is the workload. The checks raised 1,416 flags, and each would need an engineer to read it and decide. We read a random 65 of them ourselves. One was a real hazard, the known `ZOOM` restart entry. Fifty-eight were harmless by design. The other six we could not settle from the code alone.
+
+Most of the noise comes from the memory check. With only 2,048 words of erasable memory, MIT gave the same words to programs that would never run at the same time, on purpose, hundreds of times. Whether two programs could ever run at the same time is written in mission plans and crew procedures, and the code does not say. A modern team would quiet each harmless flag by writing that knowledge into the code as a declaration, overlay by overlay. That would be useful work, and it would be different work from what MIT did, which was testing, simulating and reading listings.
+
+So modern tooling would not have made the job smaller. It would have changed it. On this evidence, four of the 25 flown faults would probably have been stopped at the desk, at the price of a backlog of 1,416 flags. The other 21 still needed what found them in 1969: tests, simulators and outside reviewers. The [methods page](methods/13-the-bugs-that-flew.md) gives the rules, the counts and every flag.
+
 ## Try it: the bugs in the flown code
 
 The [bug viewer](../bugs/index.html) lays out each bug as above. It shows the flown lines lit in amber, Apollo 12's fix in green, and the 1969 report that recorded it, with what could go wrong, when, how likely the documents thought it was, and what happened on the day.
@@ -132,7 +155,7 @@ The [bug viewer](../bugs/index.html) lays out each bug as above. It shows the fl
 
 ## Sources
 
-- How we measured: [the rules for the whole series](methods/index.md); terms are in the [glossary](methods/glossary.md). The evidence tables: [FINDINGS.md](../research/fixes-after-apollo11/FINDINGS.md) and [catalogue-099-116.md](../research/fixes-after-apollo11/catalogue-099-116.md).
+- How we measured: [methods for this post](methods/13-the-bugs-that-flew.md), and [the rules for the whole series](methods/index.md); terms are in the [glossary](methods/glossary.md). The evidence tables: [FINDINGS.md](../research/fixes-after-apollo11/FINDINGS.md) and [catalogue-099-116.md](../research/fixes-after-apollo11/catalogue-099-116.md).
 - Virtual AGC, source code of Luminary 099 (Apollo 11) and Luminary 116 (Apollo 12), commit b2608ca: <https://github.com/virtualagc/virtualagc>.
 - D. Eyles, LUMINARY Memo #88, "LUMINARY Anomaly #64", 11 June 1969: <https://www.ibiblio.org/apollo/Documents/LUM88_text.pdf>.
 - C. Schulenberg, LUMINARY Memo #91, "LUMINARY Revisions 100-105", 7 July 1969: <https://www.ibiblio.org/apollo/Documents/LUM91_text.pdf>.
