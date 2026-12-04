@@ -14,6 +14,7 @@ Article shells: prose, facts, factoids, data tables and the interactive pages, k
 | 08 | [Two Thousand Words, Many Tenants](08-many-tenants.md) | How Apollo 11 shared 2,048 words of working memory: a map of every word's tenants (names checked against the assembled listing), the programmers' sharing rules (PRM/TMP, EQUALS vs =), run-time lending vs planned overlays, and the people in the margin comments | [memory map](../memory/index.html) (`tools/erasable_map.py`), tenants chart (`tools/memory_chart.py`) |
 | 09 | [A Computer Inside the Computer](09-computer-inside.md) | The interpreter: why a third of Apollo 11's code is written for an imaginary vector machine, how two opcodes fit in one word (decoded and checked on all 9,171 interpretive words), what it cost in time, a bracketed estimate of the memory it saved, and where each language lives | [interpreter viewer](../interpreter/index.html) (`tools/interpreter_census.py`), languages chart (`tools/interpreter_chart.py`) |
 | 10 | [The People in the Code](10-the-people-in-the-code.md) | Interactive-first series closer (planned post 12): the programmers' personality in the flight code, in four voices (childish jokes, grand quotes, thinking out loud, snark); short prose around the viewer; jokes shared across both spacecraft | [easter-egg viewer](../eggs/index.html) (`tools/eggs_data.py`: 52 eggs by voice; the 'weight of it' eggs moved to posts 1, 6 and 8, numbers retired) |
+| 11 | [Two Spacecraft, One Program](11-two-spacecraft-one-program.md) | Planned post 10, drafted from 01 (article.md, which stays for the material other posts take): the command module and lunar module programs as one shared system with two mission layers; 81% of links vs about half of code lines, and why both are true; the four kinds of difference; renamed twins | [twin viewer](../viewer/index.html); per-file chart `figures/4_file_overlap.png` (`tools/fig4_png.py`) |
 
 **Series plan and detailed outlines** (12 posts in 4 parts, one home per fact, decisions pending): [outlines/README.md](outlines/README.md).
 
@@ -30,6 +31,7 @@ Article shells: prose, facts, factoids, data tables and the interactive pages, k
 python3 -I tools/emulator_data.py . <virtualagc checkout>   # emulator/index.html and emulator/landing.html
 python3 -I tools/fill_snippets.py . <virtualagc checkout>/Luminary099   # blog/src/NN-*.md templates -> blog/NN-*.md (code blocks copied from the AGC source)
 python3 -I tools/build_blog.py .        # blog/NN-*.md -> blog/*.html (needs pandoc)
+python3 -I tools/fig4_png.py .          # figures/4_file_overlap.png from figures/4_file_overlap_chart.json (matplotlib)
 python3 -I tools/mission_gif.py .       # blog/img/06-mission.gif + .mp4 (Pillow; ffmpeg for the mp4)
 python3 -I tools/verbnoun_data.py . <virtualagc checkout>/Luminary099   # blog/img/06-verbnoun.js
 python3 -I tools/lineage_data.py <dir with scan_*/src_* of 15 programs> .   # lineage/data.js, flights.csv/json
