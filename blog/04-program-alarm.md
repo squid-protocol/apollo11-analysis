@@ -161,7 +161,7 @@ NORRGMON	CA		RADMODES			# IF SELECT SWITCH IS NOT IN LGC, SEND RR
 
 <small>[Luminary 116, T4RUPT_PROGRAM.agc, lines 1278-1283](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/T4RUPT_PROGRAM.agc#L1278-L1283)</small>
 
-"Manic RR CDUs" is the radar's angle counters, the same ones that stole the time on Apollo 11. The credit, "HUGH B-S", is most likely Hugh Blair-Smith, who appears in [The Fourth Astronaut](06-the-fourth-astronaut.md). The same lines are in Luminary 131, Apollo 13's program.
+"Manic RR CDUs" is the radar's angle counters, the same ones that stole the time on Apollo 11. The credit, "HUGH B-S", is most likely Hugh Blair-Smith, who appears in [The Fourth Astronaut](06-the-fourth-astronaut.md). The same lines are in Luminary 131, the first release for Apollo 13 (December 1969).
 
 Allan Klumpp then found a quieter danger ([LUMINARY Memo #140](https://www.ibiblio.org/apollo/Documents/LUM140_text.pdf), 4 March 1970). With a little less time lost, "about 8% to 8½%", navigation passes could fall behind without ever filling every place, "leaving the current job lurking in the background". The leftover jobs could "issue attitude commands which are valid at a time considerably prior to issuance". In that range they could pile up for the whole of P64 with no alarm at all. His worst case: "without any forewarning, the LM could suddenly pitch back to around 45°." The fix, flown from Apollo 13, dropped an occasional whole navigation pass to catch up (Eyles). It was A. Klumpp's PCR-1013, "Multiple Servicers Avoidance in P66", effective in Luminary 1C (Virtual AGC change list).
 
