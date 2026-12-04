@@ -148,7 +148,7 @@ Last beat: ¶24 (same edit, both programs, four months later). Then the bridge: 
 
 ### 2. Message and reader takeaway
 - **Message:** Apollo's flight software was a pair of long-lived programs edited release by release, not a new program per mission, so most of Apollo 11's code had already flown and most of it kept flying until Apollo 17.
-- **Reader takeaway:** "92% of Apollo 11's command module code was already in Apollo 8, and 91% of its lunar module code was still on the Moon with Apollo 15-17. Some routines went to the Moon sixteen times. MIT's own 1972 records agree with the count."
+- **Reader takeaway:** "91% of Apollo 11's command module code was already in Apollo 8, and 91% of its lunar module code was still on the Moon with Apollo 15-17. Some routines went to the Moon sixteen times. MIT's own 1972 records agree with the count."
 
 ### 3. Opening (hook)
 Keep the draft's opening, tightened: the time-of-free-fall routine `CALCTFF` went to the Moon sixteen times, in both spacecraft, on every lunar mission we can check, with every one of its code lines on board. Its comment says why it travelled so well:
@@ -159,7 +159,7 @@ Keep the draft's opening, tightened: the time-of-free-fall routine `CALCTFF` wen
 
 Then the turn (draft ¶1): it is tempting to think the software was built for Apollo 11, like a rocket stage built for one flight. It wasn't.
 
-SUGGESTED alternative: open on the 92% first ("When Apollo 8 left for the Moon in December 1968, its computer already held 92% of the code that would fly Apollo 11 seven months later"), then CALCTFF. The CALCTFF quote is the stronger image; keep it first.
+SUGGESTED alternative: open on the 91% first ("When Apollo 8 left for the Moon in December 1968, its computer already held 91% of the code that would fly Apollo 11 seven months later"), then CALCTFF. The CALCTFF quote is the stronger image; keep it first.
 
 ### 4. Paragraph outline
 
@@ -173,9 +173,9 @@ SUGGESTED alternative: open on the 92% first ("When Apollo 8 left for the Moon i
 - ¶5 Rankin's table as a flight log for the software: from ECLIPSE (December 1963) through Sundance (Apollo 9), about **143,000** new words coded, though each release held only about 40,000. Code was written, tested, replaced and written again. After that, changes per flight were small: 110 new words from Colossus 2 (Apollo 10) to Colossus 2A (Apollo 11), 215 to Apollo 12, 34 to Apollo 13 (draft section 1). OPEN: "34 to Apollo 13" vs rankin_check table (Comanche 072 = 249 cumulative from Apollo 11, so 249 - 215 = 34: consistent; note it is the 2C-to-2D step).
 - ¶6 The family names (draft list): CM Colossus (Apollo 8, 9) → Colossus 2 "Comanche" (Apollo 10-13 and 14, source lost) → Colossus 3 "Artemis" (15-17) → Skylark (Skylab, Apollo-Soyuz); LM Sundance (Apollo 9) → Luminary (10-17). Figure: our own redrawn family tree (Rankin Figure 6 cannot be copied; see Ideas).
 
-**C. Before Apollo 11: 92% already written**
+**C. Before Apollo 11: 91% already written**
 - ¶7 Chart `img/07-lineage.svg`, read from the middle: Apollo 11 = 100% by definition, earlier programs to the left, later to the right.
-- ¶8 Command module: Colossus 237 (Apollo 8) 92%, Colossus 249 (Apollo 9) 92%; Comanche 045 (Apollo 10) 99.6%, but it is a reconstruction built from the Apollo 11 program, so near 100% by construction.
+- ¶8 Command module: Colossus 237 (Apollo 8) 91%, Colossus 249 (Apollo 9) 92%; Comanche 045 (Apollo 10) 99.6%, but it is a reconstruction built from the Apollo 11 program, so near 100% by construction.
 - ¶9 Lunar module: Luminary 069 (Apollo 10) 93% (Apollo 10 actually flew LUM69 revision 2, which added a new lunar gravity model and changed 2 of 36 banks; its source does not survive; Virtual AGC Luminary page; Luminary Memo #75). Sundance (Apollo 9) 78%, but an unconfirmed reconstruction (hollow dot; read as an upper bound, rankin_check).
 - ¶10 What was new for the first landing (the last 7-8%):
   - LM: `LUNAR_LANDING_GUIDANCE_EQUATIONS` 340 new lines (35% of the file); `TRIM_GIMBAL_CONTROL_SYSTEM` (131 new lines), `R31` (123), `POWERED_FLIGHT_SUBROUTINES` (114); `FLESHPOT`, 108 lines, absent from Luminary 069. Its comment: `# ROUTINE FLESHPOT COMPUTES THE BODY-STABLE MEMBER TRANSFORMATION MATRIX (COMMONLY CALLED XNB) AND STORES` (Luminary099 `POWERED_FLIGHT_SUBROUTINES.agc:315`, as the draft says). Keep the draft's EDITOR caution: say "the routine is new", not "the capability is new".
@@ -224,7 +224,7 @@ Decision: post 10 owns what the two craft shared in Apollo 11 and the 81%-vs-54%
 Last beat (SUGGESTED, new): back to CALCTFF: "It never knew which body it orbited, so it never had to change." Then the bridge to post 12: the code that travelled carried more than math: names, jokes and the people who wrote them flew too, sixteen times in some cases. "Next: the people in the code."
 
 ### 7. Owns / links out
-- **Owns:** recycling across missions: 92% (Apollo 8), 93% (Apollo 10 LM), 91% (Apollo 15-17 LM), 83%/69% (CM J missions/Skylab); what was new for Apollo 11; what changed after it; the CM-LM sharing *trend* over missions; the LM-to-CM P32-P33 crossing; Moon trips (CALCTFF, 16 trips, 893 routines/10,640 lines, 1,848 landings); the Rankin check (headline); Rankin's 143,000 words.
+- **Owns:** recycling across missions: 91% (Apollo 8), 93% (Apollo 10 LM), 91% (Apollo 15-17 LM), 83%/69% (CM J missions/Skylab); what was new for Apollo 11; what changed after it; the CM-LM sharing *trend* over missions; the LM-to-CM P32-P33 crossing; Moon trips (CALCTFF, 16 trips, 893 routines/10,640 lines, 1,848 landings); the Rankin check (headline); Rankin's 143,000 words.
 - **Links out:** post 10 (what the two craft shared in Apollo 11 and the 81%-vs-54% paragraph); post 4 (fixed-point scales, if CALCTFF's scale levels are mentioned); post 5 (Kepler/Lambert timing); post 2 (interpreter, for `ROUND`, `UNIT`); post 6 (P66, for STARTP66 if the viewer link is explained); post 12 (people); methods page (layer verdicts, reconstructions table, all checks, glossary).
 
 ### 8. Moves out (from blog/07)
@@ -270,7 +270,7 @@ One page, linked from every post's "Can we trust the numbers?" line and from eve
    - *Word* (posts 1, 2, 3): one 16-bit memory location (15 data + parity); posts 2 and 3 count assembled words, Rankin counts words, post 11 counts lines; why ours runs a little high vs Rankin (an interpretive line can pack two operations in one word; a moved line counts as missing).
    - *Instruction counts* in posts 7 and 8 (P70-P71 439 lines / 319 instructions vs 294 code lines in post 7's count; COMFAIL 31 instructions in 44 code lines; DVMON about 41): state the rule once.
    - *Moon trip* and *landing* (post 11): definition, the 16 checkable trips, and the per-program double counting (see post 11 OPEN).
-   - *Alarm calls* (post 7): how the 115 alarm calls and 131 checkpoint calls were counted (`tools/alarm_ladder.py`, `--sites`).
+   - *Alarm calls* (post 7): how the 116 alarm calls and 131 checkpoint calls were counted (`tools/alarm_ladder.py`, `--sites`).
 4. **Tools and measures**
    - GitGalaxy scanner (engine fbe02c1647, merged AGC fixes #9977; scans of all 15 programs on b2608ca, identical in routines and links to the d8f2a8175d scans): what it reads (TC, interpretive CALL/STCALL, BANKCALL-style dispatch; TCF, GOTO, branches); proofing: 39 blind answer keys, 8,860 of 8,861 calls and 5,826 of 5,838 jumps agree <!-- NUMBERS: re-run --> (graded on mirror scans); known disagreements (computed jumps, comment-only routines); Gemini second readings (1,823 calls, 1,233 jumps).
    - sfs, the name-blind structural matcher: what it pairs (1,169 / 1,166), 85% right where checkable (694 of 820) <!-- NUMBERS: re-run -->, about 15% wrong by name; the `sfs_pairs.py` vs published-pairs note (apollo12 "Method").

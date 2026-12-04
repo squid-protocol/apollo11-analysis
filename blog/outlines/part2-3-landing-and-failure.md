@@ -4,7 +4,7 @@ Repo read: `sym-blog10` (blog/03, 04, 05 + blog/src/05, math-against-the-clock.m
 
 Three fact problems turned up in the drafts. Each is flagged where it occurs:
 - **Post 5, REDOCTR.** Draft 03 §6 says the software restart "adds one to a restart counter, REDOCTR (line 206)" (draft 03's mirror line; Virtual AGC 215). It does not. `GOPROG INCR REDOCTR` (L FRESH_START_AND_RESTART.agc:215) sits on the hardware-restart path ("COMES HERE FROM LOCATION 4000, GOJAM.", L FRESH_START_AND_RESTART.agc:212). The software restart that 1201/1202 use enters at `ENEMA` (:290-292 → GOPROG2A → GOPROG3) and skips it.
-- **Posts 5 and 7, checkpoint count.** Draft 03 says "120 in Luminary099"; draft 05 says "131 ... in 21 files". Both are right but measure different things: 120 `PHASCHNG` calls, plus 10 `2PHSCHNG` and 1 `NEWPHASE`, make 131 (tools/alarm_ladder.py output). Use **131 in 21 files**, at home in post 5. Comanche's "111" is the PHASCHNG-only measure and needs a recount on the same rule (OPEN).
+- **Posts 5 and 7, checkpoint count. RESOLVED 2026-12-03:** 120 `TC PHASCHNG` + 10 `TC 2PHSCHNG` + 1 `TC PHSCHNGA` = 131 in 21 files (not 1 NEWPHASE). Draft 03's 120 counts PHASCHNG alone; draft 05's 131 counts all three. Comanche: 138 on the same rule.
 - **Post 5, Kepler "sliced".** The Comanche warning (C CONIC_SUBROUTINES.agc:136-138) says the callers CSMCONIC/LEMCONIC "GUARANTEES NO INTERRUPTS". In practice this is a lock: the callers go through `INTSTALL` (C INTEGRATION_INITIALIZATION.agc:540-542), which waits if integration is busy. It is not an interrupt inhibit, so "slicing allowed, sharing not" still stands. Say "one job at a time", not "no interrupts", and verify what INTSTALL does before publishing (OPEN).
 
 ---
@@ -74,7 +74,7 @@ Three fact problems turned up in the drafts. Each is flagged where it occurs:
 - ¶27. Emulator overload numbers: first alarm 7.7 s in, then about one every 13 s (model output, labelled).
 - ¶28. The restart: losing work on purpose. BAILOUT → WHIMPER → `CADR ENEMA` (the software restart; L ALARM_AND_ABORT.agc:138-154; show 2-3 lines, post 7 owns the ladder). The restart marks every core set free (L FRESH_START_AND_RESTART.agc:516-524: `CS ZERO # MAKE ALL EXECUTIVE REGISTER SETS` / `TS PRIORITY # AVAILABLE.`). It then rebuilds only jobs that registered a checkpoint. **Fix:** no REDOCTR sentence, or "a hardware restart also adds one to a counter, REDOCTR (:215); the software restart path (ENEMA, :290) does not".
 - ¶29. The checkpoint: SERVICER's first instruction is `SERVICER TC PHASCHNG # RESTART REREADAC + SERVICER` (L SERVICER.agc:184). What survives: the newest navigation pass. What is thrown away: unfinished copies, the orbit solve (all those slices), any display the crew keyed in (no checkpoint; post 6 pays this off with Noun 68).
-- ¶30. **The checkpoint count lives here (one home):** 131 checkpoint calls in 21 files. State the rule with the number: 120 `TC PHASCHNG` + 10 `TC 2PHSCHNG` + 1 `TC PHSCHNGA` (independent recount 2026-12-03; the earlier note said "1 NEWPHASE": the scripts re-run is checking which is right). Luminary's 9 `TC FASTCHNG` calls in the landing guidance are a specialised form; with them, 140. Every author of a critical program had to write them in by hand. Post 7 links here.
+- ¶30. **The checkpoint count lives here (one home):** 131 checkpoint calls in 21 files. State the rule with the number: 120 `TC PHASCHNG` + 10 `TC 2PHSCHNG` + 1 `TC PHSCHNGA` (confirmed 2026-12-03 by the recount and the scripts re-run; the old tool counted `TCF NEWPHASE`, a landing-guidance jump, by mistake). Comanche on the same rule: 109 + 29 + 0 = 138 (147 with its 9 `TC NEWPHASE`, which in Comanche is a real phase-table entry); draft 03's "111" matches no rule. Luminary's 9 `TC FASTCHNG` calls in the landing guidance are a specialised form; with them, 140. Every author of a critical program had to write them in by hand. Post 7 links here.
 - ¶31. Warning in the code itself: `# DO NOT USE GOPROG2 OR ENEMA WITHOUT CONSULTING POOH PEOPLE` (L FRESH_START_AND_RESTART.agc:362). Optional; check it doesn't collide with post 12.
 - ¶32. Key line: "The restart scheme was designed to protect against hardware glitches. On Apollo 11 it also shed an overload no one had planned for." Point to post 6 for the flight.
 
@@ -112,7 +112,7 @@ Three fact problems turned up in the drafts. Each is flagged where it occurs:
 
 ### 9. Ideas and gaps
 - **OPEN, fix:** the REDOCTR claim (see the top of the file).
-- **OPEN, fix:** the checkpoint rule: the recount found the 131st call is `TC PHSCHNGA`, not `NEWPHASE`; the scripts re-run (branch vagc-tools) is confirming. Recount Comanche on the same rule before quoting "111".
+- **RESOLVED 2026-12-03:** the 131st call is `TC PHSCHNGA`, not `NEWPHASE` (alarm_ladder fixed on vagc-tools). Comanche: 138 on the same rule.
 - **OPEN:** INTSTALL semantics (lock, not interrupt inhibit). Read C INTEGRATION_INITIALIZATION.agc INTSTALL before writing ¶19.
 - **OPEN:** source for the COMP ACTY hook, or drop it.
 - **OPEN:** does any code or document show a Lambert solve actually hitting the twenty-pass cap in flight? If not, call it the budgeted worst case.
@@ -223,7 +223,7 @@ Three fact problems turned up in the drafts. Each is flagged where it occurs:
 
 ### 2. Message / takeaway
 - **Message:** For every failure, the programmers decided in advance what the computer would do, and they almost always chose carry on.
-- **Reader takeaway:** "Of 115 places where Apollo 11's lunar module program could raise an alarm, 68 just light a lamp and keep going. It stops only in a few places it chose. Whether it stops depends on timing, not on how bad the failure is: the same problem means 'quit' before the engine lights and 'try again in two seconds' while it burns. And when they couldn't close a hole, they wrote it down."
+- **Reader takeaway:** "Of 116 places where Apollo 11's lunar module program could raise an alarm, 68 just light a lamp and keep going. It stops only in a few places it chose. Whether it stops depends on timing, not on how bad the failure is: the same problem means 'quit' before the engine lights and 'try again in two seconds' while it burns. And when they couldn't close a hole, they wrote it down."
 
 ### 3. Opening (hook)
 - **Open on the alarm table** the program carries about itself: the two legend lines, `*	INDICATES AN ABORT CODE THAT RESULTS IN A SOFTWARE RESTART.` and `**	INDICATES A MORE SERIOUS ABORT CODE THAT RESULTS IN THE / PROGRAM GOING TO R00.` (L ASSEMBLY_AND_OPERATION_INFORMATION.agc:1023-1026). Most entries in that table have **no star at all**. Hook sentence: "Most of the alarms in Apollo 11's lunar module have no star. They mean: note it, and carry on."
@@ -237,14 +237,14 @@ Three fact problems turned up in the drafts. Each is flagged where it occurs:
 **A. Decided in advance**
 - ¶1. Rope memory was woven months before launch; nothing in it could be changed in flight (draft "Before the landing" ¶2, minus Safire). So for every failure they could imagine, the programmers had to choose ahead of time: carry on, ask the crew, start over, give up the program, or wipe and start fresh.
 - ¶2. The menu, once, as five plain options. Every alarm in the program goes through one of about a dozen small routines in ALARM_AND_ABORT.agc (L).
-- ¶3. **The ladder overview** (table with counts, from tools/alarm_ladder.py, 115 calls):
+- ¶3. **The ladder overview** (table with counts, from tools/alarm_ladder.py, 116 calls from outside the alarm file; 119 counting the 3 calls inside it):
   - Lights the lamp and carries on (ALARM, ALARM1, ALARM2, VARALARM, CURTAINS): **68**
   - Asks the crew and waits (PRIOLARM): **7**
   - Drops every job and restarts from checkpoints (BAILOUT, BAILOUT1): **8**
   - Gives up the program, keeps navigating (POODOO, POODOO1): **9**
   - "Cannot happen": 1103, then gives up (CCSHOLE): **22**
   - Wipes mission state (inside the restart code): **1 check**
-  - (the 115th is WHIMPER, the last step of the give-up path)
+  - (the 116th is WHIMPER, the last step of the give-up path)
   - Key sentence: "Most answers are carry on."
   - Decide whether ¶3 shows the full table now or a simple bar (68 vs the rest) and saves the table for G. Suggestion: a bar figure here, the table in G.
 
@@ -299,7 +299,7 @@ Three fact problems turned up in the drafts. Each is flagged where it occurs:
 - ¶35. Questions to sit with: keep four of the five. **Move the P01 question to post 9**: it is post 9's whole subject. Keep "who writes the failure code", "which failures go to the crew", "when do you stop adding protection (Klumpp's eight)", "which hole would you leave open".
 
 **K. What it adds up to** (from draft "What it says about hope", first four bold points only)
-- ¶36. Carrying on is the default (68 of 115). Stopping is decided by timing, not severity. The last thing to go is knowing where you are. Some holes were left open, and written down. Four sentences. The last two bullets of the draft section (Hamilton/P01 and Apollo 14) → post 9.
+- ¶36. Carrying on is the default (68 of 116). Stopping is decided by timing, not severity. The last thing to go is knowing where you are. Some holes were left open, and written down. Four sentences. The last two bullets of the draft section (Hamilton/P01 and Apollo 14) → post 9.
 
 ### 5. Interactive / figures
 - **Quiz, decision: inside the post.** Build it as a small self-contained interactive (no emulator needed): 12 rows with five buttons each (carry on / ask / restart / give up / wipe), reveal per row with the code line; then 9 sliders summing to 100, revealed against the program's shares. It needs the share numbers that this post owns, which is why it should not stand alone. Exists: the draft's static table + `<details>` answers. Needs building: the JS widget. A standalone page could be offered later as a "playable" link from post 12 / the index.
@@ -311,7 +311,7 @@ Three fact problems turned up in the drafts. Each is flagged where it occurs:
 - Last beat: the line from G ¶23, "only the crew can make it do that", then the turn: there was one failure where carrying on was not an option, the computer could not help, and the only decision was the crew's. Bridge to post 8: "After the landing, there was no abort left."
 
 ### 7. Owns / links out
-- **Owns:** the alarm ladder (115 calls, by routine and outcome); the alarm table and its star legend; 1406 timing-decides; 1410 overflow non-abortive; PRIOLARM; POODOO and the SERVICER ground state; the 9 give-up sites table; CCSHOLE/1103 and the 22 traps; phase-table check, 1107, DOFSTRT1 "DON'T TOUCH ENGINE"; engine state after hardware restart; RCS failure monitor's open hole; "how much of the program is for failure" (38,675 / 5.1% / 6.4-7.3%); the quiz.
+- **Owns:** the alarm ladder (116 calls, by routine and outcome); the alarm table and its star legend; 1406 timing-decides; 1410 overflow non-abortive; PRIOLARM; POODOO and the SERVICER ground state; the 9 give-up sites table; CCSHOLE/1103 and the 22 traps; phase-table check, 1107, DOFSTRT1 "DON'T TOUCH ENGINE"; engine state after hardware restart; RCS failure monitor's open hole; "how much of the program is for failure" (38,675 / 5.1% / 6.4-7.3%); the quiz.
 - **Links out:** post 5 (restart mechanism, 131 checkpoints, EJSCAN); post 6 (1202 on the day, Garman's list); post 8 (Verb 97, the abort switches, COMFAIL); post 9 (the P01 question); post 1 (memory sizes); methods page.
 
 ### 8. Moves out
@@ -506,7 +506,7 @@ Three fact problems turned up in the drafts. Each is flagged where it occurs:
 ## Methods page ("How we measured"): items from posts 5-9
 - Emulator assumptions table (draft 03 §8: job costs, interrupt periods, restart 8 ms, priority-check granularity) and the boxcar cut-off rule; how the data tables were produced (headless runs).
 - Landing replay parameters: spare time 14.7% vs Eyles's 13%, the 13.2% sensitivity run, and how the model's alarm times were read.
-- The checkpoint count rule: PHASCHNG + 2PHSCHNG + NEWPHASE as TC/TCF call sites, comments excluded → 131 in 21 files (Luminary099). The Comanche recount on the same rule.
+- The checkpoint count rule: PHASCHNG + 2PHSCHNG + PHSCHNGA as TC call sites, comments excluded → 131 in 21 files (Luminary099). The Comanche recount on the same rule.
 - The alarm-ladder counting rules (tools/alarm_ladder.py; which routines map to which rung; how 1210's two sites are counted; WHIMPER as the 115th).
 - The "code line" definition (38,675) and the failure-share table's file grouping; FRESH_START's V37 overstatement; DVMON uncounted.
 - Instruction counts: COMFAIL 31 instructions + 13 parameter words = 44 code lines (:604-654), DVMON ~41 (recount on the same rule), P70-P71 319 instructions vs 294 code lines, with one stated rule.

@@ -43,11 +43,11 @@ Each post's outline has the same nine parts: title, message and reader takeaway,
 | Kepler/Lambert timing comments, the conic price list, the twenty-try cap | 5 | link (2 no longer quotes ".083 s") |
 | Scheduler, core sets and VAC areas, what 1201/1202 mean, restarts, checkpoint counts, the "seven sets" comment | 5 | link (3, 6, 7 no longer re-explain) |
 | Landing timeline, radar switch, Noun 68, Bales and Garman | 6 | link |
-| Alarm ladder (115 calls), how much of the program is failure | 7 | link |
+| Alarm ladder (116 calls), how much of the program is failure | 7 | link |
 | LETABORT, ascent engine, DVMON, COMFAIL (44 code lines, 31 instructions), Safire memo | 8 | link |
 | P01 story (Hamilton, Lauren, Lovell), Apollo 14 solder | 9 | link |
 | CM vs LM: 81% of links, 54% of code lines, and why both are true | 10 | 11 keeps a one-line pointer |
-| Recycling across missions (92% / 91% / CALCTFF's 16 trips), Rankin check, code that changed spacecraft | 11 | link |
+| Recycling across missions (91% / 91% / CALCTFF's 16 trips), Rankin check, code that changed spacecraft | 11 | link |
 | Margin personality, joke names, quotes | 12 | others keep a quote only if it serves their own argument |
 | "Can we trust the numbers?", model vs flight, emulator assumptions, glossaries, at-a-glance tables | How we measured | link |
 
