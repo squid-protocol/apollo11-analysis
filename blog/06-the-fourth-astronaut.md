@@ -90,7 +90,7 @@ The chart below sets those numbers beside a few things you know. Its scale is lo
 </figure>
 ```
 
-The emoji picture is about 3 times the AGC's program memory, and the one-minute mission video further down this page is about 6 times. Typed as text, though, an emoji is 4 bytes, and the program memory had room for about 18,000 of them.
+The emoji picture is about three times the AGC's program memory, and the one-minute mission video further down this page is about six times. Typed as text, though, an emoji is 4 bytes, and the program memory had room for about 18,000 of them.
 
 Four tricks made a Moon landing fit:
 
@@ -437,7 +437,7 @@ Times are mission elapsed time (MET), counted from launch, and US Eastern time (
 
 **1. Launch: MET 000:00:00, Wednesday 16 July, 9:32 AM.** The command module computer runs P11, which watches the climb to Earth orbit. The Saturn V's own computer flies the rocket. The lunar module is switched off, folded inside its adapter.
 
-**2. The push toward the Moon (TLI): MET 002:44:16, 12:16 PM.** The Saturn fires the burn; the AGC monitors. While the spacecraft coasted with the Saturn's third stage still attached, the crew could have steered the rocket by hand through the command module computer. Comanche 055 describes it below. While the rocket's last stage coasts, the pilot's hand controller steers it at half a degree a second, and letting go of the controller stops the turn.
+**2. The push toward the Moon: MET 002:44:16, 12:16 PM.** The Saturn fires the burn; the AGC monitors. While the spacecraft coasted with the Saturn's third stage still attached, the crew could have steered the rocket by hand through the command module computer. Comanche 055 describes it below. While the third stage coasts, the pilot's hand controller steers it at half a degree a second, and letting go of the controller stops the turn.
 
 ```
 #	DURING THE COASTING PHASE OF SIVB ATTACHED, THE
@@ -458,11 +458,11 @@ That is what the code allowed; we found no record that the Apollo 11 crew used i
 
 P37 handed its answer to the big engine's program, P40, or the thrusters' program, P41. Houston called P37 "a Return-to-Earth program in the computer for use in an abort situation" and kept sending it fresh numbers. On day 2 Collins briefly called it up ([Apollo Flight Journal, day 1](https://apollojournals.org/afj/ap11fj/04nav-housekeep.html); [day 2](https://apollojournals.org/afj/ap11fj/06day2-tv.html)). No abort was needed.
 
-**4. Into lunar orbit (LOI): MET 075:49:50, Saturday 19 July, 1:21 PM.** Behind the Moon, out of radio contact with Earth, the command module computer runs P40 for the service engine burn.
+**4. Into lunar orbit: MET 075:49:50, Saturday 19 July, 1:21 PM.** Behind the Moon, out of radio contact with Earth, the command module computer runs P40 for the service engine burn.
 
 **5. Undocking: MET 100:12:00, Sunday 20 July, 1:44 PM.** The command module tracks (P20, P22). The lunar module wakes up and P52 aligns its platform. At MET 101:36:14, about an hour and a half later, its P40 fires the descent engine for the burn that lowers its orbit toward the landing site.
 
-**6. Powered descent: MET 102:33:05, 4:05 PM.** The lunar module runs P63 (braking), P64 (approach) and P66 (rate of descent), with program alarms 1202 and 1201 on the way down. The story of those alarms is [Program Alarm](04-program-alarm.md). On the way down the landing radar measured the real height above the surface, and the computer blended the radar's readings into its own estimate.
+**6. Powered descent: MET 102:33:05, 4:05 PM.** The lunar module runs P63 (braking), P64 (approach) and P66 (rate of descent), with program alarms 1202 and 1201 on the way down. The story of those alarms is [Program Alarm](04-program-alarm.md). The landing radar measures the real height above the surface, and the computer blends the radar's readings into its own estimate.
 
 **7. Landing: MET 102:45:40, 4:17 PM.** Collins, alone in orbit, is on radio relay. On the next pass, his computer starts searching for *Eagle* through the sextant (P22). In the lunar module, a whole program exists for this one event: `P68: LANDING CONFIRMATION` ([THE_LUNAR_LANDING.agc:283](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L283)).
 
@@ -489,7 +489,7 @@ On the Moon no engine is burning and there is nothing to count, so the routine s
 
 **9. Rendezvous and docking: MET 128:03:00, 5:35 PM.** The lunar module's radar (P20) and its rendezvous burns (P32 to P35) bring it back to *Columbia*, which tracks it (P20).
 
-**10. Heading home (TEI): MET 135:23:42, Tuesday 22 July, 12:55 AM.** The command module's P40 runs the service engine burn behind the Moon. The lunar module's ascent stage is left behind in lunar orbit.
+**10. Heading home: MET 135:23:42, Tuesday 22 July, 12:55 AM.** The command module's P40 runs the service engine burn behind the Moon. The lunar module's ascent stage is left behind in lunar orbit.
 
 **11. Coasting home: days 6 to 8.** Star sightings (P23), platform alignment (P52) and one small course correction, made with the thrusters (P41): 4.8 ft/s at MET 150:29:57, the only one needed on the way home.
 
@@ -507,7 +507,6 @@ On the Moon no engine is burning and there is nothing to count, so the routine s
 <small>[P61-P67.agc:458-463](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L458-L463) (Comanche 055)</small>
 
 POOH is the idle program. The rest of the way down belongs to the parachutes.
-
 
 After eight days, the fourth astronaut's last act was to let go.
 
@@ -556,6 +555,7 @@ And: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-
 
 ## Before publishing
 
+- [x] 2026-12-04 proofread (blog/reviews/proofread/post01-the-fourth-astronaut-2026-12-04.md): 8 corrections; unexpanded TLI/LOI/TEI labels cut, number style and stage name made consistent, one tense slip and a repeated phrase fixed, stray blank line removed.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post01-the-fourth-astronaut-2026-12-04.md): long sentences split, pronouns fixed, "In plain words" frames and colon setups cut, printout-date aside moved to a footnote.
 - [x] Hardware figures checked: MIT R-700 Vol. III, Table 2-I (p. 27): 15 bits + parity, 36,864 fixed / 2,048 erasable words, 11.7 µs cycle, 23.4 µs addition, 70 lb, 55 W; 19 keys in Tomayko p. 53 (also R-700 p. 111). Tomayko p. 34 gives 70 W; we use R-700 and say so in a footnote.
 - [x] Raytheon built it (Tomayko p. 39); women weavers (Blair-Smith's first-hand annotations; he met "3 or 4", so "mostly by women" rests on Shirriff); textile and Waltham Watch origin is secondary (Shirriff); "months before a scheduled mission" (Tomayko p. 38). Mindell not checked (not online).

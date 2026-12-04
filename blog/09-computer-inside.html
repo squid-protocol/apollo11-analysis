@@ -78,8 +78,8 @@ a third of the instructions in the flight software were written for that
 imaginary machine. The real hardware never ran them directly.</p>
 <p>You can watch the two machines take turns in one short routine.
 <code>DELTIME</code> works out how long a spacecraft takes to travel
-part of its orbit, and the orbit-prediction loop calls it on every
-pass:</p>
+part of its orbit, and the Kepler loop, which predicts orbits, calls it
+on every pass:</p>
 <pre><code>DELTIME     EXIT
         TC  POLY
         DEC 8
@@ -195,7 +195,7 @@ back to <code>DANZIG</code> for the next operation, until an
 <code>EXIT</code> drops back into native code. One instruction,
 <code>RTB</code>, makes a single call out to a native routine and comes
 straight back.</p>
-<p>Operands take words too, so across the whole lunar module program
+<p>Operands take words too, so across the whole lunar module program,
 interpretive code averages about 1.4 words per operation (0.73
 operations per word).</p>
 <h2 id="what-it-cost-time">What it cost: time</h2>
@@ -325,6 +325,10 @@ over two or three 15-bit words for more digits.</li>
 </details>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
+(blog/reviews/proofread/post02-computer-inside-2026-12-04.md): 2
+corrections; “Kepler loop” named where first used, one comma added to
+stop a misreading.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-04 sentence
 pass applied
 (blog/reviews/sentences/post02-computer-inside-2026-12-04.md): long

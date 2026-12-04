@@ -94,10 +94,10 @@ calculations; the methods notes say how we did them.</p>
 <p>Shortly after 4 PM Eastern on 20 July 1969, as <em>Eagle</em> came
 down toward the Sea of Tranquility, its computer kept working out where
 the spacecraft was. It could not store that position the way a laptop
-would. The Apollo Guidance Computer had no floating point, the circuitry
-that lets a machine slide a number’s point wherever it needs to go.
-Every number it held was a fraction between minus one and one. The
-programmers at MIT’s Instrumentation Laboratory turned each fraction
+would. The Apollo Guidance Computer (AGC) had no floating point, the
+circuitry that lets a machine slide a number’s point wherever it needs
+to go. Every number it held was a fraction between minus one and one.
+The programmers at MIT’s Instrumentation Laboratory turned each fraction
 into meters in advance, by hand, and recorded the choice in one place, a
 comment beside the code:</p>
 <pre><code>        STCALL  R1S     # STORE R SCALED AT 2(+24) M.</code></pre>
@@ -167,7 +167,7 @@ nobody tested, the answer was simply wrong.</p>
 <h2 id="an-earth-scale-and-a-moon-scale">An Earth scale and a Moon
 scale</h2>
 <p>A scale has to fit the biggest value a quantity will ever reach. For
-a spacecraft going to the Moon the biggest position is far bigger near
+a spacecraft going to the Moon, the biggest position is far bigger near
 the Earth than in lunar orbit. So the navigation code kept two sets of
 scales and switched between them. The orbit integration’s header lists
 them; each small number is a power of two, typed on the line above its
@@ -485,7 +485,7 @@ about 1 mm, 512 times finer.</p>
 the integration checks the difference. It starts over from a fresh
 ellipse if the position or velocity difference is three-quarters of the
 way to overflowing its scale. It also starts over if the position
-difference reaches one per cent of the distance to the center of the
+difference reaches one percent of the distance to the center of the
 Earth or Moon (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_INTEGRATION.agc#L531-L542">ORBITAL_INTEGRATION.agc,
 lines 531-542</a>). In a low lunar orbit, roughly 1,850 km from the
@@ -517,6 +517,10 @@ href="16-math-against-the-clock.html">Math Against the Clock</a> follows
 the seconds.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
+(blog/reviews/proofread/post04-every-bit-had-a-price-2026-12-04.md): 3
+corrections; AGC expanded at first use, one comma,
+“percent”.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-04 sentence
 pass applied
 (blog/reviews/sentences/post04-every-bit-had-a-price-2026-12-04.md):

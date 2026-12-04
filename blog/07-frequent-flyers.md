@@ -29,7 +29,7 @@ DECIDED (owner 2026-12-03 late): the Rankin check prints the lines-inside-routin
 
 ## The code that kept flying
 
-A program is built from *routines*, named pieces that each do one job. `CALCTFF` is the routine that computes the time of free fall: how long until a spacecraft coasting on its orbit reaches a given distance from the body it circles. It went to the Moon sixteen times, with every one of its code lines on board. It flew in the command module on Apollo 8, 10, 11, 12, 13 and 15 to 17, and in the lunar module on Apollo 10 to 17. That is every Moon trip whose program survives. Its comment says why it traveled so well:
+A program is built from *routines*, named pieces that each do one job. `CALCTFF` is the routine that computes the time of free fall: how long until a spacecraft coasting on its orbit reaches a given distance from the body it circles. It went to the Moon 16 times, with every one of its code lines on board. It flew in the command module on Apollo 8, 10, 11, 12, 13 and 15 to 17, and in the lunar module on Apollo 10 to 17. That is every Moon trip whose program survives. Its comment says why it traveled so well:
 
 > THE TFF SUBROUTINES MAY BE USED IN EITHER EARTH OR MOON CENTERED COORDINATES. THE TFF ROUTINES NEVER
 > KNOW WHICH ORIGIN APPLIES. IT IS THE USER WHO KNOWS, AND WHO SUPPLIES  RONE, VONE, AND 1/SQRT(MU) AT THE
@@ -102,7 +102,7 @@ The lunar module changed by editing in place. By Apollo 15-17, 80% of Apollo 11'
 
 The command module changed more. For the J missions (Apollo 15-17, with longer stays on the Moon and the rover), Artemis reworked rendezvous, engine burns (P40-P47), star alignment (P51-P53) and sextant marking. It dropped the search for the most fuel-efficient final rendezvous approach (`TPI_SEARCH`). Half of Apollo 11's command module routines still keep every line, but 88 keep none. Skylark, for the Earth-orbit missions to Skylab and the Soyuz docking, dropped lunar programs and kept 68%.
 
-Later programs grew mostly by editing. Only 24 routines in the Apollo 15-17 lunar module (213 lines) and 56 in its command module (669 lines) have no Apollo 11 counterpart at all, and these are lower bounds.
+Later programs grew mostly by editing. Only 24 routines in the Apollo 15-17 lunar module (213 lines) and 56 in the command module (669 lines) have no Apollo 11 counterpart at all, and these are lower bounds.
 
 ## Code that changed spacecraft
 
@@ -124,7 +124,7 @@ Count a routine's trips the way an airline counts miles: every time a computer c
 
 ![Apollo 11 code lines by number of Moon trips](img/07-moontrips.svg)
 
-- **16 trips:** about 450 routines in each spacecraft's program, about 5,300 code lines in each (13% of all the program's code lines). They are mostly the same routines in both craft. These flew on every trip from Apollo 8 to Apollo 17. Among them: the interpreter's arithmetic (`ROUND`, `UNIT`), the conic-orbit solver `GETX`, orbital integration (`DIFEQ+2`), rendezvous targeting (`S33/34.1`, 200 lines) and `CALCTFF`. Only one program has a different `CALCTFF`: the reconstructed Apollo 9 lunar module program, which never left Earth orbit.
+- **16 trips:** about 450 routines in each spacecraft's program, about 5,300 code lines in each (13% of each program's code lines). They are mostly the same routines in both craft. These flew on every trip from Apollo 8 to Apollo 17. Among them: the interpreter's arithmetic (`ROUND`, `UNIT`), the conic-orbit solver `GETX`, orbital integration (`DIFEQ+2`), rendezvous targeting (`S33/34.1`, 200 lines) and `CALCTFF`. Only one program has a different `CALCTFF`: the reconstructed Apollo 9 lunar module program, which never left Earth orbit.
 - **8 trips: 12% of the code.** Mostly code that flew every trip in its own spacecraft only. Nearly three-quarters of it belongs to the lunar module.
 - **5 trips (command module):** code that flew Apollo 8, 10, 11, 12 and 13 and was then reworked for Artemis. At 8,230 lines it is the command module's biggest block.
 - **1 trip (lunar module):** 4,680 lines in routines that flew whole only on Apollo 11: in every later program, something in each of them changed. That is how Apollo 11's lunar module program can be 97% the same as the next, line by line, and still have routines of its own.
@@ -162,7 +162,7 @@ So we checked against MIT's own records. Rankin's 1972 thesis records how many w
 
 Six of the 15 sources were rebuilt rather than transcribed. Five match the flown memory's bank checksums. That is a strong sign their code is right, though not a perfect one; their comments were copied. Assembly code repeats short instructions everywhere, so some matches could be chance. To measure that, we paired each file with the wrong partner on purpose: only about 1.5% of lines matched. Counting only runs of four or more identical lines moves the results by 0.1 to 6 points.
 
-Has anyone measured Apollo's code reuse routine by routine before? Not that we found. The nearest work is Rankin's own per-release counts. Derek Jones re-plotted them in 2025 on his blog *The Shape of Code*, and wrote in the comments that he had wondered how much code was shared. AGC-Bench (Raj, 2026), which checks whether its test routines appear word for word in the Apollo 11 programs.
+Has anyone measured Apollo's code reuse routine by routine before? Not that we found. The nearest work is Rankin's own per-release counts. Derek Jones re-plotted them in 2025 on his blog *The Shape of Code*, and wrote in the comments that he had wondered how much code was shared. AGC-Bench (Raj, 2026) checks whether its test routines appear word for word in the Apollo 11 programs.
 
 The full method, every check and the reconstructions table are on [this post's methods page](methods/11-frequent-flyers.md).
 
@@ -170,10 +170,11 @@ The full method, every check and the reconstructions table are on [this post's m
 
 ## Next
 
-Next: the names, jokes and people in the comments, some of which flew sixteen times too: [the people in the code](10-the-people-in-the-code.md).
+Next: the names, jokes and people in the comments, some of which flew 16 times too: [The People in the Code](10-the-people-in-the-code.md).
 
 ## Before publishing
 
+- [x] 2026-12-04 proofread (blog/reviews/proofread/post11-frequent-flyers-2026-12-04.md): 5 corrections; AGC-Bench sentence fragment, wrong "its", "sixteen" as numerals, next-post link title-cased.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post11-frequent-flyers-2026-12-04.md): split the longest sentences (P32-P33 evidence, Tindall/PCR 681, Virtual AGC shortcut, prior work), fixed the garbled Rankin-check sentence, active voice in "How we count lines", added the bridge before the wrong-partner test.
 
 - [x] "First": owner decision 2026-12-03: keep "not that we found", never "first"; nearest work cited (Rankin, Jones, AGC-Bench). A search of Google Scholar, *Digital Apollo* (Mindell) and *Sunburst and Luminary* (Eyles) is still undone.

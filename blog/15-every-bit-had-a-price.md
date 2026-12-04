@@ -59,7 +59,7 @@ METHODS PAGE (move there):
 
 > **Draft.** Part 4 of 12. Code quotes are copied from Luminary 099, the program that flew in Apollo 11's lunar module, and Comanche 055, the command module's program (Virtual AGC transcription, commit b2608ca), and link to their lines. The worked numbers are our own calculations; the methods notes say how we did them.
 
-Shortly after 4 PM Eastern on 20 July 1969, as *Eagle* came down toward the Sea of Tranquility, its computer kept working out where the spacecraft was. It could not store that position the way a laptop would. The Apollo Guidance Computer had no floating point, the circuitry that lets a machine slide a number's point wherever it needs to go. Every number it held was a fraction between minus one and one. The programmers at MIT's Instrumentation Laboratory turned each fraction into meters in advance, by hand, and recorded the choice in one place, a comment beside the code:
+Shortly after 4 PM Eastern on 20 July 1969, as *Eagle* came down toward the Sea of Tranquility, its computer kept working out where the spacecraft was. It could not store that position the way a laptop would. The Apollo Guidance Computer (AGC) had no floating point, the circuitry that lets a machine slide a number's point wherever it needs to go. Every number it held was a fraction between minus one and one. The programmers at MIT's Instrumentation Laboratory turned each fraction into meters in advance, by hand, and recorded the choice in one place, a comment beside the code:
 
 ```
 		STCALL	R1S		# STORE R SCALED AT 2(+24) M.
@@ -89,7 +89,7 @@ The bookkeeping never stopped. Multiply a quantity scaled at 2<sup>3</sup> by an
 
 ## An Earth scale and a Moon scale
 
-A scale has to fit the biggest value a quantity will ever reach. For a spacecraft going to the Moon the biggest position is far bigger near the Earth than in lunar orbit. So the navigation code kept two sets of scales and switched between them. The orbit integration's header lists them; each small number is a power of two, typed on the line above its 2:
+A scale has to fit the biggest value a quantity will ever reach. For a spacecraft going to the Moon, the biggest position is far bigger near the Earth than in lunar orbit. So the navigation code kept two sets of scales and switched between them. The orbit integration's header lists them; each small number is a power of two, typed on the line above its 2:
 
 ```
 #										EARTH	MOON
@@ -192,7 +192,7 @@ A spacecraft coasting around the Moon follows almost exactly the ellipse that th
 
 On a fixed-point machine a small number can live at a small scale. The same header that gives position at 2<sup>29</sup> and 2<sup>27</sup> meters gives the position difference at 2<sup>22</sup> and 2<sup>18</sup> meters ([lines 131-133](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L131-L133)). Its smallest step is about 1.6 cm near the Earth, 128 times finer than the 2 m of the whole position. Near the Moon it is about 1 mm, 512 times finer.
 
-That only works while the difference stays small. Before each step the integration checks the difference. It starts over from a fresh ellipse if the position or velocity difference is three-quarters of the way to overflowing its scale. It also starts over if the position difference reaches one per cent of the distance to the center of the Earth or Moon ([ORBITAL_INTEGRATION.agc, lines 531-542](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_INTEGRATION.agc#L531-L542)). In a low lunar orbit, roughly 1,850 km from the Moon's center, that second test fires once the drift reaches about 18 km.
+That only works while the difference stays small. Before each step the integration checks the difference. It starts over from a fresh ellipse if the position or velocity difference is three-quarters of the way to overflowing its scale. It also starts over if the position difference reaches one percent of the distance to the center of the Earth or Moon ([ORBITAL_INTEGRATION.agc, lines 531-542](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_INTEGRATION.agc#L531-L542)). In a low lunar orbit, roughly 1,850 km from the Moon's center, that second test fires once the drift reaches about 18 km.
 
 The positions of the Sun and Moon were computed rather than stored. There is no table of the Moon's positions in memory. A routine called LSPOS works out the directions to both from short formulas, "THE SIMPLIFIED POSITION VECTOR OF THE MOON" in its header's words ([LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc, line 69](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc#L69)). Its constants are "FUDGE FACTORS TO MINIMIZE THE DEVIATION" ([lines 59-61](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc#L59-L61)), and its header reminds the reader that "ALL CONSTANTS ARE UPDATED BY YEAR." ([line 82](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc#L82)).
 
@@ -206,6 +206,7 @@ Bits were one budget. The other was time, and [Math Against the Clock](16-math-a
 
 ## Before publishing
 
+- [x] 2026-12-04 proofread (blog/reviews/proofread/post04-every-bit-had-a-price-2026-12-04.md): 3 corrections; AGC expanded at first use, one comma, "percent".
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post04-every-bit-had-a-price-2026-12-04.md): long citation sentences split (86, 119, 123, 129, 180, 185, 191, 195, 197), "the Kepler routine" named, unclear pronouns fixed, pseudo-cleft cut; closing sentence untouched.
 - [x] 2026-12-04 review fixes, each checked in the source: sine table split into exact-arithmetic and machine rows (stored constants FIXED-FIXED :131/181/208 octal comments; tools/post4/spsin_machine.py); overflow is detected and used (SPSIN TS skip and ARG90, SINGLE_PRECISION_SUBROUTINES.agc:40-70); LSPOS stores amplitude and phase (the phases AARG, BARG, CARG, LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc:82), so the "saves a word" claim is cut; MUNFLAG line and the flag citations moved out; TIME_OF_FREE_FALL quote is line 189; ZONE3LIM is a firing-time limit (ERASABLE_ASSIGNMENTS.agc:1927); OVFIND covers any interpretive overflow; TEPHEM is the time from 1 July before launch (:92-93); QUICTRIG reframed (single-word gimbal angles); one's complement stated; 30-degree table labeled as our model in the text; stored constants shown; error split stated; scale section moved before the sine.
 - [ ] Owner call: the closing key sentence ("Precision is not a property...") stays as the owner wrote it; the HN review reads it as a "not X, it's Y" closer.

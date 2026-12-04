@@ -165,7 +165,7 @@ lines 95-96</a>).</p>
 </tr>
 <tr class="odd">
 <td>Time-theta</td>
-<td>How long to travel this far round the orbit?</td>
+<td>How long to travel this far around the orbit?</td>
 <td>.292 s</td>
 </tr>
 <tr class="even">
@@ -331,7 +331,7 @@ computing, and no more.</p>
 <h3 id="five-tries-when-the-clock-is-running">Five tries when the clock
 is running</h3>
 <p>Lambert’s cap is set by the routine that calls it. In the lunar
-module’s program a search for every call of LAMBERT finds a single
+module’s program, a search for every call of LAMBERT finds a single
 routine, and it does this:</p>
 <pre><code>SETITCTR    SSP BOFF        # SET ITERCTR FOR LAMBERT CALLS.  THIS
             ITERCTR     # CODING BELONGS IN INITVEL AND IS HERE
@@ -371,7 +371,7 @@ memory had to be remade, and due to move “BACK TO INITVEL FOR LUMINARY
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_INTEGRATION.agc#L866-L870">lines
 866-870</a>).</p>
 <p>When the tries run out, Lambert checks whether its last answer is
-close enough, and if not it sets a switch meaning “no solution” (<a
+close enough, and if not, it sets a switch meaning “no solution” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1536-L1546">CONIC_SUBROUTINES.agc,
 lines 1536-1546</a>). It still produces a velocity, and in the lunar
 module’s program nothing outside the conic routines reads that switch,
@@ -472,17 +472,17 @@ excluded. What else can end in a restart, and what the deeper “fresh
 start” clears, is in <a href="12-carry-on.html">Carry On</a>.</p>
 <h2 id="timetable-or-priority">Timetable or priority</h2>
 <p>The usual alternative was a fixed timetable: every piece of work gets
-a fixed slot in a fixed cycle, and runs in order. Eyles calls that a
-“boxcar” executive and explains why Hal Laning, who designed the AGC’s
-Executive at MIT, avoided it: “A boxcar executive is painful to
-implement because computations must be broken up arbitrarily. … Worst of
-all, a boxcar executive is a brittle system during operation. It breaks
-down completely as soon as any function takes longer than the time it is
-allocated.” In a timetable the price list would have been a contract.
-Under priority it was an estimate, and a routine finished in as many
-slices as it took. Eyles names the cost of that freedom too: the system
-“was not deterministic in the sense that what executed when could be
-determined a priori”.</p>
+a fixed slot in a fixed cycle and runs in order. Eyles calls that a
+“boxcar” executive and explains why Hal Laning, who designed the Apollo
+Guidance Computer’s Executive at MIT, avoided it: “A boxcar executive is
+painful to implement because computations must be broken up arbitrarily.
+… Worst of all, a boxcar executive is a brittle system during operation.
+It breaks down completely as soon as any function takes longer than the
+time it is allocated.” In a timetable the price list would have been a
+contract. Under priority it was an estimate, and a routine finished in
+as many slices as it took. Eyles names the cost of that freedom too: the
+system “was not deterministic in the sense that what executed when could
+be determined a priori”.</p>
 <p>The program that flew mixed the two. Jobs took turns by rank, but
 navigation was tied to a timetable, READACCS every two seconds whether
 or not the last pass was done. The alarms come from mixing the two. The
@@ -498,6 +498,9 @@ built a computer that could drop work when the seconds ran out. On 20
 July 1969, about seven minutes before touchdown, it had to.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
+(blog/reviews/proofread/post05-math-against-the-clock-2026-12-04.md): 4
+corrections; AGC spelled out, three comma fixes.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-04 sentence
 pass applied
 (blog/reviews/sentences/post05-math-against-the-clock-2026-12-04.md):

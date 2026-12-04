@@ -40,7 +40,7 @@ METHODS PAGE (moved out of the body):
 
 The computer had more work waiting than it had places to keep it. [Math Against the Clock](16-math-against-the-clock.md) explains how that can happen to this computer in general. On the day, two things filled the places: a radar with nothing to do, and a flaw in an interface document.
 
-Over the next four and a half minutes the computer raised five alarms, 1202, 1202, 1201, 1202, 1202. Each time it cleared its queue of jobs, restarted the work that had been marked as essential, and went on steering. *Eagle* landed at 4:17:40 PM.
+Over the next four and a half minutes the computer raised five alarms: 1202, 1202, 1201, 1202, 1202. Each time it cleared its queue of jobs, restarted the work that had been marked as essential, and went on steering. *Eagle* landed at 4:17:40 PM.
 
 ## A radar with nothing to do
 
@@ -76,7 +76,7 @@ So navigation stopped finishing its two-second passes. Each unfinished copy kept
 | 102:39:14 | 4:11:14 PM | Aldrin: "Same alarm, and it appears to come up when we have a 16/68 up." |
 | 102:39:31 | 4:11:31 PM | The engine throttles down on schedule: guidance is working. |
 
-Each alarm led into a software restart. It is not a reboot. The restart empties the computer's queue of jobs and keeps every stored number. Then it starts again, from their last checkpoint, the jobs that had been marked as worth bringing back, navigation among them ([Math Against the Clock](16-math-against-the-clock.md) has the details). Displays the crew had asked the computer to keep refreshing were not on that list. The restart switches them off on purpose, `TS MONSAVE # KILL MONITOR` ([FRESH_START_AND_RESTART.agc, line 559](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559)), which is why the crew saw Noun 68 vanish and the display fall back to Noun 63. With the stubs and the display gone, the load fell below the drain. Eyles: "the problem fixed itself." Then Aldrin called the display up again, and with it the overload returned: the second 1202 came at 102:39:02.
+Each alarm led into a software restart. It is not a reboot. The restart empties the computer's queue of jobs and keeps every stored number. Then it starts again the jobs that had been marked as worth bringing back, from their last checkpoints, navigation among them ([Math Against the Clock](16-math-against-the-clock.md) has the details). Displays the crew had asked the computer to keep refreshing were not on that list. The restart switches them off on purpose, `TS MONSAVE # KILL MONITOR` ([FRESH_START_AND_RESTART.agc, line 559](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559)), which is why the crew saw Noun 68 vanish and the display fall back to Noun 63. With the stubs and the display gone, the load fell below the drain. Eyles: "the problem fixed itself." Then Aldrin called the display up again, and with it the overload returned: the second 1202 came at 102:39:02.
 
 ## Act two: approach
 
@@ -116,7 +116,7 @@ He flew the last 2 minutes 18 seconds in P66 (Mission Report; Eyles has 2 minute
 
 ## The people on the ground
 
-In Mission Control, the call fell to Steve Bales, the 26-year-old guidance officer. He had taken part in a recent review that judged a 1202 acceptable unless it came too often or the trajectory went wrong (Eyles). Behind him, in a back room, sat Jack Garman of NASA and Russ Larson of MIT. In Garman's own account, they kept a handwritten list of every alarm "under the glass on the console". Bales asked "What is it?" Garman checked the list and told him "As long as it doesn't reoccur, it's fine". Bales, looking at the rest of the data, made the call ([Garman oral history](https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf), 2001, pp. 21-25). According to Eyles, Larson gave a thumbs-up and later said he had been too scared to form words.
+In Mission Control, the call fell to Steve Bales, the 26-year-old guidance officer. He had taken part in a recent review that judged a 1202 acceptable unless it came too often or the trajectory went wrong (Eyles). Behind him, in a back room, sat Jack Garman of NASA and Russ Larson of MIT. In Garman's own account, they kept a handwritten list of every alarm "under the glass on the console". Bales asked, "What is it?" Garman checked the list and told him, "As long as it doesn't reoccur, it's fine". Bales, looking at the rest of the data, made the call ([Garman oral history](https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf), 2001, pp. 21-25). According to Eyles, Larson gave a thumbs-up and later said he had been too scared to form words.
 
 The list under the glass was the human copy of decisions written into the program months before. Every alarm code already had an answer: carry on, ask the crew, restart, or give up. [Carry On](12-carry-on.md) goes through them.
 
@@ -135,7 +135,7 @@ All five model alarms fall within about 12 seconds of the record, and none comes
 
 ## Afterward
 
-For the ascent from the Moon, two checklist changes kept the rendezvous radar off during the ascent firing and stopped the computer producing altitude data for telemetry, "to prevent computer overload during ascent, as had occurred during descent" (Mission Report §13.1, p. 13-1). [The Only Way Home](13-the-only-way-home.md) follows that ascent.
+For the ascent from the Moon, two checklist changes kept the rendezvous radar off during the ascent firing and stopped the computer from producing altitude data for telemetry, "to prevent computer overload during ascent, as had occurred during descent" (Mission Report §13.1, p. 13-1). [The Only Way Home](13-the-only-way-home.md) follows that ascent.
 
 The software gained a check: if the radar switch was not in its computer setting, zero the radar's counters. Eyles wrote the change request, "Prevent RR ECDUs from Stealing LGC Memory Cycles", PCR 848, dated 23 July 1969, three days after the landing.
 
@@ -156,6 +156,7 @@ On 20 July the overload ended in five alarms, five restarts and five decisions t
 
 ## Before publishing
 
+- [x] 2026-12-04 proofread (blog/reviews/proofread/post06-program-alarm-2026-12-04.md): 4 corrections; alarm list colon, restart sentence reordered, two commas before quotations.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post06-program-alarm-2026-12-04.md): long sentences split (47, 59, 79, 119, 142), "it came back" now says the overload and second 1202 returned, 11.72 us given its 12,800-a-second rate, passives and colon setups cut.
 - [x] 2026-12-04 review fixes, each checked: "Go five times" corrected (two explicit Go calls); the restart "could not shed load" in P64 (Eyles, quoted); restart kills monitor displays on purpose (FRESH_START_AND_RESTART.agc:559), not "no checkpoint"; "dropped everything" replaced by what the restart keeps; SERVICER and MAKEPLAY rows corrected and the job table moved to METHODS; "LM had eight, that is the command module" myth fixed (Sundance had seven); timeline order fixed; post 5 links retargeted; "power-supply flaw" -> interface document; 15% vs 13.36% reconciled; margin section added ("how small the margin was", Eyles's 15/13/10 against a 13% drain); model's tuned 14.7% stated beside "not told when to alarm"; "3% display" and "one point" lines cut; Klumpp's 8 to 8½% range given; PCR 848 dated 23 July 1969 (Eyles ref. 24); heart rate led by the Mission Report text; "descent checklist changed for later missions" cut (not sourced); three code eggs placed (:976, :975, LLGE:214-217); cold open on the voice loop; three acts; people as prose; closer and bridge to post 7.
 - [ ] Owner call: subtitle changed from "second by second ... how close it came" to "alarm by alarm ... how small the margin was" (HN and publisher: the old one over-promised).

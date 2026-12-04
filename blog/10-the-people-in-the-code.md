@@ -27,9 +27,9 @@ We sorted what they left into four voices.
 
 **Childish jokes.** The restart code empties the computer with routines called ENEMA, KLEENEX and MR.KLEAN, and drops back to the idle program, P00, through GOTOPOOH. The engine-burn program says "HELLO THERE." when you enter it and "GOODBYE.  COME AGAIN SOON." when you leave. Two counters in the final landing phase are named ELVIRA and ZERLINA, probably after the women Don Giovanni chases in Mozart's opera. <!-- UNVERIFIED (fact-check 2026-12-03): no source names Mozart; keep "probably". Eyles's LUMINARY Memo #139 names an offline revision "ZERLINA revision 3", so the name was used beyond these counters. -->
 
-**Grand quotes.** The keyboard-and-display code opens with Shakespeare: "IT WILL BE PROVED TO THY FACE THAT THOU HAST MEN ABOUT THEE THAT USUALLY TALK OF A NOUN AND A VERB". The credit line reads "THROUGH THE COURTESY OF THE AUTHORS". The crew talked to this computer in verbs and nouns. The abort path passes through WHIMPER, as in T. S. Eliot's "not with a bang but a whimper", and the routine that watches the commander's hands during the landing explains itself with "THE PHILOSOPHY OF GUILDENSTERN".
+**Grand quotes.** The keyboard-and-display code quotes Shakespeare: "IT WILL BE PROVED TO THY FACE THAT THOU HAST MEN ABOUT THEE THAT USUALLY TALK OF A NOUN AND A VERB". The credit line reads "THROUGH THE COURTESY OF THE AUTHORS". The crew talked to this computer in verbs and nouns. The abort path passes through WHIMPER, as in T. S. Eliot's "not with a bang but a whimper", and the routine that watches the commander's hands during the landing explains itself with "THE PHILOSOPHY OF GUILDENSTERN".
 
-**Thinking out loud.** Some comments read as if typed mid-thought. "6,5, AND LAST BUT NOT LEAST (PERHAPS NOT / IN IMPORTANCE ANYWAY. BIT 4" never closes its bracket. "HOPEFULLY ?GUIDSUB DID NOT / CLOBBER RATT1 AND VATT1". "BETTER THAN A NOOP, PERHAPS". The plan for sharing the computer's 2,048 words of working memory is full of hunches: "THESE PROBABLY CAN SHARE MID-COURSE VARIABLES."
+**Thinking out loud.** Some comments read as if typed mid-thought. "6,5, AND LAST BUT NOT LEAST (PERHAPS NOT / IN IMPORTANCE ANYWAY. BIT 4" never closes its parenthesis. "HOPEFULLY ?GUIDSUB DID NOT / CLOBBER RATT1 AND VATT1". "BETTER THAN A NOOP, PERHAPS". The plan for sharing the computer's 2,048 words of working memory is full of hunches: "THESE PROBABLY CAN SHARE MID-COURSE VARIABLES."
 
 **Snark.** "THIS MAY LOOK BAD BUT LET:S SEE YOU DO / BETTER IN TIME OR NUMBERR [sic] OF LOCATIONS". A section header for the landing guidance's helpers: "TRASHY LITTLE SUBROUTINES". A gain in the landing guidance labeled "NUMERO MYSTERIOSO". And, addressed to the astronaut over the display of the landing site, "NOW LOOK WHERE YOU ENDED UP".
 
@@ -56,6 +56,7 @@ Open the listing and the people are still there.
 
 ## Before publishing
 
+- [x] 2026-12-04 proofread (blog/reviews/proofread/post12-the-people-in-the-code-2026-12-04.md): 1 correction; "bracket" to American "parenthesis"; every quoted comment found in the source by hand; closing lines left for the owner.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post12-the-people-in-the-code-2026-12-04.md): dropped the "woven into the rope" claim for comments, cut the "credits file" and "cold arithmetic" setups and "That tells you something", split the Garter and Shakespeare sentences, "easter egg" named, Two Spacecraft link fixed.
 
 - [ ] Pick the deep-linked eggs (EDITOR note above) and link them.

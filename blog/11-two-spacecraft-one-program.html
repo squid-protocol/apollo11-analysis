@@ -133,9 +133,9 @@ Comanche 055 vs Luminary 099 (48 files with routines in both programs;
 GitGalaxy scans of Virtual AGC b2608ca, engine fbe02c1647)</figcaption>
 </figure>
 <p>Read the chart from top to bottom: first the operating system, then
-the missions. At the top, nineteen files share 90% or more of their
-routine names: the Executive (which runs jobs), the Waitlist (which runs
-timed tasks), the interpreter, Pinball, restarts, the self-check. At the
+the missions. At the top, 19 files share 90% or more of their routine
+names: the Executive (which runs jobs), the Waitlist (which runs timed
+tasks), the interpreter, Pinball, restarts, the self-check. At the
 bottom are the mission programs: rendezvous (P20-P25), engine burns
 (P40-P47), star alignment (P51-P53).</p>
 <p>The code lines tell the same story. In the command module’s program,
@@ -287,8 +287,8 @@ differ, and why</h2>
 to different wording.</p>
 <h3 id="different-missions-different-code">1. Different missions,
 different code</h3>
-<p>This group is the biggest. After pairing renamed files, 21 command
-module files and 26 lunar module files have no counterpart at all. On
+<p>This group is the biggest. Pairing renamed files leaves 21 command
+module files and 26 lunar module files with no counterpart at all. On
 one side: re-entry, thrust-vector control and the command module’s
 autopilots. On the other: landing, ascent, the throttle and the lunar
 module’s autopilots. Their files have names like
@@ -374,8 +374,8 @@ line 73</a>). The shared library was carried whole, including entry
 points one craft never used.</p>
 <h3 id="same-algorithm-different-wording">4. Same algorithm, different
 wording</h3>
-<p>The last kind is the smallest. In the orbit math, at the same spot in
-Kepler’s equation, the command module writes (<a
+<p>The last group is the smallest. In the orbit math, at the same spot
+in Kepler’s equation, the command module writes (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/CONIC_SUBROUTINES.agc#L801-L804">Comanche055
 <code>CONIC_SUBROUTINES.agc</code>, lines 801-804</a>):</p>
 <pre><code>        STCALL  T
@@ -475,7 +475,7 @@ Three pairs to start with:</p>
 <li><a
 href="../viewer/index.html#cm=WCALC&amp;lm=NOGIMLOC"><code>WCALC</code>
 and <code>NOGIMLOC</code></a>: the same entry with a vehicle-specific
-body (kind 2 above).</li>
+body (group 2 above).</li>
 <li><a href="../viewer/index.html#r=TRNSPSPD"><code>TRNSPSPD</code></a>:
 same comment, different handwriting.</li>
 <li><a
@@ -499,6 +499,10 @@ of study. We have not seen them applied to Apollo.
 <!-- EDITOR: AGC-Bench URL unverified (fact-check 2026-12-03); preprint not fully read. Mindell and Sunburst and Luminary not yet searched. Never say "first". --></p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
+(blog/reviews/proofread/post10-two-spacecraft-one-program-2026-12-04.md):
+4 corrections; one dangling modifier, “kind” made “group” to match the
+four groups, “nineteen” as a numeral.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-04 sentence
 pass applied
 (blog/reviews/sentences/post10-two-spacecraft-one-program-2026-12-04.md):

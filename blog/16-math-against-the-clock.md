@@ -89,7 +89,7 @@ Lambert is not alone. The conic subroutines, the part of the program that handle
 |---|---|---|
 | Kepler | Where will the spacecraft be after this much time? | .061 s + .083 s per try + .065 s |
 | Lambert | What velocity gets me there in this much time? | .105 s + .205 s per try + .069 s |
-| Time-theta | How long to travel this far round the orbit? | .292 s |
+| Time-theta | How long to travel this far around the orbit? | .292 s |
 | Time-radius | How long to reach this distance from the center? | .363 s |
 | Apsides | How high and how low does this orbit go? | .103 s |
 
@@ -143,7 +143,7 @@ Kepler's equation has no formula that gives the answer directly, so the computer
 
 ### Five tries when the clock is running
 
-Lambert's cap is set by the routine that calls it. In the lunar module's program a search for every call of LAMBERT finds a single routine, and it does this:
+Lambert's cap is set by the routine that calls it. In the lunar module's program, a search for every call of LAMBERT finds a single routine, and it does this:
 
 ```
 SETITCTR	SSP	BOFF		# SET ITERCTR FOR LAMBERT CALLS.  THIS
@@ -163,7 +163,7 @@ SETITCTR	SSP	BOFF		# SET ITERCTR FOR LAMBERT CALLS.  THIS
 
 The callers show why. The programs that plan a rendezvous while the spacecraft is coasting call Lambert with the beat off, and get twenty tries. One caller runs with the beat on. During a burn aimed by Lambert, a job at priority 10 re-solves the problem to keep the aim current, and its header says it does so "EVERY TWO / COMPUTATION CYCLES (4 SECONDS)" ([P40-P47.agc, lines 1124-1126](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P40-P47.agc#L1124-L1126)). It starts each solve from the last answer, so a few tries are enough, and five tries take about 1.2 seconds of a 4-second cycle. The comment on SETITCTR gives no reason for the five; this is our reading of the code around it. The comment does say the lines were a stopgap, placed here so that only one module of the rope memory had to be remade, and due to move "BACK TO INITVEL FOR LUMINARY 1B" ([lines 866-870](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_INTEGRATION.agc#L866-L870)).
 
-When the tries run out, Lambert checks whether its last answer is close enough, and if not it sets a switch meaning "no solution" ([CONIC_SUBROUTINES.agc, lines 1536-1546](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1536-L1546)). It still produces a velocity, and in the lunar module's program nothing outside the conic routines reads that switch, so the last answer is used. We know of no record of a flight solve that used all twenty tries; the 4.3 seconds is the budgeted worst case, not a measured one.
+When the tries run out, Lambert checks whether its last answer is close enough, and if not, it sets a switch meaning "no solution" ([CONIC_SUBROUTINES.agc, lines 1536-1546](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1536-L1546)). It still produces a velocity, and in the lunar module's program nothing outside the conic routines reads that switch, so the last answer is used. We know of no record of a flight solve that used all twenty tries; the 4.3 seconds is the budgeted worst case, not a measured one.
 
 Pausing a solve was allowed; running two at once was not. Kepler kept its working numbers in fixed places in memory, and its header warns that "AN INTERRUPTION OF IT WOULD DESTROY THE ERASABLES IT NEEDS TO COMPLETE / THE INTERRUPTED JOB" ([CONIC_SUBROUTINES.agc, lines 131-133](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L131-L133)). So the lunar module's two entrances to Kepler first call INTSTALL, which asks "IS THIS STALL AREA FREE" and puts the caller to sleep if another job is inside ([INTEGRATION_INITIALIZATION.agc, lines 532-544](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L532-L544), [792-799](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L792-L799)). INTSTALL works as a lock, letting in one job at a time, and the solve inside can still be paused.
 
@@ -195,7 +195,7 @@ Work without a checkpoint was lost. The orbit display program has no checkpoint 
 
 ## Timetable or priority
 
-The usual alternative was a fixed timetable: every piece of work gets a fixed slot in a fixed cycle, and runs in order. Eyles calls that a "boxcar" executive and explains why Hal Laning, who designed the AGC's Executive at MIT, avoided it: "A boxcar executive is painful to implement because computations must be broken up arbitrarily. ... Worst of all, a boxcar executive is a brittle system during operation. It breaks down completely as soon as any function takes longer than the time it is allocated." In a timetable the price list would have been a contract. Under priority it was an estimate, and a routine finished in as many slices as it took. Eyles names the cost of that freedom too: the system "was not deterministic in the sense that what executed when could be determined a priori".
+The usual alternative was a fixed timetable: every piece of work gets a fixed slot in a fixed cycle and runs in order. Eyles calls that a "boxcar" executive and explains why Hal Laning, who designed the Apollo Guidance Computer's Executive at MIT, avoided it: "A boxcar executive is painful to implement because computations must be broken up arbitrarily. ... Worst of all, a boxcar executive is a brittle system during operation. It breaks down completely as soon as any function takes longer than the time it is allocated." In a timetable the price list would have been a contract. Under priority it was an estimate, and a routine finished in as many slices as it took. Eyles names the cost of that freedom too: the system "was not deterministic in the sense that what executed when could be determined a priori".
 
 The program that flew mixed the two. Jobs took turns by rank, but navigation was tied to a timetable, READACCS every two seconds whether or not the last pass was done. The alarms come from mixing the two. The timed half kept handing over work, and the ranked half ran out of room to queue it. Eyles and his colleagues later worked out "variable SERVICER, in which the guidance period was allowed to stretch if it needed to", so navigation could never pile up behind itself. It never flew. The emulator's **Scheduler design** switch runs all three on the same load; the two that never flew are our sketches, and the methods page lists what they assume.
 
@@ -203,6 +203,7 @@ The programmers wrote down what every long calculation cost, and they built a co
 
 ## Before publishing
 
+- [x] 2026-12-04 proofread (blog/reviews/proofread/post05-math-against-the-clock-2026-12-04.md): 4 corrections; AGC spelled out, three comma fixes.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post05-math-against-the-clock-2026-12-04.md): long sentences split (104, 106, 131, 140, 142, 200), vague "it"s named, two pseudo-clefts and the "Here is how" setup cut.
 - [x] 2026-12-04 review fixes, each checked in the source: hook reframed (4.3 s is computing time with the beat off; 5 tries with it on); S40.9 named as the AVEGFLAG-on caller (P40-P47.agc:524-528, 1124-1126, 1155-1169); SOLNSW is not read by INITVEL; interpreter yields once per instruction word (INTERPRETER.agc:88-93; R30.agc:294-295); Waitlist is a software list; "flying the spacecraft" corrected (autopilot runs in interrupts); Lambert is rendezvous targeting, not ascent; job also yields by sleeping; "biggest so ranked low" cut; boxcar quote ellipsis restored; "a priori" restored (fact-check-2026-12-03 line 108); "seven was never the LM's" cut (Sundance306ish DEC 6); emulator orbit job labeled a stand-in; restart says what is kept; FINDVAC asks for a VAC area first (EXECUTIVE.agc:154-160); "seven minutes before touchdown"; Aldrin display-loss line moved to Program Alarm's ownership; deep dives moved to METHODS.
 - [ ] Owner call: headline. Keep "Math Against the Clock" (series title) or use the publisher's "Twenty Tries, Two Seconds: How Apollo 11's Computer Budgeted Its Math" for sharing.

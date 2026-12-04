@@ -90,7 +90,7 @@ any moment by pressing ABORT or ABORT STAGE. ABORT started program P70,
 which flew the whole lunar module back toward orbit on the descent
 engine. ABORT STAGE started P71, which dropped the descent stage and lit
 the ascent engine instead. Either way the spacecraft climbed back toward
-<em>Columbia</em>.</p>
+the command module, <em>Columbia</em>.</p>
 <p>The computer had to be ready for that from the first second of the
 burn. When the descent engine is lit, the ignition code raises a flag
 called LETABORT, with the comment “SET FLAG FOR P70-P71” (<a
@@ -184,8 +184,8 @@ them), but the command module had no way down to the surface.</p>
 working only from the push. Every two seconds during a burn, the
 navigation job (SERVICER; <a href="16-math-against-the-clock.html">Math
 Against the Clock</a> explains its beat) reads the accelerometers and
-works out how much speed the spacecraft gained since the last pass. A
-short check inside it, which the code calls DVMON, compares that gain
+works out how much speed the spacecraft has gained since the last pass.
+A short check inside it, which the code calls DVMON, compares that gain
 with a threshold that P12 sets before liftoff (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P12.agc#L62">P12.agc,
 line 62</a>).</p>
@@ -216,7 +216,7 @@ the failure job:</p>
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L309-L322">SERVICER.agc,
 lines 309-322</a></small></p>
 <p>Only one COMFAIL ever runs at a time. The PHASCHNG line saves a
-checkpoint, so if the computer restarts in the middle of this it comes
+checkpoint, so if the computer restarts in the middle of this, it comes
 back to COMFAIL instead of forgetting it (<a href="12-carry-on.html">Carry
 On</a> explains restarts). And COMFAIL starts at priority 25, above the
 navigation job’s 20 (<a
@@ -305,7 +305,7 @@ outside it.</p>
 <p><strong>First it gets out of the way.</strong> The opening entry
 raises one flag that makes the navigation job skip the thrust check, so
 the check cannot fire again while the crew decides. A second flag, “TO
-SUPPRESS CONFLICTING DISPLAY”, stops the guidance writing its own
+SUPPRESS CONFLICTING DISPLAY”, stops the guidance from writing its own
 numbers over what comes next (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L604-L609">lines
 604-609</a>). The ascent guidance honors that second flag. Its only
@@ -387,6 +387,11 @@ href="14-never-would-happen.html">“Never Would Happen”</a> reads that
 argument in the code.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><label><input type="checkbox" checked="" />2026-12-04 proofread
+(blog/reviews/proofread/post08-the-only-way-home-2026-12-04.md): 4
+corrections; <em>Columbia</em> identified as the command module at first
+mention, one tense slip, one British “stops X doing”, one comma; tone
+untouched.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-04 sentence pass
 applied (blog/reviews/sentences/post08-the-only-way-home-2026-12-04.md):
 split the two-flag, ZOOM and Armstrong sentences, defined PGNS/AGS

@@ -94,7 +94,7 @@ to the engine and the steering, and lets the guidance try again on its
 next pass, two seconds later. The programmers’ own table of alarms
 spells it out: “1406 IS A POODOO DURING THE IGNITION ALGORITHM / AND AN
 ALARM DURING THE ACTUAL GUIDANCE PHASE.” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L987-L991">ASSEMBLY_AND_OPERATION_INFORMATION.agc:990-991</a>)</p>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L987-L991">ASSEMBLY_AND_OPERATION_INFORMATION.agc:990-991</a>).</p>
 <p>The comments don’t give a reason. We read it this way. Before
 ignition, stopping costs nothing, and the crew and the ground have time
 to look. A computer that quits in the middle of a burn leaves the
@@ -109,11 +109,11 @@ before the weaving.</p>
 <p>An <em>alarm</em> is a numbered code the computer stores while it
 lights the PROG warning lamp on the crew’s display and keyboard; the
 crew can ask to see the stored codes. Every alarm goes through one small
-file, <code>ALARM_AND_ABORT.agc</code>, 155 code lines long. Its
+file, <code>ALARM_AND_ABORT.agc</code>, with 155 lines of code. Its
 routines carry the programmers’ names for them: ALARM, PRIOLARM,
 BAILOUT, POODOO, CURTAINS, WHIMPER. The source doesn’t say where the
 names came from.</p>
-<p>Read through, the answers come down to five. From mildest to most
+<p>Read through, the code gives five answers. From mildest to most
 drastic, the computer could:</p>
 <ol type="1">
 <li>note the failure and carry on;</li>
@@ -216,14 +216,14 @@ happens:</p>
 <p>Carrying on is the commonest answer, at half of the places. Counted
 by routine instead, 68 calls go to the routines that only light the
 lamp, and in 58 of them the next instructions simply continue. One of us
-made that split by hand; the method page lists every place.</p>
+made that split by hand; the methods page lists every place.</p>
 <h2 id="carry-on">Carry on</h2>
 <p>The landing guidance checks for overflow on every pass. The computer
 does its arithmetic in fixed-size numbers (see <a
 href="15-every-bit-had-a-price.html">Every Bit Had a Price</a>), and a
 value too big for its space spoils everything computed from it. Sent to
 the throttle or the steering, a spoiled number could change the thrust
-or turn the spacecraft at the worst moment. So when anything overflowed
+or turn the spacecraft at the worst moment. So when anything overflows
 in a pass, the program skips the two routines that send those commands.
 It raises alarm 1410, which a comment calls sounding “THE ALARM
 NON-ABORTIVELY”. And it tells the steering to stop turning unless the
@@ -269,7 +269,7 @@ programmer’s comment on that call reads <code>NO ROOM IN THE INN</code>
 (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/WAITLIST.agc#L348-L349">WAITLIST.agc:348-349</a>).
 A third is the jet autopilot still running when its next turn comes
-round (<a
+around (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P-AXIS_RCS_AUTOPILOT.agc#L61-L63">P-AXIS_RCS_AUTOPILOT.agc:61-63</a>).</p>
 <p>A restart is not allowed to change what the engine is doing. Where a
 software restart resets the computer’s output lines, the comment says
@@ -303,7 +303,7 @@ mid-burn, the engine would keep firing with no guidance behind it, and
 what to do next would be the crew’s decision.</p>
 <p>Alarm 1210, “TWO PROGRAMS USING DEVICE AT SAME TIME” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L981">alarm
-table, line 981</a>), gives up in one place and restarts in another (<a
+table, line 981</a>), restarts in one place and gives up in another (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L840-L842">IMU_MODE_SWITCHING_ROUTINES.agc:840-842</a>,
 <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L855-L860">:859</a>).
@@ -377,11 +377,11 @@ if the hardware forced another restart after it, that restart would read
 the cleared flag and command the engine off. We found no comment on
 whether that was intended.</p>
 <h2 id="a-hole-they-wrote-down">A hole they wrote down</h2>
-<p>The lunar module steered with sixteen small thrusters. The monitor’s
-own header explains what happened when one failed: “THE CREW IS WARNED
-OF JET FAILURES BY LAMPS LIT BY THE GRUMMAN FAILURE-DETECTION CIRCUITRY;
-THEY MAY RESPOND BY OPERATING SWITCHES WHICH ISOLATE PAIRS OF JETS FROM
-THE PROPELLANT TANKS” (<a
+<p>The lunar module steered with sixteen small thrusters. The jet
+monitor’s own header explains what happened when one failed: “THE CREW
+IS WARNED OF JET FAILURES BY LAMPS LIT BY THE GRUMMAN FAILURE-DETECTION
+CIRCUITRY; THEY MAY RESPOND BY OPERATING SWITCHES WHICH ISOLATE PAIRS OF
+JETS FROM THE PROPELLANT TANKS” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RCS_FAILURE_MONITOR.agc#L39-L41">RCS_FAILURE_MONITOR.agc:39-41</a>).
 Every 480 milliseconds, about twice a second, this small routine read
 those switches and told the autopilot which jets it could still use. If
@@ -513,6 +513,12 @@ Moon. What the computer could do if that engine failed is the next post,
 <a href="13-the-only-way-home.html">The Only Way Home</a>.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><label><input type="checkbox" checked="" />2026-12-04 proofread
+(blog/reviews/proofread/post07-carry-on-2026-12-04.md): 8 corrections; a
+tense slip, a dangling modifier, a citation order that contradicted its
+sentence, “the monitor” named before it was introduced, one British
+“round”, a term used before its definition, a missing
+period.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-04 sentence pass
 applied (blog/reviews/sentences/post07-carry-on-2026-12-04.md): split
 the long ladder and give-up sentences, stated the 34 give-ups up front,

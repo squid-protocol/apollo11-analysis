@@ -86,8 +86,8 @@ was about where the other spacecraft was. To the landing program it was
 <code>TLAND</code>, the planned time of touchdown. To the factory test
 programs it was <code>AZIMUTH</code>. Nobody minded, because the three
 never needed the word at the same time, and the programmers wrote that
-down beside it. More than a third of the working memory in Apollo 11’s
-two computers was shared this way.</p>
+down beside it. More than a third of the working memory that Apollo 11’s
+code names was shared this way.</p>
 <p>The landing time’s line in the memory-assignment file:</p>
 <pre><code>TLAND       EQUALS  W       # I(2)  NOMINAL TIME OF LANDING</code></pre>
 <p><small><a
@@ -195,10 +195,10 @@ source names, which leaves out the memory every job borrows in turn.</p>
 by name, each by one tenant. Yet its sharing is the kind that ran out
 during the Apollo 11 landing, and <a
 href="16-math-against-the-clock.html">Math Against the Clock</a> explains
-the 1201 and 1202 alarms it produced. Most of the bank holds the five
-<em>VAC areas</em>, scratch spaces that the computer’s job scheduler
-lends to jobs while they run, along with the restart tables. Nobody
-names a VAC-area word; a job just gets one.</p>
+the 1201 and 1202 alarms it produced. Most of the bank holds the restart
+tables and the five <em>VAC areas</em>, scratch spaces that the
+computer’s job scheduler lends to jobs while they run. Nobody names a
+VAC-area word; a job just gets one.</p>
 <p>Banks E4, E5 and E7 are the crowded ones, 1.9 to 2.7 tenants per used
 word in the lunar module. Here whole sections are laid on top of each
 other, <em>overlays</em>, because the programmers had worked out that
@@ -217,7 +217,7 @@ at once, no alarm names the cause; one overwrites the other, and the
 trouble shows up later, somewhere else.</p>
 <p>The flight code itself enforced some of the planned exclusions. The
 extended verbs, the crew’s commands for occasional jobs, run one at a
-time; a second one lights the OPERATOR ERROR lamp (<a
+time; a second one lights the OPR ERR (operator error) lamp (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXTENDED_VERBS.agc#L129-L134">EXTENDED_VERBS.agc,
 lines 129-134</a>). The system tests refuse to start unless the computer
 is idling in program 00: <code>SYSTEST TC CHKPOOH # DEMAND POO</code>
@@ -228,12 +228,13 @@ starts, “TERMINATE P20 IF IT IS RUNNING” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L78-L79">THE_LUNAR_LANDING.agc,
 lines 78-79</a>). People checked the rest of the plan, in review and in
 simulation.</p>
-<p>Review and simulation did not catch everything first time. Software
-anomaly reports, filed on the lab’s forms (several of them by NASA
-engineers), record overlay clashes found in simulation. In March 1969
-rendezvous runs hit “An erasable conflict between R65 and MIDTOAVE”,
-with the symptom “1201 Alarm, possibly followed by other anomalous
-behavior”; the fix was “Unshare R65 and MIDTOAVE erasables” (<a
+<p>Review and simulation did not catch everything the first time.
+Software anomaly reports, filed on the lab’s forms (several of them by
+NASA engineers), record overlay clashes found in simulation. In March
+1969, rendezvous runs hit “An erasable conflict between R65 and
+MIDTOAVE”, with the symptom “1201 Alarm, possibly followed by other
+anomalous behavior”; the fix was “Unshare R65 and MIDTOAVE erasables”
+(<a
 href="https://www.ibiblio.org/apollo/Documents/LNY-44.pdf">LNY-44</a>).
 In May: “Indeterminate Program behavior occurs when R04 or R77 is run
 simultaneously with P25”, cause “Erasable overlay” (<a
@@ -249,7 +250,7 @@ known overlay conflict and a way of working around it, and the fix
 waited for the next version. Rankin put the cost of all this plainly:
 “It is a major task to assure that no unforeseen conflicts arise from
 such intensive usage. Even minor changes in coding dictate comprehensive
-retesting.” (p. 69)</p>
+retesting.” (p. 69).</p>
 <h2 id="five-tenants-in-one-word">Five tenants in one word</h2>
 <p>In the command module, word E5,1610 had five tenants:</p>
 <table>
@@ -360,6 +361,11 @@ href="15-every-bit-had-a-price.html">Every Bit Had a Price</a> follows the
 bits.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
+(blog/reviews/proofread/post03-many-tenants-2026-12-04.md): 5
+corrections; misplaced “along with the restart tables” moved, OPR ERR
+named as in post 1, “the first time”, two punctuation
+fixes.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-04 sentence
 pass applied (blog/reviews/sentences/post03-many-tenants-2026-12-04.md):
 long sentences split, tenant definition and counts reworded, E1’s link

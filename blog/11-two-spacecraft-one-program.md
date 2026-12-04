@@ -53,7 +53,7 @@ Figure 1 shows, file by file, how many routine names the two programs share.
 
 ![Figure 1. Routine names shared per file, Comanche 055 vs Luminary 099 (48 files with routines in both programs; GitGalaxy scans of Virtual AGC b2608ca, engine fbe02c1647)](../figures/4_file_overlap.png)
 
-Read the chart from top to bottom: first the operating system, then the missions. At the top, nineteen files share 90% or more of their routine names: the Executive (which runs jobs), the Waitlist (which runs timed tasks), the interpreter, Pinball, restarts, the self-check. At the bottom are the mission programs: rendezvous (P20-P25), engine burns (P40-P47), star alignment (P51-P53).
+Read the chart from top to bottom: first the operating system, then the missions. At the top, 19 files share 90% or more of their routine names: the Executive (which runs jobs), the Waitlist (which runs timed tasks), the interpreter, Pinball, restarts, the self-check. At the bottom are the mission programs: rendezvous (P20-P25), engine burns (P40-P47), star alignment (P51-P53).
 
 The code lines tell the same story. In the command module's program, these files are almost entirely also in the lunar module's:
 
@@ -100,7 +100,7 @@ We sorted the differences into four groups, from different jobs down to differen
 
 ### 1. Different missions, different code
 
-This group is the biggest. After pairing renamed files, 21 command module files and 26 lunar module files have no counterpart at all. On one side: re-entry, thrust-vector control and the command module's autopilots. On the other: landing, ascent, the throttle and the lunar module's autopilots. Their files have names like `BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc` and `THE_LUNAR_LANDING.agc` (the people behind those names are in [The People in the Code](10-the-people-in-the-code.md)).
+This group is the biggest. Pairing renamed files leaves 21 command module files and 26 lunar module files with no counterpart at all. On one side: re-entry, thrust-vector control and the command module's autopilots. On the other: landing, ascent, the throttle and the lunar module's autopilots. Their files have names like `BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc` and `THE_LUNAR_LANDING.agc` (the people behind those names are in [The People in the Code](10-the-people-in-the-code.md)).
 
 Even files with the same name can hold different code. In the command module:
 
@@ -147,7 +147,7 @@ The file of powered-flight helper routines is mostly the same in both programs: 
 
 ### 4. Same algorithm, different wording
 
-The last kind is the smallest. In the orbit math, at the same spot in Kepler's equation, the command module writes ([Comanche055 `CONIC_SUBROUTINES.agc`, lines 801-804](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/CONIC_SUBROUTINES.agc#L801-L804)):
+The last group is the smallest. In the orbit math, at the same spot in Kepler's equation, the command module writes ([Comanche055 `CONIC_SUBROUTINES.agc`, lines 801-804](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/CONIC_SUBROUTINES.agc#L801-L804)):
 
 ```
 		STCALL	T
@@ -210,7 +210,7 @@ The twin viewer puts any routine from one program beside its twin in the other. 
 
 [Open the viewer in its own tab](../viewer/index.html). Three pairs to start with:
 
-- [`WCALC` and `NOGIMLOC`](../viewer/index.html#cm=WCALC&lm=NOGIMLOC): the same entry with a vehicle-specific body (kind 2 above).
+- [`WCALC` and `NOGIMLOC`](../viewer/index.html#cm=WCALC&lm=NOGIMLOC): the same entry with a vehicle-specific body (group 2 above).
 - [`TRNSPSPD`](../viewer/index.html#r=TRNSPSPD): same comment, different handwriting.
 - [`R60CSM` and `R60LEM`](../viewer/index.html#cm=R60CSM&lm=R60LEM): a twin with two names.
 
@@ -223,6 +223,7 @@ Not that we found. Daniel Rankin's 1972 MIT thesis counted how many words change
 
 ## Before publishing
 
+- [x] 2026-12-04 proofread (blog/reviews/proofread/post10-two-spacecraft-one-program-2026-12-04.md): 4 corrections; one dangling modifier, "kind" made "group" to match the four groups, "nineteen" as a numeral.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post10-two-spacecraft-one-program-2026-12-04.md): long sentences split (links count, recount, gimbal, coordinate entries, renamed files), pronouns fixed, 96.5% moved up, pseudo-cleft and double "not" removed.
 
 - [ ] Cold-reader test (owner decision 9): can someone who has not read the other posts follow "How alike? Two numbers, two questions"?

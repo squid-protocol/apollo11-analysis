@@ -40,7 +40,7 @@ The lunar module's computer had its own answer for an engine that stopped pushin
 
 ## The way down had an exit
 
-During the powered descent, the crew could give up on the landing at any moment by pressing ABORT or ABORT STAGE. ABORT started program P70, which flew the whole lunar module back toward orbit on the descent engine. ABORT STAGE started P71, which dropped the descent stage and lit the ascent engine instead. Either way the spacecraft climbed back toward *Columbia*.
+During the powered descent, the crew could give up on the landing at any moment by pressing ABORT or ABORT STAGE. ABORT started program P70, which flew the whole lunar module back toward orbit on the descent engine. ABORT STAGE started P71, which dropped the descent stage and lit the ascent engine instead. Either way the spacecraft climbed back toward the command module, *Columbia*.
 
 The computer had to be ready for that from the first second of the burn. When the descent engine is lit, the ignition code raises a flag called LETABORT, with the comment "SET FLAG FOR P70-P71" ([BURN, BABY, BURN, lines 458-460](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L458-L460)). A *flag* is one bit in memory that one part of the program sets and another reads; this one says "an abort is possible now". We searched the whole program for it, and that is the only place it is ever raised.
 
@@ -79,7 +79,7 @@ On Apollo 11 the ascent engine fired for 435 seconds, a little over seven minute
 
 ## Watching for a weak engine
 
-The computer had no sensor on the engine. It knew the engine was working only from the push. Every two seconds during a burn, the navigation job (SERVICER; [Math Against the Clock](16-math-against-the-clock.md) explains its beat) reads the accelerometers and works out how much speed the spacecraft gained since the last pass. A short check inside it, which the code calls DVMON, compares that gain with a threshold that P12 sets before liftoff ([P12.agc, line 62](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P12.agc#L62)).
+The computer had no sensor on the engine. It knew the engine was working only from the push. Every two seconds during a burn, the navigation job (SERVICER; [Math Against the Clock](16-math-against-the-clock.md) explains its beat) reads the accelerometers and works out how much speed the spacecraft has gained since the last pass. A short check inside it, which the code calls DVMON, compares that gain with a threshold that P12 sets before liftoff ([P12.agc, line 62](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P12.agc#L62)).
 
 Once the engine has shown real thrust, the check allows two weak passes in a row and no more: "ALLOW TWO PASSES MAXIMUM NOW THAT ... THRUST HAS BEEN DETECTED." ([SERVICER.agc, lines 280-282](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L280-L282)). While thrust is low, the steering stops and the spacecraft is told to stop turning ([SERVICER.agc, lines 331-333](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L331-L333)). When the two passes are used up, the check starts the failure job:
 
@@ -102,7 +102,7 @@ LOTHRUST	TC	QUIKFAZ5
 
 <small>[SERVICER.agc, lines 309-322](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L309-L322)</small>
 
-Only one COMFAIL ever runs at a time. The PHASCHNG line saves a checkpoint, so if the computer restarts in the middle of this it comes back to COMFAIL instead of forgetting it ([Carry On](12-carry-on.md) explains restarts). And COMFAIL starts at priority 25, above the navigation job's 20 ([SERVICER.agc, line 106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106)), so it runs next, ahead of the work that noticed the failure.
+Only one COMFAIL ever runs at a time. The PHASCHNG line saves a checkpoint, so if the computer restarts in the middle of this, it comes back to COMFAIL instead of forgetting it ([Carry On](12-carry-on.md) explains restarts). And COMFAIL starts at priority 25, above the navigation job's 20 ([SERVICER.agc, line 106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106)), so it runs next, ahead of the work that noticed the failure.
 
 ## Your turn
 
@@ -179,7 +179,7 @@ Of COMFAIL's 44 lines, we counted 31 instructions by hand: lines that tell the c
 
 ## What MIT wrote, step by step
 
-**First it gets out of the way.** The opening entry raises one flag that makes the navigation job skip the thrust check, so the check cannot fire again while the crew decides. A second flag, "TO SUPPRESS CONFLICTING DISPLAY", stops the guidance writing its own numbers over what comes next ([lines 604-609](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L604-L609)). The ascent guidance honors that second flag. Its only lines about a failed engine are a test that skips its display "IF ENGINE FAILURE IS ... INDICATED." ([ASCENT_GUIDANCE.agc, lines 371-372](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASCENT_GUIDANCE.agc#L371-L372)). Nowhere else in the ascent program or its guidance is a failed engine handled.
+**First it gets out of the way.** The opening entry raises one flag that makes the navigation job skip the thrust check, so the check cannot fire again while the crew decides. A second flag, "TO SUPPRESS CONFLICTING DISPLAY", stops the guidance from writing its own numbers over what comes next ([lines 604-609](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L604-L609)). The ascent guidance honors that second flag. Its only lines about a failed engine are a test that skips its display "IF ENGINE FAILURE IS ... INDICATED." ([ASCENT_GUIDANCE.agc, lines 371-372](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASCENT_GUIDANCE.agc#L371-L372)). Nowhere else in the ascent program or its guidance is a failed engine handled.
 
 **Then it asks.** COMFAIL puts up Verb 97 on the display, flashing. The program's verb list gives its meaning as "PERFORM ENGINE FAIL PROCEDURE" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc, line 276](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L276)). Then COMFAIL ends its job, and nothing more happens until a crewman answers. The decision belongs to the two men in the cabin, who can see the gauges and feel the push.
 
@@ -203,6 +203,7 @@ All of this assumed that the people at the keyboard would do the right thing und
 
 ## Before publishing
 
+- [x] 2026-12-04 proofread (blog/reviews/proofread/post08-the-only-way-home-2026-12-04.md): 4 corrections; *Columbia* identified as the command module at first mention, one tense slip, one British "stops X doing", one comma; tone untouched.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post08-the-only-way-home-2026-12-04.md): split the two-flag, ZOOM and Armstrong sentences, defined PGNS/AGS before first use, cut "suggests how little was left", moved the routing citation to the third answer; tone and L76 left as they were.
 - [x] COMFAIL counted by hand on Virtual AGC b2608ca: lines 604-654 hold 44 code lines (one `## Page 743` transcriber line and blank lines excluded), 31 instructions and 13 address and constant words; the first entry (604-618) is 11 instructions and 4 words; COMFAIL2 (635-654) is 11 and 7. Expert and HN reviewers recounted independently: 11+2+2+5+11 = 31, 4+0+0+2+7 = 13. Same code text in Luminary 069, 116, 131 and 178 (Luminary 210 has `TC 2` for `TCF 2` in COMFAIL1).
 - [x] COMFAIL is shared: COMFAIL1's table entries for P12, P40, P42, P63 and the abort table (BURN, BABY, BURN 83-153). The text now says so up front.

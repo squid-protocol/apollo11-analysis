@@ -63,10 +63,10 @@ end says how far to rely on them.</p>
 <p>A program is built from <em>routines</em>, named pieces that each do
 one job. <code>CALCTFF</code> is the routine that computes the time of
 free fall: how long until a spacecraft coasting on its orbit reaches a
-given distance from the body it circles. It went to the Moon sixteen
-times, with every one of its code lines on board. It flew in the command
-module on Apollo 8, 10, 11, 12, 13 and 15 to 17, and in the lunar module
-on Apollo 10 to 17. That is every Moon trip whose program survives. Its
+given distance from the body it circles. It went to the Moon 16 times,
+with every one of its code lines on board. It flew in the command module
+on Apollo 8, 10, 11, 12, 13 and 15 to 17, and in the lunar module on
+Apollo 10 to 17. That is every Moon trip whose program survives. Its
 comment says why it traveled so well:</p>
 <blockquote>
 <p>THE TFF SUBROUTINES MAY BE USED IN EITHER EARTH OR MOON CENTERED
@@ -253,7 +253,7 @@ command module routines still keep every line, but 88 keep none.
 Skylark, for the Earth-orbit missions to Skylab and the Soyuz docking,
 dropped lunar programs and kept 68%.</p>
 <p>Later programs grew mostly by editing. Only 24 routines in the Apollo
-15-17 lunar module (213 lines) and 56 in its command module (669 lines)
+15-17 lunar module (213 lines) and 56 in the command module (669 lines)
 have no Apollo 11 counterpart at all, and these are lower bounds.</p>
 <h2 id="code-that-changed-spacecraft">Code that changed spacecraft</h2>
 <p>The two computers were the same design, and both programs came from
@@ -321,7 +321,7 @@ trips</figcaption>
 </figure>
 <ul>
 <li><strong>16 trips:</strong> about 450 routines in each spacecraft’s
-program, about 5,300 code lines in each (13% of all the program’s code
+program, about 5,300 code lines in each (13% of each program’s code
 lines). They are mostly the same routines in both craft. These flew on
 every trip from Apollo 8 to Apollo 17. Among them: the interpreter’s
 arithmetic (<code>ROUND</code>, <code>UNIT</code>), the conic-orbit
@@ -425,16 +425,20 @@ points.</p>
 Not that we found. The nearest work is Rankin’s own per-release counts.
 Derek Jones re-plotted them in 2025 on his blog <em>The Shape of
 Code</em>, and wrote in the comments that he had wondered how much code
-was shared. AGC-Bench (Raj, 2026), which checks whether its test
-routines appear word for word in the Apollo 11 programs.</p>
+was shared. AGC-Bench (Raj, 2026) checks whether its test routines
+appear word for word in the Apollo 11 programs.</p>
 <p>The full method, every check and the reconstructions table are on <a
 href="methods/11-frequent-flyers.html">this post’s methods page</a>.</p>
 <h2 id="next">Next</h2>
 <p>Next: the names, jokes and people in the comments, some of which flew
-sixteen times too: <a href="10-the-people-in-the-code.html">the people in
-the code</a>.</p>
+16 times too: <a href="10-the-people-in-the-code.html">The People in the
+Code</a>.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
+(blog/reviews/proofread/post11-frequent-flyers-2026-12-04.md): 5
+corrections; AGC-Bench sentence fragment, wrong “its”, “sixteen” as
+numerals, next-post link title-cased.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-04 sentence
 pass applied
 (blog/reviews/sentences/post11-frequent-flyers-2026-12-04.md): split the

@@ -39,7 +39,7 @@ METHODS PAGE (moved out of the body):
 
 Apollo 11's guidance computer had no instruction for multiplying two vectors, and navigating to the Moon is mostly vector arithmetic. So the programmers at MIT's Instrumentation Laboratory did something that sounds like a joke. They designed a better computer, one that thought in vectors and matrices, and ran it as a program inside the real one. About a third of the instructions in the flight software were written for that imaginary machine. The real hardware never ran them directly.
 
-You can watch the two machines take turns in one short routine. `DELTIME` works out how long a spacecraft takes to travel part of its orbit, and the orbit-prediction loop calls it on every pass:
+You can watch the two machines take turns in one short routine. `DELTIME` works out how long a spacecraft takes to travel part of its orbit, and the Kepler loop, which predicts orbits, calls it on every pass:
 
 ```
 DELTIME		EXIT
@@ -93,7 +93,7 @@ The first line of the Kepler loop is `KEPLOOP DLOAD DSQ`, "load X, square it" ([
 
 When the program reaches `TC INTPRET`, the interpreter takes over. Its dispatcher, a routine named `DANZIG` ([INTERPRETER.agc, line 85](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L85)), fetches the next word, unpacks the operation codes, fetches any operands, and jumps to a piece of real machine code for each operation. The native code for `VXV`, the cross product, is 42 words ([line 1269](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L1269)) plus a tail it shares with other operations. Each cross product calls the two-word multiply routine six times. Then control goes back to `DANZIG` for the next operation, until an `EXIT` drops back into native code. One instruction, `RTB`, makes a single call out to a native routine and comes straight back.
 
-Operands take words too, so across the whole lunar module program interpretive code averages about 1.4 words per operation (0.73 operations per word).
+Operands take words too, so across the whole lunar module program, interpretive code averages about 1.4 words per operation (0.73 operations per word).
 
 ## What it cost: time
 
@@ -159,6 +159,7 @@ The interpreter saved program memory. Working memory was tighter still, 2,048 wo
 
 ## Before publishing
 
+- [x] 2026-12-04 proofread (blog/reviews/proofread/post02-computer-inside-2026-12-04.md): 2 corrections; "Kepler loop" named where first used, one comma added to stop a misreading.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post02-computer-inside-2026-12-04.md): long sentences in the interpreter and cost sections split, superbank caveat moved to a footnote, 0.73-per-word line reframed, colon setups and the profiler "lesson" frame cut.
 - [x] 2026-12-04 review fixes, checked in source and summary.json: "one 15-bit word at a time" corrected (DCA/DAS/DXCH); savings model no longer anchored on the add (1 word per op); cross product costed as a call, not 42 words; VXV "plus a shared tail"; sign rule for opcode vs store words (INTERPRETER.agc:98-101); +1 offset frees zero for EXIT (:110); superbank caveat; RTB named; "every word" claims dropped; table moved to METHODS with the 36,220-of-36,539 split; Kepler price quote replaced by a link (post 5 owns it); TRNSPSPD pair added with word counts; landing guidance and SERVICER shares qualify the math/control split; 99.6% shared line; JVM framing replaced by Speedcoding and SWEET16; third lesson cut; links by title.
 - [ ] Laning: "had written one of the first algebraic compilers, for MIT's Whirlwind computer in the early 1950s" (the Laning-Zierler system, 1954; Knuth and Trabb Pardo, "The Early Development of Programming Languages", 1976). Confirm and cite; the Mars-probe clause is cut (fact-check 2026-12-03).
