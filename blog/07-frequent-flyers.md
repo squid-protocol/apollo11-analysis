@@ -1,6 +1,6 @@
 ---
 title: "Frequent Flyers"
-subtitle: "Apollo's software was recycled, not rewritten: most of Apollo 11's code had flown before, and most of it flew again."
+subtitle: "Most of Apollo 11's code had flown before, and most of it flew again. Tracing every routine across 15 surviving programs, from Apollo 8 to Skylab."
 ---
 
 <!--
@@ -25,11 +25,11 @@ DECIDED (owner 2026-12-03): keep "not that we found", never "first"; cite Rankin
 DECIDED (owner 2026-12-03 late): the Rankin check prints the lines-inside-routines ratio, 0.97-1.37x; the whole-program 1.19-1.68x goes in a footnote and on the methods page.
 -->
 
-> **Draft.** Numbers come from comparing the surviving source code of 15 Apollo Guidance Computer programs, routine by routine, with GitGalaxy. Six of the 15 sources are reconstructions; each number below says when it rests on one. Read "Can we trust the numbers?" before quoting any of them.
+> **Draft.** Numbers come from comparing the surviving source code of 15 Apollo Guidance Computer programs, routine by routine, with GitGalaxy. Six of the 15 sources are reconstructions; each number below says when it rests on one, and "Can we trust the numbers?" at the end says how far to rely on them.
 
 ## The code that kept flying
 
-`CALCTFF` is a small routine that computes the time of free fall: how long until a spacecraft coasting on its orbit reaches a given distance from the body it circles. It went to the Moon **sixteen times**: on every lunar mission we can check, in both spacecraft, with every one of its code lines on board. Its comment says why it travelled so well:
+A program is built from *routines*, named pieces that each do one job. `CALCTFF` is the routine that computes the time of free fall: how long until a spacecraft coasting on its orbit reaches a given distance from the body it circles. It went to the Moon sixteen times, with every one of its code lines on board: in the command module on Apollo 8, 10, 11, 12, 13 and 15 to 17, and in the lunar module on Apollo 10 to 17. That is every Moon trip whose program survives. Its comment says why it travelled so well:
 
 > THE TFF SUBROUTINES MAY BE USED IN EITHER EARTH OR MOON CENTERED COORDINATES. THE TFF ROUTINES NEVER
 > KNOW WHICH ORIGIN APPLIES. IT IS THE USER WHO KNOWS, AND WHO SUPPLIES  RONE, VONE, AND 1/SQRT(MU) AT THE
@@ -39,35 +39,22 @@ DECIDED (owner 2026-12-03 late): the Rankin check prints the lines-inside-routin
 
 It never knew which body it was falling toward, so it never needed changing.
 
-It is tempting to think of Apollo 11's software as written for Apollo 11, the way a rocket stage is built for one flight and thrown away. It wasn't. Apollo 11's computers ran two programs, Comanche 055 in the command module and Luminary 099 in the lunar module, and most of their code had already flown:
+A rocket stage is built for one flight and thrown away. Apollo 11's software was not. Its computers ran two programs, Comanche 055 in the command module and Luminary 099 in the lunar module, and most of their code had already flown:
 
 - When Apollo 8 left for the Moon in December 1968, its command module program (Colossus 237) already held **91%** of the code lines that would fly in Apollo 11's command module seven months later.
 - Apollo 10's lunar module program (Luminary 069), two months before Apollo 11, held **93%** of Apollo 11's lunar module code lines.
 
-And most of it flew again: when Apollo 15, 16 and 17 landed in 1971 and 1972, **about 91%** of Apollo 11's lunar module code was still on board.
+Most of it flew again. When Apollo 15, 16 and 17 landed in 1971 and 1972, **about 91%** of Apollo 11's lunar module code was still on board.
 
-This post follows that recycling: how much code carried over, what was new, what changed afterwards, one block of code that moved from one spacecraft to the other, and which routines were the frequent flyers. At the end you can load any routine from any of the 15 programs and read it side by side with its match in any other.
-
-### At a glance
-
-| | |
-|---|---|
-| Apollo 11 command module code already in Apollo 8's program (Dec 1968) | **91%** |
-| Apollo 11 lunar module code already in Apollo 10's program (May 1969) | **93%** |
-| Apollo 11 lunar module code still in Apollo 15-17's program | **about 91%** (90.5%) |
-| Apollo 11 command module code still in Apollo 15-17's program | **81%** (68% on Skylab) |
-| Apollo 11 code that went to the Moon on all 16 trips we can check | about 450 routines, **13%** of each spacecraft's code |
-| Our counts vs MIT's own 1972 records of what changed | agree within 0.97-1.37 times |
-
-**How we count lines.** A *code line* is a line of source that is not blank and not only a comment. Shares of a whole program count every such line: Apollo 11's command module program has 39,787 and its lunar module program 40,039. Where we work routine by routine (which routines kept every line, the Moon trips, the Rankin check), we count only the code lines inside routines, which cover about 85% of each program, and we say so each time.
+**How we count lines.** A *code line* is a line of source that is not blank and not only a comment. Each Apollo 11 file is paired with its counterpart in the other program, the two are lined up in order, and a line counts as present if it is found there (the same method as in [Two Spacecraft, One Program](11-two-spacecraft-one-program.md)). Shares of a whole program count every such line: Apollo 11's command module program has 39,787 and its lunar module program 40,039. Where we work routine by routine (which routines kept every line, the Moon trips, the Rankin check), we count only the code lines inside routines, which cover about 85% of each program, and we say so each time.
 
 ## Recycling was the plan
 
-MIT's Instrumentation Laboratory did not write a program per mission. It kept two growing programs, one per spacecraft, and released a new revision for each flight. Each release was "previous assemblies … modified and augmented with new programs to meet these requirements", in the words of Daniel Rankin's 1972 MIT thesis (p. 36), which counted the work release by release.
+MIT's Instrumentation Laboratory did not write a program per mission. It kept two growing programs, one per spacecraft, and released a new revision for each flight. Each release was "previous assemblies … modified and augmented with new programs to meet these requirements", in the words of Daniel Rankin's 1972 MIT thesis (p. 36), which counted the work release by release. His unit is the *word*, one cell of the computer's memory; most code lines assemble into one word, though the interpreter's lines can pack two operations into one.
 
-Rankin's table is the closest thing to a flight log for the software. From the first release (ECLIPSE, December 1963) through Sundance for Apollo 9, the lab coded about **143,000** new words, yet each release held at most about 40,000. Code was written, tested, replaced and written again. After that, the changes per flight were small: 110 new words from Colossus 2 (Apollo 10) to Colossus 2A (Apollo 11), 215 more to Apollo 12, 34 more to Apollo 13.
+Rankin's Table 1 counts the new words in each release. From the first release (ECLIPSE, December 1963) through Sundance for Apollo 9, the lab coded about **143,000** new words, yet each release held at most about 40,000. Most of that code was replaced before Apollo 9. After that the changes shrank, more slowly for the lunar module, whose landing software was still being finished: 10,560 new words for Apollo 10 and 2,310 for Apollo 11. The command module line added 2,035 words for Apollo 10, then only 110 for Apollo 11, 215 for Apollo 12 and 34 for Apollo 13.
 
-The program names tell the family story:
+The releases, in order:
 
 - **Command module:** Colossus (Apollo 8, 9), then Colossus 2, called Comanche (Apollo 10 to 13, and 14, whose source is lost), then Colossus 3, called Artemis (Apollo 15-17), then Skylark (Skylab and Apollo-Soyuz).
 - **Lunar module:** Sundance (Apollo 9), then Luminary (Apollo 10 to 17).
@@ -82,19 +69,18 @@ The program names tell the family story:
 Read the chart from the middle. Apollo 11 is 100% by definition. To the left is how much of its code was already in the earlier programs; to the right, how much was still in the later ones.
 
 - **Command module:** Colossus 237 (Apollo 8) already holds 91% of Apollo 11's code lines, and Colossus 249 (Apollo 9) holds 92%. Comanche 045 (Apollo 10) holds 99.3%, but it is a reconstruction built from the Apollo 11 program, so that number is close to 100% by construction.
-- **Lunar module:** Luminary 069 (Apollo 10) holds 93%. (Strictly, Apollo 10 flew LUM69 revision 2, which added a new lunar gravity model and changed 2 of the 36 memory banks; its source does not survive, so we compare revision 0, the listing that does. [Virtual AGC](https://www.ibiblio.org/apollo/Luminary.html); [Luminary Memo #75](https://www.ibiblio.org/apollo/Documents/LUM75_text.pdf).) Sundance (Apollo 9) holds 77%, but its source is an unconfirmed reconstruction (hollow dot), so read that as rough.
+- **Lunar module:** Luminary 069 (Apollo 10) holds 93%.[^lum69] Sundance (Apollo 9) holds 77%, but its source is an unconfirmed reconstruction that borrowed from later versions (hollow dot), so read that as an upper bound.
 
-So what was new for the first landing? The last 7-9% was mostly the landing itself and a rendezvous upgrade (counts of code lines inside routines):
+[^lum69]: Strictly, Apollo 10 flew LUM69 revision 2, which added a new lunar gravity model and changed 2 of the 36 memory banks. Its source does not survive, so we compare revision 0, the listing that does ([Virtual AGC](https://www.ibiblio.org/apollo/Luminary.html); [Luminary Memo #75](https://www.ibiblio.org/apollo/Documents/LUM75_text.pdf)).
 
-- In the lunar module: about a third of the landing guidance equations (340 new lines), the trim-gimbal control of the descent engine (131), and `FLESHPOT`, a 108-line routine that Apollo 10's program does not have. In its own words, it "COMPUTES THE BODY-STABLE MEMBER TRANSFORMATION MATRIX (COMMONLY CALLED XNB)": the rotation between the spacecraft's body and the guidance platform ([POWERED_FLIGHT_SUBROUTINES.agc, line 315](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L315)).
+The last 7-9%, new for the first landing, was mostly the landing itself and a rendezvous upgrade (counts of code lines inside routines):
+
+- In the lunar module: about a third of the landing guidance equations (340 new lines) and the trim-gimbal control of the descent engine (131). Some new code rewrote old jobs. `FLESHPOT`, 108 lines, "COMPUTES THE BODY-STABLE MEMBER TRANSFORMATION MATRIX (COMMONLY CALLED XNB)", the rotation between the spacecraft's body and the guidance platform ([POWERED_FLIGHT_SUBROUTINES.agc, line 315](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L315)). Apollo 10's program did the same job in the interpreter's language, in `CALCSMSC` ([Luminary 069, P51-P53.agc, line 946](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary069/P51-P53.agc#L946)); in Apollo 11's, `CALCSMSC` just hands over to `FLESHPOT`.
 - In the command module: the CSI/CDH rendezvous programs P32 and P33 (832 of their 851 lines are missing from Apollo 9's program, and the Apollo 8 and 9 programs have no such file), and about half of the thrust-vector-control autopilot, the one that steers the main engine during a burn.
 
-We come back to P32-P33 below: they were new to the command module, but not new.
+We come back to P32-P33 below; the lunar module already had them.
 
-<!-- EDITOR: Luminary 069 may compute XNB elsewhere under another name (FLESHPOT is absent, not necessarily the job).
-Check with the viewer before saying "new capability"; as written we only say the routine is new. -->
-
-## After Apollo 11: steady, then a rework
+## After Apollo 11
 
 | Mission | Lunar module code from Apollo 11 | Command module code from Apollo 11 |
 |---|---|---|
@@ -108,7 +94,7 @@ Check with the viewer before saying "new capability"; as written we only say the
 
 Apollo 14's command module program is the one lunar program we can't read. Rankin's table says it changed 1,692 words from Apollo 13's, but no copy of its source survives.
 
-The lunar module changed by editing in place. By Apollo 15-17, 80% of Apollo 11's lunar module routines keep every line, and only 23 of 1,460 keep none. Most of the change sits in rendezvous (P20-P25), the landing displays and `SERVICER`, the routine that runs navigation and guidance every two seconds during a burn. Two things were removed outright: the Lambert aimpoint program P31 and the stable-orbit rendezvous programs P38/P39. The stable-orbit file was the first to go: Luminary 116, which flew Apollo 12 four months after Apollo 11, already has no such file. Its Apollo 11 header reads:
+The lunar module changed by editing in place. By Apollo 15-17, 80% of Apollo 11's lunar module routines keep every line, and only 23 of 1,460 keep none. Most of the change sits in rendezvous (P20-P25), the landing displays and `SERVICER`, the routine that runs navigation and guidance every two seconds during a burn. Two things were removed outright, both already gone from Luminary 116, which flew Apollo 12 four months after Apollo 11: the Lambert aimpoint program P31 and the stable-orbit rendezvous programs. The stable-orbit file's Apollo 11 header names them by their two numbers, P38 for this craft doing the chasing and P78 for the other craft doing it:
 
 > STABLE ORBIT RENDEZVOUS PROGRAMS (P38 AND P78)
 >
@@ -116,45 +102,32 @@ The lunar module changed by editing in place. By Apollo 15-17, 80% of Apollo 11'
 
 The command module changed more. For the J missions (Apollo 15-17, with longer stays on the Moon and the rover), Artemis reworked rendezvous, engine burns (P40-P47), star alignment (P51-P53) and sextant marking, and dropped the search for the most fuel-efficient final rendezvous approach (`TPI_SEARCH`). Half of Apollo 11's command module routines still keep every line, but 88 keep none. Skylark, for the Earth-orbit missions to Skylab and the Soyuz docking, dropped lunar programs and keeps 68%.
 
-Later programs grew by editing, not by adding. Few of their routines have no Apollo 11 counterpart at all: 24 in the Apollo 15-17 lunar module (213 lines) and 56 in its command module (669 lines), and these are lower bounds.
+Later programs grew mostly by editing. Few of their routines have no Apollo 11 counterpart at all: 24 in the Apollo 15-17 lunar module (213 lines) and 56 in its command module (669 lines), and these are lower bounds.
 
 ## Code that changed spacecraft
 
-The two computers were identical, and one team wrote both programs. About half of each program's code lines are also in the other's, and that share hardly moved from flight to flight, until the J missions pulled the two apart:
+The two computers were the same design, and both programs came from the same MIT laboratory. About half of each program's code lines are also in the other's: 51-54% from Apollo 9 to Apollo 13, falling to 46-47% when the J missions pulled the two apart. Why that half sits beside a much higher figure for the links between routines is in [Two Spacecraft, One Program](11-two-spacecraft-one-program.md). <!-- METHODS PAGE: the mission-by-mission table, with reconstruction flags (Apollo 9 LM Sundance, Apollo 10 CM Comanche 045, Apollo 12 and 13 CM): Apollo 9 51/54, Apollo 10 52/54, Apollo 11 51/52, Apollo 12 51/52, Apollo 13 51/52, Apollo 15-17 46/47 (CM lines also in LM / LM lines also in CM). -->
 
-| Mission | Command module lines also in the lunar module program | Lunar module lines also in the command module program |
-|---|---|---|
-| Apollo 9 | 51% | 54% |
-| Apollo 10 | 52% | 54% |
-| Apollo 11 | 51% | 52% |
-| Apollo 12 | 51% | 52% |
-| Apollo 13 | 51% | 52% |
-| Apollo 15-17 | 46% | 47% |
+One block of code crossed between the craft. The command module's CSI and CDH rendezvous programs, P32 and P33, are not in the surviving Apollo 8 and 9 command module programs. Apollo 8's program already had a place waiting for them: its rendezvous file is headed "LOG SECTION - P32-P35, P72-P75" ([Colossus 237, P34-P35,_P74-P75.agc, line 22](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/P34-P35,_P74-P75.agc#L22)), it sets aside "RENDEZVOUS GUIDANCE STORAGE" for P32 to P35 ([its memory map, line 3879](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ERASABLE_ASSIGNMENTS.agc#L3879)), and its alarm list names an alarm for P32 ([ASSEMBLY_AND_OPERATION_INFORMATION.agc, line 885](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L885)). The code that filled that place was already in the lunar module. Of the 851 code lines inside routines in Apollo 11's command module P32-P33 file, 85% are in Sundance (Apollo 9's lunar module, released October 1968), 87% in Luminary 069 (Apollo 10's, March 1969) and 91% in Luminary 099. Rankin dates the first command module release that has the code, Colossus 2, to April 1969.
 
-What that shared half is, and why it sits beside a much higher figure (81%, a share of the links between routines that both programs have), is the subject of [Two Spacecraft, One Program](../article.md).
+The paperwork fits, but does not say "copied". In April 1968 NASA's Bill Tindall wrote that he had been pushing "to get the capability back into the command module computer program" for the CSI and CDH rendezvous targeting <!-- UNVERIFIED (fact-check 2026-12-03): only this start of the quote is confirmed; the draft's longer tail "to compute CSI and CDH rendezvous maneuver targeting" was not seen verbatim. Check it on the scan before quoting more. --> ([memo 68-PA-T-89](https://diggingapollo.com/documents/docid-74/)), and the Colossus 2 guidance specification adds the CSI/CDH targeting under change request PCR 681 (its revised pages are dated 7 January 1969; one reads 4 October 1968) ([R-577, section 5.4](https://www.ibiblio.org/apollo/Documents/R-577-Colossus2-Martin-5.4.pdf)). Tindall's "back" fits the place Apollo 8's program kept for P32 and P33. Neither document says the code came from the lunar module; that part is our evidence.
 
-One block of code crossed between the craft. The command module's P32-P33 rendezvous programs, new to it by Apollo 10 and 11, were already in the lunar module. Of the 925 code lines in Apollo 11's command module P32-P33 file, 85% are in Sundance (Apollo 9's lunar module, released October 1968) and 87% in Luminary 069 (Apollo 10's, March 1969). Neither Apollo 8's nor Apollo 9's command module program has them, though Apollo 8's alarm list already names an alarm for P32 ([Colossus 237, ASSEMBLY_AND_OPERATION_INFORMATION.agc, line 885](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L885)). Rankin dates the first command module release that has the code, Colossus 2, to April 1969. So the command module took over the lunar module's rendezvous code.
+Could it be a typing shortcut instead? The Virtual AGC volunteers started their copy of this command module file from a later lunar module file, Luminary 131 (their note at the top of it says so), and the file does match Apollo 11's lunar module a little better (91%) than Apollo 10's (87%), as a shortcut might. But a shortcut can't explain the dates: Apollo 8's and 9's command module programs have no CSI/CDH code at all, while a lunar module program of October 1968 already does.
 
-The paperwork fits, but does not say "copied". In April 1968 NASA's Bill Tindall wrote that he had been pushing "to get the capability back into the command module computer program" for the CSI and CDH rendezvous targeting <!-- UNVERIFIED (fact-check 2026-12-03): only this start of the quote is confirmed; the draft's longer tail "to compute CSI and CDH rendezvous maneuver targeting" was not seen verbatim. Check it on the scan before quoting more. --> ([memo 68-PA-T-89](https://diggingapollo.com/documents/docid-74/)), and the Colossus 2 guidance specification adds the CSI/CDH targeting under change request PCR 681, dated 7 January 1969 ([R-577, section 5.4](https://www.ibiblio.org/apollo/Documents/R-577-Colossus2-Martin-5.4.pdf)). Neither says the code came from the lunar module; that part is our evidence.
-
-Could it be a typing shortcut instead? The Virtual AGC volunteers did start their copy of this command module file from a later lunar module file (their own note at the top of it says so). But a shortcut can't explain the dates: Apollo 9's command module program has no such file at all. And the file matches Apollo 10's lunar module program (87%) exactly as well as Apollo 11's (87%).
-
-<!-- EDITOR: Tindall's "back" suggests an earlier CM program had some version of this targeting; ask Virtual AGC for the
+<!-- EDITOR: ask Virtual AGC for the
 PCR 681 text. The LM-to-CM direction rests on source matches + Rankin's release dates; a memo naming the transfer would
 make it firm. Optional: a two-line sparkline instead of the table (outline ¶15). -->
 
 ## The frequent flyers
 
-Count a routine's trips the way an airline counts miles: every time a computer carrying all of the routine's code lines went to the Moon. Apollo 8, 10, 11, 12, 13, 15, 16 and 17 each took a command module to the Moon; Apollo 10 through 17 each took a lunar module. That is 16 trips we can check (Apollo 14's command module program is lost, so that 17th trip can't be checked).
+Count a routine's trips the way an airline counts miles: every time a computer carrying all of the routine's code lines went to the Moon. The rule is strict. If even one line of a routine changed in a program, that program's trip does not count for it, so a big routine loses trips more easily than a small one. Apollo 8, 10, 11, 12, 13, 15, 16 and 17 each took a command module to the Moon; Apollo 10 through 17 each took a lunar module. That is 16 trips we can check (Apollo 14's command module program is lost, so that 17th trip can't be checked).
 
 ![Apollo 11 code lines by number of Moon trips](img/07-moontrips.svg)
 
-The peaks tell the story:
-
-- **16 trips:** about 450 routines in each spacecraft's program, about 5,300 code lines in each: 13% of its code. These flew on every trip, in both spacecraft, from Apollo 8 to Apollo 17. Among them: the interpreter's arithmetic (`ROUND`, `UNIT`), the conic-orbit solver `GETX`, orbital integration (`DIFEQ+2`), rendezvous targeting (`S33/34.1`, 200 lines) and `CALCTFF`. Only one program has a different `CALCTFF`: the reconstructed Apollo 9 lunar module program, which never left Earth orbit.
-- **8 trips: 12% of the code.** Code that flew every trip in its own spacecraft only. Nearly three-quarters of it belongs to the lunar module.
+- **16 trips:** about 450 routines in each spacecraft's program, about 5,300 code lines in each (13% of all the program's code lines). They are mostly the same routines in both craft. These flew on every trip, in both spacecraft, from Apollo 8 to Apollo 17. Among them: the interpreter's arithmetic (`ROUND`, `UNIT`), the conic-orbit solver `GETX`, orbital integration (`DIFEQ+2`), rendezvous targeting (`S33/34.1`, 200 lines) and `CALCTFF`. Only one program has a different `CALCTFF`: the reconstructed Apollo 9 lunar module program, which never left Earth orbit.
+- **8 trips: 12% of the code.** Mostly code that flew every trip in its own spacecraft only. Nearly three-quarters of it belongs to the lunar module.
 - **5 trips (command module):** code that flew Apollo 8, 10, 11, 12 and 13 and was then reworked for Artemis. At 8,230 lines it is the command module's biggest block.
-- **1 trip (lunar module):** 4,680 lines that flew only on Apollo 11. Apollo 11's lunar module program was a one-off in its details, even though it was 97% the same as the next.
+- **1 trip (lunar module):** 4,680 lines in routines that flew whole only on Apollo 11: in every later program, something in each of them changed. That is how Apollo 11's lunar module program can be 97% the same as the next, line by line, and still have routines of its own.
 
 The lunar module also landed six times (Apollo 11, 12, 14, 15, 16 and 17). **1,170** of Apollo 11's 1,460 lunar module routines (20,286 code lines) touched down all six times.
 
@@ -164,15 +137,15 @@ lm_landings); the 13% and 12% are of all code lines (definition A), as the chart
 
 ## Try it: any routine, any mission, side by side
 
-This is the twin viewer from [Two Spacecraft, One Program](../article.md), opened up to all 15 programs. Load a routine from any program on the left and pick any other program on the right: the viewer finds the closest routine there and lines the two listings up row by row, giving each run of matching lines its own colour on both sides. The panel's flight strip shows the routine's match in every program at once, laid out by mission; click a tile to put that program on the right.
+This is the twin viewer from [Two Spacecraft, One Program](11-two-spacecraft-one-program.md), opened up to all 15 programs. Load a routine from any program on the left and pick any other program on the right: the viewer finds the closest routine there and lines the two listings up row by row, giving each run of matching lines its own colour on both sides. The panel's flight strip shows the routine's match in every program at once, laid out by mission; click a tile to put that program on the right.
 
-<iframe src="../lineage/index.html#Luminary099/CALCTFF@Colossus237" style="width:100%;height:1700px;border:1px solid #ddd;border-radius:6px" title="Apollo routine lineage viewer: any routine, any mission, side by side"></iframe>
+<iframe src="../lineage/index.html#Luminary099/CALCTFF@Colossus237" style="width:100%;height:1200px;border:1px solid #ddd;border-radius:6px" title="Apollo routine lineage viewer: any routine, any mission, side by side"></iframe>
 
 [Open the viewer in its own tab](../lineage/index.html). Things to try:
 
-- [`CALCTFF`, Apollo 11 lunar module vs Apollo 8 command module](../lineage/index.html#Luminary099/CALCTFF@Colossus237): the same code, a craft and seven months apart.
+- [`CALCTFF`, Apollo 11 lunar module vs Apollo 8 command module](../lineage/index.html#Luminary099/CALCTFF@Colossus237): the same code, in the other spacecraft, seven months earlier.
 - [`CSINEXT3` vs Sundance's `CSI/B2`](../lineage/index.html#Comanche055/CSINEXT3@Sundance306ish): the command module's rendezvous code, found in the lunar module first.
-- [`FLESHPOT` vs Apollo 10](../lineage/index.html#Luminary099/FLESHPOT@Luminary069): not there yet; then on every landing after.
+- [`FLESHPOT` vs Apollo 10](../lineage/index.html#Luminary099/FLESHPOT@Luminary069): new in Apollo 11; Apollo 10 did the same job in `CALCSMSC`.
 - [`CONCAUL` vs Artemis](../lineage/index.html#Comanche055/CONCAUL@Artemis072): part of that rendezvous search; flew Apollo 8 to 13, gone by Apollo 15.
 - [`STARTP66`, Apollo 15-17 vs Apollo 11](../lineage/index.html#Luminary210/STARTP66@Luminary099): the start of P66, the hand-flown last phase of the landing, reworked for the J missions ([Program Alarm](04-program-alarm.md) tells the P66 story).
 
@@ -185,9 +158,9 @@ This is the twin viewer from [Two Spacecraft, One Program](../article.md), opene
 
 The main worry is transcription. Volunteers typed these programs back in from printouts, and they often started each file from a neighbouring version's file and edited it to match the scan. A difference they missed would make two versions look more alike than they were.
 
-So we checked against MIT's own records. Rankin's 1972 thesis records how many words changed in each release. Our count of Apollo 11 code lines (inside routines) missing from each program agrees with his count of words changed, within 0.97 to 1.37 times, across changes from 110 to 2,310 words.[^whole] If missed differences were inflating the similarity, our counts would come out *below* his. Only one does, by 3% (Luminary 069). The exception is the Sundance reconstruction (0.58 times), which is why its 77% is shown as a hollow dot.
+So we checked against MIT's own records. Rankin's 1972 thesis records how many words were added or changed in each release; we count the Apollo 11 code lines (inside routines) missing from each program. The two are different units, so we expect the same size, not the same number. They are the same size: ours is 0.97 to 1.37 times his, across changes from 215 to 2,310 words.[^whole] Since his changes are a few percent of each program, any similarity that missed differences add can only be a few points. Only one of our counts comes out below his, by 3%: Luminary 069, whose transcription was started from Luminary 099's files, the one place where a missed difference would show. We leave out Comanche 045, which was rebuilt from Apollo 11's program and so cannot test anything, and the Sundance reconstruction (0.58 times), which is why its 77% is a hollow dot. The check stops at Apollo 14: it cannot vouch for the Apollo 15-17 or Skylab figures.
 
-Two smaller checks. Six of the 15 sources were rebuilt rather than transcribed; five match the flown memory's checksums, so their code is right even though their comments were copied. And assembly code repeats short instructions everywhere, so we paired each file with the wrong partner on purpose: only about 1.5% of lines matched. Counting only runs of four or more identical lines moves the results by 0.1 to 6 points.
+Six of the 15 sources were rebuilt rather than transcribed. Five match the flown memory's bank checksums, a strong though not perfect sign that their code is right, even though their comments were copied. And assembly code repeats short instructions everywhere, so we paired each file with the wrong partner on purpose: only about 1.5% of lines matched. Counting only runs of four or more identical lines moves the results by 0.1 to 6 points.
 
 Has anyone measured Apollo's code reuse routine by routine before? Not that we found. The nearest work is Rankin's own per-release counts; Derek Jones's 2025 re-plot of them on his blog *The Shape of Code*, where he wrote in the comments that he had wondered how much code was shared; and AGC-Bench (Raj, 2026), which checks whether its test routines appear word for word in the Apollo 11 programs.
 
@@ -195,11 +168,11 @@ The full method, every check and the reconstructions table are on the series' "H
 
 <!-- EDITOR: link the "How we measured" page when it exists. -->
 
-[^whole]: Counting every code line in the program instead, ours is 1.19 to 1.68 times Rankin's (2.68 for the 110-word Comanche 045 change). Whole-program lines include erasable assignments, which name working-memory cells and hold no words of the program's fixed memory, so they run high. The methods page gives both.
+[^whole]: Counting every code line in the program instead, ours is 1.19 to 1.68 times Rankin's (Comanche 045, left out above, is 2.68). Whole-program lines include erasable assignments, which name working-memory cells and hold no words of the program's fixed memory, so they run high. The methods page gives both.
 
 ## Next
 
-The code that travelled carried more than mathematics. Names, jokes and the people who wrote them flew too, sixteen times in some cases. Next: [the people in the code](10-the-people-in-the-code.md).
+Next: the names, jokes and people in the comments, some of which flew sixteen times too: [the people in the code](10-the-people-in-the-code.md).
 
 ## Before publishing
 
@@ -213,6 +186,8 @@ The code that travelled carried more than mathematics. Names, jokes and the peop
 - [ ] Slim `lineage/data.js` (8.1 MB, 2.4 MB compressed) before it goes on gitgalaxy.io; next try is loading per program pair on demand, as the interpreter viewer now does.
 - [ ] Link the "How we measured" page; move the full CM-LM table and the glossary there.
 - [ ] Reader test: can someone who has not read the earlier posts follow it?
+- [x] Review pass 2026-12-03 (`reviews/post11-frequent-flyers-2026-12-03.md`) applied, each error checked: P32-P33 on one basis (inside routines 85/87/91 of 851; file adapted from Luminary131); FLESHPOT is a rewrite of Luminary 069's CALCSMSC (P51-P53:946); Rankin LM changes (10,560, 2,310) added; P31 and P38/P39 dropped together in Luminary 116; Colossus 237 already reserved P32-P35 (log section :22, erasable :3879); PCR 681 dates; trip rule stated; Rankin check reframed as a size limit, Comanche 045 excluded (range unchanged 0.97-1.37, now 215-2,310 words), Luminary 069 provenance, stops at Apollo 14; Sundance an upper bound; at-a-glance table, roadmap and CM-LM table moved out; device openers cut.
+- [ ] Owner calls kept: "below Rankin once, by 3% (Luminary 069)" (still true with Comanche 045 excluded); the CALCTFF line "never knew which body" (HN would cut it).
 
 ## Sources
 
