@@ -1,6 +1,8 @@
 """Tables for earlier_missions/FINDING.md from the outputs of lineage_layers.py and line_survival.py.
+Whole-program shares use code lines on definition A (tools/code_lines.py); routine-level columns and the per-file
+tables use code lines inside routines (line_survival.py inside_routines / *_lines.csv) and say so.
 
-usage: python3 -I tools/later_missions_report.py <repo dir>     (prints markdown; writes earlier_missions/lineage.svg, Apollo 8 to Skylab)
+usage: python3 -I tools/earlier_missions_report.py <repo dir>     (prints markdown; writes earlier_missions/lineage.svg, Apollo 8 to Skylab)
 """
 import csv, json, sys
 from collections import Counter, defaultdict
@@ -24,14 +26,14 @@ for _, _, a, b, _ in LIN:
     routs[b] = {(r['file_a'], r['a']): r for r in csv.DictReader(open(D / f'{a}_to_{b}_routines.csv'))}
 
 print('## How much of Apollo 11 already existed\n')
-print('| Craft | Mission | Program | Source | Apollo 11 code lines already present | routines with every line | with none |')
+print('| Craft | Mission | Program | Source | Apollo 11 code lines already present (whole program) | routines with every line (inside routines) | with none |')
 print('|---|---|---|---|---|---|---|')
 for lin, m, a, b, prov in LIN:
-    l = Lj[b]; rb = l['routines_by_share']; n = sum(rb.values())
+    l = Lj[b]; rb = l['inside_routines']['routines_by_share']; n = sum(rb.values())
     print(f"| {lin} | {m} | {b} | {prov} | **{pct(l['share'])}** ({l['kept']:,} of {l['code_lines']:,}) | "
           f"{rb['all lines']:,} of {n:,} ({pct(rb['all lines'] / n)}) | {rb['none']} |")
 
-print('\n## Routine by routine: layer verdicts (share of Apollo 11 code lines)\n')
+print('\n## Routine by routine: layer verdicts (share of Apollo 11 code lines inside routines)\n')
 V = ['unchanged', 'edited', 'recoded', 'renamed copy', 'weak match', 'gone']
 print('| Craft | Mission | Program | ' + ' | '.join(V) + ' | routines in the earlier program that Apollo 11 dropped |')
 print('|---|---|---|' + '---|' * len(V) + '---|')
@@ -50,12 +52,12 @@ for lin, m, a, b, _ in LIN:
     print(f'| {b} ({m}) | ' + ' | '.join(pct(k[x]['kept'] / k[x]['observable']) if k[x]['observable'] else '-' for x in LAY) + ' |')
 
 for b in ('Luminary069', 'Colossus249', 'Colossus237'):
-    print(f'\n## Where {b} lacked most (Apollo 11 files by code lines not yet present)\n')
+    print(f'\n## Where {b} lacked most (Apollo 11 files by code lines inside routines not yet present)\n')
     per = defaultdict(lambda: [0, 0])
     for r in lines[b]:
         per[r['file_a']][0] += int(r['lines']); per[r['file_a']][1] += int(r['kept'])
     rows = sorted(per.items(), key=lambda kv: kv[1][1] - kv[1][0])[:12]
-    print('| Apollo 11 file | code lines | already present | new by Apollo 11 |')
+    print('| Apollo 11 file | code lines inside routines | already present | new by Apollo 11 |')
     print('|---|---|---|---|')
     for f, (n, k) in rows:
         print(f'| {f} | {n:,} | {pct(k / n) if n else "-"} | {n - k:,} |')

@@ -1,5 +1,7 @@
 # Comanche055 vs Luminary099: in which layers are the twin routines twins? (2026-12-02)
 
+> **Archived run, not re-run.** This is the first twin-layer run (literals layer counted address offsets), on an older copy of the Apollo 11 source (not Virtual AGC) at engine d8f2a8175d. Its numbers are superseded by `../twins/FINDING.md` (Virtual AGC `b2608ca`, engine `fbe02c1647`, re-run 2026-12-03). It gives no whole-program line counts.
+
 **Status:** exploratory, not registered. Method follows doom-dna `docs/notes/FUNCTION_IDENTITY_LAYERS.md` (E22), adapted to AGC.
 Script: `twin_layers.py` (this folder). Data: per-program GitGalaxy scans at engine d8f2a8175d (`../scan_*`), sfs pairs `../sfs_Comanche055_to_Luminary099.json`.
 Per-pair rows: `twin_layers.csv`; counts: `twin_layers_summary.json`.

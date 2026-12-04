@@ -26,6 +26,9 @@ from structural_fingerprint.reference import load_reference
 from structural_fingerprint.scan_io import load_scan, resolve_scans
 from structural_fingerprint.fingerprint import build
 
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent / 'tools')]  # tools/ or twins/ copy
+from code_lines import file_key, find_files  # noqa: E402
+
 SYM, OUT = Path(sys.argv[1]), Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
 PROGS = ('Comanche055', 'Luminary099')
 DATAOPS = {'DEC', '2DEC', 'DEC*', '2DEC*', 'OCT', '2OCT', 'OCTAL'}
@@ -61,7 +64,7 @@ def load(prog):
             text[k] = (lines[h:s], lines[s:e])
             fn[k]['prev'] = fn[ks[j - 1]]['name'] if j else None
             fn[k]['next'] = fn[ks[j + 1]]['name'] if j + 1 < len(ks) else None
-            fn[k]['stem'] = Path(fp).stem.upper()
+            fn[k]['stem'] = file_key(fp)   # P30-P37 = P30,P37
     return fn, callees, callers, text
 
 
@@ -197,7 +200,8 @@ ib = {(Path(f['file']).name, f['name']): k for k, f in enumerate(fb)}
 for p in sfs:
     if p['a'] != p['b']:
         i, j = ia.get((Path(p['fa']).name, p['a'])), ib.get((Path(p['fb']).name, p['b']))
-        if i is not None and j is not None: cands.append((i, j, 'sfs'))
+        if i is None or j is None: raise SystemExit(f"sfs pair {p['a']} ({p['fa']}) -> {p['b']} ({p['fb']}) is not in the scans")
+        cands.append((i, j, 'sfs'))
 
 
 def kind(src, K, U):
@@ -236,13 +240,19 @@ for src in ('name', 'sfs'):
         'layer_kept_of_observable': {L: f"kept {sum(r[L+'_state']=='kept' for r in R)}, tie {sum(r[L+'_state']=='tie' for r in R)}, of {sum(r[L+'_state']!='unobs' for r in R)}"
                                      for L in LAYERS},
         'kinds': Counter(r['kind'] for r in R).most_common()}
-SYSTEM = {'EXECUTIVE', 'WAITLIST', 'INTERPRETER', 'PINBALL_GAME_BUTTONS_AND_LIGHTS', 'PINBALL_NOUN_TABLES',
-          'AGC_BLOCK_TWO_SELF-CHECK', 'AGC_BLOCK_TWO_SELF_CHECK', 'RESTARTS_ROUTINE', 'FRESH_START_AND_RESTART',
-          'PHASE_TABLE_MAINTENANCE', 'ALARM_AND_ABORT', 'INTER-BANK_COMMUNICATION', 'SERVICE_ROUTINES',
-          'SINGLE_PRECISION_SUBROUTINES', 'DOWN-TELEMETRY_PROGRAM', 'DOWN_TELEMETRY_PROGRAM', 'T4RUPT_PROGRAM',
-          'KEYRUPT,_UPRUPT', 'KEYRUPT_UPRUPT', 'INTERRUPT_LEAD_INS', 'DISPLAY_INTERFACE_ROUTINES', 'EXTENDED_VERBS',
-          'IMU_MODE_SWITCHING_ROUTINES', 'RESTART_TABLES', 'UPDATE_PROGRAM'}
-grp = lambda r: 'system' if r['file_a'].upper() in SYSTEM else 'mission/guidance'
+# "System files": the operating-system and interface files, by normalised file name (code_lines.file_key), so
+# spellings such as PINBALL_GAME__BUTTONS_AND_LIGHTS / PINBALL_GAME_BUTTONS_AND_LIGHTS or KEYRUPT,_UPRUPT /
+# KEYRUPT_UPRUPT match. Every listed file must be found in both programs, or the run stops.
+SYSTEM_FILES = ['EXECUTIVE', 'WAITLIST', 'INTERPRETER', 'PINBALL_GAME_BUTTONS_AND_LIGHTS', 'PINBALL_NOUN_TABLES',
+                'AGC_BLOCK_TWO_SELF_CHECK', 'RESTARTS_ROUTINE', 'FRESH_START_AND_RESTART', 'PHASE_TABLE_MAINTENANCE',
+                'ALARM_AND_ABORT', 'INTER_BANK_COMMUNICATION', 'SERVICE_ROUTINES', 'SINGLE_PRECISION_SUBROUTINES',
+                'DOWN_TELEMETRY_PROGRAM', 'T4RUPT_PROGRAM', 'KEYRUPT_UPRUPT', 'INTERRUPT_LEAD_INS',
+                'DISPLAY_INTERFACE_ROUTINES', 'EXTENDED_VERBS', 'IMU_MODE_SWITCHING_ROUTINES', 'RESTART_TABLES',
+                'UPDATE_PROGRAM']
+for p in PROGS:
+    find_files(SYSTEM_FILES, {Path(f['file']).stem for f in data[p][0]}, f'{p} system files')
+SYSTEM = {file_key(f) for f in SYSTEM_FILES}
+grp = lambda r: 'system' if file_key(r['file_a']) in SYSTEM else 'mission/guidance'
 for g in ('system', 'mission/guidance'):
     R = [r for r in rows if r['source'] == 'name' and grp(r) == g]
     summ['name_' + g] = {'n': len(R), 'layer_kept_of_observable': {L: f"kept {sum(r[L+'_state']=='kept' for r in R)}, tie {sum(r[L+'_state']=='tie' for r in R)}, of {sum(r[L+'_state']!='unobs' for r in R)}" for L in LAYERS},

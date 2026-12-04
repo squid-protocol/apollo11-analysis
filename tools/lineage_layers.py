@@ -36,6 +36,9 @@ from structural_fingerprint.reference import load_reference
 from structural_fingerprint.scan_io import load_scan, resolve_scans
 from structural_fingerprint.fingerprint import build
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from code_lines import file_key  # noqa: E402
+
 SYM, A, B, SFS_JSON, OUT = Path(sys.argv[1]), sys.argv[2], sys.argv[3], Path(sys.argv[4]), Path(sys.argv[5])
 OUT.mkdir(parents=True, exist_ok=True)
 PROGS = (A, B)
@@ -72,7 +75,7 @@ def load(prog):
             text[k] = (lines[h:s], lines[s:e])
             fn[k]['prev'] = fn[ks[j - 1]]['name'] if j else None
             fn[k]['next'] = fn[ks[j + 1]]['name'] if j + 1 < len(ks) else None
-            fn[k]['stem'] = Path(fp).stem.upper()
+            fn[k]['stem'] = file_key(fp)   # P30-P37 = P30,P37
             # exact-code body, as tools/apollo12_twins.py: [start, start+loc), comments/blank removed
             body = lines[s:s + max(fn[k]['loc'], 1)]
             fn[k]['code'] = [x for x in (re.sub(r'\s+', ' ', l.split('#')[0]).strip() for l in body) if x]
@@ -212,7 +215,7 @@ ib = {(Path(f['file']).name, f['name']): k for k, f in enumerate(fb)}
 sfs_map = {}
 for p in sfs:
     i, j = ia.get((Path(p['fa']).name, p['a'])), ib.get((Path(p['fb']).name, p['b']))
-    if i is None or j is None: continue
+    if i is None or j is None: raise SystemExit(f"sfs pair {p['a']} ({p['fa']}) -> {p['b']} ({p['fb']}) is not in the scans")
     sfs_map[i] = j
     if p['a'] != p['b']: cands.append((i, j, 'sfs'))
 

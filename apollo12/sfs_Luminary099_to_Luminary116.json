@@ -2,15 +2,15 @@
  "summary": {
   "a": "Luminary099",
   "b": "Luminary116",
-  "n_a": 1335,
+  "n_a": 1332,
   "n_b": 1330,
   "matched": 1286,
   "coverage": 0.9669172932330827,
   "seeds": 191,
-  "keyed": 1266,
-  "right_by_name": 1242,
-  "shared_names_total": 1424,
-  "secs": 11.4
+  "keyed": 1272,
+  "right_by_name": 1245,
+  "shared_names_total": 1430,
+  "secs": 38.8
  },
  "pairs": [
   {
@@ -35,6 +35,13 @@
    "fb": "Luminary116/AOTMARK.agc"
   },
   {
+   "a": "LAMPTEST",
+   "b": "LAMPTEST",
+   "tier": 0,
+   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
+   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
+  },
+  {
    "a": "CCALL",
    "b": "CCALL",
    "tier": 0,
@@ -42,18 +49,18 @@
    "fb": "Luminary116/INTERPRETER.agc"
   },
   {
+   "a": "TESTBIT",
+   "b": "TESTBIT",
+   "tier": 0,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
    "a": "T4RUPT",
    "b": "T4RUPT",
    "tier": 0,
    "fa": "Luminary099/T4RUPT_PROGRAM.agc",
    "fb": "Luminary116/T4RUPT_PROGRAM.agc"
-  },
-  {
-   "a": "TESTBIT",
-   "b": "TESTBIT",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DODLOAD*",
@@ -112,18 +119,18 @@
    "fb": "Luminary116/DAPIDLER_PROGRAM.agc"
   },
   {
-   "a": "POSTHRST",
-   "b": "POSTHRST",
-   "tier": 0,
-   "fa": "Luminary099/SPS_BACK-UP_RCS_CONTROL.agc",
-   "fb": "Luminary116/SPS_BACK-UP_RCS_CONTROL.agc"
-  },
-  {
    "a": "TPAGREE",
    "b": "TPAGREE",
    "tier": 0,
    "fa": "Luminary099/INTERPRETER.agc",
    "fb": "Luminary116/INTERPRETER.agc"
+  },
+  {
+   "a": "POSTHRST",
+   "b": "POSTHRST",
+   "tier": 0,
+   "fa": "Luminary099/SPS_BACK-UP_RCS_CONTROL.agc",
+   "fb": "Luminary116/SPS_BACK-UP_RCS_CONTROL.agc"
   },
   {
    "a": "CHANG2",
@@ -147,13 +154,6 @@
    "fb": "Luminary116/EXECUTIVE.agc"
   },
   {
-   "a": "SWITCHES",
-   "b": "SWITCHES",
-   "tier": 0,
-   "fa": "Luminary099/INTERPRETER.agc",
-   "fb": "Luminary116/INTERPRETER.agc"
-  },
-  {
    "a": "LRS24.1",
    "b": "LRS24.1",
    "tier": 0,
@@ -161,10 +161,17 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
+   "a": "SWITCHES",
+   "b": "SWITCHES",
+   "tier": 0,
+   "fa": "Luminary099/INTERPRETER.agc",
+   "fb": "Luminary116/INTERPRETER.agc"
+  },
+  {
    "a": "KILLTSK2",
    "b": "KILLTSK2",
    "tier": 0,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
@@ -175,13 +182,6 @@
    "fb": "Luminary116/P51-P53.agc"
   },
   {
-   "a": "CLOKJOB",
-   "b": "CLOKJOB",
-   "tier": 0,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
-   "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
-  },
-  {
    "a": "R21LEM13",
    "b": "R21LEM13",
    "tier": 0,
@@ -189,24 +189,45 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
+   "a": "CLOKJOB",
+   "b": "CLOKJOB",
+   "tier": 0,
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
+  },
+  {
    "a": "TMFAIL2",
    "b": "TMFAIL2",
    "tier": 0,
-   "fa": "Luminary099/KEYRUPT_UPRUPT.agc",
+   "fa": "Luminary099/KEYRUPT,_UPRUPT.agc",
    "fb": "Luminary116/KEYRUPT,_UPRUPT.agc"
   },
   {
    "a": "FETCH2WD",
    "b": "FETCH2WD",
    "tier": 0,
-   "fa": "Luminary099/DOWN_TELEMETRY_PROGRAM.agc",
+   "fa": "Luminary099/DOWN-TELEMETRY_PROGRAM.agc",
    "fb": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc"
+  },
+  {
+   "a": "R02BOTH",
+   "b": "R02BOTH",
+   "tier": 0,
+   "fa": "Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "RRDESSM",
+   "b": "RRDESSM",
+   "tier": 0,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
   },
   {
    "a": "LRPOSOUT",
    "b": "LRPOSOUT",
    "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -217,25 +238,11 @@
    "fb": "Luminary116/ALARM_AND_ABORT.agc"
   },
   {
-   "a": "R02BOTH",
-   "b": "R02BOTH",
-   "tier": 0,
-   "fa": "Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc",
-   "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
-  },
-  {
    "a": "CSI/B2",
    "b": "CSI/B2",
    "tier": 0,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
-  },
-  {
-   "a": "RRDESSM",
-   "b": "RRDESSM",
-   "tier": 0,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
   },
   {
    "a": "COMFLAG",
@@ -252,10 +259,17 @@
    "fb": "Luminary116/WAITLIST.agc"
   },
   {
+   "a": "NVSUBSY1",
+   "b": "NVSUBSY1",
+   "tier": 0,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
    "a": "SLEFT5",
    "b": "SLEFT5",
    "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -266,18 +280,18 @@
    "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
+   "a": "PRERRORS",
+   "b": "PRERRORS",
+   "tier": 0,
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
    "a": "LPS20.2",
    "b": "LPS20.2",
    "tier": 0,
    "fa": "Luminary099/P20-P25.agc",
    "fb": "Luminary116/P20-P25.agc"
-  },
-  {
-   "a": "NVSUBSY1",
-   "b": "NVSUBSY1",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "<INTERRUPT_LEAD_INS>",
@@ -294,11 +308,18 @@
    "fb": "Luminary116/WAITLIST.agc"
   },
   {
-   "a": "PRERRORS",
-   "b": "PRERRORS",
+   "a": "GETPART2",
+   "b": "GETPART2",
    "tier": 0,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
-   "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
+   "fa": "Luminary099/RESTARTS_ROUTINE.agc",
+   "fb": "Luminary116/RESTARTS_ROUTINE.agc"
+  },
+  {
+   "a": "DSPOUTSB",
+   "b": "DSPOUTSB",
+   "tier": 0,
+   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
+   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
   },
   {
    "a": "RRDESNB",
@@ -315,13 +336,6 @@
    "fb": "Luminary116/EXECUTIVE.agc"
   },
   {
-   "a": "GETPART2",
-   "b": "GETPART2",
-   "tier": 0,
-   "fa": "Luminary099/RESTARTS_ROUTINE.agc",
-   "fb": "Luminary116/RESTARTS_ROUTINE.agc"
-  },
-  {
    "a": "NOGO",
    "b": "NOGO",
    "tier": 0,
@@ -332,7 +346,7 @@
    "a": "ERCOM",
    "b": "ERCOM",
    "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -357,6 +371,13 @@
    "fb": "Luminary116/ORBITAL_INTEGRATION.agc"
   },
   {
+   "a": "RATELOOP",
+   "b": "RATELOOP",
+   "tier": 0,
+   "fa": "Luminary099/KALMAN_FILTER.agc",
+   "fb": "Luminary116/KALMAN_FILTER.agc"
+  },
+  {
    "a": "OCCULT",
    "b": "OCCULT",
    "tier": 0,
@@ -364,81 +385,53 @@
    "fb": "Luminary116/P51-P53.agc"
   },
   {
+   "a": "STCLOK2",
+   "b": "STCLOK2",
+   "tier": 0,
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
+  },
+  {
    "a": "ENDIDLE",
    "b": "ENDIDLE",
    "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "P34/P74A",
    "b": "P34/P74A",
    "tier": 0,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
+  },
+  {
+   "a": "MONITOR",
+   "b": "MONITOR",
+   "tier": 0,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPDCGET",
    "b": "DSPDCGET",
    "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "CSI/B1",
    "b": "CSI/B1",
    "tier": 0,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
-  },
-  {
-   "a": "STCLOK2",
-   "b": "STCLOK2",
-   "tier": 0,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
-   "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
-  },
-  {
-   "a": "DNDUMP1",
-   "b": "DNDUMP1",
-   "tier": 0,
-   "fa": "Luminary099/DOWN_TELEMETRY_PROGRAM.agc",
-   "fb": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc"
-  },
-  {
-   "a": "E/BKCALL",
-   "b": "E/BKCALL",
-   "tier": 0,
-   "fa": "Luminary099/SYSTEM_TEST_STANDARD_LEAD_INS.agc",
-   "fb": "Luminary116/SYSTEM_TEST_STANDARD_LEAD_INS.agc"
   },
   {
    "a": "-1CHK",
    "b": "-1CHK",
    "tier": 0,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
-  },
-  {
-   "a": "MONITOR",
-   "b": "MONITOR",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "RECAL2",
-   "b": "RECAL2",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "STARTSB2",
-   "b": "STARTSB2",
-   "tier": 0,
-   "fa": "Luminary099/FRESH_START_AND_RESTART.agc",
-   "fb": "Luminary116/FRESH_START_AND_RESTART.agc"
   },
   {
    "a": "BEGDES",
@@ -448,18 +441,74 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
-   "a": "RATELOOP",
-   "b": "RATELOOP",
+   "a": "DNDUMP1",
+   "b": "DNDUMP1",
    "tier": 0,
-   "fa": "Luminary099/KALMAN_FILTER.agc",
-   "fb": "Luminary116/KALMAN_FILTER.agc"
+   "fa": "Luminary099/DOWN-TELEMETRY_PROGRAM.agc",
+   "fb": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc"
   },
   {
-   "a": "DSPOUTSB",
-   "b": "DSPOUTSB",
+   "a": "C33TEST",
+   "b": "C33TEST",
    "tier": 0,
    "fa": "Luminary099/T4RUPT_PROGRAM.agc",
    "fb": "Luminary116/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "E/BKCALL",
+   "b": "E/BKCALL",
+   "tier": 0,
+   "fa": "Luminary099/SYSTEM_TEST_STANDARD_LEAD_INS.agc",
+   "fb": "Luminary116/SYSTEM_TEST_STANDARD_LEAD_INS.agc"
+  },
+  {
+   "a": "RRZERO",
+   "b": "RRZERO",
+   "tier": 0,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
+   "a": "ERASLOOP",
+   "b": "ERASLOOP",
+   "tier": 0,
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "STARTSB2",
+   "b": "STARTSB2",
+   "tier": 0,
+   "fa": "Luminary099/FRESH_START_AND_RESTART.agc",
+   "fb": "Luminary116/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "PINBRNCH",
+   "b": "PINBRNCH",
+   "tier": 0,
+   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "RECAL2",
+   "b": "RECAL2",
+   "tier": 0,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "ADRSCHK",
+   "b": "ADRSCHK",
+   "tier": 0,
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "NULLCLOK",
+   "b": "NULLCLOK",
+   "tier": 0,
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
    "a": "COMPOS",
@@ -469,25 +518,32 @@
    "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
-   "a": "ERASLOOP",
-   "b": "ERASLOOP",
+   "a": "OANB",
+   "b": "OANB",
    "tier": 0,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
-   "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
+   "fa": "Luminary099/AOTMARK.agc",
+   "fb": "Luminary116/AOTMARK.agc"
   },
   {
    "a": "DSPCOM2",
    "b": "DSPCOM2",
    "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
-   "a": "NULLCLOK",
-   "b": "NULLCLOK",
+   "a": "NEWANGL",
+   "b": "NEWANGL",
    "tier": 0,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
-   "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
+   "fa": "Luminary099/KALCMANU_STEERING.agc",
+   "fb": "Luminary116/KALCMANU_STEERING.agc"
+  },
+  {
+   "a": "LINUSCHR",
+   "b": "LINUSCHR",
+   "tier": 0,
+   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
   },
   {
    "a": "XSTORE",
@@ -500,15 +556,8 @@
    "a": "DSPCOM3",
    "b": "DSPCOM3",
    "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "OANB",
-   "b": "OANB",
-   "tier": 0,
-   "fa": "Luminary099/AOTMARK.agc",
-   "fb": "Luminary116/AOTMARK.agc"
   },
   {
    "a": "UPOUT",
@@ -518,32 +567,18 @@
    "fb": "Luminary116/UPDATE_PROGRAM.agc"
   },
   {
-   "a": "PINBRNCH",
-   "b": "PINBRNCH",
-   "tier": 0,
-   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
-   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
-  },
-  {
-   "a": "ADRSCHK",
-   "b": "ADRSCHK",
-   "tier": 0,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
-   "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
-  },
-  {
-   "a": "NEWANGL",
-   "b": "NEWANGL",
-   "tier": 0,
-   "fa": "Luminary099/KALCMANU_STEERING.agc",
-   "fb": "Luminary116/KALCMANU_STEERING.agc"
-  },
-  {
    "a": "CALLQERR",
    "b": "CALLQERR",
    "tier": 0,
-   "fa": "Luminary099/Q_R-AXIS_RCS_AUTOPILOT.agc",
+   "fa": "Luminary099/Q,R-AXES_RCS_AUTOPILOT.agc",
    "fb": "Luminary116/Q,R-AXES_RCS_AUTOPILOT.agc"
+  },
+  {
+   "a": "DSPIN1",
+   "b": "DSPIN1",
+   "tier": 0,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ATTCK2",
@@ -553,25 +588,11 @@
    "fb": "Luminary116/EXTENDED_VERBS.agc"
   },
   {
-   "a": "DSPIN1",
-   "b": "DSPIN1",
+   "a": "INTLZE",
+   "b": "INTLZE",
    "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "BDDV",
-   "b": "BDDV",
-   "tier": 0,
-   "fa": "Luminary099/INTERPRETER.agc",
-   "fb": "Luminary116/INTERPRETER.agc"
-  },
-  {
-   "a": "LIMALARM",
-   "b": "LIMALARM",
-   "tier": 0,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
+   "fa": "Luminary099/LANDING_ANALOG_DISPLAYS.agc",
+   "fb": "Luminary116/LANDING_ANALOG_DISPLAYS.agc"
   },
   {
    "a": "COPYPACS",
@@ -584,15 +605,50 @@
    "a": "R61TEST",
    "b": "R61TEST",
    "tier": 0,
-   "fa": "Luminary099/R60_62.agc",
+   "fa": "Luminary099/R60,R62.agc",
    "fb": "Luminary116/R60,R62.agc"
+  },
+  {
+   "a": "BDDV",
+   "b": "BDDV",
+   "tier": 0,
+   "fa": "Luminary099/INTERPRETER.agc",
+   "fb": "Luminary116/INTERPRETER.agc"
   },
   {
    "a": "ERPLUS",
    "b": "ERPLUS",
    "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "LIMALARM",
+   "b": "LIMALARM",
+   "tier": 0,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
+   "a": "NOUNTEST",
+   "b": "NOUNTEST",
+   "tier": 0,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "EJ1",
+   "b": "EJ1",
+   "tier": 0,
+   "fa": "Luminary099/EXECUTIVE.agc",
+   "fb": "Luminary116/EXECUTIVE.agc"
+  },
+  {
+   "a": "SERVIDLE",
+   "b": "SERVIDLE",
+   "tier": 0,
+   "fa": "Luminary099/SERVICER.agc",
+   "fb": "Luminary116/SERVICER.agc"
   },
   {
    "a": "S41.1",
@@ -609,41 +665,6 @@
    "fb": "Luminary116/DAPIDLER_PROGRAM.agc"
   },
   {
-   "a": "LINUSCHR",
-   "b": "LINUSCHR",
-   "tier": 0,
-   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
-   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
-  },
-  {
-   "a": "NOUNTEST",
-   "b": "NOUNTEST",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "SERVIDLE",
-   "b": "SERVIDLE",
-   "tier": 0,
-   "fa": "Luminary099/SERVICER.agc",
-   "fb": "Luminary116/SERVICER.agc"
-  },
-  {
-   "a": "INTLZE",
-   "b": "INTLZE",
-   "tier": 0,
-   "fa": "Luminary099/LANDING_ANALOG_DISPLAYS.agc",
-   "fb": "Luminary116/LANDING_ANALOG_DISPLAYS.agc"
-  },
-  {
-   "a": "EJ1",
-   "b": "EJ1",
-   "tier": 0,
-   "fa": "Luminary099/EXECUTIVE.agc",
-   "fb": "Luminary116/EXECUTIVE.agc"
-  },
-  {
    "a": "DANZIG",
    "b": "DANZIG",
    "tier": 0,
@@ -651,18 +672,11 @@
    "fb": "Luminary116/INTERPRETER.agc"
   },
   {
-   "a": "OVERSUB2",
-   "b": "OVERSUB2",
+   "a": "UPRUPT",
+   "b": "UPRUPT",
    "tier": 0,
-   "fa": "Luminary099/DAPIDLER_PROGRAM.agc",
-   "fb": "Luminary116/DAPIDLER_PROGRAM.agc"
-  },
-  {
-   "a": "RRZERO",
-   "b": "RRZERO",
-   "tier": 0,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
+   "fa": "Luminary099/KEYRUPT,_UPRUPT.agc",
+   "fb": "Luminary116/KEYRUPT,_UPRUPT.agc"
   },
   {
    "a": "SCALEVEC",
@@ -672,25 +686,11 @@
    "fb": "Luminary116/AGS_INITIALIZATION.agc"
   },
   {
-   "a": "GPMATRIX",
-   "b": "GPMATRIX",
+   "a": "OVERSUB2",
+   "b": "OVERSUB2",
    "tier": 0,
-   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
-   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
-  },
-  {
-   "a": "P20LEMC",
-   "b": "P20LEMC",
-   "tier": 0,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
-   "a": "RECALTST",
-   "b": "RECALTST",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+   "fa": "Luminary099/DAPIDLER_PROGRAM.agc",
+   "fb": "Luminary116/DAPIDLER_PROGRAM.agc"
   },
   {
    "a": "GETDT",
@@ -700,11 +700,25 @@
    "fb": "Luminary116/P40-P47.agc"
   },
   {
-   "a": "UPRUPT",
-   "b": "UPRUPT",
+   "a": "IMUZERO",
+   "b": "IMUZERO",
    "tier": 0,
-   "fa": "Luminary099/KEYRUPT_UPRUPT.agc",
-   "fb": "Luminary116/KEYRUPT,_UPRUPT.agc"
+   "fa": "Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "P20LEMC",
+   "b": "P20LEMC",
+   "tier": 0,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
+   "a": "MAGSUB",
+   "b": "MAGSUB",
+   "tier": 0,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
   },
   {
    "a": "GOODEND",
@@ -714,46 +728,25 @@
    "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
-   "a": "REREADAC",
-   "b": "REREADAC",
+   "a": "RECALTST",
+   "b": "RECALTST",
    "tier": 0,
-   "fa": "Luminary099/SERVICER.agc",
-   "fb": "Luminary116/SERVICER.agc"
-  },
-  {
-   "a": "TSTLTS1",
-   "b": "TSTLTS1",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "CHKLINUS",
    "b": "CHKLINUS",
    "tier": 0,
-   "fa": "Luminary099/R60_62.agc",
+   "fa": "Luminary099/R60,R62.agc",
    "fb": "Luminary116/R60,R62.agc"
   },
   {
-   "a": "QERRCALC",
-   "b": "QERRCALC",
+   "a": "GPMATRIX",
+   "b": "GPMATRIX",
    "tier": 0,
-   "fa": "Luminary099/Q_R-AXIS_RCS_AUTOPILOT.agc",
-   "fb": "Luminary116/Q,R-AXES_RCS_AUTOPILOT.agc"
-  },
-  {
-   "a": "CHARIN2",
-   "b": "CHARIN2",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "TESTLOOP",
-   "b": "TESTLOOP",
-   "tier": 0,
-   "fa": "Luminary099/INTEGRATION_INITIALIZATION.agc",
-   "fb": "Luminary116/INTEGRATION_INITIALIZATION.agc"
+   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
+   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
   },
   {
    "a": "MAXTEST",
@@ -763,11 +756,39 @@
    "fb": "Luminary116/INTERPRETER.agc"
   },
   {
-   "a": "VBFANDIR",
-   "b": "VBFANDIR",
+   "a": "CHARIN2",
+   "b": "CHARIN2",
    "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TSTLTS1",
+   "b": "TSTLTS1",
+   "tier": 0,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "QERRCALC",
+   "b": "QERRCALC",
+   "tier": 0,
+   "fa": "Luminary099/Q,R-AXES_RCS_AUTOPILOT.agc",
+   "fb": "Luminary116/Q,R-AXES_RCS_AUTOPILOT.agc"
+  },
+  {
+   "a": "REREADAC",
+   "b": "REREADAC",
+   "tier": 0,
+   "fa": "Luminary099/SERVICER.agc",
+   "fb": "Luminary116/SERVICER.agc"
+  },
+  {
+   "a": "R29DODES",
+   "b": "R29DODES",
+   "tier": 0,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
   },
   {
    "a": "DRIFTSUB",
@@ -777,11 +798,25 @@
    "fb": "Luminary116/IMU_COMPENSATION_PACKAGE.agc"
   },
   {
-   "a": "GOTOPOOH",
-   "b": "GOTOPOOH",
+   "a": "TESTLOOP",
+   "b": "TESTLOOP",
    "tier": 0,
-   "fa": "Luminary099/FRESH_START_AND_RESTART.agc",
-   "fb": "Luminary116/FRESH_START_AND_RESTART.agc"
+   "fa": "Luminary099/INTEGRATION_INITIALIZATION.agc",
+   "fb": "Luminary116/INTEGRATION_INITIALIZATION.agc"
+  },
+  {
+   "a": "BLANKSUB",
+   "b": "BLANKSUB",
+   "tier": 0,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "VBFANDIR",
+   "b": "VBFANDIR",
+   "tier": 0,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "INCORP1",
@@ -794,14 +829,42 @@
    "a": "TJLAW",
    "b": "TJLAW",
    "tier": 0,
-   "fa": "Luminary099/Q_R-AXIS_RCS_AUTOPILOT.agc",
+   "fa": "Luminary099/Q,R-AXES_RCS_AUTOPILOT.agc",
    "fb": "Luminary116/Q,R-AXES_RCS_AUTOPILOT.agc"
+  },
+  {
+   "a": "RECAL1",
+   "b": "RECAL1",
+   "tier": 0,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "GOTOPOOH",
+   "b": "GOTOPOOH",
+   "tier": 0,
+   "fa": "Luminary099/FRESH_START_AND_RESTART.agc",
+   "fb": "Luminary116/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "DOTICK",
+   "b": "DOTICK",
+   "tier": 0,
+   "fa": "Luminary099/R30.agc",
+   "fb": "Luminary116/R30.agc"
+  },
+  {
+   "a": "LNGCALL2",
+   "b": "LNGCALL2",
+   "tier": 0,
+   "fa": "Luminary099/WAITLIST.agc",
+   "fb": "Luminary116/WAITLIST.agc"
   },
   {
    "a": "LEFTNCOM",
    "b": "LEFTNCOM",
    "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -812,38 +875,17 @@
    "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
-   "a": "LNGCALL2",
-   "b": "LNGCALL2",
+   "a": "AVEIT",
+   "b": "AVEIT",
    "tier": 0,
-   "fa": "Luminary099/WAITLIST.agc",
-   "fb": "Luminary116/WAITLIST.agc"
-  },
-  {
-   "a": "RECAL1",
-   "b": "RECAL1",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "BLANKSUB",
-   "b": "BLANKSUB",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "R29DODES",
-   "b": "R29DODES",
-   "tier": 0,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
+   "fa": "Luminary099/AOTMARK.agc",
+   "fb": "Luminary116/AOTMARK.agc"
   },
   {
    "a": "MORNUM",
    "b": "MORNUM",
    "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -868,32 +910,18 @@
    "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
   },
   {
+   "a": "WAIT2",
+   "b": "WAIT2",
+   "tier": 0,
+   "fa": "Luminary099/WAITLIST.agc",
+   "fb": "Luminary116/WAITLIST.agc"
+  },
+  {
    "a": "GTSFOUT",
    "b": "GTSFOUT",
    "tier": 0,
    "fa": "Luminary099/PINBALL_NOUN_TABLES.agc",
    "fb": "Luminary116/PINBALL_NOUN_TABLES.agc"
-  },
-  {
-   "a": "RRNB",
-   "b": "RRNB",
-   "tier": 0,
-   "fa": "Luminary099/LEM_GEOMETRY.agc",
-   "fb": "Luminary116/LEM_GEOMETRY.agc"
-  },
-  {
-   "a": "DOTICK",
-   "b": "DOTICK",
-   "tier": 0,
-   "fa": "Luminary099/R30.agc",
-   "fb": "Luminary116/R30.agc"
-  },
-  {
-   "a": "NEXTCDU",
-   "b": "NEXTCDU",
-   "tier": 0,
-   "fa": "Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc",
-   "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
    "a": "QUIKFAZ5",
@@ -903,67 +931,25 @@
    "fb": "Luminary116/SERVICER.agc"
   },
   {
-   "a": "AVEIT",
-   "b": "AVEIT",
+   "a": "RRNB",
+   "b": "RRNB",
    "tier": 0,
-   "fa": "Luminary099/AOTMARK.agc",
-   "fb": "Luminary116/AOTMARK.agc"
+   "fa": "Luminary099/LEM_GEOMETRY.agc",
+   "fb": "Luminary116/LEM_GEOMETRY.agc"
   },
   {
-   "a": "TRMTRACK",
-   "b": "TRMTRACK",
+   "a": "R10,R11A",
+   "b": "R10,R11A",
    "tier": 0,
-   "fa": "Luminary099/EXTENDED_VERBS.agc",
-   "fb": "Luminary116/EXTENDED_VERBS.agc"
+   "fa": "Luminary099/P70-P71.agc",
+   "fb": "Luminary116/P70-P71.agc"
   },
   {
-   "a": "WAIT2",
-   "b": "WAIT2",
+   "a": "NEXTCDU",
+   "b": "NEXTCDU",
    "tier": 0,
-   "fa": "Luminary099/WAITLIST.agc",
-   "fb": "Luminary116/WAITLIST.agc"
-  },
-  {
-   "a": "T3RUPT",
-   "b": "T3RUPT",
-   "tier": 0,
-   "fa": "Luminary099/WAITLIST.agc",
-   "fb": "Luminary116/WAITLIST.agc"
-  },
-  {
-   "a": "UPJOB",
-   "b": "UPJOB",
-   "tier": 0,
-   "fa": "Luminary099/UPDATE_PROGRAM.agc",
-   "fb": "Luminary116/UPDATE_PROGRAM.agc"
-  },
-  {
-   "a": "MAGSUB",
-   "b": "MAGSUB",
-   "tier": 0,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
-   "a": "VBRQEXEC",
-   "b": "VBRQEXEC",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "WLINIT",
-   "b": "WLINIT",
-   "tier": 0,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
-   "a": "TAGSUB",
-   "b": "TAGSUB",
-   "tier": 0,
-   "fa": "Luminary099/INTERPRETER.agc",
-   "fb": "Luminary116/INTERPRETER.agc"
+   "fa": "Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
    "a": "CHKVISFZ",
@@ -973,11 +959,81 @@
    "fb": "Luminary116/P-AXIS_RCS_AUTOPILOT.agc"
   },
   {
-   "a": "PAXIS",
-   "b": "PAXIS",
+   "a": "STARTDES",
+   "b": "STARTDES",
    "tier": 0,
-   "fa": "Luminary099/P-AXIS_RCS_AUTOPILOT.agc",
-   "fb": "Luminary116/P-AXIS_RCS_AUTOPILOT.agc"
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
+   "a": "UNZ2",
+   "b": "UNZ2",
+   "tier": 0,
+   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
+   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "UPJOB",
+   "b": "UPJOB",
+   "tier": 0,
+   "fa": "Luminary099/UPDATE_PROGRAM.agc",
+   "fb": "Luminary116/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "TRMTRACK",
+   "b": "TRMTRACK",
+   "tier": 0,
+   "fa": "Luminary099/EXTENDED_VERBS.agc",
+   "fb": "Luminary116/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "LUNSFCHK",
+   "b": "LUNSFCHK",
+   "tier": 0,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
+   "a": "FINETIME",
+   "b": "FINETIME",
+   "tier": 0,
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
+   "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
+  },
+  {
+   "a": "T3RUPT",
+   "b": "T3RUPT",
+   "tier": 0,
+   "fa": "Luminary099/WAITLIST.agc",
+   "fb": "Luminary116/WAITLIST.agc"
+  },
+  {
+   "a": "VBRELDSP",
+   "b": "VBRELDSP",
+   "tier": 0,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "TAGSUB",
+   "b": "TAGSUB",
+   "tier": 0,
+   "fa": "Luminary099/INTERPRETER.agc",
+   "fb": "Luminary116/INTERPRETER.agc"
+  },
+  {
+   "a": "WLINIT",
+   "b": "WLINIT",
+   "tier": 0,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
+   "a": "VBRQEXEC",
+   "b": "VBRQEXEC",
+   "tier": 0,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "INTSTALL",
@@ -987,32 +1043,25 @@
    "fb": "Luminary116/INTEGRATION_INITIALIZATION.agc"
   },
   {
-   "a": "OVERFLOW",
-   "b": "OVERFLOW",
+   "a": "SIGNMPAC",
+   "b": "SIGNMPAC",
    "tier": 0,
-   "fa": "Luminary099/INTERPRETER.agc",
-   "fb": "Luminary116/INTERPRETER.agc"
+   "fa": "Luminary099/RTB_OP_CODES.agc",
+   "fb": "Luminary116/RTB_OP_CODES.agc"
   },
   {
-   "a": "SLAP1",
-   "b": "SLAP1",
+   "a": "REDO5.5",
+   "b": "REDO5.5",
    "tier": 0,
-   "fa": "Luminary099/FRESH_START_AND_RESTART.agc",
-   "fb": "Luminary116/FRESH_START_AND_RESTART.agc"
+   "fa": "Luminary099/SERVICER.agc",
+   "fb": "Luminary116/SERVICER.agc"
   },
   {
-   "a": "VBRELDSP",
-   "b": "VBRELDSP",
+   "a": "DSPOUT",
+   "b": "DSPOUT",
    "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "RELINUS",
-   "b": "RELINUS",
-   "tier": 0,
-   "fa": "Luminary099/R60_62.agc",
-   "fb": "Luminary116/R60,R62.agc"
+   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
+   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
   },
   {
    "a": "GOPROG2",
@@ -1022,18 +1071,81 @@
    "fb": "Luminary116/FRESH_START_AND_RESTART.agc"
   },
   {
-   "a": "SIGNMPAC",
-   "b": "SIGNMPAC",
+   "a": "PAXIS",
+   "b": "PAXIS",
    "tier": 0,
-   "fa": "Luminary099/RTB_OP_CODES.agc",
-   "fb": "Luminary116/RTB_OP_CODES.agc"
+   "fa": "Luminary099/P-AXIS_RCS_AUTOPILOT.agc",
+   "fb": "Luminary116/P-AXIS_RCS_AUTOPILOT.agc"
   },
   {
-   "a": "FINETIME",
-   "b": "FINETIME",
+   "a": "SLAP1",
+   "b": "SLAP1",
    "tier": 0,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
-   "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
+   "fa": "Luminary099/FRESH_START_AND_RESTART.agc",
+   "fb": "Luminary116/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "OVERFLOW",
+   "b": "OVERFLOW",
+   "tier": 0,
+   "fa": "Luminary099/INTERPRETER.agc",
+   "fb": "Luminary116/INTERPRETER.agc"
+  },
+  {
+   "a": "RELINUS",
+   "b": "RELINUS",
+   "tier": 0,
+   "fa": "Luminary099/R60,R62.agc",
+   "fb": "Luminary116/R60,R62.agc"
+  },
+  {
+   "a": "LONGCYCL",
+   "b": "LONGCYCL",
+   "tier": 0,
+   "fa": "Luminary099/WAITLIST.agc",
+   "fb": "Luminary116/WAITLIST.agc"
+  },
+  {
+   "a": "SVCT3",
+   "b": "SVCT3",
+   "tier": 0,
+   "fa": "Luminary099/WAITLIST.agc",
+   "fb": "Luminary116/WAITLIST.agc"
+  },
+  {
+   "a": "G+N,AUTO",
+   "b": "G+N,AUTO",
+   "tier": 0,
+   "fa": "Luminary099/R60,R62.agc",
+   "fb": "Luminary116/R60,R62.agc"
+  },
+  {
+   "a": "CNTRLOOP",
+   "b": "CNTRLOOP",
+   "tier": 0,
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
+   "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
+  },
+  {
+   "a": "R04",
+   "b": "R04",
+   "tier": 0,
+   "fa": "Luminary099/EXTENDED_VERBS.agc",
+   "fb": "Luminary116/EXTENDED_VERBS.agc"
+  },
+  {
+   "a": "CK4V32",
+   "b": "CK4V32",
+   "tier": 0,
+   "fa": "Luminary099/UPDATE_PROGRAM.agc",
+   "fb": "Luminary116/UPDATE_PROGRAM.agc"
+  },
+  {
+   "a": "DIFEQ+0",
+   "b": "DIFEQ+0",
+   "tier": 0,
+   "fa": "Luminary099/ORBITAL_INTEGRATION.agc",
+   "fb": "Luminary116/ORBITAL_INTEGRATION.agc"
   },
   {
    "a": "PHSCHNG2",
@@ -1050,32 +1162,18 @@
    "fb": "Luminary116/INTEGRATION_INITIALIZATION.agc"
   },
   {
-   "a": "DIFEQ+0",
-   "b": "DIFEQ+0",
-   "tier": 0,
-   "fa": "Luminary099/ORBITAL_INTEGRATION.agc",
-   "fb": "Luminary116/ORBITAL_INTEGRATION.agc"
-  },
-  {
-   "a": "SVCT3",
-   "b": "SVCT3",
-   "tier": 0,
-   "fa": "Luminary099/WAITLIST.agc",
-   "fb": "Luminary116/WAITLIST.agc"
-  },
-  {
-   "a": "LONGCYCL",
-   "b": "LONGCYCL",
-   "tier": 0,
-   "fa": "Luminary099/WAITLIST.agc",
-   "fb": "Luminary116/WAITLIST.agc"
-  },
-  {
    "a": "LRS22.1",
    "b": "LRS22.1",
    "tier": 0,
    "fa": "Luminary099/P20-P25.agc",
    "fb": "Luminary116/P20-P25.agc"
+  },
+  {
+   "a": "CHEKBITS",
+   "b": "CHEKBITS",
+   "tier": 0,
+   "fa": "Luminary099/DAPIDLER_PROGRAM.agc",
+   "fb": "Luminary116/DAPIDLER_PROGRAM.agc"
   },
   {
    "a": "VAD",
@@ -1085,38 +1183,45 @@
    "fb": "Luminary116/INTERPRETER.agc"
   },
   {
-   "a": "DSPOUT",
-   "b": "DSPOUT",
+   "a": "DELAYJOB",
+   "b": "DELAYJOB",
    "tier": 0,
-   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
-   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
-  },
-  {
-   "a": "G+N,AUTO",
-   "b": "G+N,AUTO",
-   "tier": 0,
-   "fa": "Luminary099/R60_62.agc",
-   "fb": "Luminary116/R60,R62.agc"
-  },
-  {
-   "a": "CNTRLOOP",
-   "b": "CNTRLOOP",
-   "tier": 0,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
-   "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
-  },
-  {
-   "a": "R04",
-   "b": "R04",
-   "tier": 0,
-   "fa": "Luminary099/EXTENDED_VERBS.agc",
-   "fb": "Luminary116/EXTENDED_VERBS.agc"
+   "fa": "Luminary099/SERVICE_ROUTINES.agc",
+   "fb": "Luminary116/SERVICE_ROUTINES.agc"
   },
   {
    "a": "P41TABLE",
    "b": "P41TABLE",
    "tier": 0,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
+  },
+  {
+   "a": "HANG20",
+   "b": "HANG20",
+   "tier": 0,
+   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
+   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "BACKP",
+   "b": "BACKP",
+   "tier": 0,
+   "fa": "Luminary099/P-AXIS_RCS_AUTOPILOT.agc",
+   "fb": "Luminary116/P-AXIS_RCS_AUTOPILOT.agc"
+  },
+  {
+   "a": "TSTAB",
+   "b": "TSTAB",
+   "tier": 0,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "KILLTASK",
+   "b": "KILLTASK",
+   "tier": 0,
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
@@ -1127,95 +1232,11 @@
    "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
   },
   {
-   "a": "TSTAB",
-   "b": "TSTAB",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "REDO2.17",
-   "b": "REDO2.17",
-   "tier": 0,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
-   "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
-  },
-  {
-   "a": "KILLTASK",
-   "b": "KILLTASK",
-   "tier": 0,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
-   "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
-  },
-  {
-   "a": "CHEKBITS",
-   "b": "CHEKBITS",
-   "tier": 0,
-   "fa": "Luminary099/DAPIDLER_PROGRAM.agc",
-   "fb": "Luminary116/DAPIDLER_PROGRAM.agc"
-  },
-  {
-   "a": "LUNSFCHK",
-   "b": "LUNSFCHK",
-   "tier": 0,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
-   "a": "IMUZERO",
-   "b": "IMUZERO",
-   "tier": 0,
-   "fa": "Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc",
-   "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
-  },
-  {
-   "a": "PHASCHNG",
-   "b": "PHASCHNG",
-   "tier": 0,
-   "fa": "Luminary099/PHASE_TABLE_MAINTENANCE.agc",
-   "fb": "Luminary116/PHASE_TABLE_MAINTENANCE.agc"
-  },
-  {
    "a": "COARS2",
    "b": "COARS2",
    "tier": 0,
    "fa": "Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc",
    "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
-  },
-  {
-   "a": "DELAYJOB",
-   "b": "DELAYJOB",
-   "tier": 0,
-   "fa": "Luminary099/SERVICE_ROUTINES.agc",
-   "fb": "Luminary116/SERVICE_ROUTINES.agc"
-  },
-  {
-   "a": "GNURVST",
-   "b": "GNURVST",
-   "tier": 0,
-   "fa": "Luminary099/SERVICER.agc",
-   "fb": "Luminary116/SERVICER.agc"
-  },
-  {
-   "a": "DPTEST",
-   "b": "DPTEST",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "TESTOFUF",
-   "b": "TESTOFUF",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "BACKP",
-   "b": "BACKP",
-   "tier": 0,
-   "fa": "Luminary099/P-AXIS_RCS_AUTOPILOT.agc",
-   "fb": "Luminary116/P-AXIS_RCS_AUTOPILOT.agc"
   },
   {
    "a": "DESCBITS",
@@ -1225,39 +1246,46 @@
    "fb": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc"
   },
   {
-   "a": "GOPOODOO",
-   "b": "GOPOODOO",
+   "a": "REDO2.17",
+   "b": "REDO2.17",
    "tier": 0,
-   "fa": "Luminary099/ALARM_AND_ABORT.agc",
-   "fb": "Luminary116/ALARM_AND_ABORT.agc"
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
+   "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
-   "a": "CK4V32",
-   "b": "CK4V32",
+   "a": "DPTEST",
+   "b": "DPTEST",
    "tier": 0,
-   "fa": "Luminary099/UPDATE_PROGRAM.agc",
-   "fb": "Luminary116/UPDATE_PROGRAM.agc"
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
-   "a": "ENDOFJOB",
-   "b": "ENDOFJOB",
+   "a": "PHASCHNG",
+   "b": "PHASCHNG",
    "tier": 0,
-   "fa": "Luminary099/EXECUTIVE.agc",
-   "fb": "Luminary116/EXECUTIVE.agc"
+   "fa": "Luminary099/PHASE_TABLE_MAINTENANCE.agc",
+   "fb": "Luminary116/PHASE_TABLE_MAINTENANCE.agc"
   },
   {
-   "a": "GOP00FIX",
-   "b": "GOPOOFIX",
+   "a": "GNURVST",
+   "b": "GNURVST",
    "tier": 0,
-   "fa": "Luminary099/FRESH_START_AND_RESTART.agc",
-   "fb": "Luminary116/FRESH_START_AND_RESTART.agc"
+   "fa": "Luminary099/SERVICER.agc",
+   "fb": "Luminary116/SERVICER.agc"
   },
   {
-   "a": "R10,R11A",
-   "b": "R10,R11A",
+   "a": "TESTOFUF",
+   "b": "TESTOFUF",
    "tier": 0,
-   "fa": "Luminary099/P70-P71.agc",
-   "fb": "Luminary116/P70-P71.agc"
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MAKEPLAY",
+   "b": "MAKEPLAY",
+   "tier": 0,
+   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
   },
   {
    "a": "TIMESTEP",
@@ -1267,53 +1295,11 @@
    "fb": "Luminary116/ORBITAL_INTEGRATION.agc"
   },
   {
-   "a": "STARTDES",
-   "b": "STARTDES",
+   "a": "SGNTST1",
+   "b": "SGNTST1",
    "tier": 0,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
-   "a": "SETPOS",
-   "b": "SETPOS",
-   "tier": 0,
-   "fa": "Luminary099/SERVICER.agc",
-   "fb": "Luminary116/SERVICER.agc"
-  },
-  {
-   "a": "BOTHSGN",
-   "b": "BOTHSGN",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "R22LEM",
-   "b": "R22LEM",
-   "tier": 0,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
-   "a": "REDO6.7",
-   "b": "REDO6.7",
-   "tier": 0,
-   "fa": "Luminary099/P40-P47.agc",
-   "fb": "Luminary116/P40-P47.agc"
-  },
-  {
-   "a": "2BLANK",
-   "b": "2BLANK",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "NEWDELHI",
-   "b": "NEWDELHI",
-   "tier": 0,
-   "fa": "Luminary099/KALCMANU_STEERING.agc",
-   "fb": "Luminary116/KALCMANU_STEERING.agc"
   },
   {
    "a": "VARALARM",
@@ -1323,46 +1309,46 @@
    "fb": "Luminary116/ALARM_AND_ABORT.agc"
   },
   {
+   "a": "GOPOODOO",
+   "b": "GOPOODOO",
+   "tier": 0,
+   "fa": "Luminary099/ALARM_AND_ABORT.agc",
+   "fb": "Luminary116/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "ENDOFJOB",
+   "b": "ENDOFJOB",
+   "tier": 0,
+   "fa": "Luminary099/EXECUTIVE.agc",
+   "fb": "Luminary116/EXECUTIVE.agc"
+  },
+  {
+   "a": "SETPOS",
+   "b": "SETPOS",
+   "tier": 0,
+   "fa": "Luminary099/SERVICER.agc",
+   "fb": "Luminary116/SERVICER.agc"
+  },
+  {
+   "a": "GOPOOFIX",
+   "b": "GOPOOFIX",
+   "tier": 0,
+   "fa": "Luminary099/FRESH_START_AND_RESTART.agc",
+   "fb": "Luminary116/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "BOTHSGN",
+   "b": "BOTHSGN",
+   "tier": 0,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
    "a": "FINALDV",
    "b": "FINALDV",
    "tier": 0,
    "fa": "Luminary099/INTERPRETER.agc",
    "fb": "Luminary116/INTERPRETER.agc"
-  },
-  {
-   "a": "XCHNYLOC",
-   "b": "XCHNYLOC",
-   "tier": 0,
-   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
-   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
-  },
-  {
-   "a": "SGNTST1",
-   "b": "SGNTST1",
-   "tier": 0,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "TAD",
-   "b": "TAD",
-   "tier": 0,
-   "fa": "Luminary099/INTERPRETER.agc",
-   "fb": "Luminary116/INTERPRETER.agc"
-  },
-  {
-   "a": "INTPRET",
-   "b": "INTPRET",
-   "tier": 1,
-   "fa": "Luminary099/INTERPRETER.agc",
-   "fb": "Luminary116/INTERPRETER.agc"
-  },
-  {
-   "a": "BANKCALL",
-   "b": "BANKCALL",
-   "tier": 1,
-   "fa": "Luminary099/INTER-BANK_COMMUNICATION.agc",
-   "fb": "Luminary116/INTER-BANK_COMMUNICATION.agc"
   },
   {
    "a": "WAITLIST",
@@ -1372,11 +1358,25 @@
    "fb": "Luminary116/WAITLIST.agc"
   },
   {
+   "a": "INTPRET",
+   "b": "INTPRET",
+   "tier": 1,
+   "fa": "Luminary099/INTERPRETER.agc",
+   "fb": "Luminary116/INTERPRETER.agc"
+  },
+  {
    "a": "ALARM",
    "b": "ALARM",
    "tier": 1,
    "fa": "Luminary099/ALARM_AND_ABORT.agc",
    "fb": "Luminary116/ALARM_AND_ABORT.agc"
+  },
+  {
+   "a": "BANKCALL",
+   "b": "BANKCALL",
+   "tier": 1,
+   "fa": "Luminary099/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Luminary116/INTER-BANK_COMMUNICATION.agc"
   },
   {
    "a": "UPFLAG",
@@ -1386,29 +1386,8 @@
    "fb": "Luminary116/SERVICE_ROUTINES.agc"
   },
   {
-   "a": "R21LEM4",
-   "b": "R21LEM4",
-   "tier": 1,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
-   "a": "TRMTRAK1",
-   "b": "TRMTRAK1",
-   "tier": 1,
-   "fa": "Luminary099/EXTENDED_VERBS.agc",
-   "fb": "Luminary116/EXTENDED_VERBS.agc"
-  },
-  {
    "a": "IBNKCALL",
    "b": "IBNKCALL",
-   "tier": 1,
-   "fa": "Luminary099/INTER-BANK_COMMUNICATION.agc",
-   "fb": "Luminary116/INTER-BANK_COMMUNICATION.agc"
-  },
-  {
-   "a": "BANKJUMP",
-   "b": "BANKJUMP",
    "tier": 1,
    "fa": "Luminary099/INTER-BANK_COMMUNICATION.agc",
    "fb": "Luminary116/INTER-BANK_COMMUNICATION.agc"
@@ -1419,6 +1398,27 @@
    "tier": 1,
    "fa": "Luminary099/EXECUTIVE.agc",
    "fb": "Luminary116/EXECUTIVE.agc"
+  },
+  {
+   "a": "R21LEM4",
+   "b": "R21LEM4",
+   "tier": 1,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
+   "a": "JOBWAKE",
+   "b": "JOBWAKE",
+   "tier": 1,
+   "fa": "Luminary099/EXECUTIVE.agc",
+   "fb": "Luminary116/EXECUTIVE.agc"
+  },
+  {
+   "a": "TRMTRAK1",
+   "b": "TRMTRAK1",
+   "tier": 1,
+   "fa": "Luminary099/EXTENDED_VERBS.agc",
+   "fb": "Luminary116/EXTENDED_VERBS.agc"
   },
   {
    "a": "DDV/BDDV",
@@ -1435,11 +1435,11 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
-   "a": "JOBWAKE",
-   "b": "JOBWAKE",
+   "a": "BANKJUMP",
+   "b": "BANKJUMP",
    "tier": 1,
-   "fa": "Luminary099/EXECUTIVE.agc",
-   "fb": "Luminary116/EXECUTIVE.agc"
+   "fa": "Luminary099/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Luminary116/INTER-BANK_COMMUNICATION.agc"
   },
   {
    "a": "STEERING",
@@ -1470,6 +1470,13 @@
    "fb": "Luminary116/ALARM_AND_ABORT.agc"
   },
   {
+   "a": "XCHNYLOC",
+   "b": "XCHNYLOC",
+   "tier": 1,
+   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
    "a": "JOBSLEEP",
    "b": "JOBSLEEP",
    "tier": 1,
@@ -1491,18 +1498,18 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
+   "a": "VARDELAY",
+   "b": "VARDELAY",
+   "tier": 1,
+   "fa": "Luminary099/WAITLIST.agc",
+   "fb": "Luminary116/WAITLIST.agc"
+  },
+  {
    "a": "COMFAIL",
    "b": "COMFAIL",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
-  },
-  {
-   "a": "R22LEM2",
-   "b": "R22LEM2",
-   "tier": 1,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
   },
   {
    "a": "IMPLBURN",
@@ -1554,10 +1561,17 @@
    "fb": "Luminary116/P51-P53.agc"
   },
   {
+   "a": "R22LEM",
+   "b": "R22LEM",
+   "tier": 1,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
    "a": "TIG-5",
    "b": "TIG-5",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
@@ -1571,7 +1585,7 @@
    "a": "R60LEM",
    "b": "R60LEM",
    "tier": 1,
-   "fa": "Luminary099/R60_62.agc",
+   "fa": "Luminary099/R60,R62.agc",
    "fb": "Luminary116/R60,R62.agc"
   },
   {
@@ -1592,22 +1606,15 @@
    "a": "IGNITION",
    "b": "IGNITION",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
    "a": "B*RNB*B*",
    "b": "B*RNB*B*",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
-  },
-  {
-   "a": "UPDTCALL",
-   "b": "UPDTCALL",
-   "tier": 1,
-   "fa": "Luminary099/KALCMANU_STEERING.agc",
-   "fb": "Luminary116/KALCMANU_STEERING.agc"
   },
   {
    "a": "P20LEM1",
@@ -1617,24 +1624,10 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
-   "a": "R22LEM1",
-   "b": "R22LEM1",
-   "tier": 1,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
-   "a": "GOTOV56",
-   "b": "GOTOV56",
-   "tier": 1,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
    "a": "DISPLAYE",
    "b": "DISPLAYE",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
@@ -1664,13 +1657,6 @@
    "tier": 1,
    "fa": "Luminary099/ATTITUDE_MANEUVER_ROUTINE.agc",
    "fb": "Luminary116/ATTITUDE_MANEUVER_ROUTINE.agc"
-  },
-  {
-   "a": "PRIOCHNG",
-   "b": "PRIOCHNG",
-   "tier": 1,
-   "fa": "Luminary099/EXECUTIVE.agc",
-   "fb": "Luminary116/EXECUTIVE.agc"
   },
   {
    "a": "STATEINT",
@@ -1704,14 +1690,14 @@
    "a": "P32STRT",
    "b": "P32STRT",
    "tier": 1,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "VNPOOH",
    "b": "VNPOOH",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
@@ -1736,17 +1722,10 @@
    "fb": "Luminary116/UPDATE_PROGRAM.agc"
   },
   {
-   "a": "VARDELAY",
-   "b": "VARDELAY",
-   "tier": 1,
-   "fa": "Luminary099/WAITLIST.agc",
-   "fb": "Luminary116/WAITLIST.agc"
-  },
-  {
    "a": "ULLGTASK",
    "b": "ULLGTASK",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
@@ -1799,20 +1778,6 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
-   "a": "R22RSTRT",
-   "b": "R22RSTRT",
-   "tier": 1,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
-   "a": "P20LEMA",
-   "b": "P20LEMA",
-   "tier": 1,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
    "a": "P41IN",
    "b": "P41IN",
    "tier": 1,
@@ -1825,6 +1790,13 @@
    "tier": 1,
    "fa": "Luminary099/P40-P47.agc",
    "fb": "Luminary116/P40-P47.agc"
+  },
+  {
+   "a": "R22LEM2",
+   "b": "R22LEM2",
+   "tier": 1,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
   },
   {
    "a": "SURFLINE",
@@ -1862,8 +1834,15 @@
    "fb": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc"
   },
   {
-   "a": "P20LEMB5",
-   "b": "P20LEMB5",
+   "a": "RRLIMCHK",
+   "b": "RRLIMCHK",
+   "tier": 1,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
+   "a": "DORREPOS",
+   "b": "DORREPOS",
    "tier": 1,
    "fa": "Luminary099/P20-P25.agc",
    "fb": "Luminary116/P20-P25.agc"
@@ -1879,7 +1858,7 @@
    "a": "CLOKTASK",
    "b": "CLOKTASK",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
@@ -1890,7 +1869,7 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
-   "a": "POOHCHK",
+   "a": "P00HCHK",
    "b": "P00HCHK",
    "tier": 1,
    "fa": "Luminary099/INTEGRATION_INITIALIZATION.agc",
@@ -1914,7 +1893,7 @@
    "a": "P21PROG1",
    "b": "P21PROG1",
    "tier": 1,
-   "fa": "Luminary099/GROUND_TRACKING_DETERMINATION_PROGRAM.agc",
+   "fa": "Luminary099/GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21.agc",
    "fb": "Luminary116/GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21.agc"
   },
   {
@@ -1946,13 +1925,6 @@
    "fb": "Luminary116/P40-P47.agc"
   },
   {
-   "a": "UPENT2",
-   "b": "UPENT2",
-   "tier": 1,
-   "fa": "Luminary099/SERVICE_ROUTINES.agc",
-   "fb": "Luminary116/SERVICE_ROUTINES.agc"
-  },
-  {
    "a": "BAILOUT1",
    "b": "BAILOUT1",
    "tier": 1,
@@ -1963,8 +1935,15 @@
    "a": "TIG-35",
    "b": "TIG-35",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
+  },
+  {
+   "a": "WITCHONE",
+   "b": "WITCHONE",
+   "tier": 1,
+   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
   },
   {
    "a": "MARKPLAY",
@@ -1972,6 +1951,13 @@
    "tier": 1,
    "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
    "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "V47TXACT",
+   "b": "V47TXACT",
+   "tier": 1,
+   "fa": "Luminary099/EXTENDED_VERBS.agc",
+   "fb": "Luminary116/EXTENDED_VERBS.agc"
   },
   {
    "a": "V89PERF",
@@ -1982,14 +1968,14 @@
   },
   {
    "a": "V90PERF",
-   "b": "V47TXACT",
+   "b": "VB64",
    "tier": 1,
    "fa": "Luminary099/EXTENDED_VERBS.agc",
    "fb": "Luminary116/EXTENDED_VERBS.agc"
   },
   {
    "a": "V67",
-   "b": "VB64",
+   "b": "V90PERF",
    "tier": 1,
    "fa": "Luminary099/EXTENDED_VERBS.agc",
    "fb": "Luminary116/EXTENDED_VERBS.agc"
@@ -2079,6 +2065,13 @@
    "fb": "Luminary116/INTERPRETER.agc"
   },
   {
+   "a": "UPDTCALL",
+   "b": "UPDTCALL",
+   "tier": 1,
+   "fa": "Luminary099/KALCMANU_STEERING.agc",
+   "fb": "Luminary116/KALCMANU_STEERING.agc"
+  },
+  {
    "a": "LPS20.1",
    "b": "LPS20.1",
    "tier": 1,
@@ -2093,8 +2086,22 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
+   "a": "R22LEM1",
+   "b": "R22LEM1",
+   "tier": 1,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
    "a": "R21LEM11",
    "b": "R21LEM11",
+   "tier": 1,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
+   "a": "GOTOV56",
+   "b": "GOTOV56",
    "tier": 1,
    "fa": "Luminary099/P20-P25.agc",
    "fb": "Luminary116/P20-P25.agc"
@@ -2103,14 +2110,14 @@
    "a": "VN0611",
    "b": "VN0611",
    "tier": 1,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "INTINT",
    "b": "INTINT",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
@@ -2138,14 +2145,14 @@
    "a": "RELDSP",
    "b": "RELDSP",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "TSTLTS2",
    "b": "TSTLTS2",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -2159,7 +2166,7 @@
    "a": "ROT-TOUV",
    "b": "ROT-TOUV",
    "tier": 1,
-   "fa": "Luminary099/Q_R-AXIS_RCS_AUTOPILOT.agc",
+   "fa": "Luminary099/Q,R-AXES_RCS_AUTOPILOT.agc",
    "fb": "Luminary116/Q,R-AXES_RCS_AUTOPILOT.agc"
   },
   {
@@ -2177,13 +2184,6 @@
    "fb": "Luminary116/RADAR_LEADIN_ROUTINES.agc"
   },
   {
-   "a": "DOWNENT2",
-   "b": "DOWNENT2",
-   "tier": 1,
-   "fa": "Luminary099/SERVICE_ROUTINES.agc",
-   "fb": "Luminary116/SERVICE_ROUTINES.agc"
-  },
-  {
    "a": "SPSIN",
    "b": "SPSIN",
    "tier": 1,
@@ -2194,7 +2194,7 @@
    "a": "SOPTION",
    "b": "SOPTION",
    "tier": 1,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
@@ -2208,7 +2208,7 @@
    "a": "P40ALM",
    "b": "P40ALM",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
@@ -2217,6 +2217,13 @@
    "tier": 1,
    "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
    "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "PRIOCHNG",
+   "b": "PRIOCHNG",
+   "tier": 1,
+   "fa": "Luminary099/EXECUTIVE.agc",
+   "fb": "Luminary116/EXECUTIVE.agc"
   },
   {
    "a": "DUMMYJOB",
@@ -2296,17 +2303,24 @@
    "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
+   "a": "ZEROICDU",
+   "b": "ZEROICDU",
+   "tier": 1,
+   "fa": "Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
    "a": "REDO",
    "b": "REDO",
    "tier": 1,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
    "a": "PIPATASK",
    "b": "PIPATASK",
    "tier": 1,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
@@ -2368,6 +2382,13 @@
   {
    "a": "VXM",
    "b": "VXM",
+   "tier": 1,
+   "fa": "Luminary099/INTERPRETER.agc",
+   "fb": "Luminary116/INTERPRETER.agc"
+  },
+  {
+   "a": "TAD",
+   "b": "TAD",
    "tier": 1,
    "fa": "Luminary099/INTERPRETER.agc",
    "fb": "Luminary116/INTERPRETER.agc"
@@ -2443,8 +2464,29 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
+   "a": "R22RSTRT",
+   "b": "R22RSTRT",
+   "tier": 1,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
    "a": "R21LEM",
    "b": "R21LEM",
+   "tier": 1,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
+   "a": "RRTURNON",
+   "b": "RRTURNON",
+   "tier": 1,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
+   "a": "P20LEMA",
+   "b": "P20LEMA",
    "tier": 1,
    "fa": "Luminary099/P20-P25.agc",
    "fb": "Luminary116/P20-P25.agc"
@@ -2457,17 +2499,10 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
-   "a": "R22LEM42",
-   "b": "R22LEM42",
-   "tier": 1,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
    "a": "GET45",
    "b": "GET45",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
@@ -2530,63 +2565,49 @@
    "a": "DSPIN",
    "b": "DSPIN",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "SIGNTEST",
    "b": "SIGNTEST",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "DSPMMJB",
-   "b": "DSPMMJB",
-   "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ISCADR+0",
    "b": "ISCADR+0",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ISLIST+0",
    "b": "ISLIST+0",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "BLNKSUB1",
    "b": "BLNKSUB1",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "NVCOM",
-   "b": "NVCOM",
-   "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "CHARALRM",
    "b": "CHARALRM",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "POSGN",
    "b": "POSGN",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -2607,7 +2628,7 @@
    "a": "ENDMANU1",
    "b": "ENDMANU1",
    "tier": 1,
-   "fa": "Luminary099/R60_62.agc",
+   "fa": "Luminary099/R60,R62.agc",
    "fb": "Luminary116/R60,R62.agc"
   },
   {
@@ -2639,11 +2660,32 @@
    "fb": "Luminary116/RTB_OP_CODES.agc"
   },
   {
+   "a": "SERVICER",
+   "b": "SERVICER",
+   "tier": 1,
+   "fa": "Luminary099/SERVICER.agc",
+   "fb": "Luminary116/SERVICER.agc"
+  },
+  {
    "a": "SERVEXIT",
    "b": "SERVEXIT",
    "tier": 1,
    "fa": "Luminary099/SERVICER.agc",
    "fb": "Luminary116/SERVICER.agc"
+  },
+  {
+   "a": "GLOCKMON",
+   "b": "GLOCKMON",
+   "tier": 1,
+   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
+   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "SETISSW",
+   "b": "SETISSW",
+   "tier": 1,
+   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
+   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
   },
   {
    "a": "UPPART2",
@@ -2684,15 +2726,8 @@
    "a": "INVFLAG",
    "b": "INVFLAG",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
-  },
-  {
-   "a": "MAKEPLAY",
-   "b": "MAKEPLAY",
-   "tier": 1,
-   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
-   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
   },
   {
    "a": "LST2FAN",
@@ -2702,11 +2737,18 @@
    "fb": "Luminary116/EXTENDED_VERBS.agc"
   },
   {
-   "a": "SUPERSW",
-   "b": "SUPERSW",
+   "a": "PFAILOK",
+   "b": "PFAILOK",
    "tier": 1,
-   "fa": "Luminary099/INTER-BANK_COMMUNICATION.agc",
-   "fb": "Luminary116/INTER-BANK_COMMUNICATION.agc"
+   "fa": "Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
+   "a": "NOATTOFF",
+   "b": "NOATTOFF",
+   "tier": 1,
+   "fa": "Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
    "a": "SQRT",
@@ -2768,49 +2810,49 @@
    "a": "P33/P73A",
    "b": "P33/P73A",
    "tier": 1,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "NUM",
    "b": "NUM",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "89TEST",
    "b": "89TEST",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "TSTLTS4",
    "b": "TSTLTS4",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "UNSUSPEN",
    "b": "UNSUSPEN",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "PASTEOPT",
    "b": "PASTEOPT",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "REDOMANC",
    "b": "REDOMANC",
    "tier": 1,
-   "fa": "Luminary099/R60_62.agc",
+   "fa": "Luminary099/R60,R62.agc",
    "fb": "Luminary116/R60,R62.agc"
   },
   {
@@ -2877,13 +2919,6 @@
    "fb": "Luminary116/THE_LUNAR_LANDING.agc"
   },
   {
-   "a": "HANG20",
-   "b": "HANG20",
-   "tier": 1,
-   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
-   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
-  },
-  {
    "a": "R29RDJOB",
    "b": "R29RDJOB",
    "tier": 1,
@@ -2894,7 +2929,7 @@
    "a": "FLAGON",
    "b": "FLAGON",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
@@ -2921,27 +2956,6 @@
   {
    "a": "RROUT",
    "b": "RROUT",
-   "tier": 1,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
-   "a": "RRLIMCHK",
-   "b": "RRLIMCHK",
-   "tier": 1,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
-   "a": "REDO5.5",
-   "b": "REDO5.5",
-   "tier": 1,
-   "fa": "Luminary099/SERVICER.agc",
-   "fb": "Luminary116/SERVICER.agc"
-  },
-  {
-   "a": "DORREPOS",
-   "b": "DORREPOS",
    "tier": 1,
    "fa": "Luminary099/P20-P25.agc",
    "fb": "Luminary116/P20-P25.agc"
@@ -2978,7 +2992,7 @@
    "a": "SELCTSUB",
    "b": "SELCTSUB",
    "tier": 1,
-   "fa": "Luminary099/Q_R-AXIS_RCS_AUTOPILOT.agc",
+   "fa": "Luminary099/Q,R-AXES_RCS_AUTOPILOT.agc",
    "fb": "Luminary116/Q,R-AXES_RCS_AUTOPILOT.agc"
   },
   {
@@ -2989,10 +3003,17 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
+   "a": "P20LEMB5",
+   "b": "P20LEMB5",
+   "tier": 1,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
    "a": "P40AUTO",
    "b": "P40AUTO",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
@@ -3031,6 +3052,13 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
+   "a": "R10,R11",
+   "b": "R10,R11",
+   "tier": 1,
+   "fa": "Luminary099/P70-P71.agc",
+   "fb": "Luminary116/P70-P71.agc"
+  },
+  {
    "a": "LRHJOB",
    "b": "LRHJOB",
    "tier": 1,
@@ -3067,7 +3095,7 @@
   },
   {
    "a": "VB64",
-   "b": "V90PERF",
+   "b": "V67",
    "tier": 1,
    "fa": "Luminary099/EXTENDED_VERBS.agc",
    "fb": "Luminary116/EXTENDED_VERBS.agc"
@@ -3090,7 +3118,7 @@
    "a": "TIGTASK1",
    "b": "TIGTASK1",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
@@ -3106,13 +3134,6 @@
    "tier": 1,
    "fa": "Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
    "fb": "Luminary116/P20-P25.agc"
-  },
-  {
-   "a": "ATTACHED",
-   "b": "V67",
-   "tier": 1,
-   "fa": "Luminary099/EXTENDED_VERBS.agc",
-   "fb": "Luminary116/EXTENDED_VERBS.agc"
   },
   {
    "a": "P25LEM2",
@@ -3143,7 +3164,7 @@
    "fb": "Luminary116/SERVICER.agc"
   },
   {
-   "a": "V47TXACT",
+   "a": "ATTACHED",
    "b": "ATTACHED",
    "tier": 1,
    "fa": "Luminary099/EXTENDED_VERBS.agc",
@@ -3160,21 +3181,21 @@
    "a": "P78",
    "b": "VERTDISP",
    "tier": 1,
-   "fa": "Luminary099/STABLE_ORBIT.agc",
+   "fa": "Luminary099/STABLE_ORBIT_-_P38-P39.agc",
    "fb": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc"
   },
   {
    "a": "UPTEST",
    "b": "UPTEST",
    "tier": 1,
-   "fa": "Luminary099/KEYRUPT_UPRUPT.agc",
+   "fa": "Luminary099/KEYRUPT,_UPRUPT.agc",
    "fb": "Luminary116/KEYRUPT,_UPRUPT.agc"
   },
   {
    "a": "P41BLANK",
    "b": "P41BLANK",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
@@ -3195,7 +3216,7 @@
    "a": "GOESTIMS",
    "b": "GOESTIMS",
    "tier": 1,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
@@ -3223,28 +3244,28 @@
    "a": "PERIAPO1",
    "b": "PERIAPO1",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "VECSHIFT",
    "b": "VECSHIFT",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "MONREQ",
    "b": "MONREQ",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ARTOUTSF",
    "b": "ARTOUTSF",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -3255,18 +3276,18 @@
    "fb": "Luminary116/R31.agc"
   },
   {
+   "a": "UPENT2",
+   "b": "UPENT2",
+   "tier": 1,
+   "fa": "Luminary099/SERVICE_ROUTINES.agc",
+   "fb": "Luminary116/SERVICE_ROUTINES.agc"
+  },
+  {
    "a": "CONTINU",
    "b": "CONTINU",
    "tier": 1,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
-  },
-  {
-   "a": "PRIOLARM",
-   "b": "PRIOLARM",
-   "tier": 1,
-   "fa": "Luminary099/ALARM_AND_ABORT.agc",
-   "fb": "Luminary116/ALARM_AND_ABORT.agc"
   },
   {
    "a": "1/ACCJOB",
@@ -3279,15 +3300,8 @@
    "a": "TIG-30.1",
    "b": "TIG-30.1",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
-  },
-  {
-   "a": "WITCHONE",
-   "b": "WITCHONE",
-   "tier": 1,
-   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
-   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
   },
   {
    "a": "INITDSP",
@@ -3461,7 +3475,7 @@
    "a": "SELECTMU",
    "b": "SELECTMU",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
@@ -3503,70 +3517,63 @@
    "a": "HMSIN",
    "b": "HMSIN",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ENDNMTST",
    "b": "ENDNMTST",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "NVMONOPT",
    "b": "NVMONOPT",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "FLASHOFF",
    "b": "FLASHOFF",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DEGINSF",
    "b": "DEGINSF",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "LEGALTST",
    "b": "LEGALTST",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "VERBFAN",
    "b": "VERBFAN",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "REQMM",
-   "b": "REQMM",
-   "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ALMCYCLE",
    "b": "ALMCYCLE",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "LODSAMPT",
    "b": "LODSAMPT",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -3591,6 +3598,13 @@
    "fb": "Luminary116/SERVICE_ROUTINES.agc"
   },
   {
+   "a": "DOWNENT2",
+   "b": "DOWNENT2",
+   "tier": 1,
+   "fa": "Luminary099/SERVICE_ROUTINES.agc",
+   "fb": "Luminary116/SERVICE_ROUTINES.agc"
+  },
+  {
    "a": "ACDT+C12",
    "b": "ACDT+C12",
    "tier": 1,
@@ -3601,21 +3615,21 @@
    "a": "SMODECHK",
    "b": "SMODECHK",
    "tier": 1,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
    "a": "ERASCHK",
    "b": "ERASCHK",
    "tier": 1,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
    "a": "CHECKNJ",
    "b": "CHECKNJ",
    "tier": 1,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
@@ -3650,7 +3664,7 @@
    "a": "BURNBABY",
    "b": "BURNBABY",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
@@ -3668,8 +3682,15 @@
    "fb": "Luminary116/DAP_INTERFACE_SUBROUTINES.agc"
   },
   {
-   "a": "GODSPRET",
-   "b": "GODSPRET",
+   "a": "GOFLASHR",
+   "b": "GOFLASHR",
+   "tier": 1,
+   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
+  },
+  {
+   "a": "COPIES2",
+   "b": "COPIES2",
    "tier": 1,
    "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
    "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
@@ -3822,39 +3843,39 @@
    "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
-   "a": "SLEEPIE",
-   "b": "SLEEPIE",
-   "tier": 1,
-   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_4.agc",
-   "fb": "Luminary116/IMU_PERFORMANCE_TESTS_4.agc"
-  },
-  {
    "a": "PIPACHK",
    "b": "PIPACHK",
    "tier": 1,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
    "a": "SHOW",
    "b": "SHOW",
    "tier": 1,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
    "a": "ENDTEST1",
    "b": "R21END",
    "tier": 1,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/P20-P25.agc"
   },
   {
    "a": "IMUZERR",
    "b": "IMUZERR",
    "tier": 1,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
+  },
+  {
+   "a": "SLEEPIE",
+   "b": "SLEEPIE",
+   "tier": 1,
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_4.agc",
+   "fb": "Luminary116/IMU_PERFORMANCE_TESTS_4.agc"
   },
   {
    "a": "CALCGA",
@@ -4095,6 +4116,13 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
+   "a": "R22LEM42",
+   "b": "R22LEM42",
+   "tier": 1,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
    "a": "R21END",
    "b": "R23LEM2",
    "tier": 1,
@@ -4112,28 +4140,28 @@
    "a": "P20FLGON",
    "b": "P20FLGON",
    "tier": 1,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "AVFLAGP",
    "b": "AVFLAGP",
    "tier": 1,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "CLUPDATE",
    "b": "CLUPDATE",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "PRECSET",
    "b": "PRECSET",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
@@ -4203,126 +4231,112 @@
    "a": "ABCLOAD",
    "b": "ABCLOAD",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "MONIT2",
    "b": "MONIT2",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "PUTCOM",
    "b": "PUTCOM",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "MMCHANG",
-   "b": "MMCHANG",
-   "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "5BLANK",
-   "b": "5BLANK",
-   "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ABLOAD",
    "b": "ABLOAD",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "DSPMMJB",
+   "b": "DSPMMJB",
+   "tier": 1,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPDCPUT",
    "b": "DSPDCPUT",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "JAMTERM",
-   "b": "JAMTERM",
-   "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "11DSPIN",
    "b": "11DSPIN",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "MIXNN1",
    "b": "MIXNN1",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DPINSF",
    "b": "DPINSF",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "NVCOM",
+   "b": "NVCOM",
+   "tier": 1,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "LOADLV",
    "b": "LOADLV",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "FALTON",
    "b": "FALTON",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "VBPROC",
    "b": "VBPROC",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "KILLMON",
    "b": "KILLMON",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "RELDSPON",
    "b": "RELDSPON",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "FLASHON",
-   "b": "FLASHON",
-   "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "NEGSGN",
    "b": "NEGSGN",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -4364,14 +4378,7 @@
    "a": "R62FLASH",
    "b": "R62FLASH",
    "tier": 1,
-   "fa": "Luminary099/R60_62.agc",
-   "fb": "Luminary116/R60,R62.agc"
-  },
-  {
-   "a": "ISITAUTO",
-   "b": "ISITAUTO",
-   "tier": 1,
-   "fa": "Luminary099/R60_62.agc",
+   "fa": "Luminary099/R60,R62.agc",
    "fb": "Luminary116/R60,R62.agc"
   },
   {
@@ -4380,13 +4387,6 @@
    "tier": 1,
    "fa": "Luminary099/RTB_OP_CODES.agc",
    "fb": "Luminary116/RTB_OP_CODES.agc"
-  },
-  {
-   "a": "SERVICER",
-   "b": "SERVICER",
-   "tier": 1,
-   "fa": "Luminary099/SERVICER.agc",
-   "fb": "Luminary116/SERVICER.agc"
   },
   {
    "a": "RDGIMS",
@@ -4403,8 +4403,8 @@
    "fb": "Luminary116/SERVICE_ROUTINES.agc"
   },
   {
-   "a": "UNZ2",
-   "b": "UNZ2",
+   "a": "IMUMON",
+   "b": "IMUMON",
    "tier": 1,
    "fa": "Luminary099/T4RUPT_PROGRAM.agc",
    "fb": "Luminary116/T4RUPT_PROGRAM.agc"
@@ -4412,6 +4412,27 @@
   {
    "a": "ENDTNON",
    "b": "ENDTNON",
+   "tier": 1,
+   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
+   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "TLIM",
+   "b": "TLIM",
+   "tier": 1,
+   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
+   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "CAGESUB2",
+   "b": "CAGESUB2",
+   "tier": 1,
+   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
+   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "C33JMP",
+   "b": "C33JMP",
    "tier": 1,
    "fa": "Luminary099/T4RUPT_PROGRAM.agc",
    "fb": "Luminary116/T4RUPT_PROGRAM.agc"
@@ -4476,28 +4497,28 @@
    "a": "COMADRS",
    "b": "COMADRS",
    "tier": 1,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
    "a": "E134567B",
    "b": "E134567B",
    "tier": 1,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
    "a": "NOEBANK",
    "b": "NOEBANK",
    "tier": 1,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
    "a": "FXADRS",
    "b": "FXADRS",
    "tier": 1,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
@@ -4511,21 +4532,21 @@
    "a": "REDO4.2",
    "b": "REDO4.2",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
-   "a": "<BURN_BABY_BURN--MASTER_IGNITION_ROUTINE>:89",
+   "a": "<BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE>:98",
    "b": "<BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE>:69",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
    "a": "NOULLAGE",
    "b": "NOULLAGE",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
@@ -4571,39 +4592,25 @@
    "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
-   "a": "PFAILOK",
-   "b": "PFAILOK",
-   "tier": 1,
-   "fa": "Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc",
-   "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
-  },
-  {
-   "a": "NOATTOFF",
-   "b": "NOATTOFF",
-   "tier": 1,
-   "fa": "Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc",
-   "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
-  },
-  {
-   "a": "ZEROICDU",
-   "b": "ZEROICDU",
-   "tier": 1,
-   "fa": "Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc",
-   "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
-  },
-  {
    "a": "PIPJOBB",
    "b": "PIPJOBB",
    "tier": 1,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
    "a": "CHECKG",
    "b": "CHECKG",
    "tier": 1,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
+  },
+  {
+   "a": "SUPERSW",
+   "b": "SUPERSW",
+   "tier": 1,
+   "fa": "Luminary099/INTER-BANK_COMMUNICATION.agc",
+   "fb": "Luminary116/INTER-BANK_COMMUNICATION.agc"
   },
   {
    "a": "BRANCH",
@@ -4686,7 +4693,7 @@
    "a": "KEYRUPT1",
    "b": "KEYRUPT1",
    "tier": 1,
-   "fa": "Luminary099/KEYRUPT_UPRUPT.agc",
+   "fa": "Luminary099/KEYRUPT,_UPRUPT.agc",
    "fb": "Luminary116/KEYRUPT,_UPRUPT.agc"
   },
   {
@@ -4760,13 +4767,6 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
-   "a": "RRTURNON",
-   "b": "RRTURNON",
-   "tier": 1,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
    "a": "RGOODEND",
    "b": "RGOODEND",
    "tier": 1,
@@ -4777,70 +4777,70 @@
    "a": "CDHMVR",
    "b": "CDHMVR",
    "tier": 1,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "CSI/B",
    "b": "CSI/B",
    "tier": 1,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "INTINT2C",
    "b": "INTINT2C",
    "tier": 1,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "S33/34.1",
    "b": "S33/34.1",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "P34/P74E",
    "b": "P34/P74E",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "N45PROC",
    "b": "N45PROC",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "PERIAPO",
    "b": "PERIAPO",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "KILCLOCK",
    "b": "KILCLOCK",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "ACTIVE",
    "b": "ACTIVE",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "SHIFTR1",
    "b": "SHIFTR1",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
@@ -4910,91 +4910,91 @@
    "a": "CLEAR",
    "b": "CLEAR",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "TSTFORDP",
    "b": "TSTFORDP",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "MONDO",
    "b": "MONDO",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "PUTNORM",
    "b": "PUTNORM",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "CHARIN",
    "b": "CHARIN",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPDPDEC",
    "b": "DSPDPDEC",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPFMEM",
    "b": "DSPFMEM",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "GETCOMP",
    "b": "GETCOMP",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
-   "a": "DSPOCTWO",
+   "a": "DSPOCTWD",
    "b": "DSPOCTWD",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "TPSL1",
    "b": "TPSL1",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "NOUN",
    "b": "NOUN",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "VERB",
    "b": "VERB",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "CLEAR1",
    "b": "CLEAR1",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5026,6 +5026,13 @@
    "fb": "Luminary116/RTB_OP_CODES.agc"
   },
   {
+   "a": "GNUTFAZ5",
+   "b": "GNUTFAZ5",
+   "tier": 1,
+   "fa": "Luminary099/SERVICER.agc",
+   "fb": "Luminary116/SERVICER.agc"
+  },
+  {
    "a": "NORMLIZ2",
    "b": "NORMLIZ2",
    "tier": 1,
@@ -5033,8 +5040,8 @@
    "fb": "Luminary116/SERVICER.agc"
   },
   {
-   "a": "SETISSW",
-   "b": "SETISSW",
+   "a": "TNONTEST",
+   "b": "TNONTEST",
    "tier": 1,
    "fa": "Luminary099/T4RUPT_PROGRAM.agc",
    "fb": "Luminary116/T4RUPT_PROGRAM.agc"
@@ -5047,10 +5054,10 @@
    "fb": "Luminary116/WAITLIST.agc"
   },
   {
-   "a": "<BURN_BABY_BURN--MASTER_IGNITION_ROUTINE>:75",
+   "a": "<BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE>:84",
    "b": "<BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE>:55",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
@@ -5089,10 +5096,17 @@
    "fb": "Luminary116/INTERPRETER.agc"
   },
   {
+   "a": "NEWDELHI",
+   "b": "NEWDELHI",
+   "tier": 1,
+   "fa": "Luminary099/KALCMANU_STEERING.agc",
+   "fb": "Luminary116/KALCMANU_STEERING.agc"
+  },
+  {
    "a": "ACCEPTUP",
    "b": "ACCEPTUP",
    "tier": 1,
-   "fa": "Luminary099/KEYRUPT_UPRUPT.agc",
+   "fa": "Luminary099/KEYRUPT,_UPRUPT.agc",
    "fb": "Luminary116/KEYRUPT,_UPRUPT.agc"
   },
   {
@@ -5113,7 +5127,7 @@
    "a": "DPOUT",
    "b": "DPOUT",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5136,13 +5150,6 @@
    "tier": 1,
    "fa": "Luminary099/TJET_LAW.agc",
    "fb": "Luminary116/TJET_LAW.agc"
-  },
-  {
-   "a": "LSPOS",
-   "b": "LSPOS",
-   "tier": 1,
-   "fa": "Luminary099/LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc",
-   "fb": "Luminary116/LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc"
   },
   {
    "a": "STIKLOAD",
@@ -5197,7 +5204,7 @@
    "a": "HAVEGUES",
    "b": "HAVEGUES",
    "tier": 1,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
@@ -5222,17 +5229,24 @@
    "fb": "Luminary116/INTERPRETER.agc"
   },
   {
+   "a": "LSPOS",
+   "b": "LSPOS",
+   "tier": 1,
+   "fa": "Luminary099/LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc",
+   "fb": "Luminary116/LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc"
+  },
+  {
    "a": "DNPHASE2",
    "b": "DNPHASE2",
    "tier": 1,
-   "fa": "Luminary099/DOWN_TELEMETRY_PROGRAM.agc",
+   "fa": "Luminary099/DOWN-TELEMETRY_PROGRAM.agc",
    "fb": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc"
   },
   {
    "a": "ERROR",
    "b": "ERROR",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5288,7 +5302,7 @@
    "a": "HMSOUT",
    "b": "HMSOUT",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5320,6 +5334,13 @@
    "fb": "Luminary116/P-AXIS_RCS_AUTOPILOT.agc"
   },
   {
+   "a": "ALTDSPLY",
+   "b": "ALTDSPLY",
+   "tier": 1,
+   "fa": "Luminary099/DAPIDLER_PROGRAM.agc",
+   "fb": "Luminary116/DAPIDLER_PROGRAM.agc"
+  },
+  {
    "a": "R51.4",
    "b": "R51.4",
    "tier": 1,
@@ -5341,13 +5362,6 @@
    "fb": "Luminary116/P-AXIS_RCS_AUTOPILOT.agc"
   },
   {
-   "a": "ALTDSPLY",
-   "b": "ALTDSPLY",
-   "tier": 1,
-   "fa": "Luminary099/DAPIDLER_PROGRAM.agc",
-   "fb": "Luminary116/DAPIDLER_PROGRAM.agc"
-  },
-  {
    "a": "GOMARK3R",
    "b": "GOMARK3R",
    "tier": 1,
@@ -5358,7 +5372,7 @@
    "a": "M/SOUT",
    "b": "M/SOUT",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5379,7 +5393,7 @@
    "a": "VNDSPLY",
    "b": "PROG21",
    "tier": 1,
-   "fa": "Luminary099/STABLE_ORBIT.agc",
+   "fa": "Luminary099/STABLE_ORBIT_-_P38-P39.agc",
    "fb": "Luminary116/GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21.agc"
   },
   {
@@ -5388,6 +5402,13 @@
    "tier": 1,
    "fa": "Luminary099/SERVICER.agc",
    "fb": "Luminary116/SERVICER.agc"
+  },
+  {
+   "a": "SETTRKF",
+   "b": "SETTRKF",
+   "tier": 1,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
   },
   {
    "a": "LEGAL?",
@@ -5421,7 +5442,7 @@
    "a": "JTLST",
    "b": "JTLST",
    "tier": 1,
-   "fa": "Luminary099/Q_R-AXIS_RCS_AUTOPILOT.agc",
+   "fa": "Luminary099/Q,R-AXES_RCS_AUTOPILOT.agc",
    "fb": "Luminary116/Q,R-AXES_RCS_AUTOPILOT.agc"
   },
   {
@@ -5432,24 +5453,17 @@
    "fb": "Luminary116/SERVICER.agc"
   },
   {
-   "a": "R10,R11",
-   "b": "R10,R11",
-   "tier": 1,
-   "fa": "Luminary099/P70-P71.agc",
-   "fb": "Luminary116/P70-P71.agc"
-  },
-  {
    "a": "ULLAGOFF",
    "b": "ULLAGOFF",
    "tier": 1,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
    "a": "P30",
    "b": "P30",
    "tier": 1,
-   "fa": "Luminary099/P30_P37.agc",
+   "fa": "Luminary099/P30,P37.agc",
    "fb": "Luminary116/P30,P37.agc"
   },
   {
@@ -5502,7 +5516,7 @@
    "fb": "Luminary116/ALARM_AND_ABORT.agc"
   },
   {
-   "a": "R29REM0J",
+   "a": "R29REMOJ",
    "b": "R29REMOJ",
    "tier": 1,
    "fa": "Luminary099/P20-P25.agc",
@@ -5537,25 +5551,11 @@
    "fb": "Luminary116/T6-RUPT_PROGRAMS.agc"
   },
   {
-   "a": "R22LEM46",
-   "b": "R22LEM46",
-   "tier": 1,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
    "a": "CURTAINS",
    "b": "CURTAINS",
    "tier": 1,
    "fa": "Luminary099/ALARM_AND_ABORT.agc",
    "fb": "Luminary116/ALARM_AND_ABORT.agc"
-  },
-  {
-   "a": "R22LEM45",
-   "b": "R22LEM45",
-   "tier": 1,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
   },
   {
    "a": "RADAREAD",
@@ -5575,7 +5575,7 @@
    "a": "BINROUND",
    "b": "BINROUND",
    "tier": 1,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5624,7 +5624,7 @@
    "a": "DODOWNTM",
    "b": "DODOWNTM",
    "tier": 1,
-   "fa": "Luminary099/DOWN_TELEMETRY_PROGRAM.agc",
+   "fa": "Luminary099/DOWN-TELEMETRY_PROGRAM.agc",
    "fb": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc"
   },
   {
@@ -5633,6 +5633,20 @@
    "tier": 1,
    "fa": "Luminary099/FRESH_START_AND_RESTART.agc",
    "fb": "Luminary116/FRESH_START_AND_RESTART.agc"
+  },
+  {
+   "a": "R22LEM46",
+   "b": "COARSE",
+   "tier": 1,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P51-P53.agc"
+  },
+  {
+   "a": "PROCKEY",
+   "b": "PROCKEY",
+   "tier": 1,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "P63DISPS",
@@ -5656,11 +5670,11 @@
    "fb": "Luminary116/INTERPRETER.agc"
   },
   {
-   "a": "GOFLASHR",
-   "b": "GOFLASHR",
+   "a": "PRIOLARM",
+   "b": "PRIOLARM",
    "tier": 2,
-   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
-   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
+   "fa": "Luminary099/ALARM_AND_ABORT.agc",
+   "fb": "Luminary116/ALARM_AND_ABORT.agc"
   },
   {
    "a": "INTEGRVS",
@@ -5680,7 +5694,7 @@
    "a": "BALLANGS",
    "b": "BALLANGS",
    "tier": 2,
-   "fa": "Luminary099/R60_62.agc",
+   "fa": "Luminary099/R60,R62.agc",
    "fb": "Luminary116/R60,R62.agc"
   },
   {
@@ -5729,7 +5743,7 @@
    "a": "VN1645",
    "b": "VN1645",
    "tier": 2,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
@@ -5759,13 +5773,6 @@
    "tier": 2,
    "fa": "Luminary099/INTEGRATION_INITIALIZATION.agc",
    "fb": "Luminary116/INTEGRATION_INITIALIZATION.agc"
-  },
-  {
-   "a": "COARSE",
-   "b": "COARSE",
-   "tier": 2,
-   "fa": "Luminary099/P51-P53.agc",
-   "fb": "Luminary116/P51-P53.agc"
   },
   {
    "a": "DAPDISP",
@@ -5799,14 +5806,14 @@
    "a": "P35/P75A",
    "b": "P35/P75A",
    "tier": 2,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "VECPOINT",
    "b": "VECPOINT",
    "tier": 2,
-   "fa": "Luminary099/R60_62.agc",
+   "fa": "Luminary099/R60,R62.agc",
    "fb": "Luminary116/R60,R62.agc"
   },
   {
@@ -5855,7 +5862,7 @@
    "a": "TSTLTS3",
    "b": "TSTLTS3",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -5869,7 +5876,7 @@
    "a": "TIG-30",
    "b": "TIG-30",
    "tier": 2,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
@@ -5960,7 +5967,7 @@
    "a": "EARTHR*",
    "b": "EARTHR*",
    "tier": 2,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
@@ -5995,8 +6002,15 @@
    "a": "COMPTGO",
    "b": "COMPTGO",
    "tier": 2,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
+  },
+  {
+   "a": "R36",
+   "b": "R36",
+   "tier": 2,
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
+   "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "S52.2",
@@ -6009,28 +6023,21 @@
    "a": "DCTSTCYC",
    "b": "DCTSTCYC",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "M/SNORM",
    "b": "M/SNORM",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "REQDATZ",
-   "b": "REQDATZ",
-   "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "UPDATVB",
    "b": "UPDATVB",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -6058,15 +6065,8 @@
    "a": "CHEKAXIS",
    "b": "CHEKAXIS",
    "tier": 2,
-   "fa": "Luminary099/R60_62.agc",
+   "fa": "Luminary099/R60,R62.agc",
    "fb": "Luminary116/R60,R62.agc"
-  },
-  {
-   "a": "TNONTEST",
-   "b": "TNONTEST",
-   "tier": 2,
-   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
-   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
   },
   {
    "a": "V73UPDAT",
@@ -6090,13 +6090,6 @@
    "fb": "Luminary116/PLANETARY_INERTIAL_ORIENTATION.agc"
   },
   {
-   "a": "R36",
-   "b": "R36",
-   "tier": 2,
-   "fa": "Luminary099/P34-35_P74-75.agc",
-   "fb": "Luminary116/P34-P35,_P74-P75.agc"
-  },
-  {
    "a": "V67CALL",
    "b": "V67CALL",
    "tier": 2,
@@ -6107,7 +6100,7 @@
    "a": "S30.1",
    "b": "S30.1",
    "tier": 2,
-   "fa": "Luminary099/P30_P37.agc",
+   "fa": "Luminary099/P30,P37.agc",
    "fb": "Luminary116/P30,P37.agc"
   },
   {
@@ -6163,7 +6156,7 @@
    "a": "ONESTO2S",
    "b": "ONESTO2S",
    "tier": 2,
-   "fa": "Luminary099/FINDCDUW--GUIDAP_INTERFACE.agc",
+   "fa": "Luminary099/FINDCDUW_-_GUIDAP_INTERFACE.agc",
    "fb": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc"
   },
   {
@@ -6184,7 +6177,7 @@
    "a": "DISDVLVC",
    "b": "DISDVLVC",
    "tier": 2,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
@@ -6226,14 +6219,14 @@
    "a": "TIG-0",
    "b": "TIG-0",
    "tier": 2,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
    "a": "TIG-30A",
    "b": "TIG-30A",
    "tier": 2,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
@@ -6254,7 +6247,7 @@
    "a": "ALIGNCOA",
    "b": "ALIGNCOA",
    "tier": 2,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
@@ -6303,54 +6296,61 @@
    "a": "ADVANCE",
    "b": "ADVANCE",
    "tier": 2,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "ALLDC/OC",
    "b": "ALLDC/OC",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPALARM",
    "b": "DSPALARM",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "MMCHANG",
+   "b": "MMCHANG",
+   "tier": 2,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "CLPASHI",
    "b": "CLPASHI",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
-   "a": "GETINREL",
-   "b": "GETINREL",
+   "a": "JAMTERM",
+   "b": "JAMTERM",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "READLO",
    "b": "READLO",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "2ROUND",
    "b": "2ROUND",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
-   "a": "GLOCKMON",
-   "b": "GLOCKMON",
+   "a": "PIPFAIL",
+   "b": "PIPFAIL",
    "tier": 2,
    "fa": "Luminary099/T4RUPT_PROGRAM.agc",
    "fb": "Luminary116/T4RUPT_PROGRAM.agc"
@@ -6422,7 +6422,7 @@
    "a": "PASSIVE",
    "b": "PASSIVE",
    "tier": 2,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
@@ -6450,7 +6450,7 @@
    "a": "PUTCOM2",
    "b": "PUTCOM2",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -6478,7 +6478,7 @@
    "a": "MINRTN",
    "b": "MINRTN",
    "tier": 2,
-   "fa": "Luminary099/Q_R-AXIS_RCS_AUTOPILOT.agc",
+   "fa": "Luminary099/Q,R-AXES_RCS_AUTOPILOT.agc",
    "fb": "Luminary116/Q,R-AXES_RCS_AUTOPILOT.agc"
   },
   {
@@ -6520,8 +6520,15 @@
    "a": "SFRUTMIX",
    "b": "SFRUTMIX",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "R22LEM45",
+   "b": "R22LEM45",
+   "tier": 2,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
   },
   {
    "a": "TTFINCR",
@@ -6529,13 +6536,6 @@
    "tier": 2,
    "fa": "Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
    "fb": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc"
-  },
-  {
-   "a": "RRGIMON",
-   "b": "LAMPTEST",
-   "tier": 2,
-   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
-   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
   },
   {
    "a": "VERB85",
@@ -6548,7 +6548,7 @@
    "a": "ADSUM",
    "b": "ADSUM",
    "tier": 2,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
@@ -6571,6 +6571,13 @@
    "tier": 2,
    "fa": "Luminary099/ASCENT_GUIDANCE.agc",
    "fb": "Luminary116/ASCENT_GUIDANCE.agc"
+  },
+  {
+   "a": "SAVELOCR",
+   "b": "SAVELOCR",
+   "tier": 2,
+   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
   },
   {
    "a": "V82PERF",
@@ -6608,6 +6615,13 @@
    "fb": "Luminary116/INTERPRETER.agc"
   },
   {
+   "a": "REDO6.7",
+   "b": "REDO6.7",
+   "tier": 2,
+   "fa": "Luminary099/P40-P47.agc",
+   "fb": "Luminary116/P40-P47.agc"
+  },
+  {
    "a": "MFREF",
    "b": "MFREF",
    "tier": 2,
@@ -6615,39 +6629,39 @@
    "fb": "Luminary116/P51-P53.agc"
   },
   {
-   "a": "REQADD",
-   "b": "REQADD",
-   "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
    "a": "DSPDCEND",
    "b": "DSPDCEND",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ARTHINSF",
    "b": "ARTHINSF",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSP2DEC",
    "b": "DSP2DEC",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "PUTDECSF",
    "b": "PUTDECSF",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "AGSINIT",
+   "b": "AGSINIT",
+   "tier": 2,
+   "fa": "Luminary099/AGS_INITIALIZATION.agc",
+   "fb": "Luminary116/AGS_INITIALIZATION.agc"
   },
   {
    "a": "CDUTODCM",
@@ -6671,13 +6685,6 @@
    "fb": "Luminary116/CONIC_SUBROUTINES.agc"
   },
   {
-   "a": "COPIES2",
-   "b": "COPIES2",
-   "tier": 2,
-   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
-   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
-  },
-  {
    "a": "GODSPR",
    "b": "GODSPR",
    "tier": 2,
@@ -6685,8 +6692,8 @@
    "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
   },
   {
-   "a": "PRIODSPR",
-   "b": "PRIODSPR",
+   "a": "GODSPRET",
+   "b": "GODSPRET",
    "tier": 2,
    "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
    "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
@@ -6765,21 +6772,21 @@
    "a": "EARTHR",
    "b": "EARTHR",
    "tier": 2,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
    "a": "COAALIGN",
    "b": "COAALIGN",
    "tier": 2,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
    "a": "FINIMUDD",
    "b": "FINIMUDD",
    "tier": 2,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
@@ -6856,42 +6863,42 @@
    "a": "S32/33.1",
    "b": "S32/33.1",
    "tier": 2,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "INTINT3P",
    "b": "INTINT3P",
    "tier": 2,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "P32/P72A",
    "b": "P32/P72A",
    "tier": 2,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "S34/35.3",
    "b": "S34/35.3",
    "tier": 2,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "S34/35.5",
    "b": "S34/35.5",
    "tier": 2,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "CSMSTORE",
    "b": "CSMSTORE",
    "tier": 2,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
@@ -6940,112 +6947,133 @@
    "a": "SIGNFIX",
    "b": "SIGNFIX",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "MIXNN2",
    "b": "MIXNN2",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "COMPTST1",
    "b": "COMPTST1",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "PRSHRTMP",
    "b": "PRSHRTMP",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "RELDSP1",
    "b": "RELDSP1",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "5BLANK",
+   "b": "5BLANK",
+   "tier": 2,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "INTMCTBS",
    "b": "INTMCTBS",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "2BLANK",
+   "b": "2BLANK",
+   "tier": 2,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "MPACTST",
    "b": "MPACTST",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPMM",
    "b": "DSPMM",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "BLOAD",
    "b": "BLOAD",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "CLOAD",
    "b": "CLOAD",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "GETINREL",
+   "b": "GETINREL",
+   "tier": 2,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "REQDATZ",
+   "b": "REQDATZ",
+   "tier": 2,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ALOAD",
    "b": "ALOAD",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "SFRUTNOR",
    "b": "SFRUTNOR",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DECTOBIN",
    "b": "DECTOBIN",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "2INTOUT",
-   "b": "2INTOUT",
-   "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "LEFT5",
    "b": "LEFT5",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "KILMONON",
    "b": "KILMONON",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -7084,13 +7112,6 @@
    "fb": "Luminary116/RTB_OP_CODES.agc"
   },
   {
-   "a": "GNUTFAZ5",
-   "b": "GNUTFAZ5",
-   "tier": 2,
-   "fa": "Luminary099/SERVICER.agc",
-   "fb": "Luminary116/SERVICER.agc"
-  },
-  {
    "a": "TCGETCAD",
    "b": "TCGETCAD",
    "tier": 2,
@@ -7105,8 +7126,15 @@
    "fb": "Luminary116/T4RUPT_PROGRAM.agc"
   },
   {
-   "a": "PIPFAIL",
-   "b": "PIPFAIL",
+   "a": "DNTMFAST",
+   "b": "UPTMFAST",
+   "tier": 2,
+   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
+   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
+  },
+  {
+   "a": "UPTMFAST",
+   "b": "DNTMFAST",
    "tier": 2,
    "fa": "Luminary099/T4RUPT_PROGRAM.agc",
    "fb": "Luminary116/T4RUPT_PROGRAM.agc"
@@ -7143,21 +7171,21 @@
    "a": "TESTNN",
    "b": "TESTNN",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "SETNCADR",
    "b": "SETNCADR",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPOCTIN",
    "b": "DSPOCTIN",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -7178,7 +7206,7 @@
    "a": "DECDSP3",
    "b": "DECDSP3",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -7192,7 +7220,7 @@
    "a": "FINDCDUW",
    "b": "FINDCDUW",
    "tier": 2,
-   "fa": "Luminary099/FINDCDUW--GUIDAP_INTERFACE.agc",
+   "fa": "Luminary099/FINDCDUW_-_GUIDAP_INTERFACE.agc",
    "fb": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc"
   },
   {
@@ -7248,7 +7276,7 @@
    "a": "SEPSECNR",
    "b": "SEPSECNR",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -7262,7 +7290,7 @@
    "a": "SIZETST",
    "b": "SIZETST",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -7297,21 +7325,14 @@
    "a": "S34/35.2",
    "b": "S34/35.2",
    "tier": 2,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
-  },
-  {
-   "a": "PROCKEY",
-   "b": "PROCKEY",
-   "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ZEROING",
    "b": "ZEROING",
    "tier": 2,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
@@ -7325,25 +7346,18 @@
    "a": "BLANKDSP",
    "b": "BLANKDSP",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "WDAGAIN",
    "b": "WDAGAIN",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
-   "a": "SAVELOCR",
-   "b": "SAVELOCR",
-   "tier": 2,
-   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
-   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
-  },
-  {
-   "a": "P00KLEAN",
+   "a": "POOKLEAN",
    "b": "POOKLEAN",
    "tier": 2,
    "fa": "Luminary099/FRESH_START_AND_RESTART.agc",
@@ -7357,10 +7371,17 @@
    "fb": "Luminary116/IMU_COMPENSATION_PACKAGE.agc"
   },
   {
+   "a": "SETCOARS",
+   "b": "SETCOARS",
+   "tier": 2,
+   "fa": "Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc",
+   "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
+  },
+  {
    "a": "ERTHRVSE",
    "b": "ERTHRVSE",
    "tier": 2,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
@@ -7395,7 +7416,7 @@
    "a": "P75",
    "b": "P75",
    "tier": 2,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
@@ -7416,77 +7437,91 @@
    "a": "ENTER",
    "b": "ENTER",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "REQADD",
+   "b": "REQADD",
+   "tier": 2,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "UPDATNN",
    "b": "UPDATNN",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "MIXNOUN",
    "b": "MIXNOUN",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DECTEST",
    "b": "DECTEST",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "M/SLIMIT",
    "b": "M/SLIMIT",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "PASTEVB",
    "b": "PASTEVB",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "REQMM",
+   "b": "REQMM",
+   "tier": 2,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "-ON",
    "b": "-ON",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPDECVN",
    "b": "DSPDECVN",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "RND/TST",
    "b": "RND/TST",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "REQUESTC",
    "b": "REQUESTC",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "RELDSP2",
    "b": "RELDSP2",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -7497,25 +7532,25 @@
    "fb": "Luminary116/SERVICER.agc"
   },
   {
+   "a": "CAGESUB",
+   "b": "CAGESUB",
+   "tier": 2,
+   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
+   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
+  },
+  {
    "a": "SOPTIONS",
    "b": "SOPTIONS",
    "tier": 2,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
    "a": "SOPTION1",
    "b": "SOPTION1",
    "tier": 2,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
-  },
-  {
-   "a": "AGSINIT",
-   "b": "AGSINIT",
-   "tier": 2,
-   "fa": "Luminary099/AGS_INITIALIZATION.agc",
-   "fb": "Luminary116/AGS_INITIALIZATION.agc"
   },
   {
    "a": "POODOO1",
@@ -7535,7 +7570,7 @@
    "a": "ONULLAGE",
    "b": "ONULLAGE",
    "tier": 2,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc"
   },
   {
@@ -7544,6 +7579,13 @@
    "tier": 2,
    "fa": "Luminary099/CONIC_SUBROUTINES.agc",
    "fb": "Luminary116/CONIC_SUBROUTINES.agc"
+  },
+  {
+   "a": "PRIODSPR",
+   "b": "PRIODSPR",
+   "tier": 2,
+   "fa": "Luminary099/DISPLAY_INTERFACE_ROUTINES.agc",
+   "fb": "Luminary116/DISPLAY_INTERFACE_ROUTINES.agc"
   },
   {
    "a": "GOMARK3",
@@ -7584,7 +7626,7 @@
    "a": "NB2CDUSP",
    "b": "NB2CDUSP",
    "tier": 2,
-   "fa": "Luminary099/FINDCDUW--GUIDAP_INTERFACE.agc",
+   "fa": "Luminary099/FINDCDUW_-_GUIDAP_INTERFACE.agc",
    "fb": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc"
   },
   {
@@ -7619,21 +7661,21 @@
    "a": "TORQUE",
    "b": "TORQUE",
    "tier": 2,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
    "a": "VALMIS",
    "b": "VALMIS",
    "tier": 2,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
    "a": "IMUSLLLG",
    "b": "IMUSLLLG",
    "tier": 2,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
@@ -7745,42 +7787,42 @@
    "a": "CSI/A",
    "b": "CSI/A",
    "tier": 2,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "AVFLAGA",
    "b": "AVFLAGA",
    "tier": 2,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "S34/35.1",
    "b": "S34/35.1",
    "tier": 2,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "S34/35.4",
    "b": "S34/35.4",
    "tier": 2,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "GOINT",
    "b": "GOINT",
    "tier": 2,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "LEMSTORE",
    "b": "LEMSTORE",
    "tier": 2,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
@@ -7815,112 +7857,119 @@
    "a": "DSPDCWD1",
    "b": "DSPDCWD1",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DECEND",
    "b": "DECEND",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ALL3DEC",
    "b": "ALL3DEC",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "+ON",
    "b": "+ON",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "USEADD",
    "b": "USEADD",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPDECWD",
    "b": "DSPDECWD",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "PUTDPCOM",
    "b": "PUTDPCOM",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DP3OUTSF",
    "b": "DP3OUTSF",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DPINSF2",
    "b": "DPINSF2",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DPINSF4",
    "b": "DPINSF4",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "FLASHON",
+   "b": "FLASHON",
+   "tier": 2,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "UPDAT1",
    "b": "UPDAT1",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "SFMIXCAL",
    "b": "SFMIXCAL",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "SFNORCAL",
    "b": "SFNORCAL",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ARTIN1SF",
    "b": "ARTIN1SF",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "FORCEV25",
    "b": "FORCEV25",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "GOVNUPDT",
    "b": "GOVNUPDT",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -7934,14 +7983,21 @@
    "a": "BACKHAND",
    "b": "BACKHAND",
    "tier": 2,
-   "fa": "Luminary099/Q_R-AXIS_RCS_AUTOPILOT.agc",
+   "fa": "Luminary099/Q,R-AXES_RCS_AUTOPILOT.agc",
    "fb": "Luminary116/Q,R-AXES_RCS_AUTOPILOT.agc"
   },
   {
    "a": "VECPNT1",
    "b": "VECPNT1",
    "tier": 2,
-   "fa": "Luminary099/R60_62.agc",
+   "fa": "Luminary099/R60,R62.agc",
+   "fb": "Luminary116/R60,R62.agc"
+  },
+  {
+   "a": "ISITAUTO",
+   "b": "ISITAUTO",
+   "tier": 2,
+   "fa": "Luminary099/R60,R62.agc",
    "fb": "Luminary116/R60,R62.agc"
   },
   {
@@ -7966,11 +8022,11 @@
    "fb": "Luminary116/SERVICE_ROUTINES.agc"
   },
   {
-   "a": "IMUMON",
-   "b": "IMUMON",
+   "a": "P38",
+   "b": "R22LEM46",
    "tier": 2,
-   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
-   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
+   "fa": "Luminary099/STABLE_ORBIT_-_P38-P39.agc",
+   "fb": "Luminary116/P20-P25.agc"
   },
   {
    "a": "IMUCAGE",
@@ -7980,22 +8036,8 @@
    "fb": "Luminary116/T4RUPT_PROGRAM.agc"
   },
   {
-   "a": "DNTMFAST",
-   "b": "DNTMFAST",
-   "tier": 2,
-   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
-   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
-  },
-  {
-   "a": "UPTMFAST",
-   "b": "UPTMFAST",
-   "tier": 2,
-   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
-   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
-  },
-  {
-   "a": "CAGESUB2",
-   "b": "CAGESUB2",
+   "a": "IFAILJMP",
+   "b": "IFAILJMP",
    "tier": 2,
    "fa": "Luminary099/T4RUPT_PROGRAM.agc",
    "fb": "Luminary116/T4RUPT_PROGRAM.agc"
@@ -8004,7 +8046,7 @@
    "a": "NXTBNK",
    "b": "NXTBNK",
    "tier": 2,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
@@ -8046,7 +8088,7 @@
    "a": "INITCDUW",
    "b": "INITCDUW",
    "tier": 2,
-   "fa": "Luminary099/FINDCDUW--GUIDAP_INTERFACE.agc",
+   "fa": "Luminary099/FINDCDUW_-_GUIDAP_INTERFACE.agc",
    "fb": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc"
   },
   {
@@ -8060,7 +8102,7 @@
    "a": "OVERFFIX",
    "b": "OVERFFIX",
    "tier": 2,
-   "fa": "Luminary099/IMU_PERFORMANCE_TEST_2.agc",
+   "fa": "Luminary099/IMU_PERFORMANCE_TESTS_2.agc",
    "fb": "Luminary116/IMU_PERFORMANCE_TESTS_2.agc"
   },
   {
@@ -8120,6 +8162,13 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
+   "a": "TRKFLON",
+   "b": "TRKFLON",
+   "tier": 2,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
    "a": "GETULC",
    "b": "GETULC",
    "tier": 2,
@@ -8137,47 +8186,47 @@
    "a": "ENTPAS0",
    "b": "ENTPAS0",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
+   "a": "2INTOUT",
+   "b": "2INTOUT",
+   "tier": 2,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "SGNCOM",
    "b": "SGNCOM",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ACCEPTWD",
    "b": "ACCEPTWD",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPA",
    "b": "DSPA",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DECDSP",
    "b": "DECDSP",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ITURNON",
    "b": "ITURNON",
-   "tier": 2,
-   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
-   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
-  },
-  {
-   "a": "C33TEST",
-   "b": "C33TEST",
    "tier": 2,
    "fa": "Luminary099/T4RUPT_PROGRAM.agc",
    "fb": "Luminary116/T4RUPT_PROGRAM.agc"
@@ -8193,14 +8242,14 @@
    "a": "SETRAD",
    "b": "SETRAD",
    "tier": 2,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "PUTDCSF2",
    "b": "PUTDCSF2",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8228,7 +8277,7 @@
    "a": "WOZERO",
    "b": "WOZERO",
    "tier": 2,
-   "fa": "Luminary099/DOWN_TELEMETRY_PROGRAM.agc",
+   "fa": "Luminary099/DOWN-TELEMETRY_PROGRAM.agc",
    "fb": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc"
   },
   {
@@ -8246,20 +8295,6 @@
    "fb": "Luminary116/THROTTLE_CONTROL_ROUTINES.agc"
   },
   {
-   "a": "SFCONUM",
-   "b": "SFCONUM",
-   "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
-   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "SETTRKF",
-   "b": "SETTRKF",
-   "tier": 2,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
    "a": "CONTABRT",
    "b": "CONTABRT",
    "tier": 2,
@@ -8267,10 +8302,17 @@
    "fb": "Luminary116/P70-P71.agc"
   },
   {
+   "a": "SFCONUM",
+   "b": "SFCONUM",
+   "tier": 2,
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
+   "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
+  },
+  {
    "a": "SEPMIN",
    "b": "SEPMIN",
    "tier": 2,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8330,25 +8372,18 @@
    "fb": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc"
   },
   {
-   "a": "P39",
-   "b": "HIGATJOB",
-   "tier": 2,
-   "fa": "Luminary099/STABLE_ORBIT.agc",
-   "fb": "Luminary116/SERVICER.agc"
-  },
-  {
-   "a": "P39/P79A",
+   "a": "COARSE",
    "b": "VBTSTLTS",
    "tier": 2,
-   "fa": "Luminary099/STABLE_ORBIT.agc",
+   "fa": "Luminary099/P51-P53.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
-   "a": "P38",
-   "b": "P63DISPS",
+   "a": "P39",
+   "b": "HIGATJOB",
    "tier": 2,
-   "fa": "Luminary099/STABLE_ORBIT.agc",
-   "fb": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc"
+   "fa": "Luminary099/STABLE_ORBIT_-_P38-P39.agc",
+   "fb": "Luminary116/SERVICER.agc"
   },
   {
    "a": "ASCTERM",
@@ -8368,7 +8403,7 @@
    "a": "SENDID",
    "b": "SENDID",
    "tier": 2,
-   "fa": "Luminary099/DOWN_TELEMETRY_PROGRAM.agc",
+   "fa": "Luminary099/DOWN-TELEMETRY_PROGRAM.agc",
    "fb": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc"
   },
   {
@@ -8379,10 +8414,17 @@
    "fb": "Luminary116/SERVICER.agc"
   },
   {
+   "a": "PROG21",
+   "b": "P63DISPS",
+   "tier": 2,
+   "fa": "Luminary099/GROUND_TRACKING_DETERMINATION_PROGRAM_-_P21.agc",
+   "fb": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc"
+  },
+  {
    "a": "P63ZOOM",
    "b": "INITREAD",
    "tier": 2,
-   "fa": "Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+   "fa": "Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
    "fb": "Luminary116/P20-P25.agc"
   },
   {
@@ -8403,22 +8445,8 @@
    "a": "DSPSIGN",
    "b": "DSPSIGN",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "IFAILJMP",
-   "b": "IFAILJMP",
-   "tier": 3,
-   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
-   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
-  },
-  {
-   "a": "C33JMP",
-   "b": "C33JMP",
-   "tier": 3,
-   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
-   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
   },
   {
    "a": "TTF/8CL",
@@ -8431,7 +8459,7 @@
    "a": "TPLEFTN",
    "b": "TPLEFTN",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8445,14 +8473,14 @@
    "a": "NVSUB2",
    "b": "NVSUB2",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DSPDC2NR",
    "b": "DSPDC2NR",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8461,13 +8489,6 @@
    "tier": 3,
    "fa": "Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
    "fb": "Luminary116/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc"
-  },
-  {
-   "a": "SETCOARS",
-   "b": "SETCOARS",
-   "tier": 3,
-   "fa": "Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc",
-   "fb": "Luminary116/IMU_MODE_SWITCHING_ROUTINES.agc"
   },
   {
    "a": "SETGAMMA",
@@ -8480,21 +8501,21 @@
    "a": "OCTBACK",
    "b": "OCTBACK",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "NVSUB1",
    "b": "NVSUB1",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "SETEBANK",
    "b": "SETEBANK",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8522,7 +8543,7 @@
    "a": "ARCTRGSP",
    "b": "ARCTRGSP",
    "tier": 3,
-   "fa": "Luminary099/FINDCDUW--GUIDAP_INTERFACE.agc",
+   "fa": "Luminary099/FINDCDUW_-_GUIDAP_INTERFACE.agc",
    "fb": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc"
   },
   {
@@ -8543,21 +8564,21 @@
    "a": "S32/33.X",
    "b": "S32/33.X",
    "tier": 3,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "P35",
    "b": "P35",
    "tier": 3,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "RIGHT5",
    "b": "RIGHT5",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8592,21 +8613,21 @@
    "a": "SEPSEC",
    "b": "SEPSEC",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "DCOMPTST",
    "b": "DCOMPTST",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "ENDSCALE",
    "b": "ENDSCALE",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8634,36 +8655,29 @@
    "a": "GET.LVC",
    "b": "GET.LVC",
    "tier": 3,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "DVBYCOSM",
    "b": "DVBYCOSM",
    "tier": 3,
-   "fa": "Luminary099/FINDCDUW--GUIDAP_INTERFACE.agc",
+   "fa": "Luminary099/FINDCDUW_-_GUIDAP_INTERFACE.agc",
    "fb": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc"
   },
   {
    "a": "FLTRSUB",
    "b": "FLTRSUB",
    "tier": 3,
-   "fa": "Luminary099/FINDCDUW--GUIDAP_INTERFACE.agc",
+   "fa": "Luminary099/FINDCDUW_-_GUIDAP_INTERFACE.agc",
    "fb": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc"
   },
   {
    "a": "NORBACK",
    "b": "NORBACK",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "CAGESUB",
-   "b": "CAGESUB",
-   "tier": 3,
-   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
-   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
   },
   {
    "a": "DOT6RUPT",
@@ -8683,21 +8697,21 @@
    "a": "GONXTBNK",
    "b": "GONXTBNK",
    "tier": 3,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
    "a": "SIDLOOP",
    "b": "SIDLOOP",
    "tier": 3,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
    "a": "STSHOSUM",
    "b": "STSHOSUM",
    "tier": 3,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
@@ -8739,7 +8753,7 @@
    "a": "UNWCTEST",
    "b": "UNWCTEST",
    "tier": 3,
-   "fa": "Luminary099/FINDCDUW--GUIDAP_INTERFACE.agc",
+   "fa": "Luminary099/FINDCDUW_-_GUIDAP_INTERFACE.agc",
    "fb": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc"
   },
   {
@@ -8760,49 +8774,49 @@
    "a": "GET+MGA",
    "b": "GET+MGA",
    "tier": 3,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "LOMAT",
    "b": "LOMAT",
    "tier": 3,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "DSPRND",
    "b": "DSPRND",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "AROUT1SF",
    "b": "AROUT1SF",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "CONUMNOR",
    "b": "CONUMNOR",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "LIMITCOM",
    "b": "LIMITCOM",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "+LIMIT",
    "b": "+LIMIT",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8818,13 +8832,6 @@
    "tier": 3,
    "fa": "Luminary099/SERVICER.agc",
    "fb": "Luminary116/SERVICER.agc"
-  },
-  {
-   "a": "TLIM",
-   "b": "TLIM",
-   "tier": 3,
-   "fa": "Luminary099/T4RUPT_PROGRAM.agc",
-   "fb": "Luminary116/T4RUPT_PROGRAM.agc"
   },
   {
    "a": "CAGESUB1",
@@ -8851,7 +8858,7 @@
    "a": "CHKSUPR",
    "b": "CHKSUPR",
    "tier": 3,
-   "fa": "Luminary099/AGC_BLOCK_TWO_SELF_CHECK.agc",
+   "fa": "Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc",
    "fb": "Luminary116/AGC_BLOCK_TWO_SELF-CHECK.agc"
   },
   {
@@ -8886,14 +8893,14 @@
    "a": "LIMITSUB",
    "b": "LIMITSUB",
    "tier": 3,
-   "fa": "Luminary099/FINDCDUW--GUIDAP_INTERFACE.agc",
+   "fa": "Luminary099/FINDCDUW_-_GUIDAP_INTERFACE.agc",
    "fb": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc"
   },
   {
    "a": "SPARCSIN",
    "b": "SPARCSIN",
    "tier": 3,
-   "fa": "Luminary099/FINDCDUW--GUIDAP_INTERFACE.agc",
+   "fa": "Luminary099/FINDCDUW_-_GUIDAP_INTERFACE.agc",
    "fb": "Luminary116/FINDCDUW_-_GUIDAP_INTERFACE.agc"
   },
   {
@@ -8918,45 +8925,38 @@
    "fb": "Luminary116/INTERPRETER.agc"
   },
   {
-   "a": "TRKFLON",
-   "b": "TRKFLON",
-   "tier": 3,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
-  },
-  {
    "a": "ROTATE",
    "b": "ROTATE",
    "tier": 3,
-   "fa": "Luminary099/P32-P35_P72-P75.agc",
+   "fa": "Luminary099/P32-P35,_P72-P75.agc",
    "fb": "Luminary116/P32-P35,_P72-P75.agc"
   },
   {
    "a": "P3XORP7X",
    "b": "P3XORP7X",
    "tier": 3,
-   "fa": "Luminary099/P34-35_P74-75.agc",
+   "fa": "Luminary099/P34-P35,_P74-P75.agc",
    "fb": "Luminary116/P34-P35,_P74-P75.agc"
   },
   {
    "a": "SGNTO1",
    "b": "SGNTO1",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "+DECSGN",
    "b": "+DECSGN",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
    "a": "VBRQWAIT",
    "b": "VBRQWAIT",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
   },
   {
@@ -8974,6 +8974,13 @@
    "fb": "Luminary116/P20-P25.agc"
   },
   {
+   "a": "HLIGHT",
+   "b": "RADLITES",
+   "tier": 3,
+   "fa": "Luminary099/P20-P25.agc",
+   "fb": "Luminary116/P20-P25.agc"
+  },
+  {
    "a": "DO1/NET+",
    "b": "DO1/NET+",
    "tier": 3,
@@ -8984,22 +8991,15 @@
    "a": "DNDUMPI",
    "b": "DNDUMPI",
    "tier": 3,
-   "fa": "Luminary099/DOWN_TELEMETRY_PROGRAM.agc",
+   "fa": "Luminary099/DOWN-TELEMETRY_PROGRAM.agc",
    "fb": "Luminary116/DOWN-TELEMETRY_PROGRAM.agc"
   },
   {
    "a": "DEGCOM",
    "b": "DEGCOM",
    "tier": 3,
-   "fa": "Luminary099/PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+   "fa": "Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
    "fb": "Luminary116/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc"
-  },
-  {
-   "a": "RADLITES",
-   "b": "RADLITES",
-   "tier": 3,
-   "fa": "Luminary099/P20-P25.agc",
-   "fb": "Luminary116/P20-P25.agc"
   },
   {
    "a": "MINIMP",

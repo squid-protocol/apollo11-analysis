@@ -1,11 +1,22 @@
+"""Whole-program symmetry of Comanche055 and Luminary099 from one combined scan DB (tools/combine_dbs.py): files,
+routines, lines inside routines, call/jump links, shared names, and per shared file the routine-name overlap.
+Files are paired by normalised name (tools/code_lines.file_key). Writes per-file rows (CM file name, routines C, L,
+lines inside routines C, L, name Jaccard) to OUT_JSON. usage: python3 -I tools/sym_files.py COMBINED_DB OUT_JSON"""
 import sqlite3,collections,re,json,sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from code_lines import file_key, NON_PROGRAM
 db=sqlite3.connect(f'file:{sys.argv[1]}?mode=ro',uri=True)
-files={i:p for i,p in db.execute('select id,file_path from file_data') if p.endswith('.agc')}
-norm=lambda p:re.sub(r'[-_]+','_',p.split('/')[-1][:-4].upper())
+files={i:p for i,p in db.execute('select id,file_path from file_data') if p.endswith('.agc') and p.split('/')[-1] not in NON_PROGRAM}
+norm=file_key
+show={}
 prog=lambda p:p.split('/')[0]
 F={'Comanche055':{},'Luminary099':{}}
 for i,p in files.items():
-    if prog(p) in F: F[prog(p)][norm(p)]=i
+    if prog(p) in F:
+        if norm(p) in F[prog(p)]: raise SystemExit(f'two files with the key {norm(p)} in {prog(p)}')
+        F[prog(p)][norm(p)]=i
+        if prog(p)=='Comanche055': show[norm(p)]=Path(p).stem
 units=collections.defaultdict(dict); fid_of={}
 for uid,fid,n,loc in db.execute('select id,file_id,func_name,loc from function_data'):
     if fid in files: units[fid][n]=loc; fid_of[uid]=(fid,n)
@@ -36,7 +47,7 @@ rows=[]
 for n in both:
     a,b=units[C[n]],units[Lm[n]]
     ja=len(set(a)&set(b))/max(1,len(set(a)|set(b)))
-    rows.append((n,len(a),len(b),sum(a.values()),sum(b.values()),round(ja,2)))
+    rows.append((show[n],len(a),len(b),sum(a.values()),sum(b.values()),round(ja,2)))
 json.dump(rows,open(sys.argv[2],'w'))
 print('\nshared file | units C/L | loc C/L | name jaccard')
 for r in sorted(rows,key=lambda r:r[5]): print(f'{r[0]:45s} {r[1]:4d}/{r[2]:<4d} {r[3]:6d}/{r[4]:<6d} {r[5]}')

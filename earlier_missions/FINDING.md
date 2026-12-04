@@ -1,4 +1,4 @@
-# How much of Apollo 11's code was already written by Apollo 8, 9 and 10? (2026-12-03)
+# How much of Apollo 11's code was already written by Apollo 8, 9 and 10? (2026-12-03; re-run on engine fbe02c1647 and code-line definition A)
 
 **Status:** exploratory, not registered. The backward half of `../later_missions/` (same tools, same engine, same transcription). Together they trace Apollo 11's code from Apollo 8 to Skylab.
 
@@ -6,18 +6,20 @@
 
 ## The answer
 
-- **Most of Apollo 11 was already written.** Apollo 8's command module program (Colossus 237, December 1968) already holds **92%** of Apollo 11's command module code lines. Apollo 10's lunar module program (Luminary 069, May 1969) holds **93%** of Apollo 11's lunar module code lines.
-- **The last 7-8% is what made the landing mission.**
+**Code lines** are definition A (`tools/code_lines.py`): every source line that is not blank and not only a comment, over the whole program (every `.agc` file except Virtual AGC's `HeaderTemplate`, `MAIN` and `CONTRACT_AND_APPROVALS`): Comanche 055 39,787, Luminary 099 40,039. Routine-level columns and the per-file tables count code lines inside routines only (CM 33,418, LM 33,967) and say so.
+
+- **Most of Apollo 11 was already written.** Apollo 8's command module program (Colossus 237, December 1968) already holds **91%** of Apollo 11's command module code lines. Apollo 10's lunar module program (Luminary 069, May 1969) holds **93%** of Apollo 11's lunar module code lines.
+- **The last 7-9% is what made the landing mission.**
   - **Lunar module:** what was new between Apollo 10 and 11 is mostly the landing:
-    - `LUNAR_LANDING_GUIDANCE_EQUATIONS`: 340 new lines, 35% of the file.
+    - `LUNAR_LANDING_GUIDANCE_EQUATIONS`: 340 new lines, 35% of the file's code lines inside routines.
     - `TRIM_GIMBAL_CONTROL_SYSTEM`, `R31` and `POWERED_FLIGHT_SUBROUTINES`.
     - `FLESHPOT` (108 lines), absent from Luminary 069.
   - **Command module:** what was new after Apollo 8 and 9 is mostly rendezvous and engine control:
     - The CSI/CDH programs P32-P33 (P72-P73 when the command module is the active vehicle) are almost entirely new. Colossus has no such file, though its alarm table already names a P32 alarm.
     - The TVC autopilot (`TVCDAPS`, including the 146-line `PRECOMP`) and `TVCINITIALIZE` are about half new.
-- **Apollo 10's command module was nearly Apollo 11's.** Comanche 045 holds 99.6%. But it is a reconstruction from Comanche 044/055, so its names and comments are inherited by construction; only its code, confirmed by bank checksums, is evidence.
-- **Apollo 9's lunar module program is a different branch.** Sundance holds 78%. Its source is a best-effort reconstruction whose checksums are *not* confirmed, so treat that point as rough.
-- **Across the whole programme**, the curve is flat in the middle and slopes at the edges. Apollo 11's code was about 92% written by Apollo 8 and about 91% still flying on Apollo 15-17 (lunar module). The command module dropped to 83% on the J missions and 69% on Skylab.
+- **Apollo 10's command module was nearly Apollo 11's.** Comanche 045 holds 99.3%. But it is a reconstruction from Comanche 044/055, so its names and comments are inherited by construction; only its code, confirmed by bank checksums, is evidence.
+- **Apollo 9's lunar module program is a different branch.** Sundance holds 77%. Its source is a best-effort reconstruction whose checksums are *not* confirmed, so treat that point as rough.
+- **Across the whole programme**, the curve is flat in the middle and slopes at the edges. Apollo 11's code was about 91% written by Apollo 8 and about 90% still flying on Apollo 15-17 (lunar module, 90.5%). The command module dropped to 81% on the J missions and 68% on Skylab.
 
 ## Read this first: where each program's source comes from
 
@@ -27,7 +29,7 @@
 | Apollo 9 | Colossus 249: original listing; first files typed from Luminary 131 files, then corrected | Sundance 306: **reconstruction attempt** from the mixed-revision SundanceXXX + features from Luminary 69 (memos, checklists, GSOPs); **checksums not confirmed** |
 | Apollo 10 | Comanche 045: **reconstructed** from Comanche 044 (itself from 055); checksums match NASA drawing 2021153D | Luminary 069: original listing; files typed from Luminary 99, then corrected against the scans (comment-proofed) |
 
-The same caveat as in `../later_missions/` applies to the original listings. Because the transcribers started from a neighbour's files, a missed difference would survive as a shared line, so the figures are **upper bounds of what the printouts show**. **Checked since:** our code-line counts agree with MIT's own 1972 per-release change counts (Rankin's thesis) to within 0.97-1.37x, so the inflation of the code figures is small (`../rankin_check/`). Sundance is the exception.
+The same caveat as in `../later_missions/` applies to the original listings. Because the transcribers started from a neighbour's files, a missed difference would survive as a shared line, so the figures are **upper bounds of what the printouts show**. **Checked since:** our code-line counts agree with MIT's own 1972 per-release change counts (Rankin's thesis) to within 1.19-1.68x (0.97-1.37x counting lines inside routines only), so the inflation of the code figures is small (`../rankin_check/`). Sundance is the exception.
 
 ## Reading the measures backwards
 
@@ -38,15 +40,15 @@ The tools are the same as in `../later_missions/FINDING.md`, which explains them
 
 ## How much of Apollo 11 already existed
 
-| Craft | Mission | Program | Source | Apollo 11 code lines already present | routines with every line | with none |
+| Craft | Mission | Program | Source | Apollo 11 code lines already present (whole program) | routines with every line (inside routines) | with none |
 |---|---|---|---|---|---|---|
-| CM | Apollo 8 | Colossus237 | original listing (typed from Colossus 249 files, then checked against scans) | **91.7%** (30,631 of 33,418) | 1,267 of 1,533 (82.6%) | 38 |
-| CM | Apollo 9 | Colossus249 | original listing | **92.3%** (30,842 of 33,418) | 1,305 of 1,533 (85.1%) | 36 |
-| CM | Apollo 10 | Comanche045 | reconstructed from Comanche 044/055; checksums match drawing 2021153D | **99.6%** (33,278 of 33,418) | 1,511 of 1,533 (98.6%) | 0 |
-| LM | Apollo 9 | Sundance306ish | reconstruction attempt from SundanceXXX + Luminary 69; not checksum-confirmed | **78.2%** (26,561 of 33,967) | 941 of 1,460 (64.5%) | 54 |
-| LM | Apollo 10 | Luminary069 | original listing (typed from Luminary 99 files, then checked against scans) | **93.4%** (31,719 of 33,967) | 1,244 of 1,460 (85.2%) | 12 |
+| CM | Apollo 8 | Colossus237 | original listing (typed from Colossus 249 files, then checked against scans) | **91.3%** (36,335 of 39,787) | 1,267 of 1,533 (82.6%) | 38 |
+| CM | Apollo 9 | Colossus249 | original listing | **91.9%** (36,581 of 39,787) | 1,305 of 1,533 (85.1%) | 36 |
+| CM | Apollo 10 | Comanche045 | reconstructed from Comanche 044/055; checksums match drawing 2021153D | **99.3%** (39,492 of 39,787) | 1,511 of 1,533 (98.6%) | 0 |
+| LM | Apollo 9 | Sundance306ish | reconstruction attempt from SundanceXXX + Luminary 69; not checksum-confirmed | **77.1%** (30,869 of 40,039) | 941 of 1,460 (64.5%) | 54 |
+| LM | Apollo 10 | Luminary069 | original listing (typed from Luminary 99 files, then checked against scans) | **93.2%** (37,301 of 40,039) | 1,244 of 1,460 (85.2%) | 12 |
 
-## Routine by routine: layer verdicts (share of Apollo 11 code lines)
+## Routine by routine: layer verdicts (share of Apollo 11 code lines inside routines)
 
 | Craft | Mission | Program | unchanged | edited | recoded | renamed copy | weak match | gone | routines in the earlier program that Apollo 11 dropped |
 |---|---|---|---|---|---|---|---|---|---|
@@ -66,9 +68,9 @@ The tools are the same as in `../later_missions/FINDING.md`, which explains them
 | Sundance306ish (Apollo 9) | 79.2% | 58.8% | 93.2% | 71.5% | 87.7% | 91.1% | 91.6% |
 | Luminary069 (Apollo 10) | 93.7% | 65.4% | 94.9% | 82.5% | 91.4% | 93.4% | 96.7% |
 
-## Where Luminary069 lacked most (Apollo 11 files by code lines not yet present)
+## Where Luminary069 lacked most (Apollo 11 files by code lines inside routines not yet present)
 
-| Apollo 11 file | code lines | already present | new by Apollo 11 |
+| Apollo 11 file | code lines inside routines | already present | new by Apollo 11 |
 |---|---|---|---|
 | LUNAR_LANDING_GUIDANCE_EQUATIONS | 964 | 64.7% | 340 |
 | P20-P25 | 3,176 | 91.0% | 286 |
@@ -86,9 +88,9 @@ The tools are the same as in `../later_missions/FINDING.md`, which explains them
 Largest Apollo 11 routines with none of their lines in Luminary069 (new by Apollo 11):
 FLESHPOT (POWERED_FLIGHT_SUBROUTINES, 108), R21LEM7 (P20-P25, 31), QUALITY1 (ORBITAL_INTEGRATION, 24), RRNBMPAC (LEM_GEOMETRY, 14), FLAGS (ALARM_AND_ABORT, 10), SETITCTR (ORBITAL_INTEGRATION, 9), VECPNT1 (R60,R62, 6), P66VERTA (LUNAR_LANDING_GUIDANCE_EQUATIONS, 5), CLOCPLAY (DISPLAY_INTERFACE_ROUTINES, 3), 1406ALM (LUNAR_LANDING_GUIDANCE_EQUATIONS, 3), R21LEM13 (P20-P25, 3), 1406POO (LUNAR_LANDING_GUIDANCE_EQUATIONS, 1)
 
-## Where Colossus249 lacked most (Apollo 11 files by code lines not yet present)
+## Where Colossus249 lacked most (Apollo 11 files by code lines inside routines not yet present)
 
-| Apollo 11 file | code lines | already present | new by Apollo 11 |
+| Apollo 11 file | code lines inside routines | already present | new by Apollo 11 |
 |---|---|---|---|
 | P32-P33,_P72-P73 | 851 | 2.2% | 832 |
 | TVCDAPS | 481 | 43.2% | 273 |
@@ -106,9 +108,9 @@ FLESHPOT (POWERED_FLIGHT_SUBROUTINES, 108), R21LEM7 (P20-P25, 31), QUALITY1 (ORB
 Largest Apollo 11 routines with none of their lines in Colossus249 (new by Apollo 11):
 PRECOMP (TVCDAPS, 146), CSINEXT3 (P32-P33,_P72-P73, 104), K2. (P32-P33,_P72-P73, 57), VAC5STOR (FRESH_START_AND_RESTART, 53), CSINEXT2 (P32-P33,_P72-P73, 48), P33/P73C (P32-P33,_P72-P73, 40), ADVANCE (P32-P33,_P72-P73, 28), QUALITY1 (RTB_OP_CODES, 27), S22DSPP (P20-P25, 24), CSI/B2 (P32-P33,_P72-P73, 23), DISDVLVC (P32-P33,_P72-P73, 16), S32/33.1 (P32-P33,_P72-P73, 16)
 
-## Where Colossus237 lacked most (Apollo 11 files by code lines not yet present)
+## Where Colossus237 lacked most (Apollo 11 files by code lines inside routines not yet present)
 
-| Apollo 11 file | code lines | already present | new by Apollo 11 |
+| Apollo 11 file | code lines inside routines | already present | new by Apollo 11 |
 |---|---|---|---|
 | P32-P33,_P72-P73 | 851 | 1.5% | 838 |
 | TVCDAPS | 481 | 42.8% | 275 |
@@ -131,7 +133,7 @@ PRECOMP (TVCDAPS, 146), CSINEXT3 (P32-P33,_P72-P73, 104), K2. (P32-P33,_P72-P73,
 - **Spot checks:** each of these is absent from the earlier source, as reported:
   - Colossus 249 has no P32/P33 file, and `CSINEXT3`, `PRECOMP` and `ADVANCE` appear in neither Colossus listing.
   - `FLESHPOT` is absent from Luminary 069.
-- **Scans:** all five scans completed without errors. Engine `d8f2a8175d`, sfs popan `957cce2`, source Virtual AGC `b2608ca`. All the same as `../later_missions/`.
+- **Scans:** all five scans completed without errors. Engine `fbe02c1647` (scans identical in routines, spans, links and body shapes to the earlier `d8f2a8175d` scans), sfs popan `957cce2`, source Virtual AGC `b2608ca`. All the same as `../later_missions/`.
 
 ## Rebuild
 

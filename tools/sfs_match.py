@@ -1,3 +1,5 @@
+"""Legacy: how the first published sfs pairs were made. Needs a local sfs edit (include_matches) that is in no sfs commit,
+so it cannot be re-run from a clean sfs. Use tools/sfs_pairs.py with SFS_ALIGN=1 instead (see README)."""
 import os
 import sys, json, time
 from pathlib import Path

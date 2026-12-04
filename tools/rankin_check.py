@@ -1,7 +1,10 @@
 """Compare our line survival with Rankin (1972) Table 1 'new words' (added or changed since the antecedent release).
 
 For a program X in the same chain as Apollo 11: Rankin's change between X and Apollo 11 = sum of new words of the
-releases after the earlier of the two, up to and including the later. Ours = Apollo 11 code lines not present in X.
+releases after the earlier of the two, up to and including the later. Ours = Apollo 11 code lines not present in X,
+whole program, code lines on definition A (tools/code_lines.py; the code_lines/kept of line_survival.py's lines_*.json).
+Also printed: the same count over code lines inside routines only (lines_*.json inside_routines), the count used
+before 2026-12-03; it leaves out erasable assignments and tables, which hold no fixed-memory words. The chart uses definition A.
 usage: python3 -I tools/rankin_check.py <repo dir>   (prints markdown, writes rankin_check/comparison.csv)
 """
 import csv, json, sys
@@ -25,14 +28,16 @@ for craft, ch in chain.items():
         d = 'earlier_missions' if i < base else 'later_missions'
         j = json.load(open(R / d / f'lines_{p}.json'))
         ours = j['code_lines'] - j['kept']
+        ji = j['inside_routines']; ours_in = ji['code_lines'] - ji['kept']
         out.append(dict(craft=craft, apollo=rel[p][1], program=p, rankin_release=rel[p][0], source=recon.get(p, 'original listing'),
-                        rankin_new_words_between=rk, ours_apollo11_lines_not_present=ours, ratio=round(ours / rk, 2)))
+                        rankin_new_words_between=rk, ours_apollo11_lines_not_present=ours, ratio=round(ours / rk, 2),
+                        ours_inside_routines=ours_in, ratio_inside_routines=round(ours_in / rk, 2)))
 with open(R / 'rankin_check/comparison.csv', 'w', newline='') as fh:
     w = csv.DictWriter(fh, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
-print('| Craft | Apollo | Program (Rankin release) | Source | Rankin: words added or changed between it and Apollo 11 | Ours: Apollo 11 code lines not present | ours / Rankin |')
-print('|---|---|---|---|---|---|---|')
+print('| Craft | Apollo | Program (Rankin release) | Source | Rankin: words added or changed between it and Apollo 11 | Ours: Apollo 11 code lines not present | ours / Rankin | inside routines only: ours, ours / Rankin |')
+print('|---|---|---|---|---|---|---|---|')
 for o in out:
-    print(f"| {o['craft']} | {o['apollo']} | {o['program']} ({o['rankin_release']}) | {o['source']} | {o['rankin_new_words_between']:,} | {o['ours_apollo11_lines_not_present']:,} | {o['ratio']} |")
+    print(f"| {o['craft']} | {o['apollo']} | {o['program']} ({o['rankin_release']}) | {o['source']} | {o['rankin_new_words_between']:,} | {o['ours_apollo11_lines_not_present']:,} | {o['ratio']} | {o['ours_inside_routines']:,}, {o['ratio_inside_routines']} |")
 
 # chart: ours vs Rankin, log-log, one dot per program, y = x reference line
 import math

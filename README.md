@@ -5,12 +5,12 @@ How alike are the two computers' programs that flew Apollo 11? Comanche055 (comm
 Exploratory analysis behind the article "Two Spacecraft, One Program"
 (`article.md`, rendered as `article.html`).
 Built with [GitGalaxy](https://github.com/squid-protocol/gitgalaxy) (AGC support: gitgalaxy#9972) and sfs, the structural fingerprint scanner.
-The Apollo 11 source is the Virtual AGC transcription of Comanche055 and Luminary099 from [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11) (public domain).
+The source of every program (Apollo 11's Comanche055 and Luminary099 and the 13 others, Apollo 8 to Skylab) is the Virtual AGC transcription, [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit `b2608ca` (public domain).
 
 ## What is here
 - `article.md`, `article.html`, `figures/` : the article's local copy and its images.
 - `twins/` : twin-layer study (DOOM-dna E22 method), `FINDING.md`, `twin_layers.csv`, summary JSON. `twins_v1_literals_offsets/` = the run before the literals fix.
-- `file_pairs.json` : same-name file pairs plus the 11 renamed counterparts, with name and code overlap.
+- `file_pairs.json` : same-name file pairs plus the 9 renamed counterparts, with name and code overlap.
 - `link_length_vs_random.json`, `sfs_*.json` : link-length test and sfs name-blind matches.
 - `lineage/` : the lineage viewer (the twin viewer opened up to 15 programs, Apollo 8 to Skylab: any routine on the left, its closest match in any program on the right, aligned listings, and a flight strip of where it flew) and `flights.csv`, Moon trips per Apollo 11 routine; built by `tools/lineage_data.py` for blog 07.
 - `memory/` : the Apollo 11 memory map: every read/write word of Luminary 099 and Comanche 055, the names on it (addresses checked against Virtual AGC's assembled listing), the code that uses each, and how many jobs took turns in it; built by `tools/erasable_map.py` for blog 08.
@@ -24,20 +24,43 @@ The Apollo 11 source is the Virtual AGC transcription of Comanche055 and Luminar
 - `tools/` : every script.
 
 ## Rebuild (inputs are git-ignored)
-1. Sources: copy `Comanche055/` and `Luminary099/` from chrislgarry/Apollo-11 into `src_Comanche055/` and `src_Luminary099/`.
-2. Scans: run GitGalaxy (galaxyscope) on each program into `scan_<prog>/`. Set `SFS_SRC` to the sfs `src/` directory for the scripts that use sfs.
-3. Then, in order (paths are this folder):
-   - `python3 tools/sfs_match.py ...` (sfs pairs; see its docstring)
-   - `python3 -I tools/twin_layers.py . twins` (needs numpy and sfs)
-   - `python3 tools/pair_files.py . file_pairs.json`
-   - `python3 tools/viewer_data.py . viewer/data.json`
+
+**Code line.** Every whole-program line count in this repo uses one definition (`tools/code_lines.py`): a source line
+that is not blank and not only a comment, over every `.agc` file except Virtual AGC's non-program files
+`HeaderTemplate.agc`, `MAIN.agc` and `CONTRACT_AND_APPROVALS.agc`. Apollo 11: Luminary099 40,039 lines, Comanche055
+39,787. Routine-by-routine tables count "code lines inside routines" (GalaxyScope routine spans; LM 33,967 of 40,039,
+85%) and say so. File names are compared after `code_lines.file_key` (case and runs of `-`, `_`, `,` folded); a tool
+that names a file stops if the name matches no file, or more than one.
+
+1. Sources: Virtual AGC `b2608ca`, one folder per program outside any git repository (GalaxyScope lists files through
+   git): `src_<prog>/<prog>/*.agc`. Link (or copy) each `src_<prog>` into this folder.
+2. Scans: GitGalaxy main `fbe02c1647` (includes the AGC merge, gitgalaxy#9977), one scan per program into `scan_<prog>/`:
+   `GITGALAXY_DISABLE_GIT_HISTORY=1 PYTHONPATH=<engine> python -c "import sys; sys.argv=['galaxyscope','src_<prog>','--output','<repo>/scan_<prog>']; from gitgalaxy.galaxyscope import main; main()"`.
+   Set `SFS_SRC` to the sfs `src/` directory (popan `957cce2`) for the scripts that use sfs (they also need numpy, scipy).
+3. Apollo 11 CM/LM (paths are this folder):
+   - sfs pairs, the one method: `SFS_ALIGN=1 python tools/sfs_pairs.py . Comanche055 Luminary099 sfs_Comanche055_to_Luminary099.json`, and the reverse direction.
+     (`tools/sfs_match.py` needs a local sfs edit, `include_matches`, that is in no sfs commit; it is kept only to document how the first pairs were made.)
+   - `python -I tools/twin_layers.py . twins` (writes `twins/`; same script as `twins/twin_layers.py`)
+   - `python3 -I tools/pair_files.py . file_pairs.json`
+   - `python3 -I tools/combine_dbs.py combined.db scan_Comanche055/*master.db scan_Luminary099/*master.db`, then
+     `python3 -I tools/sym_files.py combined.db sym_files_rows.json` (whole-program symmetry numbers) and
+     `python3 -I tools/chart_gen.py sym_files_rows.json figures/4_file_overlap_chart.json` (Figure 4 chart data; the PNG is drawn by hand from it)
+   - `python3 -I tools/viewer_data.py . viewer/data.json`; local twin viewer: inline `viewer/data.json` into `viewer/index.html` as `window.TWIN_DATA` -> `viewer/viewer_local.html`
+   - `python3 tools/link_length.py .` and `python3 tools/render_graphs.py . figures` (figures 1-3; numpy and Pillow)
    - `python3 -I tools/emulator_data.py .` (emulator: excerpts -> `emulator/index.html`)
    - `python3 tools/eggs_data.py . eggs/eggs.json`, then inline it: replace `__DATA__` in `eggs/template.html` -> `eggs/index.html`
-   - `python3 tools/link_length.py`, `tools/render_graphs.py` (figures), `tools/chart_gen.py`
-   - local twin viewer: inline `viewer/data.json` into `viewer/index.html` as `window.TWIN_DATA` -> `viewer/viewer_local.html`
-4. Article HTML: `pandoc article.md -s --embed-resources --css tools/article.css -o article.html`
+4. Lineages (`later_missions/`, `earlier_missions/`) and CM/LM sharing (`shared_code/`): per comparison, `tools/sfs_pairs.py`
+   (`SFS_ALIGN=1`), `tools/lineage_layers.py`, `tools/line_survival.py`; then `tools/later_missions_report.py`,
+   `tools/earlier_missions_report.py`, `tools/shared_code_report.py`, `tools/rankin_check.py`. Commands in each `FINDING.md`.
+5. Apollo 12 twins: four `tools/sfs_pairs.py` runs into `apollo12/`, then `python3 -I tools/apollo12_twins.py . .` (see `apollo12/FINDING.md`).
+6. Lineage viewer and Moon trips: `python3 -I tools/lineage_data.py . .`, then `python3 -I tools/moontrips_chart.py .`.
+   Post 5's failure count: `python3 -I tools/alarm_ladder.py .`.
+7. Article HTML: `pandoc article.md -s --embed-resources --css tools/article.css -o article.html`
 
-All numbers in the article and viewers are from scans at engine d8f2a8175d (pre-merge of gitgalaxy#9977); re-run on the merged engine is open.
+The studies' numbers (`twins/`, `apollo12/`, `earlier_missions/`, `later_missions/`, `shared_code/`, `rankin_check/`,
+`lineage/`, `file_pairs.json`, `sfs_*.json`, `link_length_vs_random.json`, `viewer/data.json`) are from Virtual AGC
+`b2608ca` scanned at engine `fbe02c1647`, re-run 2026-12-03. For all 15 programs these scans are identical in routines,
+spans, links and body shapes to the earlier scans at engine d8f2a8175d.
 
 ## Mini articles
 
