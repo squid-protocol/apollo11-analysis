@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Would We Build It Differently Today?</title>
+  <title>Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -26,7 +26,8 @@
 </head>
 <body>
 <header id="title-block-header">
-<h1 class="title">Would We Build It Differently Today?</h1>
+<h1 class="title">Does the Apollo 11 Architecture Stand Up to Modern-Day
+Standards?</h1>
 <p class="subtitle">Read through a modern lens, the core of Apollo 11’s
 software still stands. Hardware retired the parts built to save memory,
 and modern teams added walls, spares and checks around the rest.</p>
@@ -49,16 +50,17 @@ comparisons with today’s practice rest on published sources listed at
 the end.</p>
 </blockquote>
 <h2 id="a-reset-on-mars">A reset on Mars</h2>
-<p>In July 1997, a few days after it landed, NASA’s Mars Pathfinder
-lander began resetting its computer, losing data each time. Engineers at
-JPL reproduced the problem on a copy of the hardware on Earth. A
+<p>In July 1997, soon after it landed, NASA’s Mars Pathfinder lander
+began resetting its computer, losing data each time. Engineers at JPL
+reproduced the problem on a copy of the hardware on Earth. A
 low-priority task held a shared resource that a high-priority task
 needed, and medium-priority tasks kept the low-priority one from
 finishing and letting go. A check that the high-priority work finished
 on time caught the stall and reset the machine. The fix went up from
-Earth as a change to one setting in the operating system, which switched
-on <em>priority inheritance</em>. With it, a task holding a resource
-borrows the priority of the most urgent task waiting for it.</p>
+Earth as a small software patch that changed one setting in the
+operating system and switched on <em>priority inheritance</em>. With it,
+a task holding a resource borrows the priority of the most urgent task
+waiting for it.</p>
 <p>Every part of that story has a counterpart in Apollo 11’s lunar
 module computer of 1969. It too ran work by priority, guarded shared
 data with a lock, had a hardware watchdog, and recovered by restarting.
@@ -174,9 +176,9 @@ cycle. Even so, the flown program mixed the two, with navigation tied to
 a two-second beat and everything else by rank (<a
 href="16-math-against-the-clock.html">Math Against the Clock</a>,
 “Timetable or priority”). Modern flight software leans further toward
-the timetable. JPL’s F Prime and NASA’s core Flight System run their
-main work in fixed-rate groups driven by a clock, and avionics built to
-the ARINC 653 standard gives each application a fixed slice of every
+the timetable. JPL’s F Prime and NASA’s core Flight System can run their
+regular work in fixed-rate groups driven by a clock, and avionics built
+to the ARINC 653 standard gives each application a fixed slice of every
 cycle. A timetable is easier to check, and checking has become the
 expensive part.</p>
 <p>The theory behind proving that a priority schedule meets its
@@ -211,8 +213,8 @@ spares and safe mode</h2>
 restart on any of eight conditions, among them a parity failure, a
 failing clock and a program that stopped checking in with a watchdog (<a
 href="https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf">LUMINARY
-Memo #225</a>, 1971). Its software could also restart on purpose. A
-software restart kept every stored number, emptied the queue of work,
+Memo #225</a>, 8 July 1971). Its software could also restart on purpose.
+A software restart kept every stored number, emptied the queue of work,
 and started the protected jobs and tasks again from their last
 checkpoints, and the flown program makes 131 checkpoint calls. During
 the landing it restarted five times, once for each 1201 and 1202 alarm
@@ -237,15 +239,17 @@ build differently</h2>
 <p>Four additions change the picture, and they are real.</p>
 <ul>
 <li><strong>Spare computers.</strong> The lunar module carried one main
-computer and a separate, simpler Abort Guidance System that could fly
-the ascent if the main one failed. The Space Shuttle went further, with
-four computers running the same software and comparing results, plus a
-fifth running separately written backup software. Crewed and critical
-spacecraft still fly redundant computers.</li>
+computer and a separate, simpler Abort Guidance System that could abort
+a landing and fly the ascent if the main one failed. The Space Shuttle
+went further, with four computers running the same software and
+comparing results, plus a fifth running separately written backup
+software. Crewed and critical spacecraft still fly redundant
+computers.</li>
 <li><strong>Safe mode.</strong> For most faults, Apollo’s programmers
 chose to keep going (<a href="12-carry-on.html">Carry On</a>). A robotic
-spacecraft today usually does the opposite outside critical events. It
-stops what it is doing, points at the Sun and Earth, and waits for
+spacecraft today usually does the opposite, except during events such as
+a landing or an orbit insertion. It stops what it is doing, turns to
+keep its power and its radio link to Earth, and waits for
 instructions.</li>
 <li><strong>Walls between programs.</strong> Partitioned avionics gives
 each application its own memory and its own slice of time, so one cannot
@@ -253,23 +257,79 @@ starve or overwrite another. That would not have stopped the rendezvous
 radar, which stole cycles in the hardware below any software. It does
 stop the software version of the same problem.</li>
 <li><strong>Checking tools.</strong> Model checkers explore every
-ordering of concurrent events, which is where timing bugs hide, and
-Holzmann’s SPIN is one. Static analyzers and code generated from
-verified models also catch faults before flight.</li>
+ordering of concurrent events in a model of the design, which is where
+timing bugs hide, and Holzmann’s SPIN is one. Static analyzers and code
+generated from verified models also catch faults before flight.</li>
 </ul>
 <p>All four sit around the core. None of them replaces the priority
 scheduler, the memory owned before flight, the checkpoints and the
 restart, or the plan for what to drop. They add walls, spares and checks
 around those.</p>
-<h2 id="what-a-better-language-buys">What a better language buys</h2>
+<h2 id="what-better-tools-buy">What better tools buy</h2>
 <p>A modern language would make the code easier to read and review, and
-types and contracts would rule out some faults outright. How many is
-hard to say from one program. Our tooling study tested three simple text
-checks, which is less than a language. They caught four flown faults,
-and a fifth memory clash slipped past them. One reviewer’s reading of
-the 25 flown faults guessed that typed, contract-checked code might have
-closed five or six of them and a model checker several more. That is a
-guess, and the 25 are only the faults that got past MIT’s testing.</p>
+some faults could not be written in it at all. To count them, three
+readers sorted the 25 known faults that flew on Apollo 11, each working
+alone: two Claude agents and one Gemini agent. For each fault they named
+the cheapest modern technique that would have caught it before flight,
+if the team did not already know about the fault. The categories and the
+scoring were written down before any reader started (<a
+href="methods/13-the-bugs-that-flew.html#the-fault-sort-post-15">methods</a>).</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cheapest technique that catches it</th>
+<th>All three agree</th>
+<th>Majority of three</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A modern language</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>An analyzer or contracts</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Model checking a model of the design</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Only someone who knows the intended behavior</td>
+<td>10</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>A design choice, not a defect</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>The readers agreed on 22 of the 25 faults, and the Gemini reader
+agreed with each Claude reader at least as often as the two Claude
+readers agreed with each other. Modern tools reach about half the
+faults, 11 to 13 of 25. The language and analyzer catches are mostly
+faults born of 1960s tricks, such as a jump that lands in the middle of
+the wrong kind of code, or two programs sharing cells to save memory.
+The model-checking catches are restart and timing faults, and those need
+someone to write a model of the design first. The other 11 needed
+someone who knew what the program was supposed to do: a wrong alarm
+class, a deadband left from an earlier phase, a radar check that raised
+a false alarm during a routine zeroing. Our <a
+href="18-would-modern-tooling-have-helped.html">tooling study</a>’s three
+simple text checks caught 4. The 25 are only the faults that got past
+MIT’s testing, and the readers knew each one had been found, which
+favors the tools.</p>
 <p>A better language buys fewer bugs of some kinds. It buys no memory
 and no machine time, and those were Apollo’s bottlenecks. The faults
 that hurt modern missions include the old kinds too. Ariane 5 broke up
@@ -296,28 +356,33 @@ easy. The work moved to checking far more software than Apollo carried,
 in more combinations, on hardware whose timing is harder to predict.</p>
 <p>Apollo 11’s lunar module could not take new code in flight; its
 program was woven into rope. The fix for the radar that stole its time,
-PCR 848, was written three days after the landing and flew four months
-later, in Apollo 12’s rope. Pathfinder’s fix went up from Mars mission
-control as one changed setting.</p>
+PCR 848, was written three days after the landing and flew about four
+months later, in Apollo 12’s rope. Pathfinder’s fix went up from JPL as
+a patch that changed one setting.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
-<li><label><input type="checkbox" />Owner: title (publisher suggests a
-statement, e.g. “Faster Chips, Same Problems”), subtitle and placement
-(drafted as post 15).</label></li>
+<li><label><input type="checkbox" checked="" />Owner 2026-12-04: title
+“Does the Apollo 11 Architecture Stand Up to Modern-Day
+Standards?”.</label></li>
+<li><label><input type="checkbox" />Owner: placement (drafted as post
+15).</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-04: fact-check
 applied (Pathfinder per Jones and Reeves 1997; Power of 10 rules 2-3;
 Liu and Layland; Candea and Fox; IEEE 754 format; Perseverance RAD750
 memory ratios; restart-kept-autopilot claim removed; core sets lent from
 a fixed pool).</label></li>
-<li><label><input type="checkbox" />Verify claims added in the rewrite,
-after the fact-check: F Prime and cFS fixed-rate groups, ARINC 653
-partitioning, Shuttle four-plus-one computers, the lunar module’s Abort
-Guidance System role, SPIN, Ariane 5 (1996) and Mars Climate Orbiter
-(1999) causes, robotic safe-mode behavior, interpreters flown for
-command scripts. Add sources.</label></li>
-<li><label><input type="checkbox" />“One reviewer’s reading … five or
-six … several more”: keep as a labeled guess, or replace with a
-two-reader sort of all 25 faults (owner’s call).</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-04: claims added
+in the rewrite verified (fact-check-2.md); wording narrowed on the
+Pathfinder patch, safe mode and SPIN; sources added. Was: F Prime and
+cFS fixed-rate groups, ARINC 653 partitioning, Shuttle four-plus-one
+computers, the lunar module’s Abort Guidance System role, SPIN, Ariane 5
+(1996) and Mars Climate Orbiter (1999) causes, robotic safe-mode
+behavior, interpreters flown for command scripts. Add
+sources.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-04: the guess
+replaced by the registered three-reader fault sort
+(research/fault-sort/RESULTS.md; owner asked for the Gemini
+reader).</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-04:
 eight-reviewer pass applied (structure, concessions, Kepler lock,
 hardware watchdog, P64 restart limit, language claim scoped, “millions”
@@ -378,9 +443,95 @@ class="uri">https://www.nasa.gov/katherine-johnson-ivv-facility/</a>.</li>
 MB DRAM, 2 GB flash): <a
 href="https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/"
 class="uri">https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/</a>.</li>
-<li>LUMINARY Memo #225, 1971, hardware restart conditions: <a
+<li>P. Volante, LUMINARY Memo #225, “Failure Protection of the PGNCS/AGS
+RR Data Transfer”, 8 July 1971, hardware restart conditions: <a
 href="https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf"
 class="uri">https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf</a>.</li>
+<li>JPL, F Prime user manual, “Rate Group” design pattern: <a
+href="https://fprime.jpl.nasa.gov/devel/docs/user-manual/design-patterns/rate-group/"
+class="uri">https://fprime.jpl.nasa.gov/devel/docs/user-manual/design-patterns/rate-group/</a>.</li>
+<li>NASA Goddard, core Flight System Scheduler application (SCH),
+README: <a href="https://github.com/nasa/SCH"
+class="uri">https://github.com/nasa/SCH</a>.</li>
+<li>Federal Aviation Administration, “Commercial Off-The-Shelf Real-Time
+Operating System and Architectural Considerations”, DOT/FAA/AR-03/77,
+February 2004, Sections 3.3.1 and 4.3 (ARINC 653 time partitioning): <a
+href="https://www.faa.gov/sites/faa.gov/files/aircraft/air_cert/design_approvals/air_software/03-77_COTS_RTOS.pdf"
+class="uri">https://www.faa.gov/sites/faa.gov/files/aircraft/air_cert/design_approvals/air_software/03-77_COTS_RTOS.pdf</a>.</li>
+<li>R. C. Ferguson, B. L. Peterson and H. C. Thompson, “System Software
+Framework for System of Systems Avionics”, United Space Alliance, NASA
+NTRS 20070018869, Section 2 (ARINC 653 space and time partitioning): <a
+href="https://ntrs.nasa.gov/api/citations/20070018869/downloads/20070018869.pdf"
+class="uri">https://ntrs.nasa.gov/api/citations/20070018869/downloads/20070018869.pdf</a>.</li>
+<li>P. M. Kurten, “Apollo Experience Report: Guidance and Control
+Systems: Lunar Module Abort Guidance System”, NASA TN D-7990, July 1975:
+<a
+href="https://ntrs.nasa.gov/api/citations/19750018954/downloads/19750018954.pdf"
+class="uri">https://ntrs.nasa.gov/api/citations/19750018954/downloads/19750018954.pdf</a>.</li>
+<li>NASA Johnson Space Center, “Computers at NASA”, NP-1994-11-001JSC,
+1994 (Shuttle PASS redundant set and BFS): <a
+href="https://webharvest.gov/peth04/20041027050759/http:/www.jsc.nasa.gov/news/factsheets/computers.pdf"
+class="uri">https://webharvest.gov/peth04/20041027050759/http:/www.jsc.nasa.gov/news/factsheets/computers.pdf</a>.</li>
+<li>J. E. Tomayko, <em>Computers in Spaceflight: The NASA
+Experience</em>, NASA CR-182505, 1988, Chapter 4 (Shuttle computers; BFS
+kept separate from PASS): <a
+href="https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch4-4.html"
+class="uri">https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch4-4.html</a>
+and <a
+href="https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch4-5.html"
+class="uri">https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch4-5.html</a>.</li>
+<li>NASA, Orion “Avionics and Software” (four flight computer modules;
+dissimilar backup flight software): <a
+href="https://www.nasa.gov/reference/avionics-and-software/"
+class="uri">https://www.nasa.gov/reference/avionics-and-software/</a>.</li>
+<li>Aviation Week, “Dragon’s ‘Radiation-Tolerant’ Design”, 20 November
+2012 (interview with SpaceX’s John Muratore): <a
+href="https://aviationweek.com/dragons-radiation-tolerant-design"
+class="uri">https://aviationweek.com/dragons-radiation-tolerant-design</a>.</li>
+<li>NASA, <em>Basics of Space Flight</em>, Chapter 11, “Fault Protection
+and Safing”: <a
+href="https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/"
+class="uri">https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/</a>.</li>
+<li>NASA Software Engineering Handbook, topic 9.10, “Initialization -
+Safe Mode” (JPL requirement: “a safe, sustainable, ground commandable
+mode”): <a href="https://swehb.nasa.gov/x/eQMfBg"
+class="uri">https://swehb.nasa.gov/x/eQMfBg</a>.</li>
+<li>JPL, “Juno Spacecraft in Safe Mode for Latest Jupiter Flyby”, 19
+October 2016: <a
+href="https://www.jpl.nasa.gov/news/juno-spacecraft-in-safe-mode-for-latest-jupiter-flyby-scientists-intrigued-by-data-from-first-flyby/"
+class="uri">https://www.jpl.nasa.gov/news/juno-spacecraft-in-safe-mode-for-latest-jupiter-flyby-scientists-intrigued-by-data-from-first-flyby/</a>.</li>
+<li>G. J. Holzmann, “The Model Checker SPIN”, <em>IEEE Transactions on
+Software Engineering</em> 23(5):279-295, May 1997, <a
+href="https://doi.org/10.1109/32.588521"
+class="uri">https://doi.org/10.1109/32.588521</a>.</li>
+<li>J. L. Lions (chair), “Ariane 5 Flight 501 Failure: Report by the
+Inquiry Board”, ESA and CNES, Paris, 19 July 1996: <a
+href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf"
+class="uri">https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf</a>;
+text copy: <a href="https://www.di.unito.it/~damiani/ariane5rep.html"
+class="uri">https://www.di.unito.it/~damiani/ariane5rep.html</a>.</li>
+<li>Mars Climate Orbiter Mishap Investigation Board, “Phase I Report”,
+NASA, 10 November 1999, Section 4 (root cause): <a
+href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf"
+class="uri">https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf</a>.</li>
+<li>NASA, “Virtual Machine Language Controls Remote Devices”,
+<em>Spinoff</em> 2013 (VML interprets operator-written scripts on
+board): <a
+href="https://ntrs.nasa.gov/api/citations/20140000107/downloads/20140000107.pdf"
+class="uri">https://ntrs.nasa.gov/api/citations/20140000107/downloads/20140000107.pdf</a>.</li>
+<li>ECSS, “Space engineering: Spacecraft on-board control procedures”,
+ECSS-E-ST-70-01C, 16 April 2010: <a
+href="https://ecss.nl/wp-content/uploads/standards/ecss-e/ECSS-E-ST-70-01C16April2010.pdf"
+class="uri">https://ecss.nl/wp-content/uploads/standards/ecss-e/ECSS-E-ST-70-01C16April2010.pdf</a>.</li>
+<li>JPL, Mars Pathfinder mission status, 15 July 1997 (resets on July 5,
+10, 11 and 14), copy of the mission site: <a
+href="https://www.andrew.cmu.edu/user/dc88/default.html"
+class="uri">https://www.andrew.cmu.edu/user/dc88/default.html</a>.
+Replace with a JPL-hosted copy if one is found.</li>
+<li>D. Eyles, “Tales from the Lunar Module Guidance Computer”, AAS
+04-064, 2004 (P64 restarts “could not shed load”; PCR 848 dated 23 July
+1969, ref. 24): <a href="https://www.doneyles.com/LM/Tales.html"
+class="uri">https://www.doneyles.com/LM/Tales.html</a>.</li>
 </ul>
 </body>
 </html>

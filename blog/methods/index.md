@@ -44,7 +44,7 @@ Terms used across the series (rope, erasable, interpreter, core set, VAC area, r
 | 12. [The People in the Code](../10-the-people-in-the-code.md) | none yet |
 | 13. [The Bugs That Flew to the Moon](../17-the-bugs-that-flew.md) | [The bug catalogue and the viewer](13-the-bugs-that-flew.md) |
 | 14. [Would Modern Tooling Have Helped the Apollo 11 Project?](../18-would-modern-tooling-have-helped.md) | [The three-checks study](13-the-bugs-that-flew.md#the-three-checks-study) |
-| 15. [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](../19-would-we-build-it-differently.md) | none yet |
+| 15. [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](../19-would-we-build-it-differently.md) | [The fault sort](13-the-bugs-that-flew.md#the-fault-sort-post-15) |
 
 ## What we could not check
 

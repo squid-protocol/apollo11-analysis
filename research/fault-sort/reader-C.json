@@ -1,0 +1,202 @@
+[
+ {
+  "row": 1,
+  "id": "LNY-66",
+  "category": "A",
+  "hw": "Y",
+  "confidence": "medium",
+  "reason": "Static shared-variable ownership analysis flags RTSTDEX..RFAILCNT (R04/R77) and aliased LMPOS (LPS20.1/R65 in P25) at ERASABLE_ASSIGNMENTS 1267-1278 as having two concurrent unsynchronized writers."
+ },
+ {
+  "row": 2,
+  "id": "LNY-61",
+  "category": "M",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "Model checking restarts against the generic property that every restart resumes with needed state flags resuming after GRP2PC (P20-P25 3834, 3898) with index register X1 uninitialized before SRR* 0,1."
+ },
+ {
+  "row": 3,
+  "id": "LNY-71",
+  "category": "L",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "A compiled structured language prevents branching to an instruction offset (CLRGO FSPASFLG R21LEM7 +1 at P20-P25 969-971) that lands on a basic TC INTPRET instruction from interpretive code."
+ },
+ {
+  "row": 4,
+  "id": "LNY-72",
+  "category": "M",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "Model checking the generic property that a recurring alarm can be stopped flags that V32E at POSALARM (SERVICER 1652) exits without setting LRBYBIT, leaving POS2CHK (SERVICER 749-787) firing alarm 511 every 2 seconds unstoppably."
+ },
+ {
+  "row": 5,
+  "id": "LNY-74",
+  "category": "A",
+  "hw": "Y",
+  "confidence": "high",
+  "reason": "Static data-flow and alias analysis flags that LOCSAM writes VMOON, which overlays live VEC1 (ERASABLE_ASSIGNMENTS 1473, 1488), clobbering VEC1 between its store and subsequent read in P57."
+ },
+ {
+  "row": 6,
+  "id": "LNY-63",
+  "category": "R",
+  "hw": "N",
+  "confidence": "medium",
+  "reason": "Passing valid task address ZOOM (P40ZOOMA, also scheduled by 3.3SPOT) to KILLTASK (BURN,_BABY,_BURN 596, 639-640) compiles and runs cleanly, so catching that P40ZOOM survives to throttle up early on relight requires spec review or testing."
+ },
+ {
+  "row": 7,
+  "id": "LNY-64",
+  "category": "M",
+  "hw": "N",
+  "confidence": "medium",
+  "reason": "Model checking restarts against generic restart-recovery liveness flags that restarting via 3.3SPOT (ZOOM = P40ZOOMA at BURN,_BABY,_BURN 596) drops P63ZOOM, leaving P63 permanently stuck in P63DISPS -2 without ever entering landing guidance."
+ },
+ {
+  "row": 8,
+  "id": "LNY-73",
+  "category": "L",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "Structured control flow prevents the off-by-one relative numeric branch TCF -6 (BURN,_BABY,_BURN 767) that jumps into the preceding block's TCF COMFAIL2 (line 759) instead of CAF V06N61."
+ },
+ {
+  "row": 9,
+  "id": "LNY-62",
+  "category": "R",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "DB is already validly initialized to a prior deadband, so noticing that P70-P71 (P70-P71 154-158) omits resetting DB to 1 degree requires knowing the abort autopilot specification."
+ },
+ {
+  "row": 10,
+  "id": "LNY-58",
+  "category": "L",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "Typed booleans and structured conditionals prevent testing sign-bit flag LRBYBIT (BIT15) with signed 4-way CCS A (EXTENDED_VERBS 813-816), where TC ALM/END is unreachable dead code and the negative branch skips into CHECKRR."
+ },
+ {
+  "row": 11,
+  "id": "LNY-67",
+  "category": "R",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "Calling TC POODOO instead of TC MODABORT (BAILOUT1) for alarm 1210 in GOMANUR (IMU_MODE_SWITCHING_ROUTINES 859-860) is syntactically and dynamically valid, so only a review against the GSOP flags the wrong alarm class."
+ },
+ {
+  "row": 12,
+  "id": "LNY-69",
+  "category": "L",
+  "hw": "N",
+  "confidence": "medium",
+  "reason": "High-level expressions and structured control flow eliminate AGC's 4-way CCS E slot-packing idiom (TJET_LAW 157-160), which skips AD -3DEG on E = +/-0 and miscomputes |E| - 3DEG - FIREDB when FIREDB is negative."
+ },
+ {
+  "row": 13,
+  "id": "ACB L1",
+  "category": "R",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "Testing the AUTO discrete in CHAN31 before checking MODREG == 66 at STABL? (LUNAR_LANDING_GUIDANCE_EQUATIONS 203-212) has no generic code or concurrency defect, so flagging the extra execution path in P66 requires mode-spec review or simulation."
+ },
+ {
+  "row": 14,
+  "id": "ACB L2",
+  "category": "A",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "Static range and array-bounds analysis flags EXTLOGIC (LUNAR_LANDING_GUIDANCE_EQUATIONS 702-703) indexing the 2-element table TENDBRAK/TENDAPPR with WCHPHASE = -1 (IGNALG), performing an out-of-bounds read of ZOOMTIME."
+ },
+ {
+  "row": 15,
+  "id": "LNY-76",
+  "category": "R",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "HCALC and HCALC1 have identical types, units, and scaling (PINBALL_NOUN_TABLES 726), so detecting that Noun 60 references the 2-second HCALC instead of the 1-second HCALC1 requires checking against the P66 display update spec."
+ },
+ {
+  "row": 16,
+  "id": "LNY-68",
+  "category": "M",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "Model checking concurrent interleavings flags that P57 JUSTTRIM (P51-P53 1839-1850) calls IMUFINE/IMUSTALL while background NBDONLY holds MODECADR, colliding on the single-owner IMU device with a 1210 alarm."
+ },
+ {
+  "row": 17,
+  "id": "LNY-87",
+  "category": "R",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "Posting the answerable flashing V50N72 display via TC R21DISP in R21END (P20-P25 934-936) violates no generic property, so noticing it should be bypassed on the lunar surface requires checking against the GSOP."
+ },
+ {
+  "row": 18,
+  "id": "Memo #94/7",
+  "category": "R",
+  "hw": "N",
+  "confidence": "medium",
+  "reason": "Leaving the DAP out of minimum-impulse mode in P68 (THE_LUNAR_LANDING 295-302) has no code or generic-property error and requires a flight-operations or safety review to recognize the risk of surface RCS firings in ATT HOLD."
+ },
+ {
+  "row": 19,
+  "id": "LNY-79",
+  "category": "D",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "Keeping the 1-degree PFLITEDB deadband into P64 (LUNAR_LANDING_GUIDANCE_EQUATIONS 269-277) was a deliberate control-law tuning choice retained for Apollo 11 rather than a coding or spec defect."
+ },
+ {
+  "row": 20,
+  "id": "LNY-89",
+  "category": "R",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "Guarding the no-backward-integration check in P00HCHK with MODREG == 0 (INTEGRATION_INITIALIZATION 762-766) is valid because other modes intentionally integrate backwards, so catching the P00/P27 interaction requires requirements testing or simulation."
+ },
+ {
+  "row": 21,
+  "id": "LNY-90",
+  "category": "M",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "Model checking the generic property that every displayed request can be answered flags that P63IGN (BURN,_BABY,_BURN 451-453, 956) enters P63DISPS -2 bypassing FLUNDISP (LUNAR_LANDING_GUIDANCE_EQUATIONS 849-862), overwriting flashing V97N63 every 2 seconds."
+ },
+ {
+  "row": 22,
+  "id": "LNY-81",
+  "category": "A",
+  "hw": "Y",
+  "confidence": "high",
+  "reason": "Static ownership and data-race analysis flags TANG (ERASABLE_ASSIGNMENTS 597, P20-P25 2612, 2622, 4817-4820) as a single unprotected global written by both Pinball Noun 73 crew loads and background RR designate/R29 routines."
+ },
+ {
+  "row": 23,
+  "id": "PCR 847",
+  "category": "R",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "Requiring both |dot(losvec, YNBPIP)| < SIN5DEG and RDOT >= 40FPS to exit vertical rise (ASCENT_GUIDANCE 443-455) is well-typed reachable math, so spotting possible pitchover lock-out requires guidance-law analysis or flight simulation."
+ },
+ {
+  "row": 24,
+  "id": "PCR 848",
+  "category": "R",
+  "hw": "Y",
+  "confidence": "high",
+  "reason": "Omitting a CHAN12 RR CDU zero command in NORRGMON (T4RUPT_PROGRAM 1290, 1363) when RR is not in LGC mode violates no software property and can only be identified from knowledge of the RR CDU cycle-stealing hardware fault."
+ },
+ {
+  "row": 25,
+  "id": "LNY-91",
+  "category": "R",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "Testing only RCDUFBIT without masking out RR CDU zeroing in RRCDUCHK (T4RUPT_PROGRAM 1207-1210) is valid logic that can only be flagged by knowing the hardware spec that CDU-fail transiently asserts during a CDU zero."
+ }
+]

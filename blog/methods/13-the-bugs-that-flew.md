@@ -1,6 +1,6 @@
 ---
 title: "How we measured: The Bugs That Flew to the Moon"
-subtitle: "Methods for posts 13 and 14: the bug catalogue, the viewer, and the three-checks study"
+subtitle: "Methods for posts 13, 14 and 15: the bug catalogue, the viewer, the three-checks study and the fault sort"
 ---
 
 > **Draft.** Methods for [The Bugs That Flew to the Moon](../17-the-bugs-that-flew.md) and [Would Modern Tooling Have Helped the Apollo 11 Project?](../18-would-modern-tooling-have-helped.md). Series-wide rules are on [How we measured](index.md); terms are in the [glossary](glossary.md).
@@ -33,3 +33,12 @@ subtitle: "Methods for posts 13 and 14: the bug catalogue, the viewer, and the t
   - Two interpretive store operands were unresolved.
   - Scaling and overflow were not checked, since the scale factors live only in comments.
   - Three simple checks are not "modern tooling" in general; model checkers and timing analysis target the logic and timing faults these missed, at a cost we did not measure.
+
+## The fault sort (post 15)
+
+- **Question.** For each of the same 25 flown faults, which is the cheapest modern technique that would have caught it before flight, applied by a team that did not know about the fault: a modern *language* (the code could not be written or would not compile), a generic *analyzer* or contract, *model checking* against generic properties (every restart resumes with the state it needs, every alarm can be stopped, every displayed request can be answered, no two activities write one variable), only a review or test written from the *spec*, or a *design choice* no check would flag. Each reader also marked whether modern hardware alone would remove the fault.
+- **Registered first.** The categories, procedure and scorer were committed before any reader ran ([registration](https://github.com/squid-protocol/apollo11-analysis/blob/main/research/fault-sort/REGISTRATION.md)); a third reader from a different model was added by a dated [amendment](https://github.com/squid-protocol/apollo11-analysis/blob/main/research/fault-sort/AMENDMENT-1.md), also before any results.
+- **Readers.** Two Claude agents and one Gemini agent (Gemini 4 Neon, High), each alone, each reading the catalogue and the cited Luminary 099 lines, none shown the others' answers, the posts or the reviews.
+- **Agreement.** The two Claude readers agree on 22 of 25 faults (Cohen's kappa 0.83). Gemini agrees with them on 24 and 23 (kappa 0.94 and 0.89), so the agreement is not a same-model effect. All three agree on the same 22.
+- **Result.** Where all three agree: language 3, analyzer 3, model checking 5, spec 10, design choice 1, so tools reach 11 of 25. Each split fault has a two-of-three majority; counting those, tools reach 13 of 25 (language 4, analyzer 4, model checking 5) and 11 need someone who knows the intended behavior. All three readers say modern hardware alone removes 3 faults (two memory overlays and PCR 848); two of three say 5. Full tables: [results](https://github.com/squid-protocol/apollo11-analysis/blob/main/research/fault-sort/RESULTS.md).
+- **Limits.** The readers know the faults were found, so hindsight favors the tools. The 25 are faults that got past MIT's testing. "Within reach" of model checking assumes the team writes a model of the design.

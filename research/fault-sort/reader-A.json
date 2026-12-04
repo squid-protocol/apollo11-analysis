@@ -1,0 +1,202 @@
+[
+ {
+  "row": 1,
+  "id": "LNY-66",
+  "category": "A",
+  "hw": "Y",
+  "confidence": "medium",
+  "reason": "ERASABLE_ASSIGNMENTS overlays LMPOS EQUALS RTSTDEX, so R04/R77 test storage and LPS20.1 (R65 in P25) share cells; a shared-variable/two-owner data-flow check across activities that can run together flags it, and with separate variables it cannot arise."
+ },
+ {
+  "row": 2,
+  "id": "LNY-61",
+  "category": "M",
+  "hw": "N",
+  "confidence": "medium",
+  "reason": "SHAFTBQ/TRUNBQ call RADARANG (which sets index register X1) and only then GRP2PC, so a restart resumes after RADARANG with X1 unset; exploring restarts at every point against 'restart resumes with the state it needs' finds it."
+ },
+ {
+  "row": 3,
+  "id": "LNY-71",
+  "category": "L",
+  "hw": "Y",
+  "confidence": "high",
+  "reason": "Interpretive CLRGO targets R21LEM7 +1, which is the basic instruction TC INTPRET; a jump into the middle of another routine in a different instruction set cannot be written with structured control flow (the interpreter itself exists to save memory)."
+ },
+ {
+  "row": 4,
+  "id": "LNY-72",
+  "category": "M",
+  "hw": "N",
+  "confidence": "medium",
+  "reason": "V32E on the 523 alarm ends HIGATJOB but SERVICER's POS2CHK keeps reaching LRPOSALM and storing 511 every pass; the generic 'an alarm can be stopped' property fails on the path after the terminate response."
+ },
+ {
+  "row": 5,
+  "id": "LNY-74",
+  "category": "A",
+  "hw": "Y",
+  "confidence": "medium",
+  "reason": "VEC1 EQUALS STARAD +12D is the same cell as VMOON, which LOCSAM writes while P57 still holds VEC1; aliasing/live-variable analysis flags a live value clobbered by a callee, and separate storage removes it."
+ },
+ {
+  "row": 6,
+  "id": "LNY-63",
+  "category": "R",
+  "hw": "N",
+  "confidence": "low",
+  "reason": "COMFAIL2 does KILLTASK ZOOM where ZOOM = P40ZOOMA while the waiting task is P40ZOOM; the label is a legal task entry (the restart table schedules it), so only someone knowing which task must be cancelled after an engine fail would see the mismatch."
+ },
+ {
+  "row": 7,
+  "id": "LNY-64",
+  "category": "M",
+  "hw": "N",
+  "confidence": "medium",
+  "reason": "Restart table 3.3SPOT reschedules ZOOM (= P40ZOOMA, only a phase change) instead of the P63ZOOM that was waiting, so a restart in the ignition-to-throttle-up window loses throttle-up and LUNLAND; a 'restart resumes at a valid point with the state it needs' check finds the post-restart run differs."
+ },
+ {
+  "row": 8,
+  "id": "LNY-73",
+  "category": "L",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "The V06N61 recycle branch is TCF -6, a miscounted relative jump that lands on TCF COMFAIL2 (116 has TCF -5); relative-offset jumps do not exist in a structured language, where recycle would be a loop."
+ },
+ {
+  "row": 9,
+  "id": "LNY-62",
+  "category": "R",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "ABRTJASK never sets DB, so P70/P71 inherit whatever deadband was last set; DB is always initialized somewhere, so no generic tool flags it, only the spec that aborts run at 1 degree."
+ },
+ {
+  "row": 10,
+  "id": "LNY-58",
+  "category": "L",
+  "hw": "Y",
+  "confidence": "medium",
+  "reason": "CS FLGWRD11 / MASK LRBYBIT / CCS A tests a flag in bit 15, the sign bit, so the result is only +0 or negative and the TC ALM/END branch is dead; a Boolean flag test in a typed language cannot hit this sign-bit trap (value-range analysis would also report the branch unreachable)."
+ },
+ {
+  "row": 11,
+  "id": "LNY-67",
+  "category": "R",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "GOMANUR calls POODOO 1210 where the GSOP says BAILOUT; both are valid alarm calls, so only a review against the GSOP catches the wrong alarm class."
+ },
+ {
+  "row": 12,
+  "id": "LNY-69",
+  "category": "L",
+  "hw": "Y",
+  "confidence": "medium",
+  "reason": "ERRTEST's CCS four-way branch adds -3DEG on the positive and negative paths but skips it for E = +0/-0, so a negative FIREDB can command max jets; with abs() on a two's-complement machine the skipped-subtraction path cannot be written."
+ },
+ {
+  "row": 13,
+  "id": "ACB L1",
+  "category": "R",
+  "hw": "N",
+  "confidence": "medium",
+  "reason": "STABL? exits to GUILDRET on the attitude-hold discrete before testing MODREG = 66, so P66 with the DAP in AUTO runs the full automatic guidance pass; legal mode logic that only a spec for P66-in-AUTO would reject."
+ },
+ {
+  "row": 14,
+  "id": "ACB L2",
+  "category": "R",
+  "hw": "N",
+  "confidence": "low",
+  "reason": "On a phase switch EXTLOGIC exits via INDEX WCHPHOLD / TCF WHATEXIT (EXBRAK) instead of EXGSUB back to the ignition algorithm; structured call/return would remove this exact jump, but the trigger is grossly bad initial conditions that only spec-driven testing or simulation exercises (and did)."
+ },
+ {
+  "row": 15,
+  "id": "LNY-76",
+  "category": "R",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "Noun 60 table entry points at HCALC instead of HCALC1; both are valid altitude cells, so only someone knowing which is refreshed every second would notice."
+ },
+ {
+  "row": 16,
+  "id": "LNY-68",
+  "category": "M",
+  "hw": "N",
+  "confidence": "medium",
+  "reason": "JUSTTRIM calls IMUFINE and IMUPULSE while the compensation routine may be torquing gyros, giving the 1210 'two programs using the same device'; checking orderings against 'no two activities use one exclusive device at once' finds it."
+ },
+ {
+  "row": 17,
+  "id": "LNY-87",
+  "category": "R",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "R21END always goes to R21DISP (V50N72 main-lobe verify) without excluding P22; the display is legal code and only the GSOP says P22 should skip it."
+ },
+ {
+  "row": 18,
+  "id": "RCS surface",
+  "category": "R",
+  "hw": "N",
+  "confidence": "medium",
+  "reason": "P68 zeroes attitude error and sets a 5-degree deadband but leaves the DAP out of minimum-impulse; whether jets may fire on the surface in ATT HOLD is a requirement, not something a generic tool sees."
+ },
+ {
+  "row": 19,
+  "id": "LNY-79",
+  "category": "D",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "P64 keeps the 1-degree PFLITEDB deadband by design; the oscillation is closed-loop behavior MIT chose not to change for Apollo 11."
+ },
+ {
+  "row": 20,
+  "id": "LNY-89",
+  "category": "R",
+  "hw": "N",
+  "confidence": "medium",
+  "reason": "P00HCHK uses MODREG = 0 (BHIZ MODREG) as the proxy for 'P00 integration, no backward integration', which P27 invalidates during uplink; a legal read of a mode register that only knowledge of the intended P00/P27 behavior flags."
+ },
+ {
+  "row": 21,
+  "id": "LNY-90",
+  "category": "M",
+  "hw": "N",
+  "confidence": "medium",
+  "reason": "P63IGN sets AVGEXIT to P63DISPS -2, skipping the FLUNDISP check at DISPEXIT +3, so Servicer's V06N63 and the flashing V97N63 overwrite each other; the generic 'every displayed request is answered' property fails when the engine fails before throttle-up."
+ },
+ {
+  "row": 22,
+  "id": "LNY-81",
+  "category": "A",
+  "hw": "N",
+  "confidence": "medium",
+  "reason": "TANG is written both by the crew's Noun 73 load and by the designate/reposition code (TS TANG, XCH TANG) in concurrent activities; a shared-variable/race check reports two writers of one variable."
+ },
+ {
+  "row": 23,
+  "id": "PCR 847",
+  "category": "R",
+  "hw": "N",
+  "confidence": "medium",
+  "reason": "CHECKYAW leaves vertical rise only if the Y axis is within SIN5DEG and RDOT > 40FPS; the guard is legal and its restrictiveness is a requirements question, not a generic liveness failure."
+ },
+ {
+  "row": 24,
+  "id": "PCR 848",
+  "category": "R",
+  "hw": "Y",
+  "confidence": "high",
+  "reason": "T4RUPT sends no RR CDU zero bit when the select switch is not in LGC, letting the RR CDUs steal memory cycles; knowing that requires knowledge of the hardware, and cycle-stealing counter inputs are absent on modern computers."
+ },
+ {
+  "row": 25,
+  "id": "LNY-91",
+  "category": "R",
+  "hw": "N",
+  "confidence": "high",
+  "reason": "T4RUPT alarms on RCDUFBIT in P20/P22 even during an RR CDU zero, when the fail bit legitimately comes on; only hardware knowledge of the transient shows the check is wrong."
+ }
+]

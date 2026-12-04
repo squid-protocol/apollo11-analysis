@@ -19,7 +19,7 @@ limit are corrected. Modern-practice claims still need the fact-check's source l
 
 ## A reset on Mars
 
-In July 1997, a few days after it landed, NASA's Mars Pathfinder lander began resetting its computer, losing data each time. Engineers at JPL reproduced the problem on a copy of the hardware on Earth. A low-priority task held a shared resource that a high-priority task needed, and medium-priority tasks kept the low-priority one from finishing and letting go. A check that the high-priority work finished on time caught the stall and reset the machine. The fix went up from Earth as a change to one setting in the operating system, which switched on *priority inheritance*. With it, a task holding a resource borrows the priority of the most urgent task waiting for it.
+In July 1997, soon after it landed, NASA's Mars Pathfinder lander began resetting its computer, losing data each time. Engineers at JPL reproduced the problem on a copy of the hardware on Earth. A low-priority task held a shared resource that a high-priority task needed, and medium-priority tasks kept the low-priority one from finishing and letting go. A check that the high-priority work finished on time caught the stall and reset the machine. The fix went up from Earth as a small software patch that changed one setting in the operating system and switched on *priority inheritance*. With it, a task holding a resource borrows the priority of the most urgent task waiting for it.
 
 Every part of that story has a counterpart in Apollo 11's lunar module computer of 1969. It too ran work by priority, guarded shared data with a lock, had a hardware watchdog, and recovered by restarting. That raises the question this post tries to answer. If a team today were handed MIT's brief, would it build the software differently?
 
@@ -53,7 +53,7 @@ The lunar module's computer ran two kinds of work ([Math Against the Clock](16-m
 
 A modern flight computer runs a real-time operating system that does the same jobs with stronger tools. The operating system forces a switch at any instruction, instead of waiting for the running code to check. Shared data sits behind locks, and the locks bring Pathfinder's failure with them. Apollo's lock could in principle have produced the same kind of stall, though the flown program kept its use narrow.
 
-The bigger change runs the other way. MIT's Hal Laning, who designed the Executive, avoided a fixed timetable, a "boxcar" executive in Don Eyles's word, in which every piece of work gets a fixed slot in a fixed cycle. Even so, the flown program mixed the two, with navigation tied to a two-second beat and everything else by rank ([Math Against the Clock](16-math-against-the-clock.md), "Timetable or priority"). Modern flight software leans further toward the timetable. JPL's F Prime and NASA's core Flight System run their main work in fixed-rate groups driven by a clock, and avionics built to the ARINC 653 standard gives each application a fixed slice of every cycle. A timetable is easier to check, and checking has become the expensive part.
+The bigger change runs the other way. MIT's Hal Laning, who designed the Executive, avoided a fixed timetable, a "boxcar" executive in Don Eyles's word, in which every piece of work gets a fixed slot in a fixed cycle. Even so, the flown program mixed the two, with navigation tied to a two-second beat and everything else by rank ([Math Against the Clock](16-math-against-the-clock.md), "Timetable or priority"). Modern flight software leans further toward the timetable. JPL's F Prime and NASA's core Flight System can run their regular work in fixed-rate groups driven by a clock, and avionics built to the ARINC 653 standard gives each application a fixed slice of every cycle. A timetable is easier to check, and checking has become the expensive part.
 
 The theory behind proving that a priority schedule meets its deadlines, rate-monotonic scheduling, was published by Liu and Layland in 1973, four years after the landing. In practice teams still measure how long each piece of work takes and keep a margin, much as MIT estimated what each long calculation cost and fitted the work into the two-second beat.
 
@@ -65,7 +65,7 @@ Safety-critical code today makes the same choice by rule. Gerard Holzmann's "Pow
 
 ## Recovery: restarts, spares and safe mode
 
-The lunar module could restart itself two ways. Its hardware forced a restart on any of eight conditions, among them a parity failure, a failing clock and a program that stopped checking in with a watchdog ([LUMINARY Memo #225](https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf), 1971). Its software could also restart on purpose. A software restart kept every stored number, emptied the queue of work, and started the protected jobs and tasks again from their last checkpoints, and the flown program makes 131 checkpoint calls. During the landing it restarted five times, once for each 1201 and 1202 alarm ([Program Alarm](04-program-alarm.md)).
+The lunar module could restart itself two ways. Its hardware forced a restart on any of eight conditions, among them a parity failure, a failing clock and a program that stopped checking in with a watchdog ([LUMINARY Memo #225](https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf), 8 July 1971). Its software could also restart on purpose. A software restart kept every stored number, emptied the queue of work, and started the protected jobs and tasks again from their last checkpoints, and the flown program makes 131 checkpoint calls. During the landing it restarted five times, once for each 1201 and 1202 alarm ([Program Alarm](04-program-alarm.md)).
 
 Modern flight software recovers the same way, from watchdog timers to software built to come back into a known state. In 2003 Candea and Fox named the idea "crash-only software", programs designed so that crashing and restarting is the normal way to recover. Apollo's restarts were the gentler kind. They kept memory and lost no navigation. Pathfinder's were full reboots that lost data.
 
@@ -75,16 +75,26 @@ Two parts of Apollo's recovery did not age well. The tables of where to resume w
 
 Four additions change the picture, and they are real.
 
-- **Spare computers.** The lunar module carried one main computer and a separate, simpler Abort Guidance System that could fly the ascent if the main one failed. The Space Shuttle went further, with four computers running the same software and comparing results, plus a fifth running separately written backup software. Crewed and critical spacecraft still fly redundant computers.
-- **Safe mode.** For most faults, Apollo's programmers chose to keep going ([Carry On](12-carry-on.md)). A robotic spacecraft today usually does the opposite outside critical events. It stops what it is doing, points at the Sun and Earth, and waits for instructions.
+- **Spare computers.** The lunar module carried one main computer and a separate, simpler Abort Guidance System that could abort a landing and fly the ascent if the main one failed. The Space Shuttle went further, with four computers running the same software and comparing results, plus a fifth running separately written backup software. Crewed and critical spacecraft still fly redundant computers.
+- **Safe mode.** For most faults, Apollo's programmers chose to keep going ([Carry On](12-carry-on.md)). A robotic spacecraft today usually does the opposite, except during events such as a landing or an orbit insertion. It stops what it is doing, turns to keep its power and its radio link to Earth, and waits for instructions.
 - **Walls between programs.** Partitioned avionics gives each application its own memory and its own slice of time, so one cannot starve or overwrite another. That would not have stopped the rendezvous radar, which stole cycles in the hardware below any software. It does stop the software version of the same problem.
-- **Checking tools.** Model checkers explore every ordering of concurrent events, which is where timing bugs hide, and Holzmann's SPIN is one. Static analyzers and code generated from verified models also catch faults before flight.
+- **Checking tools.** Model checkers explore every ordering of concurrent events in a model of the design, which is where timing bugs hide, and Holzmann's SPIN is one. Static analyzers and code generated from verified models also catch faults before flight.
 
 All four sit around the core. None of them replaces the priority scheduler, the memory owned before flight, the checkpoints and the restart, or the plan for what to drop. They add walls, spares and checks around those.
 
-## What a better language buys
+## What better tools buy
 
-A modern language would make the code easier to read and review, and types and contracts would rule out some faults outright. How many is hard to say from one program. Our tooling study tested three simple text checks, which is less than a language. They caught four flown faults, and a fifth memory clash slipped past them. One reviewer's reading of the 25 flown faults guessed that typed, contract-checked code might have closed five or six of them and a model checker several more. That is a guess, and the 25 are only the faults that got past MIT's testing.
+A modern language would make the code easier to read and review, and some faults could not be written in it at all. To count them, three readers sorted the 25 known faults that flew on Apollo 11, each working alone: two Claude agents and one Gemini agent. For each fault they named the cheapest modern technique that would have caught it before flight, if the team did not already know about the fault. The categories and the scoring were written down before any reader started ([methods](methods/13-the-bugs-that-flew.md#the-fault-sort-post-15)).
+
+| Cheapest technique that catches it | All three agree | Majority of three |
+|---|---|---|
+| A modern language | 3 | 4 |
+| An analyzer or contracts | 3 | 4 |
+| Model checking a model of the design | 5 | 5 |
+| Only someone who knows the intended behavior | 10 | 11 |
+| A design choice, not a defect | 1 | 1 |
+
+The readers agreed on 22 of the 25 faults, and the Gemini reader agreed with each Claude reader at least as often as the two Claude readers agreed with each other. Modern tools reach about half the faults, 11 to 13 of 25. The language and analyzer catches are mostly faults born of 1960s tricks, such as a jump that lands in the middle of the wrong kind of code, or two programs sharing cells to save memory. The model-checking catches are restart and timing faults, and those need someone to write a model of the design first. The other 11 needed someone who knew what the program was supposed to do: a wrong alarm class, a deadband left from an earlier phase, a radar check that raised a false alarm during a routine zeroing. Our [tooling study](18-would-modern-tooling-have-helped.md)'s three simple text checks caught 4. The 25 are only the faults that got past MIT's testing, and the readers knew each one had been found, which favors the tools.
 
 A better language buys fewer bugs of some kinds. It buys no memory and no machine time, and those were Apollo's bottlenecks. The faults that hurt modern missions include the old kinds too. Ariane 5 broke up in 1996 when a number too large for its 16-bit slot overflowed in reused code, and both inertial units failed the same way because they ran the same software. Mars Climate Orbiter was lost in 1999 when one team's software produced pound-seconds and another's expected newton-seconds. Apollo's programmers fought those same two kinds of mistake by hand, in the scale notes in the margins of their code ([Every Bit Had a Price](15-every-bit-had-a-price.md)).
 
@@ -94,15 +104,15 @@ Hardware retired the practices built to save memory and time. The interpreter th
 
 The design MIT built around those limits is still the core of flight software, with walls, spares and checks added around it. No new language or algorithm has made scheduling, recovery or the choice of what to drop easy. The work moved to checking far more software than Apollo carried, in more combinations, on hardware whose timing is harder to predict.
 
-Apollo 11's lunar module could not take new code in flight; its program was woven into rope. The fix for the radar that stole its time, PCR 848, was written three days after the landing and flew four months later, in Apollo 12's rope. Pathfinder's fix went up from Mars mission control as one changed setting.
+Apollo 11's lunar module could not take new code in flight; its program was woven into rope. The fix for the radar that stole its time, PCR 848, was written three days after the landing and flew about four months later, in Apollo 12's rope. Pathfinder's fix went up from JPL as a patch that changed one setting.
 
 ## Before publishing
 
 - [x] Owner 2026-12-04: title "Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?".
 - [ ] Owner: placement (drafted as post 15).
 - [x] 2026-12-04: fact-check applied (Pathfinder per Jones and Reeves 1997; Power of 10 rules 2-3; Liu and Layland; Candea and Fox; IEEE 754 format; Perseverance RAD750 memory ratios; restart-kept-autopilot claim removed; core sets lent from a fixed pool).
-- [ ] Verify claims added in the rewrite, after the fact-check: F Prime and cFS fixed-rate groups, ARINC 653 partitioning, Shuttle four-plus-one computers, the lunar module's Abort Guidance System role, SPIN, Ariane 5 (1996) and Mars Climate Orbiter (1999) causes, robotic safe-mode behavior, interpreters flown for command scripts. Add sources.
-- [ ] Replace the "one reviewer's reading" guess with the registered two-reader fault sort (research/fault-sort/), owner's call 2026-12-04.
+- [x] 2026-12-04: claims added in the rewrite verified (fact-check-2.md); wording narrowed on the Pathfinder patch, safe mode and SPIN; sources added. Was: F Prime and cFS fixed-rate groups, ARINC 653 partitioning, Shuttle four-plus-one computers, the lunar module's Abort Guidance System role, SPIN, Ariane 5 (1996) and Mars Climate Orbiter (1999) causes, robotic safe-mode behavior, interpreters flown for command scripts. Add sources.
+- [x] 2026-12-04: the guess replaced by the registered three-reader fault sort (research/fault-sort/RESULTS.md; owner asked for the Gemini reader).
 - [x] 2026-12-04: eight-reviewer pass applied (structure, concessions, Kepler lock, hardware watchdog, P64 restart limit, language claim scoped, "millions" removed, "five times" confirmed against Program Alarm).
 
 ## Sources
@@ -118,4 +128,23 @@ Apollo 11's lunar module could not take new code in flight; its program was wove
 - IEEE Std 754-1985, "IEEE Standard for Binary Floating-Point Arithmetic", 1985, <https://doi.org/10.1109/IEEESTD.1985.82928>.
 - NASA, Katherine Johnson Independent Verification and Validation Facility (founded 1993): <https://www.nasa.gov/katherine-johnson-ivv-facility/>.
 - NASA, Mars 2020 Perseverance rover components, "Brains" (RAD750, 256 MB DRAM, 2 GB flash): <https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/>.
-- LUMINARY Memo #225, 1971, hardware restart conditions: <https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf>.
+- P. Volante, LUMINARY Memo #225, "Failure Protection of the PGNCS/AGS RR Data Transfer", 8 July 1971, hardware restart conditions: <https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf>.
+- JPL, F Prime user manual, "Rate Group" design pattern: <https://fprime.jpl.nasa.gov/devel/docs/user-manual/design-patterns/rate-group/>.
+- NASA Goddard, core Flight System Scheduler application (SCH), README: <https://github.com/nasa/SCH>.
+- Federal Aviation Administration, "Commercial Off-The-Shelf Real-Time Operating System and Architectural Considerations", DOT/FAA/AR-03/77, February 2004, Sections 3.3.1 and 4.3 (ARINC 653 time partitioning): <https://www.faa.gov/sites/faa.gov/files/aircraft/air_cert/design_approvals/air_software/03-77_COTS_RTOS.pdf>.
+- R. C. Ferguson, B. L. Peterson and H. C. Thompson, "System Software Framework for System of Systems Avionics", United Space Alliance, NASA NTRS 20070018869, Section 2 (ARINC 653 space and time partitioning): <https://ntrs.nasa.gov/api/citations/20070018869/downloads/20070018869.pdf>.
+- P. M. Kurten, "Apollo Experience Report: Guidance and Control Systems: Lunar Module Abort Guidance System", NASA TN D-7990, July 1975: <https://ntrs.nasa.gov/api/citations/19750018954/downloads/19750018954.pdf>.
+- NASA Johnson Space Center, "Computers at NASA", NP-1994-11-001JSC, 1994 (Shuttle PASS redundant set and BFS): <https://webharvest.gov/peth04/20041027050759/http:/www.jsc.nasa.gov/news/factsheets/computers.pdf>.
+- J. E. Tomayko, *Computers in Spaceflight: The NASA Experience*, NASA CR-182505, 1988, Chapter 4 (Shuttle computers; BFS kept separate from PASS): <https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch4-4.html> and <https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch4-5.html>.
+- NASA, Orion "Avionics and Software" (four flight computer modules; dissimilar backup flight software): <https://www.nasa.gov/reference/avionics-and-software/>.
+- Aviation Week, "Dragon's 'Radiation-Tolerant' Design", 20 November 2012 (interview with SpaceX's John Muratore): <https://aviationweek.com/dragons-radiation-tolerant-design>.
+- NASA, *Basics of Space Flight*, Chapter 11, "Fault Protection and Safing": <https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/>.
+- NASA Software Engineering Handbook, topic 9.10, "Initialization - Safe Mode" (JPL requirement: "a safe, sustainable, ground commandable mode"): <https://swehb.nasa.gov/x/eQMfBg>.
+- JPL, "Juno Spacecraft in Safe Mode for Latest Jupiter Flyby", 19 October 2016: <https://www.jpl.nasa.gov/news/juno-spacecraft-in-safe-mode-for-latest-jupiter-flyby-scientists-intrigued-by-data-from-first-flyby/>.
+- G. J. Holzmann, "The Model Checker SPIN", *IEEE Transactions on Software Engineering* 23(5):279-295, May 1997, <https://doi.org/10.1109/32.588521>.
+- J. L. Lions (chair), "Ariane 5 Flight 501 Failure: Report by the Inquiry Board", ESA and CNES, Paris, 19 July 1996: <https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf>; text copy: <https://www.di.unito.it/~damiani/ariane5rep.html>.
+- Mars Climate Orbiter Mishap Investigation Board, "Phase I Report", NASA, 10 November 1999, Section 4 (root cause): <https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf>.
+- NASA, "Virtual Machine Language Controls Remote Devices", *Spinoff* 2013 (VML interprets operator-written scripts on board): <https://ntrs.nasa.gov/api/citations/20140000107/downloads/20140000107.pdf>.
+- ECSS, "Space engineering: Spacecraft on-board control procedures", ECSS-E-ST-70-01C, 16 April 2010: <https://ecss.nl/wp-content/uploads/standards/ecss-e/ECSS-E-ST-70-01C16April2010.pdf>.
+- JPL, Mars Pathfinder mission status, 15 July 1997 (resets on July 5, 10, 11 and 14), copy of the mission site: <https://www.andrew.cmu.edu/user/dc88/default.html>. Replace with a JPL-hosted copy if one is found.
+- D. Eyles, "Tales from the Lunar Module Guidance Computer", AAS 04-064, 2004 (P64 restarts "could not shed load"; PCR 848 dated 23 July 1969, ref. 24): <https://www.doneyles.com/LM/Tales.html>.
