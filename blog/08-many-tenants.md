@@ -154,7 +154,7 @@ Rendezvous and powered descent never run together, so "permanent" here meant per
 
 The plan also reached into code far from the assignment file. In the orbit math: "DO NOT DISTURB THE ORDER OF THESE CDS, OVERLAYS HAVE BEEN MADE." ([CONIC_SUBROUTINES.agc, line 1078](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1078)). A "CD" was a punched card, one line of source.
 
-The arrangement stayed fragile. In May 1970 a TRW review of a later revision, Luminary 163, found that a constant loaded on the pad, `TOOFEW`, had come to share the throttle's word. That made one alarm unreliable. The review reported "several erasable memory conflicts which prejudice the operational capability of the program" ([Norton, TRW](https://www.ibiblio.org/apollo/Documents/norton_700523_lum163_emem_conflicts.pdf)). The file's margins hold more of these negotiations; [The People in the Code](10-the-people-in-the-code.md) collects them.
+The arrangement stayed fragile. In May 1970 a TRW review of a later revision, Luminary 163, found that a constant loaded on the pad, `TOOFEW`, had come to share the throttle's word, making one alarm unreliable, and reported "several erasable memory conflicts which prejudice the operational capability of the program" ([Norton, TRW](https://www.ibiblio.org/apollo/Documents/norton_700523_lum163_emem_conflicts.pdf)). The file's margins hold more of these negotiations; [The People in the Code](10-the-people-in-the-code.md) collects them.
 
 ## Try it
 

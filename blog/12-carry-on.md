@@ -190,7 +190,7 @@ The lunar module steered with sixteen small thrusters. The jet monitor's own hea
 
 The hole needs a restart at exactly the wrong instant while a crewman flips a jet switch and flips it back within half a second. The autopilot would then hold the wrong list of usable jets. The author judged the combination "QUITE REMOTE, BUT NOT IMPOSSIBLE", provided the crew worked the switches faster than every half-second. Miller left it open and wrote down the cure: reverse the switch and put it back, slowly.
 
-We found the paragraph word for word in the later flown lunar module programs we have, Luminary 116, 131, 178 and 210. So it flew on every lunar module after Apollo 11's and was aboard for five more landings. Whether the hole itself was ever closed in the code, we did not check.
+We found the paragraph word for word in the later flown lunar module programs we have, Luminary 116, 131, 178 and 210, so it flew on every lunar module after Apollo 11's and was aboard for five more landings. Whether the hole itself was ever closed in the code, we did not check.
 
 ## How much of the program is for failure?
 

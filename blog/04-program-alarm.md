@@ -56,7 +56,7 @@ Eyles, who had once called it a checklist error himself, wrote in 2004 that the 
 
 During the braking phase, before the landing radar locked on, the computer had over 15% of its time to spare. Converting the landing radar's readings cut the spare time to "perhaps 13%". Eyles again: "When a monitor display such as Verb 16 Noun 68 was added, the margin shrank again, to 10% or less." Against those margins stood the rendezvous radar's drain of about 13%. "With a 10% margin and a 13% drain, the LGC simply did not have enough CPU time to perform all the functions that were required."
 
-Verb 16 Noun 68 was a display Buzz Aldrin keyed in himself, to watch DELTAH, the difference between the landing radar's altitude and the altitude the computer had worked out. [The Fourth Astronaut](06-the-fourth-astronaut.md) describes the crew's keyboard-and-display unit. The job that refreshed it each second ran at a higher priority than navigation and guidance. Watching the radar outranked steering by it.
+Verb 16 Noun 68 was a display Buzz Aldrin keyed in himself, to watch DELTAH, the difference between the landing radar's altitude and the altitude the computer had worked out (the crew's keyboard-and-display unit is described in [The Fourth Astronaut](06-the-fourth-astronaut.md)). The job that refreshed it each second ran at a higher priority than navigation and guidance. Watching the radar outranked steering by it.
 
 So navigation stopped finishing its two-second passes. Each unfinished copy kept its place while the next one started, and Eyles calls those leftovers "stubs". Within a few beats every place was taken.
 
