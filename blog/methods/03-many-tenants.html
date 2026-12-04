@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How we measured: Two Thousand Words, Many Tenants</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../../tools/article.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">How we measured: Two Thousand Words, Many Tenants</h1>
+<p class="subtitle">Methods for post 3: the memory map, how tenants are
+counted, and the checks</p>
+</header>
+<blockquote>
+<p><strong>Draft.</strong> Methods for <a
+href="../08-many-tenants.html">Two Thousand Words, Many Tenants</a>.
+Series-wide rules are on <a href="index.html">How we measured</a>. Line
+numbers are lines of ERASABLE_ASSIGNMENTS.agc unless another file is
+named.</p>
+</blockquote>
+<h2 id="where-the-numbers-come-from">Where the numbers come from</h2>
+<p>Every number in the post comes from
+<code>tools/erasable_map.py</code>, which writes
+<code>memory/summary.json</code>. It reads Luminary 099 and Comanche 055
+at Virtual AGC commit b2608ca, works out the address of every name in
+working (erasable) memory the way the assembler does, and takes each
+routine’s span from the GitGalaxy scans in <code>later_missions/</code>.
+A <em>tenant</em> of a word is a name at that address used by code in a
+different place.</p>
+<p><strong>Address check.</strong> The script compares every address
+with Virtual AGC’s assembled listing of ERASABLE_ASSIGNMENTS.agc
+(<code>https://www.ibiblio.org/apollo/listings/&lt;program&gt;/ERASABLE_ASSIGNMENTS.agc.html</code>).
+1,464 addresses compared in Luminary 099 and 1,475 in Comanche 055; none
+differ.</p>
+<h2 id="at-a-glance">At a glance</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Luminary 099 (LM)</th>
+<th>Comanche 055 (CM)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Working memory</td>
+<td>2,048 words</td>
+<td>2,048 words</td>
+</tr>
+<tr class="even">
+<td>Names (a name can span several words; constants excluded)</td>
+<td>1,520</td>
+<td>1,550</td>
+</tr>
+<tr class="odd">
+<td>Words used by name</td>
+<td>1,737</td>
+<td>1,694</td>
+</tr>
+<tr class="even">
+<td>Words shared by two or more tenants, of used words</td>
+<td>623 (35.9%)</td>
+<td>722 (42.6%)</td>
+</tr>
+<tr class="odd">
+<td>Same, of all 2,048 words</td>
+<td>30%</td>
+<td>35%</td>
+</tr>
+<tr class="even">
+<td>Mean tenants per used word</td>
+<td>1.61</td>
+<td>1.65</td>
+</tr>
+<tr class="odd">
+<td>Most tenants in one word</td>
+<td>5 (5 words)</td>
+<td>5 (17 words)</td>
+</tr>
+<tr class="even">
+<td>Words with 3 or more tenants</td>
+<td>348</td>
+<td>283</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tenants-per-used-word-by-bank">Tenants per used word, by
+bank</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Bank</th>
+<th>E0</th>
+<th>E1</th>
+<th>E2</th>
+<th>E3</th>
+<th>E4</th>
+<th>E5</th>
+<th>E6</th>
+<th>E7</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LM</td>
+<td>1.08</td>
+<td>1.00</td>
+<td>1.05</td>
+<td>1.03</td>
+<td>1.93</td>
+<td>2.21</td>
+<td>1.20</td>
+<td>2.70</td>
+</tr>
+<tr class="even">
+<td>CM</td>
+<td>1.32</td>
+<td>1.00</td>
+<td>1.27</td>
+<td>1.03</td>
+<td>1.23</td>
+<td>2.18</td>
+<td>2.13</td>
+<td>2.37</td>
+</tr>
+</tbody>
+</table>
+<p>E1 also holds the restart phase tables (PHASE1-6 and -PHASE1-6, from
+line 478), SINCDU/COSCDU and DSPCOUNT.</p>
+<h2 id="where-the-tenant-count-is-wrong">Where the tenant count is
+wrong</h2>
+<ul>
+<li><strong>Too high</strong> where the same data has two names joined
+by <code>EQUALS</code> rather than <code>=</code> and the two names are
+used in different files (for example
+<code>R(CSM) EQUALS R-OTHER</code>). The overcount is at most about one
+point: the 20 (LM) and 35 (CM) shared words whose tenants all come from
+one section.</li>
+<li><strong>Too low</strong> where two variables are used in the same
+source file (they merge into one tenant), and in run-time areas reached
+by position rather than by name: the VAC areas, the core sets, and the
+push-down list inside each VAC area. The undercount is not
+measured.</li>
+</ul>
+<p><strong>Section check</strong> (consistency, not validation): for
+96.8% (LM) and 95.2% (CM) of shared words, the tenants come from
+different sections of the program.</p>
+<h2 id="permanent-words-that-are-shared">Permanent words that are
+shared</h2>
+<p>Names marked PRM are meant to keep their value. In the command module
+1 of 99 PRM names sits on a shared word (THETAD). In the lunar module 26
+of 77 do. We read all 26 by hand:</p>
+<ul>
+<li>3 are our error: R-OTHER/R(CSM), V-OTHER/V(CSM) and MODECADR/OPTCADR
+are one datum under two names.</li>
+<li>23 are real planned overlays: 4 are the throttle over the rendezvous
+section, and 19 are the landing-display storage in “OVERLAY NUMBER 4 IN
+EBANK 7” (line 2502), overlaid by overlays 0-3 and 5.</li>
+</ul>
+<p><code>/AFC/</code> is two words, B(2), starting at NORMEX, which is
+B(1)PRM (line 2178).</p>
+<h2 id="the-two-crowded-words-in-the-post">The two crowded words in the
+post</h2>
+<ul>
+<li><strong>E5,1610 (CM):</strong> W (P20-P25, measurement
+incorporation, integration); DVLOS, DELTAR and TINTSOI (P34-P35,
+P38-P39, nouns); IT (the TPI search); STARSAV1 (line 2502, P51-P53); UP1
+(P32-P33).</li>
+<li><strong>E7,1702 (LM):</strong> UT and VGTIG (P40-P47), RLMSRCH
+(P20-P25), MX and E2, P21BASER (P21), TRAKLATV (B(1)PRM, line
+2589).</li>
+</ul>
+<h2 id="code-that-keeps-tenants-apart">Code that keeps tenants
+apart</h2>
+<ul>
+<li>TESTXACT (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXTENDED_VERBS.agc#L129-L134">EXTENDED_VERBS.agc,
+lines 129-134</a>).</li>
+<li>CHKPOOH, called at EXTENDED_VERBS.agc lines 836, 1011, 1089 and
+1232.</li>
+<li>P63 clears P25FLAG and RNDVZFLG (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L78-L79">THE_LUNAR_LANDING.agc,
+lines 78-79</a>).</li>
+<li>The ascent clears RENDWFLG, the flag that says the W matrix is valid
+(<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASCENT_GUIDANCE.agc#L58">ASCENT_GUIDANCE.agc,
+line 58</a>).</li>
+<li>On the surface, P57 writes TLAND: “JAM ALIGN TIME IN TLAND FOR
+OPTION 4” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P51-P53.agc#L265">P51-P53.agc,
+line 265</a>).</li>
+</ul>
+<h2 id="left-out-of-the-map">Left out of the map</h2>
+<p>Names with no listed address (constants, end markers), I/O channel
+names and flag-bit numbers.</p>
+<h2 id="generated-pieces">Generated pieces</h2>
+<ul>
+<li><code>memory/index.html</code> and <code>memory/data.js</code>
+(<code>tools/erasable_map.py</code>)</li>
+<li><code>img/08-tenants.svg</code>
+(<code>tools/memory_chart.py</code>)</li>
+</ul>
+</body>
+</html>

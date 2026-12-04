@@ -226,6 +226,7 @@ All of this assumed that the people at the keyboard would do the right thing und
 
 ## Sources
 
+- How we measured: [methods for this post](methods/08-the-only-way-home.md), and [the rules for the whole series](methods/index.md).
 - Luminary099 source (Virtual AGC transcription), [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit b2608ca (file names and line links are that commit's); Luminary069, Luminary116, Luminary131, Luminary178 and Luminary210 from the same commit for the release comparison.
 - William Safire, ["In Event of Moon Disaster"](https://www.archives.gov/files/presidential-libraries/events/centennials/nixon/images/exhibit/rn100-6-1-2.pdf), memo to H. R. Haldeman, 18 July 1969, U.S. National Archives ([exhibit page](https://www.archives.gov/presidential-libraries/events/centennials/nixon/exhibit/nixon-online-exhibit-disaster.html)).
 - [*Apollo 11 Mission Report*](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf), MSC-00171, NASA, November 1969: Table 3-I, §7.4.7 (p. 7-4), §9.9 ascent propulsion (p. 9-27).

@@ -577,6 +577,7 @@ And: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-
 
 ## Sources
 
+- How we measured: [methods for this post](methods/01-the-fourth-astronaut.md), and [the rules for the whole series](methods/index.md).
 - MIT Charles Stark Draper Laboratory, [R-700, *MIT's Role in Project Apollo*, Vol. III: Computer Subsystem](https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf) (August 1972), Table 2-I "Computer Characteristics", p. 27.
 - James Tomayko, [*Computers in Spaceflight: The NASA Experience*](https://ntrs.nasa.gov/citations/19880069935), NASA CR-182505 (1988), chapter 2. (It gives the cycle time as "11.7 milliseconds": a typo for microseconds.)
 - Hugh Blair-Smith, [annotations to Eldon Hall's *Journey to the Moon*](https://www.ibiblio.org/apollo/hrst/HughBlairSmithsAnnotations.html); Ken Shirriff, ["Software woven into wire"](https://www.righto.com/2019/07/software-woven-into-wire-core-rope-and.html) (2019).

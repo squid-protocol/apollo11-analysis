@@ -27,3 +27,12 @@ for e in "${posts[@]}"; do
     pandoc "$f" -f markdown -t plain --columns=80 --wrap=auto 2>/dev/null; } > "$dst"
   printf '%s  %5s words\n' "$dst" "$(wc -w < "$dst")"
 done
+# Methods pages ("How we measured"), one file: blog/proof/methods.txt
+m="$out/methods.txt"; : > "$m"
+for f in "$root"/blog/methods/index.md "$root"/blog/methods/[0-9]*.md; do
+  [ -f "$f" ] || continue
+  title=$(sed -n 's/^title: *"\?\(.*\)"\?$/\1/p' "$f" | head -1 | sed 's/"$//')
+  { echo "${title:-$(basename "$f" .md)}"; echo "(source: ${f#"$root"/})"; printf '%.0s=' {1..80}; echo; echo
+    pandoc "$f" -f markdown -t plain --columns=80 --wrap=auto 2>/dev/null; echo; echo; } >> "$m"
+done
+printf '%s  %5s words\n' "$m" "$(wc -w < "$m")"

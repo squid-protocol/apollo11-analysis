@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How we measured: Every Bit Had a Price</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../../tools/article.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">How we measured: Every Bit Had a Price</h1>
+<p class="subtitle">Methods for post 4: the SCALED AT count, the sine
+error tables and the scale table</p>
+</header>
+<blockquote>
+<p><strong>Draft.</strong> Methods for <a
+href="../15-every-bit-had-a-price.html">Every Bit Had a Price</a>.
+Series-wide rules are on <a href="index.html">How we measured</a>.</p>
+</blockquote>
+<h2 id="counting-scaled-at">Counting “SCALED AT”</h2>
+<p>We counted occurrences of the phrase “SCALED AT” in every Luminary
+099 <code>.agc</code> file except the transcribers’ non-program files
+(HeaderTemplate, MAIN, CONTRACT_AND_APPROVALS): <strong>194 occurrences
+on 191 lines</strong>, none of them on a <code>##</code> transcriber
+line. Comanche 055 has 68. Recounted on 4 December 2026 with
+<code>grep -o</code> at commit b2608ca. The programmers wrote scales in
+other ways too (<code>B-1</code>, <code>*2(24)M</code>, the
+<code>E:</code> and <code>M:</code> columns), and those are not counted,
+so the phrase undercounts how often a scale was written down.</p>
+<h2 id="the-sine-table">The sine table</h2>
+<p><strong>The polynomial in exact arithmetic.</strong> Worst error over
+−90 to +90 degrees on a grid of 200,001 points, in ordinary 64-bit
+arithmetic. The textbook (Taylor) rows use the terms of sin(πy/2). The
+AGC row uses the program’s three constants, C1/2 = .7853134, C3/2 =
+−.3216147 and C5/2 = .0363551 (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FIXED-FIXED_CONSTANT_POOL.agc#L131">FIXED-FIXED_CONSTANT_POOL.agc,
+lines 181, 208 and 131</a>; the same values are in Comanche 055 at lines
+178, 205 and 127), doubled.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Terms</th>
+<th>Worst error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Taylor, 1 term</td>
+<td>0.571</td>
+</tr>
+<tr class="even">
+<td>Taylor, 2 terms</td>
+<td>0.0752</td>
+</tr>
+<tr class="odd">
+<td>Taylor, 3 terms</td>
+<td>0.00452</td>
+</tr>
+<tr class="even">
+<td>Taylor, 4 terms</td>
+<td>0.000157</td>
+</tr>
+<tr class="odd">
+<td>AGC’s three constants</td>
+<td>0.000108, worst at ±90°</td>
+</tr>
+</tbody>
+</table>
+<p>One step of a single-precision word is 1/16,384 = 0.000061.</p>
+<p><strong>The machine row.</strong>
+<code>tools/post4/spsin_machine.py</code> (written for the expert
+review) runs the same polynomial with the constants as stored in octal,
+31103, 65552 and 01124 (12867, −5269 and 596 over 16,384), and truncates
+every product. Worst error 0.00025, about 4.2 steps, at 87.8°. Above
+88.64° the doubling (DDOUBL) overflows and the routine’s ARG90 path
+returns ±POSMAX.</p>
+<p><strong>The 30-degree walk-through</strong> in the post models the
+AGC’s arithmetic as follows: the angle is rounded to 14 bits, every
+product is truncated toward zero to 14 bits, and sums are exact. It is
+our model, not a run on an emulated AGC.</p>
+<!-- EDITOR: re-run SPSIN on yaAGC with A = 2731 (octal 05253) before publishing and replace the walk-through if the last digit differs. -->
+<h2 id="double-precision-sine">Double-precision sine</h2>
+<p>The five coefficients are at <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2689-L2697">INTERPRETER.agc,
+lines 2689-2697</a>. In ordinary arithmetic the five-term polynomial
+stays within 5.4 × 10⁻⁹ of the sine over ±90 degrees; one
+double-precision step, 2⁻²⁸, is 3.7 × 10⁻⁹.</p>
+<h2 id="the-scale-table">The scale table</h2>
+<p>For a double-precision quantity scaled at 2^<em>k</em> metres, the
+largest value is 2^<em>k</em> m and the smallest step is
+2^(<em>k</em>−28) m. The values of <em>k</em> come from <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L120-L137">INTEGRATION_INITIALIZATION.agc,
+lines 120-137</a> and <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1065">SERVICER.agc,
+line 1065</a>.</p>
+</body>
+</html>

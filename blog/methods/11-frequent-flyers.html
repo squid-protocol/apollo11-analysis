@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How we measured: Frequent Flyers</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../../tools/article.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">How we measured: Frequent Flyers</h1>
+<p class="subtitle">Methods for post 11: the fifteen programs, how reuse
+is counted, the check against MIT’s 1972 counts, and the controls</p>
+</header>
+<blockquote>
+<p><strong>Draft.</strong> Methods for <a
+href="../07-frequent-flyers.html">Frequent Flyers</a>. Series-wide rules
+are on <a href="index.html">How we measured</a>. The studies are
+<code>earlier_missions/</code>, <code>later_missions/</code>,
+<code>shared_code/</code> and <code>rankin_check/</code> in the
+repository (exploratory, not registered).</p>
+</blockquote>
+<h2 id="the-fifteen-programs">The fifteen programs</h2>
+<p>All from Virtual AGC at commit b2608ca, scanned by GitGalaxy engine
+fbe02c1647. Code lines are definition A.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mission</th>
+<th>Command module</th>
+<th>Lunar module</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apollo 8</td>
+<td>Colossus 237: original listing (files typed from Colossus 249, then
+corrected against the scans)</td>
+<td>(no LM)</td>
+</tr>
+<tr class="even">
+<td>Apollo 9</td>
+<td>Colossus 249: original listing</td>
+<td>Sundance 306: <strong>reconstruction attempt</strong>, checksums not
+confirmed</td>
+</tr>
+<tr class="odd">
+<td>Apollo 10</td>
+<td>Comanche 045: <strong>reconstructed</strong> from Comanche 044;
+checksums match</td>
+<td>Luminary 069: original listing (files typed from Luminary 099, then
+corrected)</td>
+</tr>
+<tr class="even">
+<td>Apollo 11</td>
+<td>Comanche 055: original listing</td>
+<td>Luminary 099: original listing</td>
+</tr>
+<tr class="odd">
+<td>Apollo 12</td>
+<td>Comanche 067: <strong>reconstructed</strong> from Comanche 055 and
+flown rope dumps</td>
+<td>Luminary 116: original listing</td>
+</tr>
+<tr class="even">
+<td>Apollo 13</td>
+<td>Comanche 072: <strong>reconstructed</strong>; checksums match</td>
+<td>Luminary 131: original listing</td>
+</tr>
+<tr class="odd">
+<td>Apollo 14</td>
+<td>Comanche 108: not available</td>
+<td>Luminary 178: <strong>reconstructed</strong>; checksums match</td>
+</tr>
+<tr class="even">
+<td>Apollo 15-17</td>
+<td>Artemis 072: original listing</td>
+<td>Luminary 210: original listing</td>
+</tr>
+<tr class="odd">
+<td>Skylab 2-4, ASTP</td>
+<td>Skylark 048: <strong>disassembled</strong> from flown rope dumps;
+labels and comments from Artemis 072</td>
+<td>(no LM)</td>
+</tr>
+</tbody>
+</table>
+<p>In a reconstruction whose checksums match, the instructions reproduce
+the flown binary, so code measures are fair. Its labels, comments and
+layout were copied from the program it was rebuilt from, so name and
+comment measures are not.</p>
+<h2 id="how-a-line-counts-as-reused">How a line counts as reused</h2>
+<p>For each pair of programs, files are paired (same name, or a partner
+file for renamed, split and merged files), lines are matched in order
+with a longest-common-subsequence diff, and a final pass finds code
+moved to another file. A line of Apollo 11 counts as present in the
+other program if it is matched. <code>shared_code/FINDING.md</code>
+gives the step-by-step build-up for the command module and lunar module
+comparison.</p>
+<h2 id="command-module-and-lunar-module-mission-by-mission">Command
+module and lunar module, mission by mission</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mission</th>
+<th>CM / LM program</th>
+<th>CM code lines also in the LM program</th>
+<th>LM code lines also in the CM program</th>
+<th>Inside routines only (CM, LM)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apollo 9</td>
+<td>Colossus 249 / Sundance 306</td>
+<td>51.3%</td>
+<td>54.1%</td>
+<td>53.3%, 55.3%</td>
+</tr>
+<tr class="even">
+<td>Apollo 10</td>
+<td>Comanche 045 / Luminary 069</td>
+<td>51.6%</td>
+<td>53.5%</td>
+<td>54.3%, 55.2%</td>
+</tr>
+<tr class="odd">
+<td>Apollo 11</td>
+<td>Comanche 055 / Luminary 099</td>
+<td>51.4%</td>
+<td>52.3%</td>
+<td>54.1%, 54.0%</td>
+</tr>
+<tr class="even">
+<td>Apollo 12</td>
+<td>Comanche 067 / Luminary 116</td>
+<td>50.6%</td>
+<td>51.7%</td>
+<td>53.3%, 53.5%</td>
+</tr>
+<tr class="odd">
+<td>Apollo 13</td>
+<td>Comanche 072 / Luminary 131</td>
+<td>50.6%</td>
+<td>51.5%</td>
+<td>53.3%, 53.2%</td>
+</tr>
+<tr class="even">
+<td>Apollo 15-17</td>
+<td>Artemis 072 / Luminary 210</td>
+<td>45.8%</td>
+<td>46.9%</td>
+<td>48.3%, 48.8%</td>
+</tr>
+</tbody>
+</table>
+<h2 id="controls">Controls</h2>
+<ul>
+<li><strong>Chance.</strong> We paired every file with a randomly chosen
+wrong partner (two seeds). Matches fell to about 1.1-1.6%, so short
+common instructions matching by chance add about 1.5 points.</li>
+<li><strong>Run length.</strong> Counting only runs of 4 or more
+identical lines moves the results by 0.1 to 6 points; CM to LM for
+Apollo 11 falls from 51.4% to 46.2%.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Comparison</th>
+<th>Measured</th>
+<th>Runs of 4+ lines only</th>
+<th>Wrong-file control (2 seeds)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Comanche 055 → Comanche 067</td>
+<td>99.3%</td>
+<td>99.2%</td>
+<td>1.1%, 1.4%</td>
+</tr>
+<tr class="even">
+<td>Comanche 055 → Artemis 072</td>
+<td>81.2%</td>
+<td>75.7%</td>
+<td>1.1%, 1.6%</td>
+</tr>
+<tr class="odd">
+<td>Luminary 099 → Luminary 210</td>
+<td>90.5%</td>
+<td>88.6%</td>
+<td>1.5%, 1.2%</td>
+</tr>
+<tr class="even">
+<td>Comanche 055 → Colossus 237</td>
+<td>91.3%</td>
+<td>90.2%</td>
+<td>1.0%, 1.3%</td>
+</tr>
+<tr class="odd">
+<td>Luminary 099 → Luminary 069</td>
+<td>93.2%</td>
+<td>92.0%</td>
+<td>1.5%, 1.4%</td>
+</tr>
+<tr class="even">
+<td>Comanche 055 → Luminary 099</td>
+<td>51.4%</td>
+<td>46.2%</td>
+<td>1.5%, 1.1%</td>
+</tr>
+<tr class="odd">
+<td>Artemis 072 → Luminary 210</td>
+<td>45.8%</td>
+<td>39.5%</td>
+<td>1.2%, 1.4%</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-check-against-mits-1972-counts">The check against MIT’s 1972
+counts</h2>
+<p>Daniel Rankin’s 1972 MIT thesis, <em>A model of the cost of software
+development for the Apollo spacecraft computer</em> (<a
+href="https://dspace.mit.edu/handle/1721.1/14107">DSpace</a>), gives the
+words added or changed in each release (pp. 34-35). For a program on the
+same line of releases as Apollo 11, Rankin’s change is the sum of the
+releases in between; ours is the number of Apollo 11 code lines not
+present in that program.</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Craft</th>
+<th>Apollo</th>
+<th>Program (Rankin’s release)</th>
+<th>Source</th>
+<th>Rankin’s words changed</th>
+<th>Our lines not present</th>
+<th>Ours / Rankin</th>
+<th>Inside routines only</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CM</td>
+<td>8</td>
+<td>Colossus 237 (COLOSSUS I)</td>
+<td>original listing</td>
+<td>2,255</td>
+<td>3,452</td>
+<td>1.53</td>
+<td>2,787, 1.24</td>
+</tr>
+<tr class="even">
+<td>CM</td>
+<td>9</td>
+<td>Colossus 249 (COLOSSUS 1A)</td>
+<td>original listing</td>
+<td>2,145</td>
+<td>3,206</td>
+<td>1.49</td>
+<td>2,576, 1.20</td>
+</tr>
+<tr class="odd">
+<td>CM</td>
+<td>10</td>
+<td>Comanche 045 (COLOSSUS 2)</td>
+<td>reconstruction</td>
+<td>110</td>
+<td>295</td>
+<td>2.68</td>
+<td>140, 1.27</td>
+</tr>
+<tr class="even">
+<td>CM</td>
+<td>12</td>
+<td>Comanche 067 (COLOSSUS 2C)</td>
+<td>reconstruction</td>
+<td>215</td>
+<td>279</td>
+<td>1.30</td>
+<td>222, 1.03</td>
+</tr>
+<tr class="odd">
+<td>CM</td>
+<td>13</td>
+<td>Comanche 072 (COLOSSUS 2D)</td>
+<td>reconstruction</td>
+<td>249</td>
+<td>364</td>
+<td>1.46</td>
+<td>304, 1.22</td>
+</tr>
+<tr class="even">
+<td>LM</td>
+<td>9</td>
+<td>Sundance 306 (SUNDANCE)</td>
+<td>reconstruction, not confirmed</td>
+<td>12,870</td>
+<td>9,170</td>
+<td>0.71</td>
+<td>7,406, 0.58</td>
+</tr>
+<tr class="odd">
+<td>LM</td>
+<td>10</td>
+<td>Luminary 069 (LUMINARY 1)</td>
+<td>original listing</td>
+<td>2,310</td>
+<td>2,738</td>
+<td>1.19</td>
+<td>2,248, 0.97</td>
+</tr>
+<tr class="even">
+<td>LM</td>
+<td>12</td>
+<td>Luminary 116 (LUMINARY 1B)</td>
+<td>original listing</td>
+<td>700</td>
+<td>1,019</td>
+<td>1.46</td>
+<td>885, 1.26</td>
+</tr>
+<tr class="odd">
+<td>LM</td>
+<td>13</td>
+<td>Luminary 131 (LUMINARY 1C)</td>
+<td>original listing</td>
+<td>850</td>
+<td>1,203</td>
+<td>1.42</td>
+<td>1,024, 1.20</td>
+</tr>
+<tr class="even">
+<td>LM</td>
+<td>14</td>
+<td>Luminary 178 (LUMINARY 1D)</td>
+<td>reconstruction</td>
+<td>1,790</td>
+<td>3,004</td>
+<td>1.68</td>
+<td>2,460, 1.37</td>
+</tr>
+</tbody>
+</table>
+<p>The units differ (source lines against memory words), so we expect
+the same size, not the same number. A missed transcription difference
+would push our count <em>below</em> Rankin’s. Inside routines, only
+Luminary 069 is below, by 3%, and its transcription was started from
+Luminary 099’s files. On whole-program lines none is below. The post
+prints the inside-routines ratio, 0.97 to 1.37 times, leaving out
+Comanche 045 (rebuilt from Apollo 11’s program, so it cannot test
+anything) and Sundance (unconfirmed reconstruction, which is why its 77%
+is drawn as a hollow dot). The check stops at Apollo 14 and cannot vouch
+for the Apollo 15-17 or Skylab figures.
+<code>tools/rankin_check.py</code> rebuilds the table.</p>
+<h2 id="prior-work">Prior work</h2>
+<p>Not that we found: no earlier routine-by-routine measure of Apollo
+code reuse. The nearest are Rankin’s own per-release counts; Derek
+Jones’s re-plot of them on <em>The Shape of Code</em> (9 February 2025);
+and AGC-Bench (Raj, 2026), which reports that the widely copied
+chrislgarry repository differs from Virtual AGC in 40 of 145 shared
+files.</p>
+<!-- EDITOR: AGC-Bench URL still to verify (owner decision 2026-12-03). -->
+</body>
+</html>

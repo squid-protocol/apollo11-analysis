@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How we measured: The Fourth Astronaut</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../../tools/article.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">How we measured: The Fourth Astronaut</h1>
+<p class="subtitle">Methods for post 1: glossary, the flight in one
+table, and where the phrase software engineering came from</p>
+</header>
+<blockquote>
+<p><strong>Draft.</strong> Methods for <a
+href="../06-the-fourth-astronaut.html">The Fourth Astronaut</a>.
+Series-wide rules are on <a href="index.html">How we measured</a>.</p>
+</blockquote>
+<h2 id="glossary">Glossary</h2>
+<ul>
+<li><strong>AGC:</strong> Apollo Guidance Computer. Two flew on Apollo
+11; the one in the command module is often called the CMC, the one in
+the lunar module the LGC.</li>
+<li><strong>DSKY:</strong> display and keyboard, the crew’s window into
+the AGC.</li>
+<li><strong>Pinball:</strong> the program that ran the DSKY: keys,
+verbs, nouns, displays.</li>
+<li><strong>Verb / noun:</strong> two-digit codes for an action and the
+data it acts on.</li>
+<li><strong>P-number:</strong> a program (major mode), such as P63 for
+the landing’s braking phase. Verb 37 changes it.</li>
+<li><strong>Rope memory:</strong> woven, read-only program memory.
+<strong>Core memory:</strong> rewritable working memory.</li>
+<li><strong>MET:</strong> mission elapsed time, counted from
+launch.</li>
+<li><strong>IMU:</strong> inertial measurement unit, the gyro-stabilised
+platform that knew which way was which.</li>
+<li><strong>AGS:</strong> Abort Guidance System, the lunar module’s
+separate backup computer.</li>
+<li><strong>TLI, LOI, TEI:</strong> trans-lunar injection (leave Earth
+orbit), lunar orbit insertion, trans-Earth injection (leave the
+Moon).</li>
+</ul>
+<h2 id="the-flight-in-one-table">The flight in one table</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Mission time (MET)</th>
+<th>Eastern time (EDT, 1969)</th>
+<th>Command module computer</th>
+<th>Lunar module computer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Launch</td>
+<td>000:00:00</td>
+<td>Wed 16 Jul, 9:32 AM</td>
+<td>P11, Earth orbit insertion monitor (the Saturn V’s own computer
+flies the rocket)</td>
+<td>off</td>
+</tr>
+<tr class="even">
+<td>Push toward the Moon (TLI)</td>
+<td>002:44:16</td>
+<td>Wed 16 Jul, 12:16 PM</td>
+<td>monitoring; the Saturn’s computer fires the burn</td>
+<td>off</td>
+</tr>
+<tr class="odd">
+<td>Coasting out</td>
+<td>days 1 to 3</td>
+<td></td>
+<td>P23 star sightings, P52 platform alignment, one P40 course
+correction (MCC, 20.9 ft/s); P37 on standby</td>
+<td>off</td>
+</tr>
+<tr class="even">
+<td>Braking into lunar orbit (LOI)</td>
+<td>075:49:50</td>
+<td>Sat 19 Jul, 1:21 PM</td>
+<td>P40, service engine burn behind the Moon</td>
+<td>off</td>
+</tr>
+<tr class="odd">
+<td>Undocking</td>
+<td>100:12:00</td>
+<td>Sun 20 Jul, 1:44 PM</td>
+<td>P20/P22 tracking</td>
+<td>P52 alignment, then P40 for the descent orbit burn</td>
+</tr>
+<tr class="even">
+<td>Powered descent</td>
+<td>102:33:05</td>
+<td>Sun 20 Jul, 4:05 PM</td>
+<td>Collins alone in orbit</td>
+<td>P63 braking, P64 approach, P66 rate of descent; alarms 1202 and
+1201</td>
+</tr>
+<tr class="odd">
+<td>Landing</td>
+<td>102:45:40</td>
+<td>Sun 20 Jul, 4:17 PM</td>
+<td>Collins in orbit; P22 searches for <em>Eagle</em> begin on the next
+pass</td>
+<td>P68 landing confirmation, P57 alignment on the surface</td>
+</tr>
+<tr class="even">
+<td>Liftoff from the Moon</td>
+<td>124:22:00</td>
+<td>Mon 21 Jul, 1:54 PM</td>
+<td>P20 tracking; P72 to P75 work out Eagle’s burns as a check</td>
+<td>P12, powered ascent</td>
+</tr>
+<tr class="odd">
+<td>Rendezvous and docking</td>
+<td>128:03:00</td>
+<td>Mon 21 Jul, 5:35 PM</td>
+<td>P20 tracking</td>
+<td>P20 radar, P32 to P35 rendezvous burns</td>
+</tr>
+<tr class="even">
+<td>Heading home (TEI)</td>
+<td>135:23:42</td>
+<td>Tue 22 Jul, 12:55 AM</td>
+<td>P40, service engine burn behind the Moon</td>
+<td>left behind in lunar orbit</td>
+</tr>
+<tr class="odd">
+<td>Coasting home</td>
+<td>days 6 to 8</td>
+<td></td>
+<td>P23, P52, one small P41 (thruster) correction, 4.8 ft/s</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Entry and splashdown</td>
+<td>195:03:06 to 195:18:35</td>
+<td>Thu 24 Jul, 12:35 to 12:50 PM</td>
+<td>P61 to P67, entry guidance</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Mission times are from the <a
+href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=18">Mission
+Report</a>, Table 3-I, counted from range zero, 13:32:00 GMT on 16 July
+1969. Eastern times are that clock minus four hours.</p>
+<h2 id="software-engineering">“Software engineering”</h2>
+<p>The post credits Margaret Hamilton with beginning to use the term,
+following MIT News (2026), with her Division title from her IEEE
+Software 2018 biography. The phrase was also in use elsewhere by 1966
+(Anthony Oettinger, president’s letter, <em>Communications of the
+ACM</em> vol. 9 no. 8, August 1966) and named NATO’s 1968 conference.
+Hamilton herself wrote that the work “would become known years later as
+‘software engineering’” (<a
+href="https://wehackthemoon.com/sites/default/files/2019-07/what-the-errors-tell-us-3%20%281%29.pdf">IEEE
+Software, 2018, p. 1</a>).</p>
+<h2 id="still-to-write">Still to write</h2>
+<!-- EDITOR: owed from the post's notes: the verb/noun picker (tools/verbnoun_data.py) method and disclaimer; the 55 W vs 70 W power note. -->
+<ul>
+<li>How the verb/noun picker was built from the code
+(<code>tools/verbnoun_data.py</code>), and what it leaves out.</li>
+<li>The power figure note (55 W vs 70 W).</li>
+</ul>
+</body>
+</html>

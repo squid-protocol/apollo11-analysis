@@ -124,7 +124,7 @@ The list under the glass was the human copy of decisions written into the progra
 
 <!-- EDITOR: still image or short looping GIF of the replay here (alt text), linking to the full-screen replay; the 1,600 px iframe is unusable on phones (publisher review). Owner call. -->
 
-We built a [replay of the descent](../emulator/landing.html) on the scheduler model from [Math Against the Clock](16-math-against-the-clock.md). It is given the jobs, the crew's keystrokes and the radar's drain on the mission clock, and it is not told when to alarm. It does contain one number we tuned to the flight. At Eyles's "perhaps 13%" of spare time, the model raised alarms even with no display on the screen, which the flight did not, so the replay uses 14.7%.
+We built a [replay of the descent](../emulator/landing.html) on the scheduler model from [Math Against the Clock](16-math-against-the-clock.md). It is given the jobs, the crew's keystrokes and the radar's drain on the mission clock, and it is not told when to alarm. It does contain one number we tuned to the flight. At Eyles's "perhaps 13%" of spare time, the model raised alarms even with no display on the screen, which the flight did not, so the replay uses 14.7%. Every setting is on [the methods page](methods/06-program-alarm.md).
 
 | | 1st | 2nd | 3rd | 4th | 5th |
 |---|---|---|---|---|---|
@@ -174,6 +174,7 @@ On 20 July the overload ended in five alarms, five restarts and five decisions t
 
 ## Sources
 
+- How we measured: [methods for this post](methods/06-program-alarm.md), and [the rules for the whole series](methods/index.md).
 - *Apollo 11 Mission Report*, MSC-00171, NASA, 1969: [Table 5-I, lunar descent event times, p. 5-13](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=62); [§16.2.5, computer alarms during descent, pp. 16-12 to 16-13](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=291); [§13.1, checklist changes, p. 13-1](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=269); §12.1, crew heart rates, pp. 12-1 to 12-2.
 - Jack Garman, [NASA Johnson Space Center oral history](https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf), 27 March 2001. <!-- UNVERIFIED (fact-check 2026-12-03): not re-read (archive.org refuses automated fetching); spot-check by hand. -->
 - Allan Klumpp, [LUMINARY Memo #140](https://www.ibiblio.org/apollo/Documents/LUM140_text.pdf), "A Collection of the Known Manifestations of Time Loss in Luminary Revision 131 and LM131 revision 001", 4 March 1970.

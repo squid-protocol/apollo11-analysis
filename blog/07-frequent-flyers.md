@@ -164,11 +164,9 @@ Six of the 15 sources were rebuilt rather than transcribed. Five match the flown
 
 Has anyone measured Apollo's code reuse routine by routine before? Not that we found. The nearest work is Rankin's own per-release counts; Derek Jones's 2025 re-plot of them on his blog *The Shape of Code*, where he wrote in the comments that he had wondered how much code was shared; and AGC-Bench (Raj, 2026), which checks whether its test routines appear word for word in the Apollo 11 programs.
 
-The full method, every check and the reconstructions table are on the series' "How we measured" page.
+The full method, every check and the reconstructions table are on [this post's methods page](methods/11-frequent-flyers.md).
 
-<!-- EDITOR: link the "How we measured" page when it exists. -->
-
-[^whole]: Counting every code line in the program instead, ours is 1.19 to 1.68 times Rankin's (Comanche 045, left out above, is 2.68). Whole-program lines include erasable assignments, which name working-memory cells and hold no words of the program's fixed memory, so they run high. The methods page gives both.
+[^whole]: Counting every code line in the program instead, ours is 1.19 to 1.68 times Rankin's (Comanche 045, left out above, is 2.68). Whole-program lines include erasable assignments, which name working-memory cells and hold no words of the program's fixed memory, so they run high. The [methods page](methods/11-frequent-flyers.md) gives both.
 
 ## Next
 
@@ -184,13 +182,14 @@ Next: the names, jokes and people in the comments, some of which flew sixteen ti
 - [ ] `img/07-rankin.svg`: its axis reads "Apollo 11 code lines not present"; add "inside routines" when `tools/rankin_check.py` can draw that version (the study's own chart now plots whole-program lines).
 - [x] Apollo 10 note confirmed (Virtual AGC Luminary page; Luminary Memo #75, 1 April 1969) and added.
 - [ ] Slim `lineage/data.js` (8.1 MB, 2.4 MB compressed) before it goes on gitgalaxy.io; next try is loading per program pair on demand, as the interpreter viewer now does.
-- [ ] Link the "How we measured" page; move the full CM-LM table and the glossary there.
+- [x] 2026-12-04: methods page written (blog/methods/11-frequent-flyers.md) with the CM-LM table, the program sources, the controls and the Rankin table. [ ] Glossary still to move there.
 - [ ] Reader test: can someone who has not read the earlier posts follow it?
 - [x] Review pass 2026-12-03 (`reviews/post11-frequent-flyers-2026-12-03.md`) applied, each error checked: P32-P33 on one basis (inside routines 85/87/91 of 851; file adapted from Luminary131); FLESHPOT is a rewrite of Luminary 069's CALCSMSC (P51-P53:946); Rankin LM changes (10,560, 2,310) added; P31 and P38/P39 dropped together in Luminary 116; Colossus 237 already reserved P32-P35 (log section :22, erasable :3879); PCR 681 dates; trip rule stated; Rankin check reframed as a size limit, Comanche 045 excluded (range unchanged 0.97-1.37, now 215-2,310 words), Luminary 069 provenance, stops at Apollo 14; Sundance an upper bound; at-a-glance table, roadmap and CM-LM table moved out; device openers cut.
 - [ ] Owner calls kept: "below Rankin once, by 3% (Luminary 069)" (still true with Comanche 045 excluded); the CALCTFF line "never knew which body" (HN would cut it).
 
 ## Sources
 
+- How we measured: [methods for this post](methods/11-frequent-flyers.md), and [the rules for the whole series](methods/index.md).
 - Virtual AGC, source code of all 15 programs, commit b2608ca: <https://github.com/virtualagc/virtualagc>; program pages: [Colossus](https://www.ibiblio.org/apollo/Colossus.html), [Luminary](https://www.ibiblio.org/apollo/Luminary.html).
 - Daniel A. Rankin, *A model of the cost of software development for the Apollo spacecraft computer*, MIT Sloan School M.S. thesis, 1972, Table 1 (pp. 34-35), Figure 6 (p. 33), quote p. 36: [DSpace](https://dspace.mit.edu/handle/1721.1/14107), [full text](https://ibiblio.org/apollo/hrst/archive/1728.pdf).
 - G. W. Cherry, Luminary Memo #75, 1 April 1969: <https://www.ibiblio.org/apollo/Documents/LUM75_text.pdf>.

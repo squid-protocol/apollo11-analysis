@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How we measured: Carry On</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../../tools/article.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">How we measured: Carry On</h1>
+<p class="subtitle">Methods for post 7: counting the alarm calls,
+sorting them by what happens next, and how much of the program is for
+failure</p>
+</header>
+<blockquote>
+<p><strong>Draft.</strong> Methods for <a href="../12-carry-on.html">Carry
+On</a>. Series-wide rules are on <a href="index.html">How we measured</a>.
+Code is Luminary 099.</p>
+</blockquote>
+<h2 id="counting-alarm-calls">Counting alarm calls</h2>
+<p><code>tools/alarm_ladder.py</code> finds every call of an alarm
+routine in Luminary 099. There are <strong>116 calls from outside
+ALARM_AND_ABORT.agc</strong> (119 counting the 3 inside it). By the
+routine called, they split 68 / 7 / 8 / 10 / 22 / 1.</p>
+<h2 id="sorting-them-by-what-happens-next">Sorting them by what happens
+next</h2>
+<p>We then read each call by hand and sorted it by what the program does
+after it:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>What happens next</th>
+<th>Calls</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Carry on</td>
+<td>58</td>
+</tr>
+<tr class="even">
+<td>Ask the crew</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>Restart</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>Give up</td>
+<td>34 (10 POODOO, 22 CCSHOLE, 2 that light the lamp and then go to
+POOH)</td>
+</tr>
+<tr class="odd">
+<td>Fresh start</td>
+<td>1 (alarm 1107)</td>
+</tr>
+<tr class="even">
+<td>Not a separate failure</td>
+<td>1 (a WHIMPER call that is the tail of POODOO’s own SERVICER
+path)</td>
+</tr>
+</tbody>
+</table>
+<p>This is a hand reading. A second reader has not checked it.</p>
+<h2 id="the-ten-places-that-give-up">The ten places that give up</h2>
+<p>Places where the program abandons the current program (POODOO), with
+the alarm code:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Alarm</th>
+<th>Where</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1406</td>
+<td><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1422">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc,
+line 1422</a></td>
+<td>only in the ignition algorithm</td>
+</tr>
+<tr class="even">
+<td>607</td>
+<td><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1738">CONIC_SUBROUTINES.agc,
+line 1738</a></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>430</td>
+<td><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_INTEGRATION.agc#L331">ORBITAL_INTEGRATION.agc,
+line 331</a></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1302</td>
+<td><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2545">INTERPRETER.agc,
+line 2545</a></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>105</td>
+<td><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/AOTMARK.agc#L50">AOTMARK.agc,
+line 50</a></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1204</td>
+<td><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/WAITLIST.agc#L575">WAITLIST.agc,
+line 575</a></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1206</td>
+<td><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L3181">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc,
+line 3181</a></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1501</td>
+<td><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L2760">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc,
+line 2760</a></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1502</td>
+<td><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/DISPLAY_INTERFACE_ROUTINES.agc#L780">DISPLAY_INTERFACE_ROUTINES.agc,
+line 780</a></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1210</td>
+<td><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L859">IMU_MODE_SWITCHING_ROUTINES.agc,
+line 859</a></td>
+<td>the alarm table gives 1210 one star; its other place, lines 840-842
+(MODABORT), restarts</td>
+</tr>
+</tbody>
+</table>
+<p>The 22 CCSHOLE traps sit in the Executive (10), the display program
+(5), the interpreter (3), the jet logic (2), the timer interrupt (1) and
+the IMU test (1).</p>
+<p>Each link was checked by hand on 4 December 2026: the line is a
+<code>TC POODOO</code> (or <code>TC POODOO1</code>), and the word after
+it holds the alarm code.</p>
+<h2 id="how-much-of-the-program-is-for-failure">How much of the program
+is for failure</h2>
+<p>Code lines are definition A (40,039 in Luminary 099).</p>
+<ul>
+<li>Files that exist for failure (alarms, restarts, the restart tables,
+the abort programs and the like): 2,130 lines, <strong>5.3%</strong>;
+with the self-test, 2,485 lines, 6.2%.</li>
+<li>Calls scattered through the other files: 131 checkpoint calls
+(counted on the <a href="05-math-against-the-clock.html">post 5 page</a>)
+and 116 alarm calls, about two lines each, about 494 lines.</li>
+<li>Total: <strong>6.6% without the self-test, 7.4% with it.</strong>
+The 494 is an estimate, and a few of those calls sit inside the files
+already counted.</li>
+</ul>
+<h2 id="the-your-teams-time-exercise">The “your team’s time”
+exercise</h2>
+<p>An older draft asked readers to divide 100 points of a team’s time
+and compare with the flown program:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Work</th>
+<th>Share of the flown program</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Guidance, navigation, steering, displays</td>
+<td>about 93%</td>
+</tr>
+<tr class="even">
+<td>Restart machinery and checkpoint tables</td>
+<td>about 3.6%</td>
+</tr>
+<tr class="odd">
+<td>Checkpoint calls written into the programs</td>
+<td>about 0.7%</td>
+</tr>
+<tr class="even">
+<td>Alarm routines and the scattered alarm checks</td>
+<td>about 1.0%</td>
+</tr>
+<tr class="odd">
+<td>Failure monitors (the RCS jet monitor)</td>
+<td>about 0.2%</td>
+</tr>
+<tr class="even">
+<td>Abort programs (P70, P71)</td>
+<td>about 0.8%</td>
+</tr>
+<tr class="odd">
+<td>Feeding the backup computer</td>
+<td>about 0.3%</td>
+</tr>
+<tr class="even">
+<td>Self-test</td>
+<td>about 0.9%</td>
+</tr>
+<tr class="odd">
+<td>Testing all of it in simulation, failures injected on purpose</td>
+<td>not in the code at all</td>
+</tr>
+</tbody>
+</table>
+<!-- EDITOR: shares from the post's 2026-12-04 notes; the older draft (05-when-to-give-up.md) had 3.4% and 0.9% for rows 2 and 4. Recompute with tools/alarm_ladder.py before printing either. -->
+</body>
+</html>

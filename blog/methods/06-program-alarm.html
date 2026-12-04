@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How we measured: Program Alarm</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../../tools/article.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">How we measured: Program Alarm</h1>
+<p class="subtitle">Methods for post 6: the radar drain, the descent
+jobs, the restart, the Go calls and the landing replay</p>
+</header>
+<blockquote>
+<p><strong>Draft.</strong> Methods for <a
+href="../04-program-alarm.html">Program Alarm</a>. Series-wide rules are
+on <a href="index.html">How we measured</a>. Code is Luminary 099.</p>
+</blockquote>
+<h2 id="the-drain">The drain</h2>
+<p>Each count from the rendezvous radar’s angle counters took one memory
+cycle, 11.72 µs, and each of two angles could count up to 6,400 times a
+second (Mission Report §16.2.5, pp. 16-12 to 16-13). At the full
+rate:</p>
+<p>2 × 6,400 × 11.72 µs = 0.150 s per second, or
+<strong>15.0%</strong>.</p>
+<p>Grumman’s later tests found the most it actually took was
+<strong>13.36%</strong>; Eyles’s team had assumed 13% (Eyles, “Tales
+from the Lunar Module Guidance Computer”, 2004). The post gives both and
+uses about 13%.</p>
+<h2 id="the-margins">The margins</h2>
+<p>Spare computer time, before the drain is taken off, as Eyles gives
+it:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Spare time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Braking, before the landing radar locked on</td>
+<td>over 15%</td>
+</tr>
+<tr class="even">
+<td>Landing radar data being used</td>
+<td>“perhaps 13%”</td>
+</tr>
+<tr class="odd">
+<td>With Verb 16 Noun 68 on the display</td>
+<td>“10% or less”</td>
+</tr>
+<tr class="even">
+<td>P64 approach, no display</td>
+<td>under 10%</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-descent-jobs">The descent jobs</h2>
+<p>Priorities are octal, as in the code.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Job</th>
+<th>Priority</th>
+<th>VAC area</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SERVICER (navigation and guidance)</td>
+<td>20</td>
+<td>yes, FINDVAC</td>
+<td>SERVICER.agc:106-109</td>
+</tr>
+<tr class="even">
+<td>1/GYRO (gyro drift compensation)</td>
+<td>21</td>
+<td>no</td>
+<td>IMU_COMPENSATION_PACKAGE.agc:111</td>
+</tr>
+<tr class="odd">
+<td>CHARIN (one per keystroke)</td>
+<td>30 (CHRPRIO = OCT 30000)</td>
+<td>no</td>
+<td>PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:3428</td>
+</tr>
+<tr class="even">
+<td>MONDO (refreshes a Verb 16 display)</td>
+<td>30, every second (MONDEL = 144 centiseconds octal)</td>
+<td>no, NOVAC</td>
+<td>PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:2398-2399, 2409</td>
+</tr>
+<tr class="odd">
+<td>LRHJOB (landing radar altitude)</td>
+<td>32; waits “ABOUT 95MS”</td>
+<td>no</td>
+<td><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1546">SERVICER.agc,
+line 1546</a>; scheduled at line 690</td>
+</tr>
+<tr class="even">
+<td>LRVJOB (landing radar velocity)</td>
+<td>32; waits “ABOUT 500 MS”</td>
+<td>no</td>
+<td><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1493">SERVICER.agc,
+line 1493</a>; scheduled at line 1400</td>
+</tr>
+<tr class="odd">
+<td>HIGATJOB (radar antenna at high gate)</td>
+<td>32</td>
+<td>yes, FINDVAC</td>
+<td>SERVICER.agc:718-721</td>
+</tr>
+<tr class="even">
+<td>MAKEPLAY (display job)</td>
+<td>one above its caller; 33 after waking</td>
+<td>only for a flashing display</td>
+<td>DISPLAY_INTERFACE_ROUTINES.agc:749-755, 842-855</td>
+</tr>
+</tbody>
+</table>
+<p>An earlier draft linked SERVICER’s priority to SERVICER.agc:184,
+which has none, and gave MAKEPLAY as priority 20 with a VAC area. Both
+are corrected above.</p>
+<h2 id="the-restart">The restart</h2>
+<p>The alarm path goes to ENEMA, then STARTSB1 and STARTSB2, which free
+every core set and VAC area and switch off monitor displays:
+<code>TS MONSAVE # KILL MONITOR</code> (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559">FRESH_START_AND_RESTART.agc,
+line 559</a>; the path runs from line 516). Every restart group with a
+recorded phase is then restarted. Eyles: the restart “terminated
+functions that had not been restart protected because they were not
+deemed critical — including the DELTAH monitor Verb 16 Noun 68.”</p>
+<h2 id="the-go-calls">The Go calls</h2>
+<p>From the ALSJ transcript, as read for the expert review of 4 December
+2026:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Capcom (Charlie Duke)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>102:38:53</td>
+<td>“We’re Go on that alarm.”</td>
+</tr>
+<tr class="even">
+<td>102:39:17</td>
+<td>“Roger. Copy.” and “We’ll monitor your Delta-H”</td>
+</tr>
+<tr class="odd">
+<td>102:42:25</td>
+<td>“Roger. 1201 alarm. We’re Go. Same type. We’re Go.”</td>
+</tr>
+<tr class="even">
+<td>102:42:41</td>
+<td>“Roger. 1202. We copy it.”</td>
+</tr>
+</tbody>
+</table>
+<!-- EDITOR: the ALSJ page redirected when fetched; re-read 102:39:17 and 102:42:41 by hand. -->
+<p>Two of these are explicit Go calls. The post’s myth box rests on this
+table.</p>
+<h2 id="the-landing-replay">The landing replay</h2>
+<p>The replay (<a
+href="../../emulator/landing.html">emulator/landing.html</a>) runs the
+scheduler model from the post 5 page through the last eight minutes of
+the descent. It is given the jobs, the crew’s keystrokes and the radar
+drain on the mission clock. The alarms are left to the model.</p>
+<p><strong>What was tuned.</strong> The drain is 13.36%, Grumman’s
+figure. SERVICER’s work in each phase is set so the spare time with no
+drain matches Eyles:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Replay’s spare time</th>
+<th>Eyles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Braking</td>
+<td>17.4%</td>
+<td>over 15%</td>
+</tr>
+<tr class="even">
+<td>Landing radar data in</td>
+<td><strong>14.7%</strong></td>
+<td>“perhaps 13%”</td>
+</tr>
+<tr class="odd">
+<td>With Noun 68 up</td>
+<td>10.6%</td>
+<td>“10% or less”</td>
+</tr>
+<tr class="even">
+<td>P64</td>
+<td>about 8%</td>
+<td>under 10%</td>
+</tr>
+<tr class="odd">
+<td>P66</td>
+<td>18%</td>
+<td>(not given)</td>
+</tr>
+</tbody>
+</table>
+<p>The radar-data value sits above Eyles’s figure because at 13.2% the
+model raises alarms with no display up, which the flight did not. So the
+alarms’ timing follows from a value tuned to the flight, and the replay
+shows that the explanation hangs together. It does not predict the
+alarms.</p>
+<p><strong>Assumed, not from the code:</strong> interrupt costs
+(autopilot 2 ms, T4RUPT 1 ms, READACCS 3 ms), restart 8 ms, the gyro
+job’s wait (80 ms), the Noun 68 refresh (30 ms a second), MAKEPLAY (20
+ms) and keystrokes (4 ms each). The radar jobs’ waits (95 ms and 500 ms)
+are from the code’s comments. Keying times marked ~ are estimates from
+Eyles’s account.</p>
+<p><strong>Result.</strong> All five alarms within about 12 seconds of
+the Mission Report times, none after P66. All five codes wrong: the
+replay gives 1201 (no VAC area) where the flight had four 1202s (no core
+set).</p>
+<!-- EDITOR: the replay's script still has Aldrin keying Verb 5 Noun 9 at the first alarm, which the post dropped as unsourced; take it out of emulator/landing.html (tools/emulator_data.py template) or find the source. -->
+</body>
+</html>

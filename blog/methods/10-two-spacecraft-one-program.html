@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How we measured: Two Spacecraft, One Program</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../../tools/article.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">How we measured: Two Spacecraft, One Program</h1>
+<p class="subtitle">Methods for post 10: twin routines layer by layer,
+link lengths against chance, and renamed routines</p>
+</header>
+<blockquote>
+<p><strong>Draft.</strong> Methods for <a
+href="../11-two-spacecraft-one-program.html">Two Spacecraft, One
+Program</a>. Series-wide rules are on <a href="index.html">How we
+measured</a>. The full study is <code>twins/FINDING.md</code> in the
+repository (exploratory, not registered).</p>
+</blockquote>
+<h2 id="the-data">The data</h2>
+<p>Luminary 099 and Comanche 055 at Virtual AGC commit b2608ca, each
+scanned by GitGalaxy (engine fbe02c1647) into routines, calls and jumps.
+Routines were paired two ways: by name (the 967 names both programs
+have, each unique within its program), and without reading names, by
+sfs, a matcher that pairs routines by their code shape and links alone
+(1,164 pairs, 694 of them on a shared name, 470 renamed).</p>
+<h2 id="links">Links</h2>
+<p>The 81% in the post counts links between the 967 shared-name
+routines: 1,861 links are in both programs, 209 only in the command
+module, 227 only in the lunar module, so 1,861 of 2,297.</p>
+<h2 id="twins-layer-by-layer">Twins, layer by layer</h2>
+<p>For each pair we asked, layer by layer, whether the two routines
+still agree. A layer is <strong>kept</strong> if the pair beats the 99th
+percentile of 20,000 random cross-program pairs and every decoy routine
+from the same file; it is a <strong>tie</strong> if a decoy scores the
+same.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>How it is measured</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>code text</td>
+<td>own-name-masked 4-token shingles, comments excluded, Jaccard ≥
+0.6</td>
+</tr>
+<tr class="even">
+<td>body shape</td>
+<td>sfs structure fingerprint; both routines ≥ 6 lines; an exact match
+decides only at ≥ 12 lines</td>
+</tr>
+<tr class="odd">
+<td>comments</td>
+<td>identifier-masked header and body comments, TF-IDF cosine</td>
+</tr>
+<tr class="even">
+<td>literals</td>
+<td>numbers in data words (DEC, 2DEC, OCT and the like); the assembler
+has no strings</td>
+</tr>
+<tr class="odd">
+<td>data touched</td>
+<td>operand symbols that are not routines (working-memory variables,
+named constants)</td>
+</tr>
+<tr class="even">
+<td>wiring</td>
+<td>callers and callees conserved, with at least 3 anchored
+neighbours</td>
+</tr>
+<tr class="odd">
+<td>placement</td>
+<td>same file, same previous and next routine</td>
+</tr>
+</tbody>
+</table>
+<p>Kept or tie, of the shared-name pairs where the layer can be
+measured:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>All 967</th>
+<th>System files (642)</th>
+<th>Mission and guidance (325)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>wiring</td>
+<td>95% (564/593)</td>
+<td>97% (389/401)</td>
+<td>91% (175/192)</td>
+</tr>
+<tr class="even">
+<td>data touched</td>
+<td>91% (838/920)</td>
+<td>97% (592/613)</td>
+<td>80% (246/307)</td>
+</tr>
+<tr class="odd">
+<td>comments</td>
+<td>90% (772/860)</td>
+<td>96% (559/580)</td>
+<td>76% (213/280)</td>
+</tr>
+<tr class="even">
+<td>placement</td>
+<td>85% (820/967)</td>
+<td>96% (616/642)</td>
+<td>63% (204/325)</td>
+</tr>
+<tr class="odd">
+<td>body shape</td>
+<td>83% (552/666)</td>
+<td>91% (375/414)</td>
+<td>70% (177/252)</td>
+</tr>
+<tr class="even">
+<td>code text</td>
+<td>76% (711/933)</td>
+<td>88% (544/618)</td>
+<td>53% (167/315)</td>
+</tr>
+<tr class="odd">
+<td>literals</td>
+<td>73% (161/221)</td>
+<td>88% (98/112)</td>
+<td>58% (63/109)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kind of pair</th>
+<th>All</th>
+<th>System</th>
+<th>Mission and guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>full twin</td>
+<td>690 (71%)</td>
+<td>529 (82%)</td>
+<td>161 (50%)</td>
+</tr>
+<tr class="even">
+<td>edited twin</td>
+<td>70 (7%)</td>
+<td>30 (5%)</td>
+<td>40 (12%)</td>
+</tr>
+<tr class="odd">
+<td>annotated namesake (same comments, code rewritten)</td>
+<td>106 (11%)</td>
+<td>52 (8%)</td>
+<td>54 (17%)</td>
+</tr>
+<tr class="even">
+<td>rewired or re-coded namesake</td>
+<td>56 (6%)</td>
+<td>18 (3%)</td>
+<td>38 (12%)</td>
+</tr>
+<tr class="odd">
+<td>namesake in name only</td>
+<td>45 (5%)</td>
+<td>13 (2%)</td>
+<td>32 (10%)</td>
+</tr>
+</tbody>
+</table>
+<p>“System files” is a hand list of 22 files: the Executive, Waitlist,
+the interpreter, Pinball, restarts, alarms, interrupts, telemetry,
+extended verbs and IMU mode switching. Everything else counts as mission
+and guidance code. Behaviour is not measured; that would need the
+programs run on an emulated AGC.</p>
+<p><strong>A boundary effect, not evidence.</strong> ENEMA is 3 lines in
+the lunar module and 78 in the command module because Luminary added an
+entry label (GOPROG2) three lines in, which ends the routine there for
+the scanner.</p>
+<h2 id="link-lengths-against-chance">Link lengths against chance</h2>
+<p>The figures draw one program’s routines where their partners sit in
+the other program’s picture, and measure how long each link is. If the
+two programs were wired differently, the links would be as long as for a
+random placement.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layout</th>
+<th>Pairs</th>
+<th>Links</th>
+<th>Mean length, real</th>
+<th>Mean, shuffled</th>
+<th>Ratio</th>
+<th>z</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Luminary on Comanche (sfs)</td>
+<td>1,164</td>
+<td>3,267</td>
+<td>0.128</td>
+<td>0.367</td>
+<td>0.35</td>
+<td>26.1</td>
+</tr>
+<tr class="even">
+<td>Comanche on Luminary (sfs)</td>
+<td>1,162</td>
+<td>3,033</td>
+<td>0.125</td>
+<td>0.362</td>
+<td>0.347</td>
+<td>24.0</td>
+</tr>
+<tr class="odd">
+<td>Luminary on Comanche (by name)</td>
+<td>967</td>
+<td>2,074</td>
+<td>0.101</td>
+<td>0.412</td>
+<td>0.245</td>
+<td>40.0</td>
+</tr>
+<tr class="even">
+<td>Comanche on Luminary (by name)</td>
+<td>967</td>
+<td>2,055</td>
+<td>0.115</td>
+<td>0.413</td>
+<td>0.279</td>
+<td>36.7</td>
+</tr>
+</tbody>
+</table>
+<p>No shuffle was as short as the real layout. The shuffle only moves
+routines at random; a stronger test (a shuffle that keeps each routine’s
+number of links, or an unrelated program) has not been run, so these
+numbers illustrate the picture and support no claim beyond it. Data:
+<code>link_length_vs_random.json</code>.</p>
+<h2 id="renamed-routines">Renamed routines</h2>
+<p>The name-blind matcher finds 41 pairs with different names whose code
+text or body shape still agree. Examples: <code>R60CSM</code> and
+<code>R60LEM</code>, the same attitude-maneuver routine renamed for each
+vehicle (5 layers kept); <code>P40BLNKR</code> and
+<code>P41BLANK</code>; <code>ENDMANU</code> and <code>GOODMANU</code>.
+<code>R62DISP</code> and <code>R62FLASH</code> also pair up, but
+Luminary keeps R62DISP as an alias
+(<code>R62DISP EQUALS R62FLASH</code>, <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/R60,R62.agc#L576">R60,R62.agc,
+line 576</a>), so it is not a clean rename. Of the 470 renamed sfs
+pairs, 382 (81%) keep no layer at all; those are the matcher’s wrong
+guesses.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Two programs from one laboratory, and the layers move together, so a
+profile is evidence, not seven independent votes.</li>
+<li>Renamed partners outside sfs’s 1,164 matches are not looked
+for.</li>
+<li>The 39 hand-read answer keys used to check the matcher were graded
+on an older copy of the source, not on Virtual AGC.</li>
+</ul>
+<!-- EDITOR: owed from the post's notes: the corrections (PINBALL 15 files, FALTON 14/10, R60CALL 46 lines) and Figures 2b/3b (matched by name). -->
+</body>
+</html>

@@ -241,6 +241,7 @@ After *Eagle* landed, the abort programs were switched off, and the only engine 
 
 ## Sources
 
+- How we measured: [methods for this post](methods/07-carry-on.md), and [the rules for the whole series](methods/index.md).
 - Luminary 099 source (Virtual AGC transcription), [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit b2608ca (file names and line links are that commit's), including its alarm table, "ALARM CODES FOR LUMINARY" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:905-1030](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L905-L1030)); Luminary 116, 131, 178 and 210 (same collection) for the RCS comment's later history.
 - A. R. Klumpp, [*Apollo Lunar Descent Guidance*](https://www.ibiblio.org/apollo/Documents/R-695.pdf), MIT Charles Stark Draper Laboratory report R-695, 1971. <!-- EDITOR: URL not yet opened. -->
 - Our count: `tools/alarm_ladder.py` (add `--sites` to list every alarm call), run on the Luminary099 files at b2608ca.

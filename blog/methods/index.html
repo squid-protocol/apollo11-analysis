@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How we measured</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../../tools/article.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">How we measured</h1>
+<p class="subtitle">Methods, counting rules, model settings and caveats
+behind the Apollo 11 code series</p>
+</header>
+<!-- Methods pages for the 12-post series. Built 2026-12-04 from the METHODS notes in each post's header comment,
+which these pages replace. "EDITOR" notes are for us and come out before publishing. -->
+<blockquote>
+<p><strong>Draft.</strong> These pages hold the detail the posts leave
+out: how each number was counted, what was checked and how, what a model
+assumes, and what we could not check. Each post links to its own
+page.</p>
+</blockquote>
+<h2 id="rules-for-every-post">Rules for every post</h2>
+<p><strong>The source.</strong> Every code quote and line number comes
+from the Virtual AGC transcription of the programs, <a
+href="https://github.com/virtualagc/virtualagc">virtualagc/virtualagc</a>
+at commit b2608ca. Luminary 099 is the lunar module’s program for Apollo
+11; Comanche 055 is the command module’s. Volunteers typed these back in
+from printouts of the 1969 listings. Lines that begin <code>##</code>
+are the transcribers’ notes and are never quoted as 1969 text.</p>
+<p><strong>Quotes are checked by a program.</strong>
+<code>tools/check_quotes.py</code> finds every quoted code line and
+every linked line number in a post and compares them with the files at
+that commit. It reports a quote it cannot find, and a quote found on
+other lines than the link says. Every post passes before it is
+committed.</p>
+<p><strong>Code lines.</strong> A <em>code line</em> is a source line
+that is not blank and not only a comment (definition A in
+<code>tools/code_lines.py</code>). Counted over the whole program,
+Apollo 11 has 40,039 in Luminary 099 and 39,787 in Comanche 055. Studies
+that work routine by routine count <em>code lines inside routines</em>
+instead, 33,967 of Luminary 099’s 40,039 (85%), and say so.</p>
+<p><strong>Anything not from the code names its source.</strong> The
+main ones are the <em>Apollo 11 Mission Report</em> (MSC-00171, 1969),
+the Apollo Lunar Surface Journal transcript, Don Eyles’s “Tales from the
+Lunar Module Guidance Computer” (2004), the LUMINARY memos, and Daniel
+Rankin’s 1972 MIT thesis. Each post’s Sources list gives the links.</p>
+<p><strong>Times.</strong> Mission elapsed time (hours:minutes:seconds
+since launch) and US Eastern time, which was EDT in July 1969. Range
+zero, the launch clock’s zero, was 13:32:00 GMT on 16 July 1969 (Mission
+Report), so MET 102:00:00 is 3:32:00 PM EDT on 20 July.</p>
+<p><strong>Models are labelled as models.</strong> The scheduler
+emulator and the landing replay are our models, not a run of the real
+program on an emulated AGC. Their numbers are model output, and their
+assumptions are listed on the <a
+href="05-math-against-the-clock.html">post 5</a> and <a
+href="06-program-alarm.html">post 6</a> pages.</p>
+<p><strong>Words, not bytes.</strong> The AGC’s memory word was 15 bits
+plus a parity bit. Sizes in the series are given in words.</p>
+<h2 id="page-for-each-post">Page for each post</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Post</th>
+<th>Methods page</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. <a href="../06-the-fourth-astronaut.html">The Fourth
+Astronaut</a></td>
+<td><a href="01-the-fourth-astronaut.html">Glossary, the flight in one
+table, “software engineering”</a></td>
+</tr>
+<tr class="even">
+<td>2. <a href="../09-computer-inside.html">A Computer Inside the
+Computer</a></td>
+<td><a href="02-computer-inside.html">The interpreter census and the
+savings model</a></td>
+</tr>
+<tr class="odd">
+<td>3. <a href="../08-many-tenants.html">Two Thousand Words, Many
+Tenants</a></td>
+<td><a href="03-many-tenants.html">The memory map and how tenants are
+counted</a></td>
+</tr>
+<tr class="even">
+<td>4. <a href="../15-every-bit-had-a-price.html">Every Bit Had a
+Price</a></td>
+<td><a href="04-every-bit-had-a-price.html">The “SCALED AT” count, the
+sine tables, the scale table</a></td>
+</tr>
+<tr class="odd">
+<td>5. <a href="../16-math-against-the-clock.html">Math Against the
+Clock</a></td>
+<td><a href="05-math-against-the-clock.html">Timing arithmetic, the
+checkpoint count, the emulator</a></td>
+</tr>
+<tr class="even">
+<td>6. <a href="../04-program-alarm.html">Program Alarm</a></td>
+<td><a href="06-program-alarm.html">The drain, the descent jobs, the
+landing replay</a></td>
+</tr>
+<tr class="odd">
+<td>7. <a href="../12-carry-on.html">Carry On</a></td>
+<td><a href="07-carry-on.html">The alarm ladder and how much of the
+program is for failure</a></td>
+</tr>
+<tr class="even">
+<td>8. <a href="../13-the-only-way-home.html">The Only Way Home</a></td>
+<td><a href="08-the-only-way-home.html">LETABORT, the liftoff mass, the
+ascent radar</a></td>
+</tr>
+<tr class="odd">
+<td>9. <a href="../14-never-would-happen.html">“Never Would
+Happen”</a></td>
+<td>none yet</td>
+</tr>
+<tr class="even">
+<td>10. <a href="../11-two-spacecraft-one-program.html">Two Spacecraft,
+One Program</a></td>
+<td><a href="10-two-spacecraft-one-program.html">Twin layers, link
+lengths, renamed routines</a></td>
+</tr>
+<tr class="odd">
+<td>11. <a href="../07-frequent-flyers.html">Frequent Flyers</a></td>
+<td><a href="11-frequent-flyers.html">Reuse across missions, the Rankin
+check, reconstructions</a></td>
+</tr>
+<tr class="even">
+<td>12. <a href="../10-the-people-in-the-code.html">The People in the
+Code</a></td>
+<td>none yet</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-we-could-not-check">What we could not check</h2>
+<ul>
+<li>No emulator run. There is no yaAGC emulator in this checkout, so
+nothing here comes from running the flown program. Where a post works a
+calculation by hand (the sine at 30 degrees in post 4), it says so.</li>
+<li>Transcription. The source is a volunteer transcription. Post 11’s
+page describes the check against MIT’s own 1972 counts and its
+limits.</li>
+<li>Hand readings. Some counts were sorted by hand (post 7’s “what
+happens next”, post 3’s planned overlays). Each page says which.</li>
+</ul>
+<h2 id="tools">Tools</h2>
+<p>The scripts are in <code>tools/</code> in the repository; each page
+names the ones it used, and <code>blog/README.md</code> lists the
+rebuild commands.</p>
+</body>
+</html>

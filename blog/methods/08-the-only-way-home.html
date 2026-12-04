@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How we measured: The Only Way Home</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../../tools/article.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">How we measured: The Only Way Home</h1>
+<p class="subtitle">Methods for post 8: where LETABORT is set and
+cleared, the liftoff-mass seed, and the radar for the ascent</p>
+</header>
+<blockquote>
+<p><strong>Draft.</strong> Methods for <a
+href="../13-the-only-way-home.html">The Only Way Home</a>. Series-wide
+rules are on <a href="index.html">How we measured</a>. Code is Luminary
+099. Mission times are from the Mission Report, Table 3-I.</p>
+</blockquote>
+<h2 id="every-use-of-letabort">Every use of LETABORT</h2>
+<p>We searched for the flag’s name and its bit in all of Luminary 099.
+Apart from its two definitions it appears in:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BURN,_BABY,<em>BURN</em>–_MASTER_IGNITION_ROUTINE.agc, lines
+458-460</td>
+<td>sets it at descent ignition (the only place that sets it)</td>
+</tr>
+<tr class="even">
+<td>THE_LUNAR_LANDING.agc, line 305</td>
+<td>clears it (P68, landing confirmed)</td>
+</tr>
+<tr class="odd">
+<td>P70-P71.agc, lines 78-79 and 386-387</td>
+<td>tests it</td>
+</tr>
+<tr class="even">
+<td>P70-P71.agc, lines 345-346</td>
+<td>clears it (P71RET)</td>
+</tr>
+<tr class="odd">
+<td>ASCENT_GUIDANCE.agc, lines 568-569</td>
+<td>clears it (TERMASC)</td>
+</tr>
+</tbody>
+</table>
+<p>A fresh start also zeroes the whole flag word
+(FRESH_START_AND_RESTART.agc, lines 177-178, and SWINIT +9D at line
+621).</p>
+<h2 id="the-liftoff-mass-the-ascent-starts-from">The liftoff mass the
+ascent starts from</h2>
+<p>The ascent guidance needs the vehicle’s mass before it has any
+measurements. The program carries one, “PREDICATED ON A LIFTOFF MASS OF
+… 4869.9 KG (SNA-8-D-027 7/11/68)” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONTROLLED_CONSTANTS.agc#L71-L75">CONTROLLED_CONSTANTS.agc,
+lines 71-75</a>). P12INIT loads it (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P12.agc#L186-L188">P12.agc,
+lines 186-188</a>; its comment says it is used for P12 and P71) as the
+first 1/ΔV values, and the ascent guidance replaces them with measured
+ones on each pass (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASCENT_GUIDANCE.agc#L63-L73">ASCENT_GUIDANCE.agc,
+lines 63-73</a>). For comparison, the Mission Report (Table A-I) gives
+10,776.6 lb, about 4,888 kg, at lunar liftoff.</p>
+<h2 id="the-radar-for-the-ascent">The radar for the ascent</h2>
+<p>“In accordance with ground instructions, the rendezvous radar was
+placed in the antenna SLEW position with the circuit breakers off for
+ascent to avoid recurrence of the alarms experienced during descent”
+(Mission Report, p. 4-17). <a href="../04-program-alarm.html">Program
+Alarm</a> tells the descent story.</p>
+<h2 id="a-size-comparison-we-dropped">A size comparison we dropped</h2>
+<p>An earlier draft set the abort programs against the engine-failure
+check. P70-P71.agc is 319 code lines (the whole file, which also holds
+R10 and R11); COMFAIL is 44; ASCENT_GUIDANCE’s engine-failure test is 2.
+These are not like for like: one is a file, the others routines, and
+COMFAIL serves every burn. So the post leaves the comparison out.</p>
+</body>
+</html>

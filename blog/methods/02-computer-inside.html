@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How we measured: A Computer Inside the Computer</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../../tools/article.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">How we measured: A Computer Inside the Computer</h1>
+<p class="subtitle">Methods for post 2: the interpreter census, the
+decoding check and the memory-savings model</p>
+</header>
+<blockquote>
+<p><strong>Draft.</strong> Methods for <a
+href="../09-computer-inside.html">A Computer Inside the Computer</a>.
+Series-wide rules are on <a href="index.html">How we measured</a>.</p>
+</blockquote>
+<h2 id="where-the-numbers-come-from">Where the numbers come from</h2>
+<p>Every number in the post comes from
+<code>tools/interpreter_census.py</code>, which writes
+<code>interpreter/summary.json</code>. It reads Luminary 099 (lunar
+module) and Comanche 055 (command module) and, for each source line, the
+words Virtual AGC’s assembler (yaYUL) produced for it. Those words are
+taken from Virtual AGC’s assembled listings
+(<code>https://www.ibiblio.org/apollo/listings/&lt;program&gt;/&lt;file&gt;.agc.html</code>),
+matched to the source by text. Opcode numbers come from the Block II
+table in yaYUL’s <code>Pass.c</code>, taken as facts: name, octal code,
+operand count.</p>
+<h2 id="the-census">The census</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Luminary 099 (LM)</th>
+<th>Comanche 055 (CM)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Words of program memory used</td>
+<td>36,539 of 36,864 (99.1%)</td>
+<td>36,504 of 36,864 (99.0%)</td>
+</tr>
+<tr class="even">
+<td>Words classified</td>
+<td>36,220</td>
+<td>36,090</td>
+</tr>
+<tr class="odd">
+<td>Native (machine) code</td>
+<td>20,732</td>
+<td>18,027</td>
+</tr>
+<tr class="even">
+<td>Interpretive code</td>
+<td>11,275</td>
+<td>13,622</td>
+</tr>
+<tr class="odd">
+<td>Data</td>
+<td>4,066</td>
+<td>4,307</td>
+</tr>
+<tr class="even">
+<td>Other</td>
+<td>147</td>
+<td>134</td>
+</tr>
+<tr class="odd">
+<td>Interpretive share of code (native + interpretive)</td>
+<td><strong>35.2%</strong></td>
+<td><strong>43.0%</strong></td>
+</tr>
+<tr class="even">
+<td>Interpretive share of all assembled words</td>
+<td>30.9%</td>
+<td>37.5%</td>
+</tr>
+<tr class="odd">
+<td>Interpretive operations</td>
+<td>8,263</td>
+<td>9,863</td>
+</tr>
+<tr class="even">
+<td>The interpreter itself (INTERPRETER.agc)</td>
+<td>2,076 words</td>
+<td>2,074 words</td>
+</tr>
+</tbody>
+</table>
+<p>Words not classified are those we could not match from the listings.
+The interpreter’s size leaves out RTB_OP_CODES (130 words LM, 199 CM).
+“About a third” in the post means the share of instructions in the lunar
+module; the command module’s share is 43%.</p>
+<h2 id="how-a-word-is-classified">How a word is classified</h2>
+<p>Lines are sorted by their operator. The operand words an interpretive
+opcode expects count as interpretive, even when an operand happens to
+share a name with a machine instruction (the Kepler loop has a variable
+named TC). A <em>mixed</em> routine is a labelled routine with both
+native and interpretive words.</p>
+<h2 id="the-decoding-check">The decoding check</h2>
+<p>Our decoder unpacks the two opcodes in each interpretive word. It
+gives the names in the source for all 4,167 opcode words in Luminary 099
+and all 5,004 in Comanche 055. This checks our decoder against yaYUL’s
+listings and opcode table, which are a modern reconstruction. It does
+not check them against 1969 hardware.</p>
+<h2 id="trnspspd-the-same-routine-in-both-forms">TRNSPSPD, the same
+routine in both forms</h2>
+<ul>
+<li>Command module: <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ANGLFIND.agc#L298-L317">Comanche055
+ANGLFIND.agc, lines 298-317</a>, 19 interpretive words.</li>
+<li>Lunar module: <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ATTITUDE_MANEUVER_ROUTINE.agc#L682-L702">Luminary099
+ATTITUDE_MANEUVER_ROUTINE.agc, lines 682-702</a>: EXIT, then 18 native
+words (9 <code>INDEX FIXLOC</code> / <code>DXCH</code> pairs), then
+<code>TC INTPRET</code> and <code>RVQ</code>, 21 words in all.</li>
+</ul>
+<p>Source: <code>twins_v1_literals_offsets/FINDING.md</code>, line
+54.</p>
+<h2 id="where-each-language-lives-lunar-module">Where each language
+lives (lunar module)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Interpretive words of code words</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LUNAR_LANDING_GUIDANCE_EQUATIONS</td>
+<td>321 of 915 (35%)</td>
+</tr>
+<tr class="even">
+<td>SERVICER</td>
+<td>286 of 1,101 (26%)</td>
+</tr>
+<tr class="odd">
+<td>P20-P25</td>
+<td>39%</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-savings-model">The savings model</h2>
+<p>The post estimates how much memory the interpreter saved with a
+simple model: each interpretive operation, written out in machine code,
+would have taken <em>k</em> words. The saving is</p>
+<p>(8,263 × <em>k</em>) − (11,275 + 2,076)</p>
+<p>for <em>k</em> = 2 and <em>k</em> = 3, where 11,275 is the
+interpretive code and 2,076 the interpreter itself. The 8,263 operations
+include 610 STORE and 250 EXIT. This is a bracket, not a measurement:
+nobody rewrote the program to find out.</p>
+<h2 id="the-interpreter-in-both-programs">The interpreter in both
+programs</h2>
+<p>The interpreter is 99.6% the same code in Comanche 055 and Luminary
+099 (<code>shared_code/FINDING.md</code>, line 19). An earlier outline
+said 99.7%.</p>
+<h2 id="generated-pieces">Generated pieces</h2>
+<ul>
+<li><code>interpreter/index.html</code> and
+<code>interpreter/data.js</code>
+(<code>tools/interpreter_census.py</code>)</li>
+<li><code>img/09-languages.svg</code>
+(<code>tools/interpreter_chart.py</code>)</li>
+</ul>
+</body>
+</html>
