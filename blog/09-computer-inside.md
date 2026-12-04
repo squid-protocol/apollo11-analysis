@@ -35,7 +35,7 @@ METHODS PAGE (moved out of the body):
 - Interpreter shared 99.6% between Comanche 055 and Luminary 099: shared_code/FINDING.md line 19 (outline said 99.7%).
 -->
 
-> **Draft.** Part 2 of 12. Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca. Word counts come from Virtual AGC's assembled listings and our own script; the memory saving near the end is a model, and labelled as one.
+> **Draft.** Part 2 of 12. Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca. Word counts come from Virtual AGC's assembled listings and our own script; the memory saving near the end is a model, and labeled as one.
 
 Apollo 11's guidance computer had no instruction for multiplying two vectors, and navigating to the Moon is mostly vector arithmetic. So the programmers at MIT's Instrumentation Laboratory did something that sounds like a joke. They designed a better computer, one that thought in vectors and matrices, and ran it as a program inside the real one. About a third of the instructions in the flight software were written for that imaginary machine. The real hardware never ran them directly.
 
@@ -58,7 +58,7 @@ DELTIME		EXIT
 
 `EXIT` is not an instruction of the Apollo Guidance Computer. It belongs to the imaginary machine, and means "stop interpreting; what follows is real machine code". `TC POLY` is real machine code, a fast routine for a polynomial (the one [Every Bit Had a Price](15-every-bit-had-a-price.md) describes). `TC INTPRET` hands control back to the imaginary machine, which stores the result and leaves again for a second polynomial. The routine changes language four times in 31 lines.
 
-## A control computer asked to do vector maths
+## A control computer asked to do vector math
 
 The Apollo Guidance Computer was designed to run a spacecraft's equipment: read sensors, fire thrusters, keep time. Most of its instructions work on one 15-bit word. A few can move or add a two-word number, but none multiplies two of them. Nothing in the hardware knows what a vector is.
 
@@ -125,7 +125,7 @@ If the lunar module's 8,263 interpretive operations had each cost 2 native words
 
 ## Where each language lives
 
-The orbit maths is almost all interpretive: `ORBITAL_INTEGRATION` and `CONIC_SUBROUTINES` are 99% interpretive, the rendezvous programs about 90%, and in the command module the re-entry control 90%. Code that talks to hardware or must react quickly is entirely native. That includes the display and keyboard program (about 2,100 words), the autopilots, the timed interrupt that services the platform and displays, and the interpreter itself. The landing shows where the line really fell. Its guidance equations are only 35% interpretive, and SERVICER, the navigation loop that ran every two seconds during powered flight, 26%. The split follows time pressure more than subject. Maths went into the interpreter where it could afford to run slowly. In the lunar module, 188 routines mix the two languages, like `DELTIME`; in the command module, 217.
+The orbit math is almost all interpretive: `ORBITAL_INTEGRATION` and `CONIC_SUBROUTINES` are 99% interpretive, the rendezvous programs about 90%, and in the command module the re-entry control 90%. Code that talks to hardware or must react quickly is entirely native. That includes the display and keyboard program (about 2,100 words), the autopilots, the timed interrupt that services the platform and displays, and the interpreter itself. The landing shows where the line really fell. Its guidance equations are only 35% interpretive, and SERVICER, the navigation loop that ran every two seconds during powered flight, 26%. The split follows time pressure more than subject. Math went into the interpreter where it could afford to run slowly. In the lunar module, 188 routines mix the two languages, like `DELTIME`; in the command module, 217.
 
 The two spacecraft carried nearly the same interpreter; 99.6% of its code lines are the same in both, as [Two Spacecraft, One Program](11-two-spacecraft-one-program.md) shows.
 
@@ -160,11 +160,11 @@ The interpreter saved program memory. Working memory was tighter still, 2,048 wo
 ## Before publishing
 
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post02-computer-inside-2026-12-04.md): long sentences in the interpreter and cost sections split, superbank caveat moved to a footnote, 0.73-per-word line reframed, colon setups and the profiler "lesson" frame cut.
-- [x] 2026-12-04 review fixes, checked in source and summary.json: "one 15-bit word at a time" corrected (DCA/DAS/DXCH); savings model no longer anchored on the add (1 word per op); cross product costed as a call, not 42 words; VXV "plus a shared tail"; sign rule for opcode vs store words (INTERPRETER.agc:98-101); +1 offset frees zero for EXIT (:110); superbank caveat; RTB named; "every word" claims dropped; table moved to METHODS with the 36,220-of-36,539 split; Kepler price quote replaced by a link (post 5 owns it); TRNSPSPD pair added with word counts; landing guidance and SERVICER shares qualify the maths/control split; 99.6% shared line; JVM framing replaced by Speedcoding and SWEET16; third lesson cut; links by title.
+- [x] 2026-12-04 review fixes, checked in source and summary.json: "one 15-bit word at a time" corrected (DCA/DAS/DXCH); savings model no longer anchored on the add (1 word per op); cross product costed as a call, not 42 words; VXV "plus a shared tail"; sign rule for opcode vs store words (INTERPRETER.agc:98-101); +1 offset frees zero for EXIT (:110); superbank caveat; RTB named; "every word" claims dropped; table moved to METHODS with the 36,220-of-36,539 split; Kepler price quote replaced by a link (post 5 owns it); TRNSPSPD pair added with word counts; landing guidance and SERVICER shares qualify the math/control split; 99.6% shared line; JVM framing replaced by Speedcoding and SWEET16; third lesson cut; links by title.
 - [ ] Laning: "had written one of the first algebraic compilers, for MIT's Whirlwind computer in the early 1950s" (the Laning-Zierler system, 1954; Knuth and Trabb Pardo, "The Early Development of Programming Languages", 1976). Confirm and cite; the Mars-probe clause is cut (fact-check 2026-12-03).
 - [ ] Speedcoding (IBM 701, 1953, Backus) and SWEET16 (Wozniak, 1977): confirm dates and add sources.
 - [ ] Owner call: the outline's takeaway names Java and Python; the HN review says their motive is portability, not space. The text keeps them as "same mechanism, different motive".
-- [ ] Owner call: dek. The outline's "without it the software would not have fitted" now rests on R-489's stated purpose plus a labelled model, so the dek says "it was there to save memory".
+- [ ] Owner call: dek. The outline's "without it the software would not have fitted" now rests on R-489's stated purpose plus a labeled model, so the dek says "it was there to save memory".
 - [ ] Publish tools/interpreter_census.py with the post (HN review: link it, or the numbers read as "trust us").
 
 - [x] Designers: Muntz from primary sources (AGC Memo 2, 1963, cited in Lawton & Muntz E-1758; R-489, 1965); Laning from MIT secondary sources, worded as "the idea came from". Tomayko names no author.

@@ -20,7 +20,7 @@ which these pages replace. "EDITOR" notes are for us and come out before publish
 
 **Times.** Mission elapsed time (hours:minutes:seconds since launch) and US Eastern time, which was EDT in July 1969. Range zero, the launch clock's zero, was 13:32:00 GMT on 16 July 1969 (Mission Report), so MET 102:00:00 is 3:32:00 PM EDT on 20 July.
 
-**Models are labelled as models.** The scheduler emulator and the landing replay are our models, not a run of the real program on an emulated AGC. Their numbers are model output, and their assumptions are listed on the [post 5](05-math-against-the-clock.md) and [post 6](06-program-alarm.md) pages.
+**Models are labeled as models.** The scheduler emulator and the landing replay are our models, not a run of the real program on an emulated AGC. Their numbers are model output, and their assumptions are listed on the [post 5](05-math-against-the-clock.md) and [post 6](06-program-alarm.md) pages.
 
 **Words, not bytes.** The AGC's memory word was 15 bits plus a parity bit. Sizes in the series are given in words.
 

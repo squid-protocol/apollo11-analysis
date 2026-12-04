@@ -31,7 +31,7 @@ We sorted what they left into four voices.
 
 **Thinking out loud.** Some comments read as if typed mid-thought. "6,5, AND LAST BUT NOT LEAST (PERHAPS NOT / IN IMPORTANCE ANYWAY. BIT 4" never closes its bracket. "HOPEFULLY ?GUIDSUB DID NOT / CLOBBER RATT1 AND VATT1". "BETTER THAN A NOOP, PERHAPS". The plan for sharing the computer's 2,048 words of working memory is full of hunches: "THESE PROBABLY CAN SHARE MID-COURSE VARIABLES."
 
-**Snark.** "THIS MAY LOOK BAD BUT LET:S SEE YOU DO / BETTER IN TIME OR NUMBERR [sic] OF LOCATIONS". A section header for the landing guidance's helpers: "TRASHY LITTLE SUBROUTINES". A gain in the landing guidance labelled "NUMERO MYSTERIOSO". And, addressed to the astronaut over the display of the landing site, "NOW LOOK WHERE YOU ENDED UP".
+**Snark.** "THIS MAY LOOK BAD BUT LET:S SEE YOU DO / BETTER IN TIME OR NUMBERR [sic] OF LOCATIONS". A section header for the landing guidance's helpers: "TRASHY LITTLE SUBROUTINES". A gain in the landing guidance labeled "NUMERO MYSTERIOSO". And, addressed to the astronaut over the display of the landing site, "NOW LOOK WHERE YOU ENDED UP".
 
 ## Read them yourself
 

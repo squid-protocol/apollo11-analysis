@@ -28,7 +28,7 @@ Words not classified are those we could not match from the listings. The interpr
 
 ## How a word is classified
 
-Lines are sorted by their operator. The operand words an interpretive opcode expects count as interpretive, even when an operand happens to share a name with a machine instruction (the Kepler loop has a variable named TC). A *mixed* routine is a labelled routine with both native and interpretive words.
+Lines are sorted by their operator. The operand words an interpretive opcode expects count as interpretive, even when an operand happens to share a name with a machine instruction (the Kepler loop has a variable named TC). A *mixed* routine is a labeled routine with both native and interpretive words.
 
 ## The decoding check
 

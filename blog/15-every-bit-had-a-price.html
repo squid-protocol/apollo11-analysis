@@ -98,7 +98,7 @@ would. The Apollo Guidance Computer had no floating point, the circuitry
 that lets a machine slide a number’s point wherever it needs to go.
 Every number it held was a fraction between minus one and one. The
 programmers at MIT’s Instrumentation Laboratory turned each fraction
-into metres in advance, by hand, and recorded the choice in one place, a
+into meters in advance, by hand, and recorded the choice in one place, a
 comment beside the code:</p>
 <pre><code>        STCALL  R1S     # STORE R SCALED AT 2(+24) M.</code></pre>
 <p><small><a
@@ -106,7 +106,7 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER
 line 1065</a></small></p>
 <p>R is the spacecraft’s position, stored as three fractions. Nothing in
 the hardware recorded that they were distances, or that each had to be
-multiplied by 2 to the power 24 (16,777,216) to become metres. The
+multiplied by 2 to the power 24 (16,777,216) to become meters. The
 comment after the <code>#</code> is the only place that says so. Choose
 that power of two badly and, in the words of another routine’s header,
 “THE RESULTING SOLUTION WILL BE MEANINGLESS.” (<a
@@ -143,10 +143,10 @@ line 629</a>). The word holds 17.5 milliseconds divided by 4 seconds,
 about 0.0044. At that scale one step of the word is a quarter of a
 millisecond, and nothing longer than 4 seconds fits.</p>
 <p>Apply the same rule to the landing position. At a scale of
-2<sup>24</sup> metres, one word would move in steps of 1,024 metres, far
+2<sup>24</sup> meters, one word would move in steps of 1,024 meters, far
 too coarse to land with. So positions, velocities and times took two
 words, read together as one number with 28 bits of size. Programmers
-called this double precision. At 2<sup>24</sup> metres it gives a range
+called this double precision. At 2<sup>24</sup> meters it gives a range
 of about 16,800 km and a step of about 6 cm.</p>
 <p>The phrase “SCALED AT” appears 194 times in Luminary 099 and 68 times
 in Comanche 055, by our count. The programmers wrote scales in other
@@ -248,7 +248,7 @@ spacecraft will be after a given time, warns that its answer is
 meaningless.</p>
 <!-- EDITOR: "Pick your scale" interactive goes here (spec in the comment at the top). The publisher review recommends a static "bit ruler" figure in its place for launch: one 28-bit bar against Earth (537,000 km, 2 m), Moon (134,000 km, 0.5 m), landing (16,800 km, 6 cm) and the Encke deviation (about 1 mm). -->
 <p>The interpreter, the program inside the computer that ran most of the
-navigation maths, kept an overflow indicator called OVFIND. Any overflow
+navigation math, kept an overflow indicator called OVFIND. Any overflow
 in its results set it, and it stayed set until something tested it (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L784">INTERPRETER.agc,
 line 784</a>). The Kepler routine tests it at several points to steer
@@ -361,7 +361,7 @@ not be stored exactly. The rest comes from the formula’s shape, its
 rounded constants and the cut after each product.</p>
 <p>Each extra term in a formula like this costs one more multiplication
 and addition. The textbook recipe (the Taylor series, which builds the
-sine from its behaviour near zero) shows how fast precision climbs as
+sine from its behavior near zero) shows how fast precision climbs as
 terms are added. In ordinary arithmetic, the worst error anywhere
 between −90 and +90 degrees is:</p>
 <table>
@@ -468,15 +468,15 @@ ellipse that the Moon’s pull alone would give it, and the Kepler routine
 can work that out directly. In lunar orbit the small extra tug comes
 mostly from the Moon not being a perfect sphere. Between the Earth and
 the Moon, the integration also adds the Sun’s pull and that of whichever
-body is not at the centre. The method named after the astronomer Johann
+body is not at the center. The method named after the astronomer Johann
 Encke follows the ellipse with Kepler and adds up, step by step, only
 the difference (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L478-L479">INTEGRATION_INITIALIZATION.agc,
 lines 478-479</a>).</p>
 <p>On a fixed-point machine a small number can live at a small scale.
 The same header that gives position at 2<sup>29</sup> and 2<sup>27</sup>
-metres gives the position difference at 2<sup>22</sup> and
-2<sup>18</sup> metres (<a
+meters gives the position difference at 2<sup>22</sup> and
+2<sup>18</sup> meters (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L131-L133">lines
 131-133</a>). Its smallest step is about 1.6 cm near the Earth, 128
 times finer than the 2 m of the whole position. Near the Moon it is
@@ -485,11 +485,11 @@ about 1 mm, 512 times finer.</p>
 the integration checks the difference. It starts over from a fresh
 ellipse if the position or velocity difference is three-quarters of the
 way to overflowing its scale. It also starts over if the position
-difference reaches one per cent of the distance to the centre of the
+difference reaches one per cent of the distance to the center of the
 Earth or Moon (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_INTEGRATION.agc#L531-L542">ORBITAL_INTEGRATION.agc,
 lines 531-542</a>). In a low lunar orbit, roughly 1,850 km from the
-Moon’s centre, that second test fires once the drift reaches about 18
+Moon’s center, that second test fires once the drift reaches about 18
 km.</p>
 <p>The positions of the Sun and Moon were computed rather than stored.
 There is no table of the Moon’s positions in memory. A routine called
@@ -536,7 +536,7 @@ TIME_OF_FREE_FALL quote is line 189; ZONE3LIM is a firing-time limit
 (ERASABLE_ASSIGNMENTS.agc:1927); OVFIND covers any interpretive
 overflow; TEPHEM is the time from 1 July before launch (:92-93);
 QUICTRIG reframed (single-word gimbal angles); one’s complement stated;
-30-degree table labelled as our model in the text; stored constants
+30-degree table labeled as our model in the text; stored constants
 shown; error split stated; scale section moved before the
 sine.</label></p></li>
 <li><p><label><input type="checkbox" />Owner call: the closing key
@@ -574,7 +574,7 @@ soften to “the change log does not say why”.</label></p></li>
 on a laptop” (CPython x86-64 prints
 0.49999999999999994).</label></p></li>
 <li><p><label><input type="checkbox" />“In a low lunar orbit, about
-1,850 km from the Moon’s centre”: 1,737 km radius + about 110 km
+1,850 km from the Moon’s center”: 1,737 km radius + about 110 km
 altitude; the Apollo 11 CSM orbit was roughly 100 x 120 km. Round figure
 only.</label></p></li>
 <li><p><label><input type="checkbox" />Reader test: can someone who has

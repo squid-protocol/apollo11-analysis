@@ -35,4 +35,4 @@ The five coefficients are at [INTERPRETER.agc, lines 2689-2697](https://github.c
 
 ## The scale table
 
-For a double-precision quantity scaled at 2^*k* metres, the largest value is 2^*k* m and the smallest step is 2^(*k*−28) m. The values of *k* come from [INTEGRATION_INITIALIZATION.agc, lines 120-137](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L120-L137) and [SERVICER.agc, line 1065](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1065).
+For a double-precision quantity scaled at 2^*k* meters, the largest value is 2^*k* m and the smallest step is 2^(*k*−28) m. The values of *k* come from [INTEGRATION_INITIALIZATION.agc, lines 120-137](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L120-L137) and [SERVICER.agc, line 1065](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1065).

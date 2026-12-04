@@ -29,7 +29,7 @@ DECIDED (owner 2026-12-03 late): the Rankin check prints the lines-inside-routin
 
 ## The code that kept flying
 
-A program is built from *routines*, named pieces that each do one job. `CALCTFF` is the routine that computes the time of free fall: how long until a spacecraft coasting on its orbit reaches a given distance from the body it circles. It went to the Moon sixteen times, with every one of its code lines on board. It flew in the command module on Apollo 8, 10, 11, 12, 13 and 15 to 17, and in the lunar module on Apollo 10 to 17. That is every Moon trip whose program survives. Its comment says why it travelled so well:
+A program is built from *routines*, named pieces that each do one job. `CALCTFF` is the routine that computes the time of free fall: how long until a spacecraft coasting on its orbit reaches a given distance from the body it circles. It went to the Moon sixteen times, with every one of its code lines on board. It flew in the command module on Apollo 8, 10, 11, 12, 13 and 15 to 17, and in the lunar module on Apollo 10 to 17. That is every Moon trip whose program survives. Its comment says why it traveled so well:
 
 > THE TFF SUBROUTINES MAY BE USED IN EITHER EARTH OR MOON CENTERED COORDINATES. THE TFF ROUTINES NEVER
 > KNOW WHICH ORIGIN APPLIES. IT IS THE USER WHO KNOWS, AND WHO SUPPLIES  RONE, VONE, AND 1/SQRT(MU) AT THE
@@ -90,7 +90,7 @@ We come back to P32-P33 below; the lunar module already had them.
 | Apollo 15-17 | 90.5% | 81.2% |
 | Skylab, Apollo-Soyuz | (no lunar module) | 68.3%\* |
 
-\* reconstruction: the code matches the flown memory's checksums, but labels and comments were copied from a neighbouring version.
+\* reconstruction: the code matches the flown memory's checksums, but labels and comments were copied from a neighboring version.
 
 Apollo 14's command module program is the one lunar program we can't read. Rankin's table says it changed 1,692 words from Apollo 13's, but no copy of its source survives.
 
@@ -137,7 +137,7 @@ lm_landings); the 13% and 12% are of all code lines (definition A), as the chart
 
 ## Try it: any routine, any mission, side by side
 
-This is the twin viewer from [Two Spacecraft, One Program](11-two-spacecraft-one-program.md), opened up to all 15 programs. Load a routine from any program on the left and pick any other program on the right: the viewer finds the closest routine there and lines the two listings up row by row. Each run of matching lines gets its own colour on both sides. The panel's flight strip shows the routine's match in every program at once, laid out by mission; click a tile to put that program on the right.
+This is the twin viewer from [Two Spacecraft, One Program](11-two-spacecraft-one-program.md), opened up to all 15 programs. Load a routine from any program on the left and pick any other program on the right: the viewer finds the closest routine there and lines the two listings up row by row. Each run of matching lines gets its own color on both sides. The panel's flight strip shows the routine's match in every program at once, laid out by mission; click a tile to put that program on the right.
 
 <iframe src="../lineage/index.html#Luminary099/CALCTFF@Colossus237" style="width:100%;height:1200px;border:1px solid #ddd;border-radius:6px" title="Apollo routine lineage viewer: any routine, any mission, side by side"></iframe>
 
@@ -156,7 +156,7 @@ This is the twin viewer from [Two Spacecraft, One Program](11-two-spacecraft-one
 
 ![Our counts vs MIT's own 1972 counts (our side: code lines inside routines)](img/07-rankin.svg)
 
-The main worry is transcription. Volunteers typed these programs back in from printouts, and they often started each file from a neighbouring version's file and edited it to match the scan. A difference they missed would make two versions look more alike than they were.
+The main worry is transcription. Volunteers typed these programs back in from printouts, and they often started each file from a neighboring version's file and edited it to match the scan. A difference they missed would make two versions look more alike than they were.
 
 So we checked against MIT's own records. Rankin's 1972 thesis records how many words were added or changed in each release; we count the Apollo 11 code lines (inside routines) missing from each program. The two are different units, so we expect the same size, not the same number. They are the same size; ours is 0.97 to 1.37 times his, across changes from 215 to 2,310 words.[^whole] His changes are a few percent of each program, so differences the typists missed can add only a few points of similarity. Only one of our counts comes out below his, by 3%: Luminary 069, whose transcription was started from Luminary 099's files, the one place where a missed difference would show. We leave out Comanche 045, which was rebuilt from Apollo 11's program and so cannot test anything, and the Sundance reconstruction (0.58 times), which is why its 77% is a hollow dot. The check stops at Apollo 14: it cannot vouch for the Apollo 15-17 or Skylab figures.
 

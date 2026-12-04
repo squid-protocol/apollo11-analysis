@@ -66,9 +66,9 @@ METHODS PAGE additions (2026-12-04 review):
   not Kepler.
 -->
 
-> **Draft.** Part 5 of 12. Code quotes come from Luminary 099, the program that flew in Apollo 11's lunar module (Virtual AGC transcription, commit b2608ca), and link to their lines. Mission times are from the Apollo 11 Mission Report, in US Eastern time. Numbers from our emulator are model output and are labelled.
+> **Draft.** Part 5 of 12. Code quotes come from Luminary 099, the program that flew in Apollo 11's lunar module (Virtual AGC transcription, commit b2608ca), and link to their lines. Mission times are from the Apollo 11 Mission Report, in US Eastern time. Numbers from our emulator are model output and are labeled.
 
-At 4:10 PM Eastern on 20 July 1969, about seven minutes before *Eagle* touched down, its computer flashed an alarm the crew did not recognise: 1202. The programmers at MIT had planned for that moment years earlier, and the evidence is in their code. Beside the long calculations they wrote how much computing time each one took. The routine that works out a rendezvous carries a stopwatch and a promise a few lines apart: about .205 seconds a try, and "TWENTY ITERATIONS ARE SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS." Twenty tries would take more than four seconds of computing. The navigation it shared the machine with ran every two.
+At 4:10 PM Eastern on 20 July 1969, about seven minutes before *Eagle* touched down, its computer flashed an alarm the crew did not recognize: 1202. The programmers at MIT had planned for that moment years earlier, and the evidence is in their code. Beside the long calculations they wrote how much computing time each one took. The routine that works out a rendezvous carries a stopwatch and a promise a few lines apart: about .205 seconds a try, and "TWENTY ITERATIONS ARE SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS." Twenty tries would take more than four seconds of computing. The navigation it shared the machine with ran every two.
 
 The routine solves Lambert's problem, which asks what velocity will carry a spacecraft from here to there in a given time. The lunar module used it to aim the rendezvous burns that closed on the command module. Its header:
 
@@ -90,7 +90,7 @@ Lambert is not alone. The conic subroutines, the part of the program that handle
 | Kepler | Where will the spacecraft be after this much time? | .061 s + .083 s per try + .065 s |
 | Lambert | What velocity gets me there in this much time? | .105 s + .205 s per try + .069 s |
 | Time-theta | How long to travel this far round the orbit? | .292 s |
-| Time-radius | How long to reach this distance from the centre? | .363 s |
+| Time-radius | How long to reach this distance from the center? | .363 s |
 | Apsides | How high and how low does this orbit go? | .103 s |
 
 <small>Sources: [Kepler](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L95-L96), [Lambert](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L192-L193), [time-theta](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L311), [time-radius](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L420), [apsides](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L537)</small>
@@ -204,7 +204,7 @@ The programmers wrote down what every long calculation cost, and they built a co
 ## Before publishing
 
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post05-math-against-the-clock-2026-12-04.md): long sentences split (104, 106, 131, 140, 142, 200), vague "it"s named, two pseudo-clefts and the "Here is how" setup cut.
-- [x] 2026-12-04 review fixes, each checked in the source: hook reframed (4.3 s is computing time with the beat off; 5 tries with it on); S40.9 named as the AVEGFLAG-on caller (P40-P47.agc:524-528, 1124-1126, 1155-1169); SOLNSW is not read by INITVEL; interpreter yields once per instruction word (INTERPRETER.agc:88-93; R30.agc:294-295); Waitlist is a software list; "flying the spacecraft" corrected (autopilot runs in interrupts); Lambert is rendezvous targeting, not ascent; job also yields by sleeping; "biggest so ranked low" cut; boxcar quote ellipsis restored; "a priori" restored (fact-check-2026-12-03 line 108); "seven was never the LM's" cut (Sundance306ish DEC 6); emulator orbit job labelled a stand-in; restart says what is kept; FINDVAC asks for a VAC area first (EXECUTIVE.agc:154-160); "seven minutes before touchdown"; Aldrin display-loss line moved to Program Alarm's ownership; deep dives moved to METHODS.
+- [x] 2026-12-04 review fixes, each checked in the source: hook reframed (4.3 s is computing time with the beat off; 5 tries with it on); S40.9 named as the AVEGFLAG-on caller (P40-P47.agc:524-528, 1124-1126, 1155-1169); SOLNSW is not read by INITVEL; interpreter yields once per instruction word (INTERPRETER.agc:88-93; R30.agc:294-295); Waitlist is a software list; "flying the spacecraft" corrected (autopilot runs in interrupts); Lambert is rendezvous targeting, not ascent; job also yields by sleeping; "biggest so ranked low" cut; boxcar quote ellipsis restored; "a priori" restored (fact-check-2026-12-03 line 108); "seven was never the LM's" cut (Sundance306ish DEC 6); emulator orbit job labeled a stand-in; restart says what is kept; FINDVAC asks for a VAC area first (EXECUTIVE.agc:154-160); "seven minutes before touchdown"; Aldrin display-loss line moved to Program Alarm's ownership; deep dives moved to METHODS.
 - [ ] Owner call: headline. Keep "Math Against the Clock" (series title) or use the publisher's "Twenty Tries, Two Seconds: How Apollo 11's Computer Budgeted Its Math" for sharing.
 - [ ] Owner call: post 6 ("Program Alarm") should cut its own mechanism explanation to a link here (publisher's split: post 5 = mechanism, post 6 = the day).
 

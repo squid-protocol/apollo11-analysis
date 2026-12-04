@@ -67,7 +67,7 @@ METHODS PAGE (moved out of the body):
 099 (the lunar module’s program) and Comanche 055 (the command
 module’s), Virtual AGC transcription, commit b2608ca. Word counts come
 from Virtual AGC’s assembled listings and our own script; the memory
-saving near the end is a model, and labelled as one.</p>
+saving near the end is a model, and labeled as one.</p>
 </blockquote>
 <p>Apollo 11’s guidance computer had no instruction for multiplying two
 vectors, and navigating to the Moon is mostly vector arithmetic. So the
@@ -101,8 +101,8 @@ href="15-every-bit-had-a-price.html">Every Bit Had a Price</a> describes).
 <code>TC INTPRET</code> hands control back to the imaginary machine,
 which stores the result and leaves again for a second polynomial. The
 routine changes language four times in 31 lines.</p>
-<h2 id="a-control-computer-asked-to-do-vector-maths">A control computer
-asked to do vector maths</h2>
+<h2 id="a-control-computer-asked-to-do-vector-math">A control computer
+asked to do vector math</h2>
 <p>The Apollo Guidance Computer was designed to run a spacecraft’s
 equipment: read sensors, fire thrusters, keep time. Most of its
 instructions work on one 15-bit word. A few can move or add a two-word
@@ -259,7 +259,7 @@ With 99% of both memories already used, even the low end is more room
 than either program had to spare.</p>
 <!-- EDITOR: calibrate the 2-3 words per operation by hand-writing native versions of a few real interpretive sequences (one scalar, one vector, one matrix formula). Expert review: the rate should be set per kind of operation (scalar about 1, data moves about 1.4, vector operations several), weighted by the opcode mix in interpreter/summary.json. -->
 <h2 id="where-each-language-lives">Where each language lives</h2>
-<p>The orbit maths is almost all interpretive:
+<p>The orbit math is almost all interpretive:
 <code>ORBITAL_INTEGRATION</code> and <code>CONIC_SUBROUTINES</code> are
 99% interpretive, the rendezvous programs about 90%, and in the command
 module the re-entry control 90%. Code that talks to hardware or must
@@ -269,7 +269,7 @@ services the platform and displays, and the interpreter itself. The
 landing shows where the line really fell. Its guidance equations are
 only 35% interpretive, and SERVICER, the navigation loop that ran every
 two seconds during powered flight, 26%. The split follows time pressure
-more than subject. Maths went into the interpreter where it could afford
+more than subject. Math went into the interpreter where it could afford
 to run slowly. In the lunar module, 188 routines mix the two languages,
 like <code>DELTIME</code>; in the command module, 217.</p>
 <p>The two spacecraft carried nearly the same interpreter; 99.6% of its
@@ -340,7 +340,7 @@ shared tail”; sign rule for opcode vs store words
 superbank caveat; RTB named; “every word” claims dropped; table moved to
 METHODS with the 36,220-of-36,539 split; Kepler price quote replaced by
 a link (post 5 owns it); TRNSPSPD pair added with word counts; landing
-guidance and SERVICER shares qualify the maths/control split; 99.6%
+guidance and SERVICER shares qualify the math/control split; 99.6%
 shared line; JVM framing replaced by Speedcoding and SWEET16; third
 lesson cut; links by title.</label></p></li>
 <li><p><label><input type="checkbox" />Laning: “had written one of the
@@ -357,7 +357,7 @@ portability, not space. The text keeps them as “same mechanism,
 different motive”.</label></p></li>
 <li><p><label><input type="checkbox" />Owner call: dek. The outline’s
 “without it the software would not have fitted” now rests on R-489’s
-stated purpose plus a labelled model, so the dek says “it was there to
+stated purpose plus a labeled model, so the dek says “it was there to
 save memory”.</label></p></li>
 <li><p><label><input type="checkbox" />Publish
 tools/interpreter_census.py with the post (HN review: link it, or the
