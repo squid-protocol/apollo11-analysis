@@ -9,7 +9,7 @@ posts=(
   "02|blog/09-computer-inside.md"
   "03|blog/08-many-tenants.md"
   "04|math-against-the-clock.md"
-  "05|blog/03-math-in-slices.md"
+  "05|blog/16-math-against-the-clock.md"
   "06|blog/04-program-alarm.md"
   "07|blog/12-carry-on.md"
   "08|blog/13-the-only-way-home.md"
