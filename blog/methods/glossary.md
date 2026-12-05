@@ -41,7 +41,7 @@ Each post explains its terms where they first appear. This page collects them in
 - **Core set:** the block of 12 words a job needs to run in. The lunar module had eight, so no more than eight jobs could wait at once.
 - **VAC area:** a scratch pad for the vectors of a job written in interpretive code. The lunar module had five.
 - **SERVICER:** the navigation and guidance job that ran every two seconds during a burn: read the accelerometers, update position and speed, steer.
-- **Tenant:** our word, not the programmers', for a variable that shares a word of working memory with others at different times ([Two Thousand Words, Many Tenants](../08-many-tenants.md)).
+- **Tenant:** our word, not the programmers', for a variable that shares a word of working memory with others at different times ([Travel tips! How to visit the Moon when your memory budget says no!](../08-many-tenants.md)).
 
 ## When things go wrong
 

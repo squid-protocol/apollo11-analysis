@@ -94,7 +94,7 @@ Four tricks made a Moon landing fit:
 
 - No operating system of the kind you know: no files, no disk and no text, just a small scheduler that ran jobs by priority (section 4).
 - About a third of the code (35% of the lunar module's instructions, 43% of the command module's) was written in a compact made-up language for vector math ([A Computer Inside the Computer](09-computer-inside.md)).
-- Jobs took turns in the same words of the 4 KB of working memory ([Two Thousand Words, Many Tenants](08-many-tenants.md)).
+- Jobs took turns in the same words of the 4 KB of working memory ([Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md)).
 - Numbers were fractions with the binary point placed by hand ([Every Bit Had a Price](15-every-bit-had-a-price.md)), and every step was timed ([Math Against the Clock](16-math-against-the-clock.md)).
 
 ### At a glance

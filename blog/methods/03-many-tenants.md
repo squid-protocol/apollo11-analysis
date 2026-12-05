@@ -1,9 +1,9 @@
 ---
-title: "How we measured: Two Thousand Words, Many Tenants"
+title: "How we measured: Travel tips! How to visit the Moon when your memory budget says no!"
 subtitle: "Methods for post 3: the memory map, how tenants are counted, and the checks"
 ---
 
-> **Draft.** Methods for [Two Thousand Words, Many Tenants](../08-many-tenants.md). Series-wide rules are on [How we measured](index.md). Line numbers are lines of ERASABLE_ASSIGNMENTS.agc unless another file is named.
+> **Draft.** Methods for [Travel tips! How to visit the Moon when your memory budget says no!](../08-many-tenants.md). Series-wide rules are on [How we measured](index.md). Line numbers are lines of ERASABLE_ASSIGNMENTS.agc unless another file is named.
 
 ## Where the numbers come from
 
