@@ -26,21 +26,24 @@ The Apollo flight programs were tested in simulation before every flight and the
 
 ## Four voices
 
-**Childish jokes.** The restart code empties the computer with routines called ENEMA, KLEENEX and MR.KLEAN, and drops back to the idle program, P00, through GOTOPOOH. The engine-burn program says "HELLO THERE." when you enter it and "GOODBYE.  COME AGAIN SOON." when you leave. Two counters in the final landing phase are named ELVIRA and ZERLINA, probably after the women Don Giovanni chases in Mozart's opera. <!-- UNVERIFIED (fact-check 2026-12-03): no source names Mozart; keep "probably". Eyles's LUMINARY Memo #139 names an offline revision "ZERLINA revision 3", so the name was used beyond these counters. -->
+**Childish jokes.** The restart code empties the computer with routines called ENEMA, KLEENEX and MR.KLEAN, and drops back to the idle program, P00, through GOTOPOOH. The engine-burn program says "HELLO THERE." when you enter it and "GOODBYE.  COME AGAIN SOON." when you leave. Two counters in the landing's approach phase, P64, are named [ELVIRA and ZERLINA](../eggs/index.html#egg-69), probably after the women Don Giovanni chases in Mozart's opera. <!-- UNVERIFIED (fact-check 2026-12-03): no source names Mozart; keep "probably". Eyles's LUMINARY Memo #139 names an offline revision "ZERLINA revision 3", so the name was used beyond these counters. -->
 
-**Grand quotes.** The keyboard-and-display code quotes Shakespeare: "IT WILL BE PROVED TO THY FACE THAT THOU HAST MEN ABOUT THEE THAT USUALLY TALK OF A NOUN AND A VERB". The crew talked to this computer in verbs and nouns. The credit line reads "THROUGH THE COURTESY OF THE AUTHORS". Its citation, "HENRY 6, ACT 2, SCENE 4", is off by two acts: the line is from Act 4, Scene 7 of *Henry VI, Part 2*. The abort path passes through WHIMPER, as in T. S. Eliot's "not with a bang but a whimper", and the routine that watches the commander's hands during the landing explains itself with "THE PHILOSOPHY OF GUILDENSTERN". That philosophy is the rule for switching the landing between P66 and P67 when the commander moves the throttle or attitude switch. The routine's first two lines are labeled GUILDEN and STERN, one of Hamlet's courtiers split in two.
+**Grand quotes.** The keyboard-and-display code [quotes Shakespeare](../eggs/index.html#egg-52): "IT WILL BE PROVED TO THY FACE THAT THOU HAST MEN ABOUT THEE THAT USUALLY TALK OF A NOUN AND A VERB". The crew talked to this computer in verbs and nouns. The credit line reads "THROUGH THE COURTESY OF THE AUTHORS". Its citation, "HENRY 6, ACT 2, SCENE 4", is off by two acts: the line is from Act 4, Scene 7 of *Henry VI, Part 2*. The abort path passes through WHIMPER, as in T. S. Eliot's "not with a bang but a whimper", and the routine that watches the commander's hands during the landing explains itself with "THE PHILOSOPHY OF GUILDENSTERN". That philosophy is the rule for switching the landing between P66 and P67 when the commander moves the throttle or attitude switch. The routine's first two lines are labeled GUILDEN and STERN, one of Hamlet's courtiers split in two.
 
 **Thinking out loud.** Some comments read as if typed mid-thought. "6,5, AND LAST BUT NOT LEAST (PERHAPS NOT / IN IMPORTANCE ANYWAY. BIT 4" never closes its parenthesis. "HOPEFULLY ?GUIDSUB DID NOT / CLOBBER RATT1 AND VATT1". "BETTER THAN A NOOP, PERHAPS". The plan for sharing the computer's 2,048 words of working memory is full of hunches: "THESE PROBABLY CAN SHARE MID-COURSE VARIABLES."
 
-**Snark.** "THIS MAY LOOK BAD BUT LET:S SEE YOU DO / BETTER IN TIME OR NUMBERR [sic] OF LOCATIONS". A section header for the landing guidance's helpers: "TRASHY LITTLE SUBROUTINES". A gain in the landing guidance labeled "NUMERO MYSTERIOSO". And, addressed to the astronaut over the display of the landing site, "NOW LOOK WHERE YOU ENDED UP".
+**Snark.** ["THIS MAY LOOK BAD BUT LET:S SEE YOU DO / BETTER IN TIME OR NUMBERR [sic] OF LOCATIONS"](../eggs/index.html#egg-64). A section header for the landing guidance's helpers: "TRASHY LITTLE SUBROUTINES". A gain in the landing guidance labeled "NUMERO MYSTERIOSO". And, addressed to the astronaut over the display of the landing site, "NOW LOOK WHERE YOU ENDED UP".
 
 ## Read them yourself
 
-<iframe src="../eggs/index.html" title="The people in the Apollo 11 code: easter-egg viewer" style="width:100%;height:1300px;border:1px solid #ccc;border-radius:8px"></iframe>
+<figure class="narrow-only">
+<a href="../eggs/index.html#egg-52"><img src="img/10-eggs-still.png" alt="The easter-egg viewer open on egg 52, Shakespeare on nouns and verbs: a list of 54 eggs sorted into four voices on the left, and on the right the lunar module's keyboard-and-display code with line 226, 'THE FOLLOWING QUOTATION IS PROVIDED THROUGH THE COURTESY OF THE AUTHORS', lit, above the quotation and its 'HENRY 6, ACT 2, SCENE 4' citation."></a>
+<figcaption>The easter-egg viewer, open on the Shakespeare egg. <a href="../eggs/index.html#egg-52">Open the viewer full screen</a> to click through all 54.</figcaption>
+</figure>
+
+<iframe class="wide-only" src="../eggs/index.html" title="The people in the Apollo 11 code: easter-egg viewer" style="width:100%;height:1300px;border:1px solid #ccc;border-radius:8px"></iframe>
 
 [Open the viewer full screen](../eggs/index.html). Pick a voice, click through, or press "Surprise me". Each egg shows the lines around it, so you can see what the joke sits next to.
-
-<!-- EDITOR: once the viewer is final, pick 3-4 eggs to deep-link from the prose above (#egg-N), e.g. #egg-52 Shakespeare, #egg-64 "let's see you do better", #egg-69 ELVIRA and ZERLINA. -->
 
 ## Shared along with the code
 
@@ -65,7 +68,8 @@ One automatic check raises 1,332 warnings on the program that landed, because MI
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post12-the-people-in-the-code-2026-12-04.md): dropped the "woven into the rope" claim for comments, cut the "credits file" and "cold arithmetic" setups and "That tells you something", split the Garter and Shakespeare sentences, "easter egg" named, Two Spacecraft link fixed.
 
 - [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): dek is the post's question; BURN, BABY, BURN opening kept (12 owns it); Adler and Eyles carried from the opening to the close; "Why it matters" moral and the placeholder closing line cut; ends on the unsigned "HOPE HOPE HOPE" programmer, then the Next footer to post 13.
-- [ ] Pick the deep-linked eggs (EDITOR note above) and link them.
+- [x] Pick the deep-linked eggs (EDITOR note above) and link them.
+- [x] 2026-12-05 figure added: img/10-eggs-still.png (the egg viewer open on egg 52, Shakespeare; shown on phones and in print in place of the iframe); prose links eggs 52, 64 and 69.
 - [ ] ELVIRA and ZERLINA: the Don Giovanni reading is ours ("probably"). Look for an MIT recollection that names the source before saying more.
 - [ ] WHIMPER and Eliot: same; keep "as in", not "named after", unless a source says so.
 - [x] Source settled (owner, 2026-12-03): Virtual AGC b2608ca. The viewer was rebuilt from it and every egg re-verified; post 08's line numbers already match.

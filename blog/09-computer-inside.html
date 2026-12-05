@@ -247,7 +247,16 @@ subtract one from each (codes are stored plus one, so that zero is free
 to mean <code>EXIT</code>): 031 is <code>DLOAD</code> and 060 is
 <code>DSQ</code>.</p>
 </details>
-<!-- EDITOR: small figure here (static SVG, alt text): the word 63545 drawn as its 15 bits, flipped, with the two 7-bit fields coloured and labelled DLOAD and DSQ. -->
+<figure class="scroll-x">
+<img src="img/09-word-63545.svg" width="100%" alt="The single word 63545 holds two instructions. Flipped bit by bit it reads 14232; after the sign bit, its two 7-bit fields read 061 and 032, and one less than each gives 060, DSQ (square it, run second), and 031, DLOAD (load X, run first).">
+<figcaption>
+The word 63545 from <code>KEPLOOP DLOAD DSQ</code> (Luminary 099,
+CONIC_SUBROUTINES.agc, line 711), taken apart in four steps: its bits,
+the bits flipped, the split into a sign and two 7-bit fields, and one
+subtracted from each field. The colours mark the two fields, not the two
+spacecraft. Drawn by <code>tools/word_figures.py</code>.
+</figcaption>
+</figure>
 <p>When the program reaches <code>TC INTPRET</code>, the interpreter
 takes over. Its dispatcher, a routine named <code>DANZIG</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L85">INTERPRETER.agc,
@@ -293,8 +302,15 @@ code lines are the same in both, as <a
 href="11-two-spacecraft-one-program.html">Two Spacecraft, One Program</a>
 shows.</p>
 <h2 id="try-it">Try it</h2>
-<!-- EDITOR: on phones, a screenshot linking to the viewer instead of the iframe (publisher review). -->
-<iframe src="../interpreter/index.html#Luminary099/CONIC_SUBROUTINES/711" title="Apollo 11 interpreter viewer" width="100%" height="1250" style="border:0">
+<figure class="narrow-only">
+<a href="../interpreter/index.html#Luminary099/CONIC_SUBROUTINES/711"><img src="img/09-viewer-still.png" alt="The interpreter viewer open on line 711 of the lunar module's CONIC_SUBROUTINES, the KEPLOOP line: the listing marks almost every line orange for interpretive code, and the side panel takes the word 63545 octal apart into its two 7-bit opcodes, DLOAD first and DSQ second, each with a link to the native routine that runs it."></a>
+<figcaption>
+The interpreter viewer, open on the word 63545 in the Kepler loop.
+<a href="../interpreter/index.html#Luminary099/CONIC_SUBROUTINES/711">Open
+the viewer</a> to take any orange line apart.
+</figcaption>
+</figure>
+<iframe class="wide-only" src="../interpreter/index.html#Luminary099/CONIC_SUBROUTINES/711" title="Apollo 11 interpreter viewer" width="100%" height="1250" style="border:0">
 </iframe>
 <p>Pick any orange line in the <a
 href="../interpreter/index.html#Luminary099/CONIC_SUBROUTINES/711">interpreter
@@ -426,6 +442,14 @@ save memory”.</label></p></li>
 <li><p><label><input type="checkbox" />Publish
 tools/interpreter_census.py with the post (HN review: link it, or the
 numbers read as “trust us”).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 figure
+added: img/09-viewer-still.png (the interpreter viewer open on word
+63545, DLOAD/DSQ; shown on phones and in print in place of the
+iframe).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 figure
+added: img/09-word-63545.svg (the word 63545 as 15 bits, flipped to
+14232, split into sign + two 7-bit fields 061/032, minus one: 060 DSQ,
+031 DLOAD).</label></p></li>
 <li><p><label><input type="checkbox" checked="" />Designers: Muntz from
 primary sources (AGC Memo 2, 1963, cited in Lawton &amp; Muntz E-1758;
 R-489, 1965); Laning from MIT secondary sources, worded as “the idea

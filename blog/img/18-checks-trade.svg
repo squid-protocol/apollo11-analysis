@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="Georgia,serif" font-size="13" role="img" aria-label="The checks raised 1,411 flags, 166 questions to settle; of 65 flags read, 1 was a real hazard. They caught the 4 faults they were built around and none of the other 21.">
+<rect width="760" height="440" fill="#fff"/>
+<text x="20" y="26" font-size="15" font-weight="bold" fill="#222">Three simple checks: the work they make, and what they catch</text>
+<text x="20" y="46" fill="#555">Run over the lunar module program that flew on Apollo 11 (Luminary 099)</text>
+<text x="20" y="78" font-weight="bold" fill="#222">The work</text>
+<g><title>1,411 flags raised</title><rect x="20" y="94" width="360.0" height="16" rx="3" fill="#9a9a9a"/></g>
+<text x="20" y="130" fill="#222"><tspan font-weight="bold">1,411 flags raised</tspan></text>
+<text x="20" y="147" fill="#666">57 aliases, 22 task references, 1,332 memory pairs</text>
+<g><title>166 questions to settle</title><rect x="20" y="176" width="42.4" height="16" rx="3" fill="#9a9a9a"/></g>
+<text x="20" y="212" fill="#222"><tspan font-weight="bold">166 questions to settle</tspan></text>
+<text x="20" y="229" fill="#666">the memory pairs fall into 87 groups: 57 + 22 + 87</text>
+<g><title>65 flags read: 58 harmless by design, 6 could not be settled, 1 real hazard</title><rect x="20" y="258" width="16.6" height="16" rx="3" fill="#9a9a9a"/></g>
+<text x="20" y="294" fill="#222"><tspan font-weight="bold">65 flags read by hand</tspan></text>
+<text x="20" y="311" fill="#666">a random sample: 58 harmless by design, 6 could not be settled</text>
+<g><title>1 real hazard</title><rect x="20" y="340" width="2.0" height="16" rx="3" fill="#3d3d3d"/></g>
+<text x="20" y="376" fill="#222"><tspan font-weight="bold">1 real hazard</tspan></text>
+<text x="20" y="393" fill="#666">the known ZOOM restart entry (LNY-64)</text>
+<text x="20" y="430" fill="#666" font-size="12">Bar lengths to scale; the 65 are drawn from all the flags.</text>
+<text x="418" y="64" font-weight="bold" fill="#222">The 25 faults that flew</text>
+<g><title>LNY-66: built around it, caught</title><rect x="418" y="74" width="62" height="62" rx="4" fill="#3d3d3d"/>
+<text x="449.0" y="109.5" text-anchor="middle" font-size="12.5" fill="#fff">LNY-66</text>
+</g>
+<g><title>LNY-74: built around it, caught</title><rect x="484" y="74" width="62" height="62" rx="4" fill="#3d3d3d"/>
+<text x="515.0" y="109.5" text-anchor="middle" font-size="12.5" fill="#fff">LNY-74</text>
+</g>
+<g><title>LNY-64: built around it, caught</title><rect x="550" y="74" width="62" height="62" rx="4" fill="#3d3d3d"/>
+<text x="581.0" y="109.5" text-anchor="middle" font-size="12.5" fill="#fff">LNY-64</text>
+</g>
+<g><title>LNY-63: built around it, caught</title><rect x="616" y="74" width="62" height="62" rx="4" fill="#3d3d3d"/>
+<text x="647.0" y="109.5" text-anchor="middle" font-size="12.5" fill="#fff">LNY-63</text>
+</g>
+<g><title>LNY-71: not caught</title><rect x="682" y="74" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="713.0" y="109.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-71</text>
+</g>
+<g><title>LNY-73: not caught</title><rect x="418" y="140" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="449.0" y="175.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-73</text>
+</g>
+<g><title>LNY-58: not caught</title><rect x="484" y="140" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="515.0" y="175.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-58</text>
+</g>
+<g><title>LNY-69: not caught</title><rect x="550" y="140" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="581.0" y="175.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-69</text>
+</g>
+<g><title>ACB L2: not caught</title><rect x="616" y="140" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="647.0" y="175.5" text-anchor="middle" font-size="12.5" fill="#191919">ACB L2</text>
+</g>
+<g><title>LNY-81: not caught</title><rect x="682" y="140" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="713.0" y="175.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-81</text>
+</g>
+<g><title>LNY-61: not caught</title><rect x="418" y="206" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="449.0" y="241.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-61</text>
+</g>
+<g><title>LNY-72: not caught</title><rect x="484" y="206" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="515.0" y="241.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-72</text>
+</g>
+<g><title>LNY-68: not caught</title><rect x="550" y="206" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="581.0" y="241.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-68</text>
+</g>
+<g><title>LNY-90: not caught</title><rect x="616" y="206" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="647.0" y="241.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-90</text>
+</g>
+<g><title>LNY-62: not caught</title><rect x="682" y="206" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="713.0" y="241.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-62</text>
+</g>
+<g><title>LNY-67: not caught</title><rect x="418" y="272" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="449.0" y="307.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-67</text>
+</g>
+<g><title>ACB L1: not caught</title><rect x="484" y="272" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="515.0" y="307.5" text-anchor="middle" font-size="12.5" fill="#191919">ACB L1</text>
+</g>
+<g><title>LNY-76: not caught</title><rect x="550" y="272" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="581.0" y="307.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-76</text>
+</g>
+<g><title>LNY-87: not caught</title><rect x="616" y="272" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="647.0" y="307.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-87</text>
+</g>
+<g><title>RCS surface: not caught</title><rect x="682" y="272" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="713.0" y="300.0" text-anchor="middle" font-size="12.5" fill="#191919">RCS</text>
+<text x="713.0" y="315.0" text-anchor="middle" font-size="12.5" fill="#191919">surface</text>
+</g>
+<g><title>LNY-89: not caught</title><rect x="418" y="338" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="449.0" y="373.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-89</text>
+</g>
+<g><title>PCR 847: not caught</title><rect x="484" y="338" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="515.0" y="373.5" text-anchor="middle" font-size="12.5" fill="#191919">PCR 847</text>
+</g>
+<g><title>PCR 848: not caught</title><rect x="550" y="338" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="581.0" y="373.5" text-anchor="middle" font-size="12.5" fill="#191919">PCR 848</text>
+</g>
+<g><title>LNY-91: not caught</title><rect x="616" y="338" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="647.0" y="373.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-91</text>
+</g>
+<g><title>LNY-79: not caught</title><rect x="682" y="338" width="62" height="62" rx="4" fill="#d0d0d0"/>
+<text x="713.0" y="373.5" text-anchor="middle" font-size="12.5" fill="#191919">LNY-79</text>
+</g>
+<rect x="418" y="413" width="13" height="13" rx="2" fill="#3d3d3d"/><text x="437" y="424" fill="#222">4 built around and caught</text>
+<rect x="608" y="413" width="13" height="13" rx="2" fill="#d0d0d0"/><text x="627" y="424" fill="#222">21 others: none caught</text>
+</svg>

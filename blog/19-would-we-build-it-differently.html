@@ -343,6 +343,17 @@ href="methods/13-the-bugs-that-flew.html#the-fault-sort-post-15">methods</a>).</
 </tr>
 </tbody>
 </table>
+<figure class="scroll-x">
+<img src="img/19-fault-sort.svg" width="100%" alt="By the majority of three AI readers, modern tools reach 13 of the 25 faults that flew: 4 by a modern language, 4 by an analyzer or contracts, 5 by model checking. 11 needed someone who knew the intended behavior, and 1 was a design choice. Of the 4 faults the previous post's checks caught, 2 fall to an analyzer, 1 to model checking and 1 needs the intended behavior.">
+<figcaption>
+The 25 flown faults in the same squares as the figure in
+<a href="18-would-modern-tooling-have-helped.html">the previous post</a>,
+coloured by the cheapest technique the majority of three AI readers (two
+Claude agents, one Gemini agent) named for each. A dark outline marks
+the 4 the previous post’s three checks caught. Drawn by
+<code>tools/fault_waffle.py</code> from research/fault-sort/score.json.
+</figcaption>
+</figure>
 <p>The readers agreed on 22 of the 25 faults, and the Gemini reader
 agreed with each Claude reader at least as often as the two Claude
 readers agreed with each other. Modern tools reach about half the
@@ -482,6 +493,10 @@ three long sentences split; “instead of assuming it”, “The short version
 is this table.”, “and they are real” and “did turn around” cut; “no
 library of other people’s code” no longer repeats 00. Rejected:
 none.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 figure added:
+img/19-fault-sort.svg (the 25 flown faults in post 14’s squares,
+coloured by the majority fault sort: 4 language, 4 analyzer, 5 model
+checking, 11 intent, 1 design choice).</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-04:
 eight-reviewer pass applied (structure, concessions, Kepler lock,
 hardware watchdog, P64 restart limit, language claim scoped, “millions”

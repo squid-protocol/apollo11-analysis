@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Georgia,serif" font-size="13" role="img" aria-label="Smallest step one number can take at each scale">
+<rect width="900" height="560" fill="#fff"/>
+<text x="20.0" y="26.0" font-size="15" fill="#222" text-anchor="start" font-weight="bold">The smallest step one number can take, at each scale</text>
+<text x="20.0" y="46.0" font-size="13" fill="#555" text-anchor="start">Each mark is one stored quantity; its step is the scale divided by 2 to the number of bits for its size (14 in one word, 28 in two)</text>
+<line x1="70" y1="236" x2="860" y2="236" stroke="#222" stroke-width="2"/>
+<line x1="126.4" y1="230" x2="126.4" y2="242" stroke="#222"/>
+<text x="126.4" y="258.0" font-size="12" fill="#777" text-anchor="middle">1 mm</text>
+<line x1="239.3" y1="230" x2="239.3" y2="242" stroke="#222"/>
+<text x="239.3" y="258.0" font-size="12" fill="#777" text-anchor="middle">1 cm</text>
+<line x1="352.1" y1="230" x2="352.1" y2="242" stroke="#222"/>
+<text x="352.1" y="258.0" font-size="12" fill="#777" text-anchor="middle">10 cm</text>
+<line x1="465.0" y1="230" x2="465.0" y2="242" stroke="#222"/>
+<text x="465.0" y="258.0" font-size="12" fill="#777" text-anchor="middle">1 m</text>
+<line x1="577.9" y1="230" x2="577.9" y2="242" stroke="#222"/>
+<text x="577.9" y="258.0" font-size="12" fill="#777" text-anchor="middle">10 m</text>
+<line x1="690.7" y1="230" x2="690.7" y2="242" stroke="#222"/>
+<text x="690.7" y="258.0" font-size="12" fill="#777" text-anchor="middle">100 m</text>
+<line x1="803.6" y1="230" x2="803.6" y2="242" stroke="#222"/>
+<text x="803.6" y="258.0" font-size="12" fill="#777" text-anchor="middle">1 km</text>
+<text x="70.0" y="276.0" font-size="12" fill="#777" text-anchor="start">finer</text>
+<text x="860.0" y="276.0" font-size="12" fill="#777" text-anchor="end">coarser; each tick is ten times the last</text>
+<line x1="125.3" y1="236" x2="125.3" y2="190" stroke="#999"/>
+<circle cx="125.3" cy="236" r="7" fill="#555" stroke="#fff" stroke-width="2"/>
+<text x="121.3" y="150.0" font-size="15" fill="#222" text-anchor="start" font-weight="bold">about 1 mm</text>
+<text x="121.3" y="167.0" font-size="13" fill="#222" text-anchor="start">drift from the ellipse, near the Moon</text>
+<text x="121.3" y="184.0" font-size="12" fill="#555" text-anchor="start">scale 2<tspan font-size="0.72em" dy="-6">18</tspan><tspan dy="6"> </tspan>m</text>
+<line x1="329.1" y1="236" x2="329.1" y2="272" stroke="#999"/>
+<circle cx="329.1" cy="236" r="7" fill="#555" stroke="#fff" stroke-width="2"/>
+<text x="329.1" y="290.0" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">about 6 cm</text>
+<text x="329.1" y="307.0" font-size="13" fill="#222" text-anchor="middle">landing position, two words</text>
+<text x="329.1" y="324.0" font-size="12" fill="#555" text-anchor="middle">scale 2<tspan font-size="0.72em" dy="-6">24</tspan><tspan dy="6"> </tspan>m, range about 16,800 km</text>
+<line x1="431.0" y1="236" x2="431.0" y2="122" stroke="#999"/>
+<circle cx="431.0" cy="236" r="7" fill="#555" stroke="#fff" stroke-width="2"/>
+<text x="431.0" y="82.0" font-size="15" fill="#222" text-anchor="middle" font-weight="bold">0.5 m</text>
+<text x="431.0" y="99.0" font-size="13" fill="#222" text-anchor="middle">position near the Moon, two words</text>
+<text x="431.0" y="116.0" font-size="12" fill="#555" text-anchor="middle">scale 2<tspan font-size="0.72em" dy="-6">27</tspan><tspan dy="6"> </tspan>m, range about 134,000 km</text>
+<line x1="499.0" y1="236" x2="499.0" y2="334" stroke="#999"/>
+<circle cx="499.0" cy="236" r="7" fill="#555" stroke="#fff" stroke-width="2"/>
+<text x="495.0" y="352.0" font-size="15" fill="#222" text-anchor="start" font-weight="bold">2 m</text>
+<text x="495.0" y="369.0" font-size="13" fill="#222" text-anchor="start">position near the Earth, two words</text>
+<text x="495.0" y="386.0" font-size="12" fill="#555" text-anchor="start">scale 2<tspan font-size="0.72em" dy="-6">29</tspan><tspan dy="6"> </tspan>m, range about 537,000 km</text>
+<line x1="804.7" y1="236" x2="804.7" y2="190" stroke="#999"/>
+<rect x="797.7" y="229" width="14" height="14" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="808.7" y="150.0" font-size="15" fill="#222" text-anchor="end" font-weight="bold">1,024 m</text>
+<text x="808.7" y="167.0" font-size="13" fill="#222" text-anchor="end">landing position in one word</text>
+<text x="808.7" y="184.0" font-size="12" fill="#555" text-anchor="end">scale 2<tspan font-size="0.72em" dy="-6">24</tspan><tspan dy="6"> </tspan>m, range about 16,800 km</text>
+<path d="M125.3 220 V214 H431.0 V220" fill="none" stroke="#222"/>
+<text x="318.1" y="208.0" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">512 times finer</text>
+<circle cx="610" cy="306" r="6" fill="#555"/>
+<text x="622.0" y="311.0" font-size="12" fill="#555" text-anchor="start">two words (double precision)</text>
+<rect x="604" y="320" width="12" height="12" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="622.0" y="331.0" font-size="12" fill="#555" text-anchor="start">one word</text>
+<line x1="20" y1="416" x2="880" y2="416" stroke="#ddd"/>
+<text x="20.0" y="438.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">One word: a sign and 14 bits, read as a fraction</text>
+<rect x="40" y="456" width="30" height="30" rx="3" fill="#9a9a9a"/>
+<text x="55.0" y="477.0" font-size="16" fill="#fff" text-anchor="middle">±</text>
+<circle cx="79" cy="482" r="4" fill="#222"/>
+<rect x="88" y="456" width="30" height="30" rx="3" fill="#f4f4f4" stroke="#bbb"/>
+<rect x="121" y="456" width="30" height="30" rx="3" fill="#f4f4f4" stroke="#bbb"/>
+<rect x="154" y="456" width="30" height="30" rx="3" fill="#f4f4f4" stroke="#bbb"/>
+<rect x="187" y="456" width="30" height="30" rx="3" fill="#f4f4f4" stroke="#bbb"/>
+<rect x="220" y="456" width="30" height="30" rx="3" fill="#f4f4f4" stroke="#bbb"/>
+<rect x="253" y="456" width="30" height="30" rx="3" fill="#f4f4f4" stroke="#bbb"/>
+<rect x="286" y="456" width="30" height="30" rx="3" fill="#f4f4f4" stroke="#bbb"/>
+<rect x="319" y="456" width="30" height="30" rx="3" fill="#f4f4f4" stroke="#bbb"/>
+<rect x="352" y="456" width="30" height="30" rx="3" fill="#f4f4f4" stroke="#bbb"/>
+<rect x="385" y="456" width="30" height="30" rx="3" fill="#f4f4f4" stroke="#bbb"/>
+<rect x="418" y="456" width="30" height="30" rx="3" fill="#f4f4f4" stroke="#bbb"/>
+<rect x="451" y="456" width="30" height="30" rx="3" fill="#f4f4f4" stroke="#bbb"/>
+<rect x="484" y="456" width="30" height="30" rx="3" fill="#f4f4f4" stroke="#bbb"/>
+<rect x="517" y="456" width="30" height="30" rx="3" fill="#f4f4f4" stroke="#bbb"/>
+<text x="55.0" y="504.0" font-size="12" fill="#555" text-anchor="middle">sign</text>
+<text x="79.0" y="522.0" font-size="12" fill="#555" text-anchor="middle">binary point</text>
+<path d="M88 494 V498 H547 V494" fill="none" stroke="#999"/>
+<text x="317.5" y="514.0" font-size="13" fill="#222" text-anchor="middle">14 bits: 16,384 steps between zero and one</text>
+<text x="569.0" y="468.0" font-size="13" fill="#222" text-anchor="start">real value = fraction × scale</text>
+<text x="569.0" y="488.0" font-size="13" fill="#555" text-anchor="start">Two words read together give</text>
+<text x="569.0" y="505.0" font-size="13" fill="#555" text-anchor="start">28 bits for the size.</text>
+</svg>

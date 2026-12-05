@@ -113,7 +113,10 @@ The first line of the Kepler loop is `KEPLOOP DLOAD DSQ`, "load X, square it" ([
 
 </details>
 
-<!-- EDITOR: small figure here (static SVG, alt text): the word 63545 drawn as its 15 bits, flipped, with the two 7-bit fields coloured and labelled DLOAD and DSQ. -->
+<figure class="scroll-x">
+<img src="img/09-word-63545.svg" width="100%" alt="The single word 63545 holds two instructions. Flipped bit by bit it reads 14232; after the sign bit, its two 7-bit fields read 061 and 032, and one less than each gives 060, DSQ (square it, run second), and 031, DLOAD (load X, run first).">
+<figcaption>The word 63545 from <code>KEPLOOP DLOAD DSQ</code> (Luminary 099, CONIC_SUBROUTINES.agc, line 711), taken apart in four steps: its bits, the bits flipped, the split into a sign and two 7-bit fields, and one subtracted from each field. The colours mark the two fields, not the two spacecraft. Drawn by <code>tools/word_figures.py</code>.</figcaption>
+</figure>
 
 When the program reaches `TC INTPRET`, the interpreter takes over. Its dispatcher, a routine named `DANZIG` ([INTERPRETER.agc, line 85](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L85)), fetches the next word, unpacks the operation codes, fetches any operands, and jumps to a piece of real machine code for each operation. The native code for `VXV`, the cross product, is 42 words ([line 1269](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L1269)) plus a tail it shares with other operations. Each cross product calls the two-word multiply routine six times. Then control goes back to `DANZIG` for the next operation, until an `EXIT` drops back into native code. One instruction, `RTB`, makes a single call out to a native routine and comes straight back.
 
@@ -132,9 +135,12 @@ The two spacecraft carried nearly the same interpreter; 99.6% of its code lines 
 
 ## Try it
 
-<!-- EDITOR: on phones, a screenshot linking to the viewer instead of the iframe (publisher review). -->
+<figure class="narrow-only">
+<a href="../interpreter/index.html#Luminary099/CONIC_SUBROUTINES/711"><img src="img/09-viewer-still.png" alt="The interpreter viewer open on line 711 of the lunar module's CONIC_SUBROUTINES, the KEPLOOP line: the listing marks almost every line orange for interpretive code, and the side panel takes the word 63545 octal apart into its two 7-bit opcodes, DLOAD first and DSQ second, each with a link to the native routine that runs it."></a>
+<figcaption>The interpreter viewer, open on the word 63545 in the Kepler loop. <a href="../interpreter/index.html#Luminary099/CONIC_SUBROUTINES/711">Open the viewer</a> to take any orange line apart.</figcaption>
+</figure>
 
-<iframe src="../interpreter/index.html#Luminary099/CONIC_SUBROUTINES/711" title="Apollo 11 interpreter viewer" width="100%" height="1250" style="border:0"></iframe>
+<iframe class="wide-only" src="../interpreter/index.html#Luminary099/CONIC_SUBROUTINES/711" title="Apollo 11 interpreter viewer" width="100%" height="1250" style="border:0"></iframe>
 
 Pick any orange line in the [interpreter viewer](../interpreter/index.html#Luminary099/CONIC_SUBROUTINES/711) to take its word apart: the octal word, the two operation codes inside it, and a link to the native routine that carries each one out. The presets start at `DELTIME`, the Kepler loop, the cross product and the dispatcher.
 
@@ -177,6 +183,8 @@ In June 1969 a NASA engineer found two parts of Apollo 11's lunar module program
 - [ ] Owner call: the outline's takeaway names Java and Python; the HN review says their motive is portability, not space. The text keeps them as "same mechanism, different motive".
 - [ ] Owner call: dek. The outline's "without it the software would not have fitted" now rests on R-489's stated purpose plus a labeled model, so the dek says "it was there to save memory".
 - [ ] Publish tools/interpreter_census.py with the post (HN review: link it, or the numbers read as "trust us").
+- [x] 2026-12-05 figure added: img/09-viewer-still.png (the interpreter viewer open on word 63545, DLOAD/DSQ; shown on phones and in print in place of the iframe).
+- [x] 2026-12-05 figure added: img/09-word-63545.svg (the word 63545 as 15 bits, flipped to 14232, split into sign + two 7-bit fields 061/032, minus one: 060 DSQ, 031 DLOAD).
 
 - [x] Designers: Muntz from primary sources (AGC Memo 2, 1963, cited in Lawton & Muntz E-1758; R-489, 1965); Laning from MIT secondary sources, worded as "the idea came from". Tomayko names no author.
 - [x] "About 5 ms" traced to R-489's timing table (VXV 4.90 ms, 1965); added with R-700's 35 µs vs 660 µs add. Tomayko has no such figure (and his "24 milliseconds" per instruction is a typo for microseconds).

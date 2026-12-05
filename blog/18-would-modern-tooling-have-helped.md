@@ -68,6 +68,11 @@ The [methods page](methods/13-the-bugs-that-flew.md#the-three-checks-study) give
 
 Of the 21 faults the checks were not built around, they caught none. The four they were built for would probably have been stopped before a listing was printed, at the price of about 166 questions for engineers who knew which programs could run together. Broader tools reach further, and the next post sorts all 25 faults by the cheapest modern technique that could have caught each. In 1969 the 21 were found by tests, simulators, outside reviewers and the flight itself. So was the `ZOOM` line, in a memo TRW's engineers sent MIT in April 1969 after reading a printed listing.
 
+<figure class="scroll-x">
+<img src="img/18-checks-trade.svg" width="100%" alt="The three checks raised 1,411 flags, which come down to 166 questions for an engineer; of 65 flags read by hand, one was a real hazard, the known ZOOM restart entry. Of the 25 faults that flew, the checks caught the 4 they were built around (LNY-63, LNY-64, LNY-66, LNY-74) and none of the other 21.">
+<figcaption>Left, the work: the flags the three checks raised in Apollo 11's lunar module program, the questions they reduce to once the memory pairs are grouped, and the random sample we read. Bar lengths are to scale. Right, the 25 flown faults, one square each, dark for the 4 the checks were built around and caught. Drawn by <code>tools/fault_waffle.py</code> from research/modern-checks/.</figcaption>
+</figure>
+
 ---
 
 **Next:** [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md)\
@@ -80,6 +85,7 @@ A JPL rule against handing out memory in flight, and the same 25 faults sorted a
 - [x] 2026-12-05 series frame (blog/outlines/series-frame-2026-12-05.md): subtitle is now the post's question; new opening on an engineer facing the 1,411 flags (publisher's arc), with ZOOM cut to one clause and a link to post 13, its home (the 26-second window, TRW's April 1969 listing read, LNY-64 and Eyles's 16-keystroke recovery are told there); "Can we trust the numbers?" and the methods-page line moved above "The trade", which now ends the post; Next footer to post 15. New opening not yet reviewed.
 - [x] 2026-12-05 three-track pass: opening no longer ends on a question or re-asks the dek; a short paragraph introduces the closing pair (the code set beside today's practice); the faults are named as the 25 in The Bugs That Flew to the Moon, with the link, for readers arriving from The People in the Code; closing now ends on TRW's April 1969 listing read (told in post 13); teaser for post 15 rewritten around Pathfinder and the rope.
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: the 25 defined per the series rule (our count from MIT's records, fixed by Apollo 12, four found during or after the flight; draft box no longer says "MIT's own record"); opening and "The work they make" say what the other three in ten were (mostly undecided, one real hazard; AMENDMENT-2 section 4); LNY, the alias check and Garman glossed at first use; 1,269 explained as 1,332 less the 63 flags at known faults (RESULTS.md); "Until now the series..." signpost and "On these three checks, the trade comes out like this." cut; "The trade" leads with 0 of 21 and points to 15's fault sort; "found by tests, simulators and outside reviewers" now includes the flight itself (LNY-89 was seen on Apollo 11); "Can we trust the numbers?" heading merged into the fold title; footer no longer gives away 15's rope ending (now a middle hook: Power of 10 and the fault sort); "where ZOOM led" and the Amendment 1 sentence rewritten. Rejected: none. Not done: a scale for the 166 questions (no source; the post gives it as a count of questions).
+- [x] 2026-12-05 figure added: img/18-checks-trade.svg (the checking work, 1,411 flags to 166 questions to 1 real hazard in 65 read, beside the 25 flown faults with the 4 designed-for catches).
 
 ## Sources
 

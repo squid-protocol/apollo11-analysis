@@ -254,7 +254,18 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SU
 lines 48-50</a>). The program stays the same; only the scales change.
 Outside them, as the routine quoted at the start warns, the result is
 meaningless.</p>
-<!-- EDITOR: "Pick your scale" interactive goes here (spec in the comment at the top). The publisher review recommends a static "bit ruler" figure in its place for launch: one 28-bit bar against Earth (537,000 km, 2 m), Moon (134,000 km, 0.5 m), landing (16,800 km, 6 cm) and the Encke deviation (about 1 mm). -->
+<figure class="scroll-x">
+<img src="img/15-step-ruler.svg" width="100%" alt="The same 28 bits step 2 m near the Earth, 0.5 m near the Moon and about 6 cm for the landing; the drift from the ellipse near the Moon steps about 1 mm, 512 times finer than the whole position; one word at the landing scale would step 1,024 m.">
+<figcaption>
+The smallest step one stored number can take, on a scale where each tick
+is ten times the last: the scale divided by 2<sup>28</sup> for two
+words, or by 2<sup>14</sup> for one. Inset: one word, a sign and 14 bits
+with the binary point after the sign. Scales from
+INTEGRATION_INITIALIZATION.agc, lines 120-133, and SERVICER.agc, line
+1065. Drawn by <code>tools/word_figures.py</code>.
+</figcaption>
+</figure>
+<!-- EDITOR: the "Pick your scale" interactive (spec in the comment at the top) can replace or follow this static figure if the owner wants it later (owner call below). -->
 <p>An overflow could also hide. The interpreter, the program inside the
 computer that ran most of the navigation math, kept an overflow flag
 called OVFIND. Any overflow in its results set it, and it stayed set
@@ -566,9 +577,14 @@ sentence reordered; the overflow colon setup cut. Rejected: “until this
 article” -&gt; “until I read this code” (owner’s first-person line, left
 for the owner). Not done: calculator caveat on the sine table (could);
 bit-ruler figure.</label></p></li>
-<li><p><label><input type="checkbox" />Figures (publisher): static “bit
-ruler” and a sine error chart; fix the tab-aligned scale header for
-phones.</label></p></li>
+<li><p><label><input type="checkbox" />Figures (publisher): a sine error
+chart; fix the tab-aligned scale header for phones. (The static bit
+ruler is done; see the next line.)</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 figure
+added: img/15-step-ruler.svg (log ruler of the smallest step: 1 mm drift
+near the Moon, 6 cm landing, 0.5 m Moon, 2 m Earth, 1,024 m one word at
+the landing scale; inset of a sign + 14-bit word with the binary
+point).</label></p></li>
 <li><p><label><input type="checkbox" />Re-run the 30-degree walk-through
 on yaAGC (SPSIN with A = 2731, octal 05253) and correct the table if any
 last digit differs (our model truncates each product to 14 bits; the
