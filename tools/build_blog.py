@@ -24,7 +24,7 @@ for md, css in pages:
         meta += ['-M', f'pagetitle={t.group(1)} | Apollo 11, read from its code']
     if sub:
         meta += ['-M', f'description-meta={sub.group(1)}']
-    subprocess.run(['pandoc', str(md), '-s', '--css', css, *meta, '-o', str(out)], check=True)
+    subprocess.run(['pandoc', str(md), '-s', '--tab-stop=8', '-M', 'lang=en', '--css', css, *meta, '-o', str(out)], check=True)
     html = out.read_text()
     # local links to other markdown pages -> their html builds (never touch http links)
     html = re.sub(r'href="((?!https?:)[^"#]+)\.md(#[^"]*)?"', lambda m: f'href="{m.group(1)}.html{m.group(2) or ""}"', html)

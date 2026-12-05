@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -44,6 +44,14 @@ source, in the post it links to; this page adds no new claim.
 Every quotation of the Apollo code is copied from the Virtual AGC
 transcription (commit b2608ca) and linked to its lines.</p>
 </blockquote>
+<p><a href="../emulator/landing.html"><img
+src="img/stills/phase-06-alarm.png"
+alt="The lunar module’s computer during the powered descent, 4:10 PM EDT on 20 July 1969, as the first 1202 program alarm comes up. A still from the mission cartoon in The Fourth Astronaut." /></a></p>
+<p><strong>Start here:</strong> <a href="06-the-fourth-astronaut.html">The
+Fourth Astronaut</a>, what the computer was. <strong>Or jump to the
+landing:</strong> <a href="04-program-alarm.html">Program Alarm</a>, or <a
+href="../emulator/landing.html">replay the landing alarms</a> on a model
+of the computer.</p>
 <p>Apollo 11 flew on two programs, one in each spacecraft’s guidance
 computer: Comanche 055 in the command module and Luminary 099 in the
 lunar module. Their source code is public, transcribed line by line from
@@ -135,6 +143,40 @@ automatic checks would have caught, and at what cost.</li>
 Architecture Stand Up to Modern-Day Standards?</a>, on Mars Pathfinder’s
 reset and how much of Apollo’s design flight software still uses.</li>
 </ul>
+<h2 id="try-it">Try it</h2>
+<p>Each of these opens in its own page; the post beside it explains what
+you are looking at.</p>
+<ul>
+<li><a href="../emulator/landing.html">Landing replay</a>: the descent
+on the mission clock through a model of the computer’s scheduler: watch
+its job slots fill up and each restart clear them (<a
+href="04-program-alarm.html">Program Alarm</a>).</li>
+<li><a href="../emulator/index.html">Scheduler emulator</a>: watch the
+computer take turns between jobs, then overload it until it raises the
+1201 alarm (<a href="16-math-against-the-clock.html">Math Against the
+Clock</a>).</li>
+<li><a href="../interpreter/index.html">Interpreter</a>: pick a line of
+interpretive code and take its word apart, down to the native routine
+that runs it (<a href="09-computer-inside.html">A Computer Inside the
+Computer</a>).</li>
+<li><a href="../memory/index.html">Memory map</a>: every word of working
+memory and the routines that share it (<a
+href="08-many-tenants.html">Travel tips!</a>).</li>
+<li><a href="../bugs/index.html">Bugs that flew</a>: faults MIT and its
+reviewers wrote down in 1969: the lines that flew, and the fix that came
+after (<a href="17-the-bugs-that-flew.html">The Bugs That Flew to the
+Moon</a>).</li>
+<li><a href="../viewer/index.html">Twin routines</a>: a command module
+routine beside its lunar module twin (<a
+href="11-two-spacecraft-one-program.html">Two Spacecraft, One
+Program</a>).</li>
+<li><a href="../lineage/index.html">Routine lineage</a>: any routine
+across the missions, side by side (<a
+href="07-frequent-flyers.html">Frequent Flyers</a>).</li>
+<li><a href="../eggs/index.html">Easter eggs</a>: the jokes, names and
+worries in the margins (<a href="10-the-people-in-the-code.html">The
+People in the Code</a>).</li>
+</ul>
 <p>Several posts carry a still from a cartoon of the mission; every code
 quote links to its line in the source; each post has a “How we measured”
 page.</p>
@@ -151,6 +193,9 @@ of this page.</label></li>
 above).</label></li>
 <li><label><input type="checkbox" />Retitle links if any post titles
 change.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 site review:
+lead still linked to the landing replay, a start line, and a “Try it”
+list of the interactive pages.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-05 text-dump
 pass: the faults cut to one sentence (25 flew, fixed by Apollo 12, most
 known before launch, why they flew); the stills/code-link/methods notes

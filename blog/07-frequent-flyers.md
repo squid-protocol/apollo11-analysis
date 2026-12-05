@@ -48,8 +48,8 @@ Apollo 11's two computers ran Comanche 055 in the command module and Luminary 09
 
 Through Apollo 9, the command module programs have no code for P32 and P33. The lunar module already had most of it in Sundance (October 1968), and a little more with each release. It reaches the command module in Colossus 2, which Daniel Rankin's 1972 thesis on MIT's work dates to April 1969.
 
-<details class="curious">
-<summary>For the curious: following P32 and P33 from one spacecraft to the other</summary>
+<details class="method">
+<summary>How we counted: following P32 and P33 from one spacecraft to the other</summary>
 
 We count the code lines inside routines in Apollo 11's command module file for P32 and P33.
 
@@ -61,14 +61,64 @@ We count the code lines inside routines in Apollo 11's command module file for P
 
 **4. When does the command module get it?** In Colossus 2, the first command module release that has the code. Rankin dates it to April 1969.
 
+**5. What does a matching stretch look like?** The opening of `CDHMVR`, the constant-delta-height maneuver (P33), in Apollo 11's two programs. Fourteen lines, and one differs: the constant for a quarter is spelled `DP1/4` in the command module and `DP1/4TH` in the lunar module. That is the kind of difference our line matching scores as a miss.
+
+```
+CDHMVR          STQ     VLOAD
+                        SUBEXIT
+                        RACT2
+                PUSH    UNIT
+                STOVL   UNVEC           # UR SUB A
+                        RPASS2
+                UNIT    DOT
+                        UNVEC
+                PUSH    SL1
+                STODL   CSTH
+                DSQ     PDDL
+                        DP1/4
+                SR2     DSU
+                SQRT    SL1
+```
+
+<small>Command module: [Comanche 055, P32-P33,_P72-P73.agc:1306-1319](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P32-P33,_P72-P73.agc#L1306-L1319)</small>
+
+```
+CDHMVR          STQ     VLOAD
+                        SUBEXIT
+                        RACT2
+                PUSH    UNIT
+                STOVL   UNVEC           # UR SUB A
+                        RPASS2
+                UNIT    DOT
+                        UNVEC
+                PUSH    SL1
+                STODL   CSTH
+                DSQ     PDDL
+                        DP1/4TH
+                SR2     DSU
+                SQRT    SL1
+```
+
+<small>Lunar module: [Luminary 099, P32-P35,_P72-P75.agc:1277-1290](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P32-P35,_P72-P75.agc#L1277-L1290)</small>
+
+**6. What do those lines compute?** The angle θ between the two craft's position vectors, as its cosine and sine. `UNIT` returns "THE DESIRED HALF UNIT VECTOR" ([Comanche 055, INTERPRETER.agc:2256](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/INTERPRETER.agc#L2256)), so the `DOT` of two of them is cos θ / 4. Follow it with θ = 30°:
+
+- `DOT`: cos 30° / 4 = 0.8660 / 4 = 0.2165, pushed for later; `SL1` doubles it and `STODL CSTH` stores cos θ / 2 = 0.4330.
+- `DSQ`: the pushed 0.2165 squared is 0.046875, that is cos²θ / 16.
+- `DP1/4`, `SR2`: a quarter shifted right twice is 1/16 = 0.062500.
+- `DSU`: 1/16 − cos²θ / 16 = 0.015625, that is sin²θ / 16.
+- `SQRT`, `SL1`: √0.015625 = 0.1250, doubled to 0.2500, which is sin 30° / 2.
+
+Every value stays below 1, as the machine's fractions must: the shifts are there to keep it so.
+
 </details>
 
 The paperwork fits, but does not say "copied". In April 1968 NASA's Bill Tindall wrote that he had been pushing "to get the capability back into the command module computer program" for the CSI and CDH rendezvous targeting <!-- UNVERIFIED (fact-check 2026-12-03): only this start of the quote is confirmed; the draft's longer tail "to compute CSI and CDH rendezvous maneuver targeting" was not seen verbatim. Check it on the scan before quoting more. --> ([memo 68-PA-T-89](https://diggingapollo.com/documents/docid-74/)). The Colossus 2 guidance specification added it ([R-577, section 5.4](https://www.ibiblio.org/apollo/Documents/R-577-Colossus2-Martin-5.4.pdf)). Tindall's "back" fits the place Apollo 8's program kept for P32 and P33. Neither document says the code came from the lunar module. That is our conclusion, from comparing the code.
 
 A typing shortcut by the volunteers who transcribed the code can't explain it either: the dates rule it out.
 
-<details class="curious">
-<summary>For the curious: could it be a typing shortcut?</summary>
+<details class="method">
+<summary>How we checked: could it be a typing shortcut?</summary>
 
 **1. Which change request added it?** The Colossus 2 guidance specification adds the CSI/CDH targeting under change request PCR 681 ([R-577, section 5.4](https://www.ibiblio.org/apollo/Documents/R-577-Colossus2-Martin-5.4.pdf)). Its revised pages are dated 7 January 1969; one reads 4 October 1968.
 
@@ -92,8 +142,8 @@ From its first release (ECLIPSE, December 1963) through Sundance for Apollo 9, M
 
 The lab kept two growing programs, one per spacecraft, and released a new revision for each flight. Each release was "previous assemblies … modified and augmented with new programs to meet these requirements", in Rankin's words (p. 36). After Apollo 9 the changes shrank. For Apollo 11 the command module added only 110 words, while the lunar module, its landing software still being finished, added 2,310.
 
-<details class="curious">
-<summary>For the curious: the release names, and how much each one added</summary>
+<details class="method">
+<summary>How we counted: the release names, and how much each one added</summary>
 
 The releases, in order:
 
@@ -141,7 +191,75 @@ The rest arrived at different times in the two spacecraft (counts of code lines 
 
 **2. Who did that job before?** Apollo 10's program did the same job in the interpreter's language, in `CALCSMSC` ([Luminary 069, P51-P53.agc, line 946](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary069/P51-P53.agc#L946)).
 
-**3. What became of the old routine?** In Apollo 11's program, `CALCSMSC` just hands over to `FLESHPOT`.
+**3. What became of the old routine?** In Apollo 11's program, `CALCSMSC` just hands over to `FLESHPOT`. Five lines: leave the interpreter (`EXIT`), call the native routine, come back (`TC INTPRET`) and return (`RVQ`):
+
+```
+CALCSMSC        EXIT
+                TC      BANKCALL
+                CADR    FLESHPOT -1
+                TC      INTPRET
+                RVQ
+```
+
+<small>[POWERED_FLIGHT_SUBROUTINES.agc:318-322](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L318-L322) (Luminary 099)</small>
+
+**4. What does the matrix's first row hold?** Three products of the gimbal angles' sines and cosines (the platform's Y and Z gimbal angles, read from the CDUs). Apollo 10's interpreter code builds them with `DMP` (double-precision multiply) and packs them into a vector with `VDEF`:
+
+```
+CALCSMSC        AXC,1
+                                XNB
+
+XNBNDX          DLOAD           DMP
+                                SINCDUY
+                                COSCDUZ
+                DCOMP
+                PDDL            SR1
+                                SINCDUZ
+                PDDL            DMP
+                                COSCDUY
+                                COSCDUZ
+                VDEF            VSL1
+                STORE           0,1
+```
+
+<small>[Luminary 069, P51-P53.agc:946-959](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary069/P51-P53.agc#L946-L959)</small>
+
+`FLESHPOT` computes the same three numbers in the machine's own instructions, one double word at a time, and says what each one is:
+
+```
+                EXTEND
+                DCA     COSCDUY
+                DXCH    MPAC
+                TC      DMP
+                ADRES   COSCDUZ
+                DXCH    MPAC
+                DDOUBL
+                INDEX   TEM1
+                DXCH    0               # = COSY COSZ
+
+                EXTEND
+                DCA     SINCDUZ
+                INDEX   TEM1
+                DXCH    2               # = SINZ
+
+                EXTEND
+                DCS     SINCDUY
+                DXCH    MPAC
+                TC      DMPSUB          # ADDRWD SET TO COSCDUZ
+                DXCH    MPAC
+```
+
+<small>[POWERED_FLIGHT_SUBROUTINES.agc:335-355](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L335-L355) (Luminary 099; a transcriber's page mark is left out)</small>
+
+**5. Try one.** Take the Y gimbal at 30° and the Z gimbal at 10°:
+
+- cos 30° × cos 10° = 0.8660 × 0.9848 = 0.8529
+- sin 10° = 0.1736
+- −sin 30° × cos 10° = −0.5000 × 0.9848 = -0.4924
+
+A row of a rotation matrix is a unit vector, and this one is: 0.8529² + 0.1736² + (-0.4924)² = 1.0000. The sines and cosines are stored as half values, "HALF SINES OF CDUSPOT COMPONENTS" in the routine that fills them ([P40-P47.agc:1469-1470](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P40-P47.agc#L1469-L1470)). A product of two halves is a quarter, so both versions double it (`DDOUBL` in machine code; `VSL1` in the interpreter, which first halves sin Z with `SR1` so that all three come out at the same half scale).
+
+**6. Why rewrite it?** Our reading, not a stated reason: the same arithmetic run as native instructions skips the interpreter's decoding of every operation, and the platform-alignment and powered-flight code that call it run against the clock ([A Computer Inside the Computer](09-computer-inside.md) prices the interpreter's overhead).
 
 </details>
 
@@ -218,8 +336,8 @@ This is the twin viewer from [Two Spacecraft, One Program](11-two-spacecraft-one
 
 ## How we counted
 
-<details class="curious">
-<summary>For the curious: what counts as a code line</summary>
+<details class="method">
+<summary>How we counted: what counts as a code line</summary>
 
 A *code line* is a line of source that is not blank and not only a comment. We pair each Apollo 11 file with its counterpart in the program being compared and line the two up in order. A line counts as present if it is found there (the same method as in [Two Spacecraft, One Program](11-two-spacecraft-one-program.md)). Shares of a whole program count every such line: Apollo 11's command module program has 39,787 and its lunar module program 40,039. Where we work routine by routine (which routines kept every line, the P32-P33 file, the Moon trips, the Rankin check), we count only the code lines inside routines. Those cover about 85% of each program, and we say so each time.
 
@@ -235,8 +353,8 @@ A *code line* is a line of source that is not blank and not only a comment. We p
 
 The main worry is transcription. Volunteers typed these programs back in from printouts, and they often started each file from a neighboring version's file and edited it to match the scan. A difference they missed would make two versions look more alike than they were.
 
-<details class="curious">
-<summary>For the curious: checking against MIT's own counts</summary>
+<details class="method">
+<summary>How we checked: our counts against MIT's own</summary>
 
 So we checked against MIT's own records.
 
@@ -298,6 +416,7 @@ Two counters in the landing code are named, probably, for two women in a Mozart 
 - [ ] Reader test: can someone who has not read the earlier posts follow it?
 - [x] Review pass 2026-12-03 (`reviews/post11-frequent-flyers-2026-12-03.md`) applied, each error checked: P32-P33 on one basis (inside routines 85/87/91 of 851; file adapted from Luminary131); FLESHPOT is a rewrite of Luminary 069's CALCSMSC (P51-P53:946); Rankin LM changes (10,560, 2,310) added; P31 and P38/P39 dropped together in Luminary 116; Colossus 237 already reserved P32-P35 (log section :22, erasable :3879); PCR 681 dates; trip rule stated; Rankin check reframed as a size limit, Comanche 045 excluded (range unchanged 0.97-1.37, now 215-2,310 words), Luminary 069 provenance, stops at Apollo 14; Sundance an upper bound; at-a-glance table, roadmap and CM-LM table moved out; device openers cut.
 - [ ] Owner calls kept: "below Rankin once, by 3% (Luminary 069)" (still true with Comanche 045 excluded); the CALCTFF line "never knew which body" (HN would cut it).
+- [x] 2026-12-05 technical folds: FLESHPOT fold shows CALCSMSC's 5-line handover, Luminary 069's interpretive XNB row and FLESHPOT's native version, with a worked row (Y 30°, Z 10°: 0.8529, 0.1736, -0.4924; unit length) and the half-scale doubling; P32/P33 fold shows CDHMVR's opening in both programs (one differing constant name, DP1/4 vs DP1/4TH) and works cos/sin of 30° through its scaling. Methodology folds relabelled "How we counted"/"How we checked" (class method).
 
 ## Sources
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -166,9 +166,9 @@ file has 243 routines in the lunar module and 242 in the command module.
 Of its 2,460 lines of code, 96.5% are the same in both, in the same
 order.</p>
 <!-- EDITOR: Collins was on relay at touchdown ("I was missing all the action", ALSJ 102:58:12); his P22 searches for Eagle began on the next pass (103:06:11). Do not put him at the keyboard at landing. Post 6 (Program Alarm) owns the Noun 68 scene. -->
-<details class="curious">
+<details class="method">
 <summary>
-For the curious: the per-file shares
+How we counted: the per-file shares
 </summary>
 <p><strong>How much of each shared file is the same?</strong> In the
 command module’s program, these files are almost entirely also in the
@@ -231,9 +231,9 @@ the lunar module’s, and its re-entry code almost none.</p>
 <p>The rendezvous file P20-P25 has 85 routines in one program and 146 in
 the other, and only 2% of their names are shared. The lunar module’s
 landing programs are the mirror image.</p>
-<details class="curious">
+<details class="method">
 <summary>
-For the curious: the shares, file by file
+How we counted: the shares, file by file
 </summary>
 <p><strong>How much of the command module’s mission code is also in the
 lunar module’s?</strong></p>
@@ -273,25 +273,64 @@ command module (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L41-L46">Comanche055
 <code>GIMBAL_LOCK_AVOIDANCE.agc</code>, lines 41-46</a>):</p>
 <pre><code># DETECTING GIMBAL LOCK
-LOCSKIRT    EQUALS  WCALC
-WCALC       LXC,1   DLOAD*
-            RATEINDX
-            ARATE,1
-        SR4 CALL        # COMPUTE THE INCREMENTAL ROTATION MATRIX</code></pre>
+LOCSKIRT        EQUALS  WCALC
+WCALC           LXC,1   DLOAD*
+                        RATEINDX
+                        ARATE,1 
+                SR4     CALL            # COMPUTE THE INCREMENTAL ROTATION MATRIX</code></pre>
 <p>And the lunar module (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/GIMBAL_LOCK_AVOIDANCE.agc#L40-L47">Luminary099
 <code>GIMBAL_LOCK_AVOIDANCE.agc</code>, lines 40-47</a>):</p>
 <pre><code># DETECTING GIMBAL LOCK
-LOCSKIRT    EQUALS  NOGIMLOC
+LOCSKIRT        EQUALS  NOGIMLOC
 
-NOGIMLOC    SET
-            CALCMAN3
-WCALC       LXC,1   DLOAD*
-            RATEINDX    # CHOOSE THE DESIRED MANEUVER RATE
-            ARATE,1     # FROM A LIST OF FOUR</code></pre>
+NOGIMLOC        SET
+                        CALCMAN3
+WCALC           LXC,1   DLOAD*
+                        RATEINDX        # CHOOSE THE DESIRED MANEUVER RATE
+                        ARATE,1         # FROM A LIST OF FOUR</code></pre>
 <p>In the lunar module, <code>LOCSKIRT</code> first sets a flag for “no
 final roll” and then falls into its own <code>WCALC</code>.</p>
-<p><strong>2. What extra steps does the command module’s take?</strong>
+<p><strong>2. How are the turning speeds stored?</strong> As fractions
+of 22.5 degrees a second, the scale written after each <code>$</code>.
+<code>RATEINDX</code> picks one: 0, 2, 4 or 6, stepping two words at a
+time because each rate is a double word (<code>2DEC</code>). The command
+module’s menu:</p>
+<pre><code>ARATE           2DEC    .0022222222     # = .05 DEG/SEC
+
+                2DEC    .0088888889     # = .2 DEG/SEC
+                
+                2DEC    .0222222222     # = .5 DEG/SEC
+                
+                2DEC    .0888888889     # = 2 DEG/SEC                $22.5 DEG/SEC</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L72-L78">Comanche055
+<code>GIMBAL_LOCK_AVOIDANCE.agc</code>, lines 72-78</a></small></p>
+<p>The lunar module’s:</p>
+<pre><code># THE FOUR SELECTABLE FREE FALL MANEUVER RATES SELECTED BY
+# LOADING RATEINDX WITH 0, 2, 4, 6, RESPECTIVELY
+
+ARATE           2DEC    .0088888888     # = 0.2 DEG/SEC         $ 22.5 DEG/SEC
+
+                2DEC    .0222222222     # = 0.5 DEG/SEC         $ 22.5 DEG/SEC
+                
+                2DEC    .0888888888     # = 2.0 DEG/SEC         $ 22.5 DEG/SEC
+                
+                2DEC    .4444444444     # = 10.0 DEG/SEC        $ 22.5 DEG/SEC</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/GIMBAL_LOCK_AVOIDANCE.agc#L66-L75">Luminary099
+<code>GIMBAL_LOCK_AVOIDANCE.agc</code>, lines 66-75</a></small></p>
+<p>Check two: 2 ÷ 22.5 = 0.0888…, and 10 ÷ 22.5 = 0.4444…. The fastest
+rate is still under half of full scale, so there is room for the
+products that follow. Both versions then work out how long the turn
+takes: the angle times <code>ANGLTIME</code> (100 × 2<sup>-19</sup> =
+0.000190735, written <code>100B-19</code>, a “FUDGE FACTOR TO CONVERT …
+MANEUVER ANGLE TO MANEUVER TIME”, <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/GIMBAL_LOCK_AVOIDANCE.agc#L77-L78">Luminary099,
+lines 77-78</a>), divided by the chosen rate (<code>DMP DDV*</code>).
+The physics is just time = angle ÷ rate: a 90° turn takes 45 s at 2°/s,
+and 9 s at the lunar module’s 10°/s.</p>
+<p><strong>3. What extra steps does the command module’s take?</strong>
 It turns the rates into its own control axes, with a <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L83-L83">“ROTATION
 MATRIX FROM S/C AXES TO CONTROL”</a>. It adds an <a
@@ -328,6 +367,65 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P20-P25.
 <code>P20-P25.agc</code>, line 1642</a>) and its <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/S-BAND_ANTENNA_FOR_CM.agc#L73-L73">antenna
 code</a>.</p>
+<p><strong>3. What is behind the doors?</strong> Six entry points, two
+to three instructions each, all funnelling into one routine,
+<code>AX*SR*T</code>, that does the actual rotation. The doors differ
+only in where the angles come from and which way to turn:</p>
+<pre><code>CDU*SMNB        EXIT
+                TC      CDUTRIGS
+                TCF     C*MM*N1
+
+TRG*SMNB        EXIT
+                TC      CD*TR*GS
+C*MM*N1         TC      MPACVBUF        # AX*SR*T EXPECTS VECTOR IN VBUF
+                CS      THREE           # SIGNAL FOR SM TO NB TRANSFORMATION
+C*MM*N2         TC      AX*SR*T
+                TC      INTPRET
+                VLOAD   RVQ
+                        VBUF
+
+CDU*NBSM        EXIT
+                TC      CDUTRIGS
+                TCF     C*MM*N3
+
+TRG*NBSM        EXIT
+                TC      CD*TR*GS
+C*MM*N3         TC      MPACVBUF        # FOR AX*SR*T
+                CA      THREE           # SIGNAL FOR NB TO SM TRANSFORMATION
+                TCF     C*MM*N2
+...
+*SMNB*          EXIT
+                TCF     C*MM*N1
+
+*NBSM*          EXIT
+                TCF     C*MM*N3</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L179-L216">Luminary099
+<code>POWERED_FLIGHT_SUBROUTINES.agc</code>, lines 179-200 and
+212-216</a>; the command module’s file has the same six doors at lines
+192-231</small></p>
+<p>Read it door by door:</p>
+<ul>
+<li><code>CDU*</code> doors first call <code>CDUTRIGS</code>, which
+reads the platform’s gimbal angles live from the CDU counters and takes
+their sines and cosines.</li>
+<li><code>TRG*</code> doors call <code>CD*TR*GS</code> instead, which
+uses angles saved earlier at <code>CDUSPOT</code>, for instance the
+angles at the moment of a star mark.</li>
+<li>The <code>*SMNB*</code> and <code>*NBSM*</code> doors skip the
+trigonometry altogether and reuse the last sines and cosines. The header
+says why: “JUST AS CD<em>TR</em>GS NEED BE CALLED ONLY ONCE FOR EACH
+SERIES OF TRANSFORMATIONS USING THE SAME ANGLES” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L206-L207">lines
+206-207</a>), so a run of conversions pays for the sines once.</li>
+<li>The direction is one number in the accumulator:
+<code>CS THREE</code> leaves −3 for stable member to navigation base,
+<code>CA THREE</code> leaves +3 for the reverse, and
+<code>AX*SR*T</code> reads the sign.</li>
+</ul>
+<p>So the lunar module’s choice of <code>CDU*SMNB</code> and the command
+module’s of <code>*SMNB*</code> is a choice of when to recompute the
+sines, not a different rotation.</p>
 </details>
 <h3 id="same-algorithm-different-wording">4. Same algorithm, different
 wording</h3>
@@ -335,19 +433,19 @@ wording</h3>
 in Kepler’s equation, the command module writes (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/CONIC_SUBROUTINES.agc#L801-L804">Comanche055
 <code>CONIC_SUBROUTINES.agc</code>, lines 801-804</a>):</p>
-<pre><code>        STCALL  T
-            BRNCHCTR
-NEGTOVFL    STCALL  XMIN
-            CMNTOVFL</code></pre>
+<pre><code>                STCALL  T
+                        BRNCHCTR
+NEGTOVFL        STCALL  XMIN
+                        CMNTOVFL</code></pre>
 <p>and the lunar module writes (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L812-L817">Luminary099
 <code>CONIC_SUBROUTINES.agc</code>, lines 812-817</a>):</p>
-<pre><code>        STORE   T
-        GOTO
-            BRNCHCTR
-NEGTOVFL    STORE   XMIN
-        GOTO
-            CMNTOVFL</code></pre>
+<pre><code>                STORE   T
+                GOTO
+                        BRNCHCTR
+NEGTOVFL        STORE   XMIN
+                GOTO
+                        CMNTOVFL</code></pre>
 <p><code>STCALL</code> stores a result and then calls the next routine;
 here it does the same job as the lunar module’s <code>STORE</code> then
 <code>GOTO</code>. In this file the command module uses
@@ -385,24 +483,24 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ATTITUDE
 part ways. The command module does it in the interpreter’s language (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ANGLFIND.agc#L298-L303">Comanche055
 <code>ANGLFIND.agc</code>, lines 298-303</a>):</p>
-<pre><code>TRNSPSPD    DLOAD   PDDL        # ENTER WITH MATRIX IN PD LIST
-            2
-            6
-        STODL   2
-        STADR
-        STODL   6</code></pre>
+<pre><code>TRNSPSPD        DLOAD   PDDL            # ENTER WITH MATRIX IN PD LIST
+                        2
+                        6
+                STODL   2
+                STADR
+                STODL   6</code></pre>
 <p>The lunar module drops into the machine’s own instructions, nine
 pairs of <code>INDEX FIXLOC</code> and <code>DXCH</code> that swap the
 numbers in place (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ATTITUDE_MANEUVER_ROUTINE.agc#L682-L688">Luminary099
 <code>ATTITUDE_MANEUVER_ROUTINE.agc</code>, lines 682-688</a>):</p>
-<pre><code>TRNSPSPD    EXIT            # ENTER WITH MATRIX AT 0 IN PD LIST
-        INDEX   FIXLOC
-        DXCH    12
-        INDEX   FIXLOC
-        DXCH    16
-        INDEX   FIXLOC
-        DXCH    12</code></pre>
+<pre><code>TRNSPSPD        EXIT                    # ENTER WITH MATRIX AT 0 IN PD LIST
+                INDEX   FIXLOC
+                DXCH    12
+                INDEX   FIXLOC
+                DXCH    16
+                INDEX   FIXLOC
+                DXCH    12</code></pre>
 </details>
 <p>The source does not say which version came first: each spacecraft’s
 family of programs keeps its own from Apollo 8 and 9 on. (<a
@@ -415,9 +513,9 @@ the new name, such as the rendezvous programs. Four were largely
 rewritten to do the same job for the other vehicle, such as the command
 module’s sextant marking and the lunar module’s telescope marking, so
 they pair by role more than by code.</p>
-<details class="curious">
+<details class="method">
 <summary>
-For the curious: the renamed files and routines
+How we counted: the renamed files and routines
 </summary>
 <p><strong>1. Which files kept their code?</strong> The rendezvous
 programs (<code>P32-P33,_P72-P73</code> and
@@ -494,9 +592,9 @@ each routine and its links alone, and drew each lunar module routine
 where its partner sits in the command module’s picture. Read the picture
 as an illustration of the shared wiring; the 81% of matching links above
 is the measurement.</p>
-<details class="curious">
+<details class="method">
 <summary>
-For the curious: how well the name-blind matching works
+How we checked: how well the name-blind matching works
 </summary>
 <p><strong>1. How many routines got a partner?</strong> The matcher
 pairs 1,164 of the lunar module’s 1,460 routines (and, the other way,
@@ -520,9 +618,9 @@ cannot also prove the wiring is shared.</p>
 rules are below, with how much the answers move when they change. A
 separate recount, written without GitGalaxy, checked the main figures.
 <!-- EDITOR: the old line "checked against hand readings of every file" is gone: those keys (8,860 of 8,861 calls, 5,826 of 5,838 jumps) were graded on the older mirror copy. Methods page, with that caveat, until re-graded on Virtual AGC. --></p>
-<details class="curious">
+<details class="method">
 <summary>
-For the curious: the counting rules, and how much they move the answers
+How we counted: the rules, and how much they move the answers
 </summary>
 <p><strong>Code lines.</strong> A code line is a line of source that is
 not blank and not only a comment. Each file is paired with one partner
@@ -725,6 +823,13 @@ identical-link share between two releases of the same line
 <li><p><label><input type="checkbox" checked="" />Numbers moved to the
 Virtual AGC re-run (outlines/post10-virtual-agc-before-after.md,
 outlines/numbers-rerun-2026-12-03.md).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 technical
+folds: all listings re-copied verbatim with tabs expanded (columns now
+line up); LOCSKIRT fold adds both rate tables with the 22.5 deg/s scale
+worked (2/22.5, 10/22.5) and ANGLTIME (100 x 2^-19); SMNB doors fold
+shows the six entry points funnelling into AX<em>SR</em>T and what each
+door does. Methodology folds relabelled “How we counted”/“How we
+checked”.</label></p></li>
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>

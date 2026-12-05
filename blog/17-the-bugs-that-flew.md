@@ -29,8 +29,8 @@ When anyone found a fault in the lunar module's program, MIT logged it as a Soft
 
 The lunar module's program was called Luminary. Apollo 11 flew revision 99 of it, Luminary 099, and Apollo 12 flew revision 116. MIT's memos list every change in between. By our count, those changes fixed 25 faults that flew on Apollo 11. <!-- EDITOR: "most reported before launch": 19 of the 25 are repairs in revisions 100-107, whose memos (#91, #92, #94) are dated 7-14 July 1969. The six in revisions 109-112 are LNY-89 (flight of Apollo 11), PCR 847 and PCR 848 (after the flight), LNY-90 (report date not checked), LNY-81 and LNY-91 (1 July). --> The [full catalogue](../research/fixes-after-apollo11/catalogue-099-116.md) gives every item, its memo and its lines, and the [bug viewer](../bugs/index.html) shows 14 of them line by line. The sections below cover the ones with the best stories.
 
-<details class="curious">
-<summary>For the curious: how we got 25</summary>
+<details class="method">
+<summary>How we counted: how we got 25</summary>
 
 **1. Which changes count as repairs?** We count a change as a repair when its memo or anomaly report says it fixes an anomaly or error, or prevents a failure ([methods](methods/13-the-bugs-that-flew.md)). By our reading, 37 of the changes between revisions 99 and 116 are repairs.
 
@@ -45,18 +45,18 @@ The lunar module's program was called Luminary. Apollo 11 flew revision 99 of it
 The landing burn began with the engine at low thrust. Twenty-six seconds after ignition, a scheduled task throttled it up to full and connected the landing guidance to the navigation loop that ran every two seconds. The computer protected that task against a software restart ([Math Against the Clock](16-math-against-the-clock.md) explains restarts): if one came, a restart table would book the task again. In the flown program the task's code is this, in [`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc`, lines 573-596](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L573-L596):
 
 ```
-P63ZOOM		EXTEND
-		DCA	LUNLANAD
-		DXCH	AVEGEXIT
+P63ZOOM         EXTEND
+                DCA     LUNLANAD
+                DXCH    AVEGEXIT
 
-		TC	IBNKCALL
-		CADR	FLATOUT
+                TC      IBNKCALL
+                CADR    FLATOUT
 ...
-P40ZOOMA	TC	PHASCHNG
-		OCT	3
-		TCF	TASKOVER
+P40ZOOMA        TC      PHASCHNG
+                OCT     3
+                TCF     TASKOVER
 ...
-ZOOM		=	P40ZOOMA
+ZOOM            =       P40ZOOMA
 ```
 
 The first three instructions connect the landing guidance. The next two throttle up (`FLATOUT`). The last three, labeled `P40ZOOMA`, mark the step finished for the restart table and end the task.
@@ -66,6 +66,29 @@ If a restart came inside the 26 seconds, the restart table booked a task called 
 TRW, a contractor hired to check MIT's work, found it first. Its engineers read the printed listing of revision 97 and sent MIT a memo of questionable items on 23 April 1969. MIT logged this one as LNY-64 on 28 April and gave the cause as "Programmer Error". The report's recommendation was to "Fix program or be prepared to use recovery procedure depending on the likelihood of a restart in this time interval".
 
 In June, Eyles wrote the recovery out for the crew, in three steps. First, throttle up by hand, on time, since no more than 3 seconds late was safe. Next, connect the guidance by keying in an address, which "requires the following 16 keystrokes: V21 N 1 E 1252 E 2462 E". He added, "The slightest mistake makes havoc." Last, hand the throttle back to the computer. Forget that step, he warned, and "about 40 seconds later the guidance equations will command the LM to thrust downwards."
+
+<details class="curious">
+<summary>For the curious: what the 16 keystrokes typed</summary>
+
+Eyles's keystrokes did by hand what the skipped instructions would have done. Follow them through the assembled program.
+
+**1. What did the skipped instructions do?** The first three lines of `P63ZOOM` copy a two-word address, `LUNLANAD`, into `AVEGEXIT`, the word that says where the navigation job goes when each pass ends. That is how the landing guidance gets connected.
+
+**2. Where is `AVEGEXIT`?** At erasable address 1252 (octal). The memory-assignment file puts it one word after `DVTHRUSH` ([ERASABLE_ASSIGNMENTS.agc, line 672](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L672)), and the Virtual AGC assembler, run on the flown source, places it at 1252.
+
+**3. What should go in it?** The address of `LUNLAND`, the start of the landing guidance ([LUNAR_LANDING_GUIDANCE_EQUATIONS.agc, line 127](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L127)). The assembler places `LUNLAND` at address 2462 in fixed-memory bank 31, and assembles `LUNLANAD` into the two words 02462 and 62067: the address, then the bank.
+
+**4. What do the keystrokes say?** Verb 21 is "LOAD COMPONENT 1 INTO R1" and Noun 01 is "SPECIFY ADDRESS" in the program's verb and noun lists ([ASSEMBLY_AND_OPERATION_INFORMATION.agc, line 195](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L195) and [line 497](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L497)). So the sequence reads as: load one word; at address 1252; the value 2462.
+
+| Keys | Count | Meaning |
+|---|---|---|
+| V 2 1 N 1 E | 6 | load one word into memory |
+| 1 2 5 2 E | 5 | at address 1252, `AVEGEXIT` |
+| 2 4 6 2 E | 5 | the value 2462, the address of `LUNLAND` |
+
+That is the 16 keystrokes. The procedure loads only the first of the two words, the address; the bank word is left as it was.
+
+</details>
 
 Apollo 11 flew with the recovery procedure. The fix went into revision 100, listed in a memo of 7 July 1969 as "Anomalies LNY-63 and LNY-64 were repaired", nine days before launch. A program had to be delivered months before a mission so its rope could be made and tested (Tomayko; [The Fourth Astronaut](06-the-fourth-astronaut.md) shows how ropes were made), and Apollo 11's rope held revision 99. In Apollo 12's program, `ZOOM` is a real entry point that checks which program is running and goes to the matching throttle-up code ([Luminary 116, lines 548-550](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L548-L550)):
 
@@ -84,18 +107,77 @@ The same line hid a second bug, which TRW's memo also caught and MIT logged the 
 
 Follow a burn under P40, the program for engine burns other than the landing, in which the engine fails.
 
-**1. What got booked?** At ignition, the code books the throttle-up task under the name `P40ZOOM` ([line 488](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L488)).
-
-**2. What did the cancel ask for?** When the engine failed, the recovery code was meant to cancel that task. It asks to cancel `ZOOM` instead, under a comment that states the intent ([lines 639-640](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L639-L640)):
+**1. What got booked?** At ignition, the code books the throttle-up task on the waitlist, the computer's list of timed tasks, under the name `P40ZOOM` ([lines 485-488](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L485-L488)):
 
 ```
-		TC	KILLTASK	# KILL ZOOM, IN CASE IT'S STILL TO COME
-		CADR	ZOOM
+                CA      ZOOMTIME
+                TC      WAITLIST
+                EBANK=  DVCNTR
+                2CADR   P40ZOOM
 ```
 
-**3. Why did it miss?** `ZOOM` meant `P40ZOOMA`, so the cancel missed, and the real task stayed booked. If the crew relit the engine, the leftover task could throttle it up early.
+**2. What does `P40ZOOM` do?** Five words that throttle up, then the three that close the step ([lines 581-590](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L581-L590)):
 
-**4. What was the crew told?** The report gives the risk as a "Possible loss of attitude control" and the avoidance as waiting at least 12 seconds before pressing PRO, the proceed key.
+```
+P40ZOOM         CAF     BIT13
+                TS      THRUST
+                CAF     BIT4
+
+                EXTEND
+                WOR     CHAN14
+
+P40ZOOMA        TC      PHASCHNG
+                OCT     3
+                TCF     TASKOVER
+```
+
+`THRUST` is a counter at address 55 ([ERASABLE_ASSIGNMENTS.agc, line 149](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L149)). In [lines 581-586](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L581-L586), `CAF BIT13` / `TS THRUST` puts octal 10000 in it. Bit 4 of output channel 14 is "THRUST DRIVE ACTIVITY FOR DESCENT ENGINE" ([INPUT_OUTPUT_CHANNEL_BIT_DESCRIPTIONS.agc, line 120](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INPUT_OUTPUT_CHANNEL_BIT_DESCRIPTIONS.agc#L120)), so `WOR CHAN14` sends the counter's pulses to the throttle.
+
+**3. Where do the two names sit?** The assembler places each word at an address in fixed-memory bank 17:
+
+| Address | Word (octal) | Source |
+|---|---|---|
+| 2015 | 34737 | P40ZOOM   CAF BIT13 |
+| 2016 | 54055 | TS THRUST |
+| 2017 | 34750 | CAF BIT4 |
+| 2020 | 00006 | EXTEND |
+| 2021 | 05014 | WOR CHAN14 |
+| 2022 | 05353 | P40ZOOMA   TC PHASCHNG |
+
+`ZOOM = P40ZOOMA` makes `ZOOM` mean 2022, five words past the task that was booked at 2015.
+
+**4. What did the cancel ask for?** When the engine failed, the recovery code was meant to cancel that task. It asks to cancel `ZOOM` instead, under a comment that states the intent ([lines 639-640](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L639-L640)):
+
+```
+                TC      KILLTASK        # KILL ZOOM, IN CASE IT'S STILL TO COME
+                CADR    ZOOM
+```
+
+The assembler turns `CADR ZOOM` into the word 36022: bank 17 times octal 2000 is 36000, plus 22 for the place in the bank.
+
+**5. Why did it miss?** `KILLTASK` rebuilds the address from that word and compares it with each booked task ([lines 1026-1040](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L1026-L1040)):
+
+```
+                TS      ITEMP3          # CADR IS IN A
+                MASK    LOW10
+                AD      BIT11
+                TS      ITEMP4          # GENADR OF TASK
+
+                CS      LOW10
+                MASK    ITEMP3
+                TS      ITEMP3          # FBANK OF TASK
+
+                ZL
+ADRSCAN         INDEX   L
+                CS      LST2
+                AD      ITEMP4          # COMPARE GENADRS
+                EXTEND
+                BZF     TSTFBANK        # IF THEY MATCH, COMPARE FBANKS
+```
+
+Worked through, in octal: 36022 masked with `LOW10` (01777) is 00022; plus `BIT11` (02000) is 02022. The waitlist holds 02015. The difference is 5, not zero, so the `BZF` does not branch, and the search moves on, to a label called `LETITLIV`. The kill routine's own header says what happens next: "IF THE TASK IS NOT SCHEDULED, KILLTASK TAKES NO ACTION AND RETURNS WITH NO ALARM" ([line 982](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L982)). If the crew relit the engine, the leftover task could throttle it up early.
+
+**6. What was the crew told?** The report gives the risk as a "Possible loss of attitude control" and the avoidance as waiting at least 12 seconds before pressing PRO, the proceed key.
 
 </details>
 
@@ -112,11 +194,11 @@ The lunar module's computer kept a state vector, its best estimate of where the 
 A guard against exactly that was in the code. It asked one question, whether the computer was in P00 (`MODREG` is the number of the program running), as in [`INTEGRATION_INITIALIZATION.agc`, lines 762-766](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L762-L766):
 
 ```
-		SLOAD	BHIZ
-			MODREG
-			+3
-		GOTO
-			TIMESTEP
+                SLOAD   BHIZ
+                        MODREG
+                        +3
+                GOTO
+                        TIMESTEP
 ```
 
 During an uplink the program number reads 27, so the guard stood aside. MIT's support team at Mission Control in Houston recognized what was happening. Under mission effect, the report gives one word, "Time", and the steps that cost it: stop the integration with Verb 96, select P00, and send the uplink again.[^lny89] Apollo 12's program carries a flag set only in P00, with the comment `# NO BACKWARDS INTEGRATION` / `# WHEN IN POO` ([Luminary 116, lines 749-753](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/INTEGRATION_INITIALIZATION.agc#L749-L753)).
@@ -179,6 +261,7 @@ Pinball, the keyboard code Aldrin leaned on during the landing, also ran in *Col
 - [x] 2026-12-04: viewer entry 14 (PCR 848) added from Memo #103 and Program Alarm. Viewer entries 2-13 written from the anomaly reports' page images (Memo #97, #91, #94, #103, #107 quotes from text copies); each day field claims only what a document says.
 - [x] 2026-12-04: still of the viewer made (img/17-bug-viewer.png).
 - [x] 2026-12-05 series frame (blog/outlines/series-frame-2026-12-05.md): subtitle is now the post's question; opens on Eyles's "stupid coding" memo (wording checked against research/fixes-after-apollo11/memos/LUM88.txt), with the BURN, BABY, BURN file name left to the code section and the memo date moved out of the first paragraph; the three-checks paragraph cut (post 14 is its home; the Next footer links it); viewer list moved above "Who found them, and why they flew", which ends on "Each fault was fenced in". New opening not yet reviewed.
+- [x] 2026-12-05 technical folds: 'how we got 25' relabelled How we counted; new fold decodes Eyles's 16 keystrokes (AVEGEXIT = 1252, LUNLAND = bank 31 address 2462, LUNLANAD assembles to 02462 62067; V21/N01 from the verb and noun lists); cancel fold shows the booking (485-488), the P40ZOOM body (581-590) with assembled addresses 2015-2022, CADR ZOOM = 36022 and KILLTASK's compare (1026-1040) worked in octal (02022 vs 02015, to LETITLIV). Addresses from yaYUL on b2608ca. Listings tab-expanded.
 - [ ] Confirm the 37-repair and 23-in-flown-code counts against the catalogue after its YES rows are spot-checked.
 
 ## Sources

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -88,14 +88,14 @@ whether to abort, with no guidance computer to fly the abort.</p>
 <p><strong>The code.</strong> When a new job asks for a place and every
 one of the eight is taken, the Executive gives up looking and raises
 alarm 1202:</p>
-<pre><code>NEXTCORE    CAF COREINC
-        ADS LOCCTR
-        CCS EXECTEM2
-        TCF NOVAC3
-        LXCH    EXECTEM1
-        CA  Q
-        TC  BAILOUT1    # NO CORE SETS AVAILABLE.
-        OCT 1202</code></pre>
+<pre><code>NEXTCORE        CAF     COREINC
+                ADS     LOCCTR
+                CCS     EXECTEM2
+                TCF     NOVAC3
+                LXCH    EXECTEM1
+                CA      Q
+                TC      BAILOUT1        # NO CORE SETS AVAILABLE.
+                OCT     1202</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L206-L213">EXECUTIVE.agc:206-213</a></small></p>
 <p>The program’s own alarm table lists 1202 as “EXECUTIVE OVERFLOW - NO
@@ -104,23 +104,23 @@ SOFTWARE RESTART” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L1023">ASSEMBLY_AND_OPERATION_INFORMATION.agc:976,
 1023</a>). BAILOUT records the code, lights the alarm, and falls into
 WHIMPER, which jumps to the software restart, ENEMA:</p>
-<pre><code>BAILOUT     INHINT
-        CA  Q
+<pre><code>BAILOUT         INHINT
+                CA      Q
 ## Page 1383
-        TS  ALMCADR
+                TS      ALMCADR
 
-        INDEX   Q
-        CAF 0
-        TC  BORTENT
-OCT40400    OCT 40400
+                INDEX   Q
+                CAF     0
+                TC      BORTENT
+OCT40400        OCT     40400
 
-        INHINT
-WHIMPER     CA  TWO
-        AD  Z
-        TS  BRUPT
-        RESUME
-        TC  POSTJUMP    # RESUME SENDS CONTROL HERE
-        CADR    ENEMA</code></pre>
+                INHINT
+WHIMPER         CA      TWO
+                AD      Z
+                TS      BRUPT
+                RESUME
+                TC      POSTJUMP        # RESUME SENDS CONTROL HERE
+                CADR    ENEMA</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L138-L154">ALARM_AND_ABORT.agc:138-154</a></small></p>
 <p><strong>What it does.</strong> The restart does not try to find out
@@ -139,21 +139,21 @@ Memo #225</a>, 1971, lists eight conditions). The restart was written to
 keep the engine burning. After a hardware restart, the code checks
 whether the engine is supposed to be on, and if so commands it on
 again:</p>
-<pre><code>        CA  BIT4        # TURN ON THROTTLE COUNTER
-        EXTEND
-        WOR CHAN14      # TURN ON THRUST DRIVE
-        CS  FLAGWRD5
-        MASK    ENGONBIT
-        CCS A
-        TCF +5
-        CAF BIT13
-        EXTEND
-        WOR DSALMOUT    # TURN ENGINE ON
-        TCF GOPROG3
- +5     CAF BIT14
-        EXTEND
-        WOR DSALMOUT    # TURN ENGINE OFF.
-        TCF GOPROG3</code></pre>
+<pre><code>                CA      BIT4            # TURN ON THROTTLE COUNTER
+                EXTEND
+                WOR     CHAN14          # TURN ON THRUST DRIVE
+                CS      FLAGWRD5
+                MASK    ENGONBIT
+                CCS     A
+                TCF     +5
+                CAF     BIT13
+                EXTEND
+                WOR     DSALMOUT        # TURN ENGINE ON
+                TCF     GOPROG3
+ +5             CAF     BIT14
+                EXTEND
+                WOR     DSALMOUT        # TURN ENGINE OFF.
+                TCF     GOPROG3</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L274-L288">FRESH_START_AND_RESTART.agc:274-288</a></small></p>
 <p>This is the failure that happened. During the Apollo 11 descent the
@@ -170,29 +170,29 @@ this by guessing and correcting. If the guesses do not settle, there is
 no answer to steer by.</p>
 <p><strong>The code.</strong> The solver has a limit, and a name is on
 it. After eight tries it gives up:</p>
-<pre><code>        DCS DXCRIT
-        DAS MPAC        # ABS(DX)-ABS(DXCRIT) IN MPAC
+<pre><code>                DCS     DXCRIT
+                DAS     MPAC            # ABS(DX)-ABS(DXCRIT) IN MPAC
 
-        CA  MODE
-        MASK    BIT4        # KLUMPP SAYS GIVE UP AFTER EIGHT PASSES
-        CCS A
-BADROOT     TC  RETROOT</code></pre>
+                CA      MODE
+                MASK    BIT4            # KLUMPP SAYS GIVE UP AFTER EIGHT PASSES
+                CCS     A
+BADROOT         TC      RETROOT</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1358-L1364">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1358-1364</a></small></p>
 <p>What happens next depends on when the failure comes. The program
 jumps through a table with one entry per phase:</p>
 <pre><code># ALARM ROUTINE FOR TTF COMPUTATION:
 
-        TCF 1406POO     # IGNALG
-WHATALM     TCF 1406ALM     # BRAKQUAD
-        TCF 1406ALM     # APPRQUAD</code></pre>
+                TCF     1406POO         # IGNALG
+WHATALM         TCF     1406ALM         # BRAKQUAD
+                TCF     1406ALM         # APPRQUAD</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L99-L103">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:99-103</a></small></p>
-<pre><code>1406POO     TC  POODOO
-        OCT 01406
-1406ALM     TC  ALARM
-        OCT 01406
-        TCF RATESTOP</code></pre>
+<pre><code>1406POO         TC      POODOO
+                OCT     01406
+1406ALM         TC      ALARM
+                OCT     01406
+                TCF     RATESTOP</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1422-L1426">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1422-1426</a></small></p>
 <p>The program’s alarm table says it plainly: “1406 IS A POODOO DURING
@@ -220,23 +220,23 @@ computed from it is wrong. Sent to the engine and the steering, a wrong
 number could throttle the engine or turn the spacecraft at the wrong
 moment.</p>
 <p><strong>The code.</strong></p>
-<pre><code>EXVERT      CA  OVFIND      # IF OVERFLOW ANYWHERE IN GUIDANCE
-        EXTEND          #   DON&#39;T CALL THROTTLE OR FINDCDUW
-        BZF +13
+<pre><code>EXVERT          CA      OVFIND          # IF OVERFLOW ANYWHERE IN GUIDANCE
+                EXTEND                  #       DON&#39;T CALL THROTTLE OR FINDCDUW
+                BZF     +13
 
-EXOVFLOW    TC  ALARM       # SOUND THE ALARM NON-ABORTIVELY.
-        OCT 01410
+EXOVFLOW        TC      ALARM           # SOUND THE ALARM NON-ABORTIVELY.
+                OCT     01410
 
-RATESTOP    CAF BIT13       # ARE WE IN ATTITUDE-HOLD?
-        EXTEND
-        RAND    CHAN31
-        EXTEND
-        BZF DISPEXIT    # YES
-        
-        TC  BANKCALL    # NO:  DO A STOPRATE
-        CADR    STOPRATE
+RATESTOP        CAF     BIT13           # ARE WE IN ATTITUDE-HOLD?
+                EXTEND
+                RAND    CHAN31
+                EXTEND
+                BZF     DISPEXIT        # YES
+                
+                TC      BANKCALL        # NO:  DO A STOPRATE
+                CADR    STOPRATE
 
-        TCF DISPEXIT</code></pre>
+                TCF     DISPEXIT</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L814-L830">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:814-830</a></small></p>
 <p><strong>What it does.</strong> If an overflow happened anywhere in
@@ -256,67 +256,67 @@ orbit, or separate from it and light the ascent engine (“abort stage”),
 and find the command module again.</p>
 <p><strong>The code.</strong> The abort programs, P70 and P71, are armed
 at the moment the descent engine is lit:</p>
-<pre><code>P63IGN      EXTEND          # (13)  INITIATE BURN DISPLAYS
-        DCA DSP2CADR
-        DXCH    AVGEXIT
+<pre><code>P63IGN          EXTEND                  # (13)  INITIATE BURN DISPLAYS
+                DCA     DSP2CADR
+                DXCH    AVGEXIT
 
-        CA  Z       # ASSASSINATE CLOKTASK
-        TS  DISPDEX
+                CA      Z               # ASSASSINATE CLOKTASK
+                TS      DISPDEX
 
-        CS  FLAGWRD9    # SET FLAG FOR P70-P71
-        MASK    LETABBIT
-        ADS FLAGWRD9</code></pre>
+                CS      FLAGWRD9        # SET FLAG FOR P70-P71
+                MASK    LETABBIT
+                ADS     FLAGWRD9</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L451-L460"><code>BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:451-460</code></a></small></p>
 <p>From then on, the landing-display routine (R10, R11) reads the two
 abort switches on the panel each time it runs:</p>
-<pre><code>10,11       CA  FLAGWRD9    # IS THE LETABORT FLAG SET ?
-        MASK    LETABBIT
-        EXTEND
-        BZF LANDISP     # NO. PROCEED TO R10.
+<pre><code>10,11           CA      FLAGWRD9        # IS THE LETABORT FLAG SET ?
+                MASK    LETABBIT
+                EXTEND
+                BZF     LANDISP         # NO. PROCEED TO R10.
 
-P71NOW?     CS  MODREG      # YES.  ARE WE IN P71 NOW?
+P71NOW?         CS      MODREG          # YES.  ARE WE IN P71 NOW?
 ## Page 830
-        AD  1DEC71
-        EXTEND
-        BZF LANDISP     # YES.  PROCEED TO R10.
-        
-        EXTEND          # NO. IS AN ABORT STAGE COMMANDED?
-        READ    CHAN30
-        COM
-        TS  L
-        MASK    BIT4
-        CCS A
-        TCF P71A        # YES.
+                AD      1DEC71
+                EXTEND
+                BZF     LANDISP         # YES.  PROCEED TO R10.
+                
+                EXTEND                  # NO. IS AN ABORT STAGE COMMANDED?
+                READ    CHAN30
+                COM
+                TS      L
+                MASK    BIT4
+                CCS     A
+                TCF     P71A            # YES.
 
-P70NOW?     CS  MODREG      # NO. ARE WE IN P70 NOW?
-        AD  1DEC70
-        EXTEND
-        BZF LANDISP     # YES.  PROCEED TO R10.
+P70NOW?         CS      MODREG          # NO. ARE WE IN P70 NOW?
+                AD      1DEC70
+                EXTEND
+                BZF     LANDISP         # YES.  PROCEED TO R10.
 
-        CA  L       # NO.  IS AN ABORT COMMANDED?
-        MASK    BIT1
-        CCS A
-        TCF P70A        # YES.
-        TCF LANDISP     # NO.  PROCEED TO R10.</code></pre>
+                CA      L               # NO.  IS AN ABORT COMMANDED?
+                MASK    BIT1
+                CCS     A
+                TCF     P70A            # YES.
+                TCF     LANDISP         # NO.  PROCEED TO R10.</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L78-L106">P70-P71.agc:78-106</a></small></p>
 <p>When the landing is confirmed, the program sets the surface flag and
 clears the abort flag:</p>
-<pre><code>LANDJUNK    TC  PHASCHNG
-        OCT 04024
+<pre><code>LANDJUNK        TC      PHASCHNG
+                OCT     04024
 
-        INHINT
-        TC  BANKCALL    # ZERO ATTITUDE ERROR
-        CADR    ZATTEROR
+                INHINT
+                TC      BANKCALL        # ZERO ATTITUDE ERROR
+                CADR    ZATTEROR
 
-        TC  BANKCALL    # SET 5 DEGREE DEADBAND
-        CADR    SETMAXDB    
-                    
-        TC  INTPRET     # TO INTERPRETIVE AS TIME IS NOT CRITICAL
-        SET CLEAR
-            SURFFLAG
-            LETABORT</code></pre>
+                TC      BANKCALL        # SET 5 DEGREE DEADBAND
+                CADR    SETMAXDB        
+                                        
+                TC      INTPRET         # TO INTERPRETIVE AS TIME IS NOT CRITICAL
+                SET     CLEAR
+                        SURFFLAG
+                        LETABORT</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L292-L305">THE_LUNAR_LANDING.agc:292-305</a></small></p>
 <p><strong>What it does.</strong> The computer never decides to abort.
@@ -341,26 +341,26 @@ Verb 97 to the crew, “PERFORM ENGINE FAIL PROCEDURE” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L276">ASSEMBLY_AND_OPERATION_INFORMATION.agc:276</a>),
 and waits. If the crew confirms the failure, this is what the computer
 does:</p>
-<pre><code>COMFAIL2    TC  PHASCHNG    # KILL ZOOM RESTART PROTECTION
-        OCT 00003
+<pre><code>COMFAIL2        TC      PHASCHNG        # KILL ZOOM RESTART PROTECTION
+                OCT     00003
 
-        INHINT
-        TC  KILLTASK    # KILL ZOOM, IN CASE IT&#39;S STILL TO COME
-        CADR    ZOOM
-        TC  IBNKCALL    # COMMAND ENGINE OFF
-        CADR    ENGINOF4
-        TC  UPFLAG      # SET THE DRIFT BIT FOR THE DAP.
-        ADRES   DRIFTDFL
+                INHINT
+                TC      KILLTASK        # KILL ZOOM, IN CASE IT&#39;S STILL TO COME
+                CADR    ZOOM
+                TC      IBNKCALL        # COMMAND ENGINE OFF
+                CADR    ENGINOF4
+                TC      UPFLAG          # SET THE DRIFT BIT FOR THE DAP.
+                ADRES   DRIFTDFL
 ## Page 743
-        TC  INVFLAG     # USE OTHER RCS SYSTEM
-        ADRES   AORBTFLG
-        TC  UPFLAG      # TURN ON ULLAGE
-        ADRES   ULLAGFLG
-        CAF BIT1
-        INHINT
-        TC  TWIDDLE
-        ADRES   TIG-5
-        TCF ENDOFJOB</code></pre>
+                TC      INVFLAG         # USE OTHER RCS SYSTEM
+                ADRES   AORBTFLG
+                TC      UPFLAG          # TURN ON ULLAGE
+                ADRES   ULLAGFLG
+                CAF     BIT1
+                INHINT
+                TC      TWIDDLE
+                ADRES   TIG-5
+                TCF     ENDOFJOB</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L635-L654"><code>BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:635-654</code></a></small></p>
 <p><strong>What it does.</strong> It commands the engine off and lets
@@ -415,41 +415,41 @@ target, firing at the wrong time.</p>
 <p><strong>The code.</strong> Every checkpoint is stored twice, once as
 itself and once as its complement. After every restart, each pair is
 checked:</p>
-<pre><code>GOPROG3     CAF NUMGRPS     # VERIFY PHASE TABLE AGREEMENTS
-PCLOOP      TS  MPAC +5
-        DOUBLE
-        EXTEND
-        INDEX   A
-        DCA -PHASE1     # COMPLEMENT INTO A, DIRECT INTO L.
-        EXTEND
-        RXOR    LCHAN       # RESULT MUST BE -0 FOR AGREEMENT.
-        CCS A
-        TCF PTBAD       # RESTART FAILURE.</code></pre>
+<pre><code>GOPROG3         CAF     NUMGRPS         # VERIFY PHASE TABLE AGREEMENTS
+PCLOOP          TS      MPAC +5
+                DOUBLE
+                EXTEND
+                INDEX   A
+                DCA     -PHASE1         # COMPLEMENT INTO A, DIRECT INTO L.
+                EXTEND
+                RXOR    LCHAN           # RESULT MUST BE -0 FOR AGREEMENT.
+                CCS     A
+                TCF     PTBAD           # RESTART FAILURE.</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L299-L308">FRESH_START_AND_RESTART.agc:299-308</a></small></p>
 <p>If any pair disagrees:</p>
-<pre><code>PTBAD       TC  ALARM       # SET ALARM TO SHOW PHASE TABLE FAILURE.
-        OCT 1107
-        
-        TCF DOFSTRT1</code></pre>
+<pre><code>PTBAD           TC      ALARM           # SET ALARM TO SHOW PHASE TABLE FAILURE.
+                OCT     1107
+                
+                TCF     DOFSTRT1</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L356-L359">FRESH_START_AND_RESTART.agc:356-359</a></small></p>
 <p>The same happens if a restart interrupted the computer’s test of its
 own memory and the memory cannot be put back:</p>
 <pre><code># C(ERESTORE) SHOULD EQUAL +0.
 
-        CAF HI5
-        MASK    ERESTORE
-        EXTEND
-        BZF +2      # IF ERESTORE NOT = +0 OR +N LESS THAN 2K,
-        TCF NONAVKEY +3 # DO FRESH START - E MEMORY MIGHT BE BAD
-        CS  ERESTORE
-        EXTEND
-        BZF DORSTART    # = +0 CONTINUE WITH RESTART.
-        AD  SKEEP7
-        EXTEND
-        BZF +2      # = SKEEP7, RESTORE E MEMORY.
-        TCF NONAVKEY +3 # DO FRESH START - E MEMORY MIGHT BE BAD</code></pre>
+                CAF     HI5
+                MASK    ERESTORE
+                EXTEND
+                BZF     +2              # IF ERESTORE NOT = +0 OR +N LESS THAN 2K,
+                TCF     NONAVKEY +3     # DO FRESH START - E MEMORY MIGHT BE BAD
+                CS      ERESTORE
+                EXTEND
+                BZF     DORSTART        # = +0 CONTINUE WITH RESTART.
+                AD      SKEEP7
+                EXTEND
+                BZF     +2              # = SKEEP7, RESTORE E MEMORY.
+                TCF     NONAVKEY +3     # DO FRESH START - E MEMORY MIGHT BE BAD</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L234-L247">FRESH_START_AND_RESTART.agc:234-247</a></small></p>
 <p><strong>What it does.</strong> This is the deepest fall. The alarm
@@ -465,33 +465,33 @@ lunar module is on the surface and whether it is near the Moon.</p>
 crew commands with Verb 36 (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1036">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:1036</a>),
 begins with one line:</p>
-<pre><code>DOFSTART    CAF BIT14       # INSURE ENGINE IS OFF.
-        EXTEND
-        WRITE   DSALMOUT
-        CS  ZERO
-        TS  THRUST</code></pre>
+<pre><code>DOFSTART        CAF     BIT14           # INSURE ENGINE IS OFF.
+                EXTEND
+                WRITE   DSALMOUT
+                CS      ZERO
+                TS      THRUST</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L74-L78">FRESH_START_AND_RESTART.agc:74-78</a></small></p>
 <p>Both automatic paths (the damaged checkpoints above, and the memory
 that cannot be put back) jump in just below that line, at DOFSTRT1. The
 programmers said why, in the branch that chooses between them:</p>
-<pre><code>LIGHTSET    CAF BIT5        # CHECK FOR MARK REJECT AND ERROR RESET
-        EXTEND
-        RAND    NAVKEYIN
-        EXTEND
-        BZF NONAVKEY    # NO MARK REJECT
-        EXTEND
-        READ    MNKEYIN     # CHECK IF KEYS 2M AND 5M ON
-        AD  -ELR        # MAIN DSKY KEYCODE (BITS 1-5)
-        EXTEND
-        BZF +2
+<pre><code>LIGHTSET        CAF     BIT5            # CHECK FOR MARK REJECT AND ERROR RESET
+                EXTEND
+                RAND    NAVKEYIN
+                EXTEND
+                BZF     NONAVKEY        # NO MARK REJECT
+                EXTEND
+                READ    MNKEYIN         # CHECK IF KEYS 2M AND 5M ON
+                AD      -ELR            # MAIN DSKY KEYCODE (BITS 1-5)
+                EXTEND
+                BZF     +2
 
-NONAVKEY    TC  Q
+NONAVKEY        TC      Q
 
-        TC  STARTSUB
-        TCF DOFSTART
- +3     TC  STARTSUB
-        TCF DOFSTRT1    # DO FRESH START BUT DON&#39;T TOUCH ENGINE</code></pre>
+                TC      STARTSUB
+                TCF     DOFSTART
+ +3             TC      STARTSUB
+                TCF     DOFSTRT1        # DO FRESH START BUT DON&#39;T TOUCH ENGINE</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L376-L392">FRESH_START_AND_RESTART.agc:376-392</a></small></p>
 <p>During a restart, the computer checks the keys. If a crewman is
@@ -511,20 +511,20 @@ arithmetic has two zeros). Every CCS needs all four slots filled, even
 when only two can happen. In the jet-firing logic, the negative case
 cannot happen, and the author wrote down why, on the line that catches
 it anyway:</p>
-<pre><code>ZONE3       CCS EDOT        # CHECK IF EDOT IS ZERO.
-        CAF BIT6        # FIRE A ONE-JET MINIMUM IMPULSE.
-        TCF RETURNTJ    # TJET = +0.
-        TC  CCSHOLE     # CANNOT BE BECAUSE NEG EDOT COMPLEMENTED.
-        TCF RETURNTJ    # TJET = +0.</code></pre>
+<pre><code>ZONE3           CCS     EDOT            # CHECK IF EDOT IS ZERO.
+                CAF     BIT6            # FIRE A ONE-JET MINIMUM IMPULSE.
+                TCF     RETURNTJ        # TJET = +0.
+                TC      CCSHOLE         # CANNOT BE BECAUSE NEG EDOT COMPLEMENTED.
+                TCF     RETURNTJ        # TJET = +0.</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/TJET_LAW.agc#L361-L365">TJET_LAW.agc:361-365</a></small></p>
 <p>CCSHOLE raises alarm 1103, “UNUSED CCS BRANCH EXECUTED” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L969">ASSEMBLY_AND_OPERATION_INFORMATION.agc:969</a>),
 and gives up the program:</p>
-<pre><code>CCSHOLE     INHINT
-        CA  Q
-        TC  ABORT2
-OCT1103     OCT 1103</code></pre>
+<pre><code>CCSHOLE         INHINT
+                CA      Q
+                TC      ABORT2
+OCT1103         OCT     1103</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L183-L186">ALARM_AND_ABORT.agc:183-186</a></small></p>
 <p><strong>What it does.</strong> There are <strong>22</strong> of these
@@ -538,49 +538,49 @@ programs both trying to use one device. The program has to stop. But the
 spacecraft is still moving, and the crew still needs to know where they
 are.</p>
 <p><strong>The code.</strong> Giving up goes through POODOO:</p>
-<pre><code>POODOO      INHINT
-        CA  Q
-ABORT2      TS  ALMCADR
-        INDEX   Q
-        CAF 0
-        TC  BORTENT
-OCT77770    OCT 77770       # DON&#39;T MOVE
+<pre><code>POODOO          INHINT
+                CA      Q
+ABORT2          TS      ALMCADR
+                INDEX   Q
+                CAF     0
+                TC      BORTENT
+OCT77770        OCT     77770           # DON&#39;T MOVE
 
-        CAF OCT35       # 4.35SPOT FOR GOPOODOO
-        TS  L
-        COM
-        DXCH    -PHASE4
-GOPOODOO    INHINT
-        TC  BANKCALL    # RESET STATEFLG, REINTFLG, AND NODOFLAG.
-        CADR    FLAGS
-        CA  FLAGWRD7    # IS SERVICER CURRENTLY IN OPERATION?
-        MASK    V37FLBIT
-        CCS A
-        TCF STRTIDLE
-        TC  BANKCALL    # TERMINATE GRPS 1, 3, 5, AND 6
-        CADR    V37KLEAN
-        TC  BANKCALL    # TERMINATE GRPS 2, 4, 1, 3, 5, AND 6
-        CADR    MR.KLEAN    #   (I.E., GRP 4 LAST)
-        TCF WHIMPER
-STRTIDLE    CAF BBSERVDL
-        TC  SUPERSW
-        TC  BANKCALL    # PUT SERVICER INTO ITS &quot;GROUND&quot; STATE
-        CADR    SERVIDLE    # AND PROCEED TO GOTOPOOH.</code></pre>
+                CAF     OCT35           # 4.35SPOT FOR GOPOODOO
+                TS      L
+                COM
+                DXCH    -PHASE4
+GOPOODOO        INHINT
+                TC      BANKCALL        # RESET STATEFLG, REINTFLG, AND NODOFLAG.
+                CADR    FLAGS
+                CA      FLAGWRD7        # IS SERVICER CURRENTLY IN OPERATION?
+                MASK    V37FLBIT
+                CCS     A
+                TCF     STRTIDLE
+                TC      BANKCALL        # TERMINATE GRPS 1, 3, 5, AND 6
+                CADR    V37KLEAN
+                TC      BANKCALL        # TERMINATE GRPS 2, 4, 1, 3, 5, AND 6
+                CADR    MR.KLEAN        #       (I.E., GRP 4 LAST)
+                TCF     WHIMPER
+STRTIDLE        CAF     BBSERVDL
+                TC      SUPERSW
+                TC      BANKCALL        # PUT SERVICER INTO ITS &quot;GROUND&quot; STATE
+                CADR    SERVIDLE        # AND PROCEED TO GOTOPOOH.</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L155-L182">ALARM_AND_ABORT.agc:155-182</a></small></p>
 <p>If the navigation job, SERVICER, is running, it is not killed. It is
 put into its “ground” state first, and the restart goes on around
 it:</p>
-<pre><code>        CAF OCT33       # 4.33SPOT FOR GOPOOFIX
-        TS  L
-        COM
-        DXCH    -PHASE4
+<pre><code>                CAF     OCT33           # 4.33SPOT FOR GOPOOFIX
+                TS      L
+                COM
+                DXCH    -PHASE4
 
-        TCF WHIMPER     # PERFORM A SOFTWARE RESTART AND PROCEED
-                    # TO GOTOPOOH WHILE SERVICER CONTINUES TO
-                    # RUN, ALBEIT IN A GROUND STATE WHERE
-                    # ONLY STATE-VECTOR DEPENDENT FUNCTIONS
-                    # ARE MAINTAINED.</code></pre>
+                TCF     WHIMPER         # PERFORM A SOFTWARE RESTART AND PROCEED
+                                        # TO GOTOPOOH WHILE SERVICER CONTINUES TO
+                                        # RUN, ALBEIT IN A GROUND STATE WHERE
+                                        # ONLY STATE-VECTOR DEPENDENT FUNCTIONS
+                                        # ARE MAINTAINED.</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L430-L439">SERVICER.agc:430-439</a></small></p>
 <p><strong>What it does.</strong> The program clears its state, kills

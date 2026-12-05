@@ -6,6 +6,9 @@ table{border-collapse:collapse;margin:1em 0}td,th{border:1px solid #ccc;padding:
 details.curious { border-left: 3px solid #c9a227; background: #faf7ee; margin: 1.2em 0; padding: .3em .9em; }
 details.curious > summary { cursor: pointer; font-style: italic; color: #6b5512; padding: .25em 0; }
 details.curious[open] > summary { margin-bottom: .6em; }
+details.method { border-left: 3px solid #9aa3ad; background: #f4f5f7; margin: 1.2em 0; padding: .3em .9em; }
+details.method > summary { cursor: pointer; font-style: italic; color: #4d5661; padding: .25em 0; }
+details.method[open] > summary { margin-bottom: .6em; }
 
 /* Podcast card (The Fourth Astronaut) */
 .podcast { border: 1px solid #d8d2c4; border-radius: 8px; background: #fbfaf6; padding: .9em 1.1em; margin: 1.4em 0; }
@@ -15,7 +18,7 @@ details.curious[open] > summary { margin-bottom: .6em; }
 .podcast .listen { font-weight: bold; }
 
 @media print {
-  details.curious { background: none; }
+  details.curious, details.method { background: none; }
   .podcast audio { display: none; }
 }
 

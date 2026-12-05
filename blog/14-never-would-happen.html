@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -176,12 +176,80 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ERASABLE
 be sure. Both start at the same address. The memory plan made the same
 bet as the missing check, that P01 would never run once the ship had
 left the pad.</p>
+<details class="curious">
+<summary>
+For the curious: how much of the W-matrix P01 sat on
+</summary>
+<p><strong>1. Where is the W-matrix in Apollo 8’s program?</strong> At
+erasable address 2400, the first word of bank E5, 162 words long (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ERASABLE_ASSIGNMENTS.agc#L2627-L2632">Colossus
+237, ERASABLE_ASSIGNMENTS.agc, lines 2627-2632</a>):</p>
+<pre><code>#          W-MATRIX STORAGE.                                              (162D)
+
+W               EQUALS  2400            # B(162)
+
+EMATRIX         =       W        +120D  # B(42E    USED TO CONVERT W TO 6X6
+END-W           EQUALS  W        +162D  # **NEXT AVAILABLE LOC AFTER W MATRIX**</code></pre>
+<p><strong>2. Where is P01’s storage?</strong> In the system-test block,
+laid over the same bank as overlay 0 (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ERASABLE_ASSIGNMENTS.agc#L2819-L2847">lines
+2819-2847</a>, shortened):</p>
+<pre><code>#          *-*-*-*-  OVERLAY 0 IN EBANK 5 -*-*-*-*
+
+#          SYSTEM TEST STORAGE.                                           (174)
+
+AZIMUTH         ERASE   +1
+LATITUDE        ERASE   +1
+...
+TAZEL1          ERASE   +5
+TEMPTIME        ERASE   +1
+TMARK           ERASE   +1
+GENPL           ERASE   +134D</code></pre>
+<p><strong>3. What addresses does the assembler give them?</strong>
+Virtual AGC’s assembler, run on Colossus 237, places them like this
+(octal addresses in bank E5):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>First word</th>
+<th>Last word</th>
+<th>Words</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>W</code></td>
+<td>1400</td>
+<td>1641</td>
+<td>162</td>
+</tr>
+<tr class="even">
+<td><code>AZIMUTH</code>, the start of the test block</td>
+<td>1400</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>GENPL</code>, the last item, 135 words</td>
+<td>1444</td>
+<td>1652</td>
+<td>135</td>
+</tr>
+</tbody>
+</table>
+<p><strong>4. How much overlaps?</strong> The test block’s
+<code>ERASE</code> lines reserve 1400 to 1652, and <code>W</code> runs
+from 1400 to 1641. Every one of the matrix’s 162 words has a
+test-program name on it. “Shared some memory locations”, in Collins’s
+words, was all of them.</p>
+</details>
 <h2 id="apollo-8s-program-and-apollo-11s">Apollo 8’s program, and Apollo
 11’s</h2>
 <p>Here is where Verb 37 sent the computer when the program number was
 01, in Colossus 237:</p>
-<pre><code>GTSCPSS     CAF ONE     # CALLED BY V37.
-        TS  GEOCOMP1    # THIS IS THE LEAD IN FOR COMPASS.</code></pre>
+<pre><code>GTSCPSS         CAF     ONE             # CALLED BY V37.
+                TS      GEOCOMP1        # THIS IS THE LEAD IN FOR COMPASS.</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/IMU_CALIBRATION_AND_ALIGNMENT.agc#L856-L857">Colossus237,
 IMU_CALIBRATION_AND_ALIGNMENT.agc, lines 856-857</a></small></p>
@@ -194,12 +262,12 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus249/IMU_CALI
 882</a>).</p>
 <p>Comanche 055, the program in Apollo 11’s command module, starts P01
 differently:</p>
-<pre><code>GTSCPSS     CA  FLAGWRD1    # CALLED BY V37
-        MASK    NOP01BIT
-        EXTEND
-        BZF GTSCPSSA
-        TC  POODOO
-        OCT 1521        # NODO ALARM FOR P01 - P11 ALREADY DONE</code></pre>
+<pre><code>GTSCPSS         CA      FLAGWRD1        # CALLED BY V37
+                MASK    NOP01BIT
+                EXTEND
+                BZF     GTSCPSSA
+                TC      POODOO
+                OCT     1521            # NODO ALARM FOR P01 - P11 ALREADY DONE</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/IMU_CALIBRATION_AND_ALIGNMENT.agc#L870-L876">Comanche055,
 IMU_CALIBRATION_AND_ALIGNMENT.agc, lines 870-876</a> (one transcriber’s
@@ -217,7 +285,8 @@ locked out, and nothing in the program unlocks it.</p>
 <p>In Apollo 8’s program, a fresh start, which the crew could order
 themselves (<a href="12-carry-on.html">Carry On</a> describes it), put
 every flag back to its starting value. In Apollo 11’s, the lock survives
-it: <code>MASK   NOP01BIT    # LEAVE NODOP01 FLAG UNTOUCHED</code> (<a
+it: <code>MASK   NOP01BIT        # LEAVE NODOP01 FLAG UNTOUCHED</code>
+(<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_START_AND_RESTART.agc#L238-L241">FRESH_START_AND_RESTART.agc,
 lines 238-241</a>). The alarm list names the mistake outright: “P01
 ILLEGALLY SELECTED” (<a
@@ -254,14 +323,88 @@ the rope manufacturer in October 1968 (MIT R-700, Vol. III, Table
 it starts the gyrocompass at once. In Apollo 11’s it first checks the
 NODOP01 bit, which P11 set at liftoff, and so raises alarm 1521 and
 abandons the request (the two code blocks above).</p>
-<p><strong>4. Does a fresh start clear the lock?</strong> Apollo 8’s
+<p><strong>4. Which bit is it, exactly?</strong> Flags are numbered, and
+the definition gives both forms (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L511-L513">Comanche
+055, ERASABLE_ASSIGNMENTS.agc, lines 511-513</a>):</p>
+<pre><code># BIT 12 FLAG 1
+NODOP01         =       018D            # P01 NOT ALLOWED       P01 ALLOWED
+NOP01BIT        =       BIT12</code></pre>
+<p>Flag word 1 holds flags 15 to 29, flag 15 in its top bit, bit 15.
+Flag 18 is three further down: bit 15 − 3 = bit 12. <code>BIT12</code>
+is octal 04000, the number 2,048 (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FIXED-FIXED_CONSTANT_POOL.agc#L52">FIXED-FIXED_CONSTANT_POOL.agc,
+line 52</a>).</p>
+<p><strong>5. Follow Lovell’s keystroke through the check.</strong> At
+liftoff P11 sets the flag (<code>TC UPFLAG</code>,
+<code>ADRES NODOP01</code>, <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P11.agc#L233-L234">P11.agc,
+lines 233-234</a>), so bit 12 of <code>FLAGWRD1</code> is 1. On the way
+home:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Instruction</th>
+<th>A afterwards (octal)</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CA FLAGWRD1</code></td>
+<td>the flag word, bit 12 set</td>
+<td>load it</td>
+</tr>
+<tr class="even">
+<td><code>MASK NOP01BIT</code></td>
+<td>04000</td>
+<td>keep only bit 12</td>
+</tr>
+<tr class="odd">
+<td><code>EXTEND</code>, <code>BZF GTSCPSSA</code></td>
+<td>04000</td>
+<td>not zero: no branch to the gyrocompass</td>
+</tr>
+<tr class="even">
+<td><code>TC POODOO</code>, <code>OCT 1521</code></td>
+<td></td>
+<td>alarm 1521; the request is abandoned</td>
+</tr>
+</tbody>
+</table>
+<p>On the pad, before liftoff, the same <code>MASK</code> leaves 00000,
+<code>BZF</code> branches, and P01 runs as before.</p>
+<p><strong>6. How does the fresh start keep the lock?</strong> In Apollo
+8’s program a fresh start copied a whole set of starting values over the
+flag words, two at a time (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L206-L208">Colossus
+237, FRESH_START_AND_RESTART.agc, lines 206-208</a>):</p>
+<pre><code>                EXTEND                  # INITIALIZE SWITCHES ONLY ON FRESH START.
+                DCA     SWINIT
+                DXCH    STATE</code></pre>
+<p>Apollo 11’s handles flag word 1 on its own (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_START_AND_RESTART.agc#L238-L241">Comanche
+055, lines 238-241</a>):</p>
+<pre><code>                CA      FLAGWRD1
+                MASK    NOP01BIT        # LEAVE NODOP01 FLAG UNTOUCHED
+                AD      SWINIT +1
+                TS      FLAGWRD1</code></pre>
+<p><code>MASK NOP01BIT</code> clears every bit of the old flag word
+except bit 12, then <code>AD SWINIT +1</code> adds the starting values
+for the other flags. A lock that was set stays set.</p>
+<p><strong>7. Does a fresh start clear the lock?</strong> Apollo 8’s
 fresh start resets all the flag words (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L206-L224">FRESH_START_AND_RESTART.agc,
 lines 206-224</a>); there was no lock to clear. Apollo 11’s leaves
 NODOP01 untouched (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_START_AND_RESTART.agc#L238-L241">lines
 238-241</a>).</p>
-<p><strong>5. Is there a back door?</strong> P07, a ground test of the
+<p><strong>8. Is there a back door?</strong> P07, a ground test of the
 platform, is started with Verb 92. In Colossus 237, Verb 92 checked only
 that the computer was idle (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/EXTENDED_VERBS.agc#L462">EXTENDED_VERBS.agc,
@@ -282,9 +425,9 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Artemis072/ASSEMBLY_
 <p>When did the lock arrive? It was certainly there on Apollo 11, and
 probably on Apollo 10. Apollo 10’s program survives only as a modern
 rebuild, so we cannot be sure.</p>
-<details class="curious">
+<details class="method">
 <summary>
-For the curious: dating the lock
+How we checked: dating the lock
 </summary>
 <p><strong>1. What came between Apollo 8’s program and Apollo
 11’s?</strong> MIT’s records list Comanche 44 (February 1969) and
@@ -355,15 +498,15 @@ Lunar Module Guidance Computer”, 2004</a>).</p>
 <summary>
 The check the trick relied on
 </summary>
-<pre><code>10,11       CA  FLAGWRD9    # IS THE LETABORT FLAG SET ?
-        MASK    LETABBIT
-        EXTEND
-        BZF LANDISP     # NO. PROCEED TO R10.
+<pre><code>10,11           CA      FLAGWRD9        # IS THE LETABORT FLAG SET ?
+                MASK    LETABBIT
+                EXTEND
+                BZF     LANDISP         # NO. PROCEED TO R10.
 
-P71NOW?     CS  MODREG      # YES.  ARE WE IN P71 NOW?
-        AD  1DEC71
-        EXTEND
-        BZF LANDISP     # YES.  PROCEED TO R10.</code></pre>
+P71NOW?         CS      MODREG          # YES.  ARE WE IN P71 NOW?
+                AD      1DEC71
+                EXTEND
+                BZF     LANDISP         # YES.  PROCEED TO R10.</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary131/P70-P71.agc#L62-L70">Luminary131,
 P70-P71.agc, lines 62-70</a>: the Apollo 13 program, the last lunar
@@ -442,6 +585,13 @@ the post’s question (old subtitle kept in the header comment); “Part 9
 of 12” dropped; closing question kept; “Part 4 reads the code as a
 record…” replaced by the Next footer; rope gets a link to post 01. No
 still (Apollo 8 re-caption owed).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 technical
+folds: Lovell’s-keystroke fold works NODOP01 = flag 18 = bit 12 = octal
+04000 through CA/MASK/BZF, and shows both fresh starts (Colossus 237
+206-208 vs Comanche 055 238-241); new fold maps W (E5,1400-1641) against
+the Colossus 237 system-test block (E5,1400-1652, assembled with yaYUL):
+all 162 words overlaid. Dating fold relabelled How we checked. Listings
+tab-expanded.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
 (blog/reviews/proofread/post09-never-would-happen-2026-12-04.md): 5
 corrections; a “he” with no antecedent (now Eyles), a tense slip after

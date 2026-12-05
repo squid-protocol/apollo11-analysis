@@ -73,7 +73,7 @@ We have it that good and hardly notice. Honestly, I never appreciated floating-p
 Apollo 11 had none of this. The Apollo Guidance Computer (AGC) had no floating point. Every number it held was a fraction between minus one and one, with the point fixed in one place. The programmers at MIT's Instrumentation Laboratory decided, for each quantity, how many meters or seconds a full word stood for. Every choice balanced two dangers. Make the range too small and a large value overflows, growing too big to fit. Make it too large and the fine digits fall off the end. They made that choice by hand, again and again, and wrote it in a comment beside the code:
 
 ```
-		STCALL	R1S		# STORE R SCALED AT 2(+24) M.
+                STCALL  R1S             # STORE R SCALED AT 2(+24) M.
 ```
 
 <small>[SERVICER.agc, line 1065](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1065)</small>
@@ -82,7 +82,7 @@ R is the spacecraft's position, stored as three fractions. Nothing in the hardwa
 
 ## A fraction with a note beside it
 
-A bit is a single 0 or 1. The AGC kept everything in words of 15 bits, plus a check bit that arithmetic never sees ([The Fourth Astronaut](06-the-fourth-astronaut.md) describes the rest of the machine). One bit gave the sign and the other 14 the size, so a word could tell apart 16,384 steps between zero and one, about four decimal digits. A laptop's double keeps 53 bits for its digits alone.
+A bit is a single 0 or 1. The AGC kept everything in words of 15 bits, plus a check bit that arithmetic never sees ([The Fourth Astronaut](06-the-fourth-astronaut.md) describes the rest of the machine). One bit gave the sign and the other 14 the size, so a word could tell apart 16,384 steps between zero and one, about four decimal digits. A negative number was stored with every bit of the positive one flipped, a scheme called ones' complement, so the machine had two zeros, a plus zero and a minus zero. A laptop's double keeps 53 bits for its digits alone.
 
 The AGC read every word as a fraction, with the binary point (the base-two version of a decimal point) fixed just after the sign. To store anything that was not a fraction, the programmer picked a power of two larger than the biggest value the quantity could reach, called its scale, and stored the value divided by that:
 
@@ -103,21 +103,33 @@ A scale has to fit the biggest value a quantity will ever reach. Near the Earth 
 <details class="curious">
 <summary>For the curious: the code's own table of scales</summary>
 
-Each small number is a power of two, typed on the line above its 2.
+**1. How is the table written?** Each small number is a power of two, typed on the line above its 2, because a 1969 line printer had no superscripts. Read across: position is scaled at 2<sup>29</sup> meters near the Earth and 2<sup>27</sup> near the Moon.
 
 ```
-#										EARTH	MOON
-#										 29	 27
-#	RRECTCSM(LEM) 	-	RECTIFIED POSITION VECTOR	METERS		2	2
+#                                                                               EARTH   MOON
+#                                                                                29      27
+#       RRECTCSM(LEM)   -       RECTIFIED POSITION VECTOR       METERS          2       2
 #
-#										 7	 5
-#	VRECTCSM(LEM)	-	RECTIFIED VELOCITY VECTOR	M/CSEC		2	2
+#                                                                                7       5
+#       VRECTCSM(LEM)   -       RECTIFIED VELOCITY VECTOR       M/CSEC          2       2
 #
-#										 28	 28
-#	TETCSM(LEM)	-	TIME STATE VECTOR IS VALID	CSEC		2	2
+#                                                                                28      28
+#       TETCSM(LEM)     -       TIME STATE VECTOR IS VALID      CSEC            2       2
 ```
 
 <small>[INTEGRATION_INITIALIZATION.agc, lines 120-128](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L120-L128)</small>
+
+**2. What do the exponents buy?** A two-word number has 28 bits after the sign, so its smallest step is the scale divided by 2<sup>28</sup>:
+
+| Quantity | Scale | Largest value | Smallest step |
+|---|---|---|---|
+| Position, Earth | 2<sup>29</sup> m | 536,870,912 m, about 537,000 km | 2<sup>29</sup> ÷ 2<sup>28</sup> = 2 m |
+| Position, Moon | 2<sup>27</sup> m | 134,217,728 m, about 134,000 km | 2<sup>27</sup> ÷ 2<sup>28</sup> = 0.5 m |
+| Velocity, Earth | 2<sup>7</sup> m/cs | 128 m per centisecond = 12,800 m/s | about 0.00005 m/s |
+| Velocity, Moon | 2<sup>5</sup> m/cs | 32 m per centisecond = 3,200 m/s | about 0.00001 m/s |
+| Time | 2<sup>28</sup> cs | 268,435,456 cs = 2,684,355 s, about 31.1 days | 1 cs |
+
+**3. What happens when a value crosses the line?** Switching from the Earth's scale to the Moon's is a shift of the binary point by two places: the same position, stored at 2<sup>27</sup> instead of 2<sup>29</sup>, is the stored fraction times 4.
 
 </details>
 
@@ -141,15 +153,58 @@ The Moon is about 384,000 km from the Earth, so the Earth scale has room for the
 An overflow could also hide. A warning flag left over from one calculation could be mistaken for a warning in the next. Six months before the landing, the Kepler routine, which predicts where a spacecraft will be after a given time, was changed to clear the flag as it starts: "MOD. NO. - 4 (JAN 1969) BY ROBERTSON:  CLEAR OVFIND AT KEPLER ENTRY" ([CONIC_SUBROUTINES.agc, line 73](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L73)).
 
 <details class="curious">
-<summary>For the curious: the leftover overflow flag</summary>
+<summary>For the curious: the leftover overflow flag, in the code</summary>
 
-**1. What sets the flag?** The interpreter, the program inside the computer that ran most of the navigation math, kept an overflow flag called OVFIND. Any overflow in its results set it ([INTERPRETER.agc, line 784](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L784)).
+**1. What sets the flag?** The interpreter, the program inside the computer that ran most of the navigation math ([A Computer Inside the Computer](09-computer-inside.md)), keeps an overflow flag in a memory word called OVFIND. "THE INTERPRETIVE OVERFLOW INDICATOR OVFIND IS SET NON-ZERO IF OVERFLOW OCCURS" in any of its arithmetic ([INTERPRETER.agc, line 784](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L784)). The hardware side is simple: the accumulator has one more bit than a memory word, and a sum that spills into it is an overflow. When `TS` (store) meets one, it skips the next instruction and leaves +1 or −1 in the accumulator. The interpreter's rounding routine catches the rare case and stores that ±1 as the flag:
 
-**2. How long does it stay set?** Until something tests it. A test clears it; starting a new calculation does not.
+```
+SETOVF2         TS      OVFIND          # (RARE).
+                TC      Q
+```
 
-**3. Why does Kepler care?** The Kepler routine tests that flag to steer its search. An overflow it finds there tells it to change course.
+<small>[INTERPRETER.agc, lines 960-961](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L960-L961)</small>
 
-**4. What did the fix change?** After the January 1969 change, the routine's first instruction clears the flag. The log gives no reason. Our reading is that before the change, an overflow left over from the caller's own arithmetic could have been taken for one of Kepler's.
+**2. How does code test it?** With the interpretive instruction `BOV`, "branch on overflow". Its machine code reads the flag with `CCS`, which jumps four ways (positive, plus zero, negative, minus zero) and leaves the value's size minus one in the accumulator:
+
+```
+BOV(B)          CCS     OVFIND          # BRANCH ON OVERFLOW TO BASIC OR INTERP.
+                TCF     +2
+                TCF     DANZIG
+                TS      OVFIND
+```
+
+<small>[INTERPRETER.agc, lines 2951-2954](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2951-L2954)</small>
+
+A flag of +1 or −1 leaves 0, and `TS OVFIND` writes that 0 back. So testing the flag also clears it. A flag of zero means no overflow, and `TCF DANZIG` goes on to the next instruction.
+
+**3. How do you clear it on purpose?** Give `BOV` a branch address of `+1`, the very next word. Either way the program goes to the same place, and the only effect is that the flag is now clear. That is the January 1969 fix, the first instruction of the Kepler routine:
+
+```
+KEPLERN         SETPD   BOV
+                        0
+                        +1
+```
+
+<small>[CONIC_SUBROUTINES.agc, lines 606-608](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L606-L608)</small>
+
+The same file uses the idiom later with the comment "CLEAR OVFIND IF SET" ([CONIC_SUBROUTINES.agc, lines 1667-1668](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1667-L1668)).
+
+**4. What would a leftover flag have done?** Kepler's first test of the flag decides how far its search may go:
+
+```
+                BPL     DLOAD           # MAXIMUM X DEPENDS ON TYPE OF CONIC
+                        1REV
+                        -50SC           # -50SC (+12)
+                DDV     BOV
+                        ALPHA
+                        STOREMAX
+                SQRT    GOTO
+                        STOREMAX
+```
+
+<small>[CONIC_SUBROUTINES.agc, lines 640-647](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L640-L647)</small>
+
+If dividing by `ALPHA` overflows, `BOV` jumps to `STOREMAX` and skips the `SQRT`. A flag left set by the caller's own arithmetic would take that jump after a division that was fine, and the search limit would be stored without its square root. The log gives no reason for the fix; this is our reading of the code.
 
 </details>
 
@@ -160,45 +215,102 @@ Even 28 bits ran out once. One centisecond per step covers about 31 days, plenty
 The other danger is losing the small digits, and the sine shows it. In the lunar module, the autopilot turned the angles of the gimbals, the rings that hold the guidance platform, into sines and cosines. Its routine's header says it runs "4 TIMES A SECOND" ([T4RUPT_PROGRAM.agc, line 1307](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/T4RUPT_PROGRAM.agc#L1307)). On a laptop the sine of 30 degrees is one call, and Python returns 0.49999999999999994, itself an approximation carried to about 16 digits.
 
 <details class="curious">
-<summary>For the curious: the code, and the sine of 30 degrees step by step</summary>
+<summary>For the curious: the code, the constants, and the sine of 30 degrees step by step</summary>
 
-The AGC did it in fourteen instructions, four of them multiplications, all in single precision.
+**1. How does the angle get into range?** The angle arrives as a fraction of a half-turn ("ARGUMENTS SCALED AT PI"), so −1 to +1 means −180 to +180 degrees.
 
 ```
-POLLEY		EXTEND
-		MP	TEMK
-		TS	SQ
-		EXTEND
-		MP	C5/2
-		AD	C3/2
-		EXTEND
-		MP	SQ
-		AD	C1/2
-		EXTEND
-		MP	TEMK
-		DDOUBL
-		TS	TEMK
-		TC	Q
+                COUNT*  $$/INTER
+SPCOS           AD      HALF            # ARGUMENTS SCALED AT PI
+SPSIN           TS      TEMK
+                TCF     SPT
+                CS      TEMK
+SPT             DOUBLE
+                TS      TEMK
+                TCF     POLLEY
+                XCH     TEMK
+                INDEX   TEMK
+                AD      LIMITS
+                COM
+                AD      TEMK
+                TS      TEMK
+                TCF     POLLEY
+                TCF     ARG90
+```
+
+<small>[SINGLE_PRECISION_SUBROUTINES.agc, lines 38-53](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc#L38-L53)</small>
+
+- **Cosine.** `SPCOS` adds a half (90 degrees) and falls into the sine.
+- **Rescale.** `DOUBLE` turns the angle into a fraction of 90 degrees.
+- **Too big.** If the angle is beyond ±90 degrees, the doubling overflows and `TS` skips ahead. The next six instructions fold the angle back with sin(180° − θ) = sin θ, using a three-word table at `LIMITS`.
+- **We checked it.** Run through our model of the machine's arithmetic, 120 degrees comes out at 0.86621 against a true 0.86603, and 150 degrees at 0.50012.
+
+**2. What constants does it use?** Three, typed as decimals and stored as octal words in the shared pool of constants:
+
+```
+C5/2            DEC     .0363551        #                       (OCTAL 01124)
+V05N09          VN      0509            # (SAME AS OCTAL 1211)
+...
+PRIO31          OCT     31000
+C1/2            DEC     .7853134        #                       (OCTAL 31103)
+PRIO32          OCT     32000
+...
+C3/2            DEC     -.3216147       #                       (OCTAL 65552)
+```
+
+<small>[FIXED-FIXED_CONSTANT_POOL.agc, lines 131-208](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FIXED-FIXED_CONSTANT_POOL.agc#L131-L208)</small>
+
+The pool is kept in octal order, so the constant 31103 sits between the job priorities 31000 and 32000. Decoding them by hand:
+
+| Constant | Stored word (octal) | As a number of steps | Value (÷ 16,384) | Doubled |
+|---|---|---|---|---|
+| C1/2 | 31103 | 3×4,096 + 1×512 + 1×64 + 0×8 + 3 = 12,867 | 0.78534 | 1.57068 |
+| C3/2 | 65552 | negative: flip the bits, 77777 − 65552 = 12225 octal = 5,269 | −0.32159 | −0.64319 |
+| C5/2 | 01124 | 512 + 64 + 16 + 4 = 596 | 0.03638 | 0.07275 |
+
+C1 is about 1.57, too big for a word that holds only fractions, so the programmers stored half of every constant and doubled the answer at the end.
+
+**3. What does the routine do with them?**
+
+```
+POLLEY          EXTEND
+                MP      TEMK
+                TS      SQ
+                EXTEND
+                MP      C5/2
+                AD      C3/2
+                EXTEND
+                MP      SQ
+                AD      C1/2
+                EXTEND
+                MP      TEMK
+                DDOUBL
+                TS      TEMK
+                TC      Q
 ```
 
 <small>[SINGLE_PRECISION_SUBROUTINES.agc, lines 54-67](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc#L54-L67) (Luminary 099; Comanche 055 has the same routine)</small>
 
-`MP` multiplies, `AD` adds, `TS` stores. The routine squares the angle, multiplies the square by a constant, adds a second constant, multiplies by the square again, adds a third, and multiplies by the angle once more. That is a polynomial, here *x*(C1 + C3*x*² + C5*x*⁴). Even the constants needed scaling. C1 is about 1.57, too big for a word that holds only fractions, so the programmers stored half of every constant and doubled the answer at the end (`DDOUBL`).
+Fourteen words of code: ten instructions, four of them multiplications, and an `EXTEND` before each multiplication, because `MP` belongs to the machine's extended instruction set. `MP` multiplies, `AD` adds, `TS` stores. With *x* the angle as a fraction of 90 degrees, the routine computes *x*(C1 + C3*x*² + C5*x*⁴): square the angle, times C5, plus C3, times the square, plus C1, times the angle, then double (`DDOUBL`).
 
-Here is the sine of 30 degrees, one step at a time, with every number cut to the 14 bits a word could hold. This is our own calculation of the machine's arithmetic, not a run on an emulator:
+**4. The sine of 30 degrees, step by step.** Every number is cut to the 14 bits a word could hold. This is our own calculation of the machine's arithmetic, not a run on an emulator:
 
 | Step | What the code does | Value |
 |---|---|---|
-| 1 | Take 30° as a fraction of a half-turn (1/6 is not exact in binary; the word holds 2,731/16,384) | 0.16669 |
+| 1 | Take 30° as a fraction of a half-turn. 1/6 is not exact in binary; the word holds 2,731 steps (octal 05253) | 0.16669 |
 | 2 | Double it, so it is a fraction of 90° | 0.33337 |
 | 3 | Square it | 0.11108 |
-| 4 | Times the smallest constant (0.03638), plus the middle one (−0.32159) | −0.31757 |
-| 5 | Times the square again, plus the largest (0.78534) | 0.75012 |
+| 4 | Times C5 (0.03638), plus C3 (−0.32159) | −0.31757 |
+| 5 | Times the square again, plus C1 (0.78534) | 0.75012 |
 | 6 | Times the doubled angle, then double | **0.50012** |
+
+The answer word is octal 20002. One half is 20000, so the machine's sine of 30 degrees is one half plus two steps of its last bit.
+
+**5. What did it cost?** In memory cycles of 11.72 microseconds each: `EXTEND` 1, `MP` 3, `TS` 2, `AD` 2, `DDOUBL` 3, `TC` 1. The polynomial is 4×1 + 4×3 + 2×2 + 2×2 + 3 + 1 = 28 cycles, about 0.33 milliseconds. For an angle under 90 degrees, the range check before it adds 8 more, about 0.42 ms in all. (Cycle counts from the instruction timing table in Virtual AGC's emulator, `yaAGC/agc_engine.c`.)
 
 </details>
 
-The true answer is 0.5, and the AGC's comes out two steps of its last bit high. Most of the error comes from step 1, where 30 degrees could not be stored exactly. The rest comes from the formula's shape, its rounded constants and the cut after each product.
+The true answer is 0.5, and the AGC's comes out two steps of its last bit high. The largest share, almost half, comes from step 1, where 30 degrees could not be stored exactly. The rest comes from the formula's shape, its rounded constants and the cut after each product, in about equal parts.
 
 <details class="curious">
 <summary>For the curious: why only three terms</summary>
@@ -219,7 +331,15 @@ Each extra term costs one more multiplication and addition, and a single word ca
 <figcaption>The same recipes, angle by angle. The textbook terms are nearly perfect near zero and worst at 90 degrees; the AGC's fitted constants spread a small error evenly across the range. Worst error within each degree, in ordinary arithmetic except the dashed line, which models the machine's 14-bit products (our model, not a run on the AGC).</figcaption>
 </figure>
 
-**1. Why are the AGC's constants different?** They are not the textbook ones. They were fitted to keep the error small across the whole range instead of perfect near zero, the kind of recipe Cecil Hastings published in his 1955 book *Approximations for Digital Computers*. The listing does not say who chose the constants or how.
+**1. Why are the AGC's constants different?** They are not the textbook ones. With the angle as a fraction *x* of 90 degrees, the textbook series is sin(90°·*x*) = (π/2)*x* − (π/2)³*x*³/6 + (π/2)⁵*x*⁵/120 − …. Side by side, with the AGC's doubled constants:
+
+| Term | Textbook | AGC (doubled) | Change |
+|---|---|---|---|
+| *x* | π/2 = 1.5707963 | 1.5706268 | −0.01% |
+| *x*³ | −(π/2)³/6 = −0.6459641 | −0.6432294 | −0.4% |
+| *x*⁵ | (π/2)⁵/120 = 0.0796926 | 0.0727102 | −8.8% |
+
+The last term is cut by almost a tenth, which makes up for the terms the routine leaves out. Constants fitted this way keep the error small across the whole range instead of perfect near zero, the kind of recipe Cecil Hastings published in his 1955 book *Approximations for Digital Computers*. The listing does not say who chose them or how.
 
 **2. How good are they in exact arithmetic?** Better than the textbook: the AGC's three terms beat four textbook ones.
 
@@ -265,6 +385,7 @@ One routine promised its answer in twenty tries at a fifth of a second each, on 
 
 ## Before publishing
 
+- [x] 2026-12-05 technical folds: scale-table listing re-expanded at 8-column tabs with the five scales worked out; OVFIND fold shows SETOVF2, BOV(B) (test clears the flag), the BOV +1 idiom at KEPLERN and the BOV/SQRT test it protects; sine fold adds the range-reduction prologue (checked in a ones'-complement model: 120° -> 0.86621, 150° -> 0.50012), the three constants decoded from octal (C3/2 via ones' complement), "fourteen words: ten instructions plus four EXTENDs", answer word 20002 octal, cost 28 MCT (+8 prologue) from yaAGC's timing table; textbook-vs-AGC coefficient table; main text says ones' complement and "the largest share, almost half" (error split at 30°: input 0.91, formula 0.30, constants 0.31, truncation 0.48 LSB of 2.0).
 - [x] 2026-12-05 text-dump pass: OVFIND paragraph now point first with a four-step fold; double-precision sine and QUICTRIG reduced to the two ideas with the Hastings quotes and the halving in a fold; "why only three terms" fold rebuilt as four steps; SCALED AT count to a footnote; the fourteen-instruction line moved into the code fold.
 - [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md, branch series-frame-trial): frame question posed in the opening; the 20 July clock sentence cut from the opening; owner's subtitle and first-person line kept; closing moral ("Precision is not a property...") and the "Bits were one budget" hand-off cut; new ending answers the question and names fixed-point scaling as the method hardware retired; Next footer to Math Against the Clock; "Part 4 of 12" dropped; "the answer is meaningless" now "the result is meaningless" (sentence_stats false positive). The Mission Report source still says "(landing time and lunar orbit)" though the landing time left with the clock sentence.
 - [x] 2026-12-05 owner review of the print copy applied: new subtitle; new opening (floating point today, then the AGC); sections retold as overflow and lost-precision scenes; "Spending bits on the small part" rewritten point-first as "Storing only the change"; "Where the bits went" rewritten point-first as the close; cut material moved to the methods page.

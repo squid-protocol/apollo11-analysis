@@ -60,7 +60,7 @@ for page in list(out.rglob('*.html')):
         if not (out / rel).exists() and rel.suffix == '.html' and md.is_file():
             css = '../' * (len(rel.parts) - 1) + 'tools/article.css'
             (out / rel).parent.mkdir(parents=True, exist_ok=True)
-            subprocess.run(['pandoc', str(md), '-s', '--css', css, '--metadata', f'pagetitle={rel.stem}', '-o', str(out / rel)], check=True)
+            subprocess.run(['pandoc', str(md), '-s', '--tab-stop=8', '-M', 'lang=en', '--css', css, '--metadata', f'pagetitle={rel.stem}', '-o', str(out / rel)], check=True)
             built.add(rel)
 for rel in built:
     h = (out / rel).read_text()

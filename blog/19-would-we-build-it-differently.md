@@ -46,11 +46,15 @@ For each, we compare the flown program with how flight software is built now, an
 The lunar module's computer ran two kinds of work ([Math Against the Clock](16-math-against-the-clock.md) has the details). A *task* was a short piece of code booked for a set time; a hardware timer interrupted whatever was running to start it. A *job* was a longer calculation with a priority number, managed by a part of the program called the Executive. Jobs gave way to more urgent jobs only at points where their code checked for a waiting switch. Where two jobs could not safely share working memory, the program made the second one wait.
 
 <details class="curious">
-<summary>For the curious: one lock in the flown program</summary>
+<summary>For the curious: one lock in the flown program, and how it could stall</summary>
 
-**1. Where is it?** The orbit routine's entrances use a lock called `INTSTALL`.
+**1. Where is it?** The orbit routine's entrances use a lock called `INTSTALL`. [Math Against the Clock](16-math-against-the-clock.md) shows its code: a test of two bits in a flag word, then a claim that sets them.
 
-**2. What does it do to a second caller?** It puts the second caller to sleep until the first is done.
+**2. What does it do to a second caller?** It puts the second caller to sleep. When the first is done, INTWAKE wakes every job waiting on the lock and releases it ([INTEGRATION_INITIALIZATION.agc, lines 792-799 and 824-834](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L792-L834)).
+
+**3. How could that stall, the way Pathfinder's did?** Say a low-ranked job holds the lock and a high-ranked job asks for it and goes to sleep. Every job ranked between the two now outranks the holder, so the holder runs only in the time they leave, and the high-ranked job waits on all of them. This is *priority inversion*. The usual fix, and the one Pathfinder's team switched on with its patch, is *priority inheritance*: while a job holds a lock that a higher-ranked job wants, it borrows the higher rank. INTSTALL has no such step. It puts the caller to sleep and does nothing to the holder's rank.
+
+**4. Why did it not bite?** The flown program used the lock in few places, only around the orbit routines, so the window for a stall was small. That is our reading; we know of no flight where it happened.
 
 </details>
 
@@ -67,9 +71,15 @@ MIT's Hal Laning, who designed the Executive, avoided a fixed timetable. Even so
 
 **2. Which modern systems use one?** JPL's F Prime and NASA's core Flight System can run their regular work in fixed-rate groups driven by a clock. Avionics built to the ARINC 653 standard goes further and gives each application a fixed slice of every cycle.
 
-**3. When could anyone prove a priority schedule meets its deadlines?** Only from 1973, four years after the landing, when Liu and Layland published the theory behind it, rate-monotonic scheduling.
+**3. When could anyone prove a priority schedule meets its deadlines?** Only from 1973, four years after the landing, when Liu and Layland published the theory behind it, rate-monotonic scheduling: give the work that repeats most often the highest rank.
 
-**4. How do teams check a schedule in practice?** They still measure how long each piece of work takes and keep a margin, much as MIT estimated what each long calculation cost and fitted the work into the two-second beat.
+**4. What does the theory promise?** For *n* repeating pieces of work, each due before it next repeats, rate-monotonic ranks meet every deadline if the processor is busy no more than
+
+*n* × (2^(1/*n*) − 1) of the time.
+
+That is 100% for one piece of work, 2 × (√2 − 1) = 82.8% for two, 78.0% for three, and it falls toward ln 2 = 69.3% as *n* grows. Past that bound the schedule may still work, but it has to be checked case by case. Apollo's ranks were set by importance, not by how often work repeated (navigation every two seconds sat below the crew's keystrokes), so the bound does not apply to it directly.
+
+**5. How do teams check a schedule in practice?** They still measure how long each piece of work takes and keep a margin, much as MIT estimated what each long calculation cost and fitted the work into the two-second beat.
 
 </details>
 
@@ -80,11 +90,16 @@ Every one of the 2,048 words of writable memory had owners decided before flight
 <details class="curious">
 <summary>For the curious: the Executive's pool</summary>
 
-**1. Where did the Executive keep a job?** Each active job sat in a *core set*, and the lunar module had eight, "EIGHT SETS OF 12 REGISTERS EACH" ([ERASABLE_ASSIGNMENTS.agc, line 395](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L395)).
+**1. Where did the Executive keep a job?** Each active job sat in a *core set*, and the lunar module had eight, "EIGHT SETS OF 12 REGISTERS EACH" ([ERASABLE_ASSIGNMENTS.agc, lines 386-395](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L386-L395)). The twelve are MPAC, a seven-word working accumulator, then MODE, LOC (where the job is in its program), BANKSET, PUSHLOC and PRIORITY.
 
-**2. What else did some jobs need?** Jobs that used the vector interpreter also needed one of five scratch areas, called *VAC areas*.
+**2. What else did some jobs need?** Jobs that used the vector interpreter also needed one of five scratch areas, called *VAC areas*, each 43 words with a use register in front of it ([lines 444-455](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L444-L455)).
 
-**3. Who handed them out, and when was the pool sized?** The Executive lent core sets and VAC areas to jobs as they ran. How many there were was fixed before flight.
+**3. How big was the pool?** All of it was fixed before flight:
+
+8 core sets × 12 words = 96 words  
+5 VAC areas × (43 + 1) words = 220 words
+
+That is 316 of the 2,048 words of writable memory, about 15%, set aside so that up to eight jobs could exist at once, running, waiting or asleep. A ninth job was alarm 1202; a sixth VAC area, alarm 1201. [Math Against the Clock](16-math-against-the-clock.md) shows the two searches that hand them out.
 
 </details>
 
@@ -99,11 +114,28 @@ The lunar module could restart itself two ways. Its hardware could force a resta
 <details class="curious">
 <summary>For the curious: the two kinds of restart</summary>
 
-**1. What made the hardware restart?** Any of eight conditions, among them a parity failure, a failing clock and a program that stopped checking in with a watchdog ([LUMINARY Memo #225](https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf), 8 July 1971).
+**1. What made the hardware restart?** A 1971 MIT memo lists eight conditions: two faults in the clock's divider chain ("scalar double frequency" and "scalar fail"), a counter failure, a power-supply voltage failure, the "Night Watchman" ("NEWJOB register not tested within a specified interval"), "RUPTLOCK" (interrupts locked out too long, or none for too long), "TC TRAP" (a program caught jumping to itself) and a parity failure in either memory ([LUMINARY Memo #225](https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf), 8 July 1971). The Night Watchman is the watchdog, and the "test" it watches for is the same `CCS NEWJOB` that lets jobs take turns ([Math Against the Clock](16-math-against-the-clock.md)): a program that stops checking for a waiting job also stops petting the dog.
 
-**2. What did a software restart keep, and what did it drop?** It kept every stored number and emptied the queue of work.
+**2. Where does a hardware restart land?** At a fixed address. The code there is headed "COMES HERE FROM LOCATION 4000, GOJAM." and its first instruction counts the restart: `GOPROG INCR REDOCTR # ADVANCE RESTART COUNTER.` ([FRESH_START_AND_RESTART.agc, lines 212-215](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L212-L215)). Soon after, it checks whether a memory test was cut off halfway and puts the word under test back, or does a fresh start if it cannot tell (lines 230-256).
 
-**3. How did it know where to pick up?** It started the protected jobs and tasks again from their last checkpoints. The flown program makes 131 checkpoint calls.
+**3. How does the software restart itself on purpose?** Through WHIMPER:
+
+```
+WHIMPER         CA      TWO
+                AD      Z
+                TS      BRUPT
+                RESUME
+                TC      POSTJUMP        # RESUME SENDS CONTROL HERE
+                CADR    ENEMA
+```
+
+<small>[ALARM_AND_ABORT.agc, lines 149-154](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L149-L154)</small>
+
+It counts on two facts about the machine. Z is the program counter, so `CA TWO` and `AD Z` give the address of the `TC POSTJUMP` line. And BRUPT holds the instruction that `RESUME`, the return from an interrupt, runs next. A plain address is also a jump instruction to that address, so `TS BRUPT` plants "jump to `TC POSTJUMP`" there. `RESUME` then acts as if it were returning from an interrupt and runs the planted jump, which lands on the line that leaves for ENEMA, the software restart: "RESUME SENDS CONTROL HERE".
+
+**4. What did a software restart keep, and what did it drop?** It kept every stored number and emptied the queue of work.
+
+**5. How did it know where to pick up?** It started the protected jobs and tasks again from their last checkpoints. The flown program makes 131 checkpoint calls.
 
 </details>
 
@@ -138,7 +170,7 @@ A modern language would make the code easier to read and review, and some faults
 
 <figure class="scroll-x">
 <img src="img/19-fault-sort.svg" width="100%" alt="By the majority of three AI readers, modern tools reach 13 of the 25 faults that flew: 4 by a modern language, 4 by an analyzer or contracts, 5 by model checking. 11 needed someone who knew the intended behavior, and 1 was a design choice. Of the 4 faults the previous post's checks caught, 2 fall to an analyzer, 1 to model checking and 1 needs the intended behavior.">
-<figcaption>The 25 flown faults in the same squares as the figure in <a href="18-would-modern-tooling-have-helped.md">the previous post</a>, coloured by the cheapest technique the majority of three AI readers (two Claude agents, one Gemini agent) named for each. A dark outline marks the 4 the previous post's three checks caught. Drawn by <code>tools/fault_waffle.py</code> from research/fault-sort/score.json.</figcaption>
+<figcaption>The 25 flown faults in the same squares as the figure in <a href="18-would-modern-tooling-have-helped.md">the previous post</a>, coloured by the cheapest technique the majority of three AI readers (two Claude agents, one Gemini agent) named for each. An outline marks the 4 the previous post's three checks caught. Drawn by <code>tools/fault_waffle.py</code> from research/fault-sort/score.json.</figcaption>
 </figure>
 
 Modern tools reach about half the faults, 11 to 13 of 25.
@@ -147,8 +179,8 @@ What they reach depends on the tool. A modern language or an analyzer catches mo
 
 The count favors the tools. The 25 are only the faults that got past MIT's testing, and the readers knew each one had been found.
 
-<details class="curious">
-<summary>For the curious: how the sort was run</summary>
+<details class="method">
+<summary>How we counted: how the sort was run</summary>
 
 **1. Who were the readers?** Three AI models, each working alone: two Claude agents and one Gemini agent.
 
@@ -209,6 +241,7 @@ The map of all fifteen posts, and the 36,864 woven words where the teardown bega
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: the four-part test no longer says one change makes a design "drastically different"; it is scored in "Where the bottleneck went" and reported as it comes out (memory and recovery stayed, scheduling and language/checking changed), with one sentence conceding the tests are broad (onboard command scripts, in-flight patching); "still the core of flight software" cut and "None of them replaces the priority scheduler" rescoped (the scheduler now runs beneath timetables); opening's "and of the fix" cut (Apollo could not take the patch); table row added for rope vs in-flight patching; overlay claim corrected (LNY-66 and LNY-74 were overlays, LNY-81 was one name with two writers: research/fault-sort/RESULTS.md, catalogue rows 1, 5, 22); "caught 4" -> the 4 the checks were built around and none of the other 21; fault-sort readers named as AI models in the first sentence and "No person repeated the sort" stated (methods page records none; EDITOR note for the owner); trust paragraph scoped to uncrewed craft, with the crewed comparison named as not made; record track answered (reuse with Frequent Flyers and Ariane 5, faults and signatures with The People in the Code, version control, NASA IV&V now used in the body); last two sentences reversed so the series ends on Apollo 12's rope, PCR 848 kept to one clause + link to Program Alarm; three long sentences split; "instead of assuming it", "The short version is this table.", "and they are real" and "did turn around" cut; "no library of other people's code" no longer repeats 00. Rejected: none.
 - [x] 2026-12-05 figure added: img/19-fault-sort.svg (the 25 flown faults in post 14's squares, coloured by the majority fault sort: 4 language, 4 analyzer, 5 model checking, 11 intent, 1 design choice).
 - [x] 2026-12-05 text-dump pass: "What better tools buy" split into headline, kinds and caveat with a "how the sort was run" fold; Memory and Recovery lead with the idea, detail in folds; scheduling leads with why timetables returned; the table moved to "Where the bottleneck went" as the scorecard; record-keeping paragraph rebuilt; Candea and Fox, IEEE 754 and the program-memory ratio moved to footnotes.
+- [x] 2026-12-05 technical folds: lock fold adds priority inversion and inheritance (INTSTALL has none); timetable fold adds the Liu-Layland bound n(2^(1/n)-1) (100%, 82.8%, 78.0%, ln 2 = 69.3%) and why it does not apply to Apollo's ranks; pool fold gives the core-set layout and 96 + 220 = 316 of 2,048 words; restart fold lists Memo #225's eight hardware-restart conditions (read from the PDF), the GOJAM landing (FRESH_START_AND_RESTART 212-215) and WHIMPER's BRUPT/RESUME trick (ALARM_AND_ABORT 149-154); sort fold relabelled 'How we counted'; the Pathfinder source's to-do note removed; fault-sort caption says 'an outline' (light on the dark site).
 - [x] 2026-12-04: eight-reviewer pass applied (structure, concessions, Kepler lock, hardware watchdog, P64 restart limit, language claim scoped, "millions" removed, "five times" confirmed against Program Alarm).
 
 ## Sources
@@ -242,5 +275,5 @@ The map of all fifteen posts, and the 36,864 woven words where the teardown bega
 - Mars Climate Orbiter Mishap Investigation Board, "Phase I Report", NASA, 10 November 1999, Section 4 (root cause): <https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf>.
 - NASA, "Virtual Machine Language Controls Remote Devices", *Spinoff* 2013 (VML interprets operator-written scripts on board): <https://ntrs.nasa.gov/api/citations/20140000107/downloads/20140000107.pdf>.
 - ECSS, "Space engineering: Spacecraft on-board control procedures", ECSS-E-ST-70-01C, 16 April 2010: <https://ecss.nl/wp-content/uploads/standards/ecss-e/ECSS-E-ST-70-01C16April2010.pdf>.
-- JPL, Mars Pathfinder mission status, 15 July 1997 (resets on July 5, 10, 11 and 14), copy of the mission site: <https://www.andrew.cmu.edu/user/dc88/default.html>. Replace with a JPL-hosted copy if one is found.
+- JPL, Mars Pathfinder mission status, 15 July 1997 (resets on July 5, 10, 11 and 14), copy of the mission site: <https://www.andrew.cmu.edu/user/dc88/default.html>.
 - D. Eyles, "Tales from the Lunar Module Guidance Computer", AAS 04-064, 2004 (P64 restarts "could not shed load"; PCR 848 dated 23 July 1969, ref. 24): <https://www.doneyles.com/LM/Tales.html>.

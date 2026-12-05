@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -94,11 +94,11 @@ Allan Klumpp worked out the descent guidance at MIT.
 gave up. Once the engine was burning, the same failure only lit a lamp
 and tried again two seconds later. The two answers sit two lines apart
 in the code:</p>
-<pre><code>1406POO     TC  POODOO
-        OCT 01406
-1406ALM     TC  ALARM
-        OCT 01406
-        TCF RATESTOP</code></pre>
+<pre><code>1406POO         TC      POODOO
+                OCT     01406
+1406ALM         TC      ALARM
+                OCT     01406
+                TCF     RATESTOP</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1422-L1426">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1422-1426</a></small></p>
 <p>Both raise alarm 1406. The first, POODOO, abandons the landing
@@ -267,17 +267,50 @@ Fourteen places ask this way, half of them in the radar programs.</p>
 For the curious: two ways to ask
 </summary>
 <p><strong>1. Which places ask straight away?</strong> Seven call
-PRIOLARM, which flashes the alarm code on the display and waits for the
-crew’s choice.</p>
-<p><strong>2. Which light the lamp first?</strong> Seven more light the
+PRIOLARM. Its header gives the calling rule: it shows the alarm “WITH 3
+RETURNS TO THE USER FROM THE ASTRONAUT AT CALL LOC +1,+2,+3 AND … AN
+IMMEDIATE RETURN TO THE USER AT CALL LOC +4.” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L106-L107">ALARM_AND_ABORT.agc,
+lines 106-107</a>) So the three words after the call are the crew’s
+three answers, and the fourth is where the program carries on at once,
+while the question waits on the display.</p>
+<p><strong>2. What does a real call look like?</strong> Here is the
+landing radar’s, partway down, when its antenna has not moved to its
+second position:</p>
+<pre><code>POSALARM        CA      OCT523
+                TC      BANKCALL
+                CADR    PRIOLARM        # FLASH ALARM CODE
+                TCF     GOTOPOOH        # TERMINATE
+                TCF     +3              # PROCEED - TRY AGAIN
+                TCF     ENDOFJOB        # V 32 E    TERMINATE R12
+                TC      ENDOFJOB</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1647-L1653">SERVICER.agc,
+lines 1647-1653</a></small></p>
+<p><code>CA OCT523</code> loads the alarm code, 523, “LR ANTENNA DIDN’T
+ACHIEVE POSITION 2” in the alarm table (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L945">ASSEMBLY_AND_OPERATION_INFORMATION.agc,
+line 945</a>). The four words after the call are, in order: terminate
+(go to the idle program), proceed (<code>TCF +3</code>, which tests
+channel 33 again to see whether the antenna has arrived), the crew’s
+Verb 32, which here ends the landing radar routine (“V 32 E TERMINATE
+R12”, <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1652">line
+1652</a>), and the immediate return, which ends this job. The crew’s key
+later starts the matching word.</p>
+<p><strong>3. Which light the lamp first?</strong> Seven more light the
 lamp and then put up the same flashing question. The star that can’t be
-found is one of them.</p>
-<p><strong>3. Where are they?</strong> The landing radar asks if its
-antenna has not moved to its second position partway down (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1647-L1651">SERVICER.agc:1647-1651</a>).
-Most of the other PRIOLARM calls are in the rendezvous radar programs,
-for example when the command module is more than 400 nautical miles away
-(<a
+found is one of them. The lamp routine keeps the codes for the crew to
+read: the first alarm goes into FAILREG and turns the light on, “TURN
+ALARM LIGHT ON FOR FIRST ALARM”, the second into the next register, and
+any later one into the third (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L71-L86">ALARM_AND_ABORT.agc,
+lines 71-86</a>). Those three registers are what the alarm display, Verb
+05 Noun 09, shows.</p>
+<p><strong>4. Where are they?</strong> The landing radar’s is the one
+above. Most of the other PRIOLARM calls are in the rendezvous radar
+programs, for example when the command module is more than 400 nautical
+miles away (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P20-P25.agc#L294-L296">P20-P25.agc:294-296</a>).</p>
 </details>
 <p>The hardest question the computer put to the crew, Verb 97, “perform
@@ -331,14 +364,65 @@ For the curious: one alarm number, two answers
 </summary>
 <p><strong>1. What is alarm 1210?</strong> “TWO PROGRAMS USING DEVICE AT
 SAME TIME” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L981">alarm
-table, line 981</a>).</p>
-<p><strong>2. What does the computer do about it?</strong> It depends
-where. In one place it restarts (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L840-L842">IMU_MODE_SWITCHING_ROUTINES.agc:840-842</a>);
-in another it gives up (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L855-L860">:859</a>).
-The same number had two answers.</p>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L983">alarm
+table, line 983</a>).</p>
+<p><strong>2. How does a program wait for a device?</strong> The
+guidance platform, the optics and the radar each have one word,
+MODECADR, IMUCADR and its neighbours (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L724-L727">ERASABLE_ASSIGNMENTS.agc,
+lines 724-727</a>). A program that has started the device on some
+operation calls STALL to wait for it:</p>
+<pre><code>STALL           INHINT
+                TS      RUPTREG2        # SAVE DEVICE INDEX.
+                INDEX   A               # SEE IF OPERATION COMPLETE.
+                CCS     MODECADR
+                TCF     MODABORT        # ALLOWABLE STATES ARE +0, -1, AND -0.
+                TCF     MODESLP         # OPERATION INCOMPLETE.
+                TCF     MODEGOOD        # COMPLETE AND GOOD IF = -1.
+
+MG2             INDEX   RUPTREG2        # COMPLETE AND FAILED IF -0.  RESET TO +0.
+                TS      MODECADR        # RETURN TO CALLER.
+                TCF     MODEEXIT
+
+MODEGOOD        CCS     A               # MAKE SURE INITIAL STATE -1.
+                TCF     MODABORT
+
+                INCR    BUF2            # IF SO, INCREMENT RETURN ADDRESS AND
+                TCF     MG2             # RETURN IMMEDIATELY, SETTING CADR = +0.
+
+MODESLP         TC      MAKECADR        # CALL FROM SWITCHABLE FIXED ONLY.
+                INDEX   RUPTREG2
+                TS      MODECADR
+                TCF     JOBSLEEP
+
+MODABORT        DXCH    BUF2
+                TC      BAILOUT1        # TWO PROGRAMS USING THE SAME DEVICE.
+                OCT     1210</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L817-L842">IMU_MODE_SWITCHING_ROUTINES.agc,
+lines 817-842</a></small></p>
+<p><code>CCS MODECADR</code> reads the device’s word four ways, and all
+four are used:</p>
+<ul>
+<li><strong>Positive:</strong> another program’s wake-up address is
+already stored there, so two programs are waiting on one device. That
+goes to MODABORT, <code>TC BAILOUT1</code>, <code>OCT 1210</code>: a
+restart.</li>
+<li><strong>+0:</strong> the operation is still going. MODESLP stores
+this caller’s address and puts it to sleep.</li>
+<li><strong>Negative:</strong> finished. MODEGOOD checks that the word
+was exactly −1, “COMPLETE AND GOOD IF = -1”: CCS of −1 leaves 0, and the
+second <code>CCS A</code> on 0 skips to <code>INCR BUF2</code>, the good
+return. Any other negative number goes to MODABORT.</li>
+<li><strong>−0:</strong> finished and failed. MG2 sets the word back to
++0 and returns.</li>
+</ul>
+<p><strong>3. And the other answer?</strong> The attitude-maneuver
+routine has only one user at a time. A second caller gets
+<code>TC POODOO</code> and <code>OCT 1210</code> (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L855-L860">IMU_MODE_SWITCHING_ROUTINES.agc,
+lines 855-860</a>), so the program is given up. The same number had two
+answers: a restart in one place, giving up in the other.</p>
 </details>
 <p>The 22 traps are for things that cannot happen. They fill branches of
 the code that the programmer knew could never run. In the jet-firing
@@ -348,20 +432,75 @@ could not be reached:
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/TJET_LAW.agc#L361-L365">TJET_LAW.agc:364</a>).
 If a trap ever fired, it raised alarm 1103, “UNUSED CCS BRANCH EXECUTED”
 (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L967">alarm
-table, line 967</a>), and gave up the same way POODOO does (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L969">alarm
+table, line 969</a>), and gave up the same way POODOO does (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L183-L186">ALARM_AND_ABORT.agc:183-186</a>).</p>
 <details class="curious">
 <summary>
 For the curious: why a program has branches that never run
 </summary>
 <p><strong>1. What makes the branches?</strong> The computer’s decision
-instruction, CCS, sends the program four ways, for positive, plus zero,
-negative and minus zero (its arithmetic has two zeros).</p>
-<p><strong>2. Why fill the impossible ones?</strong> Every branch needs
-an instruction, even when the programmer knows only two can occur. A
-trap there turns “can’t happen” into an alarm if it ever does.</p>
-<p><strong>3. Where are the 22 traps?</strong> Ten of them sit in the
+instruction, CCS (“count, compare and skip”). It tests a number and goes
+one of four ways, and it also leaves a counted-down copy in the
+accumulator, A:</p>
+<table>
+<thead>
+<tr class="header">
+<th>The number tested</th>
+<th>A gets</th>
+<th>The computer runs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>positive</td>
+<td>the number minus 1</td>
+<td>the next word</td>
+</tr>
+<tr class="even">
+<td>+0</td>
+<td>+0</td>
+<td>the word after that (skips 1)</td>
+</tr>
+<tr class="odd">
+<td>negative</td>
+<td>its size minus 1</td>
+<td>skips 2</td>
+</tr>
+<tr class="even">
+<td>−0</td>
+<td>+0</td>
+<td>skips 3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. Why are there two zeros?</strong> The computer stored
+negative numbers in <em>ones’ complement</em>: to negate a number, flip
+every bit. In a 15-bit word, written in octal:</p>
+<p>+5 = 000 000 000 000 101 = 00005<br />
+−5 = 111 111 111 111 010 = 77772</p>
+<p>Flipping zero gives 77777, “minus zero”, and adding 5 to −5 lands
+there too: 77772 + 00005 = 77777. So every test has to say what both
+zeros mean.</p>
+<p><strong>3. What do the impossible branches look like?</strong> Here
+is one from the Executive, testing NEWJOB:</p>
+<pre><code>SPECTEST        CCS     NEWJOB          # SEE IF ANY ACTIVE JOBS WAITING (RARE).
+                TCF     SETLOC          # MUST BE AWAKENED BUT UNCHANGED JOB.
+                TC      CCSHOLE
+                TC      CCSHOLE
+                TS      NEWJOB          # +0 SHOWS ACTIVE JOB ALREADY SET.</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L185-L189">EXECUTIVE.agc,
+lines 185-189</a></small></p>
+<p>A positive NEWJOB goes to SETLOC; −0 skips three words to
+<code>TS NEWJOB</code>. The +0 and negative branches are traps,
+<code>TC CCSHOLE</code>, which raise alarm 1103 if they ever run.</p>
+<p><strong>4. Does an impossible branch always hold a trap?</strong>
+No. A few lines earlier, in the search for a free core set, the +0 slot
+holds a number instead of an instruction, the count the loop starts from
+(<a href="16-math-against-the-clock.html">Math Against the Clock</a> shows
+it). Memory was too short to waste the word.</p>
+<p><strong>5. Where are the 22 traps?</strong> Ten of them sit in the
 Executive, the part of the program that decides which job runs next.</p>
 </details>
 <h2 id="start-fresh">Start fresh</h2>
@@ -405,12 +544,12 @@ engine-off line. The 1107 path jumps straight to it (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L356-L359">:356-359</a>),
 and the branch that chooses the entrance for the other automatic routes
 says why:</p>
-<pre><code>NONAVKEY    TC  Q
+<pre><code>NONAVKEY        TC      Q
 
-        TC  STARTSUB
-        TCF DOFSTART
- +3     TC  STARTSUB
-        TCF DOFSTRT1    # DO FRESH START BUT DON&#39;T TOUCH ENGINE</code></pre>
+                TC      STARTSUB
+                TCF     DOFSTART
+ +3             TC      STARTSUB
+                TCF     DOFSTRT1        # DO FRESH START BUT DON&#39;T TOUCH ENGINE</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L387-L392">FRESH_START_AND_RESTART.agc:387-392</a></small></p>
 <p><strong>3. Who can open the other door?</strong> We looked for every
@@ -439,9 +578,9 @@ is for failure?</h2>
 <p>We counted <em>code lines</em>, lines that are not blank and not only
 a comment, over the whole lunar module program. About one line in
 fifteen (roughly 7%) is there for failure. It is a rough figure.</p>
-<details class="curious">
+<details class="method">
 <summary>
-For the curious: the count, file by file
+How we counted: the failure code, file by file
 </summary>
 <p><strong>1. How big is the program?</strong> 40,039 code lines.</p>
 <p><strong>2. Which files are all about failure?</strong> About 2,500
@@ -680,6 +819,16 @@ recap (58 / 14 / the rest) cut, ending now returns to Klumpp’s eight
 tries as an image of the lamp, the held throttle and the crew’s hand;
 “belongs to the next post” now links The Only Way Home; teaser hooks on
 LETABORT and COMFAIL’s 31 instructions.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 technical
+folds: PRIOLARM fold shows its calling rule (ALARM_AND_ABORT 106-107)
+and the landing radar’s call with its four return words (SERVICER
+1647-1653), plus FAILREG’s three alarm registers; 1210 fold shows
+STALL’s four-way CCS on MODECADR (IMU_MODE_SWITCHING_ROUTINES 817-842)
+and the POODOO answer (855-860), alarm-table line 983 (was 981); CCS
+fold gives the four cases with what A gets, ones’ complement worked in
+octal (-5 = 77772, -0 = 77777), the SPECTEST traps (EXECUTIVE 185-189);
+1103 line 969 (was 967); failure-share fold relabelled ‘How we counted’;
+fresh-start listing re-tabbed at 8.</label></li>
 <li><label><input type="checkbox" />Retarget the links to other posts
 when the series is published (see the note at the top).</label></li>
 </ul>

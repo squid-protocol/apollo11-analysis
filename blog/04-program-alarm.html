@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -83,7 +83,7 @@ approach, then P66 rate of descent. A red banner reads PROGRAM ALARM
 Alarm.” <em>Eagle</em> was a little over seven minutes from the surface
 of the Moon. Nobody in the cockpit knew what a 1202 was. The computer’s
 own table of alarms says it in one line:</p>
-<pre><code># 01202       * EXECUTIVE OVERFLOW - NO CORE SETS       EXEC</code></pre>
+<pre><code># 01202       * EXECUTIVE OVERFLOW - NO CORE SETS               EXEC</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L976">ASSEMBLY_AND_OPERATION_INFORMATION.agc,
 line 976</a></small></p>
@@ -140,14 +140,43 @@ switch in its computer setting, the sensors ran on the computer’s own
 800-cycle power supply. In the other settings they ran on the second
 supply. The two ran at the same rate, but how far out of step they were
 depended on the moment each was switched on.</p>
-<p><strong>2. How fast did the counters count?</strong> Up to 6,400
-counts a second for each of two angles (Mission Report §16.2.5), so
-12,800 counts a second in all.</p>
-<p><strong>3. What did each count cost?</strong> One memory cycle, 11.72
-microseconds, taken from whatever the computer was doing. At the full
-rate that adds up to 15% of the machine.</p>
-<p><strong>4. Then why “about 13%”?</strong> Grumman’s later tests found
-the most it actually lost was 13.36% (Eyles).</p>
+<p><strong>2. Where did the counts land?</strong> In two words of memory
+wired to count by themselves. The memory-assignment file names them (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L132-L133">ERASABLE_ASSIGNMENTS.agc,
+lines 132-133</a>):</p>
+<pre><code>CDUT            EQUALS  35              # REND RADAR TRUNNION CDU
+CDUS            EQUALS  36              # REND RADAR SHAFT CDU</code></pre>
+<p>Addresses 35 and 36 (octal) sit in a row of such counters: the
+computer’s timers at 24 to 31, the guidance platform’s three angles at
+32 to 34. When the radar’s angle sensor sends a pulse, the hardware adds
+or subtracts one in the word. No instruction does it. The hardware slips
+the count in between two of the program’s own instructions, and the
+program is that much later.</p>
+<p><strong>3. How fast did they count?</strong> Up to 6,400 counts a
+second for each of the two angles (Mission Report §16.2.5): 12,800 a
+second.</p>
+<p><strong>4. What did each count cost?</strong> One memory cycle, 11.72
+microseconds, the time of the computer’s simplest instruction. In one
+second:</p>
+<table>
+<tbody>
+<tr class="odd">
+<td>memory cycles in a second</td>
+<td>1,000,000 µs ÷ 11.72 µs ≈ 85,300</td>
+</tr>
+<tr class="even">
+<td>cycles taken by the counters</td>
+<td>12,800</td>
+</tr>
+<tr class="odd">
+<td>time taken</td>
+<td>12,800 × 11.72 µs = 0.150 s, which is 15%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>5. Then why “about 13%”?</strong> Grumman’s later tests found
+the most it actually lost was 13.36% (Eyles). That is 0.1336 s ÷ 11.72
+µs ≈ 11,400 counts a second, a little under the full rate.</p>
 </details>
 <p>Eyles, who had once called it a checklist error himself, wrote in
 2004 that the switch settings “should not have caused any problem”. The
@@ -171,25 +200,82 @@ taken.</p>
 <summary>
 For the curious: one two-second pass, step by step
 </summary>
-<p>Follow one navigation pass with the display up, stage by stage as the
-margin shrank.</p>
-<p><strong>1. How much time was spare to begin with?</strong> During the
-braking phase, before the landing radar locked on, the computer had over
-15% of its time to spare.</p>
-<p><strong>2. What did the landing radar take?</strong> Converting the
-landing radar’s readings cut the spare time to “perhaps 13%”.</p>
-<p><strong>3. What did the display add?</strong> Eyles again: “When a
-monitor display such as Verb 16 Noun 68 was added, the margin shrank
-again, to 10% or less.” The display showed DELTAH, the difference
-between the landing radar’s altitude and the altitude the computer had
-worked out, and a job refreshed it each second.</p>
-<p><strong>4. Who goes first?</strong> Every job carries a priority, a
-number that says which waiting job the computer runs first: the higher
-number wins. The display job ran at priority 30, navigation and guidance
-at 20. So each time the display was due, navigation waited.</p>
-<p><strong>5. What is left at the end of the two seconds?</strong> With
-about 10% spare and about 13% stolen by the rendezvous radar, the pass
-is not finished when the next one starts. It becomes a stub.</p>
+<p>Follow one navigation pass with the display up.</p>
+<p><strong>1. What starts a pass?</strong> A short task called
+<code>READACCS</code> that reads the accelerometers. Each time it runs
+it books itself again two seconds ahead (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L81-L83">SERVICER.agc,
+lines 81-83</a>):</p>
+<pre><code>GOREADAX        TC      GNUTFAZ5
+                CA      2SECS           # WAIT TWO SECONDS FOR READACCS
+                TC      VARDELAY</code></pre>
+<p><code>2SECS</code> is the number 200: the computer’s clock counted in
+hundredths of a second (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FIXED-FIXED_CONSTANT_POOL.agc#L121">FIXED-FIXED_CONSTANT_POOL.agc,
+line 121</a>).</p>
+<p><strong>2. What does it hand on?</strong> The navigation itself is
+too long for a task, so <code>READACCS</code> books it as a job,
+<code>SERVICER</code>, at priority 20 (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106-L109">SERVICER.agc,
+lines 106-109</a>):</p>
+<pre><code>                CA      PRIO20
+                TC      FINDVAC
+                EBANK=  DVCNTR
+                2CADR   SERVICER        # SET UP SERVICER JOB</code></pre>
+<p><code>FINDVAC</code> asks the computer’s job scheduler for two things
+at once: a core set and a VAC area, the two kinds of place a job can
+hold (<a href="16-math-against-the-clock.html">Math Against the Clock</a>
+explains both). A pass that has not finished when the next is booked
+keeps both.</p>
+<p><strong>3. Who goes first?</strong> A priority is a plain number in
+the top bits of a word, and the larger number runs first (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FIXED-FIXED_CONSTANT_POOL.agc#L257-L259">FIXED-FIXED_CONSTANT_POOL.agc,
+lines 257-259</a>):</p>
+<pre><code>PRIO20          =       BIT14
+HALF            =       BIT14
+PRIO30          =       CHRPRIO</code></pre>
+<p><code>BIT14</code> is octal 20000, so priority 20 is 20000.
+<code>CHRPRIO</code>, the priority of the keyboard’s own job, is octal
+30000 (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L3428">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc,
+line 3428</a>). The display Aldrin called up ran at that priority, 30,
+so each time it was due, navigation waited. (Priority 20 is also
+<code>HALF</code>: the same bits read as a fraction are 0.5.)</p>
+<p><strong>4. What did the display add?</strong> Eyles: “When a monitor
+display such as Verb 16 Noun 68 was added, the margin shrank again, to
+10% or less.” The display showed DELTAH, the difference between the
+landing radar’s altitude and the altitude the computer had worked out,
+and a job refreshed it each second.</p>
+<p><strong>5. What is left at the end of the two seconds?</strong> Count
+the pass in memory cycles of 11.72 microseconds:</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>memory cycles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>two seconds</td>
+<td>2 s ÷ 11.72 µs ≈ 170,600</td>
+</tr>
+<tr class="even">
+<td>spare with the display up, 10%</td>
+<td>about 17,100</td>
+</tr>
+<tr class="odd">
+<td>taken by the rendezvous radar, 13%</td>
+<td>about 22,200</td>
+</tr>
+<tr class="even">
+<td>short at the end of the pass</td>
+<td>about 5,100, which is 0.06 s</td>
+</tr>
+</tbody>
+</table>
+<p>The pass is not finished when <code>READACCS</code> books the next
+one. It becomes a stub, still holding its core set and its VAC area.</p>
 </details>
 <h2 id="act-one-braking">Act one: braking</h2>
 <figure class="scroll-x">
@@ -384,10 +470,10 @@ the autopilot to attitude hold, Eyles writes, was “easing the
 computational burden”, and in P66 the computer only held the descent
 rate Armstrong set with a switch. The code that hands over to him is
 four lines:</p>
-<pre><code>        CA  RODCOUNT    # NO. HAS THE ROD SWITCH BEEN &quot;CLICKED&quot;?
-        EXTEND
-        BZF GUILDRET    # NO. CONTINUE WITH AUTOMATIC LANDING.
-        TCF STARTP66    # YES. SWITCH INTO THE ROD MODE.</code></pre>
+<pre><code>                CA      RODCOUNT        # NO. HAS THE ROD SWITCH BEEN &quot;CLICKED&quot;?
+                EXTEND
+                BZF     GUILDRET        # NO. CONTINUE WITH AUTOMATIC LANDING.
+                TCF     STARTP66        # YES. SWITCH INTO THE ROD MODE.</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L214-L217">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc,
 lines 214-217</a></small></p>
@@ -473,20 +559,56 @@ from its tuned margin, so the match shows that the explanation hangs
 together. The model did not predict the alarms.</p>
 <details class="curious">
 <summary>
-For the curious: why every code comes out wrong
+For the curious: 1201 or 1202, and why the model gets the code wrong
 </summary>
 <p>Take the model’s first alarm, a 1201 at 38:18, against the flight’s
 1202 at 38:22.</p>
-<p><strong>1. What are the two kinds of space?</strong> Core sets and
-VAC areas, two kinds of place a job can hold (<a
-href="16-math-against-the-clock.html">Math Against the Clock</a> explains
-both). Running out of core sets raises a 1202; running out of VAC areas
-raises a 1201.</p>
-<p><strong>2. Which ran out?</strong> The model runs out of VAC areas
-first, where the flight mostly ran out of core sets.</p>
-<p><strong>3. Why can’t the model get that right?</strong> Which runs
-out first depends on how long the small jobs hold their places at that
-instant, and nothing in the code sets those durations.</p>
+<p><strong>1. Where do the two codes come from?</strong> From two
+searches in the job scheduler, the Executive. A job that asks for a VAC
+area is checked against the five VAC areas first; then every job looks
+for a core set (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L138-L213">EXECUTIVE.agc,
+lines 138-213</a>):</p>
+<pre><code>FINDVAC2        TS      EXECTEM1        # (SAVE CALLER&#39;S BANK FIRST.)
+                CCS     VAC1USE
+                TCF     VACFOUND
+...
+                CCS     VAC5USE
+                TCF     VACFOUND
+                LXCH    EXECTEM1
+                CA      Q
+                TC      BAILOUT1
+                OCT     1201            # NO VAC AREAS.
+...
+NOVAC2          CAF     ZERO            # NOVAC ENTERS HERE.  FIND A CORE SET.
+                TS      LOCCTR
+                CAF     NO.CORES        # SEVEN SETS OF ELEVEN REGISTERS EACH.
+...
+                LXCH    EXECTEM1
+                CA      Q
+                TC      BAILOUT1        # NO CORE SETS AVAILABLE.
+                OCT     1202</code></pre>
+<p><code>CCS</code> tests a word and skips ahead by how it compares with
+zero; a VAC area in use reads zero, so the search falls through it to
+the next. If all five are in use, the code gives up with 1201. If every
+core set is in use, it gives up with 1202.</p>
+<p><strong>2. How many core sets?</strong> Eight, although the comment
+says seven. The search loads <code>NO.CORES</code>, the number 7, and
+counts down with <code>CCS</code>, which runs the loop once more on each
+of 7, 6, 5, 4, 3, 2, 1 and 0. That is eight passes, one per core
+set.</p>
+<p><strong>3. Who needs what?</strong> A navigation pass, booked with
+<code>FINDVAC</code>, holds one of each. A small job, such as a display,
+is booked with <code>NOVAC</code> and holds only a core set.</p>
+<p><strong>4. What does a 1202 say about that moment?</strong> All eight
+core sets were in use, and at most five of their jobs could hold a VAC
+area. So at least three were small jobs holding only a core set. A 1201
+says the five VAC areas filled while some core set was free: fewer small
+jobs were holding on.</p>
+<p><strong>5. Why can’t the model get that right?</strong> Which runs
+out first depends on how long the small jobs hold their core sets at
+that instant, and nothing in the code sets those durations. The model’s
+small jobs let go sooner than the flight’s did.</p>
 </details>
 <details>
 <summary>
@@ -522,15 +644,76 @@ request three days after the landing, and it flew four months later.<a
 href="#fn3" class="footnote-ref" id="fnref3"
 role="doc-noteref"><sup>3</sup></a> Apollo 12’s program checks the
 switch on every pass of its timer routine:</p>
-<pre><code>NORRGMON    CA      RADMODES            # IF SELECT SWITCH IS NOT IN LGC, SEND RR
-        MASK        AUTOMBIT            #  CDU ZERO BIT TO PREVENT MEMORY CYCLE
-        CCS     A               #  SNATCHING BY MANIC RR CDUS.  BIT2 OF
-        NOOP                        #  RADMODES AGREES WITH BIT2 OF CHANNEL
-        EXTEND                      #  33.  FOR THIS CODING, WHICH ASSUMES
-        WOR     CHAN12              #  AUTOMBIT = BIT2, THANKS TO HUGH B-S.</code></pre>
+<pre><code>NORRGMON        CA              RADMODES                        # IF SELECT SWITCH IS NOT IN LGC, SEND RR
+                MASK            AUTOMBIT                        #  CDU ZERO BIT TO PREVENT MEMORY CYCLE
+                CCS             A                               #  SNATCHING BY MANIC RR CDUS.  BIT2 OF
+                NOOP                                            #  RADMODES AGREES WITH BIT2 OF CHANNEL
+                EXTEND                                          #  33.  FOR THIS CODING, WHICH ASSUMES
+                WOR             CHAN12                          #  AUTOMBIT = BIT2, THANKS TO HUGH B-S.</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/T4RUPT_PROGRAM.agc#L1278-L1283">Luminary
 116, T4RUPT_PROGRAM.agc, lines 1278-1283</a></small></p>
+<details class="curious">
+<summary>
+For the curious: how six instructions zero the counters
+</summary>
+<p>Follow <code>NORRGMON</code> once with the switch away from the
+computer setting, and once with it there.</p>
+<p><strong>1. What does it read?</strong> <code>RADMODES</code> is a
+word of radar flags, and bit 2 follows the mode switch.
+<code>MASK AUTOMBIT</code> keeps only that bit: octal 00002 if the
+switch is away from the computer setting, 00000 if it is there.</p>
+<p><strong>2. What does <code>CCS A</code> do with it?</strong> It
+branches four ways on the number in A, and leaves A one smaller:</p>
+<table>
+<thead>
+<tr class="header">
+<th>A before</th>
+<th>goes to</th>
+<th>A after</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>more than zero</td>
+<td>the next instruction</td>
+<td>A − 1</td>
+</tr>
+<tr class="even">
+<td>zero (+0)</td>
+<td>skips one</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>less than zero</td>
+<td>skips two</td>
+<td>|A| − 1</td>
+</tr>
+<tr class="even">
+<td>minus zero</td>
+<td>skips three</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The computer’s numbers are ones’ complement, so it has both a plus
+zero and a minus zero, and <code>CCS</code> tells them apart.</p>
+<p><strong>3. Switch away from the computer setting:</strong> A = 00002,
+more than zero. <code>CCS</code> takes the next instruction,
+<code>NOOP</code>, and A becomes 00001. Then <code>EXTEND</code>,
+<code>WOR CHAN12</code>: OR 00001 into output channel 12.</p>
+<p><strong>4. Switch in the computer setting:</strong> A = 00000.
+<code>CCS</code> skips the <code>NOOP</code> and lands on
+<code>EXTEND</code>, <code>WOR CHAN12</code> with A = 0, which changes
+nothing.</p>
+<p><strong>5. Why must <code>AUTOMBIT</code> be bit 2?</strong> Because
+<code>CCS</code> subtracts one, bit 2 comes out as bit 1, and bit 1 of
+channel 12 is “ZERO RR CDU” in the channel list (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INPUT_OUTPUT_CHANNEL_BIT_DESCRIPTIONS.agc#L80">INPUT_OUTPUT_CHANNEL_BIT_DESCRIPTIONS.agc,
+line 80</a>): the radar’s angle counters held at zero. The test and the
+fix share one instruction: that is the trick the comment above credits
+to Hugh B-S.</p>
+</details>
 <p>“Manic RR CDUs” is the radar’s angle counters, the same ones that
 stole the time on Apollo 11. The credit, “HUGH B-S”, is most likely Hugh
 Blair-Smith, who appears in <a href="06-the-fourth-astronaut.html">The
@@ -547,7 +730,7 @@ catch up (Eyles). It was in the flight code by Apollo 14.
 <!-- EDITOR: checked 2026-12-05: TOOFEW/CNTTHROT absent from Luminary131 (Dec 1969, before PCR-1013 of 2 Feb 1970); present in Luminary178 (reconstruction) LLGE:167, 985 and Luminary210; Norton's TRW memo of 23 May 1970 finds TOOFEW "(see PCR 1013)" in Luminary 163 (fact-check 2026-12-03 row 139). Apollo 13 flew LM131 rev 001, which we have not seen; a rope-module revision is unlikely to carry new P66 logic. --></p>
 <details class="curious">
 <summary>
-For the curious: Klumpp’s danger and when his fix flew
+For the curious: Klumpp’s danger, when his fix flew, and what it does
 </summary>
 <p>Follow the danger from the memo to the flight code.</p>
 <p><strong>1. What would the leftover jobs do?</strong> They could
@@ -562,6 +745,43 @@ dates the fix to Apollo 13.</p>
 <p><strong>4. Where does it first appear?</strong> Its counter,
 <code>TOOFEW</code>, first appears in the code for Apollo 14, and it is
 in Luminary 210, which flew on Apollo 15 to 17.</p>
+<p><strong>5. What does the fix look like?</strong> In Luminary 210,
+each P66 pass first asks whether it is already too late to be worth
+running (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L988-L1012">Luminary
+210, LUNAR_LANDING_GUIDANCE_EQUATIONS.agc, lines 988-1012</a>):</p>
+<pre><code>P66             TC              PHASCHNG                # TERMINATE GROUP 3
+                OCT             00003
+
+                TC              INTPRET
+                RTB             DSU                     # IS THERE TIME FOR P66?
+                                LOADTIME
+                                PIPTIME
+                BDSU            BPL
+                                2LATE466
+                                P66HZ                   # Y: DOIT
+                CLEAR           EXIT                    # N: OMIT
+                                RODFLAG
+
+                CS              TOOFEW                  # INITIALIZE CNTTHROT TO TOOFEW AND LOAD
+                XCH             CNTTHROT                # ACCUMULATOR WITH ITS PREVIOUS CONTENTS
+                EXTEND                                  # TOO FEW THROTTLINGS SINCE LAST OMISSION?
+                BZMF            OMITWALM
+
+                TCF             DISPEX66                # N: PERMIT OMISSION SANS ALARM
+
+OMITWALM        INHINT
+                TC              BANKCALL
+                CADR            STOPRATE
+                TC              ALARM                   # Y: PERMIT OMISSION WITH ALARM
+                OCT             01466</code></pre>
+<p><code>LOADTIME</code> minus <code>PIPTIME</code> is how long ago this
+pass’s accelerometer reading was taken. If that age is more than
+<code>2LATE466</code>, a number loaded on the pad, the pass is dropped
+(“N: OMIT”). <code>CNTTHROT</code> counts the throttle commands since
+the last dropped pass. If that count is too low, the passes have been
+falling behind for a while, and the computer drops this one with alarm
+1466 instead of quietly.</p>
 </details>
 <p>Nobody in the cockpit had known what a 1202 was, but the program did.
 The programmers had settled long before what it should do when it ran
@@ -634,6 +854,16 @@ the computer was trusted to decide, the call handed to Houston); closing
 summary sentence (“five alarms, five restarts and five decisions”) cut,
 “It kept flying.” kept; teaser now hooks on post 07’s jet-monitor
 comment instead of paraphrasing its subtitle.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 technical
+folds: counters fold shows CDUT/CDUS (ERASABLE 132-133) and the 12,800 ×
+11.72 µs arithmetic; one-pass fold shows READACCS rebooking (SERVICER
+81-83), the FINDVAC booking (106-109), PRIO20/PRIO30 as octal (FF pool
+257-259) and the cycle budget (170,600 / 17,100 / 22,200 / 5,100);
+1201-vs-1202 fold shows both Executive searches (138-213) and the
+7-counts-down-to-8 core sets; new NORRGMON fold works CCS turning bit 2
+into bit 1 (CHAN12 bit 1 = ZERO RR CDU); Klumpp fold gains Luminary
+210’s P66 omission code (LLGE 988-1012). Listings tab-expanded at 8.
+Addresses from yaYUL on b2608ca (0 fatal errors).</label></p></li>
 <li><p><label><input type="checkbox" />Owner call: subtitle changed from
 “second by second … how close it came” to “alarm by alarm … how small
 the margin was” (HN and publisher: the old one

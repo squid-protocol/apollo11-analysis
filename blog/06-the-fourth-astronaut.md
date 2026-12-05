@@ -157,7 +157,7 @@ Apollo 11 actually flew four digital computers.
 
 ```{=html}
 <figure class="scroll-x">
-<svg viewBox="0 0 900 430" role="img" aria-labelledby="w-t w-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
+<svg viewBox="0 0 950 430" role="img" aria-labelledby="w-t w-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
 <title id="w-t">Where the computers sat on Apollo 11</title>
 <desc id="w-d">A Saturn V stack drawn from top to bottom: command module, service module, the lunar module folded inside its adapter, and the instrument unit on top of the rocket stages. Labels say which computer sat where.</desc>
 <g transform="translate(160,20)">
@@ -183,11 +183,12 @@ Apollo 11 actually flew four digital computers.
 <text x="338" y="160" font-weight="bold" fill="#b07a10">Lunar module Eagle (folded inside its adapter): AGC no. 2 (Luminary 099)</text>
 <text x="338" y="178">one computer; one DSKY between the two crewmen; inertial platform;</text>
 <text x="338" y="194">landing radar and rendezvous radar</text>
-<text x="338" y="214" font-weight="bold" fill="#7a4a9a">+ Abort Guidance System (AGS), built by TRW: a separate, smaller backup computer</text>
-<text x="338" y="230">with its own sensors, able to fly Eagle back to orbit if the main computer failed</text>
-<line x1="266" y1="225" x2="330" y2="270" stroke="#2f7d4a"/>
-<text x="338" y="272" font-weight="bold" fill="#2f7d4a">Instrument unit: the Saturn V's own computer (LVDC, built by IBM)</text>
-<text x="338" y="290">flew the rocket from launch to the push toward the Moon; the AGC watched</text>
+<text x="338" y="214" font-weight="bold" fill="#7a4a9a">+ Abort Guidance System (AGS), built by TRW:</text>
+<text x="338" y="230" font-weight="bold" fill="#7a4a9a">a separate, smaller backup computer</text>
+<text x="338" y="246">with its own sensors, able to fly Eagle back to orbit if the main computer failed</text>
+<line x1="266" y1="225" x2="330" y2="286" stroke="#2f7d4a"/>
+<text x="338" y="288" font-weight="bold" fill="#2f7d4a">Instrument unit: the Saturn V's own computer (LVDC, built by IBM)</text>
+<text x="338" y="306">flew the rocket from launch to the push toward the Moon; the AGC watched</text>
 </g>
 <text x="20" y="420" font-size="12" fill="#777">Schematic, not to scale. In flight the lunar module was pulled out and docked nose to nose with the command module.</text>
 </svg>
@@ -199,7 +200,7 @@ The drawing leaves out how they worked together. In the lunar module, the crew c
 
 [^where]: In the command module, the AGC sat in the lower equipment bay, near the navigator's station; one DSKY was on the main control panel and a second in the lower bay (Tomayko, pp. 34 and 53). The Saturn V's computer sat in the ring on top of the rocket stages.
 
-The two AGCs were the same machine with different programs. How alike those two programs are is a story of its own ([Two Spacecraft, One Program](../article.md)).
+The two AGCs were the same machine with different programs. How alike those two programs are is a story of its own ([Two Spacecraft, One Program](11-two-spacecraft-one-program.md)).
 
 The AGC was the brain of a larger system, the primary guidance, navigation and control system. The rest of that system was the inertial platform that kept track of which way was which, the sextant and telescope or the radars, and the electronics that tied them to the computer. Houston also tracked the spacecraft by radio and sent fresh positions up to the AGC, so the computer was never the only judge of where the spacecraft was.
 
@@ -209,42 +210,42 @@ The AGC sat in the middle of a loop. It read the sensors, did the math, commande
 
 ```{=html}
 <figure class="scroll-x">
-<svg viewBox="0 0 900 360" role="img" aria-labelledby="h-t h-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
+<svg viewBox="0 0 900 430" role="img" aria-labelledby="h-t h-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
 <title id="h-t">How the AGC worked</title>
 <desc id="h-d">Inputs on the left (inertial platform, radars, hand controllers, DSKY keys, radio uplink) feed the AGC in the middle, which holds rope memory, core memory, a scheduler and an interpreter. Outputs on the right: engine commands, thruster firings, DSKY displays, telemetry.</desc>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+
 <g font-size="13" fill="#222">
 <text x="20" y="28" font-weight="bold" font-size="15">What it sensed</text>
 <g fill="#eef3fa" stroke="#7d9cc4">
-<rect x="20" y="42" width="200" height="40" rx="6"/><rect x="20" y="92" width="200" height="40" rx="6"/><rect x="20" y="142" width="200" height="40" rx="6"/><rect x="20" y="192" width="200" height="40" rx="6"/><rect x="20" y="242" width="200" height="40" rx="6"/>
+<rect x="20" y="42" width="210" height="52" rx="6"/><rect x="20" y="104" width="210" height="52" rx="6"/><rect x="20" y="166" width="210" height="52" rx="6"/><rect x="20" y="228" width="210" height="52" rx="6"/><rect x="20" y="290" width="210" height="52" rx="6"/>
 </g>
-<text x="30" y="60">Inertial platform (IMU)</text><text x="30" y="75" font-size="11" fill="#555">which way am I pointing? how am I moving?</text>
-<text x="30" y="110">Radars, sextant, telescope</text><text x="30" y="125" font-size="11" fill="#555">how high? how fast? where are the stars?</text>
-<text x="30" y="160">Hand controllers, switches</text><text x="30" y="175" font-size="11" fill="#555">what the pilot wants</text>
-<text x="30" y="210">DSKY keys</text><text x="30" y="225" font-size="11" fill="#555">VERB, NOUN, digits, ENTR, PRO</text>
-<text x="30" y="260">Radio uplink</text><text x="30" y="275" font-size="11" fill="#555">Houston's updates to position and time</text>
-<rect x="300" y="42" width="300" height="240" rx="10" fill="#fff8e6" stroke="#b07a10" stroke-width="2"/>
+<text x="30" y="60">Inertial platform (IMU)</text><text x="30" y="75" font-size="11" fill="#555">which way am I pointing? how</text><text x="30" y="88" font-size="11" fill="#555">am I moving?</text>
+<text x="30" y="122">Radars, sextant, telescope</text><text x="30" y="137" font-size="11" fill="#555">how high? how fast? where are</text><text x="30" y="150" font-size="11" fill="#555">the stars?</text>
+<text x="30" y="184">Hand controllers, switches</text><text x="30" y="199" font-size="11" fill="#555">what the pilot wants</text>
+<text x="30" y="246">DSKY keys</text><text x="30" y="261" font-size="11" fill="#555">VERB, NOUN, digits, ENTR, PRO</text>
+<text x="30" y="308">Radio uplink</text><text x="30" y="323" font-size="11" fill="#555">Houston's updates to position</text><text x="30" y="336" font-size="11" fill="#555">and time</text>
+<rect x="290" y="42" width="320" height="300" rx="10" fill="#fff8e6" stroke="#b07a10" stroke-width="2"/>
 <text x="450" y="66" text-anchor="middle" font-weight="bold" font-size="16">The AGC</text>
-<g fill="#fff" stroke="#c9a24a"><rect x="316" y="80" width="130" height="58" rx="5"/><rect x="454" y="80" width="130" height="58" rx="5"/><rect x="316" y="148" width="130" height="58" rx="5"/><rect x="454" y="148" width="130" height="58" rx="5"/><rect x="316" y="216" width="268" height="52" rx="5"/></g>
-<text x="326" y="100" font-weight="bold">Rope memory</text><text x="326" y="116" font-size="11">72 KB, the programs;</text><text x="326" y="130" font-size="11">woven, can't change</text>
-<text x="464" y="100" font-weight="bold">Core memory</text><text x="464" y="116" font-size="11">4 KB, working numbers;</text><text x="464" y="130" font-size="11">survives power loss</text>
-<text x="326" y="168" font-weight="bold">Executive</text><text x="326" y="184" font-size="11">runs jobs by priority;</text><text x="326" y="198" font-size="11">8 job slots in the LM</text>
-<text x="464" y="168" font-weight="bold">Waitlist</text><text x="464" y="184" font-size="11">short tasks due at a</text><text x="464" y="198" font-size="11">set time (an alarm clock)</text>
-<text x="326" y="236" font-weight="bold">Interpreter</text><text x="326" y="252" font-size="11">a slower "virtual machine" for vector and matrix math,</text><text x="326" y="264" font-size="11">so navigation code fits in less rope</text>
-<text x="680" y="28" font-weight="bold" font-size="15">What it did</text>
+<g fill="#fff" stroke="#c9a24a"><rect x="302" y="80" width="152" height="67" rx="5"/><rect x="456" y="80" width="152" height="67" rx="5"/><rect x="302" y="162" width="152" height="67" rx="5"/><rect x="456" y="162" width="152" height="67" rx="5"/><rect x="302" y="244" width="306" height="67" rx="5"/></g>
+<text x="312" y="98" font-weight="bold">Rope memory</text><text x="312" y="113" font-size="11">72 KB, the programs;</text><text x="312" y="126" font-size="11">woven, can't change</text>
+<text x="466" y="98" font-weight="bold">Core memory</text><text x="466" y="113" font-size="11">4 KB, working</text><text x="466" y="126" font-size="11">numbers; survives</text><text x="466" y="139" font-size="11">power loss</text>
+<text x="312" y="180" font-weight="bold">Executive</text><text x="312" y="195" font-size="11">runs jobs by priority;</text><text x="312" y="208" font-size="11">8 job slots in the LM</text>
+<text x="466" y="180" font-weight="bold">Waitlist</text><text x="466" y="195" font-size="11">short tasks due at a</text><text x="466" y="208" font-size="11">set time (an alarm</text><text x="466" y="221" font-size="11">clock)</text>
+<text x="312" y="262" font-weight="bold">Interpreter</text><text x="312" y="277" font-size="11">a slower "virtual machine" for vector and</text><text x="312" y="290" font-size="11">matrix math, so navigation code fits in less</text><text x="312" y="303" font-size="11">rope</text>
+<text x="670" y="28" font-weight="bold" font-size="15">What it did</text>
 <g fill="#eef7f0" stroke="#7db08c">
-<rect x="680" y="42" width="200" height="40" rx="6"/><rect x="680" y="92" width="200" height="40" rx="6"/><rect x="680" y="142" width="200" height="40" rx="6"/><rect x="680" y="192" width="200" height="40" rx="6"/><rect x="680" y="242" width="200" height="40" rx="6"/>
+<rect x="670" y="42" width="210" height="52" rx="6"/><rect x="670" y="104" width="210" height="52" rx="6"/><rect x="670" y="166" width="210" height="52" rx="6"/><rect x="670" y="228" width="210" height="52" rx="6"/><rect x="670" y="290" width="210" height="52" rx="6"/>
 </g>
-<text x="690" y="60">Main engine</text><text x="690" y="75" font-size="11" fill="#555">on, off, throttle, steering</text>
-<text x="690" y="110">Thrusters (RCS)</text><text x="690" y="125" font-size="11" fill="#555">small jets that turn the craft</text>
-<text x="690" y="160">DSKY display</text><text x="690" y="175" font-size="11" fill="#555">numbers, warning lights</text>
-<text x="690" y="210">Needles and gauges</text><text x="690" y="225" font-size="11" fill="#555">attitude errors, altitude, speed</text>
-<text x="690" y="260">Telemetry downlink</text><text x="690" y="275" font-size="11" fill="#555">Houston sees what it sees</text>
+<text x="680" y="60">Main engine</text><text x="680" y="75" font-size="11" fill="#555">on, off, throttle, steering</text>
+<text x="680" y="122">Thrusters (RCS)</text><text x="680" y="137" font-size="11" fill="#555">small jets that turn the craft</text>
+<text x="680" y="184">DSKY display</text><text x="680" y="199" font-size="11" fill="#555">numbers, warning lights</text>
+<text x="680" y="246">Needles and gauges</text><text x="680" y="261" font-size="11" fill="#555">attitude errors, altitude, speed</text>
+<text x="680" y="308">Telemetry downlink</text><text x="680" y="323" font-size="11" fill="#555">Houston sees what it sees</text>
 </g>
-<g stroke="#555" stroke-width="1.5" marker-end="url(#ar)"><line x1="222" y1="62" x2="298" y2="120"/><line x1="222" y1="112" x2="298" y2="140"/><line x1="222" y1="162" x2="298" y2="162"/><line x1="222" y1="212" x2="298" y2="184"/><line x1="222" y1="262" x2="298" y2="206"/>
-<line x1="602" y1="120" x2="678" y2="62"/><line x1="602" y1="140" x2="678" y2="112"/><line x1="602" y1="162" x2="678" y2="162"/><line x1="602" y1="184" x2="678" y2="212"/><line x1="602" y1="206" x2="678" y2="262"/></g>
-<text x="450" y="318" text-anchor="middle" font-size="13" fill="#444">Interrupts break in when something can't wait: a timer, a key press, a radar reading, a downlink word.</text>
-<text x="450" y="340" text-anchor="middle" font-size="13" fill="#444">After a restart, protected jobs picked up again from their last saved restart point.</text>
+<g stroke="#555" stroke-width="1.5" marker-end="url(#ar)"><line x1="232" y1="68" x2="288" y2="120"/><line x1="232" y1="130" x2="288" y2="150"/><line x1="232" y1="192" x2="288" y2="180"/><line x1="232" y1="254" x2="288" y2="210"/><line x1="232" y1="316" x2="288" y2="240"/><line x1="612" y1="120" x2="668" y2="68"/><line x1="612" y1="150" x2="668" y2="130"/><line x1="612" y1="180" x2="668" y2="192"/><line x1="612" y1="210" x2="668" y2="254"/><line x1="612" y1="240" x2="668" y2="316"/></g>
+<text x="450" y="388" text-anchor="middle" font-size="13" fill="#444">Interrupts break in when something can't wait: a timer, a key press, a radar reading, a downlink word.</text>
+<text x="450" y="410" text-anchor="middle" font-size="13" fill="#444">After a restart, protected jobs picked up again from their last saved restart point.</text>
 </svg>
 <figcaption>The AGC's loop. <a href="16-math-against-the-clock.md">Math Against the Clock</a> shows the Executive and Waitlist at work in a live emulator.</figcaption>
 </figure>
@@ -315,9 +316,46 @@ Take the landing display the crew keyed, VERB 1 6 NOUN 6 8 ENTR, and read it one
 
 **3. Why can noun 68 show three different things?** Nouns 01 to 39 are "normal" nouns: one kind of number, repeated, such as machine addresses, alarm codes and clock times. Nouns 40 to 99 are "mixed" nouns: up to three different quantities shown together. Noun 68 is a mixed noun, so its three rows hold the slant range, the time to go in the braking phase and the difference between the radar's altitude and the computer's. Mixed nouns are also how one landing display could show speed, altitude rate and altitude at once.
 
-**4. What if you ask for V05 N68?** Verb 05 is an octal display, and noun 68 is decimal only. Pinball checks for this in a routine called DCOMPTST, which "ALARMS IF DECIMAL ONLY BIT … = 1" ([PINBALL:1267](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1267)). The DSKY lights **OPR ERR** (operator error) and waits for the crew to try again.
+**4. Where does Pinball find noun 68's three numbers?** In four tables, one row each, all in Pinball's noun-table file:
 
-**5. Try your own pair.** The lists below are the 78 verbs and 84 nouns in use, read straight from Luminary 099's verb and noun list. The reference tables after the DSKY list every verb family, the combinations the software put up itself, and the pairs Pinball refuses.
+```
+                OCT     64124                   # 68    SLANT RANGE TO LANDING SIGHT
+...
+                OCT     60026                   # 68    3COMP   POS7, MIN/SEC, COMP ALT
+...
+                ECADR   RANGEDSP                # 68    POS7                    DP4
+                ECADR   TTFDISP                 # 68    MIN/SEC                 M/S
+                ECADR   DELTAH                  # 68    COMP ALT                DP1
+...
+                OCT     10452                   # 68    DP4, M/S, DP1
+```
+
+<small>[PINBALL_NOUN_TABLES.agc, lines 332](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_NOUN_TABLES.agc#L332), [487](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_NOUN_TABLES.agc#L487), [748-750](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_NOUN_TABLES.agc#L748-L750) and [879](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_NOUN_TABLES.agc#L879) (Luminary 099; the tables are NNADTAB, NNTYPTAB, IDADDTAB and RUTMXTAB)</small>
+
+Each octal word packs several small fields. Written out in binary, five bits at a time:
+
+| Table | Word | Bits, high to low | What the fields say |
+|---|---|---|---|
+| NNADTAB | 64124 | 11010 · 0001010100 | top five: no load (10000) + decimal only (01000) + three components (00010); low ten: 84, where the noun's addresses start in the next table |
+| NNTYPTAB | 60026 | 11000 · 00000 · 10110 | one scale code per component, R3 · R2 · R1: 24 computed altitude, 0 whole number (minutes and seconds), 22 POSITION7 |
+| IDADDTAB | entries 84-86 | | the three erasable addresses: RANGEDSP, TTFDISP, DELTAH |
+| RUTMXTAB | 10452 | 00100 · 01001 · 01010 | one display routine per component, R3 · R2 · R1: DP1, minutes and seconds, DP4 |
+
+The code reads the fields with masks. For a mixed noun, `GETCOMP` takes `HI5` of the NNADTAB word, the component count ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:1327-1332](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1327-L1332)), and `LODNNTAB` masks the low ten bits with `LOW10` to index the address table ([PINBALL_NOUN_TABLES.agc:183-187](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_NOUN_TABLES.agc#L183-L187)). Every noun is a row in these tables, so adding a display meant adding table words, not code.
+
+**5. How does a stored number become digits?** Each scale code fixes what one count is worth. For the slant range (POSITION7), the noun list says bit 1 of the low word is 2<sup>-4</sup> m, a sixteenth of a metre ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:858-861](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L858-L861)). Work one through:
+
+- The lander is 10 nautical miles from the site: 10 × 1,852 m = 18,520 m.
+- In sixteenths of a metre that is 18,520 × 16 = 296,320 counts.
+- Two 14-bit words hold it: 296,320 = 18 × 16,384 + 1,408, so the high word is 22 and the low word 2600 (octal).
+- Pinball scales it back to nautical miles and shows R1 as +00100. The DSKY has no decimal point; the format XXXX.X tells the crew where it goes: 0010.0.
+- Two words hold just under 2<sup>28</sup> counts, 2<sup>24</sup> m = 16,777,216 m, or 9,058.97 nautical miles. That is the "(MAX 9058.9)" written under POSITION7 in the noun list.
+
+The radar check in R3 is stored the same way: the service routine computes it as "DELTA H AT 2(24) M" ([SERVICER.agc:1151-1153](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1151-L1153)), so 300 feet (91.44 m) is 1,463 counts. The time in R2 is in hundredths of a second: 4 minutes 30 seconds is 27,000 counts, and `M/SOUT` shows it as 04 30 with the middle digit blank. Anything past 59 minutes 59 seconds, the routine's comment says, it will "DISPLAY 59B59, WITH PROPER SIGN." ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:1611-1612](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1611-L1612)).
+
+**6. What if you ask for V05 N68?** Verb 05 is an octal display, and noun 68 is decimal only. Pinball checks for this in a routine called DCOMPTST, which "ALARMS IF DECIMAL ONLY BIT … = 1" ([PINBALL:1267](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1267)). The DSKY lights **OPR ERR** (operator error) and waits for the crew to try again.
+
+**7. Try your own pair.** The lists below are the 78 verbs and 84 nouns in use, read straight from Luminary 099's verb and noun list. The reference tables after the DSKY list every verb family, the combinations the software put up itself, and the pairs Pinball refuses.
 
 ```{=html}
 <div id="vn" style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin:1.5em 0">
@@ -481,7 +519,45 @@ Times are mission elapsed time (MET), counted from launch, and US Eastern time, 
 
 <small>[P11.agc:795-803](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P11.agc#L795-L803) (Comanche 055; a transcriber's page mark is left out)</small>
 
-**3. What does that mean in plain words?** While the third stage coasts, the pilot's hand controller steers it at half a degree a second, and letting go of the controller stops the turn.
+**3. What does the code do when the crew keys V46?** It sets one output bit and starts a clock. It turns on bit 9 of output channel 12 (the comment, split over three lines, reads SIVB TAKEOVER ENABLE), and sets timer 5 to call `SATSTICK` in 100 ms:
+
+```
+                CAF     BIT9            # SIVB
+                EXTEND                  # TAKEOVER
+                WOR     CHAN12          # ENABLE
+                EXTEND                  # SET UP T5 CYCLE
+                DCA     2SATSTCK
+                DXCH    T5LOC
+                CAF     100MST5         # IN 100 MSECS
+                TS      TIME5
+                TCF     RESUME          # END OF SATURN STICK INITIALIZATION
+```
+
+<small>[P11.agc:890-898](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P11.agc#L890-L898) (Comanche 055)</small>
+
+**4. What runs every 100 ms?** `SATSTICK` re-arms its own timer, reads the hand controller's six direction bits from input channel 31 (`STIKBITS`, octal 77, masks them), and turns each axis into an index: 0 no rotation, 1 plus, 2 minus. Each index picks one word from `SATRATE`, a small table loaded before flight (the erasable list marks it "PL", which "MEANS THAT THE CONTENTS ARE PAD LOADED"). `NEEDLER` then sends the three rates out to the Saturn and to the crew's attitude needles.
+
+```
+                INDEX   RMANNDX         # SET SATURN RATES
+                CA      SATRATE
+                TS      AK              #       ROLL
+                INDEX   PMANNDX
+                CA      SATRATE
+                TS      AK1             #       PITCH
+                INDEX   YMANNDX
+                CA      SATRATE
+                TS      AK2             #       YAW
+                
+                TC      IBNKCALL        # FOR SATURN INTERFACE AND FDAI DISPLAY
+                CADR    NEEDLER 
+                TCF     RESUME          # END OF SATURN STICK CONTROL
+```
+
+<small>[P11.agc:917-929](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P11.agc#L917-L929); the index values are documented in the autopilot, [RCS-CSM_DIGITAL_AUTOPILOT.agc:764-766](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/RCS-CSM_DIGITAL_AUTOPILOT.agc#L764-L766); "PL" in [ERASABLE_ASSIGNMENTS.agc:95](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L95)</small>
+
+**5. Why is 100 ms written as 16374?** Timer 5 counts up and calls its routine when it overflows past 16,383. Loading `100MST5`, decimal 16374 ([P11.agc:932](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P11.agc#L932)), leaves 16,384 − 16,374 = 10 counts. The autopilot loads the same value, octal 37766 = 16,374, with the comment "IN 100 MS VIA T5RUPT" ([RCS-CSM_DIGITAL_AUTOPILOT.agc:88-89](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/RCS-CSM_DIGITAL_AUTOPILOT.agc#L88-L89)), so one count is 10 ms: the stick was read ten times a second.
+
+**6. What does that mean in plain words?** While the third stage coasts, the pilot's hand controller steers it at half a degree a second, and letting go of the controller stops the turn.
 
 </details>
 
@@ -624,6 +700,7 @@ And: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-
 - [ ] The verb/noun picker: spot-check ten verdicts against the Virtual AGC simulator (yaAGC + DSKY).
 - [ ] The animation: owner check for cheesiness level. NEW idea from the outline, not built: a clickable phase strip that shows each phase's line of code.
 - [ ] Retarget links to other posts when the series is published (see the note at the top).
+- [x] 2026-12-05 technical folds: V16 N68 fold now shows Pinball's four noun-table rows for noun 68 with the bit fields decoded (64124, 60026, 10452; IDADDTAB entries 84-86), GETCOMP/LODNNTAB masks, and a worked POSITION7 decode (10 NM = 296,320 counts = 22/2600 octal; 2^24 m = 9,058.97 NM, the noun list's MAX 9058.9), DELTAH at 2(24) m and M/SOUT's 59B59 limit; Saturn-takeover fold shows the V46 code (P11.agc 890-898, SATSTICK 917-929) and works the 100 ms timer (16,384 - 16,374 = 10 counts of 10 ms). Two Spacecraft link repointed from ../article.md to post 11. Inline SVG layout: AGS label wrapped, stack viewBox 950 wide; AGC-loop boxes resized and subtitles wrapped with 15% slack for sans fonts (text unchanged).
 
 ## Sources
 

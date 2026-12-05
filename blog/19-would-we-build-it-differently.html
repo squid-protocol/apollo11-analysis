@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -109,12 +109,32 @@ two jobs could not safely share working memory, the program made the
 second one wait.</p>
 <details class="curious">
 <summary>
-For the curious: one lock in the flown program
+For the curious: one lock in the flown program, and how it could stall
 </summary>
 <p><strong>1. Where is it?</strong> The orbit routine’s entrances use a
-lock called <code>INTSTALL</code>.</p>
+lock called <code>INTSTALL</code>. <a
+href="16-math-against-the-clock.html">Math Against the Clock</a> shows its
+code: a test of two bits in a flag word, then a claim that sets
+them.</p>
 <p><strong>2. What does it do to a second caller?</strong> It puts the
-second caller to sleep until the first is done.</p>
+second caller to sleep. When the first is done, INTWAKE wakes every job
+waiting on the lock and releases it (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L792-L834">INTEGRATION_INITIALIZATION.agc,
+lines 792-799 and 824-834</a>).</p>
+<p><strong>3. How could that stall, the way Pathfinder’s did?</strong>
+Say a low-ranked job holds the lock and a high-ranked job asks for it
+and goes to sleep. Every job ranked between the two now outranks the
+holder, so the holder runs only in the time they leave, and the
+high-ranked job waits on all of them. This is <em>priority
+inversion</em>. The usual fix, and the one Pathfinder’s team switched on
+with its patch, is <em>priority inheritance</em>: while a job holds a
+lock that a higher-ranked job wants, it borrows the higher rank.
+INTSTALL has no such step. It puts the caller to sleep and does nothing
+to the holder’s rank.</p>
+<p><strong>4. Why did it not bite?</strong> The flown program used the
+lock in few places, only around the orbit routines, so the window for a
+stall was small. That is our reading; we know of no flight where it
+happened.</p>
 </details>
 <p>A modern flight computer runs a real-time operating system that does
 the same jobs with stronger tools. The operating system forces a switch
@@ -145,8 +165,19 @@ further and gives each application a fixed slice of every cycle.</p>
 <p><strong>3. When could anyone prove a priority schedule meets its
 deadlines?</strong> Only from 1973, four years after the landing, when
 Liu and Layland published the theory behind it, rate-monotonic
-scheduling.</p>
-<p><strong>4. How do teams check a schedule in practice?</strong> They
+scheduling: give the work that repeats most often the highest rank.</p>
+<p><strong>4. What does the theory promise?</strong> For <em>n</em>
+repeating pieces of work, each due before it next repeats,
+rate-monotonic ranks meet every deadline if the processor is busy no
+more than</p>
+<p><em>n</em> × (2^(1/<em>n</em>) − 1) of the time.</p>
+<p>That is 100% for one piece of work, 2 × (√2 − 1) = 82.8% for two,
+78.0% for three, and it falls toward ln 2 = 69.3% as <em>n</em> grows.
+Past that bound the schedule may still work, but it has to be checked
+case by case. Apollo’s ranks were set by importance, not by how often
+work repeated (navigation every two seconds sat below the crew’s
+keystrokes), so the bound does not apply to it directly.</p>
+<p><strong>5. How do teams check a schedule in practice?</strong> They
 still measure how long each piece of work takes and keep a margin, much
 as MIT estimated what each long calculation cost and fitted the work
 into the two-second beat.</p>
@@ -166,14 +197,24 @@ For the curious: the Executive’s pool
 <p><strong>1. Where did the Executive keep a job?</strong> Each active
 job sat in a <em>core set</em>, and the lunar module had eight, “EIGHT
 SETS OF 12 REGISTERS EACH” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L395">ERASABLE_ASSIGNMENTS.agc,
-line 395</a>).</p>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L386-L395">ERASABLE_ASSIGNMENTS.agc,
+lines 386-395</a>). The twelve are MPAC, a seven-word working
+accumulator, then MODE, LOC (where the job is in its program), BANKSET,
+PUSHLOC and PRIORITY.</p>
 <p><strong>2. What else did some jobs need?</strong> Jobs that used the
 vector interpreter also needed one of five scratch areas, called <em>VAC
-areas</em>.</p>
-<p><strong>3. Who handed them out, and when was the pool sized?</strong>
-The Executive lent core sets and VAC areas to jobs as they ran. How many
-there were was fixed before flight.</p>
+areas</em>, each 43 words with a use register in front of it (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L444-L455">lines
+444-455</a>).</p>
+<p><strong>3. How big was the pool?</strong> All of it was fixed before
+flight:</p>
+<p>8 core sets × 12 words = 96 words<br />
+5 VAC areas × (43 + 1) words = 220 words</p>
+<p>That is 316 of the 2,048 words of writable memory, about 15%, set
+aside so that up to eight jobs could exist at once, running, waiting or
+asleep. A ninth job was alarm 1202; a sixth VAC area, alarm 1201. <a
+href="16-math-against-the-clock.html">Math Against the Clock</a> shows the
+two searches that hand them out.</p>
 </details>
 <p>Safety-critical code today makes the same choice by rule. Gerard
 Holzmann’s “Power of 10” rules, written at NASA’s Jet Propulsion
@@ -197,15 +238,51 @@ and 1202 alarm (<a href="04-program-alarm.html">Program Alarm</a>).</p>
 <summary>
 For the curious: the two kinds of restart
 </summary>
-<p><strong>1. What made the hardware restart?</strong> Any of eight
-conditions, among them a parity failure, a failing clock and a program
-that stopped checking in with a watchdog (<a
+<p><strong>1. What made the hardware restart?</strong> A 1971 MIT memo
+lists eight conditions: two faults in the clock’s divider chain (“scalar
+double frequency” and “scalar fail”), a counter failure, a power-supply
+voltage failure, the “Night Watchman” (“NEWJOB register not tested
+within a specified interval”), “RUPTLOCK” (interrupts locked out too
+long, or none for too long), “TC TRAP” (a program caught jumping to
+itself) and a parity failure in either memory (<a
 href="https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf">LUMINARY
-Memo #225</a>, 8 July 1971).</p>
-<p><strong>2. What did a software restart keep, and what did it
+Memo #225</a>, 8 July 1971). The Night Watchman is the watchdog, and the
+“test” it watches for is the same <code>CCS NEWJOB</code> that lets jobs
+take turns (<a href="16-math-against-the-clock.html">Math Against the
+Clock</a>): a program that stops checking for a waiting job also stops
+petting the dog.</p>
+<p><strong>2. Where does a hardware restart land?</strong> At a fixed
+address. The code there is headed “COMES HERE FROM LOCATION 4000,
+GOJAM.” and its first instruction counts the restart:
+<code>GOPROG INCR REDOCTR # ADVANCE RESTART COUNTER.</code> (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L212-L215">FRESH_START_AND_RESTART.agc,
+lines 212-215</a>). Soon after, it checks whether a memory test was cut
+off halfway and puts the word under test back, or does a fresh start if
+it cannot tell (lines 230-256).</p>
+<p><strong>3. How does the software restart itself on purpose?</strong>
+Through WHIMPER:</p>
+<pre><code>WHIMPER         CA      TWO
+                AD      Z
+                TS      BRUPT
+                RESUME
+                TC      POSTJUMP        # RESUME SENDS CONTROL HERE
+                CADR    ENEMA</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L149-L154">ALARM_AND_ABORT.agc,
+lines 149-154</a></small></p>
+<p>It counts on two facts about the machine. Z is the program counter,
+so <code>CA TWO</code> and <code>AD Z</code> give the address of the
+<code>TC POSTJUMP</code> line. And BRUPT holds the instruction that
+<code>RESUME</code>, the return from an interrupt, runs next. A plain
+address is also a jump instruction to that address, so
+<code>TS BRUPT</code> plants “jump to <code>TC POSTJUMP</code>” there.
+<code>RESUME</code> then acts as if it were returning from an interrupt
+and runs the planted jump, which lands on the line that leaves for
+ENEMA, the software restart: “RESUME SENDS CONTROL HERE”.</p>
+<p><strong>4. What did a software restart keep, and what did it
 drop?</strong> It kept every stored number and emptied the queue of
 work.</p>
-<p><strong>3. How did it know where to pick up?</strong> It started the
+<p><strong>5. How did it know where to pick up?</strong> It started the
 protected jobs and tasks again from their last checkpoints. The flown
 program makes 131 checkpoint calls.</p>
 </details>
@@ -310,8 +387,8 @@ repeated the sort to check it.
 The 25 flown faults in the same squares as the figure in
 <a href="18-would-modern-tooling-have-helped.html">the previous post</a>,
 coloured by the cheapest technique the majority of three AI readers (two
-Claude agents, one Gemini agent) named for each. A dark outline marks
-the 4 the previous post’s three checks caught. Drawn by
+Claude agents, one Gemini agent) named for each. An outline marks the 4
+the previous post’s three checks caught. Drawn by
 <code>tools/fault_waffle.py</code> from research/fault-sort/score.json.
 </figcaption>
 </figure>
@@ -324,9 +401,9 @@ someone who knew what the program was supposed to do, such as a radar
 check that raised a false alarm during a routine zeroing.</p>
 <p>The count favors the tools. The 25 are only the faults that got past
 MIT’s testing, and the readers knew each one had been found.</p>
-<details class="curious">
+<details class="method">
 <summary>
-For the curious: how the sort was run
+How we counted: how the sort was run
 </summary>
 <p><strong>1. Who were the readers?</strong> Three AI models, each
 working alone: two Claude agents and one Gemini agent.</p>
@@ -555,6 +632,17 @@ detail in folds; scheduling leads with why timetables returned; the
 table moved to “Where the bottleneck went” as the scorecard;
 record-keeping paragraph rebuilt; Candea and Fox, IEEE 754 and the
 program-memory ratio moved to footnotes.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 technical
+folds: lock fold adds priority inversion and inheritance (INTSTALL has
+none); timetable fold adds the Liu-Layland bound n(2^(1/n)-1) (100%,
+82.8%, 78.0%, ln 2 = 69.3%) and why it does not apply to Apollo’s ranks;
+pool fold gives the core-set layout and 96 + 220 = 316 of 2,048 words;
+restart fold lists Memo #225’s eight hardware-restart conditions (read
+from the PDF), the GOJAM landing (FRESH_START_AND_RESTART 212-215) and
+WHIMPER’s BRUPT/RESUME trick (ALARM_AND_ABORT 149-154); sort fold
+relabelled ‘How we counted’; the Pathfinder source’s to-do note removed;
+fault-sort caption says ‘an outline’ (light on the dark
+site).</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-04:
 eight-reviewer pass applied (structure, concessions, Kepler lock,
 hardware watchdog, P64 restart limit, language claim scoped, “millions”
@@ -698,8 +786,7 @@ class="uri">https://ecss.nl/wp-content/uploads/standards/ecss-e/ECSS-E-ST-70-01C
 <li>JPL, Mars Pathfinder mission status, 15 July 1997 (resets on July 5,
 10, 11 and 14), copy of the mission site: <a
 href="https://www.andrew.cmu.edu/user/dc88/default.html"
-class="uri">https://www.andrew.cmu.edu/user/dc88/default.html</a>.
-Replace with a JPL-hosted copy if one is found.</li>
+class="uri">https://www.andrew.cmu.edu/user/dc88/default.html</a>.</li>
 <li>D. Eyles, “Tales from the Lunar Module Guidance Computer”, AAS
 04-064, 2004 (P64 restarts “could not shed load”; PCR 848 dated 23 July
 1969, ref. 24): <a href="https://www.doneyles.com/LM/Tales.html"

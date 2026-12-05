@@ -56,7 +56,7 @@ In the lunar module's computer, one word of working memory had three names. To t
 The landing time's line in the memory-assignment file:
 
 ```
-TLAND		EQUALS	W		# I(2)	NOMINAL TIME OF LANDING
+TLAND           EQUALS  W               # I(2)  NOMINAL TIME OF LANDING
 ```
 
 <small>[ERASABLE_ASSIGNMENTS.agc, line 1359](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1359) (Luminary 099)</small>
@@ -66,13 +66,44 @@ Eleven lines above it, the same file calls `W` "ESSENTIALLY UNSHARABLE" ([line 1
 <details class="curious">
 <summary>For the curious: how three jobs fit one word</summary>
 
-**1. What is loaded before launch?** `TLAND` starts a block of 128 words headed "W-MATRIX PADLOADS", landing targets loaded into the computer on the launch pad ([lines 1353-1357](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1353-L1357)).
+Follow the word the assembler calls E5,1400: bank E5, address 1400 (octal), the first word of the bank.
 
-**2. When does the landing finish with it?** On our reading, at the landing: those numbers had to sit undisturbed in `W`'s words until then.
+**1. How big is `W`?** The file reserves it like this ([lines 1348-1351](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1348-L1351)):
 
-**3. When may rendezvous build `W` there?** Only after the landing, once the landing targets are no longer needed.
+```
+# W-MATRIX.  ESSENTIALLY UNSHARABLE.            (162D)
 
-**4. Where do the test programs fit?** Their section is headed "SYSTEM TEST ERASABLES. CAN OVERLAY W MATRIX." ([line 1595](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1595)).
+W               ERASE   +161D
+ENDW            EQUALS  W +162D
+```
+
+`ERASE +161D` means "this word and 161 more", 162 in all. The matrix is 9 by 9, and each entry is a double-precision number of two words: 9 × 9 × 2 = 162. Bank E5 holds 256 words, addresses 1400 to 1777, so `W` alone fills 162 of them, 1400 to 1641. `ENDW`, the next free word, is 1642.
+
+**2. Who else is at 1400?** The landing's targets, loaded on the launch pad ([lines 1353-1359](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1353-L1359)):
+
+```
+# ******* OVERLAY NUMBER 1 IN EBANK 5 *******
+
+#               W-MATRIX PADLOADS               (128D)
+
+# PLEASE RETAIN THE ORDER OF TLAND THRU JAPFG
+
+TLAND           EQUALS  W               # I(2)  NOMINAL TIME OF LANDING
+```
+
+and the factory test programs ([lines 1595-1599](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1595-L1599)):
+
+```
+# SYSTEM TEST ERASABLES.  CAN OVERLAY W MATRIX. (127D)
+
+# ******* OVERLAY NUMBER 0 IN EBANK 5 *******
+
+AZIMUTH         EQUALS  W               # 2
+```
+
+`EQUALS W` gives each name the same address as `W`. Run through Virtual AGC's assembler, all three come out at E5,1400. The padload block runs 128 words, 1400 to 1577, inside the matrix.
+
+**3. When does each tenant own the word?** On our reading: the pad loads `TLAND` and the landing uses it until touchdown; the rendezvous builds `W` there only after that. For the test programs the heading itself gives the rule: they may overlay the matrix.
 
 </details>
 
@@ -91,11 +122,11 @@ There was nowhere near enough room to give every variable its own word for the w
 The memory-assignment file opens with a page of conventions. One separates two kinds of second name:
 
 ```
-#	EQUALS	OFTEN IMPLIES THE SHARING OF REGISTERS (DIFFERENT NAMES
-#		AND DIFFERENT DATA).  EXAMPLE.
+#       EQUALS  OFTEN IMPLIES THE SHARING OF REGISTERS (DIFFERENT NAMES
+#               AND DIFFERENT DATA).  EXAMPLE.
 ...
-#	=	MEANS THAT MULTIPLE NAMES HAVE BEEN GIVEN TO THE SAME DATA.
-#		(THIS IS LOGICAL EQUIVALENCE, NOT SHARING)  EXAMPLE.
+#       =       MEANS THAT MULTIPLE NAMES HAVE BEEN GIVEN TO THE SAME DATA.
+#               (THIS IS LOGICAL EQUIVALENCE, NOT SHARING)  EXAMPLE.
 ```
 
 <small>[ERASABLE_ASSIGNMENTS.agc, lines 57-63](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L57-L63)</small>
@@ -103,14 +134,14 @@ The memory-assignment file opens with a page of conventions. One separates two k
 So `TLAND EQUALS W` puts different data on the matrix's first word. A second convention lets a variable carry a tag saying whether it may be shared:
 
 ```
-#			PRM	MEANS THAT THE REGISTER IS PERMANENT,  IE. IT
-#				IS USED DURING THE ENTIRE MISSION FOR ONE
-#				PURPOSE AND CANNOT BE SHARED.
-#			TMP	MEANS THAT THE REGISTER IS USED TEMPORARILY OR
-#				IS A SCRATCH REGISTER FOR THE ROUTINE TO WHICH
-#				IT IS ASSIGNED. ...                           THUS
-#				IT MAY BE SHARED WITHANY OTHER ROUTINE WHICH
-#				IS NOT ACTIVE IN PARALLEL.
+#                       PRM     MEANS THAT THE REGISTER IS PERMANENT,  IE. IT
+#                               IS USED DURING THE ENTIRE MISSION FOR ONE
+#                               PURPOSE AND CANNOT BE SHARED.
+#                       TMP     MEANS THAT THE REGISTER IS USED TEMPORARILY OR
+#                               IS A SCRATCH REGISTER FOR THE ROUTINE TO WHICH
+#                               IT IS ASSIGNED. ...                           THUS
+#                               IT MAY BE SHARED WITHANY OTHER ROUTINE WHICH
+#                               IS NOT ACTIVE IN PARALLEL.
 ```
 
 <small>[ERASABLE_ASSIGNMENTS.agc, lines 82-92](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L82-L92) ("WITHANY" [sic])</small>
@@ -119,8 +150,8 @@ The last line is the safety rule: share only with code that never runs at the sa
 
 Here is one. The alignment programs keep their storage in a block named `GSAV`. The landing radar's velocity readings are laid on the same words, under a heading that says when that is safe: "CAN OVERLAY GSAV WITH CARE, USED DURING POWERED DESCENT ONLY." ([line 1157](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1157)).
 
-<details class="curious">
-<summary>For the curious: how often the rules are written down</summary>
+<details class="method">
+<summary>How we counted: how often the rules are written down</summary>
 
 **1. How many names carry a tag?** The lunar module file tags 77 PRM and 152 TMP of its 1,520 names, the command module file 99 PRM and 356 TMP of its 1,550.
 
@@ -132,8 +163,8 @@ Here is one. The alignment programs keep their storage in a block named `GSAV`. 
 
 ## Who lives where
 
-<details class="curious">
-<summary>For the curious: how we found who shared each word</summary>
+<details class="method">
+<summary>How we counted: who shared each word</summary>
 
 We worked out the address of every name the way the assembler does, and checked each one against Virtual AGC's assembled listing; all agree. Then we found every line of code in the rest of each program that uses each name. When code in different source files uses names on the same word, we call each file's group of names a *tenant*. Our grouping is coarse. Names used in the same source file, or declared the same data with `=`, count as one tenant. The methods notes say whether each shortcut makes our counts too high or too low.
 
@@ -149,8 +180,8 @@ By that measure, two or more tenants shared 623 of the 1,737 words the lunar mod
 
 <!-- EDITOR: the chart shows bank E1 nearly white; label it "lent at run time" (HN review: its words are the most heavily shared, by jobs the source does not name). -->
 
-<details class="curious">
-<summary>For the curious: MIT's own estimate</summary>
+<details class="method">
+<summary>How we counted: MIT's own estimate</summary>
 
 The lab's own estimate was higher. Daniel Rankin's 1972 MIT thesis on the cost of the Apollo software says "Each eraseable location is used for an average of 6 to 7 different variables during the course of exercising all of the programs in the assembly. This is possible since many of the programs are specific to certain mission phases" ([Rankin](https://dspace.mit.edu/handle/1721.1/14107), p. 37; "eraseable" as printed). He gives no method. Ours counts only words the source names, which leaves out the memory every job borrows in turn.
 
@@ -209,9 +240,37 @@ Four of the five belong to rendezvous, the same phase of the flight, so phase al
 <details class="curious">
 <summary>For the curious: how the file shows W changing size</summary>
 
-**1. What uses the matrix's words when it is smaller?** One heading in the command module's file reads "P32,P33 STORAGE OVERLAYING 9X9 W-MATRIX LOCATIONS" ([Comanche 055, line 2782](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2782)).
+**1. What does the command module's file say about `W`?** It names two places inside the matrix and one region at its end ([Comanche 055, lines 2465-2472](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2465-L2472)):
 
-**2. Does the file say the matrix shrinks?** Another location is "USED TO CONVERT W TO 6X6" ([line 2471](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2471)).
+```
+# W-MATRIX STORAGE.                     (162D)
+
+W               EQUALS  2400            # B(162)
+9X9LOC1         EQUALS  2444
+9X9LOC2         EQUALS  2532
+
+EMATRIX         =       W       +120D   # B(42E USED TO CONVERT W TO 6X6
+END-W           EQUALS  W       +162D   # **NEXT AVAILABLE LOC AFTER W MATRIX**
+```
+
+**2. Where are they?** Erasable address 2400 is the first word of bank E5, so `W` runs from E5,1400. `9X9LOC1` at 2444 is 36 words in (44 octal); `9X9LOC2` at 2532 is 90 words in (132 octal). `EMATRIX`, 42 words "USED TO CONVERT W TO 6X6", is the last 42: words 120 to 161, and 120 + 42 = 162.
+
+**3. What is the arithmetic of the two sizes?** A 9-by-9 matrix of two-word numbers is 162 words; a 6-by-6 one is 6 × 6 × 2 = 72.
+
+**4. Who moves in?** The rendezvous burn programs P32 and P33 put 26 words on the two named places ([Comanche 055, lines 2782-2787](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2782-L2787)):
+
+```
+# P32,P33 STORAGE OVERLAYING 9X9 W-MATRIX LOCATIONS     (26D)
+DELVEET1        EQUALS  9X9LOC1         # I(6) DELV FOR CSI
+RACT2           EQUALS  DELVEET1 +6     # I(6) POS. ACTIVE VEH. AT CDH TIME
+VACT2           EQUALS  9X9LOC2         # I(6) VEL. ACTIVE VEH. AT CDH TIME
+RACT1           EQUALS  VACT2   +6      # I(6) POS. ACTIVE VEH. AT CSI TIME
+T1TOT2          EQUALS  RACT1   +6      # I(2) TCDH - TCSI
+```
+
+That is 6 + 6 words at `9X9LOC1` and 6 + 6 + 2 at `9X9LOC2`: the 26 of the heading.
+
+**5. And the five-tenant word?** E5,1610 is 210 octal, 136 words, past the start of `W`: the 137th word, inside `EMATRIX`. So the word whose tenant depends on how the matrix is being used sits in the region set aside for converting it.
 
 </details>
 
@@ -222,7 +281,7 @@ Four of the five belong to rendezvous, the same phase of the flight, so phase al
 The lunar module section headed "P32-P35, P72-P75 STORAGE. -PERMANENT-" ([line 2176](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L2176)) holds a return address tagged PRM. Thirteen lines later the throttle code moves in on top of it, with a two-word variable that starts on the permanent word:
 
 ```
-/AFC/		EQUALS	NORMEX		# B(2)TMP THROTTLE
+/AFC/           EQUALS  NORMEX          # B(2)TMP THROTTLE
 ```
 
 <small>[ERASABLE_ASSIGNMENTS.agc, line 2189](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L2189)</small>
@@ -263,6 +322,7 @@ One of the lunar module's clocks counted from midnight on the 1 July before laun
 - [x] 2026-12-05 three-track pass: the re-asked question ("How did everything that changed in flight fit in 2,048 words?") cut from the hotel opening; closing (the ledger in the one file everyone edited) kept; Next teaser now the position comment from post 04 (SERVICER.agc:1065) instead of a paraphrase of its subtitle.
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: E1 paragraph reordered (VAC areas before the alarms) and its pointer moved from Math Against the Clock to Program Alarm, which owns the landing alarms; tenant definition rewritten and its repeat cut; overlays sentence, "not another name" and "could answer that" reworded; TRW 48-word sentence split; closing rule list in parentheses; Next teaser no longer previews 04's opening position comment (now the three-word clock from 04's middle). Rejected: none. Not done: E1 chart label and phone still (figure work); the "W's" curly quote is a render issue, not in the .md.
 - [x] 2026-12-05 text-dump pass: the opening's pad-load reasoning, the tag counts and heading quotes, the crowded-bank counts, LNY-66 and the 9X9/6X6 quotes moved into step-by-step folds; GSAV kept as the one main-text example; LNY-44 told in plain words; bank selection and CHKPOOH moved to footnotes; the FORTRAN/Keil paragraph reworded in plain words.
+- [x] 2026-12-05 technical folds: 'three jobs, one word' shows W's ERASE (1348-1351), the padload and system-test headings, 9×9×2 = 162 and the assembler's E5,1400 for W, TLAND and AZIMUTH; 'W changing size' shows Comanche's 9X9LOC1/9X9LOC2/EMATRIX (2465-2472) and the 26 P32/P33 words (2782-2787), with E5,1610 = word 137, inside EMATRIX. Rule counts, tenant method and Rankin folds relabelled How we counted. Listings tab-expanded.
 - [ ] Owner call: the three lessons are kept (outline) but rewritten as plain paragraphs; the HN review would cut them.
 - [ ] Trace W's 6x6 / 9x9 use through P20, P32-P35 to say exactly when E5,1610's tenants may use the word (the text says we have not).
 - [ ] Publish tools/erasable_map.py with the post, with one command line (HN review).

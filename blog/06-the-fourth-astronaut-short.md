@@ -71,7 +71,7 @@ Apollo 11 actually flew four digital computers.
 
 In the command module, the AGC sat in the lower equipment bay, near the navigator's station. One DSKY was on the main control panel and a second in the lower bay (Tomayko, pp. 34 and 53). The lunar module had one AGC and one DSKY between the two crewmen. It also had a separate, smaller backup computer built by TRW, the Abort Guidance System, which the crew could check against the main one. The Saturn V had its own computer, built by IBM, in the ring on top of the rocket stages. It flew the rocket from launch to the push toward the Moon, and the AGC watched.
 
-The two AGCs were the same machine with different programs. How alike those two programs are is a story of its own ([Two Spacecraft, One Program](../article.md)).
+The two AGCs were the same machine with different programs. How alike those two programs are is a story of its own ([Two Spacecraft, One Program](11-two-spacecraft-one-program.md)).
 
 The AGC was the brain of a larger system, the primary guidance, navigation and control system. The rest of that system was the inertial platform that kept track of which way was which, the sextant and telescope or the radars, and the electronics that tied them to the computer. Houston also tracked the spacecraft by radio and sent fresh positions up to the AGC, so the computer was never the only judge of where the spacecraft was.
 
@@ -176,6 +176,7 @@ Just after touchdown, the landing program switches into a language twenty times 
 - [x] 2026-12-05 series-frame trial: re-synced with the long version (question subtitle, trust-question paragraph after the opening, Part 3 pointer, one Part 3 line after "let go", standard **Next** footer; "Part 1 of 12" dropped).
 - [x] 2026-12-05 text-dump pass: re-synced with the long version (machine-only subtitle, BBC limits paragraph instead of the trust question, four tricks as bullets, smiley figure and footnotes, "Later posts", "no screen", no "lone box", printout date without the time, one-clause Shakespeare, long closing and Next footer); stray emoji line cut; section 4 trimmed to jobs, waitlist and restarts.
 - [ ] Re-sync with the long version after any fact change there.
+- [x] 2026-12-05: Two Spacecraft link repointed from ../article.md to post 11.
 
 ## Sources
 

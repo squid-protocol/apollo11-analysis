@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -83,9 +83,9 @@ The <a href="../research/fixes-after-apollo11/catalogue-099-116.html">full
 catalogue</a> gives every item, its memo and its lines, and the <a
 href="../bugs/index.html">bug viewer</a> shows 14 of them line by line.
 The sections below cover the ones with the best stories.</p>
-<details class="curious">
+<details class="method">
 <summary>
-For the curious: how we got 25
+How we counted: how we got 25
 </summary>
 <p><strong>1. Which changes count as repairs?</strong> We count a change
 as a repair when its memo or anomaly report says it fixes an anomaly or
@@ -109,18 +109,18 @@ restarts): if one came, a restart table would book the task again. In
 the flown program the task’s code is this, in <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L573-L596"><code>BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc</code>,
 lines 573-596</a>:</p>
-<pre><code>P63ZOOM     EXTEND
-        DCA LUNLANAD
-        DXCH    AVEGEXIT
+<pre><code>P63ZOOM         EXTEND
+                DCA     LUNLANAD
+                DXCH    AVEGEXIT
 
-        TC  IBNKCALL
-        CADR    FLATOUT
+                TC      IBNKCALL
+                CADR    FLATOUT
 ...
-P40ZOOMA    TC  PHASCHNG
-        OCT 3
-        TCF TASKOVER
+P40ZOOMA        TC      PHASCHNG
+                OCT     3
+                TCF     TASKOVER
 ...
-ZOOM        =   P40ZOOMA</code></pre>
+ZOOM            =       P40ZOOMA</code></pre>
 <p>The first three instructions connect the landing guidance. The next
 two throttle up (<code>FLATOUT</code>). The last three, labeled
 <code>P40ZOOMA</code>, mark the step finished for the restart table and
@@ -146,6 +146,66 @@ added, “The slightest mistake makes havoc.” Last, hand the throttle back
 to the computer. Forget that step, he warned, and “about 40 seconds
 later the guidance equations will command the LM to thrust
 downwards.”</p>
+<details class="curious">
+<summary>
+For the curious: what the 16 keystrokes typed
+</summary>
+<p>Eyles’s keystrokes did by hand what the skipped instructions would
+have done. Follow them through the assembled program.</p>
+<p><strong>1. What did the skipped instructions do?</strong> The first
+three lines of <code>P63ZOOM</code> copy a two-word address,
+<code>LUNLANAD</code>, into <code>AVEGEXIT</code>, the word that says
+where the navigation job goes when each pass ends. That is how the
+landing guidance gets connected.</p>
+<p><strong>2. Where is <code>AVEGEXIT</code>?</strong> At erasable
+address 1252 (octal). The memory-assignment file puts it one word after
+<code>DVTHRUSH</code> (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L672">ERASABLE_ASSIGNMENTS.agc,
+line 672</a>), and the Virtual AGC assembler, run on the flown source,
+places it at 1252.</p>
+<p><strong>3. What should go in it?</strong> The address of
+<code>LUNLAND</code>, the start of the landing guidance (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L127">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc,
+line 127</a>). The assembler places <code>LUNLAND</code> at address 2462
+in fixed-memory bank 31, and assembles <code>LUNLANAD</code> into the
+two words 02462 and 62067: the address, then the bank.</p>
+<p><strong>4. What do the keystrokes say?</strong> Verb 21 is “LOAD
+COMPONENT 1 INTO R1” and Noun 01 is “SPECIFY ADDRESS” in the program’s
+verb and noun lists (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L195">ASSEMBLY_AND_OPERATION_INFORMATION.agc,
+line 195</a> and <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L497">line
+497</a>). So the sequence reads as: load one word; at address 1252; the
+value 2462.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Keys</th>
+<th>Count</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V 2 1 N 1 E</td>
+<td>6</td>
+<td>load one word into memory</td>
+</tr>
+<tr class="even">
+<td>1 2 5 2 E</td>
+<td>5</td>
+<td>at address 1252, <code>AVEGEXIT</code></td>
+</tr>
+<tr class="odd">
+<td>2 4 6 2 E</td>
+<td>5</td>
+<td>the value 2462, the address of <code>LUNLAND</code></td>
+</tr>
+</tbody>
+</table>
+<p>That is the 16 keystrokes. The procedure loads only the first of the
+two words, the address; the bank word is left as it was.</p>
+</details>
 <p>Apollo 11 flew with the recovery procedure. The fix went into
 revision 100, listed in a memo of 7 July 1969 as “Anomalies LNY-63 and
 LNY-64 were repaired”, nine days before launch. A program had to be
@@ -175,22 +235,123 @@ For the curious: the cancel that missed
 <p>Follow a burn under P40, the program for engine burns other than the
 landing, in which the engine fails.</p>
 <p><strong>1. What got booked?</strong> At ignition, the code books the
-throttle-up task under the name <code>P40ZOOM</code> (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L488">line
-488</a>).</p>
-<p><strong>2. What did the cancel ask for?</strong> When the engine
+throttle-up task on the waitlist, the computer’s list of timed tasks,
+under the name <code>P40ZOOM</code> (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L485-L488">lines
+485-488</a>):</p>
+<pre><code>                CA      ZOOMTIME
+                TC      WAITLIST
+                EBANK=  DVCNTR
+                2CADR   P40ZOOM</code></pre>
+<p><strong>2. What does <code>P40ZOOM</code> do?</strong> Five words
+that throttle up, then the three that close the step (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L581-L590">lines
+581-590</a>):</p>
+<pre><code>P40ZOOM         CAF     BIT13
+                TS      THRUST
+                CAF     BIT4
+
+                EXTEND
+                WOR     CHAN14
+
+P40ZOOMA        TC      PHASCHNG
+                OCT     3
+                TCF     TASKOVER</code></pre>
+<p><code>THRUST</code> is a counter at address 55 (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L149">ERASABLE_ASSIGNMENTS.agc,
+line 149</a>). In <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L581-L586">lines
+581-586</a>, <code>CAF BIT13</code> / <code>TS THRUST</code> puts octal
+10000 in it. Bit 4 of output channel 14 is “THRUST DRIVE ACTIVITY FOR
+DESCENT ENGINE” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INPUT_OUTPUT_CHANNEL_BIT_DESCRIPTIONS.agc#L120">INPUT_OUTPUT_CHANNEL_BIT_DESCRIPTIONS.agc,
+line 120</a>), so <code>WOR CHAN14</code> sends the counter’s pulses to
+the throttle.</p>
+<p><strong>3. Where do the two names sit?</strong> The assembler places
+each word at an address in fixed-memory bank 17:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Address</th>
+<th>Word (octal)</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2015</td>
+<td>34737</td>
+<td>P40ZOOM CAF BIT13</td>
+</tr>
+<tr class="even">
+<td>2016</td>
+<td>54055</td>
+<td>TS THRUST</td>
+</tr>
+<tr class="odd">
+<td>2017</td>
+<td>34750</td>
+<td>CAF BIT4</td>
+</tr>
+<tr class="even">
+<td>2020</td>
+<td>00006</td>
+<td>EXTEND</td>
+</tr>
+<tr class="odd">
+<td>2021</td>
+<td>05014</td>
+<td>WOR CHAN14</td>
+</tr>
+<tr class="even">
+<td>2022</td>
+<td>05353</td>
+<td>P40ZOOMA TC PHASCHNG</td>
+</tr>
+</tbody>
+</table>
+<p><code>ZOOM = P40ZOOMA</code> makes <code>ZOOM</code> mean 2022, five
+words past the task that was booked at 2015.</p>
+<p><strong>4. What did the cancel ask for?</strong> When the engine
 failed, the recovery code was meant to cancel that task. It asks to
 cancel <code>ZOOM</code> instead, under a comment that states the intent
 (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L639-L640">lines
 639-640</a>):</p>
-<pre><code>        TC  KILLTASK    # KILL ZOOM, IN CASE IT&#39;S STILL TO COME
-        CADR    ZOOM</code></pre>
-<p><strong>3. Why did it miss?</strong> <code>ZOOM</code> meant
-<code>P40ZOOMA</code>, so the cancel missed, and the real task stayed
-booked. If the crew relit the engine, the leftover task could throttle
+<pre><code>                TC      KILLTASK        # KILL ZOOM, IN CASE IT&#39;S STILL TO COME
+                CADR    ZOOM</code></pre>
+<p>The assembler turns <code>CADR ZOOM</code> into the word 36022: bank
+17 times octal 2000 is 36000, plus 22 for the place in the bank.</p>
+<p><strong>5. Why did it miss?</strong> <code>KILLTASK</code> rebuilds
+the address from that word and compares it with each booked task (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L1026-L1040">lines
+1026-1040</a>):</p>
+<pre><code>                TS      ITEMP3          # CADR IS IN A
+                MASK    LOW10
+                AD      BIT11
+                TS      ITEMP4          # GENADR OF TASK
+
+                CS      LOW10
+                MASK    ITEMP3
+                TS      ITEMP3          # FBANK OF TASK
+
+                ZL
+ADRSCAN         INDEX   L
+                CS      LST2
+                AD      ITEMP4          # COMPARE GENADRS
+                EXTEND
+                BZF     TSTFBANK        # IF THEY MATCH, COMPARE FBANKS</code></pre>
+<p>Worked through, in octal: 36022 masked with <code>LOW10</code>
+(01777) is 00022; plus <code>BIT11</code> (02000) is 02022. The waitlist
+holds 02015. The difference is 5, not zero, so the <code>BZF</code> does
+not branch, and the search moves on, to a label called
+<code>LETITLIV</code>. The kill routine’s own header says what happens
+next: “IF THE TASK IS NOT SCHEDULED, KILLTASK TAKES NO ACTION AND
+RETURNS WITH NO ALARM” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L982">line
+982</a>). If the crew relit the engine, the leftover task could throttle
 it up early.</p>
-<p><strong>4. What was the crew told?</strong> The report gives the risk
+<p><strong>6. What was the crew told?</strong> The report gives the risk
 as a “Possible loss of attitude control” and the avoidance as waiting at
 least 12 seconds before pressing PRO, the proceed key.</p>
 </details>
@@ -222,11 +383,11 @@ whether the computer was in P00 (<code>MODREG</code> is the number of
 the program running), as in <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L762-L766"><code>INTEGRATION_INITIALIZATION.agc</code>,
 lines 762-766</a>:</p>
-<pre><code>        SLOAD   BHIZ
-            MODREG
-            +3
-        GOTO
-            TIMESTEP</code></pre>
+<pre><code>                SLOAD   BHIZ
+                        MODREG
+                        +3
+                GOTO
+                        TIMESTEP</code></pre>
 <p>During an uplink the program number reads 27, so the guard stood
 aside. MIT’s support team at Mission Control in Houston recognized what
 was happening. Under mission effect, the report gives one word, “Time”,
@@ -380,6 +541,15 @@ out of the first paragraph; the three-checks paragraph cut (post 14 is
 its home; the Next footer links it); viewer list moved above “Who found
 them, and why they flew”, which ends on “Each fault was fenced in”. New
 opening not yet reviewed.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 technical
+folds: ‘how we got 25’ relabelled How we counted; new fold decodes
+Eyles’s 16 keystrokes (AVEGEXIT = 1252, LUNLAND = bank 31 address 2462,
+LUNLANAD assembles to 02462 62067; V21/N01 from the verb and noun
+lists); cancel fold shows the booking (485-488), the P40ZOOM body
+(581-590) with assembled addresses 2015-2022, CADR ZOOM = 36022 and
+KILLTASK’s compare (1026-1040) worked in octal (02022 vs 02015, to
+LETITLIV). Addresses from yaYUL on b2608ca. Listings
+tab-expanded.</label></p></li>
 <li><p><label><input type="checkbox" />Confirm the 37-repair and
 23-in-flown-code counts against the catalogue after its YES rows are
 spot-checked.</label></p></li>

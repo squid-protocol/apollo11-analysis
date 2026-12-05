@@ -62,10 +62,10 @@ Behind the main computer stood a second one. The lunar module carried a smaller,
 Then the crew selected the landing confirmation program, P68. Choosing a new program stops the navigation job, and with it the routine that watched the abort buttons ([FRESH_START_AND_RESTART.agc, lines 798-804](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L798-L804); [P70-P71.agc, lines 41-44](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L41-L44)). After some housekeeping, P68 reaches these lines:
 
 ```
-		TC	INTPRET		# TO INTERPRETIVE AS TIME IS NOT CRITICAL
-		SET	CLEAR
-			SURFFLAG
-			LETABORT
+                TC      INTPRET         # TO INTERPRETIVE AS TIME IS NOT CRITICAL
+                SET     CLEAR
+                        SURFFLAG
+                        LETABORT
 ```
 
 <small>[THE_LUNAR_LANDING.agc, lines 302-305](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L302-L305)</small>
@@ -93,20 +93,20 @@ The computer had no sensor on the engine. It knew the engine was working only fr
 Once the engine has shown real thrust, the check allows two weak passes in a row and no more: "ALLOW TWO PASSES MAXIMUM NOW THAT ... THRUST HAS BEEN DETECTED." ([SERVICER.agc, lines 280-282](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L280-L282)). While thrust is low, the steering stops and the spacecraft is told to stop turning ([SERVICER.agc, lines 331-333](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L331-L333)). When the two passes are used up, the check starts the failure job:
 
 ```
-LOTHRUST	TC	QUIKFAZ5
-		CCS	DVCNTR
-		TCF	DECCNTR
+LOTHRUST        TC      QUIKFAZ5
+                CCS     DVCNTR
+                TCF     DECCNTR
 
-		CCS	PHASE4		# COMFAIL JOB ACTIVE?
-		TCF	SERVOUT		# YES  WON'T NEED ANOTHER.
+                CCS     PHASE4          # COMFAIL JOB ACTIVE?
+                TCF     SERVOUT         # YES  WON'T NEED ANOTHER.
 
-		TC	PHASCHNG	# 4.37SPOT FOR COMFAIL.
-		OCT	00374
+                TC      PHASCHNG        # 4.37SPOT FOR COMFAIL.
+                OCT     00374
 
-		CAF	PRIO25
-		TC	NOVAC
-		EBANK=	WHICH
-		2CADR	COMFAIL
+                CAF     PRIO25
+                TC      NOVAC
+                EBANK=  WHICH
+                2CADR   COMFAIL
 ```
 
 <small>[SERVICER.agc, lines 309-322](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L309-L322)</small>
@@ -114,13 +114,59 @@ LOTHRUST	TC	QUIKFAZ5
 It starts one failure job and no more, puts it ahead of the navigation job that noticed the trouble, and saves a checkpoint so a restart won't lose it.
 
 <details class="curious">
-<summary>For the curious: how the check starts COMFAIL</summary>
+<summary>For the curious: how the check starts COMFAIL, instruction by instruction</summary>
 
-**1. Why only one?** The line marked "COMFAIL JOB ACTIVE?" looks for a COMFAIL already running. If there is one, the check "WON'T NEED ANOTHER." Only one COMFAIL ever runs at a time.
+**1. Why only one?** `CCS PHASE4` reads the restart phase of group 4, the group COMFAIL belongs to. `CCS` jumps by sign. A positive phase means group 4 already has work registered, the next instruction runs, and the check leaves: "YES WON'T NEED ANOTHER." A phase of zero means the group is idle, and `CCS` skips ahead to set it.
 
-**2. What does PHASCHNG do?** The PHASCHNG line saves a checkpoint, so if the computer restarts in the middle of this, it comes back to COMFAIL instead of forgetting it ([Math Against the Clock](16-math-against-the-clock.md) explains restarts).
+**2. What does `OCT 00374` say?** The word after `TC PHASCHNG` is not an instruction but data for it, laid out as `TL0 00P PPP PPP GGG`, one letter per bit ([PHASE_TABLE_MAINTENANCE.agc, line 105](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PHASE_TABLE_MAINTENANCE.agc#L105)). Written in bits, 00374 is 000 000 011 111 100:
 
-**3. Why priority 25?** COMFAIL starts at priority 25, above the navigation job's 20 ([SERVICER.agc, line 106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106)), so it runs next, ahead of the work that noticed the failure.
+| Bits | Field | Value |
+|---|---|---|
+| 0, 0 | T, L: reset a time base? | no |
+| 0 011 111 | P: the phase | 37 (octal) |
+| 100 | G: the group | 4 |
+
+That is "4.37", the name in the comment. An odd phase other than .1 is, in the header's words, "A SINGLE TABLE RESTART, CAN CAUSE EITHER A JOB, TASK, OR LONGCALL RESTART" ([PHASE_TABLE_MAINTENANCE.agc, line 102](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PHASE_TABLE_MAINTENANCE.agc#L102)). The restart table's entry for 4.37 names the job:
+
+```
+4.37SPOT        OCT     52777
+                EBANK=  WHICH
+                2CADR   COMFAIL
+```
+
+<small>[RESTART_TABLES.agc, lines 252-254](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RESTART_TABLES.agc#L252-L254)</small>
+
+**3. Why save the checkpoint first?** Because asking for a job can itself fail. If it does, the computer restarts, finds group 4 at phase 37, and starts COMFAIL from the table anyway. The checkpoint goes in before the request so that nothing between them can lose it.
+
+**4. Why `NOVAC`?** The Executive, which runs the jobs, takes requests two ways, and each ends in its own alarm:
+
+```
+FINDVAC2        TS      EXECTEM1        # (SAVE CALLER'S BANK FIRST.)
+                CCS     VAC1USE
+                TCF     VACFOUND
+...
+                CCS     VAC5USE
+                TCF     VACFOUND
+                LXCH    EXECTEM1
+                CA      Q
+                TC      BAILOUT1
+                OCT     1201            # NO VAC AREAS.
+...
+NOVAC2          CAF     ZERO            # NOVAC ENTERS HERE.  FIND A CORE SET.
+                TS      LOCCTR
+                CAF     NO.CORES        # SEVEN SETS OF ELEVEN REGISTERS EACH.
+...
+                LXCH    EXECTEM1
+                CA      Q
+                TC      BAILOUT1        # NO CORE SETS AVAILABLE.
+                OCT     1202
+```
+
+<small>[EXECUTIVE.agc, lines 138-213](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L138-L213)</small>
+
+`FINDVAC` first looks for one of five VAC areas, the scratch space interpretive code needs, and gives up with alarm 1201. `NOVAC` enters below that search, "NOVAC ENTERS HERE", and only looks for a core set, the registers every job needs ("SEVEN SETS OF ELEVEN REGISTERS EACH"). COMFAIL is ordinary machine code, so it asks with `NOVAC`. A shortage of VAC areas, alarm 1201, cannot stop it; all seven core sets busy, alarm 1202, can, and then step 3's checkpoint brings it back. These are the two alarms of the landing ([Program Alarm](04-program-alarm.md)).
+
+**5. Why priority 25?** `CAF PRIO25` loads the priority before the request. COMFAIL starts at 25, above the navigation job's 20 ([SERVICER.agc, line 106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106)), so it runs next, ahead of the work that noticed the failure.
 
 </details>
 
@@ -139,56 +185,56 @@ The only engine has just faltered for two passes in a row. Two men are watching 
 <summary><b>Show what MIT wrote</b> (COMFAIL: 31 instructions and 13 words of data, 44 lines)</summary>
 
 ```
-COMFAIL		TC	UPFLAG		# (15)
-		ADRES	IDLEFLAG
-		TC	UPFLAG		# SET FLAG TO SUPPRESS CONFLICTING DISPLAY
-		ADRES	FLUNDISP
-		CAF	FOUR		# RESET DVMON
-		TS	DVCNTR
-		CCS	PHASE6		# CLOCKTASK ACTIVE?
-		TCF	+3		# YES
-		TC	BANKCALL	# OTHERWISE, START IT UP
-		CADR	STCLOK1
- +3		CS	VB97DEX
-		TS	DISPDEX
-		TC	PHASCHNG	# TURN OFF GROUP 4.
-		OCT	00004
-		TCF	ENDOFJOB
+COMFAIL         TC      UPFLAG          # (15)
+                ADRES   IDLEFLAG
+                TC      UPFLAG          # SET FLAG TO SUPPRESS CONFLICTING DISPLAY
+                ADRES   FLUNDISP
+                CAF     FOUR            # RESET DVMON
+                TS      DVCNTR
+                CCS     PHASE6          # CLOCKTASK ACTIVE?
+                TCF     +3              # YES
+                TC      BANKCALL        # OTHERWISE, START IT UP
+                CADR    STCLOK1
+ +3             CS      VB97DEX
+                TS      DISPDEX
+                TC      PHASCHNG        # TURN OFF GROUP 4.
+                OCT     00004
+                TCF     ENDOFJOB
 
-COMFAIL1	INDEX	WHICH
-		TCF	2
+COMFAIL1        INDEX   WHICH
+                TCF     2
 
-COMFAIL3	CA	Z		# (15)	KILL CLOKTASK USING Z
-		TCF	+2
+COMFAIL3        CA      Z               # (15)  KILL CLOKTASK USING Z
+                TCF     +2
 
-COMFAIL4	CS	CNTDNDEX
-		TS	DISPDEX
+COMFAIL4        CS      CNTDNDEX
+                TS      DISPDEX
 
-		TC	DOWNFLAG	# RECONNECT DV MONITOR
-		ADRES	IDLEFLAG
-		TC	DOWNFLAG	# PERMIT GUIDANCE LOOP DISPLAYS
-		ADRES	FLUNDISP
-		TCF	ENDOFJOB
+                TC      DOWNFLAG        # RECONNECT DV MONITOR
+                ADRES   IDLEFLAG
+                TC      DOWNFLAG        # PERMIT GUIDANCE LOOP DISPLAYS
+                ADRES   FLUNDISP
+                TCF     ENDOFJOB
 
-COMFAIL2	TC	PHASCHNG	# KILL ZOOM RESTART PROTECTION
-		OCT	00003
+COMFAIL2        TC      PHASCHNG        # KILL ZOOM RESTART PROTECTION
+                OCT     00003
 
-		INHINT
-		TC	KILLTASK	# KILL ZOOM, IN CASE IT'S STILL TO COME
-		CADR	ZOOM
-		TC	IBNKCALL	# COMMAND ENGINE OFF
-		CADR	ENGINOF4
-		TC	UPFLAG		# SET THE DRIFT BIT FOR THE DAP.
-		ADRES	DRIFTDFL
-		TC	INVFLAG		# USE OTHER RCS SYSTEM
-		ADRES	AORBTFLG
-		TC	UPFLAG		# TURN ON ULLAGE
-		ADRES	ULLAGFLG
-		CAF	BIT1
-		INHINT
-		TC	TWIDDLE
-		ADRES	TIG-5
-		TCF	ENDOFJOB
+                INHINT
+                TC      KILLTASK        # KILL ZOOM, IN CASE IT'S STILL TO COME
+                CADR    ZOOM
+                TC      IBNKCALL        # COMMAND ENGINE OFF
+                CADR    ENGINOF4
+                TC      UPFLAG          # SET THE DRIFT BIT FOR THE DAP.
+                ADRES   DRIFTDFL
+                TC      INVFLAG         # USE OTHER RCS SYSTEM
+                ADRES   AORBTFLG
+                TC      UPFLAG          # TURN ON ULLAGE
+                ADRES   ULLAGFLG
+                CAF     BIT1
+                INHINT
+                TC      TWIDDLE
+                ADRES   TIG-5
+                TCF     ENDOFJOB
 ```
 
 <small>[BURN, BABY, BURN, lines 604-654](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L604-L654) (one transcriber's page mark inside the range is left out)</small>
@@ -239,6 +285,7 @@ Christmas Day 1968, on the way home from the Moon, Jim Lovell types 01 one step 
 
 ## Before publishing
 
+- [x] 2026-12-05 technical folds: COMFAIL fold decodes CCS PHASE4, OCT 00374 bit by bit against PHASCHNG's TL0 00P PPP PPP GGG format (group 4, phase 37 = 4.37SPOT, RESTART_TABLES 252-254), the checkpoint-before-request order, and FINDVAC vs NOVAC (EXECUTIVE 138-213: NOVAC skips the VAC search ending in 1201, still needs a core set, 1202); code blocks re-expanded at 8-column tabs.
 - [x] 2026-12-05 text-dump pass: COMFAIL start explained in one sentence with a three-step fold (one job, checkpoint, priority 25 over 20); liftoff leads with Aldrin's count and ABORT STAGE, 435 s repeat dropped, citations to a footnote; align time and quote to a footnote; COMFAIL2 as a numbered list, Carry On detail to a footnote; flag defined before LETABORT.
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: "COMFAIL2 is the one place..." rescoped (Carry On's other two engine-off paths, the crew's fresh start and a hardware restart after a mid-burn fresh start, named); "abort stage, reset ... a sign" replaced by the checked liftoff record (ALSJ a11.launch: Armstrong 124:21:15 "I'm gonna get Abort Stage and Engine Arm"; Aldrin 124:21:54 "9, 8, 7, 6, 5, Abort Stage, Engine Arm, Ascent, Proceed."), AFJ day-6 source swapped for it; 31/13 counting rule moved inside the COMFAIL fold; T2/P12 sentence cut (ALSJ post-landing link kept on the AGS sentence); "Carry On found no automatic answer" duplicate of the engine-belongs-to-the-crew point cut (said once, "The decision belongs to the two men in the cabin"); "months before" -> "before launch". Rejected: none.
 - [x] 2026-12-05 three-track pass: opening (Safire's memo) kept; the summary paragraph before the Safire line cut (its points are all in the body), so the liftoff and docking lead straight to "Safire's statement stayed in the files."; teaser now hooks on Lovell's Apollo 8 keystroke, not the Lauren scene that opens post 09.

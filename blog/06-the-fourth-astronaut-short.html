@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -155,7 +155,8 @@ the rocket from launch to the push toward the Moon, and the AGC
 watched.</p>
 <p>The two AGCs were the same machine with different programs. How alike
 those two programs are is a story of its own (<a
-href="../article.html">Two Spacecraft, One Program</a>).</p>
+href="11-two-spacecraft-one-program.html">Two Spacecraft, One
+Program</a>).</p>
 <p>The AGC was the brain of a larger system, the primary guidance,
 navigation and control system. The rest of that system was the inertial
 platform that kept track of which way was which, the sextant and
@@ -292,10 +293,10 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNA
 navigation routine, for one, checks it before working out how much fuel
 the engine has burned. Are we on the surface? If so, skip the fuel
 sums.</p>
-<pre><code>MASSMON     CS  FLAGWRD8    # ARE WE ON THE SURFACE?
-        MASK    SURFFBIT
-        EXTEND
-        BZF MOONSPOT    # YES:  BYPASS MASS MESS</code></pre>
+<pre><code>MASSMON         CS      FLAGWRD8        # ARE WE ON THE SURFACE?
+                MASK    SURFFBIT
+                EXTEND
+                BZF     MOONSPOT        # YES:  BYPASS MASS MESS</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L208-L211">SERVICER.agc:208-211</a>
 (Luminary 099)</small></p>
@@ -314,12 +315,12 @@ module’s ascent stage is left behind in lunar orbit.</p>
 PM.</strong> The command module runs entry guidance, P61 to P67. The
 last of them, P67, stops steering when the spacecraft has slowed to
 1,000 feet per second, then hands back to the idle program.</p>
-<pre><code># PROGRAM-  P67
-# MOD NO.-  0   MAR. 16, 1967
-# MOD BY-   R. HIRSCHKOP
-# FUNCTION- TO TERMINATE STEERING WHEN THE CM VELOCITY WRT EARTH = 1000 FT/SEC
+<pre><code># PROGRAM-      P67
+# MOD NO.-      0       MAR. 16, 1967
+# MOD BY-       R. HIRSCHKOP
+# FUNCTION-     TO TERMINATE STEERING WHEN THE CM VELOCITY WRT EARTH = 1000 FT/SEC
 # CALLING SEQUENCE-
-# EXIT-     TO POOH</code></pre>
+# EXIT-         TO POOH</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L458-L463">P61-P67.agc:458-463</a>
 (Comanche 055)</small></p>
@@ -349,6 +350,8 @@ Next footer); stray emoji line cut; section 4 trimmed to jobs, waitlist
 and restarts.</label></li>
 <li><label><input type="checkbox" />Re-sync with the long version after
 any fact change there.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05: Two
+Spacecraft link repointed from ../article.md to post 11.</label></li>
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>

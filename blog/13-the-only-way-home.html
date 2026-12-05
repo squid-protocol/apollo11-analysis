@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -147,10 +147,10 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_ST
 lines 798-804</a>; <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L41-L44">P70-P71.agc,
 lines 41-44</a>). After some housekeeping, P68 reaches these lines:</p>
-<pre><code>        TC  INTPRET     # TO INTERPRETIVE AS TIME IS NOT CRITICAL
-        SET CLEAR
-            SURFFLAG
-            LETABORT</code></pre>
+<pre><code>                TC      INTPRET         # TO INTERPRETIVE AS TIME IS NOT CRITICAL
+                SET     CLEAR
+                        SURFFLAG
+                        LETABORT</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L302-L305">THE_LUNAR_LANDING.agc,
 lines 302-305</a></small></p>
@@ -212,20 +212,20 @@ spacecraft is told to stop turning (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L331-L333">SERVICER.agc,
 lines 331-333</a>). When the two passes are used up, the check starts
 the failure job:</p>
-<pre><code>LOTHRUST    TC  QUIKFAZ5
-        CCS DVCNTR
-        TCF DECCNTR
+<pre><code>LOTHRUST        TC      QUIKFAZ5
+                CCS     DVCNTR
+                TCF     DECCNTR
 
-        CCS PHASE4      # COMFAIL JOB ACTIVE?
-        TCF SERVOUT     # YES  WON&#39;T NEED ANOTHER.
+                CCS     PHASE4          # COMFAIL JOB ACTIVE?
+                TCF     SERVOUT         # YES  WON&#39;T NEED ANOTHER.
 
-        TC  PHASCHNG    # 4.37SPOT FOR COMFAIL.
-        OCT 00374
+                TC      PHASCHNG        # 4.37SPOT FOR COMFAIL.
+                OCT     00374
 
-        CAF PRIO25
-        TC  NOVAC
-        EBANK=  WHICH
-        2CADR   COMFAIL</code></pre>
+                CAF     PRIO25
+                TC      NOVAC
+                EBANK=  WHICH
+                2CADR   COMFAIL</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L309-L322">SERVICER.agc,
 lines 309-322</a></small></p>
@@ -234,18 +234,97 @@ navigation job that noticed the trouble, and saves a checkpoint so a
 restart won’t lose it.</p>
 <details class="curious">
 <summary>
-For the curious: how the check starts COMFAIL
+For the curious: how the check starts COMFAIL, instruction by
+instruction
 </summary>
-<p><strong>1. Why only one?</strong> The line marked “COMFAIL JOB
-ACTIVE?” looks for a COMFAIL already running. If there is one, the check
-“WON’T NEED ANOTHER.” Only one COMFAIL ever runs at a time.</p>
-<p><strong>2. What does PHASCHNG do?</strong> The PHASCHNG line saves a
-checkpoint, so if the computer restarts in the middle of this, it comes
-back to COMFAIL instead of forgetting it (<a
-href="16-math-against-the-clock.html">Math Against the Clock</a> explains
-restarts).</p>
-<p><strong>3. Why priority 25?</strong> COMFAIL starts at priority 25,
-above the navigation job’s 20 (<a
+<p><strong>1. Why only one?</strong> <code>CCS PHASE4</code> reads the
+restart phase of group 4, the group COMFAIL belongs to. <code>CCS</code>
+jumps by sign. A positive phase means group 4 already has work
+registered, the next instruction runs, and the check leaves: “YES WON’T
+NEED ANOTHER.” A phase of zero means the group is idle, and
+<code>CCS</code> skips ahead to set it.</p>
+<p><strong>2. What does <code>OCT 00374</code> say?</strong> The word
+after <code>TC PHASCHNG</code> is not an instruction but data for it,
+laid out as <code>TL0 00P PPP PPP GGG</code>, one letter per bit (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PHASE_TABLE_MAINTENANCE.agc#L105">PHASE_TABLE_MAINTENANCE.agc,
+line 105</a>). Written in bits, 00374 is 000 000 011 111 100:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Bits</th>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0, 0</td>
+<td>T, L: reset a time base?</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td>0 011 111</td>
+<td>P: the phase</td>
+<td>37 (octal)</td>
+</tr>
+<tr class="odd">
+<td>100</td>
+<td>G: the group</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>That is “4.37”, the name in the comment. An odd phase other than .1
+is, in the header’s words, “A SINGLE TABLE RESTART, CAN CAUSE EITHER A
+JOB, TASK, OR LONGCALL RESTART” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PHASE_TABLE_MAINTENANCE.agc#L102">PHASE_TABLE_MAINTENANCE.agc,
+line 102</a>). The restart table’s entry for 4.37 names the job:</p>
+<pre><code>4.37SPOT        OCT     52777
+                EBANK=  WHICH
+                2CADR   COMFAIL</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RESTART_TABLES.agc#L252-L254">RESTART_TABLES.agc,
+lines 252-254</a></small></p>
+<p><strong>3. Why save the checkpoint first?</strong> Because asking for
+a job can itself fail. If it does, the computer restarts, finds group 4
+at phase 37, and starts COMFAIL from the table anyway. The checkpoint
+goes in before the request so that nothing between them can lose it.</p>
+<p><strong>4. Why <code>NOVAC</code>?</strong> The Executive, which runs
+the jobs, takes requests two ways, and each ends in its own alarm:</p>
+<pre><code>FINDVAC2        TS      EXECTEM1        # (SAVE CALLER&#39;S BANK FIRST.)
+                CCS     VAC1USE
+                TCF     VACFOUND
+...
+                CCS     VAC5USE
+                TCF     VACFOUND
+                LXCH    EXECTEM1
+                CA      Q
+                TC      BAILOUT1
+                OCT     1201            # NO VAC AREAS.
+...
+NOVAC2          CAF     ZERO            # NOVAC ENTERS HERE.  FIND A CORE SET.
+                TS      LOCCTR
+                CAF     NO.CORES        # SEVEN SETS OF ELEVEN REGISTERS EACH.
+...
+                LXCH    EXECTEM1
+                CA      Q
+                TC      BAILOUT1        # NO CORE SETS AVAILABLE.
+                OCT     1202</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L138-L213">EXECUTIVE.agc,
+lines 138-213</a></small></p>
+<p><code>FINDVAC</code> first looks for one of five VAC areas, the
+scratch space interpretive code needs, and gives up with alarm 1201.
+<code>NOVAC</code> enters below that search, “NOVAC ENTERS HERE”, and
+only looks for a core set, the registers every job needs (“SEVEN SETS OF
+ELEVEN REGISTERS EACH”). COMFAIL is ordinary machine code, so it asks
+with <code>NOVAC</code>. A shortage of VAC areas, alarm 1201, cannot
+stop it; all seven core sets busy, alarm 1202, can, and then step 3’s
+checkpoint brings it back. These are the two alarms of the landing (<a
+href="04-program-alarm.html">Program Alarm</a>).</p>
+<p><strong>5. Why priority 25?</strong> <code>CAF PRIO25</code> loads
+the priority before the request. COMFAIL starts at 25, above the
+navigation job’s 20 (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106">SERVICER.agc,
 line 106</a>), so it runs next, ahead of the work that noticed the
 failure.</p>
@@ -267,56 +346,56 @@ you type leaves this page.
 <b>Show what MIT wrote</b> (COMFAIL: 31 instructions and 13 words of
 data, 44 lines)
 </summary>
-<pre><code>COMFAIL     TC  UPFLAG      # (15)
-        ADRES   IDLEFLAG
-        TC  UPFLAG      # SET FLAG TO SUPPRESS CONFLICTING DISPLAY
-        ADRES   FLUNDISP
-        CAF FOUR        # RESET DVMON
-        TS  DVCNTR
-        CCS PHASE6      # CLOCKTASK ACTIVE?
-        TCF +3      # YES
-        TC  BANKCALL    # OTHERWISE, START IT UP
-        CADR    STCLOK1
- +3     CS  VB97DEX
-        TS  DISPDEX
-        TC  PHASCHNG    # TURN OFF GROUP 4.
-        OCT 00004
-        TCF ENDOFJOB
+<pre><code>COMFAIL         TC      UPFLAG          # (15)
+                ADRES   IDLEFLAG
+                TC      UPFLAG          # SET FLAG TO SUPPRESS CONFLICTING DISPLAY
+                ADRES   FLUNDISP
+                CAF     FOUR            # RESET DVMON
+                TS      DVCNTR
+                CCS     PHASE6          # CLOCKTASK ACTIVE?
+                TCF     +3              # YES
+                TC      BANKCALL        # OTHERWISE, START IT UP
+                CADR    STCLOK1
+ +3             CS      VB97DEX
+                TS      DISPDEX
+                TC      PHASCHNG        # TURN OFF GROUP 4.
+                OCT     00004
+                TCF     ENDOFJOB
 
-COMFAIL1    INDEX   WHICH
-        TCF 2
+COMFAIL1        INDEX   WHICH
+                TCF     2
 
-COMFAIL3    CA  Z       # (15)  KILL CLOKTASK USING Z
-        TCF +2
+COMFAIL3        CA      Z               # (15)  KILL CLOKTASK USING Z
+                TCF     +2
 
-COMFAIL4    CS  CNTDNDEX
-        TS  DISPDEX
+COMFAIL4        CS      CNTDNDEX
+                TS      DISPDEX
 
-        TC  DOWNFLAG    # RECONNECT DV MONITOR
-        ADRES   IDLEFLAG
-        TC  DOWNFLAG    # PERMIT GUIDANCE LOOP DISPLAYS
-        ADRES   FLUNDISP
-        TCF ENDOFJOB
+                TC      DOWNFLAG        # RECONNECT DV MONITOR
+                ADRES   IDLEFLAG
+                TC      DOWNFLAG        # PERMIT GUIDANCE LOOP DISPLAYS
+                ADRES   FLUNDISP
+                TCF     ENDOFJOB
 
-COMFAIL2    TC  PHASCHNG    # KILL ZOOM RESTART PROTECTION
-        OCT 00003
+COMFAIL2        TC      PHASCHNG        # KILL ZOOM RESTART PROTECTION
+                OCT     00003
 
-        INHINT
-        TC  KILLTASK    # KILL ZOOM, IN CASE IT&#39;S STILL TO COME
-        CADR    ZOOM
-        TC  IBNKCALL    # COMMAND ENGINE OFF
-        CADR    ENGINOF4
-        TC  UPFLAG      # SET THE DRIFT BIT FOR THE DAP.
-        ADRES   DRIFTDFL
-        TC  INVFLAG     # USE OTHER RCS SYSTEM
-        ADRES   AORBTFLG
-        TC  UPFLAG      # TURN ON ULLAGE
-        ADRES   ULLAGFLG
-        CAF BIT1
-        INHINT
-        TC  TWIDDLE
-        ADRES   TIG-5
-        TCF ENDOFJOB</code></pre>
+                INHINT
+                TC      KILLTASK        # KILL ZOOM, IN CASE IT&#39;S STILL TO COME
+                CADR    ZOOM
+                TC      IBNKCALL        # COMMAND ENGINE OFF
+                CADR    ENGINOF4
+                TC      UPFLAG          # SET THE DRIFT BIT FOR THE DAP.
+                ADRES   DRIFTDFL
+                TC      INVFLAG         # USE OTHER RCS SYSTEM
+                ADRES   AORBTFLG
+                TC      UPFLAG          # TURN ON ULLAGE
+                ADRES   ULLAGFLG
+                CAF     BIT1
+                INHINT
+                TC      TWIDDLE
+                ADRES   TIG-5
+                TCF     ENDOFJOB</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L604-L654">BURN,
 BABY, BURN, lines 604-654</a> (one transcriber’s page mark inside the
@@ -427,6 +506,13 @@ Christmas Day 1968, on the way home from the Moon, Jim Lovell types 01
 one step too early.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><label><input type="checkbox" checked="" />2026-12-05 technical
+folds: COMFAIL fold decodes CCS PHASE4, OCT 00374 bit by bit against
+PHASCHNG’s TL0 00P PPP PPP GGG format (group 4, phase 37 = 4.37SPOT,
+RESTART_TABLES 252-254), the checkpoint-before-request order, and
+FINDVAC vs NOVAC (EXECUTIVE 138-213: NOVAC skips the VAC search ending
+in 1201, still needs a core set, 1202); code blocks re-expanded at
+8-column tabs.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-05 text-dump
 pass: COMFAIL start explained in one sentence with a three-step fold
 (one job, checkpoint, priority 25 over 20); liftoff leads with Aldrin’s
