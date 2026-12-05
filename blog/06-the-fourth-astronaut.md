@@ -73,7 +73,7 @@ The chart below sets those numbers beside a few things you know. Its scale is lo
 <figure class="scroll-x">
 <svg viewBox="0 0 900 258" role="img" aria-labelledby="m-t m-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
 <title id="m-t">AGC memory compared with everyday data, log scale</title>
-<desc id="m-d">Bars on a log scale: one emoji as text 4 bytes; AGC working memory 4,096 bytes; AGC program memory 73,728 bytes; one rocket emoji picture 210,440 bytes; this page's mission video 454,215 bytes.</desc>
+<desc id="m-d">Bars on a log scale: one emoji as text 4 bytes; AGC working memory 4,096 bytes; AGC program memory 73,728 bytes; one rocket emoji picture 210,440 bytes; this page's mission video 1,063,771 bytes.</desc>
 <g font-size="13">
 <line x1="250.0" y1="20" x2="250.0" y2="218" stroke="#eee"/>
 <text x="250.0" y="236" text-anchor="middle" fill="#888" font-size="11">1 B</text>
@@ -94,10 +94,10 @@ The chart below sets those numbers beside a few things you know. Its scale is lo
 <g><title>AGC working memory: 4,096 bytes</title><rect x="0" y="60" width="900" height="34" fill="transparent"/><text x="240" y="81" text-anchor="end" fill="#222">AGC working memory</text><rect x="250" y="66" width="192.7" height="20" rx="4" fill="#2a6db0"/><text x="450.7" y="81" fill="#222">4 KB</text></g>
 <g><title>AGC program memory: 73,728 bytes</title><rect x="0" y="98" width="900" height="34" fill="transparent"/><text x="240" y="119" text-anchor="end" fill="#222">AGC program memory</text><rect x="250" y="104" width="259.6" height="20" rx="4" fill="#2a6db0"/><text x="517.6" y="119" fill="#222">72 KB</text></g>
 <g><title>One emoji, as a picture: 210,440 bytes</title><rect x="0" y="136" width="900" height="34" fill="transparent"/><text x="240" y="157" text-anchor="end" fill="#222">One emoji, as a picture*</text><rect x="250" y="142" width="283.9" height="20" rx="4" fill="#e08a3c"/><text x="541.9" y="157" fill="#222">206 KB</text></g>
-<g><title>The mission video on this page: 454,215 bytes</title><rect x="0" y="174" width="900" height="34" fill="transparent"/><text x="240" y="195" text-anchor="end" fill="#222">The mission video on this page</text><rect x="250" y="180" width="301.8" height="20" rx="4" fill="#a9b4c4"/><text x="559.8" y="195" fill="#222">444 KB</text></g>
+<g><title>The mission video on this page: 1,063,771 bytes</title><rect x="0" y="174" width="900" height="34" fill="transparent"/><text x="240" y="195" text-anchor="end" fill="#222">The mission video on this page</text><rect x="250" y="180" width="321.4" height="20" rx="4" fill="#a9b4c4"/><text x="579.4" y="195" fill="#222">1.0 MB</text></g>
 </g>
 </svg>
-<figcaption>Log scale. Exact byte counts, top to bottom: 4; 4,096; 73,728; 210,440; 454,215. The orange bar is the emoji picture, not the lunar module. The emoji as text is the 4 bytes it takes in UTF-8. *The emoji picture is the Noto Emoji 3D rocket, 512 by 512 pixels, PNG (see the note above).</figcaption>
+<figcaption>Log scale. Exact byte counts, top to bottom: 4; 4,096; 73,728; 210,440; 1,063,771. The orange bar is the emoji picture, not the lunar module. The emoji as text is the 4 bytes it takes in UTF-8. *The emoji picture is the Noto Emoji 3D rocket, 512 by 512 pixels, PNG (see the note above).</figcaption>
 </figure>
 ```
 
@@ -444,11 +444,11 @@ Not every pair is legal, and Pinball checks. Ask for an octal display of a decim
 
 ## 7. What the AGC did across different flight stages
 
-The cartoon below is the whole flight. It is not to scale. I challenged myself to make it smaller than the Apollo 11 memory footprint; I failed. This lame video is six times the size of the Moon landing software.
+The cartoon below is the whole flight. It is not to scale. I challenged myself to make it smaller than the Apollo 11 memory footprint; I failed. This lame video is fourteen times the size of the Moon landing software.
 
 ```{=html}
 <figure class="scroll-x">
-<video src="img/06-mission.mp4" controls muted loop playsinline preload="metadata" width="960" height="560" style="width:100%;height:auto" aria-label="Cartoon of the Apollo 11 mission: launch, Earth orbit, coast to the Moon, lunar orbit, undocking, powered descent with program alarms, landing, liftoff, rendezvous, the trip home and splashdown. A panel under each scene shows the mission time and what the command module and lunar module computers were running."></video>
+<video src="img/06-mission.mp4" controls muted loop playsinline preload="metadata" width="960" height="600" style="width:100%;height:auto" aria-label="Cartoon of the Apollo 11 mission: launch, Earth orbit, coast to the Moon, lunar orbit, undocking, powered descent with program alarms, landing, liftoff, rendezvous, the trip home and splashdown. A panel under each scene shows the mission time and what the command module and lunar module computers were running."></video>
 <figcaption>Apollo 11, launch to splashdown, with the program each computer was running (about one minute, no sound). The command module computer is blue, the lunar module computer orange. Not to scale.</figcaption>
 </figure>
 ```
@@ -608,7 +608,7 @@ And: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-
 - [x] Where things sat: CM computer in the lower equipment bay and two CM DSKYs (Tomayko pp. 34, 53); AGS by TRW (Tomayko ch. 2); LVDC in the Instrument Unit (Virtual AGC LVDC page).
 - [x] Pinball size re-counted on Virtual AGC b2608ca, definition A (not blank, not only a comment): 2,460 code lines (second of 89 files; P20-P25 is first with 3,377), noun table 589; together 3,049 of 40,039, about 1 in 13. The outline's 3,798 / 906 were raw line counts on the mirror.
 - [x] Emoji picture measured: Noto Emoji 3D rocket, 512 px PNG, 210,440 bytes at googlefonts/noto-emoji commit 99701e0 (size also given by the GitHub API); 2.85 times 73,728. 2D version 36,067 bytes; font bitmap 3,273 bytes (fonts-noto-color-emoji 2.047).
-- [x] Mission video: `img/06-mission.mp4`, 454,215 bytes, 960 by 560, 58 s (H.264), made by `tools/mission_gif.py`; 6.2 times 73,728. The GIF (about 2.1 MB) is still generated but no longer used on the page.
+- [x] Mission video: `img/06-mission.mp4`, 1,063,771 bytes, 1920 by 1200, 58 s (H.264), made by `tools/mission_gif.py`; 14.4 times 73,728. The GIF (about 2.1 MB) is still generated but no longer used on the page.
 - [x] P37 on Apollo 11: standing abort program, data uplinked, called up once on day 2, no abort burn (AFJ). TEI was P40.
 - [x] Saturn takeover: in the code (Comanche 055 P11.agc:795-803); no use found in the Mission Report or AFJ, so the text says "could".
 - [x] Radiolab item dropped (wrong episode).
