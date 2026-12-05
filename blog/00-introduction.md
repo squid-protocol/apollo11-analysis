@@ -12,6 +12,10 @@ source, in the post it links to; this page adds no new claim.
 
 > **Draft.** These posts are drafts and still changing. Every quotation of the Apollo code is copied from the Virtual AGC transcription (commit b2608ca) and linked to its lines.
 
+[![The lunar module's computer during the powered descent, 4:10 PM EDT on 20 July 1969, as the first 1202 program alarm comes up. A still from the mission cartoon in The Fourth Astronaut.](img/stills/phase-06-alarm.png)](../emulator/landing.html)
+
+**Start here:** [The Fourth Astronaut](06-the-fourth-astronaut.md), what the computer was. **Or jump to the landing:** [Program Alarm](04-program-alarm.md), or [replay the landing alarms](../emulator/landing.html) on a model of the computer.
+
 Apollo 11 flew on two programs, one in each spacecraft's guidance computer: Comanche 055 in the command module and Luminary 099 in the lunar module. Their source code is public, transcribed line by line from printed listings by the Virtual AGC project. We took it apart the way an engineer reads someone else's product, routine by routine, with a code scanner and by eye. Read that closely, the code tells three stories.
 
 Each guidance computer held its programs in 36,864 words (about 72 KB) of memory, woven into wire before launch and impossible to change in flight. Everything that changed during the flight, from the spacecraft's position to the crew's last keystroke, had to fit in 2,048 words more. The processor could not multiply two vectors or move a decimal point. There was no operating system of the kind you know, no files, no disk and no library of other people's code to call. The programmers built every tool they needed, and the first five posts take those tools apart to see how each one got around something the hardware would not do.
@@ -55,6 +59,19 @@ The posts run in three tracks, each with its own question, and a closing pair ho
 - [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md), on what today's automatic checks would have caught, and at what cost.
 - [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md), on Mars Pathfinder's reset and how much of Apollo's design flight software still uses.
 
+## Try it
+
+Each of these opens in its own page; the post beside it explains what you are looking at.
+
+- [Landing replay](../emulator/landing.html): the descent on the mission clock through a model of the computer's scheduler: watch its job slots fill up and each restart clear them ([Program Alarm](04-program-alarm.md)).
+- [Scheduler emulator](../emulator/index.html): watch the computer take turns between jobs, then overload it until it raises the 1201 alarm ([Math Against the Clock](16-math-against-the-clock.md)).
+- [Interpreter](../interpreter/index.html): pick a line of interpretive code and take its word apart, down to the native routine that runs it ([A Computer Inside the Computer](09-computer-inside.md)).
+- [Memory map](../memory/index.html): every word of working memory and the routines that share it ([Travel tips!](08-many-tenants.md)).
+- [Bugs that flew](../bugs/index.html): faults MIT and its reviewers wrote down in 1969: the lines that flew, and the fix that came after ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md)).
+- [Twin routines](../viewer/index.html): a command module routine beside its lunar module twin ([Two Spacecraft, One Program](11-two-spacecraft-one-program.md)).
+- [Routine lineage](../lineage/index.html): any routine across the missions, side by side ([Frequent Flyers](07-frequent-flyers.md)).
+- [Easter eggs](../eggs/index.html): the jokes, names and worries in the margins ([The People in the Code](10-the-people-in-the-code.md)).
+
 Several posts carry a still from a cartoon of the mission; every code quote links to its line in the source; each post has a "How we measured" page.
 
 ---
@@ -67,6 +84,7 @@ The machine, the keyboard the crew spoke to it through, and what it did on each 
 - [ ] Owner: the series question and title of this page.
 - [ ] Owner: the friend aside (EDITOR note above).
 - [ ] Retitle links if any post titles change.
+- [x] 2026-12-05 site review: lead still linked to the landing replay, a start line, and a "Try it" list of the interactive pages.
 - [x] 2026-12-05 text-dump pass: the faults cut to one sentence (25 flew, fixed by Apollo 12, most known before launch, why they flew); the stills/code-link/methods notes moved after the track lists as one line; "36,864 words (about 72 KB)".
 - [x] 2026-12-05 three-track pass: subtitle is now a dek ("read three ways"), no longer the old single series question; the three middle paragraphs now open "The first is the wall", "The second story is about trust" and "The third story is the record", each posing its track's question in prose (the machine paragraph points to the closing pair for what survived); "Each post takes up one question" now names the tracks; map lists and EDITOR slot unchanged.
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: opens on the two programs instead of "This series is a teardown."; ordinal track paragraphs ("The first is...", "The second story...", "The third story...") now flow as prose, each with an image (the record paragraph gets "HELLO THERE.", from 13's jokes); "each one was judged safe to fly" replaced by the 25 as defined (fixed by Apollo 12, most known before launch, why the known ones flew); the "Hardware got better" paragraph now only poses the closing pair's question (scheduler/budget/drop list, "Almost nobody...by hand" and "lost arts" cut, so 15 owns the answer); Program Alarm named as a door for landing readers; "The posts about the flight itself carry a still" -> "Several posts" (05, 11, 12 also carry stills); the 17 map line no longer calls all 25 "known"; the two question-title map lines lose "?:" and the 15 line no longer repeats the track question; announcing clause "and the series follows each in turn" cut. Rejected: none. Kept: subtitle, map lists, EDITOR slot.

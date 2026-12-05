@@ -46,7 +46,7 @@ for _ in range(3):
         for t in local_refs(page):
             try: rel = t.relative_to(out)
             except ValueError: continue
-            if not (out / rel).exists() and (src / rel).is_file(): copy(rel)
+            if not (out / rel).exists() and (src / rel).is_file() and rel.suffix != '.md': copy(rel)
 
 # build the Markdown research/recount pages the posts link to as .html
 import subprocess
@@ -136,27 +136,141 @@ for f in (out / 'blog/img').glob('*.svg'):
 HEADER = ('<a class="skip" href="#main">Skip to content</a>\n<header class="site-header">\n<a class="brand" href="/">GitGalaxy</a>\n'
           '<nav aria-label="Site">\n<a href="/">Viewer</a>\n<a href="/blog/">Blog</a>\n'
           f'<a href="{BASE}" aria-current="page">Apollo 11</a>\n'
-          '<a href="https://github.com/squid-protocol/apollo11-analysis">GitHub</a>\n</nav>\n</header>\n<main id="main">\n')
+          '<a href="https://squid-protocol.github.io/gitgalaxy/">Docs</a>\n'
+          '<a href="https://github.com/squid-protocol/apollo11-analysis">Source</a>\n</nav>\n</header>\n<main id="main">\n')
 FOOTER = (f'</main>\n<footer class="site-footer"><a href="{BASE}">Apollo 11, read from its code</a> · a GitGalaxy series · draft<br>'
           'Apollo source: <a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a> transcription, commit b2608ca</footer>\n')
 INTERACTIVE = {'emulator', 'viewer', 'bugs', 'eggs', 'interpreter', 'lineage', 'memory'}
+
+# reading order and tracks, from the landing page's series list
+idx = (out / 'index.html').read_text()
+series_part = idx.split('id="how-to-read-the-series"', 1)[1].split('id="try-it"', 1)[0]
+ORDER, TRACK, track = [], {}, None
+for m in re.finditer(r'<p><strong>([^<]+?)\.</strong>|<li><a href="(?:blog/)?([0-9][^"]+\.html)">(.*?)</a>', series_part, re.S):
+    if m.group(1):
+        track = m.group(1)
+    elif m.group(2) not in TRACK:
+        ORDER.append((m.group(2), ' '.join(re.sub(r'<[^>]+>', '', m.group(3)).split())))
+        TRACK[m.group(2)] = track
+slug = lambda name: 'track-' + re.sub(r'[^a-z]+', '-', name.lower()).strip('-')
+idx = re.sub(r'<p><strong>([^<]+?)\.</strong>', lambda m: m.group(0) if m.group(1) == 'Draft' else f'<p id="{slug(m.group(1))}"><strong>{m.group(1)}.</strong>', idx)
+(out / 'index.html').write_text(idx)
+
+def pager(name):
+    names = [n for n, _ in ORDER]
+    if name not in names:
+        return ''
+    i = names.index(name)
+    prev = f'<a class="prev" href="{ORDER[i - 1][0]}"><small>Previous</small>{ORDER[i - 1][1]}</a>' if i else f'<a class="prev" href="{BASE}"><small>Previous</small>The introduction</a>'
+    nxt = f'<a class="next" href="{ORDER[i + 1][0]}"><small>Next</small>{ORDER[i + 1][1]}</a>' if i + 1 < len(ORDER) else '<span></span>'
+    return (f'<nav class="pager" aria-label="Series">{prev}<a class="map" href="{BASE}#{slug(TRACK[name])}"><small>Series map</small>'
+            f'{TRACK[name]}</a>{nxt}</nav>\n')
+
+# interactive pages: a slim series bar when opened on their own (not when embedded in a post)
+BAR = ('<div id="series-bar" hidden style="font:12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;text-transform:uppercase;'
+       'gap:18px;align-items:center;padding:12px 16px;background:#07080d;border-bottom:1px solid rgba(0,243,255,.25)">'
+       '<a href="/" style="color:#00f3ff;text-decoration:none;font-weight:700;letter-spacing:2px">GitGalaxy</a>'
+       f'<a href="{BASE}" style="color:#e8eef2;text-decoration:none">Apollo 11 series</a>'
+       '<a id="series-back" href="" hidden style="color:#e8eef2;text-decoration:none">&larr; Back to the post</a>'
+       '<span style="color:#8a97a3;margin-left:auto">draft</span></div>\n'
+       '<script>(function(){if(window.top!==window.self)return;var b=document.getElementById("series-bar");b.hidden=false;b.style.display="flex";'
+       'var r=document.referrer;if(r&&r.indexOf(location.origin+"' + BASE + 'blog/")===0){var a=document.getElementById("series-back");a.href=r;a.hidden=false;}})();</script>\n')
+
+def tidy_figures(t):
+    # the build-script note at the end of a caption belongs to the methods pages, not the reader
+    t = re.sub(r'(<figcaption>.*?)\s*Drawn by\s*<code>tools/[^<]*</code>(?:[^<.]|<code>[^<]*</code>)*\.?(?=\s*</figcaption>|\s+[A-Z])',
+               r'\1', t, flags=re.S)
+    # alt text identical to the visible caption: screen readers would read it twice
+    def alt(m):
+        fig = m.group(0)
+        cap = re.search(r'<figcaption>(.*?)</figcaption>', fig, re.S)
+        a = re.search(r'alt="([^"]*)"', fig)
+        if cap and a and html.unescape(re.sub(r'<[^>]+>', '', cap.group(1))).strip() == html.unescape(a.group(1)).strip():
+            fig = fig.replace(a.group(0), 'alt=""', 1)
+        return fig
+    t = re.sub(r'<figure>.*?</figure>', alt, t, flags=re.S)
+    # wide figures: a swipe hint on phones, and pictures open full size
+    t = re.sub(r'(<div class="scroll-x[^"]*">)', r'<p class="swipe" aria-hidden="true">Wide figure: swipe sideways, or tap a picture to open it</p>\n\1', t)
+    t = re.sub(r'(<div class="scroll-x[^"]*">\s*<figure>\s*)(<img [^>]*src="([^"]+)"[^>]*>)', r'\1<a href="\3">\2</a>', t)
+    return t
+
+def tidy_embeds(t):
+    # every embedded viewer: lazy, wide screens only; phones get a link to open it full-page
+    def one(m):
+        tag = m.group(0)
+        src = re.search(r'src="([^"]+)"', tag).group(1)
+        title = (re.search(r'title="([^"]+)"', tag) or re.search(r'(x)', 'x')).group(1)
+        tag = tag.replace(f'src="{src}"', f'data-src="{src}"', 1).replace('<iframe', '<iframe loading="lazy"', 1)
+        if 'class="wide-only"' not in tag:
+            tag = tag.replace('<iframe', '<iframe class="wide-only"', 1)
+        return tag + f'<p class="narrow-only open-viewer"><a href="{src}">Open the {html.escape(title, quote=False) if title != "x" else "viewer"} &rarr;</a></p>'
+    t = re.sub(r'<iframe\b[^>]*>', one, t)
+    if 'data-src=' in t:
+        t = t.replace('</body>', '<script>(function(){function go(){document.querySelectorAll("iframe[data-src]").forEach(function(f){'
+                      'if(f.offsetParent!==null){f.src=f.getAttribute("data-src");f.removeAttribute("data-src");}});}'
+                      'go();addEventListener("resize",go);})();</script>\n</body>', 1)
+    return t
+
 for page in out.rglob('*.html'):
     rel = page.relative_to(out)
     t = page.read_text(errors='replace')
     if rel.parts[0] in INTERACTIVE:
-        # their own dark palette (DSKY green), on the site's ground
+        # their own dark palette (DSKY green), on the site's ground; no third-party font requests
         t = re.sub(r'<html([^>]*)>', lambda m: m.group(0) if 'data-theme' in m.group(1) else f'<html{m.group(1)} data-theme="dark">', t, count=1)
-        t = t.replace('</head>', '<style>:root{--bg:#010103!important;--paper:#07080d!important}</style>\n</head>', 1)
+        t = re.sub(r'<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*', '', t)
+        t = t.replace('</head>', '<style>:root{color-scheme:dark;--bg:#010103!important;--paper:#07080d!important;--panel:#0b0f16!important;--panel2:#121722!important}</style>\n</head>', 1)
+        t = re.sub(r'<body([^>]*)>', lambda m: f'<body{m.group(1)}>\n' + BAR, t, count=1)
         page.write_text(t); continue
     if 'http-equiv="refresh"' in t: continue
+    t = re.sub(r'<html([^>]*?)\slang="[^"]*"', r'<html\1 lang="en"', t, count=1)
+    t = re.sub(r'\sxml:lang=""', ' xml:lang="en"', t, count=1)
     t = re.sub(r'<link rel="stylesheet" href="[^"]*article\.css"\s*/?>', f'<link rel="stylesheet" href="{BASE}apollo.css">', t)
     if 'apollo.css' not in t:
         t = t.replace('</head>', f'<link rel="stylesheet" href="{BASE}apollo.css">\n</head>', 1)
     t = t.replace('</head>', '<meta name="theme-color" content="#010103">\n</head>', 1)
     t = re.sub(r'<svg\b.*?</svg>', lambda m: recolour(m.group(0)), t, flags=re.S)
+    t = re.sub(r'<colgroup>.*?</colgroup>\s*', '', t, flags=re.S)                     # pandoc's forced column widths
+    t = re.sub(r'<blockquote>\s*<p><strong>Draft\.</strong>', '<blockquote class="draft">\n<p><strong>Draft.</strong>', t, count=1)
+    if rel.parts[0] == 'blog':
+        # on a post the Draft box is mostly sourcing notes: one line up front, the notes one tap away
+        t = re.sub(r'<blockquote class="draft">\s*<p><strong>Draft\.</strong>\s*(.*?)</blockquote>',
+                   lambda m: ('<details class="draft"><summary><strong>Draft</strong> Wording and pictures may still change; '
+                              'the facts are checked against the sources.<span class="more">sources</span></summary>\n<p>'
+                              + m.group(1).strip() + '</details>'), t, count=1, flags=re.S)
+        # stills and photos open full size when tapped
+        t = re.sub(r'(<figure>\s*)(<img [^>]*src="(img/[^"]+\.(?:png|jpg))"[^>]*>)', r'\1<a href="\3">\2</a>', t)
+    t = re.sub(r'<video\b(?![^>]*poster)', '<video poster="img/stills/phase-07.png"', t) if rel.parts[0] == 'blog' else t
+    t = re.sub(r'<audio\b(?![^>]*aria-label)', '<audio aria-label="Play the podcast episode"', t)
+    t = tidy_figures(t)
+    t = tidy_embeds(t)
+    if rel.parts[0] == 'blog' and len(rel.parts) == 2:
+        name = rel.parts[1]
+        if name in TRACK:
+            t = re.sub(r'<p class="track">([^<]*)</p>', lambda m: f'<p class="track"><a href="{BASE}#{slug(TRACK[name])}">{m.group(1)}</a></p>', t, count=1)
+            pg = pager(name)
+            t = re.sub(r'(<(?:section|aside)[^>]*class="footnotes)', lambda m: pg + m.group(1), t, count=1) if 'class="footnotes' in t else t.replace('</body>', pg + '</body>', 1)
     t = re.sub(r'<body([^>]*)>', lambda m: f'<body{m.group(1)}>\n' + HEADER, t, count=1)
     t = t.replace('</body>', FOOTER + '</body>', 1)
     page.write_text(t)
+
+# call-graph PNGs (post 11): lightness flipped for the dark ground, hue kept; resized to 1600 px
+try:
+    import numpy as np
+    from PIL import Image
+    for f in list((out / 'figures').glob('*.png')):
+        im = Image.open(f).convert('RGB')
+        if im.width > 1600:
+            im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+        a = np.asarray(im).astype(float) / 255
+        mx, mn = a.max(2, keepdims=True), a.min(2, keepdims=True)
+        light = (mx + mn) / 2
+        new_light = 1 - light
+        # keep each pixel's hue and saturation: shift its channels so the mid-lightness moves to new_light
+        b = np.clip(a + (new_light - light), 0, 1)
+        b = 0.027 + b * (0.93 - 0.027)                                                  # ground ~#07080d, ink ~#ededed
+        Image.fromarray((b * 255).round().astype('uint8')).save(f, optimize=True)
+except ImportError:
+    print('numpy missing: figures/*.png left light')
 
 # noindex on every page
 for page in out.rglob('*.html'):
