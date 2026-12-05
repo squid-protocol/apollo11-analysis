@@ -26,7 +26,7 @@ A BBC radio series later called this computer the fourth astronaut. This post is
 
 ## 1. Smaller than an emoji
 
-In July 1969 three people rode to the Moon with two copies of the same small computer, the Apollo Guidance Computer (AGC), one in each spacecraft. Memory is counted in bytes: one byte holds about one typed letter, and a kilobyte (KB) is 1,024 bytes, about half a page of text. The AGC stored everything in *words* of 16 bits, which is two bytes.
+In July 1969 three people rode to the Moon with two copies of the same small computer, the Apollo Guidance Computer (AGC), one in each spacecraft. Memory is counted in bytes: one byte holds one typed letter, digit or punctuation mark (A to Z, 0 to 9, a comma), and a kilobyte (KB) is 1,024 bytes, about half a page of text. The AGC stored everything in *words* of 16 bits, which is two bytes.
 
 Each copy had two kinds of memory. Program memory was about 72 KB: 36,864 words of *core rope*, woven by hand and read-only. The programs, with their tables and constants, were built into the wire, and nothing in flight could change them. Working memory was about 4 KB: 2,048 words of rewritable *magnetic core*. It held the numbers the computer was working on: where the spacecraft was, how fast it was going, when the next engine burn was due.
 

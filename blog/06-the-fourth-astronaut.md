@@ -45,7 +45,7 @@ A BBC radio series later called this computer [the fourth astronaut](https://www
 
 ## 1. Smaller than an emoji
 
-In July 1969 three people rode to the Moon with two copies of the same small computer, the Apollo Guidance Computer (AGC), one in each spacecraft. Memory is counted in bytes: one byte holds about one typed letter, and a kilobyte (KB) is 1,024 bytes, about half a page of text. The AGC stored everything in *words* of 16 bits, which is two bytes. One bit in each was a check bit, so programmers speak of a 15-bit word.[^parity] Each copy had two kinds of memory:
+In July 1969 three people rode to the Moon with two copies of the same small computer, the Apollo Guidance Computer (AGC), one in each spacecraft. Memory is counted in bytes: one byte holds one typed letter, digit or punctuation mark (A to Z, 0 to 9, a comma), and a kilobyte (KB) is 1,024 bytes, about half a page of text. The AGC stored everything in *words* of 16 bits, which is two bytes. One bit in each was a check bit, so programmers speak of a 15-bit word.[^parity] Each copy had two kinds of memory:
 
 - **Program memory: about 72 KB.** 36,864 words of *core rope*, woven by hand and read-only. The programs, with their tables and constants, were built into the wire, and nothing in flight could change them.
 - **Working memory: about 4 KB.** 2,048 words of rewritable *magnetic core*, for the numbers the computer was working on: where the spacecraft was, how fast it was going, when the next engine burn was due.
@@ -101,7 +101,16 @@ The chart below sets those numbers beside a few things you know. Its scale is lo
 </figure>
 ```
 
-The emoji picture is about three times the AGC's program memory. Typed as text, though, an emoji is 4 bytes, and the program memory had room for about 18,000 of them.
+Now take the smiley face, drawn as a picture on your screen:
+
+<figure>
+<img src="img/06-smiley-emoji-noto-3d-512.png" width="160" alt="A yellow grinning smiley face emoji">
+<figcaption>This picture of a smiley: 262,795 bytes. Smiley emoji from Google's <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, Apache License 2.0.</figcaption>
+</figure>
+
+All the programs that flew one of Apollo 11's spacecraft came to about 28% of the size of this one emoji, a little over a quarter.[^smiley]
+
+[^smiley]: The smiley is Noto Emoji's 3D grinning face (U+1F600), file `3D/png/512/emoji_u1f600.png` in Google's [noto-emoji repository](https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f600.png) at commit 99701e0, 512 by 512 pixels: 262,795 bytes, and 73,728 ÷ 262,795 = 0.28. The rocket picture at the top of this post is about three times the AGC's program memory. Typed as text, though, an emoji is 4 bytes, and the program memory had room for about 18,000 of them.
 
 Four tricks made a Moon landing fit:
 
@@ -573,6 +582,7 @@ And: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-
 - [x] P37 on Apollo 11: standing abort program, data uplinked, called up once on day 2, no abort burn (AFJ). TEI was P40.
 - [x] Saturn takeover: in the code (Comanche 055 P11.agc:795-803); no use found in the Mission Report or AFJ, so the text says "could".
 - [x] Radiolab item dropped (wrong episode).
+- [x] Section 1 smiley (owner, 2026-12-05): Noto Emoji 3D grinning face U+1F600, 512 px PNG, 262,795 bytes at commit 99701e0 (GitHub API size matches the download); program memory = 0.28 of it. The owner asked for "10%"; no free emoji set measured gives that (Noto 3D smileys 246,894-275,870 bytes = 27-30%; Microsoft Fluent 3D smileys about 39,000-43,000 bytes, smaller than the AGC), so the measured 28% is used. The rocket "three times" and the 18,000-emoji sentences moved into its footnote. Licence note `img/06-smiley-emoji-noto-3d-512.LICENSE.txt`.
 - [x] Emoji opening: the named Noto 3D rocket is shown on the page with an Apache-2.0 credit (owner, 2026-12-03); licence note in `img/06-rocket-emoji-noto-3d-512.LICENSE.txt`.
 - [x] Phone comparisons dropped (review pass, 2026-12-03): the photo and phone-RAM bars had no source and read as the old phone-vs-Apollo trope.
 - [x] Review pass 2026-12-03 (`reviews/post01-the-fourth-astronaut-2026-12-03.md`) applied: P72-P75 are the passive-vehicle versions (P34-P35,_P74-P75.agc:127-131), rescue = P32-P35; one outbound correction on the SPS (MR Table 7-III, 26:44:58, 20.9 ft/s) and one homebound on the RCS = P41 (MR §7.4.9, 150:29:57, 4.8 ft/s); binary point; DOI 101:36:14 (MR Table 3-I); "in", not "under the floor of", the lower equipment bay; restart wording; 25,000 ft radar line dropped; ICs from R-700 Vol. III pp. 12-13 and Table 2-I (5,600 gates, 2,800 packages); V99/PRO/V34 from BURN, BABY, BURN 782-787 and 823-826; DSKY widget no longer blinks COMP ACTY and says the verb/noun numbers flash; phase table moved to the methods-page comment; verb/noun reference in a fold-out box.
@@ -594,5 +604,5 @@ And: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-
 - *Apollo 11 Mission Report*, MSC-00171, November 1969 ([PDF](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf)): mission times.
 - Apollo Flight Journal, Apollo 11, [day 1](https://apollojournals.org/afj/ap11fj/04nav-housekeep.html) and [day 2](https://apollojournals.org/afj/ap11fj/06day2-tv.html) (P37); Apollo Lunar Surface Journal, [post-landing](https://apollojournals.org/alsj/a11/a11.postland.html) (Collins on relay).
 - Luminary099 and Comanche055 source (Virtual AGC transcription), [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit b2608ca (file names and line links are that commit's), and the [Virtual AGC project](https://www.ibiblio.org/apollo/).
-- Google, [Noto Emoji](https://github.com/googlefonts/noto-emoji) at commit 99701e0 (the rocket picture measured in the opening).
+- Google, [Noto Emoji](https://github.com/googlefonts/noto-emoji) at commit 99701e0 (the rocket picture measured in the opening and the smiley in section 1).
 - Generated here: `tools/mission_gif.py` (the animation), `tools/verbnoun_data.py` (the verb and noun tables for the picker).

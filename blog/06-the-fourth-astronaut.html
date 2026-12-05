@@ -104,13 +104,13 @@ feed</a>
 <h2 id="smaller-than-an-emoji">1. Smaller than an emoji</h2>
 <p>In July 1969 three people rode to the Moon with two copies of the
 same small computer, the Apollo Guidance Computer (AGC), one in each
-spacecraft. Memory is counted in bytes: one byte holds about one typed
-letter, and a kilobyte (KB) is 1,024 bytes, about half a page of text.
-The AGC stored everything in <em>words</em> of 16 bits, which is two
-bytes. One bit in each was a check bit, so programmers speak of a 15-bit
-word.<a href="#fn2" class="footnote-ref" id="fnref2"
-role="doc-noteref"><sup>2</sup></a> Each copy had two kinds of
-memory:</p>
+spacecraft. Memory is counted in bytes: one byte holds one typed letter,
+digit or punctuation mark (A to Z, 0 to 9, a comma), and a kilobyte (KB)
+is 1,024 bytes, about half a page of text. The AGC stored everything in
+<em>words</em> of 16 bits, which is two bytes. One bit in each was a
+check bit, so programmers speak of a 15-bit word.<a href="#fn2"
+class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
+Each copy had two kinds of memory:</p>
 <ul>
 <li><strong>Program memory: about 72 KB.</strong> 36,864 words of
 <em>core rope</em>, woven by hand and read-only. The programs, with
@@ -167,9 +167,19 @@ scale is logarithmic, so each step to the right is ten times bigger.</p>
 </svg>
 <figcaption>Log scale. Exact byte counts, top to bottom: 4; 4,096; 73,728; 210,440; 454,215. The orange bar is the emoji picture, not the lunar module. The emoji as text is the 4 bytes it takes in UTF-8. *The emoji picture is the Noto Emoji 3D rocket, 512 by 512 pixels, PNG (see the note above).</figcaption>
 </figure>
-<p>The emoji picture is about three times the AGC’s program memory.
-Typed as text, though, an emoji is 4 bytes, and the program memory had
-room for about 18,000 of them.</p>
+<p>Now take the smiley face, drawn as a picture on your screen:</p>
+<figure>
+<img src="img/06-smiley-emoji-noto-3d-512.png" width="160" alt="A yellow grinning smiley face emoji">
+<figcaption>
+This picture of a smiley: 262,795 bytes. Smiley emoji from Google’s
+<a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>,
+Apache License 2.0.
+</figcaption>
+</figure>
+<p>All the programs that flew one of Apollo 11’s spacecraft came to
+about 28% of the size of this one emoji, a little over a quarter.<a
+href="#fn3" class="footnote-ref" id="fnref3"
+role="doc-noteref"><sup>3</sup></a></p>
 <p>Four tricks made a Moon landing fit:</p>
 <ul>
 <li>No operating system of the kind you know: no files, no disk and no
@@ -215,8 +225,8 @@ in the lunar module <em>Eagle</em></td>
 </tr>
 <tr class="even">
 <td>Size and power</td>
-<td>about 32 kg (70 lb), about 55 W<a href="#fn3" class="footnote-ref"
-id="fnref3" role="doc-noteref"><sup>3</sup></a></td>
+<td>about 32 kg (70 lb), about 55 W<a href="#fn4" class="footnote-ref"
+id="fnref4" role="doc-noteref"><sup>4</sup></a></td>
 </tr>
 <tr class="odd">
 <td>Crew interface</td>
@@ -405,8 +415,8 @@ could be flipped either way and that kept their state with the power
 off.</p>
 <p>The printout of the lunar module program that we read today is
 stamped with the day it was assembled, 14 July 1969, two days before
-launch.<a href="#fn4" class="footnote-ref" id="fnref4"
-role="doc-noteref"><sup>4</sup></a> The rope itself had been woven long
+launch.<a href="#fn5" class="footnote-ref" id="fnref5"
+role="doc-noteref"><sup>5</sup></a> The rope itself had been woven long
 before.</p>
 <h2 id="talking-to-it-pinball-verbs-and-nouns">6. Talking to it:
 Pinball, verbs and nouns</h2>
@@ -1002,6 +1012,15 @@ code (Comanche 055 P11.agc:795-803); no use found in the Mission Report
 or AFJ, so the text says “could”.</label></li>
 <li><label><input type="checkbox" checked="" />Radiolab item dropped
 (wrong episode).</label></li>
+<li><label><input type="checkbox" checked="" />Section 1 smiley (owner,
+2026-12-05): Noto Emoji 3D grinning face U+1F600, 512 px PNG, 262,795
+bytes at commit 99701e0 (GitHub API size matches the download); program
+memory = 0.28 of it. The owner asked for “10%”; no free emoji set
+measured gives that (Noto 3D smileys 246,894-275,870 bytes = 27-30%;
+Microsoft Fluent 3D smileys about 39,000-43,000 bytes, smaller than the
+AGC), so the measured 28% is used. The rocket “three times” and the
+18,000-emoji sentences moved into its footnote. Licence note
+<code>img/06-smiley-emoji-noto-3d-512.LICENSE.txt</code>.</label></li>
 <li><label><input type="checkbox" checked="" />Emoji opening: the named
 Noto 3D rocket is shown on the page with an Apache-2.0 credit (owner,
 2026-12-03); licence note in
@@ -1114,8 +1133,8 @@ href="https://github.com/virtualagc/virtualagc">virtualagc/virtualagc</a>
 at commit b2608ca (file names and line links are that commit’s), and the
 <a href="https://www.ibiblio.org/apollo/">Virtual AGC project</a>.</li>
 <li>Google, <a href="https://github.com/googlefonts/noto-emoji">Noto
-Emoji</a> at commit 99701e0 (the rocket picture measured in the
-opening).</li>
+Emoji</a> at commit 99701e0 (the rocket picture measured in the opening
+and the smiley in section 1).</li>
 <li>Generated here: <code>tools/mission_gif.py</code> (the animation),
 <code>tools/verbnoun_data.py</code> (the verb and noun tables for the
 picker).</li>
@@ -1148,11 +1167,20 @@ flipped by mistake. The 72 KB and the 4 KB here count all 16 bits. The
 data bits alone come to 69,120 bytes of program memory (36,864 × 15 ÷
 8).<a href="#fnref2" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>R-700 gives 55 W. Tomayko (p. 34) gives 70 W at 28
-volts. We use R-700, MIT’s own figure.<a href="#fnref3"
+<li id="fn3"><p>The smiley is Noto Emoji’s 3D grinning face (U+1F600),
+file <code>3D/png/512/emoji_u1f600.png</code> in Google’s <a
+href="https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f600.png">noto-emoji
+repository</a> at commit 99701e0, 512 by 512 pixels: 262,795 bytes, and
+73,728 ÷ 262,795 = 0.28. The rocket picture at the top of this post is
+about three times the AGC’s program memory. Typed as text, though, an
+emoji is 4 bytes, and the program memory had room for about 18,000 of
+them.<a href="#fnref3" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>R-700 gives 55 W. Tomayko (p. 34) gives 70 W at 28
+volts. We use R-700, MIT’s own figure.<a href="#fnref4"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>The date is written on the printed listing; Virtual AGC
-records it in a note at the top of each file.<a href="#fnref4"
+<li id="fn5"><p>The date is written on the printed listing; Virtual AGC
+records it in a note at the top of each file.<a href="#fnref5"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>
