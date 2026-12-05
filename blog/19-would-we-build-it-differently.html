@@ -45,6 +45,9 @@ Frame 2026-12-05 (blog/outlines/series-frame-2026-12-05.md): last post of the se
 from 00. Owner's theme is the spine: hardware was the limiter, the same bottlenecks today get the same methods, some
 methods are a lost art, they had no libraries, and no new language makes the hard parts disappear.
 -->
+<p class="track">
+Judged today · 2 of 2
+</p>
 <blockquote>
 <p><strong>Draft.</strong> The 1969 facts come from earlier posts in
 this series and from the flown code, quoted with line numbers. The
@@ -55,8 +58,7 @@ the end.</p>
 <p>In July 1997, soon after it landed, NASA’s Mars Pathfinder lander
 began resetting its computer, losing data each time. Every part of what
 went wrong, and of the fix, has a counterpart in Apollo 11’s lunar
-module computer of 1969. Which of the Apollo programmers’ methods are
-still ours, and which are gone?</p>
+module computer of 1969.</p>
 <p>Engineers at JPL reproduced the problem on a copy of the hardware on
 Earth. A low-priority task held a shared resource that a high-priority
 task needed, and medium-priority tasks kept the low-priority one from
@@ -70,13 +72,13 @@ waiting for it.</p>
 a lock, had a hardware watchdog, and recovered by restarting. Its
 programmers worked with the hardware as the limit and with no library of
 other people’s code to call. Hardware has since lifted most of those
-limits. If a team today were handed MIT’s brief, would it build the
-software differently?</p>
+limits. The test here is whether a team handed MIT’s brief today would
+build the software differently.</p>
 <h2 id="the-question-and-how-we-test-it">The question, and how we test
 it</h2>
-<p>We expected the answer to be “mostly the same”. This post tests that
-expectation instead of assuming it. A design counts as drastically
-different if it changes at least one of four things:</p>
+<p>We expected the answer to be “mostly the same”, and the sections
+below test that expectation instead of assuming it. A design counts as
+drastically different if it changes at least one of four things:</p>
 <ol type="1">
 <li><strong>Scheduling:</strong> how the computer decides what runs
 next.</li>
@@ -367,26 +369,22 @@ software, with walls, spares and checks added around it. No new language
 or algorithm has made scheduling, recovery or the choice of what to drop
 easy. The work moved to checking far more software than Apollo carried,
 in more combinations, on hardware whose timing is harder to predict.</p>
-<p>Apollo 11’s lunar module could not take new code in flight; its
-program was woven into rope. The fix for the radar that stole its time,
-PCR 848, flew about four months after the landing, in Apollo 12’s rope.
-Pathfinder’s fix went up from JPL as a patch that changed one
-setting.</p>
-<p>Engineers who meet the same wall today still rank the work, give each
-piece a time budget or a fixed slot, settle who owns the memory before
-flight, plan what to drop, and keep checkpoints to restart from. The
-decimal points placed by hand, the overlays planned word by word and the
-program woven into rope went with the hardware that demanded them.</p>
-<p>One choice turned around. Apollo 11’s computer kept flying through
-its alarms and left the hardest calls to the crew and to Houston. A
-robotic spacecraft today, with no crew aboard, more often stops what it
-is doing, turns to keep its power and its link to Earth, and waits for
-instructions.</p>
+<p>The line between the machine and its people did turn around. Apollo
+11’s computer kept flying through five alarms and left the go or abort
+call to a guidance officer in Houston. A robotic spacecraft with no crew
+aboard more often goes into safe mode when something serious goes wrong,
+and waits for Earth to answer.</p>
+<p>The two fixes traveled differently. Apollo 11’s lunar module could
+not take new code in flight, because its program was woven into rope.
+The fix for the radar that stole its time, PCR 848, flew about four
+months after the landing, in Apollo 12’s rope. Pathfinder’s fix went up
+from JPL as a patch that changed one setting.</p>
 <hr />
-<p><strong>Next:</strong> <a href="10-the-people-in-the-code.html">The
-People in the Code</a><br />
-Names, jokes, a Latin warning and a hope written three times beside the
-landing code.</p>
+<p><strong>Back to the start:</strong> <a
+href="00-introduction.html">Taking Apart the Software That Landed on the
+Moon</a><br />
+The map of all fifteen posts, and the 36,864 woven words where the
+teardown began.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
 <li><label><input type="checkbox" checked="" />Owner 2026-12-04: title
@@ -417,6 +415,16 @@ frame question; the opening paragraph poses it; the owner’s theme
 (hardware as the limiter, no libraries, the lost arts) named in the
 opening and in “Where the bottleneck went”; the last paragraph answers
 the series question as a callback to 00; footer back to 00.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 three-track
+pass: opening no longer re-asks the dek (Pathfinder scene, then the test
+stated as a sentence; “This post tests” reworded); closing paragraph
+that listed the surviving methods cut (it echoed 00 item for item;
+“Where the bottleneck went” already says what stayed and what went); the
+trust line now turns before the end (safe mode, in brief, since the
+body’s Safe mode bullet tells it); the last line is Pathfinder’s
+one-setting patch beside PCR 848 in Apollo 12’s rope; footer teaser
+replaced (it described The People in the Code, left from the old
+order).</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-04:
 eight-reviewer pass applied (structure, concessions, Kepler lock,
 hardware watchdog, P64 restart limit, language claim scoped, “millions”

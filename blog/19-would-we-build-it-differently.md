@@ -24,15 +24,15 @@ methods are a lost art, they had no libraries, and no new language makes the har
 
 ## A reset on Mars
 
-In July 1997, soon after it landed, NASA's Mars Pathfinder lander began resetting its computer, losing data each time. Every part of what went wrong, and of the fix, has a counterpart in Apollo 11's lunar module computer of 1969. Which of the Apollo programmers' methods are still ours, and which are gone?
+In July 1997, soon after it landed, NASA's Mars Pathfinder lander began resetting its computer, losing data each time. Every part of what went wrong, and of the fix, has a counterpart in Apollo 11's lunar module computer of 1969.
 
 Engineers at JPL reproduced the problem on a copy of the hardware on Earth. A low-priority task held a shared resource that a high-priority task needed, and medium-priority tasks kept the low-priority one from finishing and letting go. A check that the high-priority work finished on time caught the stall and reset the machine. The fix went up from Earth as a small software patch that changed one setting in the operating system and switched on *priority inheritance*. With it, a task holding a resource borrows the priority of the most urgent task waiting for it.
 
-Apollo's computer too ran work by priority, guarded shared data with a lock, had a hardware watchdog, and recovered by restarting. Its programmers worked with the hardware as the limit and with no library of other people's code to call. Hardware has since lifted most of those limits. If a team today were handed MIT's brief, would it build the software differently?
+Apollo's computer too ran work by priority, guarded shared data with a lock, had a hardware watchdog, and recovered by restarting. Its programmers worked with the hardware as the limit and with no library of other people's code to call. Hardware has since lifted most of those limits. The test here is whether a team handed MIT's brief today would build the software differently.
 
 ## The question, and how we test it
 
-We expected the answer to be "mostly the same". This post tests that expectation instead of assuming it. A design counts as drastically different if it changes at least one of four things:
+We expected the answer to be "mostly the same", and the sections below test that expectation instead of assuming it. A design counts as drastically different if it changes at least one of four things:
 
 1. **Scheduling:** how the computer decides what runs next.
 2. **Memory:** who owns each piece of memory, and when that is decided.
@@ -116,16 +116,14 @@ Hardware retired the practices built to save memory and time. The interpreter th
 
 The design MIT built around those limits is still the core of flight software, with walls, spares and checks added around it. No new language or algorithm has made scheduling, recovery or the choice of what to drop easy. The work moved to checking far more software than Apollo carried, in more combinations, on hardware whose timing is harder to predict.
 
-Apollo 11's lunar module could not take new code in flight; its program was woven into rope. The fix for the radar that stole its time, PCR 848, flew about four months after the landing, in Apollo 12's rope. Pathfinder's fix went up from JPL as a patch that changed one setting.
+The line between the machine and its people did turn around. Apollo 11's computer kept flying through five alarms and left the go or abort call to a guidance officer in Houston. A robotic spacecraft with no crew aboard more often goes into safe mode when something serious goes wrong, and waits for Earth to answer.
 
-Engineers who meet the same wall today still rank the work, give each piece a time budget or a fixed slot, settle who owns the memory before flight, plan what to drop, and keep checkpoints to restart from. The decimal points placed by hand, the overlays planned word by word and the program woven into rope went with the hardware that demanded them.
-
-One choice turned around. Apollo 11's computer kept flying through its alarms and left the hardest calls to the crew and to Houston. A robotic spacecraft today, with no crew aboard, more often stops what it is doing, turns to keep its power and its link to Earth, and waits for instructions.
+The two fixes traveled differently. Apollo 11's lunar module could not take new code in flight, because its program was woven into rope. The fix for the radar that stole its time, PCR 848, flew about four months after the landing, in Apollo 12's rope. Pathfinder's fix went up from JPL as a patch that changed one setting.
 
 ---
 
-**Back to the start:** [Taking Apart the Software That Landed on the Moon](00-introduction.md)
-Names, jokes, a Latin warning and a hope written three times beside the landing code.
+**Back to the start:** [Taking Apart the Software That Landed on the Moon](00-introduction.md)\
+The map of all fifteen posts, and the 36,864 woven words where the teardown began.
 
 ## Before publishing
 
@@ -135,6 +133,7 @@ Names, jokes, a Latin warning and a hope written three times beside the landing 
 - [x] 2026-12-04: claims added in the rewrite verified (fact-check-2.md); wording narrowed on the Pathfinder patch, safe mode and SPIN; sources added. Was: F Prime and cFS fixed-rate groups, ARINC 653 partitioning, Shuttle four-plus-one computers, the lunar module's Abort Guidance System role, SPIN, Ariane 5 (1996) and Mars Climate Orbiter (1999) causes, robotic safe-mode behavior, interpreters flown for command scripts. Add sources.
 - [x] 2026-12-04: the guess replaced by the registered three-reader fault sort (research/fault-sort/RESULTS.md; owner asked for the Gemini reader).
 - [x] 2026-12-05: series frame applied (blog/outlines/series-frame-2026-12-05.md): subtitle is the frame question; the opening paragraph poses it; the owner's theme (hardware as the limiter, no libraries, the lost arts) named in the opening and in "Where the bottleneck went"; the last paragraph answers the series question as a callback to 00; footer back to 00.
+- [x] 2026-12-05 three-track pass: opening no longer re-asks the dek (Pathfinder scene, then the test stated as a sentence; "This post tests" reworded); closing paragraph that listed the surviving methods cut (it echoed 00 item for item; "Where the bottleneck went" already says what stayed and what went); the trust line now turns before the end (safe mode, in brief, since the body's Safe mode bullet tells it); the last line is Pathfinder's one-setting patch beside PCR 848 in Apollo 12's rope; footer teaser replaced (it described The People in the Code, left from the old order).
 - [x] 2026-12-04: eight-reviewer pass applied (structure, concessions, Kepler lock, hardware watchdog, P64 restart limit, language claim scoped, "millions" removed, "five times" confirmed against Program Alarm).
 
 ## Sources

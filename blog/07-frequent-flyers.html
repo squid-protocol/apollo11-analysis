@@ -52,6 +52,9 @@ Conventions as in the other drafts: "EDITOR" notes are for us and come out befor
 DECIDED (owner 2026-12-03): keep "not that we found", never "first"; cite Rankin 1972, Derek Jones (Shape of Code, 9 Feb 2025) and AGC-Bench (Raj, 2026; URL to verify; it reports the chrislgarry copy differs from Virtual AGC in 40 of 145 shared files).
 DECIDED (owner 2026-12-03 late): the Rankin check prints the lines-inside-routines ratio, 0.97-1.37x; the whole-program 1.19-1.68x goes in a footnote and on the methods page.
 -->
+<p class="track">
+The record · 3 of 4
+</p>
 <blockquote>
 <p><strong>Draft.</strong> Numbers come from comparing the surviving
 source code of 15 Apollo Guidance Computer programs, routine by routine,
@@ -72,8 +75,9 @@ Lunar module: Sundance (Apollo 9), Luminary 069, 099, 116, 131, 178
 starred.</figcaption>
 </figure>
 <h2 id="a-room-with-no-code">A room with no code</h2>
-<p>Apollo 8’s command module program kept a room for code it did not
-have. Its rendezvous file is headed “LOG SECTION - P32-P35, P72-P75” (<a
+<p>When Apollo 8 left for the Moon in December 1968, its command module
+program kept a room for code it did not have. Its rendezvous file is
+headed “LOG SECTION - P32-P35, P72-P75” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/P34-P35,_P74-P75.agc#L22">Colossus
 237, P34-P35,_P74-P75.agc, line 22</a>). Its memory map sets aside
 “RENDEZVOUS GUIDANCE STORAGE” for P32 to P35 (<a
@@ -82,30 +86,26 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ERASABLE
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L885">ASSEMBLY_AND_OPERATION_INFORMATION.agc,
 line 885</a>). P32 and P33 are the CSI and CDH rendezvous programs, and
 their code is nowhere in it.</p>
-<p>A program is built from <em>routines</em>, named pieces that each do
-one job. The missing code turns up in the other spacecraft first. Of the
-851 code lines inside routines in Apollo 11’s command module P32-P33
-file, 85% are already in Sundance, Apollo 9’s lunar module program,
-released in October 1968.</p>
-<p>Code that crossed between spacecraft is the rare case. The common one
-is code that stayed put. When Apollo 8 left for the Moon in December
-1968, its program already held <strong>91%</strong> of the code lines
-that would fly in Apollo 11’s command module seven months later. When
-Apollo 15, 16 and 17 landed in 1971 and 1972, <strong>about 91%</strong>
-of Apollo 11’s lunar module code was still on board. Apollo 11’s two
-computers ran Comanche 055 in the command module and Luminary 099 in the
-lunar module. This post traces every routine in them through the 15
-programs that survive, from Apollo 8 to Skylab, starting with the empty
-room.</p>
+<p>The missing code would turn up in the other spacecraft first. Code
+that crossed between spacecraft was the rare case, and code that stayed
+put was the common one. The same Apollo 8 program already held
+<strong>91%</strong> of the code lines that would fly in Apollo 11’s
+command module seven months later. When Apollo 15, 16 and 17 landed in
+1971 and 1972, <strong>about 91%</strong> of Apollo 11’s lunar module
+code was still on board.</p>
+<p>Apollo 11’s two computers ran Comanche 055 in the command module and
+Luminary 099 in the lunar module. We followed each of their
+<em>routines</em>, the named blocks of code that each do one job,
+through the 15 programs that survive, from Apollo 8 to Skylab.</p>
 <h2 id="code-that-changed-spacecraft">Code that changed spacecraft</h2>
 <p>The command module’s P32 and P33 are not in the surviving Apollo 8
-and 9 command module programs. Of their 851 lines, 832 are missing from
-Apollo 9’s program, and the Apollo 8 and 9 programs have no such file.
-The code was in the lunar module, and more of it appeared there with
-each release. It is 85% in Sundance (October 1968), 87% in Luminary 069
-(Apollo 10’s, March 1969) and 91% in Luminary 099. Rankin dates the
-first command module release that has the code, Colossus 2, to April
-1969.</p>
+and 9 command module programs. Of their 851 code lines inside routines,
+832 are missing from Apollo 9’s program, and the Apollo 8 and 9 programs
+have no such file. The code was in the lunar module, and more of it
+appeared there with each release. It is 85% in Sundance, Apollo 9’s
+lunar module program (October 1968), 87% in Luminary 069 (Apollo 10’s,
+March 1969) and 91% in Luminary 099. Rankin dates the first command
+module release that has the code, Colossus 2, to April 1969.</p>
 <p>The paperwork fits, but does not say “copied”. In April 1968 NASA’s
 Bill Tindall wrote that he had been pushing “to get the capability back
 into the command module computer program” for the CSI and CDH rendezvous
@@ -454,17 +454,21 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/TIME_OF_
 </blockquote>
 <p>It never knew which body it was falling toward, so it never needed
 changing.</p>
-<p>The new part was the last 7-9% of each program, mostly the landing
-and a rendezvous upgrade. The rest had flown before and would fly again,
-and even the code that filled Apollo 8’s empty room had been written for
-the lunar module first.</p>
 <hr />
-<p><strong>Next:</strong> <a href="17-the-bugs-that-flew.html">The Bugs
-That Flew to the Moon</a><br />
-Twenty-five known faults flew to the Moon in the lunar module. Two came
-up in flight.</p>
+<p><strong>Next:</strong> <a href="10-the-people-in-the-code.html">The
+People in the Code</a><br />
+The restart code empties the computer with routines called ENEMA,
+KLEENEX and MR.KLEAN, and the keyboard code quotes Shakespeare.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-05 three-track
+pass: opens on a moment (Apollo 8 leaving for the Moon with an empty
+room), and the trip back to Sundance and its 85% now waits for “Code
+that changed spacecraft” (the “inside routines” basis and the Apollo 9
+gloss moved there with it), so it no longer echoes Two Spacecraft’s
+opening; “This post traces…” cut; closing ends on CALCTFF’s owner-kept
+line, the 7-9% recap cut (the number stays in “Before Apollo 11”);
+teaser to The People in the Code written.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-05 series
 frame applied (blog/outlines/series-frame-2026-12-05.md): dek is the
 frame question; retold as a mystery (Apollo 8’s empty room for P32-P33,

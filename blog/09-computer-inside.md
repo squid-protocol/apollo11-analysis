@@ -149,14 +149,14 @@ Pick any orange line in the [interpreter viewer](../interpreter/index.html#Lumin
 
 ## Then and now
 
-The interpreter has relatives. IBM's Speedcoding for the 701 (1953) and Steve Wozniak's SWEET16 for the Apple II (1977) were interpreters written for the same reason, to give a weak machine instructions it lacked at the cost of speed. Java's virtual machine and Python's bytecode, two common ways of running programs today, work the same way, though mostly so that programs can move between computers. A modern programmer finds the slow parts of a program with a profiler, a tool that times each part. The Apollo team did the same by hand. They paid for the convenient language where time was cheap and dropped to the machine where it was not.
+The interpreter has relatives. Java's virtual machine and Python's bytecode, two common ways of running programs today, work the same way, though mostly so that programs can move between computers. A modern programmer finds the slow parts of a program with a profiler, a tool that times each part. The Apollo team did the same by hand.
 
-`DELTIME` pays that price four times in 31 lines.
+The closest relatives were built for the same squeeze, to give a weak machine instructions it lacked at the cost of speed. IBM's Speedcoding did it for the 701 in 1953. In 1977 Steve Wozniak did it again, with an imaginary machine called SWEET16 that ran inside the Apple II.
 
 ---
 
 **Next:** [Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md)\
-Everything that changed in flight lived in 2,048 words, and the margins say who could use each one, and when.
+In the lunar module, the planned time of touchdown was stored on top of a matrix the code calls "ESSENTIALLY UNSHARABLE".
 
 ## Before publishing
 
@@ -165,6 +165,7 @@ Everything that changed in flight lived in 2,048 words, and the margins say who 
 - [x] 2026-12-04 review fixes, checked in source and summary.json: "one 15-bit word at a time" corrected (DCA/DAS/DXCH); savings model no longer anchored on the add (1 word per op); cross product costed as a call, not 42 words; VXV "plus a shared tail"; sign rule for opcode vs store words (INTERPRETER.agc:98-101); +1 offset frees zero for EXIT (:110); superbank caveat; RTB named; "every word" claims dropped; table moved to METHODS with the 36,220-of-36,539 split; Kepler price quote replaced by a link (post 5 owns it); TRNSPSPD pair added with word counts; landing guidance and SERVICER shares qualify the math/control split; 99.6% shared line; JVM framing replaced by Speedcoding and SWEET16; third lesson cut; links by title.
 - [x] 2026-12-05 owner review (print copy) applied: opening rewritten to lead with the memory limit (savings figure from the model, 9% to 31% LM); sections reordered to saved / cost / how it worked; TRNSPSPD both-ways section cut (the methods page and the METHODS comment above still describe it, and post 11 tells it); "predicts orbits" to "calculates orbits".
 - [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): dek is now the post's question; opening moved from the rope recap (post 01 owns it; one clause and a link remain) to `DELTIME` switching language four times in 31 lines (checked, lines 876-906); owner's memory-first paragraph and survival image kept; thesis line added at the end of the opening; ending answers the question and echoes `DELTIME`; old hand-off replaced by the Next footer; glossary moved above "Then and now"; "Part 2 of 12" dropped; profiler and Java/Python glossed. The 36,864 and 2,048 figures now live in posts 01 and 03 (2,048 stays in the footer question).
+- [x] 2026-12-05 three-track pass: opening (`DELTIME`) unchanged; closing no longer echoes `DELTIME` or ends on the "paid for the convenient language" lesson, and now ends on Speedcoding and SWEET16 (same facts, reordered); Next teaser now the touchdown time stored over the "ESSENTIALLY UNSHARABLE" W matrix (post 03, line 1348/1359).
 - [ ] Laning: "had written one of the first algebraic compilers, for MIT's Whirlwind computer in the early 1950s" (the Laning-Zierler system, 1954; Knuth and Trabb Pardo, "The Early Development of Programming Languages", 1976). Confirm and cite; the Mars-probe clause is cut (fact-check 2026-12-03).
 - [ ] Speedcoding (IBM 701, 1953, Backus) and SWEET16 (Wozniak, 1977): confirm dates and add sources.
 - [ ] Owner call: the outline's takeaway names Java and Python; the HN review says their motive is portability, not space. The text keeps them as "same mechanism, different motive".

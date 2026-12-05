@@ -18,9 +18,11 @@ Credit rule: the faults are MIT's and its reviewers' findings from 1969; the che
 
 ## 1,411 flags
 
-An engineer is handed 1,411 flags, raised by automatic checks run over the program that landed Apollo 11. Each one points at code that might be a mistake, and each needs a person to decide it. A few of them mark faults that really flew to the Moon. In a sample we read, about seven in ten were harmless. Which of them matter?
+An engineer is handed 1,411 flags, raised by automatic checks run over the program that landed Apollo 11. Each one points at code that might be a mistake, and each needs a person to decide it. A few of them mark faults that really flew to the Moon. In a sample we read, about seven in ten were harmless, and telling the two apart is the engineer's job.
 
-A *linter* is a program that reads source code and flags patterns that are often mistakes, and the flags come from three simple checks of that kind. The first, an alias check, flags `ZOOM = P40ZOOMA` on its first run, along with 56 others. That line could have left the engine at low thrust after a badly timed restart ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) tells the story). By our count, Apollo 11's lunar module flew with 25 faults that MIT's memos record and Apollo 12's program fixed. How many would simple automatic checks of today's kind have caught, and at what cost?
+Until now the series has read the code on its own terms. The last two posts set it beside today's practice, starting with the cheapest help a modern team would bring. A *linter* is a program that reads source code and flags patterns that are often mistakes, and the 1,411 flags come from three simple checks of that kind.
+
+The answer key is the list of faults told in [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md). By our count, Apollo 11's lunar module flew with 25 faults that MIT's memos record and Apollo 12's program fixed. The first check, an alias check, flags `ZOOM = P40ZOOMA` on its first run, along with 56 others. That line, the throttle fault in the same post, could have left the engine at low thrust after a badly timed restart.
 
 ## Three checks, written down first
 
@@ -66,18 +68,19 @@ The [methods page](methods/13-the-bugs-that-flew.md#the-three-checks-study) give
 
 ## The trade
 
-On these three checks, the trade comes out like this. Four of the 25 flown faults would probably have been stopped before a listing was printed, at the price of about 166 questions for engineers who knew which programs could run together. The other 21 were found in 1969 by tests, simulators and outside reviewers.
+On these three checks, the trade comes out like this. Four of the 25 flown faults would probably have been stopped before a listing was printed, at the price of about 166 questions for engineers who knew which programs could run together. The other 21 were found in 1969 by tests, simulators and outside reviewers. So was the `ZOOM` line, in a memo TRW's engineers sent MIT in April 1969 after reading a printed listing.
 
 ---
 
 **Next:** [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md)\
-The scheduler, the restarts and the plan for what to drop, set beside the flight software of today.
+A lander on Mars that kept resetting itself in July 1997, and a fix sent up from Earth that Apollo's woven rope could never have taken.
 
 ## Before publishing
 
 - [ ] Owner: placement (drafted as post 14, after "The Bugs That Flew to the Moon").
 - [x] 2026-12-04: light review of the new parts applied (blog/reviews/post14-would-modern-tooling-have-helped-2026-12-04/light-review.md): subtitle names the 4 as the designed-for faults; linter defined and scoped to our alias check; restart, TRW, Eyles and LNY labels introduced; 16 keystrokes as one of three steps; "by our count"; LNY-64 reading credit, LNY-81 miss and "about 210 of 1,269" disclosed.
 - [x] 2026-12-05 series frame (blog/outlines/series-frame-2026-12-05.md): subtitle is now the post's question; new opening on an engineer facing the 1,411 flags (publisher's arc), with ZOOM cut to one clause and a link to post 13, its home (the 26-second window, TRW's April 1969 listing read, LNY-64 and Eyles's 16-keystroke recovery are told there); "Can we trust the numbers?" and the methods-page line moved above "The trade", which now ends the post; Next footer to post 15. New opening not yet reviewed.
+- [x] 2026-12-05 three-track pass: opening no longer ends on a question or re-asks the dek; a short paragraph introduces the closing pair (the code set beside today's practice); the faults are named as the 25 in The Bugs That Flew to the Moon, with the link, for readers arriving from The People in the Code; closing now ends on TRW's April 1969 listing read (told in post 13); teaser for post 15 rewritten around Pathfinder and the rope.
 
 ## Sources
 

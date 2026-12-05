@@ -4,7 +4,7 @@ subtitle: "How Apollo 11 implemented priority scheduling, interrupts and overflo
 ---
 
 <!--
-DRAFT for gitgalaxy.io: series post 5 (Part 2, "The landing"), file 16. Planning copy, kept in the repo.
+DRAFT for gitgalaxy.io: series post 5 ("The machine", 5 of 5), file 16. Planning copy, kept in the repo.
 Outline: blog/outlines/part2-3-landing-and-failure.md, "Post 5. Math Against the Clock", with the owner's edits of
 2026-12-03 evening (the 2 s vs 4 s question up front). Drafted 2026-12-04 from blog/03-math-in-slices.md (old post 5)
 and the timing half of math-against-the-clock.md (old post 4). First draft 458293f; revised 2026-12-04 after four reviews (blog/reviews/post05-math-against-the-clock-2026-12-04.md).
@@ -79,9 +79,9 @@ METHODS PAGE additions (2026-12-04 review):
 
 ![Rendezvous and docking, Apollo 11, mission time 128:03:00, Monday 21 July, 5:35 PM EDT. The lunar module computer (Luminary 099) runs P20 radar tracking, then P32 CSI, P33 CDH, P34 TPI and P35; the command module computer (Comanche 055) runs P20 tracking and P72-P75 to check Eagle's burns.](img/stills/phase-09.png)
 
-The routine that aims the lunar module's burns to close on the command module carries a stopwatch in its header. It prices itself at .105 seconds to set up, .069 to finish, "PLUS .205 SECONDS FOR EACH ITERATION." A few lines down it makes a promise. "TWENTY ITERATIONS ARE SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS." Twenty tries at that price come to about 4.3 seconds of computing. The navigation it shared the machine with ran every two.
+*Eagle* lifted off the Moon at 1:54 PM Eastern on Monday 21 July and set off after *Columbia*. The routine that aimed the lunar module's burns to close the gap carries a stopwatch in its header. It prices itself at .105 seconds to set up, .069 to finish, "PLUS .205 SECONDS FOR EACH ITERATION." A few lines down it makes a promise. "TWENTY ITERATIONS ARE SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS." Twenty tries at that price come to about 4.3 seconds of computing. The navigation it shared the machine with ran every two.
 
-So how do you fit a four-second calculation into a computer that must steer every two seconds? A busy website has the same problem. Visitors arrive faster than the servers can answer them, the line grows, and something has to give. Today the answers have familiar names: a time budget for each piece of work, interrupts for what cannot wait, a scheduler that ranks the rest, and a plan for what to drop under load. The programmers at MIT needed every one of them on a single small processor, and they wrote the software for each one themselves.
+Fitting a four-second calculation into a two-second beat is a problem a busy website would recognize. Visitors arrive faster than the servers can answer them, the line grows, and something has to give. Today the answers have familiar names: a time budget for each piece of work, interrupts for what cannot wait, a scheduler that ranks the rest, and a plan for what to drop under load. The programmers at MIT needed every one of them on a single small processor, and they wrote the software for each one themselves.
 
 The routine solves Lambert's problem, which asks what velocity will carry a spacecraft from here to there in a given time. Its header:
 
@@ -233,12 +233,14 @@ The usual alternative was a fixed timetable: every piece of work gets a fixed sl
 
 The program that flew mixed the two. Jobs took turns by rank, but navigation was tied to a timetable, READACCS every two seconds whether or not the last pass was done. The alarms came from that mix. The timed half kept handing over work, and the ranked half ran out of room to queue it. Eyles and his colleagues later worked out "variable SERVICER, in which the guidance period was allowed to stretch if it needed to", so navigation could never pile up behind itself. It never flew. The emulator's **Scheduler design** switch runs all three on the same load; the two that never flew are our sketches, and the methods page lists what they assume. Designers of real-time software still weigh the same trade; [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md) follows it into today's flight software.
 
-The flown mix had no way to stretch the beat, so the programmers planned for it to overrun. Years in advance, they decided which work a restart would throw away and which it would bring back.
+The flown mix had no way to stretch the beat, so the programmers planned for it to overrun.
+
+The machine would never give them more time. So they built a way to lose work safely, with a restart that kept the spacecraft's numbers and checkpoints that said what to bring back. It was woven into the rope months before launch, and it waited there for a beat that ran long.
 
 ---
 
 **Next:** [Program Alarm](04-program-alarm.md)\
-On the way down to the Moon, the plan for dropping work was used for real.
+The flight begins a little over seven minutes from the surface of the Moon, with Neil Armstrong asking Houston for a reading on a 1202.
 
 ## Before publishing
 
@@ -247,6 +249,7 @@ On the way down to the Moon, the plan for dropping work was used for real.
 - [x] 2026-12-04 review fixes, each checked in the source: hook reframed (4.3 s is computing time with the beat off; 5 tries with it on); S40.9 named as the AVEGFLAG-on caller (P40-P47.agc:524-528, 1124-1126, 1155-1169); SOLNSW is not read by INITVEL; interpreter yields once per instruction word (INTERPRETER.agc:88-93; R30.agc:294-295); Waitlist is a software list; "flying the spacecraft" corrected (autopilot runs in interrupts); Lambert is rendezvous targeting, not ascent; job also yields by sleeping; "biggest so ranked low" cut; boxcar quote ellipsis restored; "a priori" restored (fact-check-2026-12-03 line 108); "seven was never the LM's" cut (Sundance306ish DEC 6); emulator orbit job labeled a stand-in; restart says what is kept; FINDVAC asks for a VAC area first (EXECUTIVE.agc:154-160); "seven minutes before touchdown"; Aldrin display-loss line moved to Program Alarm's ownership; deep dives moved to METHODS.
 - [x] 2026-12-05 owner review applied: subtitle "How Apollo 11 implemented priority scheduling, interrupts and overflows on a limited compute budget"; body restructured around the modern concepts, each section opening with what a modern system does; "predicts" -> "calculates" (Kepler); "attitude" kept (the autopilot holds orientation, not height) with "which way it pointed" added.
 - [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md, trial branch series-frame-trial): opens on Lambert's stopwatch (publisher's draft) instead of the 1202; frame question posed in paragraph 2; descent still (phase-06.png) under the draft note; "Part 5 of 12" dropped; the 4:10 PM line and the 1202-at-the-landing retelling cut (Program Alarm owns them; the "EXECUTIVE OVERFLOW" citation moved to the overflow section); READACCS's missing check moved into the overflow section as the turn, after SETITCTR; web-server, JavaScript, game and mutex comparisons given everyday glosses (doorbell, meeting chair, caller hanging up, restaurant waiting list, game save points); JavaScript `await` analogy replaced by the meeting; ending answers the question (price, slice, cap, plan what to drop); Next footer to Program Alarm. Body prose 3,297 -> 3,208 words (code blocks, still and footer excluded).
+- [x] 2026-12-05 three-track pass: opening now starts on a moment (*Eagle*'s liftoff from the Moon, 1:54 PM Eastern, 21 July, as in post 01 and the Mission Report) so it no longer shares the code-comment device with post 02, then reaches Lambert's stopwatch; the re-asked question ("how do you fit a four-second calculation...") cut; closing keeps "The flown mix..." and adds a short paragraph that lands the track question once (no more time from the machine, so a way to lose work safely, woven in months before launch) without retelling the alarms; the "Years in advance" line cut (the checkpoint section already says it); Next teaser now Armstrong's request for a reading on a 1202 (Program Alarm's opening) and names the new track lightly; draft note no longer says Part 2.
 - [ ] Owner call: headline. Title kept as "Math Against the Clock"; the 2026-12-05 review set the subtitle only. The publisher's alternative was "Twenty Tries, Two Seconds: How Apollo 11's Computer Budgeted Its Math".
 - [ ] Post 15 refers to this post's section "Timetable or priority" by name; the heading is kept. Other section names changed on 2026-12-05.
 - [ ] Owner call: post 6 ("Program Alarm") should cut its own mechanism explanation to a link here (publisher's split: post 5 = mechanism, post 6 = the day).

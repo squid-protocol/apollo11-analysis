@@ -31,7 +31,7 @@
 they allowed to?</p>
 </header>
 <!--
-DRAFT for gitgalaxy.io: series post 13 (placement is the owner's call; it closes "The code as a record").
+DRAFT for gitgalaxy.io: series post 10 (owner 2026-12-05: it opens "The record").
 Evidence: research/fixes-after-apollo11/FINDINGS.md and catalogue-099-116.md (every LUMINARY memo item from
 revision 100 to 116, matched to code). Anomaly reports LNY-63 and LNY-89 read from the page images, not OCR.
 Interactive: bugs/index.html, built by tools/bugs_data.py from bugs/spec.json (every highlighted line checked).
@@ -39,6 +39,9 @@ Owns: the anomaly reports, the flown faults, the bug viewer. Program Alarm owns 
 Flyers owns what changed after Apollo 11 in general.
 Credit rule: these are MIT's findings, recorded in 1969. We matched them to the code; we did not discover them.
 -->
+<p class="track">
+The record · 1 of 4
+</p>
 <blockquote>
 <p><strong>Draft.</strong> Every bug here was found and written down by
 MIT’s Instrumentation Laboratory or its reviewers, most of them before
@@ -60,7 +63,10 @@ line flew to the Moon anyway, along with about two dozen other faults.
 Every software team ships with a list of known bugs. The Apollo team’s
 list survives, typed on forms, signed and dated, and so does the code it
 describes. So, nearly sixty years on, each bug report can be read next
-to the lines it describes.</p>
+to its lines. Read that way, with its paperwork beside it, the code
+becomes a record of how it was made, carried from flight to flight,
+fixed and signed. The known bugs are a good place to start reading
+it.</p>
 <h2 id="how-a-bug-was-written-down">How a bug was written down</h2>
 <p>When anyone found a fault in the lunar module’s program, MIT logged
 it as a Software Anomaly Report, numbered LNY-1, LNY-2 and so on, on a
@@ -76,7 +82,7 @@ program held 25 faults that Apollo 12’s had fixed. The <a
 href="../research/fixes-after-apollo11/catalogue-099-116.html">full
 catalogue</a> gives every item, its memo and its lines, and the <a
 href="../bugs/index.html">bug viewer</a> shows 14 of them line by line.
-The rest of this post covers the ones with the best stories.</p>
+The sections below cover the ones with the best stories.</p>
 <h2 id="the-throttle-that-would-not-come-up">The throttle that would not
 come up</h2>
 <p>The landing burn began with the engine at low thrust. Twenty-six
@@ -263,17 +269,23 @@ flight.</p>
 <p>Each fault was fenced in. A program note, an avoidance procedure or a
 crew workaround covered it until a fix could be built, tested and
 released. Most of these faults needed a restart in a particular window,
-a failed engine or radar, or a rare sequence of keys, and no document
-says the flight produced those conditions. The two exceptions are above:
-the radar that stole time in the descent, and the uplink in LNY-89.</p>
+a failed engine or radar, or a rare sequence of keys. No document says
+the flight produced those conditions, except for the radar in the
+descent and the uplink in LNY-89. The fence around <code>ZOOM</code> was
+the 16 keystrokes in Eyles’s memo, written out for a crew that never had
+to type them.</p>
 <hr />
-<p><strong>Next:</strong> <a
-href="18-would-modern-tooling-have-helped.html">Would Modern Tooling Have
-Helped the Apollo 11 Project?</a><br />
-Three automatic checks run over the flown code, and 1,411 flags to read
-by hand.</p>
+<p><strong>Next:</strong> <a href="11-two-spacecraft-one-program.html">Two
+Spacecraft, One Program</a><br />
+Pinball, the keyboard code Aldrin leaned on during the landing, also ran
+in <em>Columbia</em>, and 96.5% of its main file’s code lines match.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-05 three-track
+pass: opening (Eyles’s memo, a document) now introduces the record track
+in one sentence; closing ends on the 16 keystrokes no one had to type,
+not on a recap of the exceptions; teaser to Two Spacecraft written
+(Pinball, 96.5%); top comment renumbered to post 10.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-05: Eyles’s
 “never corrected” added to the radar paragraph (revised Tales,
 doneyles.com). His 2004 conference copy (klabs.org) says the phasing

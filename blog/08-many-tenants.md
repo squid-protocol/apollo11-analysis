@@ -49,7 +49,7 @@ METHODS PAGE (moved out of the body):
 
 > **Draft.** Post 3. Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca, and link to their lines. "Tenant" is our word, not the programmers'; the methods notes say how we counted.
 
-Here is a travel hack for the truly broke. Book one hotel room for three guests whose stays never overlap. Each guest has the room to themselves, nobody ever meets, and the bill covers one room instead of three. Apollo 11 faced the same squeeze. How did everything that changed in flight fit in 2,048 words? The programmers at MIT's Instrumentation Laboratory ran the working memory like that hotel room, booking the same words to different jobs at different times. They planned every booking before launch and kept the ledger in the margins of the code.
+Here is a travel hack for the truly broke. Book one hotel room for three guests whose stays never overlap. Each guest has the room to themselves, nobody ever meets, and the bill covers one room instead of three. The programmers at MIT's Instrumentation Laboratory ran Apollo 11's working memory like that hotel room, booking the same words to different jobs at different times. They planned every booking before launch and kept the ledger in the margins of the code.
 
 In the lunar module's computer, one word of working memory had three names. To the rendezvous navigation it was the first word of `W`, a block of 162 words recording how unsure the computer was about where the other spacecraft was. To the landing program it was `TLAND`, the planned time of touchdown. To the factory test programs it was `AZIMUTH`. Nobody minded, because the three never needed the word at the same time, and the programmers wrote that down beside it. More than a third of the working memory that Apollo 11's code names was shared this way. Some shared words had two guests, and the busiest had five.
 
@@ -189,7 +189,7 @@ The Apollo programmers had no such tool. They kept the rules next to the names, 
 ---
 
 **Next:** [Every Bit Had a Price](15-every-bit-had-a-price.md)\
-A computer with no decimal point, and the programmers who placed one by hand for every number it held.
+The lunar module's position was stored as three plain fractions, and only a comment said how to make them meters.
 
 ## Before publishing
 
@@ -197,6 +197,7 @@ A computer with no decimal point, and the programmers who placed one by hand for
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post03-many-tenants-2026-12-04.md): long sentences split, tenant definition and counts reworded, E1's link to the 1201/1202 alarms moved up, passives and colon setups cut; the E5,1610 rule sentence kept (W's size is not the whole rule in the source).
 - [x] 2026-12-04 review fixes, each checked in source: TLAND is a pad load (W-MATRIX PADLOADS, :1353-1357) over a W the file calls ESSENTIALLY UNSHARABLE (:1348); E5,1610 is four rendezvous tenants kept apart by W's size (Comanche :2471, :2782), not by phase; flight-code interlocks added (TESTXACT, CHKPOOH, P63 terminating P20/P25); "nothing would sound" corrected (LNY-44's symptom was a 1201); "label on each variable" corrected (most names carry no tag); 1201 vs 1202 left to post 5; landing-display overlay is number 4, not 3; E4 described from its own header; TRAKLATV PRM noted; /AFC/ two words; "MIT's own" corrected; LNY-81 against Luminary 99 added as the payoff ("ascent simulation" not confirmed, dropped); 4 KB "counting parity"; core keeps its contents; Rankin [sic] confirmed (fact-check line 25); union/ownership analogy replaced by COMMON/EQUIVALENCE and Keil 8051 overlaying; margin quotes moved to post 12; trust section and table to METHODS; links by title.
 - [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): the question "How did everything that changed in flight fit in 2,048 words?" posed in the opening (owner's title, subtitle and hotel hook kept); "one used word in five or six" now told once, with the counts in "Who lives where"; "A very small house" renamed "A very small hotel", "What it teaches" renamed "The ledger"; ending answers the question with the margin ledger, then the Next footer to Every Bit Had a Price; the "Memory was one budget..." hand-off and "Part 3 of 12" removed.
+- [x] 2026-12-05 three-track pass: the re-asked question ("How did everything that changed in flight fit in 2,048 words?") cut from the hotel opening; closing (the ledger in the one file everyone edited) kept; Next teaser now the position comment from post 04 (SERVICER.agc:1065) instead of a paraphrase of its subtitle.
 - [ ] Owner call: the three lessons are kept (outline) but rewritten as plain paragraphs; the HN review would cut them.
 - [ ] Trace W's 6x6 / 9x9 use through P20, P32-P35 to say exactly when E5,1610's tenants may use the word (the text says we have not).
 - [ ] Publish tools/erasable_map.py with the post, with one command line (HN review).

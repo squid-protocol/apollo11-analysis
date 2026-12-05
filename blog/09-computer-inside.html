@@ -62,6 +62,9 @@ METHODS PAGE (moved out of the body):
 - Saving model: (8,263 x k) - (11,275 + 2,076) for k = 2, 3. The 8,263 include 610 STORE and 250 EXIT.
 - Interpreter shared 99.6% between Comanche 055 and Luminary 099: shared_code/FINDING.md line 19 (outline said 99.7%).
 -->
+<p class="track">
+The machine · 2 of 5
+</p>
 <blockquote>
 <p><strong>Draft.</strong> Code quotes come from Luminary 099 (the lunar
 module’s program) and Comanche 055 (the command module’s), Virtual AGC
@@ -324,22 +327,20 @@ over two or three 15-bit words for more digits.</li>
 </ul>
 </details>
 <h2 id="then-and-now">Then and now</h2>
-<p>The interpreter has relatives. IBM’s Speedcoding for the 701 (1953)
-and Steve Wozniak’s SWEET16 for the Apple II (1977) were interpreters
-written for the same reason, to give a weak machine instructions it
-lacked at the cost of speed. Java’s virtual machine and Python’s
+<p>The interpreter has relatives. Java’s virtual machine and Python’s
 bytecode, two common ways of running programs today, work the same way,
 though mostly so that programs can move between computers. A modern
 programmer finds the slow parts of a program with a profiler, a tool
-that times each part. The Apollo team did the same by hand. They paid
-for the convenient language where time was cheap and dropped to the
-machine where it was not.</p>
-<p><code>DELTIME</code> pays that price four times in 31 lines.</p>
+that times each part. The Apollo team did the same by hand.</p>
+<p>The closest relatives were built for the same squeeze, to give a weak
+machine instructions it lacked at the cost of speed. IBM’s Speedcoding
+did it for the 701 in 1953. In 1977 Steve Wozniak did it again, with an
+imaginary machine called SWEET16 that ran inside the Apple II.</p>
 <hr />
 <p><strong>Next:</strong> <a href="08-many-tenants.html">Travel tips! How
 to visit the Moon when your memory budget says no!</a><br />
-Everything that changed in flight lived in 2,048 words, and the margins
-say who could use each one, and when.</p>
+In the lunar module, the planned time of touchdown was stored on top of
+a matrix the code calls “ESSENTIALLY UNSHARABLE”.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
 <li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
@@ -381,6 +382,12 @@ old hand-off replaced by the Next footer; glossary moved above “Then and
 now”; “Part 2 of 12” dropped; profiler and Java/Python glossed. The
 36,864 and 2,048 figures now live in posts 01 and 03 (2,048 stays in the
 footer question).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 three-track
+pass: opening (<code>DELTIME</code>) unchanged; closing no longer echoes
+<code>DELTIME</code> or ends on the “paid for the convenient language”
+lesson, and now ends on Speedcoding and SWEET16 (same facts, reordered);
+Next teaser now the touchdown time stored over the “ESSENTIALLY
+UNSHARABLE” W matrix (post 03, line 1348/1359).</label></p></li>
 <li><p><label><input type="checkbox" />Laning: “had written one of the
 first algebraic compilers, for MIT’s Whirlwind computer in the early
 1950s” (the Laning-Zierler system, 1954; Knuth and Trabb Pardo, “The

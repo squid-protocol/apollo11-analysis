@@ -33,7 +33,7 @@ Each of Apollo 11's two guidance computers held its programs in 72 KB of memory,
 
 [^emoji]: The crew of Apollo 11 did, if you count the emoji's picture. Typed as text, an emoji is tiny: 4 bytes. The picture a screen draws for it can be far bigger. Google's free Noto Emoji set has a 3D-style rocket; at 512 by 512 pixels, saved as a PNG file, it is 210,440 bytes. All the program memory in each guidance computer was 73,728 bytes. That one picture of a rocket is almost three times the size of the programs that flew Apollo 11's spacecraft to the Moon and back. How big the picture is depends on the emoji set and the size. We measured the file `3D/png/512/emoji_u1f680.png` (U+1F680, ROCKET) in Google's [noto-emoji repository](https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png) at commit 99701e0 (26 October 2026): 210,440 bytes, and 210,440 ÷ 73,728 = 2.85. The 73,728 counts every bit of the AGC's program memory, including a check bit in each word (see the next note). Other versions of the same rocket are smaller. The flat (2D) picture at the same size is 36,067 bytes, about half the program memory. The small rocket built into the Noto Color Emoji font (version 2.047, as installed on Ubuntu 24.04) is 3,273 bytes.
 
-A BBC radio series later called this computer [the fourth astronaut](https://www.bbc.co.uk/programmes/w3csz4dn). This post is a field guide to what it was, how the crew talked to it, and what it did on each day of the flight. Along the way it keeps one question in view. How much of the flying was it trusted with?
+A BBC radio series later called this computer [the fourth astronaut](https://www.bbc.co.uk/programmes/w3csz4dn). Like any crewmate, it had limits. The first stretch of this series is about those limits, and about what the programmers built to get around each one.
 
 <div class="podcast">
 <p class="kicker">Listen first</p>
@@ -136,7 +136,7 @@ elsewhere by 1966 (Oettinger, president's letter, CACM vol. 9 no. 8, Aug 1966; A
 (IEEE Software, 2018: https://wehackthemoon.com/sites/default/files/2019-07/what-the-errors-tell-us-3%20%281%29.pdf p. 1).
 Restore it here as a footnote if the owner wants it in the post. -->
 
-Her team planned for every failure they could imagine, and tested until the plan held. Part 3 of this series reads that plan in the code ([Carry On](12-carry-on.md), [The Only Way Home](13-the-only-way-home.md), ["Never Would Happen"](14-never-would-happen.md)).
+Her team planned for every failure they could imagine, and tested until the plan held. Later posts read that plan in the code ([Carry On](12-carry-on.md), [The Only Way Home](13-the-only-way-home.md), ["Never Would Happen"](14-never-would-happen.md)).
 
 We can read their work because people typed it back in. The Virtual AGC project transcribed the MIT printouts by hand, page by page, so the full source of both programs can now be read, assembled and run.
 
@@ -519,7 +519,7 @@ On the Moon no engine is burning and there is nothing to count, so the routine s
 
 POOH is the idle program. The rest of the way down belongs to the parachutes.
 
-For eight days it timed and steered the spacecraft's own engine burns, flew most of the descent and steered the re-entry. The crew chose each program and flew the last of the landing through it. Its last act was to let go.
+For eight days the computer had timed and steered the spacecraft's own engine burns, flown most of the descent and steered the re-entry. Its last act was to let go.
 
 ---
 
@@ -528,7 +528,7 @@ Thirty-one lines of navigation code that change language four times.
 
 ## Listen
 
-This post takes its title from a BBC radio episode:
+The title comes from a BBC radio episode:
 
 - **BBC World Service, *13 Minutes to the Moon*, season 1, episode 5: "The fourth astronaut"** (first broadcast 12 June 2019). The story of the Apollo Guidance Computer; Margaret Hamilton is among the people interviewed. <https://www.bbc.com/audio/play/w3csz4dn>
 - **Science Friday, "The Women Who Brought Us Apollo 11"** (22 July 2016, about 12 minutes). Ira Flatow talks with Nathalia Holt, author of *Rise of the Rocket Girls*, about the women behind Apollo, including Hamilton and the 1201/1202 alarms. <https://www.sciencefriday.com/segments/the-women-who-brought-us-apollo-11/>
@@ -589,6 +589,7 @@ And: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-
 - [x] Review pass 2026-12-03 (`reviews/post01-the-fourth-astronaut-2026-12-03.md`) applied: P72-P75 are the passive-vehicle versions (P34-P35,_P74-P75.agc:127-131), rescue = P32-P35; one outbound correction on the SPS (MR Table 7-III, 26:44:58, 20.9 ft/s) and one homebound on the RCS = P41 (MR §7.4.9, 150:29:57, 4.8 ft/s); binary point; DOI 101:36:14 (MR Table 3-I); "in", not "under the floor of", the lower equipment bay; restart wording; 25,000 ft radar line dropped; ICs from R-700 Vol. III pp. 12-13 and Table 2-I (5,600 gates, 2,800 packages); V99/PRO/V34 from BURN, BABY, BURN 782-787 and 823-826; DSKY widget no longer blinks COMP ACTY and says the verb/noun numbers flash; phase table moved to the methods-page comment; verb/noun reference in a fold-out box.
 - [x] 2026-12-05 series-frame trial (blog/outlines/series-frame-2026-12-05.md): subtitle is now the post's question; a short paragraph after the opening poses the trust question ("how much of the flying was it trusted with?"); "posts 7 to 9" pointer now names Part 3 (and loses a pseudo-cleft); the old hand-off to post 02 replaced by one line that Part 3 returns to the trust question and the standard **Next** footer; "Listen" now sits after the footer as back matter; "1 of 12" dropped from the draft note. No fact, number, quote or citation changed; rope facts (36,864 words, 72 KB, woven at Raytheon, months before launch, unchangeable in flight) stay told in full here as their home post.
 - [ ] Owner calls kept from the review (middle path): emoji opening kept with the caveat in the text; "engineering or faith" cut by the owner (2026-12-05), "the void" removed; closing "let go" line kept. Change any of these if you prefer the reviewers' version.
+- [x] 2026-12-05 three-track pass: the "This post is a field guide" paragraph and its re-asked trust question replaced by two sentences that introduce the machine track (owner's emoji opening, BBC card and Next footer kept); "Part 3 of this series" now "Later posts"; closing reordered to end on the parachutes after the owner's "let go" line, the crew/trust sentence dropped (The flight track carries it); "This post takes its title" in Listen reworded.
 - [ ] The verb/noun picker: spot-check ten verdicts against the Virtual AGC simulator (yaAGC + DSKY).
 - [ ] The animation: owner check for cheesiness level. NEW idea from the outline, not built: a clickable phase strip that shows each phase's line of code.
 - [ ] Retarget links to other posts when the series is published (see the note at the top).

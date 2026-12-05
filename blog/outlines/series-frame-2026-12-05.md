@@ -111,3 +111,19 @@ their dek. Applied:
 Not done (owner calls): series-question wording ("teach us" invites a lesson; publisher offers "What did the hardware
 refuse Apollo 11's programmers, and what did they do instead?"); statement deks of 03, 04, 05 (owner's; 00 now says
 "takes up one question" instead of promising a question subtitle); "For the curious" folds for the counting sections.
+
+## Three tracks (owner, 2026-12-05, evening)
+
+The owner: "we have really done software archaeology and project history and have more than 1 guiding question."
+The single series question is retired. Three tracks, each with its own question, then a closing pair:
+
+| Track | Question | Posts (proof numbers) |
+|---|---|---|
+| The machine | What did the hardware refuse the programmers, and what did they build instead? | 01-05 |
+| The flight | What was the computer trusted to decide, and what did it hand back to people? | 06-09 |
+| The record | What does the code itself say about how it was made, reused, fixed and signed? | 10 The Bugs That Flew (leads, owner's choice), 11 Two Spacecraft, 12 Frequent Flyers, 13 The People in the Code |
+| Judged today | Which of their methods are still ours? | 14 Tooling, 15 Architecture (ends the series, back to the start) |
+
+Each post carries a track kicker ("The record · 1 of 4"). Openings and closings were reworked per track for variety
+(no two openings in a track share a device; at most one question opening and one question ending per track; the first
+post of a track introduces it, the last lands its question once; footers tease with a concrete hook).

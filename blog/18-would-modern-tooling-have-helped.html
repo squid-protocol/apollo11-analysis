@@ -28,8 +28,8 @@
 <header id="title-block-header">
 <h1 class="title">Would Modern Tooling Have Helped the Apollo 11
 Project?</h1>
-<p class="subtitle">Would today’s automatic checks have caught them, and
-at what cost?</p>
+<p class="subtitle">Would today’s automatic checks have caught the
+faults that flew, and at what cost?</p>
 </header>
 <!--
 DRAFT for gitgalaxy.io: series post 14, split from post 13 ("The Bugs That Flew to the Moon") on the owner's call,
@@ -39,6 +39,9 @@ Evidence: research/modern-checks/ (REGISTRATION.md 7a253dc, RESULTS.md, AMENDMEN
 sample-sort.md, amend2.json). Methods: blog/methods/13-the-bugs-that-flew.md, section "The three-checks study".
 Credit rule: the faults are MIT's and its reviewers' findings from 1969; the checks and the counts are ours.
 -->
+<p class="track">
+Judged today · 1 of 2
+</p>
 <blockquote>
 <p><strong>Draft.</strong> The answer key is MIT’s own record of 25
 faults in Apollo 11’s lunar module program, written down in 1969 and
@@ -50,17 +53,20 @@ two later corrections are dated and published.</p>
 over the program that landed Apollo 11. Each one points at code that
 might be a mistake, and each needs a person to decide it. A few of them
 mark faults that really flew to the Moon. In a sample we read, about
-seven in ten were harmless. Which of them matter?</p>
-<p>A <em>linter</em> is a program that reads source code and flags
-patterns that are often mistakes, and the flags come from three simple
-checks of that kind. The first, an alias check, flags
-<code>ZOOM = P40ZOOMA</code> on its first run, along with 56 others.
-That line could have left the engine at low thrust after a badly timed
-restart (<a href="17-the-bugs-that-flew.html">The Bugs That Flew to the
-Moon</a> tells the story). By our count, Apollo 11’s lunar module flew
-with 25 faults that MIT’s memos record and Apollo 12’s program fixed.
-How many would simple automatic checks of today’s kind have caught, and
-at what cost?</p>
+seven in ten were harmless, and telling the two apart is the engineer’s
+job.</p>
+<p>Until now the series has read the code on its own terms. The last two
+posts set it beside today’s practice, starting with the cheapest help a
+modern team would bring. A <em>linter</em> is a program that reads
+source code and flags patterns that are often mistakes, and the 1,411
+flags come from three simple checks of that kind.</p>
+<p>The answer key is the list of faults told in <a
+href="17-the-bugs-that-flew.html">The Bugs That Flew to the Moon</a>. By
+our count, Apollo 11’s lunar module flew with 25 faults that MIT’s memos
+record and Apollo 12’s program fixed. The first check, an alias check,
+flags <code>ZOOM = P40ZOOMA</code> on its first run, along with 56
+others. That line, the throttle fault in the same post, could have left
+the engine at low thrust after a badly timed restart.</p>
 <h2 id="three-checks-written-down-first">Three checks, written down
 first</h2>
 <p>Modern teams run automatic checks over their code every time they
@@ -186,13 +192,15 @@ every flag.</p>
 flown faults would probably have been stopped before a listing was
 printed, at the price of about 166 questions for engineers who knew
 which programs could run together. The other 21 were found in 1969 by
-tests, simulators and outside reviewers.</p>
+tests, simulators and outside reviewers. So was the <code>ZOOM</code>
+line, in a memo TRW’s engineers sent MIT in April 1969 after reading a
+printed listing.</p>
 <hr />
 <p><strong>Next:</strong> <a
 href="19-would-we-build-it-differently.html">Does the Apollo 11
 Architecture Stand Up to Modern-Day Standards?</a><br />
-The scheduler, the restarts and the plan for what to drop, set beside
-the flight software of today.</p>
+A lander on Mars that kept resetting itself in July 1997, and a fix sent
+up from Earth that Apollo’s woven rope could never have taken.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
 <li><label><input type="checkbox" />Owner: placement (drafted as post
@@ -213,6 +221,14 @@ arc), with ZOOM cut to one clause and a link to post 13, its home (the
 16-keystroke recovery are told there); “Can we trust the numbers?” and
 the methods-page line moved above “The trade”, which now ends the post;
 Next footer to post 15. New opening not yet reviewed.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 three-track
+pass: opening no longer ends on a question or re-asks the dek; a short
+paragraph introduces the closing pair (the code set beside today’s
+practice); the faults are named as the 25 in The Bugs That Flew to the
+Moon, with the link, for readers arriving from The People in the Code;
+closing now ends on TRW’s April 1969 listing read (told in post 13);
+teaser for post 15 rewritten around Pathfinder and the
+rope.</label></li>
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>

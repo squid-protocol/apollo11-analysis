@@ -31,8 +31,6 @@ Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos
 
 Both of Apollo 11's computers carried the same mistake. In the command module and in the lunar module, the Executive, the part of the program that runs jobs, labels its job space "SEVEN SETS OF ELEVEN REGISTERS EACH." ([lunar module](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L162-L162), [command module](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L163-L163)). Neither program had that. Each set had 12 registers in both ("12 REGISTERS PER CORE SET.", [lunar module](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L323-L323), [command module](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L322-L322)), and the lunar module had eight sets. Its own memory map says "EIGHT SETS OF 12 REGISTERS EACH" ([Luminary099 `ERASABLE_ASSIGNMENTS.agc`, line 395](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L395-L395)). The same comment is already in Sundance, the Apollo 9 lunar module program ([Sundance306ish `EXECUTIVE.agc`, line 140](https://github.com/virtualagc/virtualagc/blob/b2608ca/Sundance306ish/EXECUTIVE.agc#L140)), and nobody updated it. When two documents share a copying error, they usually share an ancestor.
 
-When *Eagle* undocked from *Columbia*, it carried one program away from the other. This post follows the shared mistake down to see how much of the two was one program.
-
 ## The two programs
 
 Apollo 11 carried two identical guidance computers (see [The Fourth Astronaut](06-the-fourth-astronaut.md) for the machine). The command module, *Columbia*, ran a program called Comanche 055. The lunar module, *Eagle*, ran Luminary 099. A program is built from *routines*, named pieces that each do one job. Side by side, the two look like separate programs of about the same size.
@@ -249,15 +247,16 @@ Not that we found. Daniel Rankin's 1972 MIT thesis counted how many words change
 
 ## One base, two mission layers
 
-The comment about seven sets of eleven registers was wrong in both computers because both programs came down from one. Apollo 11 flew a single base, the Executive, the Waitlist, the interpreter, Pinball and the orbit math, under two mission layers, landing and ascent in *Eagle* and re-entry in *Columbia*. About half of each program's code lines were that one base, and where both programs have the same routine, 81% of the links are the same.
+When *Eagle* undocked from *Columbia* in lunar orbit, the two computers parted, each with its own copy of the Executive, the Waitlist, the interpreter, Pinball and the orbit math. On top of that base, *Eagle*'s carried landing and ascent, and *Columbia*'s carried re-entry. Both copies of the Executive still described their job space as seven sets of eleven registers.
 
 ---
 
 **Next:** [Frequent Flyers](07-frequent-flyers.md)\
-Apollo 8's program left an empty room, and the code that filled it was written for another spacecraft.
+A routine called `CALCTFF` went to the Moon 16 times with every line intact, because it never knew which body it was falling toward.
 
 ## Before publishing
 
+- [x] 2026-12-05 three-track pass: opening ends on the shared-ancestor sentence (the "This post follows…" line cut; the undocking moved to the close); closing now ends on the undocking scene and the uncorrected comment, not on a restatement of half and 81% (both stay in the body); teaser to Frequent Flyers now CALCTFF's 16 trips, so it no longer previews that post's opening.
 - [x] 2026-12-05 series frame applied: question subtitle; opening on the shared Executive comment (re-checked against b2608ca; Sundance306ish `EXECUTIVE.agc` line 140); undocking still; Aldrin moved to the Pinball paragraph, no clock; wiring and "How we counted" moved late; ending answers, then the Next footer.
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post10-two-spacecraft-one-program-2026-12-04.md): 4 corrections; one dangling modifier, "kind" made "group" to match the four groups, "nineteen" as a numeral.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post10-two-spacecraft-one-program-2026-12-04.md): long sentences split (links count, recount, gimbal, coordinate entries, renamed files), pronouns fixed, 96.5% moved up, pseudo-cleft and double "not" removed.

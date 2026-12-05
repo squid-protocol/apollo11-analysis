@@ -44,7 +44,7 @@ In 2001, at the first conference of MIT's Apollo Guidance Computer History Proje
 
 A sentence in the documentation went in instead. In the same talk she quoted it from memory: "Do not select PO1 mid course." Of that note, after Apollo 8, she said: "I was so happy that that [sic] it was in there." <!-- DECIDED (owner 2026-12-03): "mid course", her spelling "PO1". In the same talk she also gives it as "do not select PO1 during flight." Wired (2015) prints "Do not select P01 during flight." -->
 
-Hamilton's team kept asking what a person at the keyboard might do wrong, and the programs this series reads show it. This post follows one of those warnings into the code.
+Hamilton's team kept asking what a person at the keyboard might do wrong, and the programs this series reads show it. P01 is one of those warnings, followed into the code.
 
 ## Christmas Day, 1968
 
@@ -144,7 +144,7 @@ The rope could not change. The memory that could, the same 2,048 words that had 
 
 ## What nobody foresaw
 
-The flight programs could guard only against what someone had imagined. A child at a simulator showed one mistake a trained crew could make, and the programs written after Apollo 8 refused it. Hamilton had wanted that refusal before the flight. She was allowed a sentence in the documentation, and more than thirty years later she said she was glad it had been there.
+The flight programs could guard only against what someone had imagined. Where they drew the line between their own decisions and the crew's was fixed in the rope for each flight, and it moved from one flight to the next. By Apollo 11 the command module's program no longer let anyone start P01 after liftoff. On Apollo 14 the line moved the other way. People at a keyboard kept the lunar module's program from acting on a switch it had no way to doubt. Hamilton had wanted her refusal before Apollo 8 flew. She was allowed a sentence in the documentation, and more than thirty years later she said she was glad it had been there.
 
 <!-- EDITOR: the 2001 talk, per the expert review, also says controllers went back to "read the program notes" after Apollo 8; the full block could not be re-fetched. Proof the whole 2001 quote and this sentence against the transcript by hand. -->
 
@@ -153,10 +153,11 @@ Knowing only what Lauren had done, would you have spent the memory on the check 
 ---
 
 **Next:** [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md)\
-TEASER-TODO
+The series turns to the paper trail, starting with one line TRW flagged in April 1969 and a 16-keystroke recovery in which "the slightest mistake makes havoc".
 
 ## Before publishing
 
+- [x] 2026-12-05 three-track pass: opening (Hamilton and Lauren) kept, "This post follows one of those warnings" rephrased; closing paragraph now lands the flight track's question (the line between the program's decisions and the crew's, fixed in the rope and moved by Apollo 8 and Apollo 14); closing reader question kept as the track's only question ending; teaser written for The Bugs That Flew (the ZOOM line and the 16-keystroke recovery).
 - [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): subtitle is the post's question (old subtitle kept in the header comment); "Part 9 of 12" dropped; closing question kept; "Part 4 reads the code as a record..." replaced by the Next footer; rope gets a link to post 01. No still (Apollo 8 re-caption owed).
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post09-never-would-happen-2026-12-04.md): 5 corrections; a "he" with no antecedent (now Eyles), a tense slip after her death, one comma moved outside a quotation, "operator error lamp" as in post 8, one British "round".
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post09-never-would-happen-2026-12-04.md): removed three pseudo-clefts and two colon setups, split the NODOP01, Comanche-dating, solder and W-matrix sentences, named the W-matrix and P11 as subjects, cut "the lesson stuck".

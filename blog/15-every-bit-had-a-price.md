@@ -70,7 +70,7 @@ The laptop works that out by itself, because it uses floating point. Each number
 
 We have it that good and hardly notice. Honestly, I never appreciated floating-point computation until this article.
 
-Apollo 11 had none of this. The Apollo Guidance Computer (AGC) had no floating point. Every number it held was a fraction between minus one and one, with the point fixed in one place. How do you fly to the Moon on a computer that cannot move a decimal point? The programmers at MIT's Instrumentation Laboratory decided, for each quantity, how many meters or seconds a full word stood for. Every choice balanced two dangers. Make the range too small and a large value overflows, growing too big to fit. Make it too large and the fine digits fall off the end. They made that choice by hand, again and again, and wrote it in a comment beside the code:
+Apollo 11 had none of this. The Apollo Guidance Computer (AGC) had no floating point. Every number it held was a fraction between minus one and one, with the point fixed in one place. The programmers at MIT's Instrumentation Laboratory decided, for each quantity, how many meters or seconds a full word stood for. Every choice balanced two dangers. Make the range too small and a large value overflows, growing too big to fit. Make it too large and the fine digits fall off the end. They made that choice by hand, again and again, and wrote it in a comment beside the code:
 
 ```
 		STCALL	R1S		# STORE R SCALED AT 2(+24) M.
@@ -211,7 +211,7 @@ The catch is that a small scale only holds a small number. Before each step the 
 
 ## Where the bits went
 
-Each number got only the bits its job needed. The sine got three terms and one word, even during the landing. Positions got two words, at a scale that changed with the body below. The drift from an ideal orbit got its own much finer scale, and the date got three words. A laptop gives every number 64 bits and never asks.
+A laptop gives every number 64 bits and never asks. On the AGC the sine got one word and three terms, even during the landing, and the date got three words.
 
 Precision is not a property of the mathematics. It is a budget you spend, and the Apollo programmers wrote down where they spent every bit.
 
@@ -228,6 +228,7 @@ One routine promised its answer in twenty tries at a fifth of a second each, on 
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post04-every-bit-had-a-price-2026-12-04.md): long citation sentences split (86, 119, 123, 129, 180, 185, 191, 195, 197), "the Kepler routine" named, unclear pronouns fixed, pseudo-cleft cut; closing sentence untouched.
 - [x] 2026-12-04 review fixes, each checked in the source: sine table split into exact-arithmetic and machine rows (stored constants FIXED-FIXED :131/181/208 octal comments; tools/post4/spsin_machine.py); overflow is detected and used (SPSIN TS skip and ARG90, SINGLE_PRECISION_SUBROUTINES.agc:40-70); LSPOS stores amplitude and phase (the phases AARG, BARG, CARG, LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc:82), so the "saves a word" claim is cut; MUNFLAG line and the flag citations moved out; TIME_OF_FREE_FALL quote is line 189; ZONE3LIM is a firing-time limit (ERASABLE_ASSIGNMENTS.agc:1927); OVFIND covers any interpretive overflow; TEPHEM is the time from 1 July before launch (:92-93); QUICTRIG reframed (single-word gimbal angles); one's complement stated; 30-degree table labeled as our model in the text; stored constants shown; error split stated; scale section moved before the sine.
 - [x] 2026-12-05 orchestrator: the owner's key sentence ("Precision is not a property...") restored above the answer paragraph; the frame's no-moral rule does not override the owner's own line. "The only one in the series" dropped (00 and 15 also name hand-planned memory overlays as retired).
+- [x] 2026-12-05 three-track pass: the re-asked question ("How do you fly to the Moon on a computer that cannot move a decimal point?") cut from the opening (laptop and distance-to-the-Moon opening kept); the closing's five-item summary cut to the laptop against two of the AGC's choices, still ending on the owner's sentence; Next teaser unchanged (a concrete Lambert hook).
 - [ ] Figures (publisher): static "bit ruler" and a sine error chart; fix the tab-aligned scale header for phones.
 
 - [ ] Re-run the 30-degree walk-through on yaAGC (SPSIN with A = 2731, octal 05253) and correct the table if any last digit differs (our model truncates each product to 14 bits; the real MP and DDOUBL keep more of the low word).

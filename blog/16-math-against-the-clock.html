@@ -31,7 +31,7 @@
 interrupts and overflows on a limited compute budget</p>
 </header>
 <!--
-DRAFT for gitgalaxy.io: series post 5 (Part 2, "The landing"), file 16. Planning copy, kept in the repo.
+DRAFT for gitgalaxy.io: series post 5 ("The machine", 5 of 5), file 16. Planning copy, kept in the repo.
 Outline: blog/outlines/part2-3-landing-and-failure.md, "Post 5. Math Against the Clock", with the owner's edits of
 2026-12-03 evening (the 2 s vs 4 s question up front). Drafted 2026-12-04 from blog/03-math-in-slices.md (old post 5)
 and the timing half of math-against-the-clock.md (old post 4). First draft 458293f; revised 2026-12-04 after four reviews (blog/reviews/post05-math-against-the-clock-2026-12-04.md).
@@ -99,6 +99,9 @@ METHODS PAGE additions (2026-12-04 review):
 - The emulator's orbit job is a stand-in: R30's V82GON1 (R30.agc:292-334) computes with the time-of-free-fall routines,
   not Kepler.
 -->
+<p class="track">
+The machine · 5 of 5
+</p>
 <blockquote>
 <p><strong>Draft.</strong> Code quotes come from Luminary 099, the
 program that flew in Apollo 11’s lunar module (Virtual AGC
@@ -115,21 +118,22 @@ computer (Luminary 099) runs P20 radar tracking, then P32 CSI, P33 CDH,
 P34 TPI and P35; the command module computer (Comanche 055) runs P20
 tracking and P72-P75 to check Eagle’s burns.</figcaption>
 </figure>
-<p>The routine that aims the lunar module’s burns to close on the
-command module carries a stopwatch in its header. It prices itself at
-.105 seconds to set up, .069 to finish, “PLUS .205 SECONDS FOR EACH
-ITERATION.” A few lines down it makes a promise. “TWENTY ITERATIONS ARE
-SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS.” Twenty
-tries at that price come to about 4.3 seconds of computing. The
-navigation it shared the machine with ran every two.</p>
-<p>So how do you fit a four-second calculation into a computer that must
-steer every two seconds? A busy website has the same problem. Visitors
-arrive faster than the servers can answer them, the line grows, and
-something has to give. Today the answers have familiar names: a time
-budget for each piece of work, interrupts for what cannot wait, a
-scheduler that ranks the rest, and a plan for what to drop under load.
-The programmers at MIT needed every one of them on a single small
-processor, and they wrote the software for each one themselves.</p>
+<p><em>Eagle</em> lifted off the Moon at 1:54 PM Eastern on Monday 21
+July and set off after <em>Columbia</em>. The routine that aimed the
+lunar module’s burns to close the gap carries a stopwatch in its header.
+It prices itself at .105 seconds to set up, .069 to finish, “PLUS .205
+SECONDS FOR EACH ITERATION.” A few lines down it makes a promise.
+“TWENTY ITERATIONS ARE SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE
+WITHOUT GUESS.” Twenty tries at that price come to about 4.3 seconds of
+computing. The navigation it shared the machine with ran every two.</p>
+<p>Fitting a four-second calculation into a two-second beat is a problem
+a busy website would recognize. Visitors arrive faster than the servers
+can answer them, the line grows, and something has to give. Today the
+answers have familiar names: a time budget for each piece of work,
+interrupts for what cannot wait, a scheduler that ranks the rest, and a
+plan for what to drop under load. The programmers at MIT needed every
+one of them on a single small processor, and they wrote the software for
+each one themselves.</p>
 <p>The routine solves Lambert’s problem, which asks what velocity will
 carry a spacecraft from here to there in a given time. Its header:</p>
 <pre><code># ... THE AGC COMPUTATION TIME IS APPROXIMATE-
@@ -549,13 +553,16 @@ the same trade; <a href="19-would-we-build-it-differently.html">Does the
 Apollo 11 Architecture Stand Up to Modern-Day Standards?</a> follows it
 into today’s flight software.</p>
 <p>The flown mix had no way to stretch the beat, so the programmers
-planned for it to overrun. Years in advance, they decided which work a
-restart would throw away and which it would bring back.</p>
+planned for it to overrun.</p>
+<p>The machine would never give them more time. So they built a way to
+lose work safely, with a restart that kept the spacecraft’s numbers and
+checkpoints that said what to bring back. It was woven into the rope
+months before launch, and it waited there for a beat that ran long.</p>
 <hr />
 <p><strong>Next:</strong> <a href="04-program-alarm.html">Program
 Alarm</a><br />
-On the way down to the Moon, the plan for dropping work was used for
-real.</p>
+The flight begins a little over seven minutes from the surface of the
+Moon, with Neil Armstrong asking Houston for a reading on a 1202.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
 <li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
@@ -602,6 +609,18 @@ waiting list, game save points); JavaScript <code>await</code> analogy
 replaced by the meeting; ending answers the question (price, slice, cap,
 plan what to drop); Next footer to Program Alarm. Body prose 3,297 -&gt;
 3,208 words (code blocks, still and footer excluded).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 three-track
+pass: opening now starts on a moment (<em>Eagle</em>’s liftoff from the
+Moon, 1:54 PM Eastern, 21 July, as in post 01 and the Mission Report) so
+it no longer shares the code-comment device with post 02, then reaches
+Lambert’s stopwatch; the re-asked question (“how do you fit a
+four-second calculation…”) cut; closing keeps “The flown mix…” and adds
+a short paragraph that lands the track question once (no more time from
+the machine, so a way to lose work safely, woven in months before
+launch) without retelling the alarms; the “Years in advance” line cut
+(the checkpoint section already says it); Next teaser now Armstrong’s
+request for a reading on a 1202 (Program Alarm’s opening) and names the
+new track lightly; draft note no longer says Part 2.</label></p></li>
 <li><p><label><input type="checkbox" />Owner call: headline. Title kept
 as “Math Against the Clock”; the 2026-12-05 review set the subtitle
 only. The publisher’s alternative was “Twenty Tries, Two Seconds: How

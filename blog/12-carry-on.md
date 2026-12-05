@@ -131,7 +131,7 @@ Most of the 58 are plainer. When the landing radar's antenna is not in position 
 
 Seven places call PRIOLARM, which flashes the alarm code on the display and offers the crew three keys' worth of choices: give up the program, proceed, or try again. Seven more light the lamp first and then put up the same flashing question; the star that can't be found is one of them. The landing radar asks this way if its antenna has not moved to its second position partway down ([SERVICER.agc:1647-1651](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1647-L1651)). Most of the rest are in the rendezvous radar programs, for example when the command module is more than 400 nautical miles away ([P20-P25.agc:294-296](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P20-P25.agc#L294-L296)).
 
-The hardest question the computer put to the crew, Verb 97, "perform engine fail procedure", belongs to the next post.
+The hardest question the computer put to the crew, Verb 97, "perform engine fail procedure", belongs to [The Only Way Home](13-the-only-way-home.md).
 
 ## Start over
 
@@ -225,12 +225,12 @@ Scattered calls: 131 checkpoint calls (counted in [Math Against the Clock](16-ma
 
 No automatic answer to a failure, from the lamp to the fresh start, commands a burning engine off at that moment. Work can be thrown away and programs abandoned while the engine keeps doing what it was doing; stopping it was the crew's decision. The one exception we found is the delayed case above, a second hardware restart after a fresh start mid-burn.
 
-In 58 places it carried on, in 14 it asked the crew, and in the rest it restarted, gave up or started fresh on its own. When Klumpp's eight tries ran out, a lit engine was the only difference between a lamp and an abandoned landing. Whether that engine kept burning, the computer left to the crew.
+When Klumpp's eight tries ran out with the engine burning, the program lit a lamp, left the throttle where it was and tried again two seconds later. The engine kept burning, and the hand that could stop it was in the cabin.
 
 ---
 
 **Next:** [The Only Way Home](13-the-only-way-home.md)\
-One engine to leave the Moon, no spare, and a speechwriter's draft in case it failed.
+A flag called LETABORT, raised at ignition and lowered by the landing confirmation program, and a routine 31 instructions long.
 
 ## Before publishing
 
@@ -251,6 +251,7 @@ One engine to leave the Moon, no spare, and a speechwriter's draft in case it fa
 - [ ] Owner call: title. The publisher review says "Carry On" doesn't tell a reader from search that this is Apollo; suggested "Don't Touch the Engine: How Apollo 11's Computer Was Told to Fail" or "The Same Failure, Two Opposite Answers".
 - [ ] Owner call: the closing engine paragraph, now qualified to "at that moment" with the ENGONFLG case stated. Planned cut-offs at the end of a burn are not failure answers and are not covered.
 - [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): dek is now the frame question; "Part 7 of 12" dropped; phase-07 still added under the draft note; the decided-vs-handed-back thread named in "Decided months ahead" and the 1406 turn; the old "After Eagle landed" hand-off cut (post 8 owns the abort switches) and replaced by an answer paragraph and a Next footer.
+- [x] 2026-12-05 three-track pass: opening ("Eight tries", the KLUMPP comment) kept; closing ladder recap (58 / 14 / the rest) cut, ending now returns to Klumpp's eight tries as an image of the lamp, the held throttle and the crew's hand; "belongs to the next post" now links The Only Way Home; teaser hooks on LETABORT and COMFAIL's 31 instructions.
 - [ ] Retarget the links to other posts when the series is published (see the note at the top).
 
 ## Sources

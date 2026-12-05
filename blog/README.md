@@ -1,6 +1,6 @@
 # Apollo 11, read from its code (blog drafts for gitgalaxy.io)
 
-A 16-post series (an introduction and 15 posts, in five parts) of popular-science articles about the software that flew Apollo 11, each built on the 1969 source code itself. Every code quotation is copied from the Virtual AGC transcription and linked to its line, and every number has a methods page saying how it was counted. The rest of this repository is the research behind the posts.
+A 16-post series (an introduction, three tracks of four or five posts, and a closing pair) of popular-science articles about the software that flew Apollo 11, each built on the 1969 source code itself. Every code quotation is copied from the Virtual AGC transcription and linked to its line, and every number has a methods page saying how it was counted. The rest of this repository is the research behind the posts.
 
 Status as of 2026-12-05: all 16 pieces drafted and reviewed (four reviewer personas each, a sentence pass, a proofread, a blind A/B check), fact-checked against the source, and framed as one series (two rounds of framing review, blog/reviews/series-framing-2026-12-05*); owner calls still open. Gate status per post: [STATUS.md](STATUS.md). Plan: [PLAN-publication-2026-12-04.md](PLAN-publication-2026-12-04.md).
 
@@ -8,29 +8,27 @@ Status as of 2026-12-05: all 16 pieces drafted and reviewed (four reviewer perso
 
 | # | Post | File | In one line | Interactive |
 |---|---|---|---|---|
-| 0 | [Taking Apart the Software That Landed on the Moon](00-introduction.md) | `00-introduction.md` | The series question: what can the code that flew Apollo 11 teach us about building software when the hardware says no? (Trial, 2026-12-05; frame in [outlines/series-frame-2026-12-05.md](outlines/series-frame-2026-12-05.md).) | |
-| | **Part 1. The machine** | | | |
+| 0 | [Taking Apart the Software That Landed on the Moon](00-introduction.md) | `00-introduction.md` | The teardown and its three tracks, each with its own question: the machine (what the hardware refused, and what they built), the flight (what the computer decided, and what it handed back), the record (how the code was made, reused, fixed and signed). Frame: [outlines/series-frame-2026-12-05.md](outlines/series-frame-2026-12-05.md). | |
+| | **The machine** | | | |
 | 1 | [The Fourth Astronaut](06-the-fourth-astronaut.md) (full field guide) | `06-the-fourth-astronaut.md` | Apollo 11 was flown by a 72 KB computer that you talked to in verbs and nouns. | mission GIF, verb/noun picker |
 | 1s | [The Fourth Astronaut, short version](06-the-fourth-astronaut-short.md) | `06-the-fourth-astronaut-short.md` | The same story at series length; facts and quotes come from the full version. | |
 | 2 | [A Computer Inside the Computer](09-computer-inside.md) | `09-computer-inside.md` | About a third of Apollo 11's code was written for an imaginary vector machine, to save memory. | [interpreter viewer](../interpreter/index.html) |
 | 3 | [Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md) | `08-many-tenants.md` | All the working data of a Moon landing fit in 2,048 words, because jobs took turns in the same words. | [memory map](../memory/index.html) |
 | 4 | [Every Bit Had a Price](15-every-bit-had-a-price.md) | `15-every-bit-had-a-price.md` | The computer couldn't move a decimal point; its programmers fixed every one by hand. | |
-| | **Part 2. The landing** | | | |
 | 5 | [Math Against the Clock](16-math-against-the-clock.md) | `16-math-against-the-clock.md` | Steering on a two-second beat: what each calculation cost, and what to throw away when time ran out. | [scheduler emulator](../emulator/index.html) |
+| | **The flight** | | | |
 | 6 | [Program Alarm](04-program-alarm.md) | `04-program-alarm.md` | The landing, alarm by alarm: what overloaded the computer, why it kept flying, how small the margin was. | [landing replay](../emulator/landing.html) |
-| | **Part 3. Failure** | | | |
 | 7 | [Carry On](12-carry-on.md) | `12-carry-on.md` | For every failure they could foresee, the programmers decided in advance what the computer would do. | |
 | 8 | [The Only Way Home](13-the-only-way-home.md) | `13-the-only-way-home.md` | One engine had to lift two men off the Moon; 31 instructions for the moment it failed. | |
 | 9 | ["Never Would Happen"](14-never-would-happen.md) | `14-never-would-happen.md` | An astronaut was never supposed to call up the launch-pad program in flight. On Apollo 8, one did. | |
-| | **Part 4. The code as a record** | | | |
-| 10 | [Two Spacecraft, One Program](11-two-spacecraft-one-program.md) | `11-two-spacecraft-one-program.md` | Two spacecraft, two programs, one shared operating system and about half their code. | [twin viewer](../viewer/index.html) |
-| 11 | [Frequent Flyers](07-frequent-flyers.md) | `07-frequent-flyers.md` | Most of Apollo 11's code had flown before and flew again: every routine across 15 programs. | [lineage viewer](../lineage/index.html) |
-| 13 | [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) | `17-the-bugs-that-flew.md` | MIT's own bug reports, matched to the lines Apollo 11 flew; one caused the landing alarms and one showed up in flight. Draft; placement is the owner's call. | [bug viewer](../bugs/index.html) |
-| | **Part 5. Judged today** | | | |
+| | **The record** | | | |
+| 10 | [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) | `17-the-bugs-that-flew.md` | MIT's own bug reports, matched to the lines Apollo 11 flew; one caused the landing alarms and one showed up in flight. Draft; placement is the owner's call. | [bug viewer](../bugs/index.html) |
+| 11 | [Two Spacecraft, One Program](11-two-spacecraft-one-program.md) | `11-two-spacecraft-one-program.md` | Two spacecraft, two programs, one shared operating system and about half their code. | [twin viewer](../viewer/index.html) |
+| 12 | [Frequent Flyers](07-frequent-flyers.md) | `07-frequent-flyers.md` | Most of Apollo 11's code had flown before and flew again: every routine across 15 programs. | [lineage viewer](../lineage/index.html) |
+| 13 | [The People in the Code](10-the-people-in-the-code.md) | `10-the-people-in-the-code.md` | The programmers left themselves in the code: jokes, grand quotes, half-typed thoughts. | [easter-egg viewer](../eggs/index.html) |
+| | **Judged today** | | | |
 | 14 | [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md) | `18-would-modern-tooling-have-helped.md` | Three simple modern checks on the code that flew: 4 of 25 known faults caught, 1,411 flags (about 166 decisions) to settle. Draft. | none |
 | 15 | [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md) | `19-would-we-build-it-differently.md` | Apollo 11's architecture through a modern lens: scheduling, slots, checkpoints and load shedding held up; hardware retired the rest. Draft, not yet reviewed. | none |
-| | **Epilogue** | | | |
-| 12 (epilogue) | [The People in the Code](10-the-people-in-the-code.md) | `10-the-people-in-the-code.md` | The programmers left themselves in the code: jokes, grand quotes, half-typed thoughts. | [easter-egg viewer](../eggs/index.html) |
 
 File numbers are the order the drafts were started in, not the reading order; the reading order is above (and in `tools/proof.sh`). Post 12 keeps its number but is read last, as the epilogue (2026-12-05 trial).
 

@@ -86,6 +86,9 @@ METHODS PAGE (move there):
 - Scale table derivation: range = 2^k; smallest double-precision step = 2^(k-28); k from
   INTEGRATION_INITIALIZATION.agc:120-137 and SERVICER.agc:1065.
 -->
+<p class="track">
+The machine · 4 of 5
+</p>
 <blockquote>
 <p><strong>Draft.</strong> Post 4. Code quotes are copied from Luminary
 099, the program that flew in Apollo 11’s lunar module, and Comanche
@@ -110,8 +113,7 @@ small the numbers inside it will grow.</p>
 floating-point computation until this article.</p>
 <p>Apollo 11 had none of this. The Apollo Guidance Computer (AGC) had no
 floating point. Every number it held was a fraction between minus one
-and one, with the point fixed in one place. How do you fly to the Moon
-on a computer that cannot move a decimal point? The programmers at MIT’s
+and one, with the point fixed in one place. The programmers at MIT’s
 Instrumentation Laboratory decided, for each quantity, how many meters
 or seconds a full word stood for. Every choice balanced two dangers.
 Make the range too small and a large value overflows, growing too big to
@@ -480,11 +482,9 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_
 lines 531-542</a>). In a low lunar orbit, roughly 1,850 km from the
 Moon’s center, that happens once the drift reaches about 18 km.</p>
 <h2 id="where-the-bits-went">Where the bits went</h2>
-<p>Each number got only the bits its job needed. The sine got three
-terms and one word, even during the landing. Positions got two words, at
-a scale that changed with the body below. The drift from an ideal orbit
-got its own much finer scale, and the date got three words. A laptop
-gives every number 64 bits and never asks.</p>
+<p>A laptop gives every number 64 bits and never asks. On the AGC the
+sine got one word and three terms, even during the landing, and the date
+got three words.</p>
 <p>Precision is not a property of the mathematics. It is a budget you
 spend, and the Apollo programmers wrote down where they spent every
 bit.</p>
@@ -545,6 +545,13 @@ restored above the answer paragraph; the frame’s no-moral rule does not
 override the owner’s own line. “The only one in the series” dropped (00
 and 15 also name hand-planned memory overlays as
 retired).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 three-track
+pass: the re-asked question (“How do you fly to the Moon on a computer
+that cannot move a decimal point?”) cut from the opening (laptop and
+distance-to-the-Moon opening kept); the closing’s five-item summary cut
+to the laptop against two of the AGC’s choices, still ending on the
+owner’s sentence; Next teaser unchanged (a concrete Lambert
+hook).</label></p></li>
 <li><p><label><input type="checkbox" />Figures (publisher): static “bit
 ruler” and a sine error chart; fix the tab-aligned scale header for
 phones.</label></p></li>

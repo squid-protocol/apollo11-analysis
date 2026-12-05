@@ -204,17 +204,16 @@ Nothing in COMFAIL tries to work out what went wrong with the engine. If the rel
 
 *Eagle* lifted off at 1:54 PM Eastern on Monday 21 July 1969, mission elapsed time 124:22:00.8 (Mission Report, Table 3-I and §7.4.7, p. 7-4). It had been on the surface 21 hours 36 minutes. The ascent engine burned for 435 seconds, and the report says "All aspects of system performance were nominal" (§9.9, p. 9-27). Once *Eagle* was in orbit, Houston asked the crew for "abort stage, reset" ([Apollo Flight Journal, day 6](https://history.nasa.gov/afj/ap11fj/19day6-rendezvs-dock.html), 124:31:44), a sign that the hardware abort controls still had a part in the climb. We found no sign in the record that Verb 97 came up. *Eagle* docked with *Columbia* at 128:03:00, 5:35 PM.
 
-Had the engine failed, the computer could notice the lost push, stop its own steering, ask the crew, shut the engine down on their word and offer one relight. What had gone wrong, and what to try after that, was left to Armstrong and Aldrin.
-
 Safire's statement stayed in the files.
 
 ---
 
 **Next:** [Never Would Happen](14-never-would-happen.md)\
-A child at a simulator, the same mistake on Apollo 8, and the check the programmers were told not to add.
+Christmas Day 1968, on the way home from the Moon, Jim Lovell types 01 one step too early.
 
 ## Before publishing
 
+- [x] 2026-12-05 three-track pass: opening (Safire's memo) kept; the summary paragraph before the Safire line cut (its points are all in the body), so the liftoff and docking lead straight to "Safire's statement stayed in the files."; teaser now hooks on Lovell's Apollo 8 keystroke, not the Lauren scene that opens post 09.
 - [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): subtitle is the post's question (old subtitle kept in the header comment); phase-08 still under the draft note; "Part 8 of 12" dropped; one answer paragraph added before the Safire line (what the computer could do, what was left to the crew); old hand-off replaced by the Next footer; ZOOM gets a link to post 13, the rope a link to post 01, restarts now point at post 05.
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post08-the-only-way-home-2026-12-04.md): 4 corrections; *Columbia* identified as the command module at first mention, one tense slip, one British "stops X doing", one comma; tone untouched.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post08-the-only-way-home-2026-12-04.md): split the two-flag, ZOOM and Armstrong sentences, defined PGNS/AGS before first use, cut "suggests how little was left", moved the routing citation to the third answer; tone and L76 left as they were.

@@ -4,7 +4,7 @@ subtitle: "Which known faults flew to the Moon, and why were they allowed to?"
 ---
 
 <!--
-DRAFT for gitgalaxy.io: series post 13 (placement is the owner's call; it closes "The code as a record").
+DRAFT for gitgalaxy.io: series post 10 (owner 2026-12-05: it opens "The record").
 Evidence: research/fixes-after-apollo11/FINDINGS.md and catalogue-099-116.md (every LUMINARY memo item from
 revision 100 to 116, matched to code). Anomaly reports LNY-63 and LNY-89 read from the page images, not OCR.
 Interactive: bugs/index.html, built by tools/bugs_data.py from bugs/spec.json (every highlighted line checked).
@@ -21,13 +21,13 @@ Credit rule: these are MIT's findings, recorded in 1969. We matched them to the 
 
 The programmer Don Eyles opened a memo to the rest of MIT's team with an admission. "Due to some stupid coding in the 'master ignition routine'", it began. The coding was a single line near line 600 of the routine's file, in the program that landed Apollo 11, and it gives one routine a second name: `ZOOM = P40ZOOMA`. It looks like bookkeeping. In the wrong second, it could leave the lunar module descending with its engine at low thrust and its landing guidance switched off.
 
-Eyles sent the memo on 11 June 1969, five weeks before launch. The line flew to the Moon anyway, along with about two dozen other faults. Every software team ships with a list of known bugs. The Apollo team's list survives, typed on forms, signed and dated, and so does the code it describes. So, nearly sixty years on, each bug report can be read next to the lines it describes.
+Eyles sent the memo on 11 June 1969, five weeks before launch. The line flew to the Moon anyway, along with about two dozen other faults. Every software team ships with a list of known bugs. The Apollo team's list survives, typed on forms, signed and dated, and so does the code it describes. So, nearly sixty years on, each bug report can be read next to its lines. Read that way, with its paperwork beside it, the code becomes a record of how it was made, carried from flight to flight, fixed and signed. The known bugs are a good place to start reading it.
 
 ## How a bug was written down
 
 When anyone found a fault in the lunar module's program, MIT logged it as a Software Anomaly Report, numbered LNY-1, LNY-2 and so on, on a NASA form. The form asked the questions a flight controller would ask: what goes wrong, what the crew would see, how to avoid it, how to recover, and whether to fix it now, work around it, or wait.
 
-The lunar module's program was called Luminary. Apollo 11 flew revision 99 of it, Luminary 099, and Apollo 12 flew revision 116. MIT's memos list every change in between, and by our reading 37 of those changes are repairs. Twenty-three of the repairs change code that Apollo 11 carried, and two of them each fixed a pair of faults, so the flown program held 25 faults that Apollo 12's had fixed. The [full catalogue](../research/fixes-after-apollo11/catalogue-099-116.md) gives every item, its memo and its lines, and the [bug viewer](../bugs/index.html) shows 14 of them line by line. The rest of this post covers the ones with the best stories.
+The lunar module's program was called Luminary. Apollo 11 flew revision 99 of it, Luminary 099, and Apollo 12 flew revision 116. MIT's memos list every change in between, and by our reading 37 of those changes are repairs. Twenty-three of the repairs change code that Apollo 11 carried, and two of them each fixed a pair of faults, so the flown program held 25 faults that Apollo 12's had fixed. The [full catalogue](../research/fixes-after-apollo11/catalogue-099-116.md) gives every item, its memo and its lines, and the [bug viewer](../bugs/index.html) shows 14 of them line by line. The sections below cover the ones with the best stories.
 
 ## The throttle that would not come up
 
@@ -122,15 +122,16 @@ The [bug viewer](../bugs/index.html) lays out each bug as above. It shows the fl
 
 The reports name the finders, and they were many. TRW engineers read the listings line by line and reported what they doubted. MIT's own tests logged what broke. NASA and Grumman simulators often showed one fault, a landing program that stalled when given grossly wrong starting conditions. MIT's support team in Mission Control caught one in flight.
 
-Each fault was fenced in. A program note, an avoidance procedure or a crew workaround covered it until a fix could be built, tested and released. Most of these faults needed a restart in a particular window, a failed engine or radar, or a rare sequence of keys, and no document says the flight produced those conditions. The two exceptions are above: the radar that stole time in the descent, and the uplink in LNY-89.
+Each fault was fenced in. A program note, an avoidance procedure or a crew workaround covered it until a fix could be built, tested and released. Most of these faults needed a restart in a particular window, a failed engine or radar, or a rare sequence of keys. No document says the flight produced those conditions, except for the radar in the descent and the uplink in LNY-89. The fence around `ZOOM` was the 16 keystrokes in Eyles's memo, written out for a crew that never had to type them.
 
 ---
 
 **Next:** [Two Spacecraft, One Program](11-two-spacecraft-one-program.md)\
-TEASER-TODO
+Pinball, the keyboard code Aldrin leaned on during the landing, also ran in *Columbia*, and 96.5% of its main file's code lines match.
 
 ## Before publishing
 
+- [x] 2026-12-05 three-track pass: opening (Eyles's memo, a document) now introduces the record track in one sentence; closing ends on the 16 keystrokes no one had to type, not on a recap of the exceptions; teaser to Two Spacecraft written (Pinball, 96.5%); top comment renumbered to post 10.
 - [x] 2026-12-05: Eyles's "never corrected" added to the radar paragraph (revised Tales, doneyles.com). His 2004 conference copy (klabs.org) says the phasing problem was found in LM-1 launch-site testing; the revised text says LM-3. The post keeps "an earlier lunar module".
 
 - [ ] Owner: placement in the series (drafted as post 13, closing "The code as a record").

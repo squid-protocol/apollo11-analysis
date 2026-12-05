@@ -20,7 +20,7 @@ Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos
 
 ## Written by people
 
-The program's table of contents lists the code that lights the lunar module's engine as "BURN, BABY, BURN". That code's header carries the motto of the Order of the Garter, "HONI SOIT QUI MAL Y PENSE", and the authors' names: "(NOTA BENE) IS MAINTAINED BY ADLER AND EYLES". It also carries a Latin warning to anyone tempted to touch it: "NOLI SE TANGERE". A few files away, in the code that lands the spacecraft, a programmer marked a call "TEMPORARY, I HOPE HOPE HOPE". It flew to the Moon.
+Adler and Eyles signed the code that lights the lunar module's engine. Its header says so, "(NOTA BENE) IS MAINTAINED BY ADLER AND EYLES", and adds the motto of the Order of the Garter, "HONI SOIT QUI MAL Y PENSE". It also carries a Latin warning to anyone tempted to touch it: "NOLI SE TANGERE". The program's table of contents lists that code as "BURN, BABY, BURN". A few files away, in the code that lands the spacecraft, a programmer marked a call "TEMPORARY, I HOPE HOPE HOPE". It flew to the Moon.
 
 The Apollo flight programs were tested in simulation before every flight and then woven by hand into rope memory that could not be changed after launch. And they are full of people. You find them in the comments and the names, in the margins of the code that had to work. Some signed their work, as Adler and Eyles did. The rest we sorted into four voices.
 
@@ -48,15 +48,16 @@ Many of these lines flew in both spacecraft. The Shakespeare passage, MR.KLEAN, 
 
 ## Signed and unsigned
 
-None of this was needed to fly, and none of it went into the rope; the assembler dropped every comment before the wires were woven. In a program where every word had an owner and every bit a price, the margins were the one place with no budget. They left their names, their reading, their doubts and their tempers next to the code that had to work. Adler and Eyles signed the code that lights the engine, under a Garter motto and a Latin warning not to touch it. A few files away, a programmer who left no name hoped three times that a call in the landing code was temporary, and it flew.
+None of this was needed to fly, and none of it went into the rope; the assembler dropped every comment before the wires were woven. In a program where every word had an owner and every bit a price, the margins were the one place with no budget. The programmers spent that freedom on their names, their reading, their doubts and their tempers. Set beside the listings of earlier flights and the anomaly forms, the code keeps its own history. Most of it had been carried forward from flights before, some of it flew with known faults fenced in, and parts of it were signed. Adler and Eyles signed the code that lights the engine, under a Garter motto and a Latin warning not to touch it. A few files away, a programmer who left no name hoped three times that a call in the landing code was temporary, and it flew.
 
 ---
 
 **Next:** [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md)\
-TEASER-TODO
+The series turns to today's tools, and a simple alias check flags `ZOOM = P40ZOOMA` on its first run, along with 56 others.
 
 ## Before publishing
 
+- [x] 2026-12-05 three-track pass: opens on the people (Adler and Eyles signing the ignition code, header quotes rechecked against Luminary099 BURN, BABY, BURN lines 73-81; the table-of-contents title moved after them); closing keeps the no-budget margins, Adler and Eyles and the unsigned "HOPE HOPE HOPE" line, and now lands the record track's question once in its own words; teaser to Would Modern Tooling written (the alias check flagging ZOOM).
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post12-the-people-in-the-code-2026-12-04.md): 1 correction; "bracket" to American "parenthesis"; every quoted comment found in the source by hand; closing lines left for the owner.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post12-the-people-in-the-code-2026-12-04.md): dropped the "woven into the rope" claim for comments, cut the "credits file" and "cold arithmetic" setups and "That tells you something", split the Garter and Shakespeare sentences, "easter egg" named, Two Spacecraft link fixed.
 
