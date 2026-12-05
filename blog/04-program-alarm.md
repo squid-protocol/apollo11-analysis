@@ -1,10 +1,10 @@
 ---
 title: "Program Alarm"
-subtitle: "The Apollo 11 landing, alarm by alarm: what overloaded the computer, why it kept flying, and how small the margin was."
+subtitle: "Why did the computer raise five alarms, and why did it keep flying?"
 ---
 
 <!--
-DRAFT for gitgalaxy.io: series post 6 of 12 (Part 2, "The landing"), file 04. Planning copy, kept in the repo.
+DRAFT for gitgalaxy.io: series post 6 (Part 2, "The landing"), file 04. Planning copy, kept in the repo.
 Revised 2026-12-04 after four reviews (blog/reviews/post06-program-alarm-2026-12-04.md) and the owner's outline
 (blog/outlines/part2-3-landing-and-failure.md, "Post 6"). Split agreed with post 5: post 5 owns the mechanism
 (READACCS, core sets and VAC areas, the restart, the seven-slots comment); this post owns the day.
@@ -28,9 +28,11 @@ METHODS PAGE (moved out of the body):
   (102:39:20) "We'll monitor your Delta-H"; 102:42:25 "We're Go. Same type. We're Go."; 102:42:41 "Roger. 1202. We copy it."
 -->
 
-> **Draft.** Part 6 of 12. Event times are from the Apollo 11 Mission Report (Table 5-I, p. 5-13) unless marked, given as mission elapsed time (hours:minutes:seconds since launch) and US Eastern time. Crew words are from the Apollo Lunar Surface Journal transcript, whose times can run a few seconds off. Margins and the cause come from Don Eyles, one of the landing software's authors. Code links go to Luminary 099, the program that flew (Virtual AGC transcription, commit b2608ca).
+> **Draft.** Event times are from the Apollo 11 Mission Report (Table 5-I, p. 5-13) unless marked, given as mission elapsed time (hours:minutes:seconds since launch) and US Eastern time. Crew words are from the Apollo Lunar Surface Journal transcript, whose times can run a few seconds off. Margins and the cause come from Don Eyles, one of the landing software's authors. Code links go to Luminary 099, the program that flew (Virtual AGC transcription, commit b2608ca).
 
-"Program Alarm," Neil Armstrong said, flatly. Four seconds later: "It's a 1202." Then, to Houston: "Give us a reading on the 1202 Program Alarm." It was 4:10 PM Eastern on 20 July 1969, and *Eagle* was a little over seven minutes from the surface of the Moon. Nobody in the cockpit knew what a 1202 was. The computer's own table of alarms says it in one line:
+![Powered descent, Apollo 11, mission time 102:33:05, Sunday 20 July, 4:05 PM EDT. The command module computer (Comanche 055) is alone in orbit, out of the loop; the lunar module computer (Luminary 099) runs P63 braking, then P64 approach, then P66 rate of descent. A red banner reads PROGRAM ALARM 1202 / 1201 · "GO".](img/stills/phase-06-alarm.png)
+
+"Program Alarm," Neil Armstrong said, flatly. Four seconds later: "It's a 1202." Then, to Houston: "Give us a reading on the 1202 Program Alarm." *Eagle* was a little over seven minutes from the surface of the Moon. Nobody in the cockpit knew what a 1202 was. The computer's own table of alarms says it in one line:
 
 ```
 # 01202	      *	EXECUTIVE OVERFLOW - NO CORE SETS		EXEC
@@ -144,6 +146,17 @@ We built a [replay of the descent](../emulator/landing.html) on the scheduler mo
 
 All five model alarms fall within about 12 seconds of the record, and none comes after P66. Every one is the wrong code. The model runs out of VAC areas first, where the flight mostly ran out of core sets. Which runs out first depends on how long the small jobs hold their places at that instant, and nothing in the code sets those durations. The model's timing follows from its tuned margin, so the match shows that the explanation hangs together. The model did not predict the alarms.
 
+<details>
+<summary>Myths, checked</summary>
+
+- **"A telemetry display was left running."** No. Noun 68 was a crew display, keyed in by Aldrin to check the landing radar. The drain came from the rendezvous radar's counters.
+- **"The computer crashed."** No. Each alarm led to a planned restart, and guidance kept running.
+- **"It was a checklist error."** The switch setting was intended; the fault was an interface document that required matching frequency but not phase (Eyles).
+- **"The computer had seven job slots."** The lunar module's program for Apollo 11 had eight; a stale comment in the code still says seven ([Two Spacecraft, One Program](11-two-spacecraft-one-program.md)).
+- **"Houston said Go five times."** The transcript has Duke's explicit Go after the first alarm and after the 1201 ("We're Go. Same type."); the others were acknowledged.
+
+</details>
+
 ## Afterward
 
 For the ascent from the Moon, two checklist changes kept the rendezvous radar off during the ascent firing and stopped the computer from producing altitude data for telemetry, "to prevent computer overload during ascent, as had occurred during descent" (Mission Report §13.1, p. 13-1). [The Only Way Home](13-the-only-way-home.md) follows that ascent.
@@ -165,24 +178,18 @@ NORRGMON	CA		RADMODES			# IF SELECT SWITCH IS NOT IN LGC, SEND RR
 
 Allan Klumpp then found a quieter danger ([LUMINARY Memo #140](https://www.ibiblio.org/apollo/Documents/LUM140_text.pdf), 4 March 1970). With a little less time lost, "about 8% to 8½%", navigation passes could fall behind without ever filling every place, "leaving the current job lurking in the background". The leftover jobs could "issue attitude commands which are valid at a time considerably prior to issuance". In that range they could pile up for the whole of P64 with no alarm at all. His worst case: "without any forewarning, the LM could suddenly pitch back to around 45°." The fix, flown from Apollo 13, dropped an occasional whole navigation pass to catch up (Eyles). It was A. Klumpp's PCR-1013, "Multiple Servicers Avoidance in P66", effective in Luminary 1C (Virtual AGC change list).
 
-On 20 July the overload ended in five alarms, five restarts and five decisions to go on, by the computer and by the people watching it. The programmers had decided long before what the computer should do when it ran out of room: keep flying. [Carry On](12-carry-on.md) is about that decision and the hundreds like it.
+Nobody in the cockpit had known what a 1202 was, but the program did. A radar with nothing to do had taken the time, and the overload ended in five alarms, five restarts and five decisions to go on, by the computer and by the people watching it. The programmers had settled long before what the computer should do when it ran out of room. It kept flying.
 
-<details>
-<summary>Myths, checked</summary>
+---
 
-- **"A telemetry display was left running."** No. Noun 68 was a crew display, keyed in by Aldrin to check the landing radar. The drain came from the rendezvous radar's counters.
-- **"The computer crashed."** No. Each alarm led to a planned restart, and guidance kept running.
-- **"It was a checklist error."** The switch setting was intended; the fault was an interface document that required matching frequency but not phase (Eyles).
-- **"The computer had seven job slots."** The lunar module's program for Apollo 11 had eight; a stale comment in the code still says seven ([Math Against the Clock](16-math-against-the-clock.md)).
-- **"Houston said Go five times."** The transcript has Duke's explicit Go after the first alarm and after the 1201 ("We're Go. Same type."); the others were acknowledged.
-
-</details>
+**Next:** [Carry On](12-carry-on.md). When something failed, what had the computer been told to do, and what did it leave to the crew?
 
 ## Before publishing
 
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post06-program-alarm-2026-12-04.md): 4 corrections; alarm list colon, restart sentence reordered, two commas before quotations.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post06-program-alarm-2026-12-04.md): long sentences split (47, 59, 79, 119, 142), "it came back" now says the overload and second 1202 returned, 11.72 us given its 12,800-a-second rate, passives and colon setups cut.
 - [x] 2026-12-04 review fixes, each checked: "Go five times" corrected (two explicit Go calls); the restart "could not shed load" in P64 (Eyles, quoted); restart kills monitor displays on purpose (FRESH_START_AND_RESTART.agc:559), not "no checkpoint"; "dropped everything" replaced by what the restart keeps; SERVICER and MAKEPLAY rows corrected and the job table moved to METHODS; "LM had eight, that is the command module" myth fixed (Sundance had seven); timeline order fixed; post 5 links retargeted; "power-supply flaw" -> interface document; 15% vs 13.36% reconciled; margin section added ("how small the margin was", Eyles's 15/13/10 against a 13% drain); model's tuned 14.7% stated beside "not told when to alarm"; "3% display" and "one point" lines cut; Klumpp's 8 to 8½% range given; PCR 848 dated 23 July 1969 (Eyles ref. 24); heart rate led by the Mission Report text; "descent checklist changed for later missions" cut (not sourced); three code eggs placed (:976, :975, LLGE:214-217); cold open on the voice loop; three acts; people as prose; closer and bridge to post 7.
+- [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md, trial branch series-frame-trial): subtitle is now the frame question; "Part 6 of 12" dropped; alarm still (phase-06-alarm.png) under the draft note; the 4:10 PM / 20 July clock cut from the first paragraph (the still carries it; "a little over seven minutes from the surface" kept); "Myths, checked" moved above Afterward; closing paragraph now answers both halves of the question and echoes the opening ("Nobody in the cockpit..."); the old Carry On hand-off replaced by the Next footer. Body prose 2,467 -> 2,466 words (code blocks, still and footer excluded).
 - [ ] Owner call: subtitle changed from "second by second ... how close it came" to "alarm by alarm ... how small the margin was" (HN and publisher: the old one over-promised).
 - [x] 2026-12-04: ALSJ lines read from the landing page: 102:38:53 "We're Go on that alarm"; 102:39:17 "Roger. Copy."; 102:39:20 "We'll monitor your Delta-H"; 102:42:25 "We're Go. Same type. We're Go."; 102:42:41 "Eagle, looking great. You're Go. (Long Pause) Roger. 1202. We copy it." The myths line holds. ALSJ's commentary calls Noun 68's third line LM velocity; the 1969 noun table (ASSEMBLY_AND_OPERATION_INFORMATION.agc 432-434) says LR altitude minus computed altitude, as the post has it.
 - [x] 2026-12-04: Garman oral history checked against the PDF (archive copy): "under the glass on the console", "What is it?", "As long as it doesn't reoccur, it's fine" and "Bales is looking at the rest of the data" all match, transcript pp. 22-25. Garman does not name Larson; Larson's seat in the back room rests on Eyles and Draper's Hack the Moon profile.

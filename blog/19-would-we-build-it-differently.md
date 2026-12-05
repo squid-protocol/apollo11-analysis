@@ -1,6 +1,6 @@
 ---
 title: "Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?"
-subtitle: "Read through a modern lens, the core of Apollo 11's software still stands. Hardware retired the parts built to save memory, and modern teams added walls, spares and checks around the rest."
+subtitle: "Which of their methods are still ours, and which are gone?"
 ---
 
 <!--
@@ -13,15 +13,20 @@ sentences/ and proofread/): the prior is stated in the body and tested against f
 (timetables returning, redundancy, safe mode, partitioning, verification tools) have their own section; the
 language claim is limited to what post 14 measured; Kepler's lock, the AGC's hardware watchdog and the P64 restart
 limit are corrected. Modern-practice claims still need the fact-check's source list applied (see Before publishing).
+Frame 2026-12-05 (blog/outlines/series-frame-2026-12-05.md): last post of the series; it answers the series question
+from 00. Owner's theme is the spine: hardware was the limiter, the same bottlenecks today get the same methods, some
+methods are a lost art, they had no libraries, and no new language makes the hard parts disappear.
 -->
 
 > **Draft.** The 1969 facts come from earlier posts in this series and from the flown code, quoted with line numbers. The comparisons with today's practice rest on published sources listed at the end.
 
 ## A reset on Mars
 
-In July 1997, soon after it landed, NASA's Mars Pathfinder lander began resetting its computer, losing data each time. Engineers at JPL reproduced the problem on a copy of the hardware on Earth. A low-priority task held a shared resource that a high-priority task needed, and medium-priority tasks kept the low-priority one from finishing and letting go. A check that the high-priority work finished on time caught the stall and reset the machine. The fix went up from Earth as a small software patch that changed one setting in the operating system and switched on *priority inheritance*. With it, a task holding a resource borrows the priority of the most urgent task waiting for it.
+In July 1997, soon after it landed, NASA's Mars Pathfinder lander began resetting its computer, losing data each time. Every part of what went wrong, and of the fix, has a counterpart in Apollo 11's lunar module computer of 1969. That raises the question this series ends on. Which of the Apollo programmers' methods are still ours, and which are gone?
 
-Every part of that story has a counterpart in Apollo 11's lunar module computer of 1969. It too ran work by priority, guarded shared data with a lock, had a hardware watchdog, and recovered by restarting. That raises the question this post tries to answer. If a team today were handed MIT's brief, would it build the software differently?
+Engineers at JPL reproduced the problem on a copy of the hardware on Earth. A low-priority task held a shared resource that a high-priority task needed, and medium-priority tasks kept the low-priority one from finishing and letting go. A check that the high-priority work finished on time caught the stall and reset the machine. The fix went up from Earth as a small software patch that changed one setting in the operating system and switched on *priority inheritance*. With it, a task holding a resource borrows the priority of the most urgent task waiting for it.
+
+Apollo's computer too ran work by priority, guarded shared data with a lock, had a hardware watchdog, and recovered by restarting. Its programmers worked with the hardware as the limit and with no library of other people's code to call. Hardware has since lifted most of those limits. If a team today were handed MIT's brief, would it build the software differently?
 
 ## The question, and how we test it
 
@@ -80,7 +85,7 @@ Four additions change the picture, and they are real.
 - **Walls between programs.** Partitioned avionics gives each application its own memory and its own slice of time, so one cannot starve or overwrite another. That would not have stopped the rendezvous radar, which stole cycles in the hardware below any software. It does stop the software version of the same problem.
 - **Checking tools.** Model checkers explore every ordering of concurrent events in a model of the design, which is where timing bugs hide, and Holzmann's SPIN is one. Static analyzers and code generated from verified models also catch faults before flight.
 
-All four sit around the core. None of them replaces the priority scheduler, the memory owned before flight, the checkpoints and the restart, or the plan for what to drop. They add walls, spares and checks around those.
+All four sit around the core. None of them replaces the priority scheduler, the memory owned before flight, the checkpoints and the restart, or the plan for what to drop.
 
 ## What better tools buy
 
@@ -100,11 +105,17 @@ A better language buys fewer bugs of some kinds. It buys no memory and no machin
 
 ## Where the bottleneck went
 
-Hardware retired the practices built to save memory and time. The interpreter that let a third of the program fit in memory, at about a twentieth of the speed ([A Computer Inside the Computer](09-computer-inside.md)), gave way to compiled code; spacecraft still fly interpreters, now for command scripts that operators write. Floating-point hardware, with its number format standardized as IEEE 754 in 1985, took over most of the hand-placed binary points. Wider addresses ended memory banks, and abundant memory ended overlays.
+Hardware retired the practices built to save memory and time. The interpreter that let a third of the program fit in memory, at about a twentieth of the speed ([A Computer Inside the Computer](09-computer-inside.md)), gave way to compiled code; spacecraft still fly interpreters, now for command scripts that operators write. Floating-point hardware, with its number format standardized as IEEE 754 in 1985, took over most of the hand-placed binary points. Wider addresses ended memory banks, and abundant memory ended overlays. Placing binary points by hand survives mainly on small chips, and planning which programs share each word of memory is a lost art.
 
 The design MIT built around those limits is still the core of flight software, with walls, spares and checks added around it. No new language or algorithm has made scheduling, recovery or the choice of what to drop easy. The work moved to checking far more software than Apollo carried, in more combinations, on hardware whose timing is harder to predict.
 
 Apollo 11's lunar module could not take new code in flight; its program was woven into rope. The fix for the radar that stole its time, PCR 848, was written three days after the landing and flew about four months later, in Apollo 12's rope. Pathfinder's fix went up from JPL as a patch that changed one setting.
+
+When the hardware says no, engineers today still answer the way Apollo's programmers did. They rank the work, give each piece a time budget or a fixed slot, settle who owns the memory before flight, plan what to drop, and keep checkpoints to restart from. The decimal points placed by hand, the overlays planned word by word and the program woven into rope went with the hardware that demanded them.
+
+---
+
+**Back to the start:** [Taking Apart the Software That Landed on the Moon](00-introduction.md).
 
 ## Before publishing
 
@@ -113,6 +124,7 @@ Apollo 11's lunar module could not take new code in flight; its program was wove
 - [x] 2026-12-04: fact-check applied (Pathfinder per Jones and Reeves 1997; Power of 10 rules 2-3; Liu and Layland; Candea and Fox; IEEE 754 format; Perseverance RAD750 memory ratios; restart-kept-autopilot claim removed; core sets lent from a fixed pool).
 - [x] 2026-12-04: claims added in the rewrite verified (fact-check-2.md); wording narrowed on the Pathfinder patch, safe mode and SPIN; sources added. Was: F Prime and cFS fixed-rate groups, ARINC 653 partitioning, Shuttle four-plus-one computers, the lunar module's Abort Guidance System role, SPIN, Ariane 5 (1996) and Mars Climate Orbiter (1999) causes, robotic safe-mode behavior, interpreters flown for command scripts. Add sources.
 - [x] 2026-12-04: the guess replaced by the registered three-reader fault sort (research/fault-sort/RESULTS.md; owner asked for the Gemini reader).
+- [x] 2026-12-05: series frame applied (blog/outlines/series-frame-2026-12-05.md): subtitle is the frame question; the opening paragraph poses it; the owner's theme (hardware as the limiter, no libraries, the lost arts) named in the opening and in "Where the bottleneck went"; the last paragraph answers the series question as a callback to 00; footer back to 00.
 - [x] 2026-12-04: eight-reviewer pass applied (structure, concessions, Kepler lock, hardware watchdog, P64 restart limit, language claim scoped, "millions" removed, "five times" confirmed against Program Alarm).
 
 ## Sources

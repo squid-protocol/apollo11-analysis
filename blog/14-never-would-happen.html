@@ -27,12 +27,14 @@
 <body>
 <header id="title-block-header">
 <h1 class="title">Never Would Happen</h1>
-<p class="subtitle">Margaret Hamilton was told Apollo’s astronauts would
-never call up the launch-pad program in flight. On Apollo 8, one did.
-The command module’s code before and after shows what changed.</p>
+<p class="subtitle">Should code protect astronauts from their own
+mistakes?</p>
 </header>
 <!--
-DRAFT SHELL for gitgalaxy.io: series post 9 of 12 (Part 3, "Failure"), file 14. Planning copy, kept in the repo.
+DRAFT SHELL for gitgalaxy.io: series post 09 (Part 3, "Failure"), file 14. Planning copy, kept in the repo.
+Frame: blog/outlines/series-frame-2026-12-05.md. Old subtitle (2026-12-04): "Margaret Hamilton was told Apollo's
+astronauts would never call up the launch-pad program in flight. On Apollo 8, one did. The command module's code
+before and after shows what changed." No still: the re-captioned Apollo 8 still (phase 11, coasting home) is owed.
 Outline: blog/outlines/part2-3-landing-and-failure.md, 'Post 9. "Never Would Happen"', with the owner's edits of
 2026-12-03 evening (no interactive; the GTSCPSS guard quoted inline as a short code block).
 Source material: blog/05-when-to-give-up.md "What it says about hope" (the Hamilton paragraph and the Apollo 14
@@ -51,12 +53,12 @@ Revised 2026-12-04 after four reviews (blog/reviews/post09-never-would-happen-20
 Conventions as in the other drafts: "EDITOR" notes are for us and come out before publishing.
 -->
 <blockquote>
-<p><strong>Draft.</strong> Part 9 of 12. The code is quoted from the
-Virtual AGC transcription of the Apollo flight programs (commit b2608ca)
-and linked to its lines. Before-and-after comparisons use listings typed
-from original printouts unless the text says a program is a
-reconstruction. People’s words come from transcripts and interviews,
-cited where they appear.</p>
+<p><strong>Draft.</strong> The code is quoted from the Virtual AGC
+transcription of the Apollo flight programs (commit b2608ca) and linked
+to its lines. Before-and-after comparisons use listings typed from
+original printouts unless the text says a program is a reconstruction.
+People’s words come from transcripts and interviews, cited where they
+appear.</p>
 </blockquote>
 <p>Margaret Hamilton led the software work for the command module at
 MIT’s Instrumentation Laboratory, and she often brought her daughter
@@ -280,8 +282,9 @@ that ordered the lock, or Hamilton describing it in her own words.
 <!-- UNVERIFIED: that the guard was added because of Apollo 8. MIT News asserts it; the code shows only before and after. --></p>
 <p>The objection Hamilton reported, more software to debug, had weight.
 Every check in a flight program cost words of a memory that could not be
-changed once it was woven into rope, time on a busy processor, and the
-testing Hamilton names. Astronauts trained for months on these
+changed once it was woven into <a
+href="06-the-fourth-astronaut.html">rope</a>, time on a busy processor,
+and the testing Hamilton names. Astronauts trained for months on these
 keyboards, so leaving P01 unguarded was not a foolish bet. In the lunar
 module the question never came up. Luminary 099, Apollo 11’s lunar
 module program, has no program 01 in its Verb 37 table at all (<a
@@ -364,11 +367,18 @@ had been there.</p>
 <!-- EDITOR: the 2001 talk, per the expert review, also says controllers went back to "read the program notes" after Apollo 8; the full block could not be re-fetched. Proof the whole 2001 quote and this sentence against the transcript by hand. -->
 <p>Knowing only what Lauren had done, would you have spent the memory on
 the check in 1968?</p>
-<p>Part 4 reads the code as a record, beginning with <a
-href="11-two-spacecraft-one-program.html">Two Spacecraft, One
-Program</a>.</p>
+<hr />
+<p><strong>Next:</strong> <a href="11-two-spacecraft-one-program.html">Two
+Spacecraft, One Program</a>. Apollo 11 flew two programs. How much of
+them was one?</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-05 series
+frame applied (blog/outlines/series-frame-2026-12-05.md): subtitle is
+the post’s question (old subtitle kept in the header comment); “Part 9
+of 12” dropped; closing question kept; “Part 4 reads the code as a
+record…” replaced by the Next footer; rope gets a link to post 01. No
+still (Apollo 8 re-caption owed).</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
 (blog/reviews/proofread/post09-never-would-happen-2026-12-04.md): 5
 corrections; a “he” with no antecedent (now Eyles), a tense slip after

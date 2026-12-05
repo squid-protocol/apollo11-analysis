@@ -5,7 +5,7 @@ subtitle: "Learn how the travel-maxxers at the MIT Instrumentation Lab triple-bo
 
 <!--
 Title: owner review 2026-12-05 retitled it (was "Two Thousand Words, Many Tenants"; the post list called it "Two Kilobytes, Many Tenants") and asked for an intro on the travel hook.
-DRAFT for gitgalaxy.io: series post 3 of 12 (Part 1, "The Machine"), file 08. Planning copy, kept in the repo.
+DRAFT for gitgalaxy.io: series post 3 (Part 1, "The Machine"), file 08. Series frame: blog/outlines/series-frame-2026-12-05.md. Planning copy, kept in the repo.
 Revised 2026-12-04 after four reviews (blog/reviews/post03-many-tenants-2026-12-04.md) and the owner's outline edits
 (blog/outlines/part1-the-machine.md, "Post 3").
 Owner brief (2026-12-03): build a draft for idea 1 of the post list ("Two Kilobytes, Many Tenants": sharing a tiny
@@ -45,11 +45,11 @@ METHODS PAGE (moved out of the body):
 - Luminary 099 printout stamp 14 July 1969: post 1 owns it.
 -->
 
-> **Draft.** Part 3 of 12. Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca, and link to their lines. "Tenant" is our word, not the programmers'; the methods notes say how we counted.
+> **Draft.** Post 3. Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca, and link to their lines. "Tenant" is our word, not the programmers'; the methods notes say how we counted.
 
-Here is a travel hack for the truly broke. Book one hotel room for three guests whose stays never overlap. Each guest has the room to themselves, nobody ever meets, and the bill covers one room instead of three. The programmers at MIT's Instrumentation Laboratory ran Apollo 11's working memory the same way. Everything that changed during the flight had to fit in 2,048 words, so they booked the same words to different jobs at different times. They planned every booking before launch and kept the ledger in the margins of the code.
+Here is a travel hack for the truly broke. Book one hotel room for three guests whose stays never overlap. Each guest has the room to themselves, nobody ever meets, and the bill covers one room instead of three. Apollo 11 faced the same squeeze. How did everything that changed in flight fit in 2,048 words? The programmers at MIT's Instrumentation Laboratory ran the working memory like that hotel room, booking the same words to different jobs at different times. They planned every booking before launch and kept the ledger in the margins of the code.
 
-In the lunar module's computer, one word of working memory had three names. To the rendezvous navigation it was the first word of `W`, a block of 162 words recording how unsure the computer was about where the other spacecraft was. To the landing program it was `TLAND`, the planned time of touchdown. To the factory test programs it was `AZIMUTH`. Nobody minded, because the three never needed the word at the same time, and the programmers wrote that down beside it. More than a third of the working memory that Apollo 11's code names was shared this way. Some shared words had two guests. About one used word in five or six had three or more, and the busiest had five.
+In the lunar module's computer, one word of working memory had three names. To the rendezvous navigation it was the first word of `W`, a block of 162 words recording how unsure the computer was about where the other spacecraft was. To the landing program it was `TLAND`, the planned time of touchdown. To the factory test programs it was `AZIMUTH`. Nobody minded, because the three never needed the word at the same time, and the programmers wrote that down beside it. More than a third of the working memory that Apollo 11's code names was shared this way. Some shared words had two guests, and the busiest had five.
 
 The landing time's line in the memory-assignment file:
 
@@ -61,7 +61,7 @@ TLAND		EQUALS	W		# I(2)	NOMINAL TIME OF LANDING
 
 Eleven lines above it, the same file calls `W` "ESSENTIALLY UNSHARABLE" ([line 1348](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1348)). It is shared anyway. `TLAND` starts a block of 128 words headed "W-MATRIX PADLOADS", landing targets loaded into the computer on the launch pad ([lines 1353-1357](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1353-L1357)). On our reading, those numbers had to sit undisturbed in `W`'s words until the landing, and only then could the rendezvous matrix be built there. The test programs' section is headed "SYSTEM TEST ERASABLES. CAN OVERLAY W MATRIX." ([line 1595](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1595)).
 
-## A very small house
+## A very small hotel
 
 Everything in the computer that changed during a flight lived in 2,048 words of *erasable* memory: where the spacecraft was, how fast it was going, which program was running, what the crew had typed. That is about 4 KB counting each word's parity bit. The memory was magnetic core, which keeps its contents with the power off. The computer's restart design relied on it.
 
@@ -166,21 +166,26 @@ The arrangement stayed fragile. In May 1970 a TRW review of a later revision, Lu
 
 In the [memory map](../memory/index.html#Comanche055/E5,1610), pick any word to see its tenants, the source line that put each one there, and the code that uses it. Switch between the two computers, or search for a name. [The three-name word from the opening](../memory/index.html#Luminary099/E5,1400) is a good place to start.
 
-## What it teaches
+## The ledger
 
 Sharing a word between two jobs requires knowing they never run together. The Apollo programmers could answer that because a mission was a fixed sequence of phases, each with its own programs, and the memory plan is that sequence written in addresses.
 
 They kept the rules next to the names. PRM, TMP, "MAY NOT SHARE WITH SERVICER", "DO NOT DISTURB THE ORDER": the conditions sat in the one file everyone had to edit.
 
-Later tools took over some of the checking. FORTRAN's `COMMON` and `EQUIVALENCE` statements let programmers place variables on the same storage. Linkers for small microcontrollers, such as Keil's for the 8051, work out from the call tree which functions can never be active together, and overlay their variables automatically. Who else is using this word, and when? The Apollo programmers wrote the answers in the margins.
+Later tools took over some of the checking. FORTRAN's `COMMON` and `EQUIVALENCE` statements let programmers place variables on the same storage. Linkers for small microcontrollers, such as Keil's for the 8051, work out from the call tree which functions can never be active together, and overlay their variables automatically.
 
-Memory was one budget. Precision was another, and [Every Bit Had a Price](15-every-bit-had-a-price.md) follows the bits.
+Who else is using this word, and when? The Apollo programmers wrote the answers in the margins, and that ledger is how everything that changed in flight fit in 2,048 words.
+
+---
+
+**Next:** [Every Bit Had a Price](15-every-bit-had-a-price.md). How do you fly to the Moon on a computer that cannot move a decimal point?
 
 ## Before publishing
 
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post03-many-tenants-2026-12-04.md): 5 corrections; misplaced "along with the restart tables" moved, OPR ERR named as in post 1, "the first time", two punctuation fixes.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post03-many-tenants-2026-12-04.md): long sentences split, tenant definition and counts reworded, E1's link to the 1201/1202 alarms moved up, passives and colon setups cut; the E5,1610 rule sentence kept (W's size is not the whole rule in the source).
 - [x] 2026-12-04 review fixes, each checked in source: TLAND is a pad load (W-MATRIX PADLOADS, :1353-1357) over a W the file calls ESSENTIALLY UNSHARABLE (:1348); E5,1610 is four rendezvous tenants kept apart by W's size (Comanche :2471, :2782), not by phase; flight-code interlocks added (TESTXACT, CHKPOOH, P63 terminating P20/P25); "nothing would sound" corrected (LNY-44's symptom was a 1201); "label on each variable" corrected (most names carry no tag); 1201 vs 1202 left to post 5; landing-display overlay is number 4, not 3; E4 described from its own header; TRAKLATV PRM noted; /AFC/ two words; "MIT's own" corrected; LNY-81 against Luminary 99 added as the payoff ("ascent simulation" not confirmed, dropped); 4 KB "counting parity"; core keeps its contents; Rankin [sic] confirmed (fact-check line 25); union/ownership analogy replaced by COMMON/EQUIVALENCE and Keil 8051 overlaying; margin quotes moved to post 12; trust section and table to METHODS; links by title.
+- [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): the question "How did everything that changed in flight fit in 2,048 words?" posed in the opening (owner's title, subtitle and hotel hook kept); "one used word in five or six" now told once, with the counts in "Who lives where"; "A very small house" renamed "A very small hotel", "What it teaches" renamed "The ledger"; ending answers the question with the margin ledger, then the Next footer to Every Bit Had a Price; the "Memory was one budget..." hand-off and "Part 3 of 12" removed.
 - [ ] Owner call: the three lessons are kept (outline) but rewritten as plain paragraphs; the HN review would cut them.
 - [ ] Trace W's 6x6 / 9x9 use through P20, P32-P35 to say exactly when E5,1610's tenants may use the word (the text says we have not).
 - [ ] Publish tools/erasable_map.py with the post, with one command line (HN review).

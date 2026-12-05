@@ -28,9 +28,8 @@
 <header id="title-block-header">
 <h1 class="title">Does the Apollo 11 Architecture Stand Up to Modern-Day
 Standards?</h1>
-<p class="subtitle">Read through a modern lens, the core of Apollo 11’s
-software still stands. Hardware retired the parts built to save memory,
-and modern teams added walls, spares and checks around the rest.</p>
+<p class="subtitle">Which of their methods are still ours, and which are
+gone?</p>
 </header>
 <!--
 DRAFT for gitgalaxy.io: series post 15 (placement is the owner's call). Owner's brief, 2026-12-04: look at the
@@ -42,6 +41,9 @@ sentences/ and proofread/): the prior is stated in the body and tested against f
 (timetables returning, redundancy, safe mode, partitioning, verification tools) have their own section; the
 language claim is limited to what post 14 measured; Kepler's lock, the AGC's hardware watchdog and the P64 restart
 limit are corrected. Modern-practice claims still need the fact-check's source list applied (see Before publishing).
+Frame 2026-12-05 (blog/outlines/series-frame-2026-12-05.md): last post of the series; it answers the series question
+from 00. Owner's theme is the spine: hardware was the limiter, the same bottlenecks today get the same methods, some
+methods are a lost art, they had no libraries, and no new language makes the hard parts disappear.
 -->
 <blockquote>
 <p><strong>Draft.</strong> The 1969 facts come from earlier posts in
@@ -51,21 +53,26 @@ the end.</p>
 </blockquote>
 <h2 id="a-reset-on-mars">A reset on Mars</h2>
 <p>In July 1997, soon after it landed, NASA’s Mars Pathfinder lander
-began resetting its computer, losing data each time. Engineers at JPL
-reproduced the problem on a copy of the hardware on Earth. A
-low-priority task held a shared resource that a high-priority task
-needed, and medium-priority tasks kept the low-priority one from
+began resetting its computer, losing data each time. Every part of what
+went wrong, and of the fix, has a counterpart in Apollo 11’s lunar
+module computer of 1969. That raises the question this series ends on.
+Which of the Apollo programmers’ methods are still ours, and which are
+gone?</p>
+<p>Engineers at JPL reproduced the problem on a copy of the hardware on
+Earth. A low-priority task held a shared resource that a high-priority
+task needed, and medium-priority tasks kept the low-priority one from
 finishing and letting go. A check that the high-priority work finished
 on time caught the stall and reset the machine. The fix went up from
 Earth as a small software patch that changed one setting in the
 operating system and switched on <em>priority inheritance</em>. With it,
 a task holding a resource borrows the priority of the most urgent task
 waiting for it.</p>
-<p>Every part of that story has a counterpart in Apollo 11’s lunar
-module computer of 1969. It too ran work by priority, guarded shared
-data with a lock, had a hardware watchdog, and recovered by restarting.
-That raises the question this post tries to answer. If a team today were
-handed MIT’s brief, would it build the software differently?</p>
+<p>Apollo’s computer too ran work by priority, guarded shared data with
+a lock, had a hardware watchdog, and recovered by restarting. Its
+programmers worked with the hardware as the limit and with no library of
+other people’s code to call. Hardware has since lifted most of those
+limits. If a team today were handed MIT’s brief, would it build the
+software differently?</p>
 <h2 id="the-question-and-how-we-test-it">The question, and how we test
 it</h2>
 <p>We expected the answer to be “mostly the same”. This post tests that
@@ -264,8 +271,7 @@ generated from verified models also catch faults before flight.</li>
 </ul>
 <p>All four sit around the core. None of them replaces the priority
 scheduler, the memory owned before flight, the checkpoints and the
-restart, or the plan for what to drop. They add walls, spares and checks
-around those.</p>
+restart, or the plan for what to drop.</p>
 <h2 id="what-better-tools-buy">What better tools buy</h2>
 <p>A modern language would make the code easier to read and review, and
 some faults could not be written in it at all. To count them, three
@@ -349,7 +355,9 @@ Inside the Computer</a>), gave way to compiled code; spacecraft still
 fly interpreters, now for command scripts that operators write.
 Floating-point hardware, with its number format standardized as IEEE 754
 in 1985, took over most of the hand-placed binary points. Wider
-addresses ended memory banks, and abundant memory ended overlays.</p>
+addresses ended memory banks, and abundant memory ended overlays.
+Placing binary points by hand survives mainly on small chips, and
+planning which programs share each word of memory is a lost art.</p>
 <p>The design MIT built around those limits is still the core of flight
 software, with walls, spares and checks added around it. No new language
 or algorithm has made scheduling, recovery or the choice of what to drop
@@ -360,6 +368,16 @@ program was woven into rope. The fix for the radar that stole its time,
 PCR 848, was written three days after the landing and flew about four
 months later, in Apollo 12’s rope. Pathfinder’s fix went up from JPL as
 a patch that changed one setting.</p>
+<p>When the hardware says no, engineers today still answer the way
+Apollo’s programmers did. They rank the work, give each piece a time
+budget or a fixed slot, settle who owns the memory before flight, plan
+what to drop, and keep checkpoints to restart from. The decimal points
+placed by hand, the overlays planned word by word and the program woven
+into rope went with the hardware that demanded them.</p>
+<hr />
+<p><strong>Back to the start:</strong> <a
+href="00-introduction.html">Taking Apart the Software That Landed on the
+Moon</a>.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
 <li><label><input type="checkbox" checked="" />Owner 2026-12-04: title
@@ -384,6 +402,12 @@ sources.</label></li>
 replaced by the registered three-reader fault sort
 (research/fault-sort/RESULTS.md; owner asked for the Gemini
 reader).</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05: series frame
+applied (blog/outlines/series-frame-2026-12-05.md): subtitle is the
+frame question; the opening paragraph poses it; the owner’s theme
+(hardware as the limiter, no libraries, the lost arts) named in the
+opening and in “Where the bottleneck went”; the last paragraph answers
+the series question as a callback to 00; footer back to 00.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-04:
 eight-reviewer pass applied (structure, concessions, Kepler lock,
 hardware watchdog, P64 restart limit, language claim scoped, “millions”

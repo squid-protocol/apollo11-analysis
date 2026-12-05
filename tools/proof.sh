@@ -5,6 +5,7 @@
 set -euo pipefail
 root=$(cd "${1:-$(dirname "$0")/..}" && pwd); out="$root/blog/proof"; mkdir -p "$out"
 posts=(
+  "00|blog/00-introduction.md"
   "01|blog/06-the-fourth-astronaut.md"
   "01s|blog/06-the-fourth-astronaut-short.md"
   "02|blog/09-computer-inside.md"

@@ -31,7 +31,7 @@
 and all the weird issues that pop up with it.</p>
 </header>
 <!--
-DRAFT for gitgalaxy.io: series post 4 of 12 (Part 1, "The Machine"), file 15. Planning copy, kept in the repo.
+DRAFT for gitgalaxy.io: series post 4 (Part 1, "The Machine"), file 15. Planning copy, kept in the repo.
 Outline: blog/outlines/part1-the-machine.md, "Post 4. Every Bit Had a Price", with the owner's edits of 2026-12-03
 evening: the AI-quantization parallel is deleted; the post ends on the owner's key sentence; a worked example (the
 single-precision sine, step by step, with the precision climbing as terms are added) is the centrepiece and absorbs
@@ -87,10 +87,10 @@ METHODS PAGE (move there):
   INTEGRATION_INITIALIZATION.agc:120-137 and SERVICER.agc:1065.
 -->
 <blockquote>
-<p><strong>Draft.</strong> Part 4 of 12. Code quotes are copied from
-Luminary 099, the program that flew in Apollo 11’s lunar module, and
-Comanche 055, the command module’s program (Virtual AGC transcription,
-commit b2608ca), and link to their lines. The worked numbers are our own
+<p><strong>Draft.</strong> Post 4. Code quotes are copied from Luminary
+099, the program that flew in Apollo 11’s lunar module, and Comanche
+055, the command module’s program (Virtual AGC transcription, commit
+b2608ca), and link to their lines. The worked numbers are our own
 calculations; the methods notes say how we did them.</p>
 </blockquote>
 <p>Type the distance to the Moon into a laptop, 384,400,000 meters, and
@@ -108,17 +108,16 @@ prints it and get the right answer, without once asking how large or
 small the numbers inside it will grow.</p>
 <p>We have it that good and hardly notice. Honestly, I never appreciated
 floating-point computation until this article.</p>
-<p>Apollo 11 had none of this. Shortly after 4 PM Eastern on 20 July
-1969, as <em>Eagle</em> came down toward the Sea of Tranquility, its
-computer kept working out where the spacecraft was. The Apollo Guidance
-Computer (AGC) had no floating point. Every number it held was a
-fraction between minus one and one, with the point fixed in one place.
-So the programmers at MIT’s Instrumentation Laboratory decided, for each
-quantity, how many meters or seconds a full word stood for. Every choice
-balanced two dangers. Make the range too small and a large value
-overflows, growing too big to fit. Make it too large and the fine digits
-fall off the end. They made that choice by hand, again and again, and
-wrote it in a comment beside the code:</p>
+<p>Apollo 11 had none of this. The Apollo Guidance Computer (AGC) had no
+floating point. Every number it held was a fraction between minus one
+and one, with the point fixed in one place. How do you fly to the Moon
+on a computer that cannot move a decimal point? The programmers at MIT’s
+Instrumentation Laboratory decided, for each quantity, how many meters
+or seconds a full word stood for. Every choice balanced two dangers.
+Make the range too small and a large value overflows, growing too big to
+fit. Make it too large and the fine digits fall off the end. They made
+that choice by hand, again and again, and wrote it in a comment beside
+the code:</p>
 <pre><code>        STCALL  R1S     # STORE R SCALED AT 2(+24) M.</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1065">SERVICER.agc,
@@ -242,7 +241,7 @@ spacecraft follows under one body’s pull. Their header says “ONLY ONE
 SET OF CODING IS USED” for the Earth and the Moon (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L48-L50">CONIC_SUBROUTINES.agc,
 lines 48-50</a>). The program stays the same; only the scales change.
-Outside them, as the routine quoted at the start warns, the answer is
+Outside them, as the routine quoted at the start warns, the result is
 meaningless.</p>
 <!-- EDITOR: "Pick your scale" interactive goes here (spec in the comment at the top). The publisher review recommends a static "bit ruler" figure in its place for launch: one 28-bit bar against Earth (537,000 km, 2 m), Moon (134,000 km, 0.5 m), landing (16,800 km, 6 cm) and the Encke deviation (about 1 mm). -->
 <p>An overflow could also hide. The interpreter, the program inside the
@@ -473,11 +472,27 @@ gives every number 64 bits and never asks.</p>
 <p>Precision is not a property of the mathematics. It is a budget you
 spend, and the Apollo programmers wrote down where they spent every
 bit.</p>
-<p>Bits were one budget. The other was time, and <a
-href="16-math-against-the-clock.html">Math Against the Clock</a> follows
-the seconds.</p>
+<p>That is how they flew to the Moon on a computer that could not move a
+decimal point. They moved it themselves, by hand, for every quantity,
+and wrote down where it went in a comment beside the code. Better
+hardware retired the method for good. Scaling by hand is a lost art.</p>
+<hr />
+<p><strong>Next:</strong> <a href="16-math-against-the-clock.html">Math
+Against the Clock</a>. How do you fit a four-second calculation into a
+computer that must steer every two seconds?</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-05 series
+frame applied (blog/outlines/series-frame-2026-12-05.md, branch
+series-frame-trial): frame question posed in the opening; the 20 July
+clock sentence cut from the opening; owner’s subtitle and first-person
+line kept; closing moral (“Precision is not a property…”) and the “Bits
+were one budget” hand-off cut; new ending answers the question and names
+fixed-point scaling as the method hardware retired; Next footer to Math
+Against the Clock; “Part 4 of 12” dropped; “the answer is meaningless”
+now “the result is meaningless” (sentence_stats false positive). The
+Mission Report source still says “(landing time and lunar orbit)” though
+the landing time left with the clock sentence.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-05 owner
 review of the print copy applied: new subtitle; new opening (floating
 point today, then the AGC); sections retold as overflow and
@@ -511,9 +526,12 @@ QUICTRIG reframed (single-word gimbal angles); one’s complement stated;
 30-degree table labeled as our model in the text; stored constants
 shown; error split stated; scale section moved before the
 sine.</label></p></li>
-<li><p><label><input type="checkbox" />Owner call: the closing key
-sentence (“Precision is not a property…”) stays as the owner wrote it;
-the HN review reads it as a “not X, it’s Y” closer.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05
+orchestrator: the owner’s key sentence (“Precision is not a property…”)
+restored above the answer paragraph; the frame’s no-moral rule does not
+override the owner’s own line. “The only one in the series” dropped (00
+and 15 also name hand-planned memory overlays as
+retired).</label></p></li>
 <li><p><label><input type="checkbox" />Figures (publisher): static “bit
 ruler” and a sine error chart; fix the tab-aligned scale header for
 phones.</label></p></li>

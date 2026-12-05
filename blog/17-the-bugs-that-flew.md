@@ -1,6 +1,6 @@
 ---
 title: "The Bugs That Flew to the Moon"
-subtitle: "About two dozen known faults flew on Apollo 11. One caused the landing alarms."
+subtitle: "Which known faults flew to the Moon, and why were they allowed to?"
 ---
 
 <!--
@@ -17,9 +17,9 @@ Credit rule: these are MIT's findings, recorded in 1969. We matched them to the 
 
 ## Two names for one task
 
-Near line 600 of a file called `BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc`, in the program that landed Apollo 11, sits a single line that gives one routine a second name: `ZOOM = P40ZOOMA`. It looks like bookkeeping. On 11 June 1969, five weeks before launch, the programmer Don Eyles sent a memo about it to the rest of the team. It began, "Due to some stupid coding in the 'master ignition routine'". The line could, in the wrong second, leave the lunar module descending with its engine at low thrust and its landing guidance switched off.
+The programmer Don Eyles opened a memo to the rest of MIT's team with an admission. "Due to some stupid coding in the 'master ignition routine'", it began. The coding was a single line near line 600 of the routine's file, in the program that landed Apollo 11, and it gives one routine a second name: `ZOOM = P40ZOOMA`. It looks like bookkeeping. In the wrong second, it could leave the lunar module descending with its engine at low thrust and its landing guidance switched off.
 
-It flew to the Moon anyway, along with about two dozen other faults. Every software team ships with a list of known bugs. The Apollo team's list survives, typed on forms, signed and dated, and so does the code it describes. So, nearly sixty years on, each bug report can be read next to the lines it describes.
+Eyles sent the memo on 11 June 1969, five weeks before launch. The line flew to the Moon anyway, along with about two dozen other faults. Every software team ships with a list of known bugs. The Apollo team's list survives, typed on forms, signed and dated, and so does the code it describes. So, nearly sixty years on, each bug report can be read next to the lines it describes.
 
 ## How a bug was written down
 
@@ -103,16 +103,6 @@ Some faults were judged and kept. TRW reported (LNY-79) that the lunar module co
 
 Another was found after the flight. A memo of 22 August 1969 describes a possible overflow in the ascent control system's estimator during "one two-second interval during Ascent", which could cause "indeterminate control (?)". The question mark is in the memo. It "is considered highly improbable", the memo says, and "It also existed in Luminary 1A", the program Apollo 11 flew. Apollo 11's ascent from the Moon went normally.
 
-## Who found them
-
-The reports name the finders, and they were many. TRW engineers read the listings line by line and reported what they doubted. MIT's own tests logged what broke. NASA and Grumman simulators often showed one fault, a landing program that stalled when given grossly wrong starting conditions. MIT's support team in Mission Control caught one in flight.
-
-Each fault was fenced in. A program note, an avoidance procedure or a crew workaround covered it until a fix could be built, tested and released. Most of these faults needed a restart in a particular window, a failed engine or radar, or a rare sequence of keys, and no document says the flight produced those conditions. The two exceptions are above: the radar that stole time in the descent, and the uplink in LNY-89.
-
-## Would today's tools have caught them?
-
-We ran three simple automatic checks, of the kind modern teams run on every build, over the program that flew. They caught the four bugs they were built for and none of the other 21, and they raised 1,411 flags for engineers to settle. [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md) has the study.
-
 ## Try it: the bugs in the flown code
 
 The [bug viewer](../bugs/index.html) lays out each bug as above. It shows the flown lines lit in amber, Apollo 12's fix in green, and the 1969 document that recorded it. Each bug also says what could go wrong, when, how likely the documents thought it was, and what happened on the day.
@@ -126,6 +116,16 @@ The [bug viewer](../bugs/index.html) lays out each bug as above. It shows the fl
 
 [![The bug viewer, open at bug 1: the flown Apollo 11 lines lit in amber, with Eyles's memo above them](img/17-bug-viewer.png)](../bugs/index.html#bug-1)
 
+## Who found them, and why they flew
+
+The reports name the finders, and they were many. TRW engineers read the listings line by line and reported what they doubted. MIT's own tests logged what broke. NASA and Grumman simulators often showed one fault, a landing program that stalled when given grossly wrong starting conditions. MIT's support team in Mission Control caught one in flight.
+
+Each fault was fenced in. A program note, an avoidance procedure or a crew workaround covered it until a fix could be built, tested and released. Most of these faults needed a restart in a particular window, a failed engine or radar, or a rare sequence of keys, and no document says the flight produced those conditions. The two exceptions are above: the radar that stole time in the descent, and the uplink in LNY-89.
+
+---
+
+**Next:** [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md). Would today's automatic checks have caught them, and at what cost?
+
 ## Before publishing
 
 - [ ] Owner: placement in the series (drafted as post 13, closing "The code as a record").
@@ -134,6 +134,7 @@ The [bug viewer](../bugs/index.html) lays out each bug as above. It shows the fl
 - [x] 2026-12-04 team review (seven reviewers, blog/reviews/post13-the-bugs-that-flew-2026-12-04/) applied: PCR 848 added as the fault that struck (the old "none touched the landing" was wrong); LNY-64 credited to TRW's 23 April memo (report image checked); "too late for Apollo 11" replaced by the report's own disposition; restart explanation corrected; Apollo 12 excerpt cut to the LNY-64 fix (548-550); counts reconciled (37 repairs, 23 touching flown code, 25 faults); checks section rescoped to three simple checks with Amendment 2 counts (1,411 flags, 166 questions, weighted sample, LNY-81 missed); "some minutes", simulator "crews" and quote punctuation fixed.
 - [x] 2026-12-04: viewer entry 14 (PCR 848) added from Memo #103 and Program Alarm. Viewer entries 2-13 written from the anomaly reports' page images (Memo #97, #91, #94, #103, #107 quotes from text copies); each day field claims only what a document says.
 - [x] 2026-12-04: still of the viewer made (img/17-bug-viewer.png).
+- [x] 2026-12-05 series frame (blog/outlines/series-frame-2026-12-05.md): subtitle is now the post's question; opens on Eyles's "stupid coding" memo (wording checked against research/fixes-after-apollo11/memos/LUM88.txt), with the BURN, BABY, BURN file name left to the code section and the memo date moved out of the first paragraph; the three-checks paragraph cut (post 14 is its home; the Next footer links it); viewer list moved above "Who found them, and why they flew", which ends on "Each fault was fenced in". New opening not yet reviewed.
 - [ ] Confirm the 37-repair and 23-in-flown-code counts against the catalogue after its YES rows are spot-checked.
 
 ## Sources

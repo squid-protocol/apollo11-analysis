@@ -27,13 +27,11 @@
 <body>
 <header id="title-block-header">
 <h1 class="title">Carry On</h1>
-<p class="subtitle">For every failure they could foresee, Apollo 11’s
-programmers decided in advance what the lunar module’s computer would
-do. The commonest answer was to keep going, and no automatic answer
-turned off a burning engine.</p>
+<p class="subtitle">When something failed, what had the computer been
+told to do, and what did it leave to the crew?</p>
 </header>
 <!--
-DRAFT for gitgalaxy.io: series post 7 of 12 (Part 3, "Failure"). Planning copy, kept in the repo.
+DRAFT for gitgalaxy.io: series post 7 (Part 3, "Failure"). Planning copy, kept in the repo.
 Outline: blog/outlines/part2-3-landing-and-failure.md, "Post 7. Carry On". Drafted 2026-12-03 from the "core" cases of
 05-when-to-give-up.md; revised 2026-12-04 after four reviews (blog/reviews/post07-carry-on-2026-12-04.md).
 This post owns: the alarm ladder (116 calls), the alarm table and its legend, 1406 timing-decides, 1410, PRIOLARM,
@@ -59,13 +57,26 @@ EDITOR: links to other posts point at the current drafts: post 1 = 06-the-fourth
 13-the-only-way-home.md. Retarget them when the series is published.
 Conventions: AGC quotes copied exactly from Virtual AGC b2608ca and linked to their lines; anything not from the code
 names its source; "EDITOR" notes are for us and come out before publishing.
+Frame (2026-12-05, branch series-frame-trial): blog/outlines/series-frame-2026-12-05.md. Spine = the fourth-astronaut
+thread (what the computer decided, what it handed back); publisher arc in blog/reviews/series-framing-2026-12-05/publisher.md.
 -->
 <blockquote>
-<p><strong>Draft.</strong> Part 7 of 12. Code quotes come from Luminary
-099, the program that flew in Apollo 11’s lunar module (Virtual AGC
+<p><strong>Draft.</strong> Code quotes come from Luminary 099, the
+program that flew in Apollo 11’s lunar module (Virtual AGC
 transcription, commit b2608ca), and link to their lines. How we counted
 is on the “How we measured” page.</p>
 </blockquote>
+<figure>
+<img src="img/stills/phase-07.png"
+alt="Still from the mission cartoon, phase 7, “The Eagle has landed”: Sunday 20 July 1969, 4:17 PM EDT, mission elapsed time 102:45:40. The lunar module stands on the Moon with a flag beside it. The command module computer (Comanche 055) runs P22 as Collins waits to look for Eagle on his next pass; the lunar module computer (Luminary 099) runs P68 to confirm the landing, P57 to align on the surface, then P00, idle." />
+<figcaption aria-hidden="true">Still from the mission cartoon, phase 7,
+“The Eagle has landed”: Sunday 20 July 1969, 4:17 PM EDT, mission
+elapsed time 102:45:40. The lunar module stands on the Moon with a flag
+beside it. The command module computer (Comanche 055) runs P22 as
+Collins waits to look for Eagle on his next pass; the lunar module
+computer (Luminary 099) runs P68 to confirm the landing, P57 to align on
+the surface, then P00, idle.</figcaption>
+</figure>
 <p>Eight tries. That was the limit the lunar module’s landing guidance
 gave itself. To steer, the guidance had to work out how much time was
 left in the current phase of the descent, and it did that by guessing
@@ -99,13 +110,15 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY
 ignition, stopping costs nothing, and the crew and the ground have time
 to look. A computer that quits in the middle of a burn leaves the
 spacecraft without guidance low over the Moon. The same failure got
-opposite answers, depending only on whether the engine was lit.</p>
+opposite answers, depending only on whether the engine was lit. Neither
+answer turned the engine off.</p>
 <h2 id="decided-months-ahead">Decided months ahead</h2>
 <p>The programs were woven into rope memory months before launch, and
 nothing in the rope could be changed in flight (<a
 href="06-the-fourth-astronaut.html">The Fourth Astronaut</a> shows how).
 Every failure the programmers could foresee needed its answer written in
-before the weaving.</p>
+before the weaving, and each answer settled who decided next, the
+computer or the crew.</p>
 <p>An <em>alarm</em> is a numbered code the computer stores while it
 lights the PROG warning lamp on the crew’s display and keyboard; the
 crew can ask to see the stored codes. Every alarm goes through one small
@@ -154,7 +167,7 @@ What the program that flew did
 and steering commands and try again two seconds later.</li>
 <li><strong>Restart</strong> (1202, one of the alarms of the Apollo 11
 landing).</li>
-<li><strong>Carry on.</strong> The answer is zero.</li>
+<li><strong>Carry on.</strong> The root comes back as zero.</li>
 <li><strong>Give up</strong> (1302).</li>
 <li><strong>Carry on</strong> (1410). No commands this pass, and the
 alarm is raised “non-abortively”.</li>
@@ -507,10 +520,16 @@ and programs abandoned while the engine keeps doing what it was doing;
 stopping it was the crew’s decision. The one exception we found is the
 delayed case above, a second hardware restart after a fresh start
 mid-burn.</p>
-<p>After <em>Eagle</em> landed, the abort programs were switched off,
-and the only engine left was the one that had to lift two men off the
-Moon. What the computer could do if that engine failed is the next post,
-<a href="13-the-only-way-home.html">The Only Way Home</a>.</p>
+<p>So when something failed, the computer had already been told what to
+do. In 58 places it carried on, in 14 it asked the crew, and in the rest
+it restarted, gave up or started fresh on its own. When Klumpp’s eight
+tries ran out, a lit engine was the only difference between a lamp and
+an abandoned landing. Whether that engine kept burning, the computer
+left to the crew.</p>
+<hr />
+<p><strong>Next:</strong> <a href="13-the-only-way-home.html">The Only Way
+Home</a>. If the one engine off the Moon failed, what could the computer
+do?</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
 <li><label><input type="checkbox" checked="" />2026-12-04 proofread
@@ -579,6 +598,13 @@ Told to Fail” or “The Same Failure, Two Opposite Answers”.</label></li>
 paragraph, now qualified to “at that moment” with the ENGONFLG case
 stated. Planned cut-offs at the end of a burn are not failure answers
 and are not covered.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 series frame
+applied (blog/outlines/series-frame-2026-12-05.md): dek is now the frame
+question; “Part 7 of 12” dropped; phase-07 still added under the draft
+note; the decided-vs-handed-back thread named in “Decided months ahead”
+and the 1406 turn; the old “After Eagle landed” hand-off cut (post 8
+owns the abort switches) and replaced by an answer paragraph and a Next
+footer.</label></li>
 <li><label><input type="checkbox" />Retarget the links to other posts
 when the series is published (see the note at the top).</label></li>
 </ul>

@@ -1,10 +1,11 @@
 ---
 title: "The People in the Code"
-subtitle: "The software that landed on the Moon was written by people, and they left themselves in it: childish jokes, grand quotes, thoughts typed half-finished, and snark"
+subtitle: "What did the programmers leave of themselves in code that had to work?"
 ---
 
 <!--
-DRAFT SHELL for gitgalaxy.io (blog article 10; planned as post 12, the series closer). Planning copy, kept in the repo.
+DRAFT SHELL for gitgalaxy.io (blog article 10; series post 12). Planning copy, kept in the repo.
+Frame: blog/outlines/series-frame-2026-12-05.md (trial branch series-frame-trial); this post serves the "people" thread.
 Owner brief (2026-12-03): an interactive piece; highlight the humanity: programmers leaving their personality
 (childish joke, grandiose quote, apparent stream of consciousness, snark) in the very core of the project.
 The viewer IS the post: keep the prose short around it. The "weight of it" eggs and the 1201/1202 entries moved out
@@ -19,9 +20,7 @@ Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos
 
 The program's table of contents lists the code that lights the lunar module's engine as "BURN, BABY, BURN". That code's header carries the motto of the Order of the Garter, "HONI SOIT QUI MAL Y PENSE", and the authors' names: "(NOTA BENE) IS MAINTAINED BY ADLER AND EYLES". It also carries a Latin warning to anyone tempted to touch it: "NOLI SE TANGERE". A few files away, in the code that lands the spacecraft, a programmer marked a call "TEMPORARY, I HOPE HOPE HOPE". It flew to the Moon.
 
-The Apollo flight programs were tested in simulation before every flight and then woven by hand into rope memory that could not be changed after launch. And they are full of people. You find them in the comments and the names, in the margins of the code that had to work.
-
-We sorted what they left into four voices.
+The Apollo flight programs were tested in simulation before every flight and then woven by hand into rope memory that could not be changed after launch. And they are full of people. You find them in the comments and the names, in the margins of the code that had to work. Some signed their work, as Adler and Eyles did. The rest we sorted into four voices.
 
 ## Four voices
 
@@ -45,20 +44,20 @@ We sorted what they left into four voices.
 
 Many of these lines flew in both spacecraft. The Shakespeare passage, MR.KLEAN, "HUGH BLAIR-SMITH WARNS US", the apology "SORRY." and the dare in the restart code all appear in the command module's program as well as the lunar module's. The two spacecraft shared most of their system code (see [Two Spacecraft, One Program](11-two-spacecraft-one-program.md)), and the jokes came with it.
 
-## Why it matters
+## Signed and unsigned
 
-None of this was needed to fly. It survived review and went to the Moon anyway. The work was serious, and the people who did it were tired, unsure, proud and funny, and wrote that down next to the code that had to work.
+None of this was needed to fly. It survived review and went to the Moon anyway. The work was serious, and the people who did it were tired, unsure, proud and funny. They left their names, their reading, their doubts and their tempers next to the code that had to work. Adler and Eyles signed the code that lights the engine, under a Garter motto and a Latin warning not to touch it. A few files away, a programmer who left no name hoped three times that a call in the landing code was temporary, and it flew.
 
-Open the listing and the people are still there.
+---
 
-<!-- EDITOR: the closing line is a placeholder. Alternatives: end on "TEMPORARY, I HOPE HOPE HOPE" (it flew), or on the
-"(SLOWLY)" fix in the thruster monitor (the crew told, in a comment, to flip a switch back slowly). -->
+**Next:** [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md). Which known faults flew to the Moon, and why were they allowed to?
 
 ## Before publishing
 
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post12-the-people-in-the-code-2026-12-04.md): 1 correction; "bracket" to American "parenthesis"; every quoted comment found in the source by hand; closing lines left for the owner.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post12-the-people-in-the-code-2026-12-04.md): dropped the "woven into the rope" claim for comments, cut the "credits file" and "cold arithmetic" setups and "That tells you something", split the Garter and Shakespeare sentences, "easter egg" named, Two Spacecraft link fixed.
 
+- [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): dek is the post's question; BURN, BABY, BURN opening kept (12 owns it); Adler and Eyles carried from the opening to the close; "Why it matters" moral and the placeholder closing line cut; ends on the unsigned "HOPE HOPE HOPE" programmer, then the Next footer to post 13.
 - [ ] Pick the deep-linked eggs (EDITOR note above) and link them.
 - [ ] ELVIRA and ZERLINA: the Don Giovanni reading is ours ("probably"). Look for an MIT recollection that names the source before saying more.
 - [ ] WHIMPER and Eliot: same; keep "as in", not "named after", unless a source says so.

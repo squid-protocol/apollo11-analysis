@@ -1,10 +1,11 @@
 ---
 title: "The Fourth Astronaut"
-subtitle: "Apollo 11 was flown by a 72 KB computer that you talked to in verbs and nouns. This is how it worked and what it did during its voyage."
+subtitle: "What was this computer, how did the crew talk to it, and how much of the flying was it trusted with?"
 ---
 
 <!--
-DRAFT for gitgalaxy.io: series post 1 of 12 (Part 1, "The machine"). Planning copy, kept in the repo.
+DRAFT for gitgalaxy.io: series post 01 (Part 1, "The machine"). Planning copy, kept in the repo.
+Frame: blog/outlines/series-frame-2026-12-05.md (trial branch series-frame-trial); this post poses the trust thread.
 Outline: blog/outlines/part1-the-machine.md, "Post 1. The Fourth Astronaut" (owner edits of 2026-12-03 applied:
 emoji opening, which memory is which, mission animation as MP4).
 This post owns: memory sizes and comparisons, where the four computers sat, core rope and its weavers, the DSKY,
@@ -29,6 +30,8 @@ Each of Apollo 11's two guidance computers held its programs in 72 KB of memory,
 </figure>
 
 [^emoji]: The crew of Apollo 11 did, if you count the emoji's picture. Typed as text, an emoji is tiny: 4 bytes. The picture a screen draws for it can be far bigger. Google's free Noto Emoji set has a 3D-style rocket; at 512 by 512 pixels, saved as a PNG file, it is 210,440 bytes. All the program memory in each guidance computer was 73,728 bytes. That one picture of a rocket is almost three times the size of the programs that flew Apollo 11's spacecraft to the Moon and back. How big the picture is depends on the emoji set and the size. We measured the file `3D/png/512/emoji_u1f680.png` (U+1F680, ROCKET) in Google's [noto-emoji repository](https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png) at commit 99701e0 (26 October 2026): 210,440 bytes, and 210,440 ÷ 73,728 = 2.85. The 73,728 counts every bit of the AGC's program memory, including a check bit in each word (see the next note). Other versions of the same rocket are smaller. The flat (2D) picture at the same size is 36,067 bytes, about half the program memory. The small rocket built into the Noto Color Emoji font (version 2.047, as installed on Ubuntu 24.04) is 3,273 bytes.
+
+A BBC radio series later called this computer the fourth astronaut. This post is a field guide to what it was, how the crew talked to it, and what it did on each day of the flight. Along the way it keeps one question in view. How much of the flying was it trusted with?
 
 ## 1. Smaller than an emoji
 
@@ -123,7 +126,7 @@ elsewhere by 1966 (Oettinger, president's letter, CACM vol. 9 no. 8, Aug 1966; A
 (IEEE Software, 2018: https://wehackthemoon.com/sites/default/files/2019-07/what-the-errors-tell-us-3%20%281%29.pdf p. 1).
 Restore it here as a footnote if the owner wants it in the post. -->
 
-Her team planned for every failure they could imagine, and tested until the plan held. What that looked like in the code is the subject of posts 7 to 9 ([Carry On, The Only Way Home, "Never Would Happen"](05-when-to-give-up.md)).
+Her team planned for every failure they could imagine, and tested until the plan held. Part 3 of this series reads that plan in the code ([Carry On](12-carry-on.md), [The Only Way Home](13-the-only-way-home.md), ["Never Would Happen"](14-never-would-happen.md)).
 
 We can read their work because people typed it back in. The Virtual AGC project transcribed the MIT printouts by hand, page by page, so the full source of both programs can now be read, assembled and run.
 
@@ -464,7 +467,7 @@ P37 handed its answer to the big engine's program, P40, or the thrusters' progra
 
 **7. Landing: MET 102:45:40, 4:17 PM.** Collins, alone in orbit, is on radio relay. On the next pass, his computer starts searching for *Eagle* through the sextant (P22). In the lunar module, a whole program exists for this one event: `P68: LANDING CONFIRMATION` ([THE_LUNAR_LANDING.agc:283](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L283)).
 
-P68 sets a flag that says "we are on the surface" (SURFFLAG) and clears another, LETABORT ([THE_LUNAR_LANDING.agc:303-305](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L303-L305)); what clearing it means is [The Only Way Home](05-when-to-give-up.md).
+P68 sets a flag that says "we are on the surface" (SURFFLAG) and clears another, LETABORT ([THE_LUNAR_LANDING.agc:303-305](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L303-L305)); what clearing it means is [The Only Way Home](13-the-only-way-home.md).
 
 It works out where they landed and keeps it for the trip home: `SETPD VLOAD # COMPUTE RLS AND STORE IT AWAY` ([THE_LUNAR_LANDING.agc:314](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L314); RLS is the landing site's position). Then it flashes V06 N43, latitude, longitude and altitude, with the comment `ASTRONAUT: NOW LOOK WHERE YOU ENDED UP` ([THE_LUNAR_LANDING.agc:323](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L323)).
 
@@ -508,7 +511,11 @@ POOH is the idle program. The rest of the way down belongs to the parachutes.
 
 After eight days, the fourth astronaut's last act was to let go.
 
-All of that (the navigation, the landing, the rendezvous, the trip home) had to fit in 72 KB. The next post, [A Computer Inside the Computer](09-computer-inside.md), is about the trick that made it fit: a third of the code was written for a computer that didn't exist.
+Part 3 comes back to how much of the flying it was trusted with, and what it left to the crew when something failed.
+
+---
+
+**Next:** [A Computer Inside the Computer](09-computer-inside.md). How do you navigate by vectors on a computer that cannot multiply them?
 
 ## Listen
 
@@ -571,6 +578,7 @@ And: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-
 - [x] Emoji opening: the named Noto 3D rocket is shown on the page with an Apache-2.0 credit (owner, 2026-12-03); licence note in `img/06-rocket-emoji-noto-3d-512.LICENSE.txt`.
 - [x] Phone comparisons dropped (review pass, 2026-12-03): the photo and phone-RAM bars had no source and read as the old phone-vs-Apollo trope.
 - [x] Review pass 2026-12-03 (`reviews/post01-the-fourth-astronaut-2026-12-03.md`) applied: P72-P75 are the passive-vehicle versions (P34-P35,_P74-P75.agc:127-131), rescue = P32-P35; one outbound correction on the SPS (MR Table 7-III, 26:44:58, 20.9 ft/s) and one homebound on the RCS = P41 (MR §7.4.9, 150:29:57, 4.8 ft/s); binary point; DOI 101:36:14 (MR Table 3-I); "in", not "under the floor of", the lower equipment bay; restart wording; 25,000 ft radar line dropped; ICs from R-700 Vol. III pp. 12-13 and Table 2-I (5,600 gates, 2,800 packages); V99/PRO/V34 from BURN, BABY, BURN 782-787 and 823-826; DSKY widget no longer blinks COMP ACTY and says the verb/noun numbers flash; phase table moved to the methods-page comment; verb/noun reference in a fold-out box.
+- [x] 2026-12-05 series-frame trial (blog/outlines/series-frame-2026-12-05.md): subtitle is now the post's question; a short paragraph after the opening poses the trust question ("how much of the flying was it trusted with?"); "posts 7 to 9" pointer now names Part 3 (and loses a pseudo-cleft); the old hand-off to post 02 replaced by one line that Part 3 returns to the trust question and the standard **Next** footer; "Listen" now sits after the footer as back matter; "1 of 12" dropped from the draft note. No fact, number, quote or citation changed; rope facts (36,864 words, 72 KB, woven at Raytheon, months before launch, unchangeable in flight) stay told in full here as their home post.
 - [ ] Owner calls kept from the review (middle path): emoji opening kept with the caveat in the text; "engineering or faith" cut by the owner (2026-12-05), "the void" removed; closing "let go" line kept. Change any of these if you prefer the reviewers' version.
 - [ ] The verb/noun picker: spot-check ten verdicts against the Virtual AGC simulator (yaAGC + DSKY).
 - [ ] The animation: owner check for cheesiness level. NEW idea from the outline, not built: a clickable phase strip that shows each phase's line of code.

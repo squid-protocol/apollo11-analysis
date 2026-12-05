@@ -31,7 +31,7 @@
 interrupts and overflows on a limited compute budget</p>
 </header>
 <!--
-DRAFT for gitgalaxy.io: series post 5 of 12 (Part 2, "The landing"), file 16. Planning copy, kept in the repo.
+DRAFT for gitgalaxy.io: series post 5 (Part 2, "The landing"), file 16. Planning copy, kept in the repo.
 Outline: blog/outlines/part2-3-landing-and-failure.md, "Post 5. Math Against the Clock", with the owner's edits of
 2026-12-03 evening (the 2 s vs 4 s question up front). Drafted 2026-12-04 from blog/03-math-in-slices.md (old post 5)
 and the timing half of math-against-the-clock.md (old post 4). First draft 458293f; revised 2026-12-04 after four reviews (blog/reviews/post05-math-against-the-clock-2026-12-04.md).
@@ -100,38 +100,39 @@ METHODS PAGE additions (2026-12-04 review):
   not Kepler.
 -->
 <blockquote>
-<p><strong>Draft.</strong> Part 5 of 12. Code quotes come from Luminary
-099, the program that flew in Apollo 11’s lunar module (Virtual AGC
+<p><strong>Draft.</strong> Code quotes come from Luminary 099, the
+program that flew in Apollo 11’s lunar module (Virtual AGC
 transcription, commit b2608ca), and link to their lines. Mission times
 are from the Apollo 11 Mission Report, in US Eastern time. Numbers from
 our emulator are model output and are labeled.</p>
 </blockquote>
-<p>At 4:10 PM Eastern on 20 July 1969, about seven minutes before
-<em>Eagle</em> touched down, its computer flashed an alarm the crew did
-not recognize: 1202. The computer’s own table of alarms names 1201 and
-1202 “EXECUTIVE OVERFLOW” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L975-L976">ASSEMBLY_AND_OPERATION_INFORMATION.agc,
-lines 975-976</a>). More work had arrived than the computer had room to
-hold.</p>
-<p>Anyone who has kept a busy web service running knows that problem.
-Requests arrive faster than the servers can finish them, the queue
-grows, and something has to give. Today the answers have familiar names:
-a time budget for each piece of work, interrupts for what cannot wait, a
-scheduler that ranks the rest, and a plan for what to drop under load.
-The programmers at MIT needed every one of them on a single small
-processor, and they wrote the software for each one themselves. This
-post sets them side by side: what a modern system does, and what Apollo
-11’s code did.</p>
-<p>The squeeze shows in one routine, the one that works out a
-rendezvous. It carries a stopwatch and a promise a few lines apart:
-about .205 seconds a try, and “TWENTY ITERATIONS ARE SUFFICIENT TO SOLVE
-ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS.” Twenty tries would take
-more than four seconds of computing. The navigation it shared the
-machine with ran every two.</p>
+<figure>
+<img src="img/stills/phase-06.png"
+alt="Powered descent, Apollo 11, mission time 102:33:05, Sunday 20 July, 4:05 PM EDT. The command module computer (Comanche 055) is alone in orbit, out of the loop; the lunar module computer (Luminary 099) runs P63 braking, then P64 approach, then P66 rate of descent." />
+<figcaption aria-hidden="true">Powered descent, Apollo 11, mission time
+102:33:05, Sunday 20 July, 4:05 PM EDT. The command module computer
+(Comanche 055) is alone in orbit, out of the loop; the lunar module
+computer (Luminary 099) runs P63 braking, then P64 approach, then P66
+rate of descent.</figcaption>
+</figure>
+<p>The routine that aims the lunar module’s burns to close on the
+command module carries a stopwatch in its header. It prices itself at
+.105 seconds to set up, .069 to finish, “PLUS .205 SECONDS FOR EACH
+ITERATION.” A few lines down it makes a promise. “TWENTY ITERATIONS ARE
+SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS.” Twenty
+tries at that price come to about 4.3 seconds of computing. The
+navigation it shared the machine with ran every two.</p>
+<p>So how do you fit a four-second calculation into a computer that must
+steer every two seconds? Anyone who has kept a busy website running
+knows the shape of the problem. Visitors arrive faster than the servers
+can answer them, the line grows, and something has to give. Today the
+answers have familiar names: a time budget for each piece of work,
+interrupts for what cannot wait, a scheduler that ranks the rest, and a
+plan for what to drop under load. The programmers at MIT needed every
+one of them on a single small processor, and they wrote the software for
+each one themselves.</p>
 <p>The routine solves Lambert’s problem, which asks what velocity will
-carry a spacecraft from here to there in a given time. The lunar module
-used it to aim the rendezvous burns that closed on the command module.
-Its header:</p>
+carry a spacecraft from here to there in a given time. Its header:</p>
 <pre><code># ... THE AGC COMPUTATION TIME IS APPROXIMATE-
 # LY .105 SECONDS FOR INITIALIZATION, .069 SECONDS FOR FINAL COMPUTATIONS, PLUS .205 SECONDS FOR EACH ITERATION.</code></pre>
 <p><small><a
@@ -139,24 +140,21 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SU
 lines 192-193</a>; the promise is at <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L223-L226">line
 226</a></small></p>
-<p>Twenty tries at .205 seconds, plus the setup and the finish, come to
-about 4.3 seconds. Those are seconds of computing on an otherwise idle
+<p>The 4.3 seconds are seconds of computing on an otherwise idle
 machine. The two-second beat is clock time, and the processor spent much
-of every beat on other work. A 4.3-second solve had to fit around a
-two-second beat, and the rest of this post is how.</p>
+of every beat on other work.</p>
 <h2 id="a-time-budget-for-every-calculation">A time budget for every
 calculation</h2>
-<p>A game draws a new frame about every 16 milliseconds to run at 60
-frames a second. Its programmers profile each piece of work and know
-what it costs, because a frame that runs late is a stutter the player
-sees. MIT’s programmers kept the same kind of budget, worked out by hand
-and written into the code.</p>
-<p>Lambert is not alone. The conic subroutines, the part of the program
-that handles orbits, state the cost of each main routine. Kepler’s
-routine, which calculates where a spacecraft will be after a given time,
-gives three numbers: “APPROXIMATELY .061 SECONDS FOR INITIALIZATION,
-.065 SECONDS FOR THE / FINAL COMPUTATIONS, PLUS .083 SECONDS FOR EACH
-ITERATION.” (<a
+<p>A video game draws a new picture, a frame, about every 16
+milliseconds to run at 60 frames a second. Its programmers measure what
+each piece of work costs, because a frame that runs late is a stutter
+the player sees. MIT’s programmers kept the same kind of budget, worked
+out by hand and written into the code.</p>
+<p>The conic subroutines, the part of the program that handles orbits,
+state the cost of each main routine. Kepler’s routine, which calculates
+where a spacecraft will be after a given time, gives three numbers:
+“APPROXIMATELY .061 SECONDS FOR INITIALIZATION, .065 SECONDS FOR THE /
+FINAL COMPUTATIONS, PLUS .083 SECONDS FOR EACH ITERATION.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L94-L96">CONIC_SUBROUTINES.agc,
 lines 95-96</a>).</p>
 <table>
@@ -216,22 +214,22 @@ other programmers, who needed to know whether an answer would be ready
 before a burn, or before the crew wanted it on the display. <a
 href="15-every-bit-had-a-price.html">Every Bit Had a Price</a> covers how
 the numbers themselves were stored, with no decimal point in the
-hardware. This post is about the seconds.</p>
+hardware.</p>
 <h2 id="interrupts-and-a-two-second-deadline">Interrupts and a
 two-second deadline</h2>
 <p>In a modern computer, a timer or a device can raise an
-<em>interrupt</em>. The processor stops what it is doing, runs a short
-piece of code called a handler, and goes back. Operating systems keep
-handlers short. A handler does the urgent part and hands the rest to a
-thread that runs later, because nothing else runs while it does.</p>
+<em>interrupt</em>, the way a doorbell interrupts whoever is home. The
+processor stops what it is doing, runs a short piece of code called a
+handler, and goes back. Handlers are kept short, like signing for a
+parcel and leaving the unpacking for later, because nothing else runs
+while one does.</p>
 <p>The lunar module’s computer split its work the same way. A
 <em>task</em> was a few instructions the computer had promised to run at
 a set time. The program kept the list of them in memory, a list called
-the <em>Waitlist</em>. It set a hardware counter to raise an interrupt
-when the next one fell due. The hardware then stopped whatever was
-running, ran the task, and went back. Tasks had to be short, because
-nothing else ran while one did. The longer work went to <em>jobs</em>,
-which come in the next section.</p>
+the <em>Waitlist</em>. A hardware counter raised an interrupt when the
+next one fell due, and the task ran in place of whatever had been
+running. Tasks had to be short for the same reason. The longer work went
+to <em>jobs</em>, which come in the next section.</p>
 <p>The most important task in powered flight was READACCS. Every two
 seconds it read the accelerometers, started a job called SERVICER to do
 the real work, and booked itself again two seconds on (<a
@@ -240,26 +238,17 @@ lines 82 and 106-109</a>). SERVICER was the navigation and guidance of
 powered flight. Each pass took the reading, worked out where the
 spacecraft was and how fast it was going, and computed the next steering
 and throttle commands. A modern engineer would call this a hard
-real-time deadline: the reading has to happen on time, every time, or
+real-time deadline. The reading has to happen on time, every time, or
 the steering goes wrong.</p>
-<p>Many modern control loops check whether the last cycle finished and
-report or skip a late one. Nothing in READACCS asks whether the last
-SERVICER has finished. We read the whole task, lines 78 to 147. READACCS
-stops only when the program lowers the flag that says navigation is
-wanted (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L115-L118">lines
-115-118</a>). If a pass ever needed more than the two seconds it was
-given, the next pass would start anyway.</p>
 <h2 id="priority-scheduling-taking-turns-by-rank">Priority scheduling:
 taking turns by rank</h2>
-<p>A modern operating system gives each thread a priority. When a timer
-interrupt fires, it can stop the running thread at almost any
-instruction and hand the processor to a more urgent one. That is
-<em>preemptive</em> scheduling. JavaScript in a web page works another
-way. A piece of code runs until it finishes or reaches an
-<code>await</code>, and only then can anything else run. That is
-<em>cooperative</em> scheduling, and it is what Apollo 11’s jobs
-had.</p>
+<p>A modern operating system ranks the programs it runs. When a timer
+interrupt fires, it can stop the running one at almost any instruction
+and hand the processor to a more urgent one. That is <em>preemptive</em>
+scheduling, like a meeting chair who cuts a speaker off mid-sentence. In
+<em>cooperative</em> scheduling, each speaker keeps the floor until they
+choose to pause. JavaScript, the language that runs inside web pages,
+works this way, and so did Apollo 11’s jobs.</p>
 <p>A part of the program called the <em>Executive</em> gave each job a
 <em>priority</em>, a number. When a new job arrives, the Executive
 compares its priority with the highest already active, to see whether a
@@ -330,27 +319,24 @@ in whatever time the higher jobs left, a slice at a time. Under
 cooperative scheduling, that works only if the long code gives way
 often.</p>
 <p>The <em>interpreter</em> made sure it did. Most of the orbit math was
-not written in the computer’s own instructions. The programmers wrote it
-in a compact made-up language for vectors and matrices. A program called
-the interpreter read that language and carried it out (<a
-href="09-computer-inside.html">A Computer Inside the Computer</a> explains
-why). The made-up language packed two operations into each word of
-memory. Each time the interpreter fetched a new word, it checked the
-flag:</p>
+written in a compact made-up language for vectors and matrices, and the
+interpreter carried it out (<a href="09-computer-inside.html">A Computer
+Inside the Computer</a> explains why). That language packed two
+operations into each word of memory. Each time the interpreter fetched a
+new word, it checked the flag:</p>
 <pre><code>        CCS NEWJOB          # SEE IF A JOB OF HIGHER PRIORITY IS
         TCF CHANG2          # PRESENT, AND IF SO, CHANGE JOBS.</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L87-L93">INTERPRETER.agc,
 lines 92-93</a></small></p>
-<p>In JavaScript terms, every word of orbit math ended in an
-<code>await</code>. A Kepler or Lambert solve could be paused every
-couple of operations, halfway through a try, and resumed later with its
-working numbers intact. Programmers relied on the rule, the way a
-JavaScript programmer relies on the code between two <code>await</code>s
-running without a break. The orbit display fetches the position (RN) and
-velocity (VN) with no check between them, so the two come from the same
-update. Its comment says the arrangement “HOLDS OFF CCS NEWJOB BETWEEN
-RN AND” VN (<a
+<p>In the meeting’s terms, the orbit math paused for breath every couple
+of operations. A Kepler or Lambert solve could stop halfway through a
+try and resume later with its working numbers intact. Programmers relied
+on the rule the other way too, since code between two checks ran without
+a break. The orbit display fetches the position (RN) and velocity (VN)
+with no check between them, so the two come from the same update. Its
+comment says the arrangement “HOLDS OFF CCS NEWJOB BETWEEN RN AND” VN
+(<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/R30.agc#L294-L296">R30.agc,
 lines 294-296</a>).</p>
 <p>Pausing a solve was allowed; running two at once was not. Kepler kept
@@ -367,10 +353,12 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRAT
 A modern programmer would call INTSTALL a mutex, a lock that lets in one
 job at a time. The solve inside can still be paused.</p>
 <h2 id="a-cap-on-every-search">A cap on every search</h2>
-<p>A modern service puts a timeout on every slow call. A numerical
-solver takes a maximum number of iterations and reports whether it
-converged. Both trade a perfect answer for a wait with an upper limit.
-Apollo 11’s orbit routines did both.</p>
+<p>A modern service gives up on a slow request after a set time, a
+<em>timeout</em>, the way a caller hangs up after so many rings. A
+program that searches for an answer by repeated guesses gets a maximum
+number of tries and reports whether it got close enough. Both trade a
+perfect answer for a wait with an upper limit. Apollo 11’s orbit
+routines did both.</p>
 <p>Kepler’s equation has no formula that gives the answer directly, so
 the computer searches. Each pass of its loop turns a guess into a flight
 time, compares that with the time wanted, and moves one side of a
@@ -391,9 +379,9 @@ Twenty passes at the comment’s prices come to about 1.8 seconds of
 computing, and no more.</p>
 <h3 id="five-tries-when-the-clock-is-running">Five tries when the clock
 is running</h3>
-<p>Lambert’s cap is set by the routine that calls it, and it depends on
-whether the clock is running. In the lunar module’s program, a search
-for every call of LAMBERT finds a single routine, and it does this:</p>
+<p>Lambert’s cap is set by its caller, and it depends on whether the
+clock is running. In the lunar module’s program, every call of LAMBERT
+comes from a single routine:</p>
 <pre><code>SETITCTR    SSP BOFF        # SET ITERCTR FOR LAMBERT CALLS.  THIS
             ITERCTR     # CODING BELONGS IN INITVEL AND IS HERE
             20D     # FOR PURPOSES OF A ONE-MODULE
@@ -428,18 +416,18 @@ this is our reading of the code around it.</p>
 <p>When the tries run out, Lambert checks whether its last answer is
 close enough, and if not, it sets a switch meaning “no solution” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1536-L1546">CONIC_SUBROUTINES.agc,
-lines 1536-1546</a>). That is the solver’s “did not converge”. It still
-produces a velocity, and in the lunar module’s program nothing outside
-the conic routines reads that switch, so the last answer is used. We
-know of no record of a flight solve that used all twenty tries; the 4.3
-seconds is the budgeted worst case, not a measured one.</p>
+lines 1536-1546</a>). It still produces a velocity, and in the lunar
+module’s program nothing outside the conic routines reads that switch,
+so the last answer is used. We know of no record of a flight solve that
+used all twenty tries; the 4.3 seconds is the budgeted worst case, not a
+measured one.</p>
 <h3 id="watch-it">Watch it</h3>
-<p>We built an emulator of the Executive for this series. It is a model:
-the ranks above, a two-second READACCS, the job slots described below,
-and an orbit job that runs a Kepler-style bracketed search. During the
-real descent no orbit job was running, and the lunar module’s orbit
-display does not call Kepler at all, so the orbit job is a stand-in
-chosen to show the slicing.</p>
+<p>We built an emulator of the Executive for this series. It models the
+ranks above, a two-second READACCS, the job slots described below, and
+an orbit job that runs a Kepler-style bracketed search. During the real
+descent no orbit job was running, and the lunar module’s orbit display
+does not call Kepler at all, so the orbit job is a stand-in chosen to
+show the slicing.</p>
 <!-- EDITOR: still image or short looping GIF here (alt text), linking to the emulator. Owner call: iframe or link (publisher: link plus still). -->
 <p><a href="../emulator/index.html">Open the emulator</a>, press
 <strong>Coasting</strong>, then <strong>Powered descent</strong>, and
@@ -449,11 +437,11 @@ six pieces. Switch the first guess to <strong>Poor but valid</strong>
 and count the extra passes.</p>
 <h2 id="overflow-when-the-queue-fills">Overflow: when the queue
 fills</h2>
-<p>A web server has a fixed pool of workers. When every worker is busy,
-new requests wait in a queue. When the queue is full, the server turns
-them away, often with the error “503 Service Unavailable”. The limits
-are there on purpose: a queue with no limit grows until the machine runs
-out of memory.</p>
+<p>A website’s servers can work on only so many requests at once. The
+rest wait in line. When the line is full, the site turns visitors away,
+often with a page that says “503 Service Unavailable”, like a restaurant
+that stops taking names. The limit is there on purpose, since a line
+with no limit grows until the machine runs out of memory.</p>
 <p>The lunar module’s computer had the same kind of fixed pool. A job
 that is waiting still needs somewhere to keep its place: where it was in
 its program, its priority, a few working numbers. The Executive kept
@@ -470,34 +458,42 @@ eight are taken ends at
 <code>TC BAILOUT1 # NO CORE SETS AVAILABLE.</code> and
 <code>OCT 1202</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L137-L213">EXECUTIVE.agc,
-lines 151-152 and 212-213</a>). Those are the two alarms of the Apollo
-11 landing, the computer’s 503. Either one means more work was waiting
-than the computer had room to hold.</p>
-<p>The interrupts and the priorities explain how the pool could fill. In
-powered flight READACCS starts a new SERVICER every two seconds. If a
-pass needs more time than the higher jobs leave it, the next copy starts
-before the last is done. The old copy still holds its core set and its
-VAC area, and both copies have priority 20, so neither can push the
-other aside. If the shortfall goes on, copies pile up, one more every
-beat, until a request finds no room. In the emulator’s overload setting,
-which leaves navigation almost no spare time, the first alarm came about
-8 seconds in and then one about every 13 seconds. That is model output;
-the real landing-day load is in <a href="04-program-alarm.html">Program
-Alarm</a>.</p>
+lines 151-152 and 212-213</a>). The computer’s own table of alarms names
+both “EXECUTIVE OVERFLOW” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L975-L976">ASSEMBLY_AND_OPERATION_INFORMATION.agc,
+lines 975-976</a>). Either one means more work was waiting than the
+computer had room to hold. They are the computer’s 503, and the two
+alarms of the Apollo 11 landing.</p>
+<p>SETITCTR shows that the code knew when the beat was running. Nothing
+in READACCS asks whether the last SERVICER has finished. Many modern
+control programs check whether the last cycle finished and report or
+skip a late one. We read the whole task, lines 78 to 147. READACCS stops
+only when the program lowers the flag that says navigation is wanted (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L115-L118">SERVICER.agc,
+lines 115-118</a>). In powered flight it starts a new SERVICER every two
+seconds. If a pass needs more time than the higher jobs leave it, the
+next copy starts before the last is done. The old copy still holds its
+core set and its VAC area, and both copies have priority 20, so neither
+can push the other aside. If the shortfall goes on, copies pile up, one
+more every beat, until a request finds no room. In the emulator’s
+overload setting, which leaves navigation almost no spare time, the
+first alarm came about 8 seconds in and then one about every 13 seconds.
+That is model output; the real landing-day load is in <a
+href="04-program-alarm.html">Program Alarm</a>.</p>
 <h2 id="load-shedding-restart-and-keep-what-matters">Load shedding:
 restart and keep what matters</h2>
 <p>An overloaded modern service sheds load. It drops the least important
 work so that the most important keeps running. A worker that crashes is
-restarted, and long jobs save checkpoints, so a restart costs minutes of
-work instead of the whole run.</p>
-<p>Apollo 11’s computer did both at once. The alarm routine records the
+restarted. Long jobs save checkpoints, like the save points in a video
+game, so a restart costs minutes of work instead of the whole run.</p>
+<p>Apollo 11’s computer did both at once. Its alarm routine records the
 code and ends in a jump to ENEMA, the <em>software restart</em> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L149-L154">ALARM_AND_ABORT.agc,
 lines 149-154</a>). It is not a reboot. The program stays in memory, and
 so do the spacecraft’s position and velocity, the flags and every other
-stored number; the autopilot’s interrupts keep running. What the restart
-clears is the queue. It empties the Waitlist, then marks every core set
-and VAC area free:</p>
+stored number; the autopilot’s interrupts keep running. The restart
+clears the queue. It empties the Waitlist, then marks every core set and
+VAC area free:</p>
 <blockquote>
 <p><code>CS ZERO # MAKE ALL EXECUTIVE REGISTER SETS</code> /
 <code>TS PRIORITY # AVAILABLE.</code> …
@@ -542,22 +538,27 @@ system “was not deterministic in the sense that what executed when could
 be determined a priori”.</p>
 <p>The program that flew mixed the two. Jobs took turns by rank, but
 navigation was tied to a timetable, READACCS every two seconds whether
-or not the last pass was done. The alarms come from mixing the two. The
-timed half kept handing over work, and the ranked half ran out of room
-to queue it. Eyles and his colleagues later worked out “variable
-SERVICER, in which the guidance period was allowed to stretch if it
-needed to”, so navigation could never pile up behind itself. It never
-flew. The emulator’s <strong>Scheduler design</strong> switch runs all
-three on the same load; the two that never flew are our sketches, and
-the methods page lists what they assume. Designers of real-time software
-still weigh the same trade, and <a
-href="19-would-we-build-it-differently.html">Does the Apollo 11
-Architecture Stand Up to Modern-Day Standards?</a> follows it into
-today’s flight software.</p>
-<p>The programmers priced every long calculation, ranked the work,
-capped the tries and decided in advance what to drop when the seconds
-ran out. On 20 July 1969, about seven minutes before touchdown, the
-computer dropped it and kept steering.</p>
+or not the last pass was done. The alarms came from that mix. The timed
+half kept handing over work, and the ranked half ran out of room to
+queue it. Eyles and his colleagues later worked out “variable SERVICER,
+in which the guidance period was allowed to stretch if it needed to”, so
+navigation could never pile up behind itself. It never flew. The
+emulator’s <strong>Scheduler design</strong> switch runs all three on
+the same load; the two that never flew are our sketches, and the methods
+page lists what they assume. Designers of real-time software still weigh
+the same trade; <a href="19-would-we-build-it-differently.html">Does the
+Apollo 11 Architecture Stand Up to Modern-Day Standards?</a> follows it
+into today’s flight software.</p>
+<p>A four-second calculation fit a computer that steered every two
+seconds because it never had to fit inside one beat. The programmers
+priced it on Lambert’s stopwatch, ran it a slice at a time below
+navigation, and cut its tries from twenty to five while the beat was
+running. They also decided, years in advance, which work a restart would
+drop.</p>
+<hr />
+<p><strong>Next:</strong> <a href="04-program-alarm.html">Program
+Alarm</a>. What happened on the way down to the Moon, when the plan for
+dropping work was used for real?</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
 <li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
@@ -590,6 +591,20 @@ around the modern concepts, each section opening with what a modern
 system does; “predicts” -&gt; “calculates” (Kepler); “attitude” kept
 (the autopilot holds orientation, not height) with “which way it
 pointed” added.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 series
+frame applied (blog/outlines/series-frame-2026-12-05.md, trial branch
+series-frame-trial): opens on Lambert’s stopwatch (publisher’s draft)
+instead of the 1202; frame question posed in paragraph 2; descent still
+(phase-06.png) under the draft note; “Part 5 of 12” dropped; the 4:10 PM
+line and the 1202-at-the-landing retelling cut (Program Alarm owns them;
+the “EXECUTIVE OVERFLOW” citation moved to the overflow section);
+READACCS’s missing check moved into the overflow section as the turn,
+after SETITCTR; web-server, JavaScript, game and mutex comparisons given
+everyday glosses (doorbell, meeting chair, caller hanging up, restaurant
+waiting list, game save points); JavaScript <code>await</code> analogy
+replaced by the meeting; ending answers the question (price, slice, cap,
+plan what to drop); Next footer to Program Alarm. Body prose 3,297 -&gt;
+3,208 words (code blocks, still and footer excluded).</label></p></li>
 <li><p><label><input type="checkbox" />Owner call: headline. Title kept
 as “Math Against the Clock”; the 2026-12-05 review set the subtitle
 only. The publisher’s alternative was “Twenty Tries, Two Seconds: How

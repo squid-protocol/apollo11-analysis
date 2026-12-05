@@ -27,8 +27,8 @@
 <body>
 <header id="title-block-header">
 <h1 class="title">The Bugs That Flew to the Moon</h1>
-<p class="subtitle">About two dozen known faults flew on Apollo 11. One
-caused the landing alarms.</p>
+<p class="subtitle">Which known faults flew to the Moon, and why were
+they allowed to?</p>
 </header>
 <!--
 DRAFT for gitgalaxy.io: series post 13 (placement is the owner's call; it closes "The code as a record").
@@ -47,16 +47,16 @@ flew. One of these faults lay behind the landing’s 1202 alarms, and one
 more showed up during the flight.</p>
 </blockquote>
 <h2 id="two-names-for-one-task">Two names for one task</h2>
-<p>Near line 600 of a file called
-<code>BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc</code>, in the
-program that landed Apollo 11, sits a single line that gives one routine
-a second name: <code>ZOOM = P40ZOOMA</code>. It looks like bookkeeping.
-On 11 June 1969, five weeks before launch, the programmer Don Eyles sent
-a memo about it to the rest of the team. It began, “Due to some stupid
-coding in the ‘master ignition routine’”. The line could, in the wrong
-second, leave the lunar module descending with its engine at low thrust
-and its landing guidance switched off.</p>
-<p>It flew to the Moon anyway, along with about two dozen other faults.
+<p>The programmer Don Eyles opened a memo to the rest of MIT’s team with
+an admission. “Due to some stupid coding in the ‘master ignition
+routine’”, it began. The coding was a single line near line 600 of the
+routine’s file, in the program that landed Apollo 11, and it gives one
+routine a second name: <code>ZOOM = P40ZOOMA</code>. It looks like
+bookkeeping. In the wrong second, it could leave the lunar module
+descending with its engine at low thrust and its landing guidance
+switched off.</p>
+<p>Eyles sent the memo on 11 June 1969, five weeks before launch. The
+line flew to the Moon anyway, along with about two dozen other faults.
 Every software team ships with a list of known bugs. The Apollo team’s
 list survives, typed on forms, signed and dated, and so does the code it
 describes. So, nearly sixty years on, each bug report can be read next
@@ -227,27 +227,6 @@ during “one two-second interval during Ascent”, which could cause
 considered highly improbable”, the memo says, and “It also existed in
 Luminary 1A”, the program Apollo 11 flew. Apollo 11’s ascent from the
 Moon went normally.</p>
-<h2 id="who-found-them">Who found them</h2>
-<p>The reports name the finders, and they were many. TRW engineers read
-the listings line by line and reported what they doubted. MIT’s own
-tests logged what broke. NASA and Grumman simulators often showed one
-fault, a landing program that stalled when given grossly wrong starting
-conditions. MIT’s support team in Mission Control caught one in
-flight.</p>
-<p>Each fault was fenced in. A program note, an avoidance procedure or a
-crew workaround covered it until a fix could be built, tested and
-released. Most of these faults needed a restart in a particular window,
-a failed engine or radar, or a rare sequence of keys, and no document
-says the flight produced those conditions. The two exceptions are above:
-the radar that stole time in the descent, and the uplink in LNY-89.</p>
-<h2 id="would-todays-tools-have-caught-them">Would today’s tools have
-caught them?</h2>
-<p>We ran three simple automatic checks, of the kind modern teams run on
-every build, over the program that flew. They caught the four bugs they
-were built for and none of the other 21, and they raised 1,411 flags for
-engineers to settle. <a
-href="18-would-modern-tooling-have-helped.html">Would Modern Tooling Have
-Helped the Apollo 11 Project?</a> has the study.</p>
 <h2 id="try-it-the-bugs-in-the-flown-code">Try it: the bugs in the flown
 code</h2>
 <p>The <a href="../bugs/index.html">bug viewer</a> lays out each bug as
@@ -271,6 +250,25 @@ with.</li>
 </ul>
 <p><a href="../bugs/index.html#bug-1"><img src="img/17-bug-viewer.png"
 alt="The bug viewer, open at bug 1: the flown Apollo 11 lines lit in amber, with Eyles’s memo above them" /></a></p>
+<h2 id="who-found-them-and-why-they-flew">Who found them, and why they
+flew</h2>
+<p>The reports name the finders, and they were many. TRW engineers read
+the listings line by line and reported what they doubted. MIT’s own
+tests logged what broke. NASA and Grumman simulators often showed one
+fault, a landing program that stalled when given grossly wrong starting
+conditions. MIT’s support team in Mission Control caught one in
+flight.</p>
+<p>Each fault was fenced in. A program note, an avoidance procedure or a
+crew workaround covered it until a fix could be built, tested and
+released. Most of these faults needed a restart in a particular window,
+a failed engine or radar, or a rare sequence of keys, and no document
+says the flight produced those conditions. The two exceptions are above:
+the radar that stole time in the descent, and the uplink in LNY-89.</p>
+<hr />
+<p><strong>Next:</strong> <a
+href="18-would-modern-tooling-have-helped.html">Would Modern Tooling Have
+Helped the Apollo 11 Project?</a>. Would today’s automatic checks have
+caught them, and at what cost?</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
 <li><label><input type="checkbox" />Owner: placement in the series
@@ -300,6 +298,15 @@ written from the anomaly reports’ page images (Memo #97, #91, #94, #103,
 document says.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-04: still of the
 viewer made (img/17-bug-viewer.png).</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 series frame
+(blog/outlines/series-frame-2026-12-05.md): subtitle is now the post’s
+question; opens on Eyles’s “stupid coding” memo (wording checked against
+research/fixes-after-apollo11/memos/LUM88.txt), with the BURN, BABY,
+BURN file name left to the code section and the memo date moved out of
+the first paragraph; the three-checks paragraph cut (post 14 is its
+home; the Next footer links it); viewer list moved above “Who found
+them, and why they flew”, which ends on “Each fault was fenced in”. New
+opening not yet reviewed.</label></li>
 <li><label><input type="checkbox" />Confirm the 37-repair and
 23-in-flown-code counts against the catalogue after its YES rows are
 spot-checked.</label></li>

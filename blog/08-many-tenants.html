@@ -34,7 +34,7 @@ exclusive destination hot spots.</p>
 </header>
 <!--
 Title: owner review 2026-12-05 retitled it (was "Two Thousand Words, Many Tenants"; the post list called it "Two Kilobytes, Many Tenants") and asked for an intro on the travel hook.
-DRAFT for gitgalaxy.io: series post 3 of 12 (Part 1, "The Machine"), file 08. Planning copy, kept in the repo.
+DRAFT for gitgalaxy.io: series post 3 (Part 1, "The Machine"), file 08. Series frame: blog/outlines/series-frame-2026-12-05.md. Planning copy, kept in the repo.
 Revised 2026-12-04 after four reviews (blog/reviews/post03-many-tenants-2026-12-04.md) and the owner's outline edits
 (blog/outlines/part1-the-machine.md, "Post 3").
 Owner brief (2026-12-03): build a draft for idea 1 of the post list ("Two Kilobytes, Many Tenants": sharing a tiny
@@ -74,20 +74,20 @@ METHODS PAGE (moved out of the body):
 - Luminary 099 printout stamp 14 July 1969: post 1 owns it.
 -->
 <blockquote>
-<p><strong>Draft.</strong> Part 3 of 12. Code quotes come from Luminary
-099 (the lunar module’s program) and Comanche 055 (the command
-module’s), Virtual AGC transcription, commit b2608ca, and link to their
-lines. “Tenant” is our word, not the programmers’; the methods notes say
-how we counted.</p>
+<p><strong>Draft.</strong> Post 3. Code quotes come from Luminary 099
+(the lunar module’s program) and Comanche 055 (the command module’s),
+Virtual AGC transcription, commit b2608ca, and link to their lines.
+“Tenant” is our word, not the programmers’; the methods notes say how we
+counted.</p>
 </blockquote>
 <p>Here is a travel hack for the truly broke. Book one hotel room for
 three guests whose stays never overlap. Each guest has the room to
 themselves, nobody ever meets, and the bill covers one room instead of
-three. The programmers at MIT’s Instrumentation Laboratory ran Apollo
-11’s working memory the same way. Everything that changed during the
-flight had to fit in 2,048 words, so they booked the same words to
-different jobs at different times. They planned every booking before
-launch and kept the ledger in the margins of the code.</p>
+three. Apollo 11 faced the same squeeze. How did everything that changed
+in flight fit in 2,048 words? The programmers at MIT’s Instrumentation
+Laboratory ran the working memory like that hotel room, booking the same
+words to different jobs at different times. They planned every booking
+before launch and kept the ledger in the margins of the code.</p>
 <p>In the lunar module’s computer, one word of working memory had three
 names. To the rendezvous navigation it was the first word of
 <code>W</code>, a block of 162 words recording how unsure the computer
@@ -96,9 +96,8 @@ was about where the other spacecraft was. To the landing program it was
 programs it was <code>AZIMUTH</code>. Nobody minded, because the three
 never needed the word at the same time, and the programmers wrote that
 down beside it. More than a third of the working memory that Apollo 11’s
-code names was shared this way. Some shared words had two guests. About
-one used word in five or six had three or more, and the busiest had
-five.</p>
+code names was shared this way. Some shared words had two guests, and
+the busiest had five.</p>
 <p>The landing time’s line in the memory-assignment file:</p>
 <pre><code>TLAND       EQUALS  W       # I(2)  NOMINAL TIME OF LANDING</code></pre>
 <p><small><a
@@ -117,7 +116,7 @@ rendezvous matrix be built there. The test programs’ section is headed
 “SYSTEM TEST ERASABLES. CAN OVERLAY W MATRIX.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1595">line
 1595</a>).</p>
-<h2 id="a-very-small-house">A very small house</h2>
+<h2 id="a-very-small-hotel">A very small hotel</h2>
 <p>Everything in the computer that changed during a flight lived in
 2,048 words of <em>erasable</em> memory: where the spacecraft was, how
 fast it was going, which program was running, what the crew had typed.
@@ -350,7 +349,7 @@ one there, and the code that uses it. Switch between the two computers,
 or search for a name. <a
 href="../memory/index.html#Luminary099/E5,1400">The three-name word from
 the opening</a> is a good place to start.</p>
-<h2 id="what-it-teaches">What it teaches</h2>
+<h2 id="the-ledger">The ledger</h2>
 <p>Sharing a word between two jobs requires knowing they never run
 together. The Apollo programmers could answer that because a mission was
 a fixed sequence of phases, each with its own programs, and the memory
@@ -363,11 +362,14 @@ file everyone had to edit.</p>
 programmers place variables on the same storage. Linkers for small
 microcontrollers, such as Keil’s for the 8051, work out from the call
 tree which functions can never be active together, and overlay their
-variables automatically. Who else is using this word, and when? The
-Apollo programmers wrote the answers in the margins.</p>
-<p>Memory was one budget. Precision was another, and <a
-href="15-every-bit-had-a-price.html">Every Bit Had a Price</a> follows the
-bits.</p>
+variables automatically.</p>
+<p>Who else is using this word, and when? The Apollo programmers wrote
+the answers in the margins, and that ledger is how everything that
+changed in flight fit in 2,048 words.</p>
+<hr />
+<p><strong>Next:</strong> <a href="15-every-bit-had-a-price.html">Every
+Bit Had a Price</a>. How do you fly to the Moon on a computer that
+cannot move a decimal point?</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
 <li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
@@ -396,6 +398,16 @@ dropped); 4 KB “counting parity”; core keeps its contents; Rankin [sic]
 confirmed (fact-check line 25); union/ownership analogy replaced by
 COMMON/EQUIVALENCE and Keil 8051 overlaying; margin quotes moved to post
 12; trust section and table to METHODS; links by title.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 series
+frame applied (blog/outlines/series-frame-2026-12-05.md): the question
+“How did everything that changed in flight fit in 2,048 words?” posed in
+the opening (owner’s title, subtitle and hotel hook kept); “one used
+word in five or six” now told once, with the counts in “Who lives
+where”; “A very small house” renamed “A very small hotel”, “What it
+teaches” renamed “The ledger”; ending answers the question with the
+margin ledger, then the Next footer to Every Bit Had a Price; the
+“Memory was one budget…” hand-off and “Part 3 of 12”
+removed.</label></p></li>
 <li><p><label><input type="checkbox" />Owner call: the three lessons are
 kept (outline) but rewritten as plain paragraphs; the HN review would
 cut them.</label></p></li>

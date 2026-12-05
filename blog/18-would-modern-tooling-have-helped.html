@@ -28,9 +28,8 @@
 <header id="title-block-header">
 <h1 class="title">Would Modern Tooling Have Helped the Apollo 11
 Project?</h1>
-<p class="subtitle">Three simple modern checks, run on the code that
-flew, catch the 4 known faults they were built around and none of the
-other 21, and leave 1,411 flags to settle.</p>
+<p class="subtitle">Would today’s automatic checks have caught them, and
+at what cost?</p>
 </header>
 <!--
 DRAFT for gitgalaxy.io: series post 14, split from post 13 ("The Bugs That Flew to the Moon") on the owner's call,
@@ -46,25 +45,22 @@ faults in Apollo 11’s lunar module program, written down in 1969 and
 fixed by Apollo 12. The checks were written down before we ran them, and
 two later corrections are dated and published.</p>
 </blockquote>
-<h2 id="a-bug-a-linter-would-flag">A bug a linter would flag</h2>
-<p>In the program that landed Apollo 11 sits the line
-<code>ZOOM = P40ZOOMA</code>, which gives one routine a second name. The
-computer was built to survive restarts by resuming its work from
-recorded checkpoints. A restart in the first 26 seconds of the landing
-burn would have resumed through that second name at the wrong code and
-left the engine at low thrust. TRW, a contractor hired to check MIT’s
-work, flagged the line from a printed listing in April 1969. MIT logged
-it as anomaly report LNY-64, and the programmer Don Eyles wrote out a
-three-step recovery for the crew, one step of which took 16 keystrokes
-(<a href="17-the-bugs-that-flew.html">The Bugs That Flew to the Moon</a>
-tells the story).</p>
+<h2 id="flags">1,411 flags</h2>
+<p>An engineer is handed 1,411 flags, raised by automatic checks run
+over the program that landed Apollo 11. Each one points at code that
+might be a mistake, and each needs a person to decide it. A few of them
+mark faults that really flew to the Moon. In a sample we read, about
+seven in ten were harmless. Which of them matter?</p>
 <p>A <em>linter</em> is a program that reads source code and flags
-patterns that are often mistakes, and an alias check of the kind we
-built flags that line on the first run, along with 56 others. That
-raises a fair question about the whole program. By our count, Apollo
-11’s lunar module flew with 25 faults that MIT’s memos record and Apollo
-12’s program fixed. How many would simple automatic checks of today’s
-kind have caught, and at what cost?</p>
+patterns that are often mistakes, and the flags come from three simple
+checks of that kind. The first, an alias check, flags
+<code>ZOOM = P40ZOOMA</code> on its first run, along with 56 others.
+That line could have left the engine at low thrust after a badly timed
+restart (<a href="17-the-bugs-that-flew.html">The Bugs That Flew to the
+Moon</a> tells the story). That raises a fair question about the whole
+program. By our count, Apollo 11’s lunar module flew with 25 faults that
+MIT’s memos record and Apollo 12’s program fixed. How many would simple
+automatic checks of today’s kind have caught, and at what cost?</p>
 <h2 id="three-checks-written-down-first">Three checks, written down
 first</h2>
 <p>Modern teams run automatic checks over their code every time they
@@ -149,12 +145,6 @@ the flags automatically also threw out a real fault. Requiring two fully
 separate writers, for instance, dropped the clash behind LNY-74, because
 one file writes both of its names. A modern team would settle each group
 by hand and then write the answer into the code, overlay by overlay.</p>
-<h2 id="the-trade">The trade</h2>
-<p>On these three checks, the trade comes out like this. Four of the 25
-flown faults would probably have been stopped before a listing was
-printed, at the price of about 166 questions for engineers who knew
-which programs could run together. The other 21 were found in 1969 by
-tests, simulators and outside reviewers.</p>
 <h2 id="can-we-trust-the-numbers">Can we trust the numbers?</h2>
 <ul>
 <li><strong>The checks are ours and simple.</strong> They read the
@@ -186,6 +176,17 @@ Number scaling and overflow were not checked.</li>
 href="methods/13-the-bugs-that-flew.html#the-three-checks-study">methods
 page</a> gives the rules, both amendments, the counts, and links to
 every flag.</p>
+<h2 id="the-trade">The trade</h2>
+<p>On these three checks, the trade comes out like this. Four of the 25
+flown faults would probably have been stopped before a listing was
+printed, at the price of about 166 questions for engineers who knew
+which programs could run together. The other 21 were found in 1969 by
+tests, simulators and outside reviewers.</p>
+<hr />
+<p><strong>Next:</strong> <a
+href="19-would-we-build-it-differently.html">Does the Apollo 11
+Architecture Stand Up to Modern-Day Standards?</a>. Which of their
+methods are still ours, and which are gone?</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
 <li><label><input type="checkbox" />Owner: placement (drafted as post
@@ -198,6 +199,14 @@ scoped to our alias check; restart, TRW, Eyles and LNY labels
 introduced; 16 keystrokes as one of three steps; “by our count”; LNY-64
 reading credit, LNY-81 miss and “about 210 of 1,269”
 disclosed.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 series frame
+(blog/outlines/series-frame-2026-12-05.md): subtitle is now the post’s
+question; new opening on an engineer facing the 1,411 flags (publisher’s
+arc), with ZOOM cut to one clause and a link to post 13, its home (the
+26-second window, TRW’s April 1969 listing read, LNY-64 and Eyles’s
+16-keystroke recovery are told there); “Can we trust the numbers?” and
+the methods-page line moved above “The trade”, which now ends the post;
+Next footer to post 15. New opening not yet reviewed.</label></li>
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>

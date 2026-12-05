@@ -27,13 +27,14 @@
 <body>
 <header id="title-block-header">
 <h1 class="title">The Only Way Home</h1>
-<p class="subtitle">Once Eagle landed, Apollo 11’s abort programs were
-switched off and one engine had to lift two men off the Moon. The
-computer had 31 instructions for the moment it failed, and most of them
-handed the decision to the crew.</p>
+<p class="subtitle">If the one engine off the Moon failed, what could
+the computer do?</p>
 </header>
 <!--
-DRAFT for gitgalaxy.io: series post 8 of 12 (Part 3, "Failure"). Planning copy, kept in the repo.
+DRAFT for gitgalaxy.io: series post 08 (Part 3, "Failure"). Planning copy, kept in the repo.
+Frame: blog/outlines/series-frame-2026-12-05.md. Old subtitle (2026-12-04): "Once Eagle landed, Apollo 11's abort programs
+were switched off and one engine had to lift two men off the Moon. The computer had 31 instructions for the moment it
+failed, and most of them handed the decision to the crew."
 Outline: blog/outlines/part2-3-landing-and-failure.md, "Post 8. The Only Way Home". Sources moved in: article.md
 "Leaving the Moon" (post 10 keeps a one-line pointer) and draft 05, cases 4 and 5 (Safire paragraph, 435 s).
 Revised 2026-12-04 after four reviews (blog/reviews/post08-the-only-way-home-2026-12-04.md).
@@ -61,12 +62,21 @@ METHODS PAGE (moved out of the body 2026-12-04):
   ASCENT_GUIDANCE's engine-failure test 2. Not like for like (file vs routine; COMFAIL serves every burn).
 -->
 <blockquote>
-<p><strong>Draft.</strong> Part 8 of 12. Code quotes are copied from
-Luminary 099, the program that flew in Apollo 11’s lunar module (Virtual
-AGC transcription, commit b2608ca), and link to their lines. Mission
-times come from the Apollo 11 Mission Report and are given in US Eastern
-time. Everything else names its source.</p>
+<p><strong>Draft.</strong> Code quotes are copied from Luminary 099, the
+program that flew in Apollo 11’s lunar module (Virtual AGC
+transcription, commit b2608ca), and link to their lines. Mission times
+come from the Apollo 11 Mission Report and are given in US Eastern time.
+Everything else names its source.</p>
 </blockquote>
+<figure>
+<img src="img/stills/phase-08.png"
+alt="Phase 8, liftoff from the Moon, Monday 21 July 1969 at 1:54 PM EDT (mission elapsed time 124:22:00). The command module computer (Comanche 055) runs P20 tracking and P72-P75 to check Eagle’s burns; the lunar module computer (Luminary 099) runs P12, powered ascent on one engine with no backup engine." />
+<figcaption aria-hidden="true">Phase 8, liftoff from the Moon, Monday 21
+July 1969 at 1:54 PM EDT (mission elapsed time 124:22:00). The command
+module computer (Comanche 055) runs P20 tracking and P72-P75 to check
+Eagle’s burns; the lunar module computer (Luminary 099) runs P12,
+powered ascent on one engine with no backup engine.</figcaption>
+</figure>
 <p>On 18 July 1969, two days before the landing, the White House
 speechwriter William Safire wrote a statement for President Nixon to
 read if Neil Armstrong and Buzz Aldrin could not leave the Moon. Its
@@ -77,13 +87,14 @@ href="https://www.archives.gov/files/presidential-libraries/events/centennials/n
 Event of Moon Disaster”</a>, memo to H. R. Haldeman, 18 July 1969; U.S.
 National Archives).</p>
 <p>The lunar module’s computer had its own answer for an engine that
-stopped pushing, woven into its memory months before. It is a routine
-called COMFAIL, 31 instructions long. An <em>instruction</em> is one
-step the computer carries out, like one line of a recipe. COMFAIL served
-every burn the lunar module’s computer controlled, the landing included.
-On the way up from the Moon it was the only answer the software had.
-Almost none of it tries to fix anything. It gets out of the way and asks
-the two men in the cabin what to do.</p>
+stopped pushing, woven into its <a
+href="06-the-fourth-astronaut.html">memory</a> months before. It is a
+routine called COMFAIL, 31 instructions long. An <em>instruction</em> is
+one step the computer carries out, like one line of a recipe. COMFAIL
+served every burn the lunar module’s computer controlled, the landing
+included. On the way up from the Moon it was the only answer the
+software had. Almost none of it tries to fix anything. It gets out of
+the way and asks the two men in the cabin what to do.</p>
 <h2 id="the-way-down-had-an-exit">The way down had an exit</h2>
 <p>During the powered descent, the crew could give up on the landing at
 any moment by pressing ABORT or ABORT STAGE. ABORT started program P70,
@@ -217,9 +228,10 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER
 lines 309-322</a></small></p>
 <p>Only one COMFAIL ever runs at a time. The PHASCHNG line saves a
 checkpoint, so if the computer restarts in the middle of this, it comes
-back to COMFAIL instead of forgetting it (<a href="12-carry-on.html">Carry
-On</a> explains restarts). And COMFAIL starts at priority 25, above the
-navigation job’s 20 (<a
+back to COMFAIL instead of forgetting it (<a
+href="16-math-against-the-clock.html">Math Against the Clock</a> explains
+restarts). And COMFAIL starts at priority 25, above the navigation job’s
+20 (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106">SERVICER.agc,
 line 106</a>), so it runs next, ahead of the work that noticed the
 failure.</p>
@@ -336,12 +348,13 @@ BABY, BURN, lines 752-759</a>).</p>
 <p>COMFAIL2, read with its own comments, does this. It cancels a pending
 step that throttles the descent engine up: “KILL ZOOM, IN CASE IT’S
 STILL TO COME”. COMFAIL serves the landing too, so that step may still
-be waiting. It commands the engine off. It sets “THE DRIFT BIT FOR THE
-DAP”, so the autopilot lets the spacecraft drift instead of fighting to
-hold it. It switches to the “OTHER RCS SYSTEM” of small steering
-thrusters. It turns on ullage, a gentle push from those thrusters that
-settles the propellants at the bottom of their tanks. And it starts the
-ignition countdown again, five seconds before ignition (<a
+be waiting (<a href="17-the-bugs-that-flew.html">The Bugs That Flew to the
+Moon</a> tells ZOOM’s story). It commands the engine off. It sets “THE
+DRIFT BIT FOR THE DAP”, so the autopilot lets the spacecraft drift
+instead of fighting to hold it. It switches to the “OTHER RCS SYSTEM” of
+small steering thrusters. It turns on ullage, a gentle push from those
+thrusters that settles the propellants at the bottom of their tanks. And
+it starts the ignition countdown again, five seconds before ignition (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L635-L654">lines
 635-654</a>).</p>
 <p>COMFAIL2 is the one place in the failure code where the computer
@@ -379,14 +392,25 @@ Flight Journal, day 6</a>, 124:31:44), a sign that the hardware abort
 controls still had a part in the climb. We found no sign in the record
 that Verb 97 came up. <em>Eagle</em> docked with <em>Columbia</em> at
 128:03:00, 5:35 PM.</p>
+<p>Had the engine failed, the computer could notice the lost push, stop
+its own steering, ask the crew, shut the engine down on their word and
+offer one relight. What had gone wrong, and what to try after that, was
+left to Armstrong and Aldrin.</p>
 <p>Safire’s statement stayed in the files.</p>
-<p>All of this assumed that the people at the keyboard would do the
-right thing under stress. Sometimes they did not, and the programmers
-argued about how far the code should protect against that. <a
-href="14-never-would-happen.html">“Never Would Happen”</a> reads that
-argument in the code.</p>
+<hr />
+<p><strong>Next:</strong> <a href="14-never-would-happen.html">“Never
+Would Happen”</a>. Should code protect astronauts from their own
+mistakes?</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><label><input type="checkbox" checked="" />2026-12-05 series frame
+applied (blog/outlines/series-frame-2026-12-05.md): subtitle is the
+post’s question (old subtitle kept in the header comment); phase-08
+still under the draft note; “Part 8 of 12” dropped; one answer paragraph
+added before the Safire line (what the computer could do, what was left
+to the crew); old hand-off replaced by the Next footer; ZOOM gets a link
+to post 13, the rope a link to post 01, restarts now point at post
+05.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-04 proofread
 (blog/reviews/proofread/post08-the-only-way-home-2026-12-04.md): 4
 corrections; <em>Columbia</em> identified as the command module at first

@@ -27,12 +27,11 @@
 <body>
 <header id="title-block-header">
 <h1 class="title">Two Spacecraft, One Program</h1>
-<p class="subtitle">Apollo 11’s command module and lunar module ran two
-different programs. Underneath, they shared an operating system and
-about half their code.</p>
+<p class="subtitle">Apollo 11 flew two programs. How much of them was
+one?</p>
 </header>
 <!--
-DRAFT SHELL for gitgalaxy.io (planned as post 10 of 12, "Two Spacecraft, One Program"). Planning copy, kept in the repo.
+DRAFT SHELL for gitgalaxy.io (post 10, "Two Spacecraft, One Program"). Planning copy, kept in the repo.
 Drafted 2026-12-03 from article.md (the study write-up, which stays as is: other posts take material from it) and the
 outline in outlines/part4-the-code-as-a-record.md, with the owner's edits of 2026-12-03 evening: lead with 81% of
 links, then "about half" with its rule; R-700 "most of" with the full list; the Apollo 12 section (old §H) deleted.
@@ -43,6 +42,8 @@ Every number is from the Virtual AGC re-run (b2608ca, GitGalaxy fbe02c1647):
   file_pairs.json                                                   renamed files, files with no counterpart
   sfs_*.json, link_length_vs_random.json                            name-blind matcher, link-length test
   figures/4_file_overlap_chart.json -> figures/4_file_overlap.png   per-file chart (tools/fig4_png.py)
+Series frame 2026-12-05 (blog/outlines/series-frame-2026-12-05.md): reframed as an investigation, opening on the shared
+out-of-date comment (publisher, reviews/series-framing-2026-12-05/publisher.md).
 Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos kept, [sic]) with their lines;
 "EDITOR" notes come out before publishing.
 -->
@@ -52,26 +53,48 @@ two Apollo 11 flight programs routine by routine with GitGalaxy, our own
 code scanner, on the Virtual AGC transcription (commit b2608ca). Quotes
 are copied from that source and linked to their lines.</p>
 </blockquote>
-<h2 id="one-keyboard-two-spacecraft">One keyboard, two spacecraft</h2>
-<p>On 20 July 1969, as <em>Eagle</em> came down to the Moon, Buzz Aldrin
-kept asking its computer for numbers through a keyboard and a little
-display (<a href="04-program-alarm.html">Program Alarm</a> tells that
-story). The program that ran that keyboard was called Pinball. Overhead,
-<em>Columbia</em>’s computer ran Pinball too: the same keys, the same
-“verb and noun” grammar and almost the same code. A program is built
-from <em>routines</em>, named pieces that each do one job, and Pinball’s
-main file has 243 of them in the lunar module and 242 in the command
-module. Of its 2,460 lines of code, 96.5% are the same in both, in the
-same order.</p>
-<!-- EDITOR: Collins was on relay at touchdown ("I was missing all the action", ALSJ 102:58:12); his P22 searches for Eagle began on the next pass (103:06:11). Do not put him at the keyboard at landing. Post 6 (Program Alarm) owns the Noun 68 scene. -->
-<p>This post asks how far that sameness goes: how much of the two
-programs is shared, where they differ, and why.</p>
+<figure>
+<img src="img/stills/phase-05.png"
+alt="Still 5 of the Apollo 11 mission cartoon, undocking: Eagle and Columbia split up in orbit around the Moon at mission time 100:12:00, Sunday 20 July, 1:44 PM EDT. The command module computer (Comanche 055) runs P20/P22 tracking as Collins flies on alone; the lunar module computer (Luminary 099) wakes up for a P52 alignment and the P40 descent-engine burn (DOI)." />
+<figcaption aria-hidden="true">Still 5 of the Apollo 11 mission cartoon,
+undocking: Eagle and Columbia split up in orbit around the Moon at
+mission time 100:12:00, Sunday 20 July, 1:44 PM EDT. The command module
+computer (Comanche 055) runs P20/P22 tracking as Collins flies on alone;
+the lunar module computer (Luminary 099) wakes up for a P52 alignment
+and the P40 descent-engine burn (DOI).</figcaption>
+</figure>
+<h2 id="a-shared-mistake">A shared mistake</h2>
+<p>Both of Apollo 11’s computers carried the same mistake. In the
+command module and in the lunar module, the Executive, the part of the
+program that runs jobs, labels its job space “SEVEN SETS OF ELEVEN
+REGISTERS EACH.” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L162-L162">lunar
+module</a>, <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L163-L163">command
+module</a>). Neither program had that. Each set had 12 registers in both
+(“12 REGISTERS PER CORE SET.”, <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L323-L323">lunar
+module</a>, <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L322-L322">command
+module</a>), and the lunar module had eight sets. Its own memory map
+says “EIGHT SETS OF 12 REGISTERS EACH” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L395-L395">Luminary099
+<code>ERASABLE_ASSIGNMENTS.agc</code>, line 395</a>). The same comment
+is already in Sundance, the Apollo 9 lunar module program (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Sundance306ish/EXECUTIVE.agc#L140">Sundance306ish
+<code>EXECUTIVE.agc</code>, line 140</a>), and nobody updated it. When
+two documents share a copying error, they usually share an ancestor.</p>
+<p>When <em>Eagle</em> undocked from <em>Columbia</em>, it carried one
+program away from the other. This post follows the shared mistake down
+to see how much of the two was one program.</p>
 <h2 id="the-two-programs">The two programs</h2>
 <p>Apollo 11 carried two identical guidance computers (see <a
 href="06-the-fourth-astronaut.html">The Fourth Astronaut</a> for the
 machine). The command module, <em>Columbia</em>, ran a program called
-Comanche 055. The lunar module, <em>Eagle</em>, ran Luminary 099. Side
-by side they look like two separate programs of about the same size:</p>
+Comanche 055. The lunar module, <em>Eagle</em>, ran Luminary 099. A
+program is built from <em>routines</em>, named pieces that each do one
+job. Side by side, the two look like separate programs of about the same
+size.</p>
 <table>
 <thead>
 <tr class="header">
@@ -117,11 +140,6 @@ of all the distinct names). Of the links between those routines, 81% are
 identical: the same routine calls or jumps to the same other
 routine.</li>
 </ul>
-<p>GitGalaxy read every routine, call and jump in both programs. “How we
-counted” below explains the rules, and how much the answers move when
-they change. A separate recount, written without GitGalaxy, checked the
-main figures.
-<!-- EDITOR: the old line "checked against hand readings of every file" is gone: those keys (8,860 of 8,861 calls, 5,826 of 5,838 jumps) were graded on the older mirror copy. Methods page, with that caveat, until re-graded on Virtual AGC. --></p>
 <h2 id="the-shared-skeleton">The shared skeleton</h2>
 <p>Figure 1 shows, file by file, how many routine names the two programs
 share.</p>
@@ -138,8 +156,18 @@ names: the Executive (which runs jobs), the Waitlist (which runs timed
 tasks), the interpreter, Pinball, restarts, the self-check. At the
 bottom are the mission programs: rendezvous (P20-P25), engine burns
 (P40-P47), star alignment (P51-P53).</p>
-<p>The code lines tell the same story. In the command module’s program,
-these files are almost entirely also in the lunar module’s:</p>
+<p>The code lines tell the same story. Take Pinball, the program that
+ran the keyboard and little display through which Buzz Aldrin kept
+asking <em>Eagle</em>’s computer for numbers during the landing (<a
+href="04-program-alarm.html">Program Alarm</a> tells that story).
+<em>Columbia</em>’s computer ran Pinball too, with the same keys, the
+same “verb and noun” grammar and almost the same code. Pinball’s main
+file has 243 routines in the lunar module and 242 in the command module.
+Of its 2,460 lines of code, 96.5% are the same in both, in the same
+order.</p>
+<!-- EDITOR: Collins was on relay at touchdown ("I was missing all the action", ALSJ 102:58:12); his P22 searches for Eagle began on the next pass (103:06:11). Do not put him at the keyboard at landing. Post 6 (Program Alarm) owns the Noun 68 scene. -->
+<p>In the command module’s program, these files are almost entirely also
+in the lunar module’s:</p>
 <ul>
 <li>the interpreter, 99.6% of its code lines (see <a
 href="09-computer-inside.html">A Computer Inside the Computer</a>);</li>
@@ -149,22 +177,6 @@ the Waitlist, 95%;</li>
 <li>conic subroutines (orbit math), 97%; orbital integration, 95%;</li>
 <li>the rendezvous targeting programs P32-P35, 87-93%.</li>
 </ul>
-<p>Some of the shared past shows in the comments. Both programs’
-Executive says “SEVEN SETS OF ELEVEN REGISTERS EACH.” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L162-L162">lunar
-module</a>, <a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L163-L163">command
-module</a>). It was out of date in both. Each set had 12 registers in
-both programs (“12 REGISTERS PER CORE SET.”, <a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L323-L323">lunar
-module</a>, <a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L322-L322">command
-module</a>), and the lunar module had eight sets, not seven: its memory
-map says “EIGHT SETS OF 12 REGISTERS EACH” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L395-L395">Luminary099
-<code>ERASABLE_ASSIGNMENTS.agc</code>, line 395</a>). The same comment
-is already in Sundance, the Apollo 9 lunar module program, so it came
-down to both from their common past, and nobody updated it.</p>
 <p>The shared layer is older than either program. MIT’s final report on
 its Apollo work says that the test programs it built in 1964-67, to
 support checkout before launch, each “contained various interface
@@ -183,108 +195,11 @@ href="07-frequent-flyers.html">Frequent Flyers</a> traces the family
 tree). Virtual AGC adds that an early lunar module program, Retread,
 marks the point where MIT went “from writing CM code to writing LM
 code”.</p>
-<h2 id="how-we-counted">How we counted</h2>
-<p><strong>Code lines.</strong> A code line is a line of source that is
-not blank and not only a comment. Each file is paired with one partner
-file in the other program, usually the file of the same name; renamed,
-split and merged files are paired by their content. The two files’ lines
-are lined up in order, and a line counts as shared if it is found in the
-partner too. Here is how much the answer moves with the rule:</p>
-<table>
-<colgroup>
-<col style="width: 42%" />
-<col style="width: 57%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Way of counting</th>
-<th style="text-align: right;">Command module code lines also in the
-lunar module’s program</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Partner files, lines in order (the headline)</td>
-<td style="text-align: right;">51.4% (20,452 of 39,787)</td>
-</tr>
-<tr class="even">
-<td>Same-named files only, lines in order</td>
-<td style="text-align: right;">45%</td>
-</tr>
-<tr class="odd">
-<td>Any matching line anywhere, order ignored (an upper bound)</td>
-<td style="text-align: right;">about 64%</td>
-</tr>
-<tr class="even">
-<td>Each file against a deliberately wrong partner (chance)</td>
-<td style="text-align: right;">1.1-1.5%</td>
-</tr>
-</tbody>
-</table>
-<p>The gap between 45% and 51% is almost all renamed and split files,
-such as the rendezvous programs P32-P33, which the lunar module’s
-program files as P32-P35. The separate recount gets the same 45% for
-same-named files. Whichever rule you take, the half of each program that
-flies one particular vehicle (autopilots, re-entry, landing) has almost
-nothing in common with the other craft, and that holds the share near
-half.</p>
-<p><strong>Links.</strong> The 81% counts only links between the 967
-routines both programs have under the same name. Of those 2,297 links,
-1,861 are in both, 209 only in the command module and 227 only in the
-lunar module. The count leaves out every routine only one program has,
-every renamed routine, and what the instructions say. Which labels count
-as routines matters too. The separate recount, written without
-GitGalaxy, draws routine boundaries two other ways and gets 79-85% on
-the same measure. Its report and scripts are in <a
-href="../recount/README.html"><code>recount/</code></a>.
-<!-- EDITOR: post 11 (Frequent Flyers) links here for this reconciliation. Methods page: the recount's per-side figures (87-93%) are identical / one side, not identical / all, so they are not comparable with 81%. Still owed: a baseline, the identical-link share between two releases of the same line. --></p>
-<p><strong>Twins.</strong> A shared name does not mean shared code. So
-we compared each of the 967 name pairs layer by layer: the instructions,
-the shape of the code, the comments, the data it touches, its calls and
-its place in the file. 690 pairs (71%) are full twins, matching on the
-code or on its shape. That is 82% in the system files and 50% in the
-mission code. At the other end, 45 pairs share nothing but a name.
-Comments held up better than code: where both routines have them, they
-match in 90% of pairs, against 76% for the code text. One reading is
-that a comment was kept as the specification while the code under it
-changed, but the source does not say so.
-<!-- EDITOR: full layer table (all / system / mission; calls 95%, data 91%, place 85%; the comment figure counts ties) goes to the methods page; twins/FINDING.md has it. ENEMA (78 lines vs 3) is a routine-boundary effect of the LM's new GOPROG2 label: methods page, not evidence. --></p>
-<h2 id="the-wiring-drawn">The wiring, drawn</h2>
-<figure>
-<img src="../figures/1_raw.png"
-alt="Figure 2. Each program’s call graph, laid out on its own. Every dot is a routine and every line a call or jump. Blue: routines both programs have; orange: routines only one has." />
-<figcaption aria-hidden="true">Figure 2. Each program’s call graph, laid
-out on its own. Every dot is a routine and every line a call or jump.
-Blue: routines both programs have; orange: routines only one
-has.</figcaption>
-</figure>
-<p>Drawn on its own, each program’s web of routines and links is a
-tangle, and the two tangles look nothing alike. That says little,
-because the layout software puts the same structure somewhere different
-every time it runs.</p>
-<figure>
-<img src="../figures/2_luminary_on_comanche_sfs.png"
-alt="Figure 3. Luminary 099 placed on Comanche 055’s layout, matched by structure only (name-blind)" />
-<figcaption aria-hidden="true">Figure 3. Luminary 099 placed on Comanche
-055’s layout, matched by structure only (name-blind)</figcaption>
-</figure>
-<p>So we matched routines without reading their names, by the shape of
-each routine and its links alone, and drew each lunar module routine
-where its partner sits in the command module’s picture. The matcher
-pairs 1,164 of the lunar module’s 1,460 routines (and, the other way,
-1,162 of the command module’s 1,533). Where a pair can be checked by
-name, 86% are right (694 of 809). Of the 470 pairs whose names differ,
-though, 382 agree on nothing but shape, so many of those are probably
-wrong. On the borrowed map the lunar module’s links are about a third as
-long (0.35) as when the same routines are placed at random, and none of
-1,000 random placements came close. Matching by link shape helps produce
-that, so read the picture as an illustration of the shared wiring; the
-81% of matching links above is the measurement.
-<!-- EDITOR: methods page: Figure 4 (Comanche on Luminary, ../figures/3_comanche_on_luminary_sfs.png, ratio 0.347), the name-matched maps (ratio 0.245 / 0.28), z = 24 to 40, Figures 2b/3b; data link_length_vs_random.json. A stronger null (degree-preserving shuffle, or an unrelated program) is owed before any claim beyond illustration. --></p>
 <h2 id="where-the-two-programs-differ-and-why">Where the two programs
 differ, and why</h2>
-<p>We sorted the differences into four groups, from different jobs down
-to different wording.</p>
+<p>A common ancestor explains the sameness. We sorted the differences
+into four groups, from different jobs down to different wording, and
+followed each back as far as the source goes.</p>
 <h3 id="different-missions-different-code">1. Different missions,
 different code</h3>
 <p>This group is the biggest. Pairing renamed files leaves 21 command
@@ -482,8 +397,108 @@ same comment, different handwriting.</li>
 href="../viewer/index.html#cm=R60CSM&amp;lm=R60LEM"><code>R60CSM</code>
 and <code>R60LEM</code></a>: a twin with two names.</li>
 </ul>
-<p>Where this code came from, and where it went after Apollo 11, is the
-next post: <a href="07-frequent-flyers.html">Frequent Flyers</a>.</p>
+<h2 id="the-wiring-drawn">The wiring, drawn</h2>
+<figure>
+<img src="../figures/1_raw.png"
+alt="Figure 2. Each program’s call graph, laid out on its own. Every dot is a routine and every line a call or jump. Blue: routines both programs have; orange: routines only one has." />
+<figcaption aria-hidden="true">Figure 2. Each program’s call graph, laid
+out on its own. Every dot is a routine and every line a call or jump.
+Blue: routines both programs have; orange: routines only one
+has.</figcaption>
+</figure>
+<p>Drawn on its own, each program’s web of routines and links is a
+tangle, and the two tangles look nothing alike. That says little,
+because the layout software puts the same structure somewhere different
+every time it runs.</p>
+<figure>
+<img src="../figures/2_luminary_on_comanche_sfs.png"
+alt="Figure 3. Luminary 099 placed on Comanche 055’s layout, matched by structure only (name-blind)" />
+<figcaption aria-hidden="true">Figure 3. Luminary 099 placed on Comanche
+055’s layout, matched by structure only (name-blind)</figcaption>
+</figure>
+<p>So we matched routines without reading their names, by the shape of
+each routine and its links alone, and drew each lunar module routine
+where its partner sits in the command module’s picture. The matcher
+pairs 1,164 of the lunar module’s 1,460 routines (and, the other way,
+1,162 of the command module’s 1,533). Where a pair can be checked by
+name, 86% are right (694 of 809). Of the 470 pairs whose names differ,
+though, 382 agree on nothing but shape, so many of those are probably
+wrong. On the borrowed map the lunar module’s links are about a third as
+long (0.35) as when the same routines are placed at random, and none of
+1,000 random placements came close. Matching by link shape helps produce
+that, so read the picture as an illustration of the shared wiring; the
+81% of matching links above is the measurement.
+<!-- EDITOR: methods page: Figure 4 (Comanche on Luminary, ../figures/3_comanche_on_luminary_sfs.png, ratio 0.347), the name-matched maps (ratio 0.245 / 0.28), z = 24 to 40, Figures 2b/3b; data link_length_vs_random.json. A stronger null (degree-preserving shuffle, or an unrelated program) is owed before any claim beyond illustration. --></p>
+<h2 id="how-we-counted">How we counted</h2>
+<p>GitGalaxy read every routine, call and jump in both programs. The
+rules are below, with how much the answers move when they change. A
+separate recount, written without GitGalaxy, checked the main figures.
+<!-- EDITOR: the old line "checked against hand readings of every file" is gone: those keys (8,860 of 8,861 calls, 5,826 of 5,838 jumps) were graded on the older mirror copy. Methods page, with that caveat, until re-graded on Virtual AGC. --></p>
+<p><strong>Code lines.</strong> A code line is a line of source that is
+not blank and not only a comment. Each file is paired with one partner
+file in the other program, usually the file of the same name; renamed,
+split and merged files are paired by their content. The two files’ lines
+are lined up in order, and a line counts as shared if it is found in the
+partner too. Here is how much the answer moves with the rule:</p>
+<table>
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Way of counting</th>
+<th style="text-align: right;">Command module code lines also in the
+lunar module’s program</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Partner files, lines in order (the headline)</td>
+<td style="text-align: right;">51.4% (20,452 of 39,787)</td>
+</tr>
+<tr class="even">
+<td>Same-named files only, lines in order</td>
+<td style="text-align: right;">45%</td>
+</tr>
+<tr class="odd">
+<td>Any matching line anywhere, order ignored (an upper bound)</td>
+<td style="text-align: right;">about 64%</td>
+</tr>
+<tr class="even">
+<td>Each file against a deliberately wrong partner (chance)</td>
+<td style="text-align: right;">1.1-1.5%</td>
+</tr>
+</tbody>
+</table>
+<p>The gap between 45% and 51% is almost all renamed and split files,
+such as the rendezvous programs P32-P33, which the lunar module’s
+program files as P32-P35. The separate recount gets the same 45% for
+same-named files. Whichever rule you take, the half of each program that
+flies one particular vehicle (autopilots, re-entry, landing) has almost
+nothing in common with the other craft, and that holds the share near
+half.</p>
+<p><strong>Links.</strong> The 81% counts only links between the 967
+routines both programs have under the same name. Of those 2,297 links,
+1,861 are in both, 209 only in the command module and 227 only in the
+lunar module. The count leaves out every routine only one program has,
+every renamed routine, and what the instructions say. Which labels count
+as routines matters too. The separate recount, written without
+GitGalaxy, draws routine boundaries two other ways and gets 79-85% on
+the same measure. Its report and scripts are in <a
+href="../recount/README.html"><code>recount/</code></a>.
+<!-- EDITOR: post 11 (Frequent Flyers) links here for this reconciliation. Methods page: the recount's per-side figures (87-93%) are identical / one side, not identical / all, so they are not comparable with 81%. Still owed: a baseline, the identical-link share between two releases of the same line. --></p>
+<p><strong>Twins.</strong> A shared name does not mean shared code. So
+we compared each of the 967 name pairs layer by layer: the instructions,
+the shape of the code, the comments, the data it touches, its calls and
+its place in the file. 690 pairs (71%) are full twins, matching on the
+code or on its shape. That is 82% in the system files and 50% in the
+mission code. At the other end, 45 pairs share nothing but a name.
+Comments held up better than code: where both routines have them, they
+match in 90% of pairs, against 76% for the code text. One reading is
+that a comment was kept as the specification while the code under it
+changed, but the source does not say so.
+<!-- EDITOR: full layer table (all / system / mission; calls 95%, data 91%, place 85%; the comment figure counts ties) goes to the methods page; twins/FINDING.md has it. ENEMA (78 lines vs 3) is a routine-boundary effect of the LM's new GOPROG2 label: methods page, not evidence. --></p>
 <h2 id="has-anyone-measured-this-before">Has anyone measured this
 before?</h2>
 <p>Not that we found. Daniel Rankin’s 1972 MIT thesis counted how many
@@ -497,14 +512,26 @@ we use are not new: matching call graphs is how binary-diffing tools
 work, and comparing products copied from one code base is a known kind
 of study. We have not seen them applied to Apollo.
 <!-- EDITOR: AGC-Bench URL unverified (fact-check 2026-12-03); preprint not fully read. Mindell and Sunburst and Luminary not yet searched. Never say "first". --></p>
-<h2 id="next">Next</h2>
-<p>Apollo 11 flew two programs, and underneath they were one: the same
-operating system, the same keyboard code and about half the same lines,
-with a different mission written on top of each. That shared base did
-not begin with Apollo 11. <a href="07-frequent-flyers.html">Frequent
-Flyers</a> follows it back to Apollo 8 and forward to Skylab.</p>
+<h2 id="one-base-two-mission-layers">One base, two mission layers</h2>
+<p>The comment about seven sets of eleven registers was wrong in both
+computers because both programs came down from one. Apollo 11 flew a
+single base, the Executive, the Waitlist, the interpreter, Pinball and
+the orbit math, under two mission layers, landing and ascent in
+<em>Eagle</em> and re-entry in <em>Columbia</em>. About half of each
+program’s code lines were that one base, and where both programs have
+the same routine, 81% of the links are the same.</p>
+<hr />
+<p><strong>Next:</strong> <a href="07-frequent-flyers.html">Frequent
+Flyers</a>. How much of Apollo 11’s software was written for Apollo
+11?</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-05 series
+frame applied: question subtitle; opening on the shared Executive
+comment (re-checked against b2608ca; Sundance306ish
+<code>EXECUTIVE.agc</code> line 140); undocking still; Aldrin moved to
+the Pinball paragraph, no clock; wiring and “How we counted” moved late;
+ending answers, then the Next footer.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
 (blog/reviews/proofread/post10-two-spacecraft-one-program-2026-12-04.md):
 4 corrections; one dangling modifier, “kind” made “group” to match the

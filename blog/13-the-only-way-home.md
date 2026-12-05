@@ -1,10 +1,13 @@
 ---
 title: "The Only Way Home"
-subtitle: "Once Eagle landed, Apollo 11's abort programs were switched off and one engine had to lift two men off the Moon. The computer had 31 instructions for the moment it failed, and most of them handed the decision to the crew."
+subtitle: "If the one engine off the Moon failed, what could the computer do?"
 ---
 
 <!--
-DRAFT for gitgalaxy.io: series post 8 of 12 (Part 3, "Failure"). Planning copy, kept in the repo.
+DRAFT for gitgalaxy.io: series post 08 (Part 3, "Failure"). Planning copy, kept in the repo.
+Frame: blog/outlines/series-frame-2026-12-05.md. Old subtitle (2026-12-04): "Once Eagle landed, Apollo 11's abort programs
+were switched off and one engine had to lift two men off the Moon. The computer had 31 instructions for the moment it
+failed, and most of them handed the decision to the crew."
 Outline: blog/outlines/part2-3-landing-and-failure.md, "Post 8. The Only Way Home". Sources moved in: article.md
 "Leaving the Moon" (post 10 keeps a one-line pointer) and draft 05, cases 4 and 5 (Safire paragraph, 435 s).
 Revised 2026-12-04 after four reviews (blog/reviews/post08-the-only-way-home-2026-12-04.md).
@@ -32,11 +35,13 @@ METHODS PAGE (moved out of the body 2026-12-04):
   ASCENT_GUIDANCE's engine-failure test 2. Not like for like (file vs routine; COMFAIL serves every burn).
 -->
 
-> **Draft.** Part 8 of 12. Code quotes are copied from Luminary 099, the program that flew in Apollo 11's lunar module (Virtual AGC transcription, commit b2608ca), and link to their lines. Mission times come from the Apollo 11 Mission Report and are given in US Eastern time. Everything else names its source.
+> **Draft.** Code quotes are copied from Luminary 099, the program that flew in Apollo 11's lunar module (Virtual AGC transcription, commit b2608ca), and link to their lines. Mission times come from the Apollo 11 Mission Report and are given in US Eastern time. Everything else names its source.
+
+![Phase 8, liftoff from the Moon, Monday 21 July 1969 at 1:54 PM EDT (mission elapsed time 124:22:00). The command module computer (Comanche 055) runs P20 tracking and P72-P75 to check Eagle's burns; the lunar module computer (Luminary 099) runs P12, powered ascent on one engine with no backup engine.](img/stills/phase-08.png)
 
 On 18 July 1969, two days before the landing, the White House speechwriter William Safire wrote a statement for President Nixon to read if Neil Armstrong and Buzz Aldrin could not leave the Moon. Its first sentence is "Fate has ordained that the men who went to the moon to explore in peace will stay on the moon to rest in peace." It was never delivered (Safire, ["In Event of Moon Disaster"](https://www.archives.gov/files/presidential-libraries/events/centennials/nixon/images/exhibit/rn100-6-1-2.pdf), memo to H. R. Haldeman, 18 July 1969; U.S. National Archives).
 
-The lunar module's computer had its own answer for an engine that stopped pushing, woven into its memory months before. It is a routine called COMFAIL, 31 instructions long. An *instruction* is one step the computer carries out, like one line of a recipe. COMFAIL served every burn the lunar module's computer controlled, the landing included. On the way up from the Moon it was the only answer the software had. Almost none of it tries to fix anything. It gets out of the way and asks the two men in the cabin what to do.
+The lunar module's computer had its own answer for an engine that stopped pushing, woven into its [memory](06-the-fourth-astronaut.md) months before. It is a routine called COMFAIL, 31 instructions long. An *instruction* is one step the computer carries out, like one line of a recipe. COMFAIL served every burn the lunar module's computer controlled, the landing included. On the way up from the Moon it was the only answer the software had. Almost none of it tries to fix anything. It gets out of the way and asks the two men in the cabin what to do.
 
 ## The way down had an exit
 
@@ -102,7 +107,7 @@ LOTHRUST	TC	QUIKFAZ5
 
 <small>[SERVICER.agc, lines 309-322](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L309-L322)</small>
 
-Only one COMFAIL ever runs at a time. The PHASCHNG line saves a checkpoint, so if the computer restarts in the middle of this, it comes back to COMFAIL instead of forgetting it ([Carry On](12-carry-on.md) explains restarts). And COMFAIL starts at priority 25, above the navigation job's 20 ([SERVICER.agc, line 106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106)), so it runs next, ahead of the work that noticed the failure.
+Only one COMFAIL ever runs at a time. The PHASCHNG line saves a checkpoint, so if the computer restarts in the middle of this, it comes back to COMFAIL instead of forgetting it ([Math Against the Clock](16-math-against-the-clock.md) explains restarts). And COMFAIL starts at priority 25, above the navigation job's 20 ([SERVICER.agc, line 106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106)), so it runs next, ahead of the work that noticed the failure.
 
 ## Your turn
 
@@ -185,7 +190,7 @@ Of COMFAIL's 44 lines, we counted 31 instructions by hand: lines that tell the c
 
 **Then it acts on the answer.** A flashing display in this computer takes one of three answers from the keyboard: terminate, proceed, or "DATA IN, OR RESEQUENCE" ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc, lines 3149-3151](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L3149-L3151)). Terminate ends the burn program and drops the computer to its idle program. Proceed means a false alarm: the ascent's guidance gets its displays back and the thrust check is switched on again. The third, "DATA IN, OR RESEQUENCE", means the engine really failed, and the last eleven instructions, COMFAIL2, run (the routing is at [BURN, BABY, BURN, lines 752-759](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L752-L759)).
 
-COMFAIL2, read with its own comments, does this. It cancels a pending step that throttles the descent engine up: "KILL ZOOM, IN CASE IT'S STILL TO COME". COMFAIL serves the landing too, so that step may still be waiting. It commands the engine off. It sets "THE DRIFT BIT FOR THE DAP", so the autopilot lets the spacecraft drift instead of fighting to hold it. It switches to the "OTHER RCS SYSTEM" of small steering thrusters. It turns on ullage, a gentle push from those thrusters that settles the propellants at the bottom of their tanks. And it starts the ignition countdown again, five seconds before ignition ([lines 635-654](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L635-L654)).
+COMFAIL2, read with its own comments, does this. It cancels a pending step that throttles the descent engine up: "KILL ZOOM, IN CASE IT'S STILL TO COME". COMFAIL serves the landing too, so that step may still be waiting ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) tells ZOOM's story). It commands the engine off. It sets "THE DRIFT BIT FOR THE DAP", so the autopilot lets the spacecraft drift instead of fighting to hold it. It switches to the "OTHER RCS SYSTEM" of small steering thrusters. It turns on ullage, a gentle push from those thrusters that settles the propellants at the bottom of their tanks. And it starts the ignition countdown again, five seconds before ignition ([lines 635-654](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L635-L654)).
 
 COMFAIL2 is the one place in the failure code where the computer commands an engine off, and it does so only after the crew has said the engine failed. [Carry On](12-carry-on.md) found no automatic answer that does it.
 
@@ -197,12 +202,17 @@ Nothing in COMFAIL tries to work out what went wrong with the engine. If the rel
 
 *Eagle* lifted off at 1:54 PM Eastern on Monday 21 July 1969, mission elapsed time 124:22:00.8 (Mission Report, Table 3-I and §7.4.7, p. 7-4). It had been on the surface 21 hours 36 minutes. The ascent engine burned for 435 seconds, and the report says "All aspects of system performance were nominal" (§9.9, p. 9-27). Once *Eagle* was in orbit, Houston asked the crew for "abort stage, reset" ([Apollo Flight Journal, day 6](https://history.nasa.gov/afj/ap11fj/19day6-rendezvs-dock.html), 124:31:44), a sign that the hardware abort controls still had a part in the climb. We found no sign in the record that Verb 97 came up. *Eagle* docked with *Columbia* at 128:03:00, 5:35 PM.
 
+Had the engine failed, the computer could notice the lost push, stop its own steering, ask the crew, shut the engine down on their word and offer one relight. What had gone wrong, and what to try after that, was left to Armstrong and Aldrin.
+
 Safire's statement stayed in the files.
 
-All of this assumed that the people at the keyboard would do the right thing under stress. Sometimes they did not, and the programmers argued about how far the code should protect against that. [“Never Would Happen”](14-never-would-happen.md) reads that argument in the code.
+---
+
+**Next:** [“Never Would Happen”](14-never-would-happen.md). Should code protect astronauts from their own mistakes?
 
 ## Before publishing
 
+- [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): subtitle is the post's question (old subtitle kept in the header comment); phase-08 still under the draft note; "Part 8 of 12" dropped; one answer paragraph added before the Safire line (what the computer could do, what was left to the crew); old hand-off replaced by the Next footer; ZOOM gets a link to post 13, the rope a link to post 01, restarts now point at post 05.
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post08-the-only-way-home-2026-12-04.md): 4 corrections; *Columbia* identified as the command module at first mention, one tense slip, one British "stops X doing", one comma; tone untouched.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post08-the-only-way-home-2026-12-04.md): split the two-flag, ZOOM and Armstrong sentences, defined PGNS/AGS before first use, cut "suggests how little was left", moved the routing citation to the third answer; tone and L76 left as they were.
 - [x] COMFAIL counted by hand on Virtual AGC b2608ca: lines 604-654 hold 44 code lines (one `## Page 743` transcriber line and blank lines excluded), 31 instructions and 13 address and constant words; the first entry (604-618) is 11 instructions and 4 words; COMFAIL2 (635-654) is 11 and 7. Expert and HN reviewers recounted independently: 11+2+2+5+11 = 31, 4+0+0+2+7 = 13. Same code text in Luminary 069, 116, 131 and 178 (Luminary 210 has `TC 2` for `TCF 2` in COMFAIL1).

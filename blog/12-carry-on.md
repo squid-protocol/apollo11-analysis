@@ -1,10 +1,10 @@
 ---
 title: "Carry On"
-subtitle: "For every failure they could foresee, Apollo 11's programmers decided in advance what the lunar module's computer would do. The commonest answer was to keep going, and no automatic answer turned off a burning engine."
+subtitle: "When something failed, what had the computer been told to do, and what did it leave to the crew?"
 ---
 
 <!--
-DRAFT for gitgalaxy.io: series post 7 of 12 (Part 3, "Failure"). Planning copy, kept in the repo.
+DRAFT for gitgalaxy.io: series post 7 (Part 3, "Failure"). Planning copy, kept in the repo.
 Outline: blog/outlines/part2-3-landing-and-failure.md, "Post 7. Carry On". Drafted 2026-12-03 from the "core" cases of
 05-when-to-give-up.md; revised 2026-12-04 after four reviews (blog/reviews/post07-carry-on-2026-12-04.md).
 This post owns: the alarm ladder (116 calls), the alarm table and its legend, 1406 timing-decides, 1410, PRIOLARM,
@@ -30,9 +30,13 @@ EDITOR: links to other posts point at the current drafts: post 1 = 06-the-fourth
 13-the-only-way-home.md. Retarget them when the series is published.
 Conventions: AGC quotes copied exactly from Virtual AGC b2608ca and linked to their lines; anything not from the code
 names its source; "EDITOR" notes are for us and come out before publishing.
+Frame (2026-12-05, branch series-frame-trial): blog/outlines/series-frame-2026-12-05.md. Spine = the fourth-astronaut
+thread (what the computer decided, what it handed back); publisher arc in blog/reviews/series-framing-2026-12-05/publisher.md.
 -->
 
-> **Draft.** Part 7 of 12. Code quotes come from Luminary 099, the program that flew in Apollo 11's lunar module (Virtual AGC transcription, commit b2608ca), and link to their lines. How we counted is on the "How we measured" page.
+> **Draft.** Code quotes come from Luminary 099, the program that flew in Apollo 11's lunar module (Virtual AGC transcription, commit b2608ca), and link to their lines. How we counted is on the "How we measured" page.
+
+![Still from the mission cartoon, phase 7, "The Eagle has landed": Sunday 20 July 1969, 4:17 PM EDT, mission elapsed time 102:45:40. The lunar module stands on the Moon with a flag beside it. The command module computer (Comanche 055) runs P22 as Collins waits to look for Eagle on his next pass; the lunar module computer (Luminary 099) runs P68 to confirm the landing, P57 to align on the surface, then P00, idle.](img/stills/phase-07.png)
 
 Eight tries. That was the limit the lunar module's landing guidance gave itself. To steer, the guidance had to work out how much time was left in the current phase of the descent, and it did that by guessing and correcting. The line that sets the limit names the man who chose it: `MASK BIT4 # KLUMPP SAYS GIVE UP AFTER EIGHT PASSES` ([LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1362](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1362)). Allan Klumpp worked out the descent guidance at MIT. <!-- EDITOR: Klumpp's role is cited to his report R-695 (Sources); check the link before publishing. -->
 
@@ -50,11 +54,11 @@ What happened when eight tries were not enough depended on one thing. The progra
 
 Both raise alarm 1406. The first, POODOO, abandons the landing program. The second lights a warning lamp, skips this round's commands to the engine and the steering, and lets the guidance try again on its next pass, two seconds later. The programmers' own table of alarms spells it out: "1406 IS A POODOO DURING THE IGNITION ALGORITHM / AND AN ALARM DURING THE ACTUAL GUIDANCE PHASE." ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:990-991](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L987-L991)).
 
-The comments don't give a reason. We read it this way. Before ignition, stopping costs nothing, and the crew and the ground have time to look. A computer that quits in the middle of a burn leaves the spacecraft without guidance low over the Moon. The same failure got opposite answers, depending only on whether the engine was lit.
+The comments don't give a reason. We read it this way. Before ignition, stopping costs nothing, and the crew and the ground have time to look. A computer that quits in the middle of a burn leaves the spacecraft without guidance low over the Moon. The same failure got opposite answers, depending only on whether the engine was lit. Neither answer turned the engine off.
 
 ## Decided months ahead
 
-The programs were woven into rope memory months before launch, and nothing in the rope could be changed in flight ([The Fourth Astronaut](06-the-fourth-astronaut.md) shows how). Every failure the programmers could foresee needed its answer written in before the weaving.
+The programs were woven into rope memory months before launch, and nothing in the rope could be changed in flight ([The Fourth Astronaut](06-the-fourth-astronaut.md) shows how). Every failure the programmers could foresee needed its answer written in before the weaving, and each answer settled who decided next, the computer or the crew.
 
 An *alarm* is a numbered code the computer stores while it lights the PROG warning lamp on the crew's display and keyboard; the crew can ask to see the stored codes. Every alarm goes through one small file, `ALARM_AND_ABORT.agc`, with 155 lines of code. Its routines carry the programmers' names for them: ALARM, PRIOLARM, BAILOUT, POODOO, CURTAINS, WHIMPER. The source doesn't say where the names came from.
 
@@ -85,7 +89,7 @@ Before the code, try it yourself. For each of these failures, which the lunar mo
 1. **Give up** (1406). The engine is not lit yet.
 2. **Carry on** (1406, lamp only). Skip this pass's engine and steering commands and try again two seconds later.
 3. **Restart** (1202, one of the alarms of the Apollo 11 landing).
-4. **Carry on.** The answer is zero.
+4. **Carry on.** The root comes back as zero.
 5. **Give up** (1302).
 6. **Carry on** (1410). No commands this pass, and the alarm is raised "non-abortively".
 7. **Ask the crew.** The lamp lights (404), then the display flashes and offers to give up, go on without the star, or try another ([P51-P53.agc:1456-1463](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P51-P53.agc#L1456-L1463)).
@@ -219,7 +223,11 @@ Scattered calls: 131 checkpoint calls (counted in [Math Against the Clock](16-ma
 
 No automatic answer to a failure, from the lamp to the fresh start, commands a burning engine off at that moment. Work can be thrown away and programs abandoned while the engine keeps doing what it was doing; stopping it was the crew's decision. The one exception we found is the delayed case above, a second hardware restart after a fresh start mid-burn.
 
-After *Eagle* landed, the abort programs were switched off, and the only engine left was the one that had to lift two men off the Moon. What the computer could do if that engine failed is the next post, [The Only Way Home](13-the-only-way-home.md).
+So when something failed, the computer had already been told what to do. In 58 places it carried on, in 14 it asked the crew, and in the rest it restarted, gave up or started fresh on its own. When Klumpp's eight tries ran out, a lit engine was the only difference between a lamp and an abandoned landing. Whether that engine kept burning, the computer left to the crew.
+
+---
+
+**Next:** [The Only Way Home](13-the-only-way-home.md). If the one engine off the Moon failed, what could the computer do?
 
 ## Before publishing
 
@@ -239,6 +247,7 @@ After *Eagle* landed, the abort programs were switched off, and the only engine 
 - [ ] Quiz widget (outline §5): not built; the list and fold-out answers stand in.
 - [ ] Owner call: title. The publisher review says "Carry On" doesn't tell a reader from search that this is Apollo; suggested "Don't Touch the Engine: How Apollo 11's Computer Was Told to Fail" or "The Same Failure, Two Opposite Answers".
 - [ ] Owner call: the closing engine paragraph, now qualified to "at that moment" with the ENGONFLG case stated. Planned cut-offs at the end of a burn are not failure answers and are not covered.
+- [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): dek is now the frame question; "Part 7 of 12" dropped; phase-07 still added under the draft note; the decided-vs-handed-back thread named in "Decided months ahead" and the 1406 turn; the old "After Eagle landed" hand-off cut (post 8 owns the abort switches) and replaced by an answer paragraph and a Next footer.
 - [ ] Retarget the links to other posts when the series is published (see the note at the top).
 
 ## Sources

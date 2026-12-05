@@ -1,6 +1,6 @@
 ---
 title: "Would Modern Tooling Have Helped the Apollo 11 Project?"
-subtitle: "Three simple modern checks, run on the code that flew, catch the 4 known faults they were built around and none of the other 21, and leave 1,411 flags to settle."
+subtitle: "Would today's automatic checks have caught them, and at what cost?"
 ---
 
 <!--
@@ -14,11 +14,11 @@ Credit rule: the faults are MIT's and its reviewers' findings from 1969; the che
 
 > **Draft.** The answer key is MIT's own record of 25 faults in Apollo 11's lunar module program, written down in 1969 and fixed by Apollo 12. The checks were written down before we ran them, and two later corrections are dated and published.
 
-## A bug a linter would flag
+## 1,411 flags
 
-In the program that landed Apollo 11 sits the line `ZOOM = P40ZOOMA`, which gives one routine a second name. The computer was built to survive restarts by resuming its work from recorded checkpoints. A restart in the first 26 seconds of the landing burn would have resumed through that second name at the wrong code and left the engine at low thrust. TRW, a contractor hired to check MIT's work, flagged the line from a printed listing in April 1969. MIT logged it as anomaly report LNY-64, and the programmer Don Eyles wrote out a three-step recovery for the crew, one step of which took 16 keystrokes ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) tells the story).
+An engineer is handed 1,411 flags, raised by automatic checks run over the program that landed Apollo 11. Each one points at code that might be a mistake, and each needs a person to decide it. A few of them mark faults that really flew to the Moon. In a sample we read, about seven in ten were harmless. Which of them matter?
 
-A *linter* is a program that reads source code and flags patterns that are often mistakes, and an alias check of the kind we built flags that line on the first run, along with 56 others. That raises a fair question about the whole program. By our count, Apollo 11's lunar module flew with 25 faults that MIT's memos record and Apollo 12's program fixed. How many would simple automatic checks of today's kind have caught, and at what cost?
+A *linter* is a program that reads source code and flags patterns that are often mistakes, and the flags come from three simple checks of that kind. The first, an alias check, flags `ZOOM = P40ZOOMA` on its first run, along with 56 others. That line could have left the engine at low thrust after a badly timed restart ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) tells the story). That raises a fair question about the whole program. By our count, Apollo 11's lunar module flew with 25 faults that MIT's memos record and Apollo 12's program fixed. How many would simple automatic checks of today's kind have caught, and at what cost?
 
 ## Three checks, written down first
 
@@ -47,10 +47,6 @@ The checks also create work. They raised 1,411 flags, and each needs a person to
 
 Most of that work comes from the memory check. With 2,048 words of erasable memory, MIT laid whole sections of memory over one another on purpose, because their owners never ran together ([Travel tips!](08-many-tenants.md) maps them). Whether two programs can run at the same time is written in mission plans and crew procedures, and the code does not say. Every rule we tried for thinning the flags automatically also threw out a real fault. Requiring two fully separate writers, for instance, dropped the clash behind LNY-74, because one file writes both of its names. A modern team would settle each group by hand and then write the answer into the code, overlay by overlay.
 
-## The trade
-
-On these three checks, the trade comes out like this. Four of the 25 flown faults would probably have been stopped before a listing was printed, at the price of about 166 questions for engineers who knew which programs could run together. The other 21 were found in 1969 by tests, simulators and outside reviewers.
-
 ## Can we trust the numbers?
 
 - **The checks are ours and simple.** They read the source text; they do not run the program. A team with a model checker or timing analysis would aim at the logic and timing faults these missed, and we did not try those tools.
@@ -61,10 +57,19 @@ On these three checks, the trade comes out like this. Four of the 25 flown fault
 
 The [methods page](methods/13-the-bugs-that-flew.md#the-three-checks-study) gives the rules, both amendments, the counts, and links to every flag.
 
+## The trade
+
+On these three checks, the trade comes out like this. Four of the 25 flown faults would probably have been stopped before a listing was printed, at the price of about 166 questions for engineers who knew which programs could run together. The other 21 were found in 1969 by tests, simulators and outside reviewers.
+
+---
+
+**Next:** [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md). Which of their methods are still ours, and which are gone?
+
 ## Before publishing
 
 - [ ] Owner: placement (drafted as post 14, after "The Bugs That Flew to the Moon").
 - [x] 2026-12-04: light review of the new parts applied (blog/reviews/post14-would-modern-tooling-have-helped-2026-12-04/light-review.md): subtitle names the 4 as the designed-for faults; linter defined and scoped to our alias check; restart, TRW, Eyles and LNY labels introduced; 16 keystrokes as one of three steps; "by our count"; LNY-64 reading credit, LNY-81 miss and "about 210 of 1,269" disclosed.
+- [x] 2026-12-05 series frame (blog/outlines/series-frame-2026-12-05.md): subtitle is now the post's question; new opening on an engineer facing the 1,411 flags (publisher's arc), with ZOOM cut to one clause and a link to post 13, its home (the 26-second window, TRW's April 1969 listing read, LNY-64 and Eyles's 16-keystroke recovery are told there); "Can we trust the numbers?" and the methods-page line moved above "The trade", which now ends the post; Next footer to post 15. New opening not yet reviewed.
 
 ## Sources
 

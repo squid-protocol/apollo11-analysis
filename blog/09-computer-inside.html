@@ -27,12 +27,12 @@
 <body>
 <header id="title-block-header">
 <h1 class="title">A Computer Inside the Computer</h1>
-<p class="subtitle">About a third of Apollo 11’s code was written for an
-imaginary vector machine. It ran around twenty times slower than the
-real one, and it was there to save memory.</p>
+<p class="subtitle">How do you navigate by vectors on a computer that
+cannot multiply them?</p>
 </header>
 <!--
-DRAFT for gitgalaxy.io: series post 2 of 12 (Part 1, "The Machine"), file 09. Planning copy, kept in the repo.
+DRAFT for gitgalaxy.io: series post 02 (Part 1, "The Machine"), file 09. Planning copy, kept in the repo.
+Frame: blog/outlines/series-frame-2026-12-05.md (trial branch series-frame-trial).
 Revised 2026-12-04 after four reviews (blog/reviews/post02-computer-inside-2026-12-04.md) and the owner's outline edits
 (blog/outlines/part1-the-machine.md, "Post 2").
 Owner brief (2026-12-03): "A Computer Inside the Computer": the interpreter. Draft and setup. Why have a virtual
@@ -63,45 +63,16 @@ METHODS PAGE (moved out of the body):
 - Interpreter shared 99.6% between Comanche 055 and Luminary 099: shared_code/FINDING.md line 19 (outline said 99.7%).
 -->
 <blockquote>
-<p><strong>Draft.</strong> Part 2 of 12. Code quotes come from Luminary
-099 (the lunar module’s program) and Comanche 055 (the command
-module’s), Virtual AGC transcription, commit b2608ca. Word counts come
-from Virtual AGC’s assembled listings and our own script; the memory
-saving is a model, and labeled as one.</p>
+<p><strong>Draft.</strong> Code quotes come from Luminary 099 (the lunar
+module’s program) and Comanche 055 (the command module’s), Virtual AGC
+transcription, commit b2608ca. Word counts come from Virtual AGC’s
+assembled listings and our own script; the memory saving is a model, and
+labeled as one.</p>
 </blockquote>
-<p>Apollo 11’s guidance computer had 36,864 words of program memory,
-woven into wire before launch and impossible to change in flight (<a
-href="06-the-fourth-astronaut.html">The Fourth Astronaut</a> describes the
-rope). For everything that changed during the flight, it had 2,048 words
-more. The two programs that flew to the Moon filled 99% of the program
-memory. Every routine on board, from landing guidance to the keyboard
-program, was fitted into that space by hand.</p>
-<p>The hardware gave the programmers very little to start from. It had
-no instruction for multiplying two vectors, and navigating to the Moon
-is mostly vector arithmetic. So they built each tool they needed out of
-the few the machine had. They fixed every decimal point by hand and gave
-each number only the bits it needed (<a
-href="15-every-bit-had-a-price.html">Every Bit Had a Price</a>). They had
-jobs take turns in the same words of working memory; in the command
-module, one word had five tenants (<a href="08-many-tenants.html">Travel
-tips! How to visit the Moon when your memory budget says no!</a>). It
-reads like a survival story. Drop a skilled programmer in the wilderness
-with a knife and some string, and watch them make every other tool on
-the long walk home.</p>
-<p>The most ambitious tool was a whole second computer. The programmers
-at MIT’s Instrumentation Laboratory did something that sounds like a
-joke. They designed a better computer, one that thought in vectors and
-matrices, and ran it as a program inside the real one. About a third of
-the instructions in the flight software were written for that imaginary
-machine. The real hardware never ran them directly. The imaginary
-machine ran around twenty times slower than the real one, and it was
-there to save memory. By our estimate, a model explained below, it saved
-the lunar module between 3,200 and 11,400 words, 9% to 31% of its
-program memory.</p>
-<p>You can watch the two machines take turns in one short routine.
-<code>DELTIME</code> works out how long a spacecraft takes to travel
-part of its orbit, and the Kepler loop, which calculates orbits, calls
-it on every pass:</p>
+<p><code>DELTIME</code> is a short routine in the lunar module’s flight
+program. It works out how long a spacecraft takes to travel part of its
+orbit, and the Kepler loop, which calculates orbits, calls it on every
+pass. In 31 lines it changes language four times.</p>
 <pre><code>DELTIME     EXIT
         TC  POLY
         DEC 8
@@ -116,13 +87,40 @@ it on every pass:</p>
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L876-L906">CONIC_SUBROUTINES.agc,
 line 876 on</a> (Luminary 099)</small></p>
 <p><code>EXIT</code> is not an instruction of the Apollo Guidance
-Computer. It belongs to the imaginary machine, and means “stop
+Computer. It belongs to an imaginary machine, and means “stop
 interpreting; what follows is real machine code”. <code>TC POLY</code>
 is real machine code, a fast routine for a polynomial (the one <a
 href="15-every-bit-had-a-price.html">Every Bit Had a Price</a> describes).
 <code>TC INTPRET</code> hands control back to the imaginary machine,
-which stores the result and leaves again for a second polynomial. The
-routine changes language four times in 31 lines.</p>
+which stores the result and leaves again for a second polynomial.</p>
+<p>Memory was the bottleneck. The two programs that flew to the Moon
+filled 99% of a program memory woven into wire before launch (<a
+href="06-the-fourth-astronaut.html">The Fourth Astronaut</a> describes the
+rope). Every routine on board, from landing guidance to the keyboard
+program, was fitted into that space by hand. The hardware gave the
+programmers very little to start from. It had no instruction for
+multiplying two vectors, and navigating to the Moon is mostly vector
+arithmetic. So they built each tool they needed out of the few the
+machine had. They fixed every decimal point by hand and gave each number
+only the bits it needed (<a href="15-every-bit-had-a-price.html">Every Bit
+Had a Price</a>). They had jobs take turns in the same words of working
+memory; in the command module, one word had five tenants (<a
+href="08-many-tenants.html">Travel tips! How to visit the Moon when your
+memory budget says no!</a>). It reads like a survival story. Drop a
+skilled programmer in the wilderness with a knife and some string, and
+watch them make every other tool on the long walk home.</p>
+<p>The most ambitious tool was a whole second computer. The programmers
+at MIT’s Instrumentation Laboratory did something that sounds like a
+joke. They designed a better computer, one that thought in vectors and
+matrices, and ran it as a program inside the real one. About a third of
+the instructions in the flight software were written for that imaginary
+machine. The real hardware never ran them directly. The imaginary
+machine ran around twenty times slower than the real one, and it was
+there to save memory. By our estimate, a model explained below, it saved
+the lunar module between 3,200 and 11,400 words, 9% to 31% of its
+program memory. The price was time, and <code>DELTIME</code> shows the
+programmers choosing, a few lines at a time, where they could afford to
+pay it.</p>
 <h2 id="a-control-computer-asked-to-do-vector-math">A control computer
 asked to do vector math</h2>
 <p>The Apollo Guidance Computer was designed to run a spacecraft’s
@@ -296,20 +294,6 @@ viewer</a> to take its word apart: the octal word, the two operation
 codes inside it, and a link to the native routine that carries each one
 out. The presets start at <code>DELTIME</code>, the Kepler loop, the
 cross product and the dispatcher.</p>
-<h2 id="then-and-now">Then and now</h2>
-<p>The interpreter has relatives. IBM’s Speedcoding for the 701 (1953)
-and Steve Wozniak’s SWEET16 for the Apple II (1977) were interpreters
-written for the same reason, to give a weak machine instructions it
-lacked at the cost of speed. Java’s virtual machine and Python’s
-bytecode work the same way, though mostly so that programs can move
-between computers. Like a modern programmer with a profiler, the Apollo
-team paid for the convenient language where time was cheap and dropped
-to the machine where it was not.</p>
-<p>The interpreter saved program memory. Working memory was tighter
-still, 2,048 words for everything that changed in flight, and <a
-href="08-many-tenants.html">Travel tips! How to visit the Moon when your
-memory budget says no!</a> shows how the programmers made it go
-round.</p>
 <details>
 <summary>
 Glossary
@@ -334,6 +318,27 @@ over two or three 15-bit words for more digits.</li>
 <li><strong>DANZIG:</strong> the interpreter’s dispatcher.</li>
 </ul>
 </details>
+<h2 id="then-and-now">Then and now</h2>
+<p>The interpreter has relatives. IBM’s Speedcoding for the 701 (1953)
+and Steve Wozniak’s SWEET16 for the Apple II (1977) were interpreters
+written for the same reason, to give a weak machine instructions it
+lacked at the cost of speed. Java’s virtual machine and Python’s
+bytecode, two common ways of running programs today, work the same way,
+though mostly so that programs can move between computers. A modern
+programmer finds the slow parts of a program with a profiler, a tool
+that times each part. The Apollo team did the same by hand. They paid
+for the convenient language where time was cheap and dropped to the
+machine where it was not.</p>
+<p>The Apollo programmers navigated by vectors on a computer that could
+not multiply them by building a second computer, in software, that
+could. They paid for it in time, around twenty times slower for each
+operation, and spent that time only where a routine could afford it.
+That is why <code>DELTIME</code> changes language four times in 31
+lines.</p>
+<hr />
+<p><strong>Next:</strong> <a href="08-many-tenants.html">Travel tips! How
+to visit the Moon when your memory budget says no!</a>. How did
+everything that changed in flight fit in 2,048 words?</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
 <li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
@@ -364,6 +369,17 @@ limit (savings figure from the model, 9% to 31% LM); sections reordered
 to saved / cost / how it worked; TRNSPSPD both-ways section cut (the
 methods page and the METHODS comment above still describe it, and post
 11 tells it); “predicts orbits” to “calculates orbits”.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 series
+frame applied (blog/outlines/series-frame-2026-12-05.md): dek is now the
+post’s question; opening moved from the rope recap (post 01 owns it; one
+clause and a link remain) to <code>DELTIME</code> switching language
+four times in 31 lines (checked, lines 876-906); owner’s memory-first
+paragraph and survival image kept; thesis line added at the end of the
+opening; ending answers the question and echoes <code>DELTIME</code>;
+old hand-off replaced by the Next footer; glossary moved above “Then and
+now”; “Part 2 of 12” dropped; profiler and Java/Python glossed. The
+36,864 and 2,048 figures now live in posts 01 and 03 (2,048 stays in the
+footer question).</label></p></li>
 <li><p><label><input type="checkbox" />Laning: “had written one of the
 first algebraic compilers, for MIT’s Whirlwind computer in the early
 1950s” (the Laning-Zierler system, 1954; Knuth and Trabb Pardo, “The

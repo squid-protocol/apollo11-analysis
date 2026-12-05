@@ -27,12 +27,12 @@
 <body>
 <header id="title-block-header">
 <h1 class="title">The Fourth Astronaut</h1>
-<p class="subtitle">Apollo 11 was flown by a 72 KB computer that you
-talked to in verbs and nouns. This is how it worked and what it did
-during its voyage.</p>
+<p class="subtitle">What was this computer, how did the crew talk to it,
+and how much of the flying was it trusted with?</p>
 </header>
 <!--
-DRAFT for gitgalaxy.io: series post 1 of 12 (Part 1, "The machine"). Planning copy, kept in the repo.
+DRAFT for gitgalaxy.io: series post 01 (Part 1, "The machine"). Planning copy, kept in the repo.
+Frame: blog/outlines/series-frame-2026-12-05.md (trial branch series-frame-trial); this post poses the trust thread.
 Outline: blog/outlines/part1-the-machine.md, "Post 1. The Fourth Astronaut" (owner edits of 2026-12-03 applied:
 emoji opening, which memory is which, mission animation as MP4).
 This post owns: memory sizes and comparisons, where the four computers sat, core rope and its weavers, the DSKY,
@@ -67,6 +67,10 @@ Apollo 11’s spacecraft: 73,728. Rocket emoji from Google’s
 Apache License 2.0.
 </figcaption>
 </figure>
+<p>A BBC radio series later called this computer the fourth astronaut.
+This post is a field guide to what it was, how the crew talked to it,
+and what it did on each day of the flight. Along the way it keeps one
+question in view. How much of the flying was it trusted with?</p>
 <h2 id="smaller-than-an-emoji">1. Smaller than an emoji</h2>
 <p>In July 1969 three people rode to the Moon with two copies of the
 same small computer, the Apollo Guidance Computer (AGC), one in each
@@ -216,9 +220,10 @@ elsewhere by 1966 (Oettinger, president's letter, CACM vol. 9 no. 8, Aug 1966; A
 (IEEE Software, 2018: https://wehackthemoon.com/sites/default/files/2019-07/what-the-errors-tell-us-3%20%281%29.pdf p. 1).
 Restore it here as a footnote if the owner wants it in the post. -->
 <p>Her team planned for every failure they could imagine, and tested
-until the plan held. What that looked like in the code is the subject of
-posts 7 to 9 (<a href="05-when-to-give-up.html">Carry On, The Only Way
-Home, “Never Would Happen”</a>).</p>
+until the plan held. Part 3 of this series reads that plan in the code
+(<a href="12-carry-on.html">Carry On</a>, <a
+href="13-the-only-way-home.html">The Only Way Home</a>, <a
+href="14-never-would-happen.html">“Never Would Happen”</a>).</p>
 <p>We can read their work because people typed it back in. The Virtual
 AGC project transcribed the MIT printouts by hand, page by page, so the
 full source of both programs can now be read, assembled and run.</p>
@@ -782,7 +787,7 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNA
 <p>P68 sets a flag that says “we are on the surface” (SURFFLAG) and
 clears another, LETABORT (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L303-L305">THE_LUNAR_LANDING.agc:303-305</a>);
-what clearing it means is <a href="05-when-to-give-up.html">The Only Way
+what clearing it means is <a href="13-the-only-way-home.html">The Only Way
 Home</a>.</p>
 <p>It works out where they landed and keeps it for the trip home:
 <code>SETPD VLOAD # COMPUTE RLS AND STORE IT AWAY</code> (<a
@@ -851,11 +856,12 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.
 <p>POOH is the idle program. The rest of the way down belongs to the
 parachutes.</p>
 <p>After eight days, the fourth astronaut’s last act was to let go.</p>
-<p>All of that (the navigation, the landing, the rendezvous, the trip
-home) had to fit in 72 KB. The next post, <a
-href="09-computer-inside.html">A Computer Inside the Computer</a>, is
-about the trick that made it fit: a third of the code was written for a
-computer that didn’t exist.</p>
+<p>Part 3 comes back to how much of the flying it was trusted with, and
+what it left to the crew when something failed.</p>
+<hr />
+<p><strong>Next:</strong> <a href="09-computer-inside.html">A Computer
+Inside the Computer</a>. How do you navigate by vectors on a computer
+that cannot multiply them?</p>
 <h2 id="listen">Listen</h2>
 <p>This post takes its title from a BBC radio episode:</p>
 <ul>
@@ -988,6 +994,17 @@ packages); V99/PRO/V34 from BURN, BABY, BURN 782-787 and 823-826; DSKY
 widget no longer blinks COMP ACTY and says the verb/noun numbers flash;
 phase table moved to the methods-page comment; verb/noun reference in a
 fold-out box.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 series-frame
+trial (blog/outlines/series-frame-2026-12-05.md): subtitle is now the
+post’s question; a short paragraph after the opening poses the trust
+question (“how much of the flying was it trusted with?”); “posts 7 to 9”
+pointer now names Part 3 (and loses a pseudo-cleft); the old hand-off to
+post 02 replaced by one line that Part 3 returns to the trust question
+and the standard <strong>Next</strong> footer; “Listen” now sits after
+the footer as back matter; “1 of 12” dropped from the draft note. No
+fact, number, quote or citation changed; rope facts (36,864 words, 72
+KB, woven at Raytheon, months before launch, unchangeable in flight)
+stay told in full here as their home post.</label></li>
 <li><label><input type="checkbox" />Owner calls kept from the review
 (middle path): emoji opening kept with the caveat in the text;
 “engineering or faith” cut by the owner (2026-12-05), “the void”

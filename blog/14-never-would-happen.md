@@ -1,10 +1,13 @@
 ---
 title: "Never Would Happen"
-subtitle: "Margaret Hamilton was told Apollo's astronauts would never call up the launch-pad program in flight. On Apollo 8, one did. The command module's code before and after shows what changed."
+subtitle: "Should code protect astronauts from their own mistakes?"
 ---
 
 <!--
-DRAFT SHELL for gitgalaxy.io: series post 9 of 12 (Part 3, "Failure"), file 14. Planning copy, kept in the repo.
+DRAFT SHELL for gitgalaxy.io: series post 09 (Part 3, "Failure"), file 14. Planning copy, kept in the repo.
+Frame: blog/outlines/series-frame-2026-12-05.md. Old subtitle (2026-12-04): "Margaret Hamilton was told Apollo's
+astronauts would never call up the launch-pad program in flight. On Apollo 8, one did. The command module's code
+before and after shows what changed." No still: the re-captioned Apollo 8 still (phase 11, coasting home) is owed.
 Outline: blog/outlines/part2-3-landing-and-failure.md, 'Post 9. "Never Would Happen"', with the owner's edits of
 2026-12-03 evening (no interactive; the GTSCPSS guard quoted inline as a short code block).
 Source material: blog/05-when-to-give-up.md "What it says about hope" (the Hamilton paragraph and the Apollo 14
@@ -23,7 +26,7 @@ Revised 2026-12-04 after four reviews (blog/reviews/post09-never-would-happen-20
 Conventions as in the other drafts: "EDITOR" notes are for us and come out before publishing.
 -->
 
-> **Draft.** Part 9 of 12. The code is quoted from the Virtual AGC transcription of the Apollo flight programs (commit b2608ca) and linked to its lines. Before-and-after comparisons use listings typed from original printouts unless the text says a program is a reconstruction. People's words come from transcripts and interviews, cited where they appear.
+> **Draft.** The code is quoted from the Virtual AGC transcription of the Apollo flight programs (commit b2608ca) and linked to its lines. Before-and-after comparisons use listings typed from original printouts unless the text says a program is a reconstruction. People's words come from transcripts and interviews, cited where they appear.
 
 Margaret Hamilton led the software work for the command module at MIT's Instrumentation Laboratory, and she often brought her daughter Lauren to the lab on nights and weekends. As Hamilton told it, Lauren, then four, was playing astronaut at a simulator one day and crashed it. She had called up P01, a program meant only for the launch pad, "in the middle of the mission", in Hamilton's words ([MIT Technology Review, 2019](https://www.technologyreview.com/2019/08/16/579/margaret-hamilton/); [MIT News, 2026](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)). Hamilton wanted the flight software to refuse. On Christmas Day 1968, on the way home from the Moon, an astronaut made the same keystroke. The listings for Apollo 8 and Apollo 11 show what the program did before that day, and what it did after.
 
@@ -102,7 +105,7 @@ When did the lock arrive? MIT's records list Comanche 44 (February 1969) and Com
 
 The code cannot tell us why. MIT's obituary of Hamilton says that after Apollo 8 "her proposed changes were integrated into the program" ([MIT News, 2026](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)). The listings agree on timing: no lock in the two programs finished before the flight, a lock in the ones we can read from after it. But the same obituary repeats the vanished-navigation story the transcript contradicts. And we have not found the change request that ordered the lock, or Hamilton describing it in her own words. <!-- UNVERIFIED: that the guard was added because of Apollo 8. MIT News asserts it; the code shows only before and after. -->
 
-The objection Hamilton reported, more software to debug, had weight. Every check in a flight program cost words of a memory that could not be changed once it was woven into rope, time on a busy processor, and the testing Hamilton names. Astronauts trained for months on these keyboards, so leaving P01 unguarded was not a foolish bet. In the lunar module the question never came up. Luminary 099, Apollo 11's lunar module program, has no program 01 in its Verb 37 table at all ([FRESH_START_AND_RESTART.agc, lines 1125-1155](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L1125-L1155)), so the same keystrokes there would only have lit the operator error lamp.
+The objection Hamilton reported, more software to debug, had weight. Every check in a flight program cost words of a memory that could not be changed once it was woven into [rope](06-the-fourth-astronaut.md), time on a busy processor, and the testing Hamilton names. Astronauts trained for months on these keyboards, so leaving P01 unguarded was not a foolish bet. In the lunar module the question never came up. Luminary 099, Apollo 11's lunar module program, has no program 01 in its Verb 37 table at all ([FRESH_START_AND_RESTART.agc, lines 1125-1155](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L1125-L1155)), so the same keystrokes there would only have lit the operator error lamp.
 
 ## The other way around: Apollo 14
 
@@ -143,10 +146,13 @@ The flight programs could guard only against what someone had imagined. A child 
 
 Knowing only what Lauren had done, would you have spent the memory on the check in 1968?
 
-Part 4 reads the code as a record, beginning with [Two Spacecraft, One Program](11-two-spacecraft-one-program.md).
+---
+
+**Next:** [Two Spacecraft, One Program](11-two-spacecraft-one-program.md). Apollo 11 flew two programs. How much of them was one?
 
 ## Before publishing
 
+- [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): subtitle is the post's question (old subtitle kept in the header comment); "Part 9 of 12" dropped; closing question kept; "Part 4 reads the code as a record..." replaced by the Next footer; rope gets a link to post 01. No still (Apollo 8 re-caption owed).
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post09-never-would-happen-2026-12-04.md): 5 corrections; a "he" with no antecedent (now Eyles), a tense slip after her death, one comma moved outside a quotation, "operator error lamp" as in post 8, one British "round".
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post09-never-would-happen-2026-12-04.md): removed three pseudo-clefts and two colon setups, split the NODOP01, Comanche-dating, solder and W-matrix sentences, named the W-matrix and P11 as subjects, cut "the lesson stuck".
 - [x] 2026-12-04 review fixes: Lauren hedged as Hamilton's telling and split from the 2001 talk; "extra sightings" cut (Collins 107:38:44 resets the W-matrix to the post-TEI values); Comanche 44/45 provenance corrected (both rebuilt from 055; MAIN.agc header "Created from Comanche 44"); "Comanche 45 Rev. 2, April 1969" per R-700; vanished-navigation story flagged against the AFJ; "lied" and "went to full throttle" removed; Apollo 14 fix credited to MIT; RCS aside and the summary section cut.
