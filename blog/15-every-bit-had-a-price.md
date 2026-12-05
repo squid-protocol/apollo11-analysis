@@ -60,6 +60,8 @@ METHODS PAGE (move there):
   INTEGRATION_INITIALIZATION.agc:120-137 and SERVICER.agc:1065.
 -->
 
+<p class="track">The machine · 4 of 5</p>
+
 > **Draft.** Post 4. Code quotes are copied from Luminary 099, the program that flew in Apollo 11's lunar module, and Comanche 055, the command module's program (Virtual AGC transcription, commit b2608ca), and link to their lines. The worked numbers are our own calculations; the methods notes say how we did them.
 
 Type the distance to the Moon into a laptop, 384,400,000 meters, and add one millimeter. Python answers 384400000.001. Nobody told it where the decimal point should go, or how many digits the answer would need.

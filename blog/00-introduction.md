@@ -26,36 +26,32 @@ And a teardown shows the people. The programmers left their arguments, their jok
 
 Each post takes up one question and follows it to an answer. The posts about the flight itself carry a still from a cartoon of the mission, showing where the spacecraft were and what each computer was running. Every code quote links to its line in the source, and each post has a "How we measured" page for readers who want the method.
 
-**Part 1. The machine.** What did the hardware leave them, and how did they make it enough?
+**The machine.** What did the hardware refuse the programmers, and what did they build instead?
 
 - [The Fourth Astronaut](06-the-fourth-astronaut.md): what the computer was, and how the crew talked to it.
 - [A Computer Inside the Computer](09-computer-inside.md): how they did vector math on a machine that couldn't.
 - [Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md): how everything that changed in flight fit in 2,048 words.
 - [Every Bit Had a Price](15-every-bit-had-a-price.md): how they flew to the Moon without floating point.
-
-**Part 2. The landing.** What did the computer do when there was more work than time?
-
 - [Math Against the Clock](16-math-against-the-clock.md): how a four-second calculation fit a two-second beat.
-- [Program Alarm](04-program-alarm.md): why the computer raised five alarms, and why it kept flying.
 
-**Part 3. Failure.** What did the computer decide, and what did it leave to people?
+**The flight.** What was the computer trusted to decide, and what did it hand back to people?
 
+- [Program Alarm](04-program-alarm.md): why the computer raised five alarms during the landing, and why it kept flying.
 - [Carry On](12-carry-on.md): what the computer had been told to do when something failed.
 - [The Only Way Home](13-the-only-way-home.md): what it could do if the one engine off the Moon failed.
 - ["Never Would Happen"](14-never-would-happen.md): whether code should protect astronauts from their own mistakes.
 
-**Part 4. The code as a record.** What does the code say about how it was built, and by whom?
+**The record.** What does the code itself say about how it was made, reused, fixed and signed?
 
+- [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md): which known faults flew, and why they were allowed to.
 - [Two Spacecraft, One Program](11-two-spacecraft-one-program.md): how much of the two programs was one.
 - [Frequent Flyers](07-frequent-flyers.md): how much of Apollo 11's software was written for Apollo 11.
-- [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md): which known faults flew, and why they were allowed to.
+- [The People in the Code](10-the-people-in-the-code.md): what the programmers left of themselves in the margins.
 
-**Part 5. Judged today.** Which of their methods are still ours?
+**Judged today.** Which of their methods are still ours?
 
 - [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md): what today's automatic checks would have caught, and at what cost.
 - [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md): which methods are still ours, and which are gone.
-
-**Epilogue.** [The People in the Code](10-the-people-in-the-code.md): what the programmers left of themselves in code that had to work.
 
 ---
 

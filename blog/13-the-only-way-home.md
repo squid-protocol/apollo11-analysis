@@ -35,6 +35,8 @@ METHODS PAGE (moved out of the body 2026-12-04):
   ASCENT_GUIDANCE's engine-failure test 2. Not like for like (file vs routine; COMFAIL serves every burn).
 -->
 
+<p class="track">The flight · 3 of 4</p>
+
 > **Draft.** Code quotes are copied from Luminary 099, the program that flew in Apollo 11's lunar module (Virtual AGC transcription, commit b2608ca), and link to their lines. Mission times come from the Apollo 11 Mission Report and are given in US Eastern time. Everything else names its source.
 
 ![Phase 8, liftoff from the Moon, Monday 21 July 1969 at 1:54 PM EDT (mission elapsed time 124:22:00). The command module computer (Comanche 055) runs P20 tracking and P72-P75 to check Eagle's burns; the lunar module computer (Luminary 099) runs P12, powered ascent on one engine with no backup engine.](img/stills/phase-08.png)
@@ -208,7 +210,7 @@ Safire's statement stayed in the files.
 
 ---
 
-**Next:** [“Never Would Happen”](14-never-would-happen.md)\
+**Next:** [Never Would Happen](14-never-would-happen.md)\
 A child at a simulator, the same mistake on Apollo 8, and the check the programmers were told not to add.
 
 ## Before publishing

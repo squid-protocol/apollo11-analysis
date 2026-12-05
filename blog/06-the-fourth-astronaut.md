@@ -20,6 +20,8 @@ the series is published. Post 4 links to 15-every-bit-had-a-price.md, post 5 to 
 posts 7 to 9 to 05-when-to-give-up.md.
 -->
 
+<p class="track">The machine · 1 of 5</p>
+
 > **Draft.** Program numbers, verb and noun meanings and code quotes come from the two programs that flew on Apollo 11: Comanche 055 in the command module and Luminary 099 in the lunar module (Virtual AGC transcription, commit b2608ca). Hardware figures and mission times name their sources.
 
 Each of Apollo 11's two guidance computers held its programs in 72 KB of memory, woven into wire before launch and impossible to change in flight. Would you go to space armed with less than one emoji's worth of data?[^emoji]

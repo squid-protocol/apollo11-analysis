@@ -73,6 +73,8 @@ METHODS PAGE additions (2026-12-04 review):
   not Kepler.
 -->
 
+<p class="track">The machine · 5 of 5</p>
+
 > **Draft.** Code quotes come from Luminary 099, the program that flew in Apollo 11's lunar module (Virtual AGC transcription, commit b2608ca), and link to their lines. Mission times are from the Apollo 11 Mission Report, in US Eastern time. Numbers from our emulator are model output and are labeled.
 
 ![Rendezvous and docking, Apollo 11, mission time 128:03:00, Monday 21 July, 5:35 PM EDT. The lunar module computer (Luminary 099) runs P20 radar tracking, then P32 CSI, P33 CDH, P34 TPI and P35; the command module computer (Comanche 055) runs P20 tracking and P72-P75 to check Eagle's burns.](img/stills/phase-09.png)

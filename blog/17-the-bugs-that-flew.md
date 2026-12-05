@@ -13,6 +13,8 @@ Flyers owns what changed after Apollo 11 in general.
 Credit rule: these are MIT's findings, recorded in 1969. We matched them to the code; we did not discover them.
 -->
 
+<p class="track">The record · 1 of 4</p>
+
 > **Draft.** Every bug here was found and written down by MIT's Instrumentation Laboratory or its reviewers, most of them before launch. We matched each report to the exact lines in the program that flew. One of these faults lay behind the landing's 1202 alarms, and one more showed up during the flight.
 
 ## Two names for one task
@@ -124,8 +126,8 @@ Each fault was fenced in. A program note, an avoidance procedure or a crew worka
 
 ---
 
-**Next:** [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md)\
-Three automatic checks run over the flown code, and 1,411 flags to read by hand.
+**Next:** [Two Spacecraft, One Program](11-two-spacecraft-one-program.md)\
+TEASER-TODO
 
 ## Before publishing
 

@@ -14,6 +14,8 @@ Rebuild the viewer: python3 -I tools/eggs_data.py <dir with src_*> eggs/eggs.jso
 Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos kept, [sic]) with their lines; "EDITOR" notes come out before publishing.
 -->
 
+<p class="track">The record · 4 of 4</p>
+
 > **Draft.** Every quote below comes from Luminary 099 (lunar module) or Comanche 055 (command module), the programs that flew on Apollo 11. Every easter egg in the viewer opens on its line in the source.
 
 ## Written by people
@@ -50,7 +52,8 @@ None of this was needed to fly, and none of it went into the rope; the assembler
 
 ---
 
-**Back to the start:** [Taking Apart the Software That Landed on the Moon](00-introduction.md).
+**Next:** [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md)\
+TEASER-TODO
 
 ## Before publishing
 

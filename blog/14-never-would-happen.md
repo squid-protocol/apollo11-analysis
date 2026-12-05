@@ -26,6 +26,8 @@ Revised 2026-12-04 after four reviews (blog/reviews/post09-never-would-happen-20
 Conventions as in the other drafts: "EDITOR" notes are for us and come out before publishing.
 -->
 
+<p class="track">The flight · 4 of 4</p>
+
 > **Draft.** The code is quoted from the Virtual AGC transcription of the Apollo flight programs (commit b2608ca) and linked to its lines. Before-and-after comparisons use listings typed from original printouts unless the text says a program is a reconstruction. People's words come from transcripts and interviews, cited where they appear.
 
 ![Apollo 8, coasting home: P01 by mistake. Mission time 106:27:28, Wednesday 25 December 1968, 6:18 PM EST. Command module computer (Colossus 237): Lovell keys a star number where a program number belongs, P01 (prelaunch) starts, platform alignment lost; the crew realigns on the stars. No lunar module on Apollo 8.](img/stills/apollo8-p01.png)
@@ -150,8 +152,8 @@ Knowing only what Lauren had done, would you have spent the memory on the check 
 
 ---
 
-**Next:** [Two Spacecraft, One Program](11-two-spacecraft-one-program.md)\
-A comment that was wrong in both spacecraft, and what it shows about where their programs came from.
+**Next:** [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md)\
+TEASER-TODO
 
 ## Before publishing
 

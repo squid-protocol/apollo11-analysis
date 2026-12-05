@@ -18,6 +18,8 @@ from 00. Owner's theme is the spine: hardware was the limiter, the same bottlene
 methods are a lost art, they had no libraries, and no new language makes the hard parts disappear.
 -->
 
+<p class="track">Judged today · 2 of 2</p>
+
 > **Draft.** The 1969 facts come from earlier posts in this series and from the flown code, quoted with line numbers. The comparisons with today's practice rest on published sources listed at the end.
 
 ## A reset on Mars
@@ -122,7 +124,7 @@ One choice turned around. Apollo 11's computer kept flying through its alarms an
 
 ---
 
-**Next:** [The People in the Code](10-the-people-in-the-code.md)\
+**Back to the start:** [Taking Apart the Software That Landed on the Moon](00-introduction.md)
 Names, jokes, a Latin warning and a hope written three times beside the landing code.
 
 ## Before publishing

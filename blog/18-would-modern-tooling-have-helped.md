@@ -1,6 +1,6 @@
 ---
 title: "Would Modern Tooling Have Helped the Apollo 11 Project?"
-subtitle: "Would today's automatic checks have caught them, and at what cost?"
+subtitle: "Would today's automatic checks have caught the faults that flew, and at what cost?"
 ---
 
 <!--
@@ -11,6 +11,8 @@ Evidence: research/modern-checks/ (REGISTRATION.md 7a253dc, RESULTS.md, AMENDMEN
 sample-sort.md, amend2.json). Methods: blog/methods/13-the-bugs-that-flew.md, section "The three-checks study".
 Credit rule: the faults are MIT's and its reviewers' findings from 1969; the checks and the counts are ours.
 -->
+
+<p class="track">Judged today · 1 of 2</p>
 
 > **Draft.** The answer key is MIT's own record of 25 faults in Apollo 11's lunar module program, written down in 1969 and fixed by Apollo 12. The checks were written down before we ran them, and two later corrections are dated and published.
 

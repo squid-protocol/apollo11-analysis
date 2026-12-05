@@ -26,6 +26,8 @@ DECIDED (owner 2026-12-03): keep "not that we found", never "first"; cite Rankin
 DECIDED (owner 2026-12-03 late): the Rankin check prints the lines-inside-routines ratio, 0.97-1.37x; the whole-program 1.19-1.68x goes in a footnote and on the methods page.
 -->
 
+<p class="track">The record · 3 of 4</p>
+
 > **Draft.** Numbers come from comparing the surviving source code of 15 Apollo Guidance Computer programs, routine by routine, with GitGalaxy. Six of the 15 sources are reconstructions; each number below says when it rests on one, and "Can we trust the numbers?" near the end says how far to rely on them.
 
 ![Apollo 8 to Skylab, the program each computer flew. Command module: Colossus 237 (Apollo 8), Colossus 249 (Apollo 9), Comanche 045 (Apollo 10), Comanche 055 (Apollo 11, marked), Comanche 067 (Apollo 12), Comanche 072 (Apollo 13), lost (Apollo 14), Artemis 072 (Apollo 15-17), Skylark 048 (Skylab 2-4 and Apollo-Soyuz). Lunar module: Sundance (Apollo 9), Luminary 069, 099, 116, 131, 178 (Apollo 10-14), Luminary 210 (Apollo 15-17). Reconstructions are starred.](img/stills/mission-strip.png)
@@ -189,8 +191,8 @@ The new part was the last 7-9% of each program, mostly the landing and a rendezv
 
 ---
 
-**Next:** [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md)\
-Twenty-five known faults flew to the Moon in the lunar module. Two came up in flight.
+**Next:** [The People in the Code](10-the-people-in-the-code.md)\
+TEASER-TODO
 
 ## Before publishing
 

@@ -45,6 +45,8 @@ METHODS PAGE (moved out of the body):
 - Luminary 099 printout stamp 14 July 1969: post 1 owns it.
 -->
 
+<p class="track">The machine · 3 of 5</p>
+
 > **Draft.** Post 3. Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca, and link to their lines. "Tenant" is our word, not the programmers'; the methods notes say how we counted.
 
 Here is a travel hack for the truly broke. Book one hotel room for three guests whose stays never overlap. Each guest has the room to themselves, nobody ever meets, and the bill covers one room instead of three. Apollo 11 faced the same squeeze. How did everything that changed in flight fit in 2,048 words? The programmers at MIT's Instrumentation Laboratory ran the working memory like that hotel room, booking the same words to different jobs at different times. They planned every booking before launch and kept the ledger in the margins of the code.

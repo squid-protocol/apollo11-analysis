@@ -36,6 +36,8 @@ METHODS PAGE (moved out of the body):
 - Interpreter shared 99.6% between Comanche 055 and Luminary 099: shared_code/FINDING.md line 19 (outline said 99.7%).
 -->
 
+<p class="track">The machine · 2 of 5</p>
+
 > **Draft.** Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca. Word counts come from Virtual AGC's assembled listings and our own script; the memory saving is a model, and labeled as one.
 
 `DELTIME` is a short routine in the lunar module's flight program. It works out how long a spacecraft takes to travel part of its orbit, and the Kepler loop, which calculates orbits, calls it on every pass. In 31 lines it changes language four times.

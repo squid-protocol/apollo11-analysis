@@ -21,6 +21,8 @@ Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos
 "EDITOR" notes come out before publishing.
 -->
 
+<p class="track">The record · 2 of 4</p>
+
 > **Draft.** Every number here comes from comparing the two Apollo 11 flight programs routine by routine with GitGalaxy, our own code scanner, on the Virtual AGC transcription (commit b2608ca). Quotes are copied from that source and linked to their lines.
 
 ![Still 5 of the Apollo 11 mission cartoon, undocking: Eagle and Columbia split up in orbit around the Moon at mission time 100:12:00, Sunday 20 July, 1:44 PM EDT. The command module computer (Comanche 055) runs P20/P22 tracking as Collins flies on alone; the lunar module computer (Luminary 099) wakes up for a P52 alignment and the P40 descent-engine burn (DOI).](img/stills/phase-05.png)

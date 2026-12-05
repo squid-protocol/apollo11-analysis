@@ -16,12 +16,12 @@ posts=(
   "07|blog/12-carry-on.md"
   "08|blog/13-the-only-way-home.md"
   "09|blog/14-never-would-happen.md"
-  "10|blog/11-two-spacecraft-one-program.md"
-  "11|blog/07-frequent-flyers.md"
-  "13|blog/17-the-bugs-that-flew.md"
+  "10|blog/17-the-bugs-that-flew.md"
+  "11|blog/11-two-spacecraft-one-program.md"
+  "12|blog/07-frequent-flyers.md"
+  "13|blog/10-the-people-in-the-code.md"
   "14|blog/18-would-modern-tooling-have-helped.md"
   "15|blog/19-would-we-build-it-differently.md"
-  "16|blog/10-the-people-in-the-code.md"
 )
 for e in "${posts[@]}"; do
   n=${e%%|*}; f=$root/${e#*|}; [ -f "$f" ] || { echo "missing: ${e#*|}"; continue; }

@@ -34,6 +34,8 @@ Frame (2026-12-05, branch series-frame-trial): blog/outlines/series-frame-2026-1
 thread (what the computer decided, what it handed back); publisher arc in blog/reviews/series-framing-2026-12-05/publisher.md.
 -->
 
+<p class="track">The flight · 2 of 4</p>
+
 > **Draft.** Code quotes come from Luminary 099, the program that flew in Apollo 11's lunar module (Virtual AGC transcription, commit b2608ca), and link to their lines. How we counted is on the "How we measured" page.
 
 ![Still from the mission cartoon, phase 7, "The Eagle has landed": Sunday 20 July 1969, 4:17 PM EDT, mission elapsed time 102:45:40. The lunar module stands on the Moon with a flag beside it. The command module computer (Comanche 055) runs P22 as Collins waits to look for Eagle on his next pass; the lunar module computer (Luminary 099) runs P68 to confirm the landing, P57 to align on the surface, then P00, idle.](img/stills/phase-07.png)
