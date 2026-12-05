@@ -42,7 +42,7 @@ In 2001, at the first conference of MIT's Apollo Guidance Computer History Proje
 
 A sentence in the documentation went in instead. In the same talk she quoted it from memory: "Do not select PO1 mid course." Of that note, after Apollo 8, she said: "I was so happy that that [sic] it was in there." <!-- DECIDED (owner 2026-12-03): "mid course", her spelling "PO1". In the same talk she also gives it as "do not select PO1 during flight." Wired (2015) prints "Do not select P01 during flight." -->
 
-Hamilton died on 30 September 2026, at 90 ([MIT News](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)). Her team kept asking what a person at the keyboard might do wrong, and the programs this series reads show it. This post follows one of those warnings into the code.
+Hamilton's team kept asking what a person at the keyboard might do wrong, and the programs this series reads show it. This post follows one of those warnings into the code.
 
 ## Christmas Day, 1968
 
@@ -150,7 +150,8 @@ Knowing only what Lauren had done, would you have spent the memory on the check 
 
 ---
 
-**Next:** [Two Spacecraft, One Program](11-two-spacecraft-one-program.md). Apollo 11 flew two programs. How much of them was one?
+**Next:** [Two Spacecraft, One Program](11-two-spacecraft-one-program.md)\
+A comment that was wrong in both spacecraft, and what it shows about where their programs came from.
 
 ## Before publishing
 

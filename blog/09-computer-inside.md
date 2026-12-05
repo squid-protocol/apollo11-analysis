@@ -144,11 +144,12 @@ Pick any orange line in the [interpreter viewer](../interpreter/index.html#Lumin
 
 The interpreter has relatives. IBM's Speedcoding for the 701 (1953) and Steve Wozniak's SWEET16 for the Apple II (1977) were interpreters written for the same reason, to give a weak machine instructions it lacked at the cost of speed. Java's virtual machine and Python's bytecode, two common ways of running programs today, work the same way, though mostly so that programs can move between computers. A modern programmer finds the slow parts of a program with a profiler, a tool that times each part. The Apollo team did the same by hand. They paid for the convenient language where time was cheap and dropped to the machine where it was not.
 
-The Apollo programmers navigated by vectors on a computer that could not multiply them by building a second computer, in software, that could. They paid for it in time, around twenty times slower for each operation, and spent that time only where a routine could afford it. That is why `DELTIME` changes language four times in 31 lines.
+`DELTIME` pays that price four times in 31 lines.
 
 ---
 
-**Next:** [Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md). How did everything that changed in flight fit in 2,048 words?
+**Next:** [Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md)\
+Everything that changed in flight lived in 2,048 words, and the margins say who could use each one, and when.
 
 ## Before publishing
 

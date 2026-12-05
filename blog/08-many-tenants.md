@@ -170,15 +170,14 @@ In the [memory map](../memory/index.html#Comanche055/E5,1610), pick any word to 
 
 Sharing a word between two jobs requires knowing they never run together. The Apollo programmers could answer that because a mission was a fixed sequence of phases, each with its own programs, and the memory plan is that sequence written in addresses.
 
-They kept the rules next to the names. PRM, TMP, "MAY NOT SHARE WITH SERVICER", "DO NOT DISTURB THE ORDER": the conditions sat in the one file everyone had to edit.
-
 Later tools took over some of the checking. FORTRAN's `COMMON` and `EQUIVALENCE` statements let programmers place variables on the same storage. Linkers for small microcontrollers, such as Keil's for the 8051, work out from the call tree which functions can never be active together, and overlay their variables automatically.
 
-Who else is using this word, and when? The Apollo programmers wrote the answers in the margins, and that ledger is how everything that changed in flight fit in 2,048 words.
+The Apollo programmers had no such tool. They kept the rules next to the names, PRM, TMP, "MAY NOT SHARE WITH SERVICER", "DO NOT DISTURB THE ORDER", in the one file everyone had to edit.
 
 ---
 
-**Next:** [Every Bit Had a Price](15-every-bit-had-a-price.md). How do you fly to the Moon on a computer that cannot move a decimal point?
+**Next:** [Every Bit Had a Price](15-every-bit-had-a-price.md)\
+A computer with no decimal point, and the programmers who placed one by hand for every number it held.
 
 ## Before publishing
 

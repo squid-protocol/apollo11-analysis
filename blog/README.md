@@ -2,7 +2,7 @@
 
 A 16-post series (an introduction and 15 posts, in five parts) of popular-science articles about the software that flew Apollo 11, each built on the 1969 source code itself. Every code quotation is copied from the Virtual AGC transcription and linked to its line, and every number has a methods page saying how it was counted. The rest of this repository is the research behind the posts.
 
-Status as of 2026-12-04: all 12 posts drafted, reviewed (four reviewer personas each, a sentence pass, a proofread, a blind A/B check) and fact-checked against the source; owner calls and figures still open. Gate status per post: [STATUS.md](STATUS.md). Plan: [PLAN-publication-2026-12-04.md](PLAN-publication-2026-12-04.md).
+Status as of 2026-12-05: all 16 pieces drafted and reviewed (four reviewer personas each, a sentence pass, a proofread, a blind A/B check), fact-checked against the source, and framed as one series (two rounds of framing review, blog/reviews/series-framing-2026-12-05*); owner calls still open. Gate status per post: [STATUS.md](STATUS.md). Plan: [PLAN-publication-2026-12-04.md](PLAN-publication-2026-12-04.md).
 
 ## The series, in reading order
 

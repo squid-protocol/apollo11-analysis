@@ -18,7 +18,7 @@ Credit rule: the faults are MIT's and its reviewers' findings from 1969; the che
 
 An engineer is handed 1,411 flags, raised by automatic checks run over the program that landed Apollo 11. Each one points at code that might be a mistake, and each needs a person to decide it. A few of them mark faults that really flew to the Moon. In a sample we read, about seven in ten were harmless. Which of them matter?
 
-A *linter* is a program that reads source code and flags patterns that are often mistakes, and the flags come from three simple checks of that kind. The first, an alias check, flags `ZOOM = P40ZOOMA` on its first run, along with 56 others. That line could have left the engine at low thrust after a badly timed restart ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) tells the story). That raises a fair question about the whole program. By our count, Apollo 11's lunar module flew with 25 faults that MIT's memos record and Apollo 12's program fixed. How many would simple automatic checks of today's kind have caught, and at what cost?
+A *linter* is a program that reads source code and flags patterns that are often mistakes, and the flags come from three simple checks of that kind. The first, an alias check, flags `ZOOM = P40ZOOMA` on its first run, along with 56 others. That line could have left the engine at low thrust after a badly timed restart ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) tells the story). By our count, Apollo 11's lunar module flew with 25 faults that MIT's memos record and Apollo 12's program fixed. How many would simple automatic checks of today's kind have caught, and at what cost?
 
 ## Three checks, written down first
 
@@ -63,7 +63,8 @@ On these three checks, the trade comes out like this. Four of the 25 flown fault
 
 ---
 
-**Next:** [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md). Which of their methods are still ours, and which are gone?
+**Next:** [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md)\
+The scheduler, the restarts and the plan for what to drop, set beside the flight software of today.
 
 ## Before publishing
 

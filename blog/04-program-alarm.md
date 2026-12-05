@@ -178,11 +178,12 @@ NORRGMON	CA		RADMODES			# IF SELECT SWITCH IS NOT IN LGC, SEND RR
 
 Allan Klumpp then found a quieter danger ([LUMINARY Memo #140](https://www.ibiblio.org/apollo/Documents/LUM140_text.pdf), 4 March 1970). With a little less time lost, "about 8% to 8½%", navigation passes could fall behind without ever filling every place, "leaving the current job lurking in the background". The leftover jobs could "issue attitude commands which are valid at a time considerably prior to issuance". In that range they could pile up for the whole of P64 with no alarm at all. His worst case: "without any forewarning, the LM could suddenly pitch back to around 45°." The fix, flown from Apollo 13, dropped an occasional whole navigation pass to catch up (Eyles). It was A. Klumpp's PCR-1013, "Multiple Servicers Avoidance in P66", effective in Luminary 1C (Virtual AGC change list).
 
-Nobody in the cockpit had known what a 1202 was, but the program did. A radar with nothing to do had taken the time, and the overload ended in five alarms, five restarts and five decisions to go on, by the computer and by the people watching it. The programmers had settled long before what the computer should do when it ran out of room. It kept flying.
+Nobody in the cockpit had known what a 1202 was, but the program did. The counters of a radar with no part in the descent had taken the time, and the overload ended in five alarms, five restarts and five decisions to go on, by the computer and by the people watching it. The programmers had settled long before what the computer should do when it ran out of room. It kept flying.
 
 ---
 
-**Next:** [Carry On](12-carry-on.md). When something failed, what had the computer been told to do, and what did it leave to the crew?
+**Next:** [Carry On](12-carry-on.md)\
+Every way the program could give up on a failure, counted, and the one decision it never made for itself.
 
 ## Before publishing
 

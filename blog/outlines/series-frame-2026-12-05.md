@@ -87,3 +87,27 @@ Stills are in `blog/img/stills/` (from `tools/mission_gif.py . --stills`). Place
 - Don Eyles as the series' guide (general reader): owner said not now (2026-12-05).
 - The owner's friend (a former NASA engineer, now leading instrument design) as an aside in 00: an EDITOR note marks the spot.
 - Mission strip (post 11) and Apollo 8 still (post 09): made 2026-12-05, `tools/mission_gif.py . --stills`.
+
+## Round 2 (2026-12-05, after the merge into integrate-2026-12-03)
+
+Reviews: blog/reviews/series-framing-2026-12-05-round2/ (general reader, publisher, HN skeptic). All three found the
+same new formula: each question met about four times (previous footer, dek, body, ending) and nine endings restating
+their dek. Applied:
+
+- Footers keep the link and add a one-line teaser that does not copy the next dek (pandoc hard break; fixes "?." / "!.").
+- Endings stop restating the question: 02 ends on DELTIME's price, 03 on the margin ledger, 04 on the owner's
+  "Precision..." line (the "retired for good" line that contradicted 15 is cut), 05 on the drop plan, 07 and 11 lose
+  their restating first sentences; 01 answers its own question in its last paragraph instead of handing it to Part 3.
+- 15 closes the trust thread (safe mode is the one choice that turned around) and no longer calls itself "the question
+  this series ends on"; 16 gains the no-budget margin (comments never went into the rope).
+- One home per fact: PCR 848 told in 06 (13 links, 15 drops "three days after"); Hamilton's death in 01 only; 00's
+  vector sentence shortened (02 owns it).
+- 05: similes cut to the doorbell and the restaurant (the meeting chair, parcel, caller and save points went);
+  "Anyone who has kept a busy website running" cut; own still (phase 9, P34).
+- Still fix: phase-06-alarm.png is stamped at the first 1202 (102:38:22, 4:10 PM EDT), not ignition.
+- 06: "a radar with nothing to do" -> the counters of a radar with no part in the descent (Eyles: the drain ran
+  whether or not the radar was powered).
+
+Not done (owner calls): series-question wording ("teach us" invites a lesson; publisher offers "What did the hardware
+refuse Apollo 11's programmers, and what did they do instead?"); statement deks of 03, 04, 05 (owner's; 00 now says
+"takes up one question" instead of promising a question subtitle); "For the curious" folds for the counting sections.

@@ -198,11 +198,10 @@ Each number got only the bits its job needed. The sine got three terms and one w
 
 Precision is not a property of the mathematics. It is a budget you spend, and the Apollo programmers wrote down where they spent every bit.
 
-That is how they flew to the Moon on a computer that could not move a decimal point. They moved it themselves, by hand, for every quantity, and wrote down where it went in a comment beside the code. Better hardware retired the method for good. Scaling by hand is a lost art.
-
 ---
 
-**Next:** [Math Against the Clock](16-math-against-the-clock.md). How do you fit a four-second calculation into a computer that must steer every two seconds?
+**Next:** [Math Against the Clock](16-math-against-the-clock.md)\
+One routine promised its answer in twenty tries at a fifth of a second each, on a computer that had to steer every two seconds.
 
 ## Before publishing
 

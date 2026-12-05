@@ -170,11 +170,12 @@ lm_landings); the 13% and 12% are of all code lines (definition A), as the chart
 
 It never knew which body it was falling toward, so it never needed changing.
 
-Little of Apollo 11's software was written for Apollo 11. The new part was the last 7-9% of each program, mostly the landing and a rendezvous upgrade, and the rest had flown before and would fly again. Even the code that filled Apollo 8's empty room had been written for the lunar module first.
+The new part was the last 7-9% of each program, mostly the landing and a rendezvous upgrade. The rest had flown before and would fly again, and even the code that filled Apollo 8's empty room had been written for the lunar module first.
 
 ---
 
-**Next:** [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md). Which known faults flew to the Moon, and why were they allowed to?
+**Next:** [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md)\
+Twenty-five known faults flew to the Moon in the lunar module. Two came up in flight.
 
 ## Before publishing
 

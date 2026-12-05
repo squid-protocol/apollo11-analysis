@@ -12,7 +12,7 @@ source, in the post it links to; this page adds no new claim.
 
 This series started as a teardown. We took the source code of the two programs that flew Apollo 11, Comanche 055 in the command module and Luminary 099 in the lunar module. Then we read it the way an engineer reads someone else's product, routine by routine, with a code scanner and by eye. The code is public, transcribed line by line from printed listings by the Virtual AGC project.
 
-The first thing a teardown shows is the wall everyone was working against. Each guidance computer held its programs in 36,864 words of memory, woven into wire before launch and impossible to change in flight. Everything that changed during the flight, from the spacecraft's position to the crew's last keystroke, had to fit in 2,048 words more. The processor had no instruction for multiplying two vectors, and navigating to the Moon is mostly vector arithmetic. It could not move a decimal point. There was no operating system of the kind you know, no files, no disk and no library of other people's code to call. Every tool the programmers needed, they built.
+The first thing a teardown shows is the wall everyone was working against. Each guidance computer held its programs in 36,864 words of memory, woven into wire before launch and impossible to change in flight. Everything that changed during the flight, from the spacecraft's position to the crew's last keystroke, had to fit in 2,048 words more. The processor could not multiply two vectors or move a decimal point. There was no operating system of the kind you know, no files, no disk and no library of other people's code to call. Every tool the programmers needed, they built.
 
 <!-- EDITOR (owner): a possible aside here about a friend, a former NASA engineer who did all of that math and now leads instrument design. Owner is thinking it over; leave the slot empty until he decides. -->
 
@@ -24,7 +24,7 @@ And a teardown shows the people. The programmers left their arguments, their jok
 
 ## How to read the series
 
-Each post asks one question in its subtitle and answers it at the end. The posts about the flight itself carry a still from a cartoon of the mission, showing where the spacecraft were and what each computer was running. Every code quote links to its line in the source, and each post has a "How we measured" page for readers who want the method.
+Each post takes up one question and follows it to an answer. The posts about the flight itself carry a still from a cartoon of the mission, showing where the spacecraft were and what each computer was running. Every code quote links to its line in the source, and each post has a "How we measured" page for readers who want the method.
 
 **Part 1. The machine.** What did the hardware leave them, and how did they make it enough?
 
@@ -59,7 +59,8 @@ Each post asks one question in its subtitle and answers it at the end. The posts
 
 ---
 
-**Next:** [The Fourth Astronaut](06-the-fourth-astronaut.md). What was this computer, and how much of the flying was it trusted with?
+**Next:** [The Fourth Astronaut](06-the-fourth-astronaut.md)\
+The machine, the keyboard the crew spoke to it through, and what it did on each of the eight days.
 
 ## Before publishing
 

@@ -79,7 +79,7 @@ METHODS PAGE additions (2026-12-04 review):
 
 The routine that aims the lunar module's burns to close on the command module carries a stopwatch in its header. It prices itself at .105 seconds to set up, .069 to finish, "PLUS .205 SECONDS FOR EACH ITERATION." A few lines down it makes a promise. "TWENTY ITERATIONS ARE SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS." Twenty tries at that price come to about 4.3 seconds of computing. The navigation it shared the machine with ran every two.
 
-So how do you fit a four-second calculation into a computer that must steer every two seconds? Anyone who has kept a busy website running knows the shape of the problem. Visitors arrive faster than the servers can answer them, the line grows, and something has to give. Today the answers have familiar names: a time budget for each piece of work, interrupts for what cannot wait, a scheduler that ranks the rest, and a plan for what to drop under load. The programmers at MIT needed every one of them on a single small processor, and they wrote the software for each one themselves.
+So how do you fit a four-second calculation into a computer that must steer every two seconds? A busy website has the same problem. Visitors arrive faster than the servers can answer them, the line grows, and something has to give. Today the answers have familiar names: a time budget for each piece of work, interrupts for what cannot wait, a scheduler that ranks the rest, and a plan for what to drop under load. The programmers at MIT needed every one of them on a single small processor, and they wrote the software for each one themselves.
 
 The routine solves Lambert's problem, which asks what velocity will carry a spacecraft from here to there in a given time. Its header:
 
@@ -114,7 +114,7 @@ Every price says "approximately". These are estimates written for other programm
 
 ## Interrupts and a two-second deadline
 
-In a modern computer, a timer or a device can raise an *interrupt*, the way a doorbell interrupts whoever is home. The processor stops what it is doing, runs a short piece of code called a handler, and goes back. Handlers are kept short, like signing for a parcel and leaving the unpacking for later, because nothing else runs while one does.
+In a modern computer, a timer or a device can raise an *interrupt*, the way a doorbell interrupts whoever is home. The processor stops what it is doing, runs a short piece of code called a handler, and goes back. Handlers are kept short because nothing else runs while one does.
 
 The lunar module's computer split its work the same way. A *task* was a few instructions the computer had promised to run at a set time. The program kept the list of them in memory, a list called the *Waitlist*. A hardware counter raised an interrupt when the next one fell due, and the task ran in place of whatever had been running. Tasks had to be short for the same reason. The longer work went to *jobs*, which come in the next section.
 
@@ -122,7 +122,7 @@ The most important task in powered flight was READACCS. Every two seconds it rea
 
 ## Priority scheduling: taking turns by rank
 
-A modern operating system ranks the programs it runs. When a timer interrupt fires, it can stop the running one at almost any instruction and hand the processor to a more urgent one. That is *preemptive* scheduling, like a meeting chair who cuts a speaker off mid-sentence. In *cooperative* scheduling, each speaker keeps the floor until they choose to pause. JavaScript, the language that runs inside web pages, works this way, and so did Apollo 11's jobs.
+A modern operating system ranks the programs it runs. When a timer interrupt fires, it can stop the running one at almost any instruction and hand the processor to a more urgent one. That is *preemptive* scheduling. In *cooperative* scheduling, each program keeps the processor until it chooses to pause. JavaScript, the language that runs inside web pages, works this way, and so did Apollo 11's jobs.
 
 A part of the program called the *Executive* gave each job a *priority*, a number. When a new job arrives, the Executive compares its priority with the highest already active, to see whether a flag called NEWJOB "SHOULD BE SET TO SIGNAL A SWITCH." ([EXECUTIVE.agc, lines 197-203](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L197-L203)). A newcomer of equal or lower rank leaves the flag alone. Even a higher one does not stop the running job; the running job gives way when it next looks at the flag, goes to sleep, or ends. Don Eyles, who wrote much of the landing software, describes the effect: "This system gave the illusion that jobs ran simultaneously, although of course they merely took turns."
 
@@ -162,7 +162,7 @@ Pausing a solve was allowed; running two at once was not. Kepler kept its workin
 
 ## A cap on every search
 
-A modern service gives up on a slow request after a set time, a *timeout*, the way a caller hangs up after so many rings. A program that searches for an answer by repeated guesses gets a maximum number of tries and reports whether it got close enough. Both trade a perfect answer for a wait with an upper limit. Apollo 11's orbit routines did both.
+A modern service gives up on a slow request after a set time, a *timeout*. A program that searches for an answer by repeated guesses gets a maximum number of tries and reports whether it got close enough. Both trade a perfect answer for a wait with an upper limit. Apollo 11's orbit routines did both.
 
 Kepler's equation has no formula that gives the answer directly, so the computer searches. Each pass of its loop turns a guess into a flight time, compares that with the time wanted, and moves one side of a bracket inward. The comments say "MOVE MAX BOUND IN" or "MOVE MIN BOUND IN" ([CONIC_SUBROUTINES.agc, lines 744](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L744) [and 762](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L762)). A good first guess means few passes; a guess that broke the rules was reset "BY KEPLER TO A POOR BUT VALID GUESS." ([lines 117-118](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L115-L118)). Kepler also loads its own counter with twenty as it starts and counts it down each pass; at zero the search takes what it has ([lines 612-615](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L612-L615), [779-783](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L779-L783)). Twenty passes at the comment's prices come to about 1.8 seconds of computing, and no more.
 
@@ -210,7 +210,7 @@ SETITCTR shows that the code knew when the beat was running. Nothing in READACCS
 
 ## Load shedding: restart and keep what matters
 
-An overloaded modern service sheds load. It drops the least important work so that the most important keeps running. A worker that crashes is restarted. Long jobs save checkpoints, like the save points in a video game, so a restart costs minutes of work instead of the whole run.
+An overloaded modern service sheds load. It drops the least important work so that the most important keeps running. A worker that crashes is restarted. Long jobs save checkpoints so a restart costs minutes of work instead of the whole run.
 
 Apollo 11's computer did both at once. Its alarm routine records the code and ends in a jump to ENEMA, the *software restart* ([ALARM_AND_ABORT.agc, lines 149-154](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L149-L154)). It is not a reboot. The program stays in memory, and so do the spacecraft's position and velocity, the flags and every other stored number; the autopilot's interrupts keep running. The restart clears the queue. It empties the Waitlist, then marks every core set and VAC area free:
 
@@ -226,11 +226,12 @@ The usual alternative was a fixed timetable: every piece of work gets a fixed sl
 
 The program that flew mixed the two. Jobs took turns by rank, but navigation was tied to a timetable, READACCS every two seconds whether or not the last pass was done. The alarms came from that mix. The timed half kept handing over work, and the ranked half ran out of room to queue it. Eyles and his colleagues later worked out "variable SERVICER, in which the guidance period was allowed to stretch if it needed to", so navigation could never pile up behind itself. It never flew. The emulator's **Scheduler design** switch runs all three on the same load; the two that never flew are our sketches, and the methods page lists what they assume. Designers of real-time software still weigh the same trade; [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md) follows it into today's flight software.
 
-A four-second calculation fit a computer that steered every two seconds because it never had to fit inside one beat. The programmers priced it on Lambert's stopwatch, ran it a slice at a time below navigation, and cut its tries from twenty to five while the beat was running. They also decided, years in advance, which work a restart would drop.
+The flown mix had no way to stretch the beat, so the programmers planned for it to overrun. Years in advance, they decided which work a restart would throw away and which it would bring back.
 
 ---
 
-**Next:** [Program Alarm](04-program-alarm.md). What happened on the way down to the Moon, when the plan for dropping work was used for real?
+**Next:** [Program Alarm](04-program-alarm.md)\
+On the way down to the Moon, the plan for dropping work was used for real.
 
 ## Before publishing
 

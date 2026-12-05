@@ -223,11 +223,12 @@ Scattered calls: 131 checkpoint calls (counted in [Math Against the Clock](16-ma
 
 No automatic answer to a failure, from the lamp to the fresh start, commands a burning engine off at that moment. Work can be thrown away and programs abandoned while the engine keeps doing what it was doing; stopping it was the crew's decision. The one exception we found is the delayed case above, a second hardware restart after a fresh start mid-burn.
 
-So when something failed, the computer had already been told what to do. In 58 places it carried on, in 14 it asked the crew, and in the rest it restarted, gave up or started fresh on its own. When Klumpp's eight tries ran out, a lit engine was the only difference between a lamp and an abandoned landing. Whether that engine kept burning, the computer left to the crew.
+In 58 places it carried on, in 14 it asked the crew, and in the rest it restarted, gave up or started fresh on its own. When Klumpp's eight tries ran out, a lit engine was the only difference between a lamp and an abandoned landing. Whether that engine kept burning, the computer left to the crew.
 
 ---
 
-**Next:** [The Only Way Home](13-the-only-way-home.md). If the one engine off the Moon failed, what could the computer do?
+**Next:** [The Only Way Home](13-the-only-way-home.md)\
+One engine to leave the Moon, no spare, and a speechwriter's draft in case it failed.
 
 ## Before publishing
 

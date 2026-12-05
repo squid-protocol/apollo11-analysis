@@ -509,13 +509,12 @@ On the Moon no engine is burning and there is nothing to count, so the routine s
 
 POOH is the idle program. The rest of the way down belongs to the parachutes.
 
-After eight days, the fourth astronaut's last act was to let go.
-
-Part 3 comes back to how much of the flying it was trusted with, and what it left to the crew when something failed.
+For eight days it timed and steered the spacecraft's own engine burns, flew most of the descent and steered the re-entry. The crew chose each program and flew the last of the landing through it. Its last act was to let go.
 
 ---
 
-**Next:** [A Computer Inside the Computer](09-computer-inside.md). How do you navigate by vectors on a computer that cannot multiply them?
+**Next:** [A Computer Inside the Computer](09-computer-inside.md)\
+Thirty-one lines of navigation code that change language four times.
 
 ## Listen
 

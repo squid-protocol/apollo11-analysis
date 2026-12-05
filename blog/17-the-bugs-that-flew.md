@@ -77,7 +77,7 @@ Since `ZOOM` meant `P40ZOOMA`, the cancel missed, and the real task stayed booke
 
 One fault on the list did strike, during the landing itself. The rendezvous radar, switched on but not in use, reported its antenna angles to the computer through counters. Their power ran out of step with the computer's, so the counters ticked constantly and stole memory cycles, about 13% of the computer's time. That lost time is behind the landing's 1201 and 1202 alarms, and [Program Alarm](04-program-alarm.md) tells that story.
 
-The fault began outside the software, in the document that defined how the radar's electronics connected to the computer. It had been seen in ground tests of an earlier lunar module and documented, "but it was never corrected" ([Eyles](https://www.doneyles.com/LM/Tales.html)). The flown program had no defense. With the radar's mode switch away from its computer setting, revision 99 left the counters running. On 23 July 1969, three days after the landing, Eyles wrote the change request, PCR 848, "Prevent RR ECDUs from Stealing LGC Memory Cycles". Apollo 12's program zeroes the counters whenever the switch is out of the computer setting.
+The fault began outside the software, in the document that defined how the radar's electronics connected to the computer. It had been seen in ground tests of an earlier lunar module and documented, "but it was never corrected" ([Eyles](https://www.doneyles.com/LM/Tales.html)). The flown program had no defense. With the radar's mode switch away from its computer setting, revision 99 left the counters running. Eyles's change request after the flight, PCR 848, added one ([Program Alarm](04-program-alarm.md) tells the story). Apollo 12's program zeroes the counters whenever the switch is out of the computer setting.
 
 ## The one that showed up
 
@@ -124,7 +124,8 @@ Each fault was fenced in. A program note, an avoidance procedure or a crew worka
 
 ---
 
-**Next:** [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md). Would today's automatic checks have caught them, and at what cost?
+**Next:** [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md)\
+Three automatic checks run over the flown code, and 1,411 flags to read by hand.
 
 ## Before publishing
 

@@ -229,7 +229,8 @@ The comment about seven sets of eleven registers was wrong in both computers bec
 
 ---
 
-**Next:** [Frequent Flyers](07-frequent-flyers.md). How much of Apollo 11's software was written for Apollo 11?
+**Next:** [Frequent Flyers](07-frequent-flyers.md)\
+Apollo 8's program left an empty room, and the code that filled it was written for another spacecraft.
 
 ## Before publishing
 

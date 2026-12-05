@@ -107,13 +107,13 @@ are from the Apollo 11 Mission Report, in US Eastern time. Numbers from
 our emulator are model output and are labeled.</p>
 </blockquote>
 <figure>
-<img src="img/stills/phase-06.png"
-alt="Powered descent, Apollo 11, mission time 102:33:05, Sunday 20 July, 4:05 PM EDT. The command module computer (Comanche 055) is alone in orbit, out of the loop; the lunar module computer (Luminary 099) runs P63 braking, then P64 approach, then P66 rate of descent." />
-<figcaption aria-hidden="true">Powered descent, Apollo 11, mission time
-102:33:05, Sunday 20 July, 4:05 PM EDT. The command module computer
-(Comanche 055) is alone in orbit, out of the loop; the lunar module
-computer (Luminary 099) runs P63 braking, then P64 approach, then P66
-rate of descent.</figcaption>
+<img src="img/stills/phase-09.png"
+alt="Rendezvous and docking, Apollo 11, mission time 128:03:00, Monday 21 July, 5:35 PM EDT. The lunar module computer (Luminary 099) runs P20 radar tracking, then P32 CSI, P33 CDH, P34 TPI and P35; the command module computer (Comanche 055) runs P20 tracking and P72-P75 to check Eagle’s burns." />
+<figcaption aria-hidden="true">Rendezvous and docking, Apollo 11,
+mission time 128:03:00, Monday 21 July, 5:35 PM EDT. The lunar module
+computer (Luminary 099) runs P20 radar tracking, then P32 CSI, P33 CDH,
+P34 TPI and P35; the command module computer (Comanche 055) runs P20
+tracking and P72-P75 to check Eagle’s burns.</figcaption>
 </figure>
 <p>The routine that aims the lunar module’s burns to close on the
 command module carries a stopwatch in its header. It prices itself at
@@ -123,14 +123,13 @@ SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS.” Twenty
 tries at that price come to about 4.3 seconds of computing. The
 navigation it shared the machine with ran every two.</p>
 <p>So how do you fit a four-second calculation into a computer that must
-steer every two seconds? Anyone who has kept a busy website running
-knows the shape of the problem. Visitors arrive faster than the servers
-can answer them, the line grows, and something has to give. Today the
-answers have familiar names: a time budget for each piece of work,
-interrupts for what cannot wait, a scheduler that ranks the rest, and a
-plan for what to drop under load. The programmers at MIT needed every
-one of them on a single small processor, and they wrote the software for
-each one themselves.</p>
+steer every two seconds? A busy website has the same problem. Visitors
+arrive faster than the servers can answer them, the line grows, and
+something has to give. Today the answers have familiar names: a time
+budget for each piece of work, interrupts for what cannot wait, a
+scheduler that ranks the rest, and a plan for what to drop under load.
+The programmers at MIT needed every one of them on a single small
+processor, and they wrote the software for each one themselves.</p>
 <p>The routine solves Lambert’s problem, which asks what velocity will
 carry a spacecraft from here to there in a given time. Its header:</p>
 <pre><code># ... THE AGC COMPUTATION TIME IS APPROXIMATE-
@@ -220,9 +219,8 @@ two-second deadline</h2>
 <p>In a modern computer, a timer or a device can raise an
 <em>interrupt</em>, the way a doorbell interrupts whoever is home. The
 processor stops what it is doing, runs a short piece of code called a
-handler, and goes back. Handlers are kept short, like signing for a
-parcel and leaving the unpacking for later, because nothing else runs
-while one does.</p>
+handler, and goes back. Handlers are kept short because nothing else
+runs while one does.</p>
 <p>The lunar module’s computer split its work the same way. A
 <em>task</em> was a few instructions the computer had promised to run at
 a set time. The program kept the list of them in memory, a list called
@@ -245,10 +243,9 @@ taking turns by rank</h2>
 <p>A modern operating system ranks the programs it runs. When a timer
 interrupt fires, it can stop the running one at almost any instruction
 and hand the processor to a more urgent one. That is <em>preemptive</em>
-scheduling, like a meeting chair who cuts a speaker off mid-sentence. In
-<em>cooperative</em> scheduling, each speaker keeps the floor until they
-choose to pause. JavaScript, the language that runs inside web pages,
-works this way, and so did Apollo 11’s jobs.</p>
+scheduling. In <em>cooperative</em> scheduling, each program keeps the
+processor until it chooses to pause. JavaScript, the language that runs
+inside web pages, works this way, and so did Apollo 11’s jobs.</p>
 <p>A part of the program called the <em>Executive</em> gave each job a
 <em>priority</em>, a number. When a new job arrives, the Executive
 compares its priority with the highest already active, to see whether a
@@ -354,11 +351,10 @@ A modern programmer would call INTSTALL a mutex, a lock that lets in one
 job at a time. The solve inside can still be paused.</p>
 <h2 id="a-cap-on-every-search">A cap on every search</h2>
 <p>A modern service gives up on a slow request after a set time, a
-<em>timeout</em>, the way a caller hangs up after so many rings. A
-program that searches for an answer by repeated guesses gets a maximum
-number of tries and reports whether it got close enough. Both trade a
-perfect answer for a wait with an upper limit. Apollo 11’s orbit
-routines did both.</p>
+<em>timeout</em>. A program that searches for an answer by repeated
+guesses gets a maximum number of tries and reports whether it got close
+enough. Both trade a perfect answer for a wait with an upper limit.
+Apollo 11’s orbit routines did both.</p>
 <p>Kepler’s equation has no formula that gives the answer directly, so
 the computer searches. Each pass of its loop turns a guess into a flight
 time, compares that with the time wanted, and moves one side of a
@@ -482,8 +478,8 @@ href="04-program-alarm.html">Program Alarm</a>.</p>
 restart and keep what matters</h2>
 <p>An overloaded modern service sheds load. It drops the least important
 work so that the most important keeps running. A worker that crashes is
-restarted. Long jobs save checkpoints, like the save points in a video
-game, so a restart costs minutes of work instead of the whole run.</p>
+restarted. Long jobs save checkpoints so a restart costs minutes of work
+instead of the whole run.</p>
 <p>Apollo 11’s computer did both at once. Its alarm routine records the
 code and ends in a jump to ENEMA, the <em>software restart</em> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L149-L154">ALARM_AND_ABORT.agc,
@@ -547,16 +543,14 @@ page lists what they assume. Designers of real-time software still weigh
 the same trade; <a href="19-would-we-build-it-differently.html">Does the
 Apollo 11 Architecture Stand Up to Modern-Day Standards?</a> follows it
 into today’s flight software.</p>
-<p>A four-second calculation fit a computer that steered every two
-seconds because it never had to fit inside one beat. The programmers
-priced it on Lambert’s stopwatch, ran it a slice at a time below
-navigation, and cut its tries from twenty to five while the beat was
-running. They also decided, years in advance, which work a restart would
-drop.</p>
+<p>The flown mix had no way to stretch the beat, so the programmers
+planned for it to overrun. Years in advance, they decided which work a
+restart would throw away and which it would bring back.</p>
 <hr />
 <p><strong>Next:</strong> <a href="04-program-alarm.html">Program
-Alarm</a>. What happened on the way down to the Moon, when the plan for
-dropping work was used for real?</p>
+Alarm</a><br />
+On the way down to the Moon, the plan for dropping work was used for
+real.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
 <li><p><label><input type="checkbox" checked="" />2026-12-04 proofread

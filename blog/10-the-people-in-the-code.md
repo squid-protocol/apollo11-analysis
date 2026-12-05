@@ -46,7 +46,7 @@ Many of these lines flew in both spacecraft. The Shakespeare passage, MR.KLEAN, 
 
 ## Signed and unsigned
 
-None of this was needed to fly. It survived review and went to the Moon anyway. They left their names, their reading, their doubts and their tempers next to the code that had to work. Adler and Eyles signed the code that lights the engine, under a Garter motto and a Latin warning not to touch it. A few files away, a programmer who left no name hoped three times that a call in the landing code was temporary, and it flew.
+None of this was needed to fly, and none of it went into the rope; the assembler dropped every comment before the wires were woven. In a program where every word had an owner and every bit a price, the margins were the one place with no budget. They left their names, their reading, their doubts and their tempers next to the code that had to work. Adler and Eyles signed the code that lights the engine, under a Garter motto and a Latin warning not to touch it. A few files away, a programmer who left no name hoped three times that a call in the landing code was temporary, and it flew.
 
 ---
 

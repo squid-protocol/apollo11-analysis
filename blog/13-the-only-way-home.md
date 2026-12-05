@@ -208,7 +208,8 @@ Safire's statement stayed in the files.
 
 ---
 
-**Next:** [“Never Would Happen”](14-never-would-happen.md). Should code protect astronauts from their own mistakes?
+**Next:** [“Never Would Happen”](14-never-would-happen.md)\
+A child at a simulator, the same mistake on Apollo 8, and the check the programmers were told not to add.
 
 ## Before publishing
 
