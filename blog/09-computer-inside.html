@@ -223,30 +223,39 @@ interpreter for its two polynomials, the busiest arithmetic in the
 loop.</p>
 <h2 id="how-it-worked-two-instructions-in-every-word">How it worked: two
 instructions in every word</h2>
-<p>Interpretive code is small because of its word format. An
-interpretive operation code is 7 bits, so two fit in one 15-bit word.
-Each operand, the address of the number to work on, takes a word of its
-own. Operations on the accumulator alone, such as squaring it, take
-none. An operation that finds no address word after it takes its number
-off the stack. A store packs its code and its address into a single
-word. The interpreter tells the two kinds of word apart by their sign. A
-word holding two operations is stored inverted, every bit flipped, which
-makes it negative; a store word is positive (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L98-L101">INTERPRETER.agc,
-lines 98-101</a>).</p>
+<p>Interpretive code is small because two instructions fit in one memory
+word. An interpretive operation code is 7 bits long and a word holds 15,
+so each word carries two of them. The address of the number an
+instruction works on gets a word of its own.</p>
+<p>When the program reaches <code>TC INTPRET</code>, a routine named
+<code>DANZIG</code> takes over. It reads the next word, splits out the
+two instructions, runs a piece of real machine code for each, and comes
+back for the next word, until an <code>EXIT</code> drops back into
+ordinary machine code.</p>
+<p>Counting those address words, interpretive code averages about 1.4
+words per operation across the lunar module program (0.73 operations per
+word).</p>
 <details class="curious">
 <summary>
-For the curious: taking one word apart
+For the curious: following one word through the interpreter
 </summary>
 <p>The first line of the Kepler loop is <code>KEPLOOP DLOAD DSQ</code>,
 “load X, square it” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L711">CONIC_SUBROUTINES.agc,
-line 711</a>). The assembler turned it into the octal word 63545. Flip
-every bit and you get 14232. Split that into two 7-bit fields and
-subtract one from each (codes are stored plus one, so that zero is free
-to mean <code>EXIT</code>): 031 is <code>DLOAD</code> and 060 is
-<code>DSQ</code>.</p>
-</details>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L711-L712">CONIC_SUBROUTINES.agc,
+lines 711-712</a>). The assembler turned it into the octal word 63545,
+with the address of X in the word after it. Here is what the interpreter
+does with them, in order.</p>
+<p><strong>1. Is it a pair of operations or a store?</strong> The
+interpreter first tests the word’s sign (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L98-L101">INTERPRETER.agc,
+lines 98-101</a>). A store instruction packs its code and its address
+into one word and is positive. A word holding two operations is stored
+with every bit flipped, which makes it negative. 63545 is negative, so
+it holds two operations.</p>
+<p><strong>2. Which two?</strong> Flip every bit back and you get 14232.
+Split that into two 7-bit fields and subtract one from each (codes are
+stored plus one, so that zero is free to mean <code>EXIT</code>): 031 is
+<code>DLOAD</code> and 060 is <code>DSQ</code>.</p>
 <figure class="scroll-x">
 <img src="img/09-word-63545.svg" width="100%" alt="The single word 63545 holds two instructions. Flipped bit by bit it reads 14232; after the sign bit, its two 7-bit fields read 061 and 032, and one less than each gives 060, DSQ (square it, run second), and 031, DLOAD (load X, run first).">
 <figcaption>
@@ -257,23 +266,26 @@ subtracted from each field. The colours mark the two fields, not the two
 spacecraft. Drawn by <code>tools/word_figures.py</code>.
 </figcaption>
 </figure>
-<p>When the program reaches <code>TC INTPRET</code>, the interpreter
-takes over. Its dispatcher, a routine named <code>DANZIG</code> (<a
+<p><strong>3. Where are their numbers?</strong> <code>DLOAD</code> needs
+to know what to load, so it takes the next word, the address of X.
+<code>DSQ</code> squares whatever is already in the accumulator, so it
+needs no address word. That is why two operations here cost only two
+words. An operation that needs a number but finds no address word after
+it takes the number off the stack instead.</p>
+<p><strong>4. Run them, then go round again.</strong> The dispatcher,
+<code>DANZIG</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L85">INTERPRETER.agc,
-line 85</a>), fetches the next word, unpacks the operation codes,
-fetches any operands, and jumps to a piece of real machine code for each
-operation. The native code for <code>VXV</code>, the cross product, is
-42 words (<a
+line 85</a>), jumps to the machine code for <code>DLOAD</code>, then to
+the code for <code>DSQ</code>, then reads the next word and starts again
+at step 1. Some operations are a few machine instructions; the cross
+product, <code>VXV</code>, is 42 words of machine code (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L1269">line
-1269</a>) plus a tail it shares with other operations. Each cross
-product calls the two-word multiply routine six times. Then control goes
-back to <code>DANZIG</code> for the next operation, until an
-<code>EXIT</code> drops back into native code. One instruction,
-<code>RTB</code>, makes a single call out to a native routine and comes
-straight back.</p>
-<p>Operands take words too, so across the whole lunar module program,
-interpretive code averages about 1.4 words per operation (0.73
-operations per word).</p>
+1269</a>) plus a tail it shares with other operations, and calls the
+two-word multiply routine six times. The loop stops when it reads an
+<code>EXIT</code>, which hands control back to ordinary machine code.
+One operation, <code>RTB</code>, makes a single call out to a
+machine-code routine and comes straight back.</p>
+</details>
 <h2 id="where-each-language-lives">Where each language lives</h2>
 <figure class="scroll-x">
 <img src="img/09-languages.svg" width="100%" alt="Two bars, one per program, splitting the assembled words of program memory by kind. Lunar module (Luminary 099): native instructions 57%, interpretive code 31%, data and constants 11%. Command module (Comanche 055): native 50%, interpretive 38%, data 12%.">

@@ -104,23 +104,31 @@ So they chose a language for each job. Just after touchdown, the landing program
 
 ## How it worked: two instructions in every word
 
-Interpretive code is small because of its word format. An interpretive operation code is 7 bits, so two fit in one 15-bit word. Each operand, the address of the number to work on, takes a word of its own. Operations on the accumulator alone, such as squaring it, take none. An operation that finds no address word after it takes its number off the stack. A store packs its code and its address into a single word. The interpreter tells the two kinds of word apart by their sign. A word holding two operations is stored inverted, every bit flipped, which makes it negative; a store word is positive ([INTERPRETER.agc, lines 98-101](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L98-L101)).
+Interpretive code is small because two instructions fit in one memory word. An interpretive operation code is 7 bits long and a word holds 15, so each word carries two of them. The address of the number an instruction works on gets a word of its own.
+
+When the program reaches `TC INTPRET`, a routine named `DANZIG` takes over. It reads the next word, splits out the two instructions, runs a piece of real machine code for each, and comes back for the next word, until an `EXIT` drops back into ordinary machine code.
+
+Counting those address words, interpretive code averages about 1.4 words per operation across the lunar module program (0.73 operations per word).
 
 <details class="curious">
-<summary>For the curious: taking one word apart</summary>
+<summary>For the curious: following one word through the interpreter</summary>
 
-The first line of the Kepler loop is `KEPLOOP DLOAD DSQ`, "load X, square it" ([CONIC_SUBROUTINES.agc, line 711](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L711)). The assembler turned it into the octal word 63545. Flip every bit and you get 14232. Split that into two 7-bit fields and subtract one from each (codes are stored plus one, so that zero is free to mean `EXIT`): 031 is `DLOAD` and 060 is `DSQ`.
+The first line of the Kepler loop is `KEPLOOP DLOAD DSQ`, "load X, square it" ([CONIC_SUBROUTINES.agc, lines 711-712](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L711-L712)). The assembler turned it into the octal word 63545, with the address of X in the word after it. Here is what the interpreter does with them, in order.
 
-</details>
+**1. Is it a pair of operations or a store?** The interpreter first tests the word's sign ([INTERPRETER.agc, lines 98-101](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L98-L101)). A store instruction packs its code and its address into one word and is positive. A word holding two operations is stored with every bit flipped, which makes it negative. 63545 is negative, so it holds two operations.
+
+**2. Which two?** Flip every bit back and you get 14232. Split that into two 7-bit fields and subtract one from each (codes are stored plus one, so that zero is free to mean `EXIT`): 031 is `DLOAD` and 060 is `DSQ`.
 
 <figure class="scroll-x">
 <img src="img/09-word-63545.svg" width="100%" alt="The single word 63545 holds two instructions. Flipped bit by bit it reads 14232; after the sign bit, its two 7-bit fields read 061 and 032, and one less than each gives 060, DSQ (square it, run second), and 031, DLOAD (load X, run first).">
 <figcaption>The word 63545 from <code>KEPLOOP DLOAD DSQ</code> (Luminary 099, CONIC_SUBROUTINES.agc, line 711), taken apart in four steps: its bits, the bits flipped, the split into a sign and two 7-bit fields, and one subtracted from each field. The colours mark the two fields, not the two spacecraft. Drawn by <code>tools/word_figures.py</code>.</figcaption>
 </figure>
 
-When the program reaches `TC INTPRET`, the interpreter takes over. Its dispatcher, a routine named `DANZIG` ([INTERPRETER.agc, line 85](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L85)), fetches the next word, unpacks the operation codes, fetches any operands, and jumps to a piece of real machine code for each operation. The native code for `VXV`, the cross product, is 42 words ([line 1269](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L1269)) plus a tail it shares with other operations. Each cross product calls the two-word multiply routine six times. Then control goes back to `DANZIG` for the next operation, until an `EXIT` drops back into native code. One instruction, `RTB`, makes a single call out to a native routine and comes straight back.
+**3. Where are their numbers?** `DLOAD` needs to know what to load, so it takes the next word, the address of X. `DSQ` squares whatever is already in the accumulator, so it needs no address word. That is why two operations here cost only two words. An operation that needs a number but finds no address word after it takes the number off the stack instead.
 
-Operands take words too, so across the whole lunar module program, interpretive code averages about 1.4 words per operation (0.73 operations per word).
+**4. Run them, then go round again.** The dispatcher, `DANZIG` ([INTERPRETER.agc, line 85](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L85)), jumps to the machine code for `DLOAD`, then to the code for `DSQ`, then reads the next word and starts again at step 1. Some operations are a few machine instructions; the cross product, `VXV`, is 42 words of machine code ([line 1269](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L1269)) plus a tail it shares with other operations, and calls the two-word multiply routine six times. The loop stops when it reads an `EXIT`, which hands control back to ordinary machine code. One operation, `RTB`, makes a single call out to a machine-code routine and comes straight back.
+
+</details>
 
 ## Where each language lives
 
