@@ -558,7 +558,23 @@ def mission_strip(mark='Apollo 11'):
     return im
 
 
+def alarm_still():
+    # Phase 6 with the alarm banner lit, stamped at the first 1202 (MET 102:38:22, Mission Report), not the phase start.
+    i = next(k for k, p in enumerate(PH) if p['alarm'])
+    ph = dict(PH[i])
+    first = met(102, 38, 22)
+    ph['clock'] = (f'MET {fmt_met(first)}', edt(first) + ' EDT  ·  first 1202')
+    nxt = PH[i + 1]['t']
+    u = (first - ph['t']).total_seconds() / (nxt - ph['t']).total_seconds()
+    set_scene(ph['scene'](u) if callable(ph['scene']) else ph['scene'])
+    im, d = background(0)
+    ph['draw'](d, u)
+    panel(d, i, ph, u, 0)
+    return im
+
+
 if STILLS:
+    alarm_still().save(still_dir / f'phase-{next(k for k, p in enumerate(PH) if p["alarm"]) + 1:02d}-alarm.png', optimize=True)
     apollo8_still().save(still_dir / 'apollo8-p01.png', optimize=True)
     mission_strip().save(still_dir / 'mission-strip.png', optimize=True)
     print('stills:', ', '.join(sorted(p.name for p in still_dir.glob('*.png'))))

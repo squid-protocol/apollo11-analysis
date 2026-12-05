@@ -75,7 +75,7 @@ METHODS PAGE additions (2026-12-04 review):
 
 > **Draft.** Code quotes come from Luminary 099, the program that flew in Apollo 11's lunar module (Virtual AGC transcription, commit b2608ca), and link to their lines. Mission times are from the Apollo 11 Mission Report, in US Eastern time. Numbers from our emulator are model output and are labeled.
 
-![Powered descent, Apollo 11, mission time 102:33:05, Sunday 20 July, 4:05 PM EDT. The command module computer (Comanche 055) is alone in orbit, out of the loop; the lunar module computer (Luminary 099) runs P63 braking, then P64 approach, then P66 rate of descent.](img/stills/phase-06.png)
+![Rendezvous and docking, Apollo 11, mission time 128:03:00, Monday 21 July, 5:35 PM EDT. The lunar module computer (Luminary 099) runs P20 radar tracking, then P32 CSI, P33 CDH, P34 TPI and P35; the command module computer (Comanche 055) runs P20 tracking and P72-P75 to check Eagle's burns.](img/stills/phase-09.png)
 
 The routine that aims the lunar module's burns to close on the command module carries a stopwatch in its header. It prices itself at .105 seconds to set up, .069 to finish, "PLUS .205 SECONDS FOR EACH ITERATION." A few lines down it makes a promise. "TWENTY ITERATIONS ARE SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS." Twenty tries at that price come to about 4.3 seconds of computing. The navigation it shared the machine with ran every two.
 
