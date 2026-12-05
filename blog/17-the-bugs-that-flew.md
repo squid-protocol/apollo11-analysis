@@ -77,7 +77,7 @@ Since `ZOOM` meant `P40ZOOMA`, the cancel missed, and the real task stayed booke
 
 One fault on the list did strike, during the landing itself. The rendezvous radar, switched on but not in use, reported its antenna angles to the computer through counters. Their power ran out of step with the computer's, so the counters ticked constantly and stole memory cycles, about 13% of the computer's time. That lost time is behind the landing's 1201 and 1202 alarms, and [Program Alarm](04-program-alarm.md) tells that story.
 
-The fault began outside the software, in the document that defined how the radar's electronics connected to the computer. It had been seen in ground tests of an earlier lunar module and written up. The flown program had no defense. With the radar's mode switch away from its computer setting, revision 99 left the counters running. On 23 July 1969, three days after the landing, Eyles wrote the change request, PCR 848, "Prevent RR ECDUs from Stealing LGC Memory Cycles". Apollo 12's program zeroes the counters whenever the switch is out of the computer setting.
+The fault began outside the software, in the document that defined how the radar's electronics connected to the computer. It had been seen in ground tests of an earlier lunar module and documented, "but it was never corrected" ([Eyles](https://www.doneyles.com/LM/Tales.html)). The flown program had no defense. With the radar's mode switch away from its computer setting, revision 99 left the counters running. On 23 July 1969, three days after the landing, Eyles wrote the change request, PCR 848, "Prevent RR ECDUs from Stealing LGC Memory Cycles". Apollo 12's program zeroes the counters whenever the switch is out of the computer setting.
 
 ## The one that showed up
 
@@ -127,6 +127,8 @@ Each fault was fenced in. A program note, an avoidance procedure or a crew worka
 **Next:** [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md). Would today's automatic checks have caught them, and at what cost?
 
 ## Before publishing
+
+- [x] 2026-12-05: Eyles's "never corrected" added to the radar paragraph (revised Tales, doneyles.com). His 2004 conference copy (klabs.org) says the phasing problem was found in LM-1 launch-site testing; the revised text says LM-3. The post keeps "an earlier lunar module".
 
 - [ ] Owner: placement in the series (drafted as post 13, closing "The code as a record").
 - [x] Owner 2026-12-04: follow the publisher; the subtitle states the finding (the earlier "MIT knew about them" was untrue for four faults found during or after the flight).

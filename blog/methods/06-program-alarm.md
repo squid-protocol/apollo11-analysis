@@ -11,7 +11,7 @@ Each count from the rendezvous radar's angle counters took one memory cycle, 11.
 
 2 × 6,400 × 11.72 µs = 0.150 s per second, or **15.0%**.
 
-Grumman's later tests found the most it actually took was **13.36%**; Eyles's team had assumed 13% (Eyles, "Tales from the Lunar Module Guidance Computer", 2004). The post gives both and uses about 13%.
+Grumman's later tests found the most it actually took was **13.36%**; Eyles's team had assumed 13% (Eyles, "Tales from the Lunar Module Guidance Computer", 2004, in the revised text on [doneyles.com](https://www.doneyles.com/LM/Tales.html); the original conference copy, AAS 04-064, gives only "approximately 15%" at the full rate and the assumed 13%). The post gives both and uses about 13%.
 
 ## The margins
 
