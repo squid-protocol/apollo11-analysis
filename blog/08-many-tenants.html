@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Two Thousand Words, Many Tenants</title>
+  <title>Travel tips! How to visit the Moon when your memory budget says no!</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -26,13 +26,14 @@
 </head>
 <body>
 <header id="title-block-header">
-<h1 class="title">Two Thousand Words, Many Tenants</h1>
-<p class="subtitle">All the working data of a Moon landing fit in 2,048
-words, because jobs took turns in the same words, planned in advance and
-written into the margins of the code.</p>
+<h1 class="title">Travel tips! How to visit the Moon when your memory
+budget says no!</h1>
+<p class="subtitle">Learn how the travel-maxxers at the MIT
+Instrumentation Lab triple-book their working memory to visit the most
+exclusive destination hot spots.</p>
 </header>
 <!--
-Title: the post list called this "Two Kilobytes, Many Tenants"; 2,048 sixteen-bit words is 4 KB, so the title says words.
+Title: owner review 2026-12-05 retitled it (was "Two Thousand Words, Many Tenants"; the post list called it "Two Kilobytes, Many Tenants") and asked for an intro on the travel hook.
 DRAFT for gitgalaxy.io: series post 3 of 12 (Part 1, "The Machine"), file 08. Planning copy, kept in the repo.
 Revised 2026-12-04 after four reviews (blog/reviews/post03-many-tenants-2026-12-04.md) and the owner's outline edits
 (blog/outlines/part1-the-machine.md, "Post 3").
@@ -79,6 +80,14 @@ module’s), Virtual AGC transcription, commit b2608ca, and link to their
 lines. “Tenant” is our word, not the programmers’; the methods notes say
 how we counted.</p>
 </blockquote>
+<p>Here is a travel hack for the truly broke. Book one hotel room for
+three guests whose stays never overlap. Each guest has the room to
+themselves, nobody ever meets, and the bill covers one room instead of
+three. The programmers at MIT’s Instrumentation Laboratory ran Apollo
+11’s working memory the same way. Everything that changed during the
+flight had to fit in 2,048 words, so they booked the same words to
+different jobs at different times. They planned every booking before
+launch and kept the ledger in the margins of the code.</p>
 <p>In the lunar module’s computer, one word of working memory had three
 names. To the rendezvous navigation it was the first word of
 <code>W</code>, a block of 162 words recording how unsure the computer
@@ -87,7 +96,9 @@ was about where the other spacecraft was. To the landing program it was
 programs it was <code>AZIMUTH</code>. Nobody minded, because the three
 never needed the word at the same time, and the programmers wrote that
 down beside it. More than a third of the working memory that Apollo 11’s
-code names was shared this way.</p>
+code names was shared this way. Some shared words had two guests. About
+one used word in five or six had three or more, and the busiest had
+five.</p>
 <p>The landing time’s line in the memory-assignment file:</p>
 <pre><code>TLAND       EQUALS  W       # I(2)  NOMINAL TIME OF LANDING</code></pre>
 <p><small><a
@@ -110,11 +121,9 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE
 <p>Everything in the computer that changed during a flight lived in
 2,048 words of <em>erasable</em> memory: where the spacecraft was, how
 fast it was going, which program was running, what the crew had typed.
-That is about 4 KB counting each word’s parity bit (<a
-href="06-the-fourth-astronaut.html">The Fourth Astronaut</a> describes
-both of the computer’s memories). The memory was magnetic core, which
-keeps its contents with the power off. The computer’s restart design
-relied on it.</p>
+That is about 4 KB counting each word’s parity bit. The memory was
+magnetic core, which keeps its contents with the power off. The
+computer’s restart design relied on it.</p>
 <p>The erasable memory came in eight banks of 256 words, E0 to E7. Banks
 E0 to E2 could always be reached; for E3 to E7 the code had to select
 the bank first. The interpretive language of <a
