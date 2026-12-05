@@ -43,7 +43,7 @@ METHODS PAGE (moved out of the body 2026-12-04):
 
 On 18 July 1969, two days before the landing, the White House speechwriter William Safire wrote a statement for President Nixon to read if Neil Armstrong and Buzz Aldrin could not leave the Moon. Its first sentence is "Fate has ordained that the men who went to the moon to explore in peace will stay on the moon to rest in peace." It was never delivered (Safire, ["In Event of Moon Disaster"](https://www.archives.gov/files/presidential-libraries/events/centennials/nixon/images/exhibit/rn100-6-1-2.pdf), memo to H. R. Haldeman, 18 July 1969; U.S. National Archives).
 
-The lunar module's computer had its own answer for an engine that stopped pushing, woven into its [memory](06-the-fourth-astronaut.md) months before. It is a routine called COMFAIL, 31 instructions long. An *instruction* is one step the computer carries out, like one line of a recipe. COMFAIL served every burn the lunar module's computer controlled, the landing included. On the way up from the Moon it was the only answer the software had. Almost none of it tries to fix anything. It gets out of the way and asks the two men in the cabin what to do.
+The lunar module's computer had its own answer for an engine that stopped pushing, woven into its [memory](06-the-fourth-astronaut.md) before launch. It is a routine called COMFAIL, 31 instructions long. An *instruction* is one step the computer carries out, like one line of a recipe. COMFAIL served every burn the lunar module's computer controlled, the landing included. On the way up from the Moon it was the only answer the software had. Almost none of it tries to fix anything. It gets out of the way and asks the two men in the cabin what to do.
 
 ## The way down had an exit
 
@@ -72,7 +72,7 @@ Then the crew selected the landing confirmation program, P68. Choosing a new pro
 
 The program notes it has time to spare, marks the spacecraft as on the surface, and takes the abort option away. P70 and P71 were written for a descent in progress, and the descent was over. If a crewman now tries to start either from the keyboard, the entry check asks "ARE THE ABORTS ENABLED?", finds they are not, and lights the operator error lamp ([P70-P71.agc, lines 381-399](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L381-L399)).
 
-The crew got ready for the other direction at once. Aldrin loaded the ascent program, P12, with the time of an early liftoff, in case Houston told them to leave. At 102:51:45, about 4:23 PM, Duke called "You are Stay for T2", and two minutes later Houston reminded them they had not yet exited P12 ([ALSJ, post-landing](https://apollojournals.org/alsj/a11/a11.postland.html)). The crew also lined up the backup computer against the main one on the surface. PGNS was the main guidance system and AGS the backup, and at 102:50:59 Aldrin asked Houston how they would like the "AGS to PGNS align". Armstrong later explained why: "We wanted to be able to get off (the Moon) on either PGNS or AGS without comm, if we had to." (ALSJ, post-landing commentary).
+The crew got ready for the other direction at once. Aldrin loaded the ascent program, P12, with the time of an early liftoff, in case Houston told them to leave. The crew also lined up the backup computer against the main one on the surface ([ALSJ, post-landing](https://apollojournals.org/alsj/a11/a11.postland.html)). PGNS was the main guidance system and AGS the backup, and at 102:50:59 Aldrin asked Houston how they would like the "AGS to PGNS align". Armstrong later explained why: "We wanted to be able to get off (the Moon) on either PGNS or AGS without comm, if we had to." (ALSJ, post-landing commentary).
 
 ## One engine
 
@@ -180,9 +180,9 @@ COMFAIL2	TC	PHASCHNG	# KILL ZOOM RESTART PROTECTION
 
 <small>[BURN, BABY, BURN, lines 604-654](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L604-L654) (one transcriber's page mark inside the range is left out)</small>
 
-</details>
-
 Of COMFAIL's 44 lines, we counted 31 instructions by hand: lines that tell the computer to do something, such as TC or CAF. The other 13 are words of data that ride along with an instruction, such as the name of the flag an UPFLAG line should raise. The count covers COMFAIL alone; the thrust check that starts it and the display code it borrows are outside it.
+
+</details>
 
 ## What MIT wrote, step by step
 
@@ -194,7 +194,7 @@ Of COMFAIL's 44 lines, we counted 31 instructions by hand: lines that tell the c
 
 COMFAIL2, read with its own comments, does this. It cancels a pending step that throttles the descent engine up: "KILL ZOOM, IN CASE IT'S STILL TO COME". COMFAIL serves the landing too, so that step may still be waiting ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) tells ZOOM's story). It commands the engine off. It sets "THE DRIFT BIT FOR THE DAP", so the autopilot lets the spacecraft drift instead of fighting to hold it. It switches to the "OTHER RCS SYSTEM" of small steering thrusters. It turns on ullage, a gentle push from those thrusters that settles the propellants at the bottom of their tanks. And it starts the ignition countdown again, five seconds before ignition ([lines 635-654](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L635-L654)).
 
-COMFAIL2 is the one place in the failure code where the computer commands an engine off, and it does so only after the crew has said the engine failed. [Carry On](12-carry-on.md) found no automatic answer that does it.
+COMFAIL2 commands the engine off only after the crew has said it failed. [Carry On](12-carry-on.md) found only two other ways a failure turns an engine off: the crew's own fresh start, and a hardware restart that follows a fresh start in mid-burn.
 
 The new countdown hands the decision back to the crew a second time. For the ascent, its display is Verb 99, "PLEASE ENABLE ENGINE" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc, line 278](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L278); [BURN, BABY, BURN, lines 363-389](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L363-L389)). Five seconds later the ignition code checks "HAS ASTRONAUT RESPONDED ... TO OUR ENGINE ENABLE REQUEST?" before it does anything ([lines 417-418](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L417-L418)). The computer offers one more try at lighting the engine, and asks permission for it.
 
@@ -202,7 +202,7 @@ Nothing in COMFAIL tries to work out what went wrong with the engine. If the rel
 
 ## Liftoff
 
-*Eagle* lifted off at 1:54 PM Eastern on Monday 21 July 1969, mission elapsed time 124:22:00.8 (Mission Report, Table 3-I and §7.4.7, p. 7-4). It had been on the surface 21 hours 36 minutes. The ascent engine burned for 435 seconds, and the report says "All aspects of system performance were nominal" (§9.9, p. 9-27). Once *Eagle* was in orbit, Houston asked the crew for "abort stage, reset" ([Apollo Flight Journal, day 6](https://history.nasa.gov/afj/ap11fj/19day6-rendezvs-dock.html), 124:31:44), a sign that the hardware abort controls still had a part in the climb. We found no sign in the record that Verb 97 came up. *Eagle* docked with *Columbia* at 128:03:00, 5:35 PM.
+*Eagle* lifted off at 1:54 PM Eastern on Monday 21 July 1969, mission elapsed time 124:22:00.8 (Mission Report, Table 3-I and §7.4.7, p. 7-4). It had been on the surface 21 hours 36 minutes. The ascent engine burned for 435 seconds, and the report says "All aspects of system performance were nominal" (§9.9, p. 9-27). To start the climb, Armstrong had pressed ABORT STAGE, the button that had been the way out during the descent, as Aldrin counted down: "9, 8, 7, 6, 5, Abort Stage, Engine Arm, Ascent, Proceed." ([ALSJ, liftoff](https://apollojournals.org/alsj/a11/a11.launch.html), 124:21:54). We found no sign in the record that Verb 97 came up. *Eagle* docked with *Columbia* at 128:03:00, 5:35 PM.
 
 Safire's statement stayed in the files.
 
@@ -213,6 +213,7 @@ Christmas Day 1968, on the way home from the Moon, Jim Lovell types 01 one step 
 
 ## Before publishing
 
+- [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: "COMFAIL2 is the one place..." rescoped (Carry On's other two engine-off paths, the crew's fresh start and a hardware restart after a mid-burn fresh start, named); "abort stage, reset ... a sign" replaced by the checked liftoff record (ALSJ a11.launch: Armstrong 124:21:15 "I'm gonna get Abort Stage and Engine Arm"; Aldrin 124:21:54 "9, 8, 7, 6, 5, Abort Stage, Engine Arm, Ascent, Proceed."), AFJ day-6 source swapped for it; 31/13 counting rule moved inside the COMFAIL fold; T2/P12 sentence cut (ALSJ post-landing link kept on the AGS sentence); "Carry On found no automatic answer" duplicate of the engine-belongs-to-the-crew point cut (said once, "The decision belongs to the two men in the cabin"); "months before" -> "before launch". Rejected: none.
 - [x] 2026-12-05 three-track pass: opening (Safire's memo) kept; the summary paragraph before the Safire line cut (its points are all in the body), so the liftoff and docking lead straight to "Safire's statement stayed in the files."; teaser now hooks on Lovell's Apollo 8 keystroke, not the Lauren scene that opens post 09.
 - [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): subtitle is the post's question (old subtitle kept in the header comment); phase-08 still under the draft note; "Part 8 of 12" dropped; one answer paragraph added before the Safire line (what the computer could do, what was left to the crew); old hand-off replaced by the Next footer; ZOOM gets a link to post 13, the rope a link to post 01, restarts now point at post 05.
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post08-the-only-way-home-2026-12-04.md): 4 corrections; *Columbia* identified as the command module at first mention, one tense slip, one British "stops X doing", one comma; tone untouched.
@@ -247,5 +248,5 @@ Christmas Day 1968, on the way home from the Moon, Jim Lovell types 01 one step 
 - NASA Manned Spacecraft Center, [*Apollo Spacecraft Liquid Primary Propulsion Systems*](https://ntrs.nasa.gov/api/citations/19700026405/downloads/19700026405.pdf), Working Paper No. 1195, 7 February 1966, pp. 2-3.
 - NASA History Office, [*Computers in Spaceflight*, ch. 2](https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch2-8.html): the Abort Guidance System and TRW.
 - Apollo Lunar Surface Journal, Apollo 11 [landing](https://apollojournals.org/alsj/a11/a11.landing.html) ("Stay for T1") and [post-landing](https://apollojournals.org/alsj/a11/a11.postland.html) ("Stay for T2", the P12 load, the AGS align, and the crew's later commentary).
-- Apollo Flight Journal, Apollo 11 [day 6, rendezvous and docking](https://history.nasa.gov/afj/ap11fj/19day6-rendezvs-dock.html) (ABORT STAGE reset, 124:31:44).
+- Apollo Lunar Surface Journal, Apollo 11 [liftoff](https://apollojournals.org/alsj/a11/a11.launch.html) (Armstrong at 124:21:15, "I'm gonna get Abort Stage and Engine Arm"; Aldrin's count at 124:21:54).
 - Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md), [Math Against the Clock](16-math-against-the-clock.md), [Carry On](12-carry-on.md), [“Never Would Happen”](14-never-would-happen.md).

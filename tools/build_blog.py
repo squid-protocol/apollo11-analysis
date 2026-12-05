@@ -15,7 +15,16 @@ pages = [(md, '../tools/article.css') for md in sorted(blog.glob('[0-9]*.md'))]
 pages += [(md, '../../tools/article.css') for md in sorted((blog / 'methods').glob('*.md'))]  # "How we measured"
 for md, css in pages:
     out = md.with_suffix('.html')
-    subprocess.run(['pandoc', str(md), '-s', '--css', css, '-o', str(out)], check=True)
+    # Page title and description for search results and link cards: "<title> | Apollo 11, read from its code"
+    head = md.read_text().split('\n---\n', 1)[0]
+    t = re.search(r'^title: "(.*)"', head, re.M)
+    sub = re.search(r'^subtitle: "(.*)"', head, re.M)
+    meta = []
+    if t and md.parent == blog:
+        meta += ['-M', f'pagetitle={t.group(1)} | Apollo 11, read from its code']
+    if sub:
+        meta += ['-M', f'description-meta={sub.group(1)}']
+    subprocess.run(['pandoc', str(md), '-s', '--css', css, *meta, '-o', str(out)], check=True)
     html = out.read_text()
     # local links to other markdown pages -> their html builds (never touch http links)
     html = re.sub(r'href="((?!https?:)[^"#]+)\.md(#[^"]*)?"', lambda m: f'href="{m.group(1)}.html{m.group(2) or ""}"', html)

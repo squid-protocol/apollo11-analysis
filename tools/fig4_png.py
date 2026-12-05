@@ -32,13 +32,14 @@ ax.xaxis.tick_top(); ax.tick_params(length=0)
 ax.grid(axis='x', color='#e6e6e6'); ax.set_axisbelow(True)
 for s in ax.spines.values():
     s.set_visible(False)
-fig.suptitle('Shared system files match routine for routine; mission files do not',
-             x=0.01, ha='left', fontsize=13, color=TEXT)
-fig.text(0.01, 0.955, f'Routine names shared by Comanche055 and Luminary099 in each file both contain '
-         f'({len(rows)} files, {high} at 90% or more)', ha='left', fontsize=9.5, color=SUB)
-fig.text(0.01, 0.005, 'Blue: 90% or more of routine names shared. In brackets: routines in Comanche / Luminary. '
-         'Source: Virtual AGC b2608ca, GitGalaxy fbe02c1647.', fontsize=8.5, color=SUB)
-fig.tight_layout(rect=(0, 0.02, 1, 0.95))
+big = [r for r in rows if r[0] in ('P20-P25', 'P30, P37', 'P40-P47', 'P51-P53')]
+fig.suptitle(f'{high} of {len(rows)} files share 90% or more of their routine names', x=0.01, ha='left', fontsize=13, color=TEXT)
+fig.text(0.01, 0.955, f'Comanche055 vs Luminary099, each file both contain. Four mission-program files (P20-P25, P30/P37, P40-P47, P51-P53) '
+         f'share {min(r[1] for r in big)}% to {max(r[1] for r in big)}%.', ha='left', fontsize=9.5, color=SUB)
+fig.text(0.01, 0.017, 'Share = routine names in both programs / routine names in either. Blue: 90% or more. '
+         'In brackets: routines in Comanche / Luminary.', fontsize=8.5, color=SUB)
+fig.text(0.01, 0.004, 'Source: Virtual AGC b2608ca, GitGalaxy fbe02c1647.', fontsize=8.5, color=SUB)
+fig.tight_layout(rect=(0, 0.03, 1, 0.95))
 out = root / 'figures' / '4_file_overlap.png'
 fig.savefig(out)
 print(out.relative_to(root), len(rows), 'files,', high, 'at >= 90%')

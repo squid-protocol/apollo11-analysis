@@ -1,6 +1,6 @@
 ---
 title: "The Fourth Astronaut"
-subtitle: "What was this computer, how did the crew talk to it, and how much of the flying was it trusted with?"
+subtitle: "What was this computer, and how did the crew talk to it?"
 ---
 
 <!--
@@ -45,17 +45,17 @@ A BBC radio series later called this computer [the fourth astronaut](https://www
 
 ## 1. Smaller than an emoji
 
-In July 1969 three people rode to the Moon with two copies of the same small computer, the Apollo Guidance Computer (AGC), one in each spacecraft. Memory is counted in bytes: one byte holds about one typed letter, and a kilobyte (KB) is 1,024 bytes, about half a page of text. The AGC stored everything in *words* of 16 bits, which is two bytes.[^parity] Each copy had two kinds of memory:
+In July 1969 three people rode to the Moon with two copies of the same small computer, the Apollo Guidance Computer (AGC), one in each spacecraft. Memory is counted in bytes: one byte holds about one typed letter, and a kilobyte (KB) is 1,024 bytes, about half a page of text. The AGC stored everything in *words* of 16 bits, which is two bytes. One bit in each was a check bit, so programmers speak of a 15-bit word.[^parity] Each copy had two kinds of memory:
 
 - **Program memory: about 72 KB.** 36,864 words of *core rope*, woven by hand and read-only. The programs, with their tables and constants, were built into the wire, and nothing in flight could change them.
 - **Working memory: about 4 KB.** 2,048 words of rewritable *magnetic core*, for the numbers the computer was working on: where the spacecraft was, how fast it was going, when the next engine burn was due.
 
-[^parity]: Of the 16 bits, 15 held data and one was a parity bit, a check bit that catches a bit flipped by mistake, so engineers usually call it a 15-bit word. The 72 KB and the 4 KB here count all 16 bits. The data bits alone come to 69,120 bytes of program memory (36,864 × 15 ÷ 8).
+[^parity]: The check bit is a parity bit, which catches a bit flipped by mistake. The 72 KB and the 4 KB here count all 16 bits. The data bits alone come to 69,120 bytes of program memory (36,864 × 15 ÷ 8).
 
 Each square below is one kilobyte. The working memory is the four orange squares. The 72 blue squares held every program that flew the lunar module: navigation, landing guidance, the autopilot, rendezvous, the self-tests, the alarm handling and the program that ran the crew's keyboard.
 
 ```{=html}
-<figure>
+<figure class="scroll-x">
 <svg viewBox="0 0 900 190" role="img" aria-labelledby="k-t k-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
 <title id="k-t">The AGC's memory in kilobytes</title>
 <desc id="k-d">Four squares for 4 KB of erasable working memory, and seventy-two squares for 72 KB of fixed rope memory.</desc>
@@ -63,14 +63,14 @@ Each square below is one kilobyte. The working memory is the four orange squares
 <text x="20" y="22" font-size="14" font-weight="bold" fill="#b5651d">Working memory (erasable core): 2,048 words, about 4 KB</text>
 <text x="20" y="92" font-size="14" font-weight="bold" fill="#2a6db0">Program memory (fixed rope): 36,864 words, about 72 KB</text>
 </svg>
-<figcaption>One square = 1 KB (1,024 bytes, counting each 16-bit word as two bytes, parity included).</figcaption>
+<figcaption>One square = 1 KB (1,024 bytes, counting each 16-bit word as two bytes, parity included). Here orange and blue mark the two kinds of memory, not the two spacecraft.</figcaption>
 </figure>
 ```
 
 The chart below sets those numbers beside a few things you know. Its scale is logarithmic, so each step to the right is ten times bigger.
 
 ```{=html}
-<figure>
+<figure class="scroll-x">
 <svg viewBox="0 0 900 258" role="img" aria-labelledby="m-t m-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
 <title id="m-t">AGC memory compared with everyday data, log scale</title>
 <desc id="m-d">Bars on a log scale: one emoji as text 4 bytes; AGC working memory 4,096 bytes; AGC program memory 73,728 bytes; one rocket emoji picture 210,440 bytes; this page's mission video 454,215 bytes.</desc>
@@ -97,15 +97,15 @@ The chart below sets those numbers beside a few things you know. Its scale is lo
 <g><title>The mission video on this page: 454,215 bytes</title><rect x="0" y="174" width="900" height="34" fill="transparent"/><text x="240" y="195" text-anchor="end" fill="#222">The mission video on this page</text><rect x="250" y="180" width="301.8" height="20" rx="4" fill="#a9b4c4"/><text x="559.8" y="195" fill="#222">444 KB</text></g>
 </g>
 </svg>
-<figcaption>Log scale. Hover a bar for the exact byte count. The emoji as text is the 4 bytes it takes in UTF-8. *The emoji picture is the Noto Emoji 3D rocket, 512 by 512 pixels, PNG (see the note above).</figcaption>
+<figcaption>Log scale. Exact byte counts, top to bottom: 4; 4,096; 73,728; 210,440; 454,215. The orange bar is the emoji picture, not the lunar module. The emoji as text is the 4 bytes it takes in UTF-8. *The emoji picture is the Noto Emoji 3D rocket, 512 by 512 pixels, PNG (see the note above).</figcaption>
 </figure>
 ```
 
-The emoji picture is about three times the AGC's program memory, and the one-minute mission video further down this page is about six times. Typed as text, though, an emoji is 4 bytes, and the program memory had room for about 18,000 of them.
+The emoji picture is about three times the AGC's program memory. Typed as text, though, an emoji is 4 bytes, and the program memory had room for about 18,000 of them.
 
 Four tricks made a Moon landing fit:
 
-- No operating system of the kind you know: no files, no disk and no text, just a small scheduler that ran jobs by priority (section 4).
+- No operating system of the kind you know: no files, no disk and no screen, just a small scheduler that ran jobs by priority (section 4).
 - About a third of the code (35% of the lunar module's instructions, 43% of the command module's) was written in a compact made-up language for vector math ([A Computer Inside the Computer](09-computer-inside.md)).
 - Jobs took turns in the same words of the 4 KB of working memory ([Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md)).
 - Numbers were fractions with the binary point placed by hand ([Every Bit Had a Price](15-every-bit-had-a-price.md)), and every step was timed ([Math Against the Clock](16-math-against-the-clock.md)).
@@ -136,7 +136,7 @@ elsewhere by 1966 (Oettinger, president's letter, CACM vol. 9 no. 8, Aug 1966; A
 (IEEE Software, 2018: https://wehackthemoon.com/sites/default/files/2019-07/what-the-errors-tell-us-3%20%281%29.pdf p. 1).
 Restore it here as a footnote if the owner wants it in the post. -->
 
-Her team planned for every failure they could imagine, and tested until the plan held. Later posts read that plan in the code ([Carry On](12-carry-on.md), [The Only Way Home](13-the-only-way-home.md), ["Never Would Happen"](14-never-would-happen.md)).
+Her team planned for the failures they could imagine and tested against them. Later posts read that plan in the code ([Carry On](12-carry-on.md), [The Only Way Home](13-the-only-way-home.md), ["Never Would Happen"](14-never-would-happen.md)).
 
 We can read their work because people typed it back in. The Virtual AGC project transcribed the MIT printouts by hand, page by page, so the full source of both programs can now be read, assembled and run.
 
@@ -145,7 +145,7 @@ We can read their work because people typed it back in. The Virtual AGC project 
 Apollo 11 actually flew four digital computers.
 
 ```{=html}
-<figure>
+<figure class="scroll-x">
 <svg viewBox="0 0 900 430" role="img" aria-labelledby="w-t w-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
 <title id="w-t">Where the computers sat on Apollo 11</title>
 <desc id="w-d">A Saturn V stack drawn from top to bottom: command module, service module, the lunar module folded inside its adapter, and the instrument unit on top of the rocket stages. Labels say which computer sat where.</desc>
@@ -188,14 +188,14 @@ In the command module, the AGC sat in the lower equipment bay, near the navigato
 
 The two AGCs were the same machine with different programs. How alike those two programs are is a story of its own ([Two Spacecraft, One Program](../article.md)).
 
-The AGC was not a lone box. It was the brain of the primary guidance, navigation and control system. The rest of that system was the inertial platform that kept track of which way was which, the sextant and telescope or the radars, and the electronics that tied them to the computer. Houston also tracked the spacecraft by radio and sent fresh positions up to the AGC, so the computer was never the only judge of where the spacecraft was.
+The AGC was the brain of a larger system, the primary guidance, navigation and control system. The rest of that system was the inertial platform that kept track of which way was which, the sextant and telescope or the radars, and the electronics that tied them to the computer. Houston also tracked the spacecraft by radio and sent fresh positions up to the AGC, so the computer was never the only judge of where the spacecraft was.
 
 ## 4. What it did all day
 
-The AGC sat in the middle of a loop: read the sensors, do the math, command the engines and thrusters, show the crew what it was doing, and do it again, on a fixed beat.
+The AGC sat in the middle of a loop. It read the sensors, did the math, commanded the engines and thrusters, showed the crew what it was doing, and did it all again, on a fixed beat. In powered flight that beat was two seconds long, and [Math Against the Clock](16-math-against-the-clock.md) shows how much work had to fit inside it.
 
 ```{=html}
-<figure>
+<figure class="scroll-x">
 <svg viewBox="0 0 900 360" role="img" aria-labelledby="h-t h-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
 <title id="h-t">How the AGC worked</title>
 <desc id="h-d">Inputs on the left (inertial platform, radars, hand controllers, DSKY keys, radio uplink) feed the AGC in the middle, which holds rope memory, core memory, a scheduler and an interpreter. Outputs on the right: engine commands, thruster firings, DSKY displays, telemetry.</desc>
@@ -242,7 +242,7 @@ The AGC sat in the middle of a loop: read the sensors, do the math, command the 
 The programs lived in **core rope memory**. Each bit was decided by a wire: thread a sense wire *through* a small magnetic ring and that bit reads 1; route it *around* the ring and it reads 0. Many wires passed each ring, so one ring held bits of many different words.
 
 ```{=html}
-<figure>
+<figure class="scroll-x">
 <svg viewBox="0 0 900 260" role="img" aria-labelledby="r-t r-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
 <title id="r-t">How core rope stores bits</title>
 <desc id="r-d">Two magnetic rings with four wires each. Wires that pass through a ring read as 1; wires routed around it read as 0.</desc>
@@ -265,11 +265,11 @@ The programs lived in **core rope memory**. Each bit was decided by a wire: thre
 </figure>
 ```
 
-Ropes were woven by hand at Raytheon, mostly by women. Hugh Blair-Smith, who was there, remembered "white-haired ladies with gentle voices and an infinitely patient dexterity", and many had come from the local textile industry and the Waltham Watch Company (Ken Shirriff's history). Machines pointed them to the next ring. Software "had to be delivered months before a scheduled mission so that the rope could be properly manufactured and tested" (Tomayko, p. 38), so the program had to be finished long before launch. A rope cannot be changed in flight. Nothing in flight, not even a power cut, could corrupt the programs.
+Ropes were woven by hand at Raytheon, mostly by women. Hugh Blair-Smith, who was there, remembered "white-haired ladies with gentle voices and an infinitely patient dexterity". Many had come from the local textile industry and the Waltham Watch Company (Ken Shirriff's history). A machine showed each weaver which ring to thread next. Software "had to be delivered months before a scheduled mission so that the rope could be properly manufactured and tested" (Tomayko, p. 38). A rope cannot be changed in flight. Nothing in flight, not even a power cut, could corrupt the programs.
 
-The 4 KB of working memory was different: ordinary magnetic core, rings that could be flipped either way and that kept their state with the power off.
+The 4 KB of working memory was ordinary magnetic core, rings that could be flipped either way and that kept their state with the power off.
 
-The printout of the lunar module program that we read today is stamped with the date it was assembled: 16:27 on 14 July 1969, two days before launch.[^stamp] The rope itself had been woven long before.
+The printout of the lunar module program that we read today is stamped with the day it was assembled, 14 July 1969, two days before launch.[^stamp] The rope itself had been woven long before.
 
 [^stamp]: The date is written on the printed listing; Virtual AGC records it in a note at the top of each file.
 
@@ -281,24 +281,13 @@ Every command was a two-word sentence: a **verb** (what to do) and a **noun** (w
 
 > VERB 1 6 NOUN 6 8 ENTR
 
-Verb 16 is "monitor decimal", which updates the display about once a second. Noun 68 is "slant range to landing site", shown with time to go in the braking phase and the difference between the radar's altitude and the computer's. The landing code gets that display ready itself: `STOVL DELTAH # INITIALIZE DELTAH FOR V16N68 DISPLAY` ([THE_LUNAR_LANDING.agc:111](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L111)). What that display meant on the way down is [Program Alarm](04-program-alarm.md).
+Verb 16 is "monitor decimal", which updates the display about once a second. Noun 68 is "slant range to landing site", shown with time to go in the braking phase and the difference between the radar's altitude and the computer's. The landing code gets that display ready itself: `STOVL DELTAH # INITIALIZE DELTAH FOR V16N68 DISPLAY` ([THE_LUNAR_LANDING.agc:111](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L111)). [Program Alarm](04-program-alarm.md) tells what that display meant on the way down.
 
 The computer used the same grammar to talk back. When it needed the crew, it **flashed** a verb and noun: verb 50, "PLEASE PERFORM", or verb 99, "PLEASE ENABLE ENGINE" (Luminary 099's verb list, [ASSEMBLY_AND_OPERATION_INFORMATION.agc, lines 228](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L228) and [278](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L278)).
 
 A real exchange comes just before an engine burn. Five seconds before ignition, the computer flashes V99. Its comment says so: `DISPLAY; IT IS INITIATED AT TIG-5 SEC.` ([BURN, BABY, BURN:782-783](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L782-L783)). If the crew presses PRO (proceed), the code records that the astronaut has agreed and goes on to ignite the engine ([lines 823-826](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L823-L826)). Keying V34, "terminate", would have ended the program instead.
 
-The programmers knew how this sounded. Above Pinball's code they left a Shakespeare quotation, attributed to the wrong act and scene (a Virtual AGC note gives the right one: *Henry VI*, Part 2, Act IV, Scene VII):
-
-```
-# THE FOLLOWING QUOTATION IS PROVIDED THROUGH THE COURTESY OF THE AUTHORS.
-#
-# ::IT WILL BE PROVED TO THY FACE THAT THOU HAST MEN ABOUT THEE THAT
-# USUALLY TALK OF A NOUN AND A VERB, AND SUCH ABOMINABLE WORDS AS NO
-# CHRISTIAN EAR CAN ENDURE TO HEAR.::
-#					HENRY 6, ACT 2, SCENE 4
-```
-
-<small>[PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:226-232](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L226-L232) (a transcriber's page mark inside the range is left out)</small>
+The programmers knew how this sounded. Above Pinball's code they left a line of Shakespeare about men who "USUALLY TALK OF A NOUN AND A VERB" ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:226-232](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L226-L232)), and [The People in the Code](10-the-people-in-the-code.md) prints it whole.
 
 <details class="curious">
 <summary><b>For the curious: every verb family, the combinations the software used, the pairs Pinball refuses, and a DSKY to try</b></summary>
@@ -438,7 +427,7 @@ $('vn-vsel').value=16; $('vn-nsel').value=68; show();
 The cartoon below is the whole flight. It is not to scale. I challenged myself to make it smaller than the Apollo 11 memory footprint; I failed. This lame video is six times the size of the Moon landing software.
 
 ```{=html}
-<figure>
+<figure class="scroll-x">
 <video src="img/06-mission.mp4" controls muted loop playsinline preload="metadata" width="960" height="560" style="width:100%;height:auto" aria-label="Cartoon of the Apollo 11 mission: launch, Earth orbit, coast to the Moon, lunar orbit, undocking, powered descent with program alarms, landing, liftoff, rendezvous, the trip home and splashdown. A panel under each scene shows the mission time and what the command module and lunar module computers were running."></video>
 <figcaption>Apollo 11, launch to splashdown, with the program each computer was running (about one minute, no sound). The command module computer is blue, the lunar module computer orange. Not to scale.</figcaption>
 </figure>
@@ -477,7 +466,7 @@ P37 handed its answer to the big engine's program, P40, or the thrusters' progra
 
 **7. Landing: MET 102:45:40, 4:17 PM.** Collins, alone in orbit, is on radio relay. On the next pass, his computer starts searching for *Eagle* through the sextant (P22). In the lunar module, a whole program exists for this one event: `P68: LANDING CONFIRMATION` ([THE_LUNAR_LANDING.agc:283](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L283)).
 
-P68 sets a flag that says "we are on the surface" (SURFFLAG) and clears another, LETABORT ([THE_LUNAR_LANDING.agc:303-305](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L303-L305)); what clearing it means is [The Only Way Home](13-the-only-way-home.md).
+P68 sets a flag that says "we are on the surface" (SURFFLAG) and clears another, LETABORT ([THE_LUNAR_LANDING.agc:303-305](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L303-L305)). [The Only Way Home](13-the-only-way-home.md) explains why clearing it matters.
 
 It works out where they landed and keeps it for the trip home: `SETPD VLOAD # COMPUTE RLS AND STORE IT AWAY` ([THE_LUNAR_LANDING.agc:314](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L314); RLS is the landing site's position). Then it flashes V06 N43, latitude, longitude and altitude, with the comment `ASTRONAUT: NOW LOOK WHERE YOU ENDED UP` ([THE_LUNAR_LANDING.agc:323](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L323)).
 
@@ -524,7 +513,7 @@ For eight days the computer had timed and steered the spacecraft's own engine bu
 ---
 
 **Next:** [A Computer Inside the Computer](09-computer-inside.md)\
-Thirty-one lines of navigation code that change language four times.
+Just after touchdown, the landing program switches into a language twenty times slower, and a comment says why that is fine.
 
 ## Listen
 
@@ -589,7 +578,8 @@ And: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-
 - [x] Review pass 2026-12-03 (`reviews/post01-the-fourth-astronaut-2026-12-03.md`) applied: P72-P75 are the passive-vehicle versions (P34-P35,_P74-P75.agc:127-131), rescue = P32-P35; one outbound correction on the SPS (MR Table 7-III, 26:44:58, 20.9 ft/s) and one homebound on the RCS = P41 (MR §7.4.9, 150:29:57, 4.8 ft/s); binary point; DOI 101:36:14 (MR Table 3-I); "in", not "under the floor of", the lower equipment bay; restart wording; 25,000 ft radar line dropped; ICs from R-700 Vol. III pp. 12-13 and Table 2-I (5,600 gates, 2,800 packages); V99/PRO/V34 from BURN, BABY, BURN 782-787 and 823-826; DSKY widget no longer blinks COMP ACTY and says the verb/noun numbers flash; phase table moved to the methods-page comment; verb/noun reference in a fold-out box.
 - [x] 2026-12-05 series-frame trial (blog/outlines/series-frame-2026-12-05.md): subtitle is now the post's question; a short paragraph after the opening poses the trust question ("how much of the flying was it trusted with?"); "posts 7 to 9" pointer now names Part 3 (and loses a pseudo-cleft); the old hand-off to post 02 replaced by one line that Part 3 returns to the trust question and the standard **Next** footer; "Listen" now sits after the footer as back matter; "1 of 12" dropped from the draft note. No fact, number, quote or citation changed; rope facts (36,864 words, 72 KB, woven at Raytheon, months before launch, unchangeable in flight) stay told in full here as their home post.
 - [ ] Owner calls kept from the review (middle path): emoji opening kept with the caveat in the text; "engineering or faith" cut by the owner (2026-12-05), "the void" removed; closing "let go" line kept. Change any of these if you prefer the reviewers' version.
-- [x] 2026-12-05 three-track pass: the "This post is a field guide" paragraph and its re-asked trust question replaced by two sentences that introduce the machine track (owner's emoji opening, BBC card and Next footer kept); "Part 3 of this series" now "Later posts"; closing reordered to end on the parachutes after the owner's "let go" line, the crew/trust sentence dropped (The flight track carries it); "This post takes its title" in Listen reworded.
+- [x] 2026-12-05 three-track pass: the "This post is a field guide" paragraph and its re-asked trust question replaced by two sentences that introduce the machine track (owner's emoji opening, BBC card and Next footer kept); "Part 3 of this series" now "Later posts"; closing reordered (the parachutes line first, then the owner's "let go" line, which ends the post on purpose), the crew/trust sentence dropped (The flight track carries it); "This post takes its title" in Listen reworded.
+- [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: subtitle now asks only the machine questions ("What was this computer, and how did the crew talk to it?"); 15-bit word explained in the main text (footnote keeps the parity detail); "not a lone box" and the two pseudo-clefts (Program Alarm, The Only Way Home pointers) rewritten; colon setups cut (loop, working memory, printout stamp; the 24-hour stamp time dropped, the date kept); Shakespeare block cut to one clause + link to The People in the Code (the wrong-act note went with it); section 4 gains one sentence pointing to Math Against the Clock; first video-size mention cut; weavers sentence split, "Machines pointed them" clarified, the line repeating Tomayko cut; "every failure they could imagine" softened; "no text" now "no screen"; stale three-track note corrected (ending on "let go" is deliberate); Next teaser no longer quotes 02's opening (now its touchdown switch to interpretive code). Rejected: swapping the closing order (orchestrator: "let go" stays last); folding five flight phases and moving the Pinball counts to methods (counts have no other home yet; phases are the owner's animation walk). Not done: the reviewer's "This post is the tour" clause (would add a second series sentence).
 - [ ] The verb/noun picker: spot-check ten verdicts against the Virtual AGC simulator (yaAGC + DSKY).
 - [ ] The animation: owner check for cheesiness level. NEW idea from the outline, not built: a clickable phase strip that shows each phase's line of code.
 - [ ] Retarget links to other posts when the series is published (see the note at the top).

@@ -21,3 +21,14 @@ details.curious[open] > summary { margin-bottom: .6em; }
 
 /* Track kicker above each post: "The machine · 2 of 5" */
 p.track { font-size: .8em; letter-spacing: .07em; text-transform: uppercase; color: #8a6d1d; margin: 0 0 1em; }
+
+/* Wide figures: on a phone they scroll sideways instead of shrinking their text to 3-5 px.
+   <figure class="scroll-x"> around an inline SVG, video or <img>; <div class="scroll-x"> around a markdown image.
+   .wide is for the 2,400-px call-graph pictures. */
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.scroll-x svg, .scroll-x img, .scroll-x video { min-width: 640px; }
+.scroll-x.wide svg, .scroll-x.wide img { min-width: 900px; }
+@media print {
+  .scroll-x { overflow: visible; }
+  .scroll-x svg, .scroll-x img, .scroll-x video { min-width: 0; }
+}

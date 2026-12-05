@@ -216,13 +216,13 @@ def _(d, u):
     draw_lm(d, p[0], p[1] - 8 * SC, -math.pi / 2 - (1 - u) * 1.0, flame=u < 0.98)
 
 
-@phase('7. "The Eagle has landed"', met(102, 45, 40), 'Collins on relay; P22 searches for Eagle start next pass', 'P68 landing confirmed  ·  P57 align on the surface  ·  then P00 idle', n=36, scene='moon')
+@phase('7. "The Eagle has landed"', met(102, 45, 40), 'Collins on relay; P22 will search for Eagle on the next pass', 'P68 landing confirmed  ·  P57 align on the surface  ·  then P00 idle', n=36, scene='moon')
 def _(d, u):
     x, y = orbit(MOON, M_ORB, u * 2.4)
     draw_csm(d, x, y, u * 2.4 + math.pi / 2)
     draw_lm(d, LAND[0], LAND[1] - 8 * SC, -math.pi / 2)
-    d.line([(LAND[0] + 30, LAND[1] - 2), (LAND[0] + 30, LAND[1] - 34)], fill=WHITE, width=2)
-    d.rectangle([LAND[0] + 30, LAND[1] - 34, LAND[0] + 46, LAND[1] - 25], fill=(200, 60, 60))
+    # No flag: it went up on the moonwalk, hours after touchdown, and Aldrin saw the ascent exhaust knock it
+    # over at liftoff, so neither phase 7 nor phase 8 draws one.
 
 
 @phase('8. Liftoff from the Moon', met(124, 22), 'P20  tracking  ·  P72-P75 check Eagle\'s burns', 'P12  powered ascent: one engine, no backup engine', n=30, scene='moon')
@@ -410,7 +410,8 @@ def panel(d, i, ph, u, frame):
             d.text((48, y + 17 + m * 16), line, fill=WHITE if ph[key] not in ('off', '—') else DIM, font=MONO(13))
     if ph['alarm'] and ph['alarm'][0] <= u <= ph['alarm'][1] and (frame // 3) % 2 == 0:
         d.rounded_rectangle([600, y0 + 140, W - 30, y0 + 170], radius=6, fill=ALARM)
-        d.text((600 + (W - 30 - 600) / 2, y0 + 155), 'PROGRAM ALARM 1202 / 1201  ·  "GO"', fill=WHITE, font=F(13, True), anchor='mm')
+        d.text((600 + (W - 30 - 600) / 2, y0 + 155), ph.get('alarm_text', 'PROGRAM ALARM 1202 / 1201  ·  "GO"'),
+               fill=WHITE, font=F(13, True), anchor='mm')
 
 
 STILLS = '--stills' in sys.argv[2:]
@@ -553,8 +554,8 @@ def mission_strip(mark='Apollo 11'):
         yy = ty + 62 + k * 46
         d.rectangle([16, yy + 3, 26, yy + 13], fill=col)
         d.text((30, yy), label, fill=col, font=F(12, True))
-    d.text((16, SH - 22), 'filled dot: reached the Moon   flag: landed   * reconstruction (Sundance unconfirmed; Skylark disassembled from flown ropes)   lost: no surviving source',
-           fill=DIM, font=F(11))
+    d.text((16, SH - 22), 'filled dot: reached the Moon   hollow dot: did not   flag: landed   * reconstruction (Sundance unconfirmed; Skylark disassembled from flown ropes)   lost: no surviving source',
+           fill=GREY, font=F(11))
     return im
 
 
@@ -564,6 +565,7 @@ def alarm_still():
     ph = dict(PH[i])
     first = met(102, 38, 22)
     ph['clock'] = (f'MET {fmt_met(first)}', edt(first) + ' EDT  ·  first 1202')
+    ph['alarm_text'] = 'PROGRAM ALARM 1202  ·  "GO"'    # the first 1201 came later, at 102:42:18
     nxt = PH[i + 1]['t']
     u = (first - ph['t']).total_seconds() / (nxt - ph['t']).total_seconds()
     set_scene(ph['scene'](u) if callable(ph['scene']) else ph['scene'])

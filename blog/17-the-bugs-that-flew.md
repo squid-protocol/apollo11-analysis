@@ -1,6 +1,6 @@
 ---
 title: "The Bugs That Flew to the Moon"
-subtitle: "Which known faults flew to the Moon, and why were they allowed to?"
+subtitle: "Which faults flew to the Moon, and why were they allowed to?"
 ---
 
 <!--
@@ -15,23 +15,23 @@ Credit rule: these are MIT's findings, recorded in 1969. We matched them to the 
 
 <p class="track">The record · 1 of 4</p>
 
-> **Draft.** Every bug here was found and written down by MIT's Instrumentation Laboratory or its reviewers, most of them before launch. We matched each report to the exact lines in the program that flew. One of these faults lay behind the landing's 1202 alarms, and one more showed up during the flight.
+> **Draft.** Every bug here was found and written down by MIT's Instrumentation Laboratory or its reviewers, most of them before launch. We matched each report to the exact lines in the program that flew. One of these faults lay behind the landing's 1202 alarms, and at least three were reported during or after the flight.
 
 ## Two names for one task
 
-The programmer Don Eyles opened a memo to the rest of MIT's team with an admission. "Due to some stupid coding in the 'master ignition routine'", it began. The coding was a single line near line 600 of the routine's file, in the program that landed Apollo 11, and it gives one routine a second name: `ZOOM = P40ZOOMA`. It looks like bookkeeping. In the wrong second, it could leave the lunar module descending with its engine at low thrust and its landing guidance switched off.
+The programmer Don Eyles opened a memo to the rest of MIT's team with an admission. "Due to some stupid coding in the 'master ignition routine'", it began. The coding was one line, line 596 of the routine's file, in the program that landed Apollo 11. It gives one routine a second name: `ZOOM = P40ZOOMA`. It looks like bookkeeping. In the wrong second, it could leave the lunar module descending with its engine at low thrust and its landing guidance switched off.
 
-Eyles sent the memo on 11 June 1969, five weeks before launch. The line flew to the Moon anyway, along with about two dozen other faults. Every software team ships with a list of known bugs. The Apollo team's list survives, typed on forms, signed and dated, and so does the code it describes. So, nearly sixty years on, each bug report can be read next to its lines. Read that way, with its paperwork beside it, the code becomes a record of how it was made, carried from flight to flight, fixed and signed. The known bugs are a good place to start reading it.
+Eyles sent the memo on 11 June 1969, five weeks before launch. The line flew to the Moon anyway. By our count from MIT's records, 24 other faults flew with it that Apollo 12's program had fixed. Most had been reported before launch. One turned up during the flight, and two more were written up after it, among them the radar fault behind the landing's alarms. The reports survive, typed on forms, signed and dated, and so does the code they describe. Nearly sixty years on, each report can be read next to its lines.
 
 ## How a bug was written down
 
 When anyone found a fault in the lunar module's program, MIT logged it as a Software Anomaly Report, numbered LNY-1, LNY-2 and so on, on a NASA form. The form asked the questions a flight controller would ask: what goes wrong, what the crew would see, how to avoid it, how to recover, and whether to fix it now, work around it, or wait.
 
-The lunar module's program was called Luminary. Apollo 11 flew revision 99 of it, Luminary 099, and Apollo 12 flew revision 116. MIT's memos list every change in between, and by our reading 37 of those changes are repairs. Twenty-three of the repairs change code that Apollo 11 carried, and two of them each fixed a pair of faults, so the flown program held 25 faults that Apollo 12's had fixed. The [full catalogue](../research/fixes-after-apollo11/catalogue-099-116.md) gives every item, its memo and its lines, and the [bug viewer](../bugs/index.html) shows 14 of them line by line. The sections below cover the ones with the best stories.
+The lunar module's program was called Luminary. Apollo 11 flew revision 99 of it, Luminary 099, and Apollo 12 flew revision 116. MIT's memos list every change in between, and by our reading 37 of those changes are repairs. We count a change as a repair when its memo or anomaly report says it fixes an anomaly or error, or prevents a failure ([methods](methods/13-the-bugs-that-flew.md)). Twenty-three of them repair code that flew on Apollo 11. Two of those fixed two faults each, so Apollo 11 flew with 25 faults that Apollo 12's program had fixed. <!-- EDITOR: "most reported before launch": 19 of the 25 are repairs in revisions 100-107, whose memos (#91, #92, #94) are dated 7-14 July 1969. The six in revisions 109-112 are LNY-89 (flight of Apollo 11), PCR 847 and PCR 848 (after the flight), LNY-90 (report date not checked), LNY-81 and LNY-91 (1 July). --> The [full catalogue](../research/fixes-after-apollo11/catalogue-099-116.md) gives every item, its memo and its lines, and the [bug viewer](../bugs/index.html) shows 14 of them line by line. The sections below cover the ones with the best stories.
 
 ## The throttle that would not come up
 
-The landing burn began with the engine at low thrust. Twenty-six seconds after ignition, a scheduled task throttled it up to full and connected the landing guidance to the navigation loop that ran every two seconds. In the flown program the task's code is this, in [`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc`, lines 573-596](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L573-L596):
+The landing burn began with the engine at low thrust. Twenty-six seconds after ignition, a scheduled task throttled it up to full and connected the landing guidance to the navigation loop that ran every two seconds. The computer protected that task against a software restart ([Math Against the Clock](16-math-against-the-clock.md) explains restarts): if one came, a restart table would book the task again. In the flown program the task's code is this, in [`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc`, lines 573-596](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L573-L596):
 
 ```
 P63ZOOM		EXTEND
@@ -48,15 +48,15 @@ P40ZOOMA	TC	PHASCHNG
 ZOOM		=	P40ZOOMA
 ```
 
-The first three instructions connect the landing guidance. The next two throttle up (`FLATOUT`). The last three, labeled `P40ZOOMA`, close out the step's restart record and end the task.
+The first three instructions connect the landing guidance. The next two throttle up (`FLATOUT`). The last three, labeled `P40ZOOMA`, mark the step finished for the restart table and end the task.
 
-The computer was built to survive restarts. A restart emptied its queue of work, then started again the jobs and tasks that had been marked for protection, from their last recorded step. The throttle-up was protected. If a restart came inside the 26 seconds, the restart table booked a task called `ZOOM` for the planned throttle-up time. The final line makes `ZOOM` another name for `P40ZOOMA`. So the rebooked task would run only the last three instructions and stop. The engine would stay at low thrust and the guidance would stay disconnected.
+If a restart came inside the 26 seconds, the restart table booked a task called `ZOOM` for the planned throttle-up time. The final line makes `ZOOM` another name for `P40ZOOMA`. So the rebooked task would run only the last three instructions and stop. The engine would stay at low thrust and the guidance would stay disconnected.
 
 TRW, a contractor hired to check MIT's work, found it first. Its engineers read the printed listing of revision 97 and sent MIT a memo of questionable items on 23 April 1969. MIT logged this one as LNY-64 on 28 April and gave the cause as "Programmer Error". The report's recommendation was to "Fix program or be prepared to use recovery procedure depending on the likelihood of a restart in this time interval".
 
 In June, Eyles wrote the recovery out for the crew, in three steps. First, throttle up by hand, on time, since no more than 3 seconds late was safe. Next, connect the guidance by keying in an address, which "requires the following 16 keystrokes: V21 N 1 E 1252 E 2462 E". He added, "The slightest mistake makes havoc." Last, hand the throttle back to the computer. Forget that step, he warned, and "about 40 seconds later the guidance equations will command the LM to thrust downwards."
 
-Apollo 11 flew with the recovery procedure. The fix went into revision 100, listed in a memo of 7 July 1969 as "Anomalies LNY-63 and LNY-64 were repaired", and Apollo 11 flew revision 99. In Apollo 12's program, `ZOOM` is a real entry point that checks which program is running and goes to the matching throttle-up code ([Luminary 116, lines 548-550](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L548-L550)):
+Apollo 11 flew with the recovery procedure. The fix went into revision 100, listed in a memo of 7 July 1969 as "Anomalies LNY-63 and LNY-64 were repaired", nine days before launch. A program had to be delivered months before a mission so its rope could be made and tested (Tomayko; [The Fourth Astronaut](06-the-fourth-astronaut.md) shows how ropes were made), and Apollo 11's rope held revision 99. In Apollo 12's program, `ZOOM` is a real entry point that checks which program is running and goes to the matching throttle-up code ([Luminary 116, lines 548-550](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L548-L550)):
 
 ```
 ZOOM            TC              CHECKMM                         # P40 OR P63?
@@ -77,9 +77,7 @@ Since `ZOOM` meant `P40ZOOMA`, the cancel missed, and the real task stayed booke
 
 ## The one that struck
 
-One fault on the list did strike, during the landing itself. The rendezvous radar, switched on but not in use, reported its antenna angles to the computer through counters. Their power ran out of step with the computer's, so the counters ticked constantly and stole memory cycles, about 13% of the computer's time. That lost time is behind the landing's 1201 and 1202 alarms, and [Program Alarm](04-program-alarm.md) tells that story.
-
-The fault began outside the software, in the document that defined how the radar's electronics connected to the computer. It had been seen in ground tests of an earlier lunar module and documented, "but it was never corrected" ([Eyles](https://www.doneyles.com/LM/Tales.html)). The flown program had no defense. With the radar's mode switch away from its computer setting, revision 99 left the counters running. Eyles's change request after the flight, PCR 848, added one ([Program Alarm](04-program-alarm.md) tells the story). Apollo 12's program zeroes the counters whenever the switch is out of the computer setting.
+One fault on the list did strike, during the landing itself. The rendezvous radar, switched on but not in use, stole the computer's time through its counters, and that lost time is behind the landing's 1201 and 1202 alarms ([Program Alarm](04-program-alarm.md) tells the story). The flown program had no defense. With the radar's mode switch away from its computer setting, revision 99 left the counters running. A change request after the flight, PCR 848, added one: Apollo 12's program zeroes the counters whenever the switch is out of the computer setting.
 
 ## The one that showed up
 
@@ -99,11 +97,11 @@ A guard against exactly that was in the code. It asked one question, whether the
 
 During an uplink the program number reads 27, so the guard stood aside. MIT's support team at Mission Control in Houston recognized what was happening. Under mission effect, the report gives one word, "Time", and the steps that cost it: stop the integration with Verb 96, select P00, and send the uplink again. Its avoidance procedure reads, "Do not select POO or V96 prior to uplink in power up sequence." The recommended disposition was "Fix for 1B", the next release, and Apollo 12's program carries a flag set only in P00, with the comment `# NO BACKWARDS INTEGRATION` / `# WHEN IN POO` ([Luminary 116, lines 749-753](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/INTEGRATION_INITIALIZATION.agc#L749-L753)).
 
+Another fault in Apollo 11's program came to light after the flight, and it is not among the 25, because Apollo 12's program still had it. A memo of 22 August 1969 describes a possible overflow in the ascent control system's estimator during "one two-second interval during Ascent", which could cause "indeterminate control (?)". The question mark is in the memo. It "is considered highly improbable", the memo says, and "It also existed in Luminary 1A", the program Apollo 11 flew. Apollo 11's ascent from the Moon went normally.
+
 ## Known, and left in
 
-Some faults were judged and kept. TRW reported (LNY-79) that the lunar module could rock side to side in roll in the last minute of the approach phase. A late change of landing site could set it off, or a spike of noise in the landing radar. MIT ran its own tests on the flight program and gave its answer at the flight software readiness review: "No change in the deadband for the landing; and no change in the guidance equations was recommended for the program that would fly Apollo 11." Eyles wrote up the test results in a memo dated 16 July 1969. That was the day Apollo 11 launched. The change came in the next program. On the day, Armstrong switched to P66, where he steered and the computer held the descent rate he set with a switch.
-
-Another was found after the flight. A memo of 22 August 1969 describes a possible overflow in the ascent control system's estimator during "one two-second interval during Ascent", which could cause "indeterminate control (?)". The question mark is in the memo. It "is considered highly improbable", the memo says, and "It also existed in Luminary 1A", the program Apollo 11 flew. Apollo 11's ascent from the Moon went normally.
+Some faults were judged and kept. TRW reported (LNY-79) that the lunar module could rock side to side in roll in the last minute of the approach phase. A late change of landing site could set it off, or a spike of noise in the landing radar. MIT ran its own tests on the flight program. Its answer at the flight software readiness review was "No change in the deadband for the landing; and no change in the guidance equations was recommended for the program that would fly Apollo 11." Eyles wrote up the test results in a memo dated 16 July 1969. That was the day Apollo 11 launched. Apollo 12's program narrowed the attitude deadband for that phase. On Apollo 11, Armstrong took over in P66, where he steered and the computer held the descent rate he set with a switch.
 
 ## Try it: the bugs in the flown code
 
@@ -116,7 +114,7 @@ The [bug viewer](../bugs/index.html) lays out each bug as above. It shows the fl
 - [The side-to-side rock MIT chose to leave](../bugs/index.html#bug-5) (LNY-79)
 - Filter by "Known, left in" for the faults MIT chose to fly with.
 
-[![The bug viewer, open at bug 1: the flown Apollo 11 lines lit in amber, with Eyles's memo above them](img/17-bug-viewer.png)](../bugs/index.html#bug-1)
+[![The bug viewer, open at bug 1, the throttle that would not come up: Eyles's 11 June 1969 memo, then the flown Apollo 11 lines 565 to 596, with the lines a restart skipped, the lines where it landed, and the ZOOM line lit in amber](img/17-bug-viewer.png)](../bugs/index.html#bug-1)
 
 ## Who found them, and why they flew
 
@@ -127,10 +125,11 @@ Each fault was fenced in. A program note, an avoidance procedure or a crew worka
 ---
 
 **Next:** [Two Spacecraft, One Program](11-two-spacecraft-one-program.md)\
-Pinball, the keyboard code Aldrin leaned on during the landing, also ran in *Columbia*, and 96.5% of its main file's code lines match.
+Pinball, the keyboard code Aldrin leaned on during the landing, also ran in *Columbia*, almost line for line.
 
 ## Before publishing
 
+- [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: "known" dropped from the subtitle and the 25 defined from MIT's records (most reported before launch, LNY-89 during the flight, the radar fault fixed after it struck; EDITOR note gives the revision dates); the track sentence and "a good place to start" cut; repair rule stated in one clause with a methods link; restart cut to one clause + link to Math Against the Clock, placed before the listing; ZOOM fix dated nine days before launch, with Tomayko's rope lead time (via The Fourth Astronaut); radar section cut to one clause + Program Alarm link (13%, "never corrected" and the second pointer removed); the 22 August overflow moved to "The one that showed up" and marked as not among the 25 (Memo #108: it is in Luminary 1B too); LNY-79 readiness-review sentence split, P66 sentence no longer implies cause; line 596 named; footer de-jargoned; rejected: none; viewer caption left to the figures fixer (already updated).
 - [x] 2026-12-05 three-track pass: opening (Eyles's memo, a document) now introduces the record track in one sentence; closing ends on the 16 keystrokes no one had to type, not on a recap of the exceptions; teaser to Two Spacecraft written (Pinball, 96.5%); top comment renumbered to post 10.
 - [x] 2026-12-05: Eyles's "never corrected" added to the radar paragraph (revised Tales, doneyles.com). His 2004 conference copy (klabs.org) says the phasing problem was found in LM-1 launch-site testing; the revised text says LM-3. The post keeps "an earlier lunar module".
 
@@ -148,6 +147,7 @@ Pinball, the keyboard code Aldrin leaned on during the landing, also ran in *Col
 - How we measured: [methods for this post](methods/13-the-bugs-that-flew.md), and [the rules for the whole series](methods/index.md); terms are in the [glossary](methods/glossary.md). The evidence tables: [FINDINGS.md](../research/fixes-after-apollo11/FINDINGS.md) and [catalogue-099-116.md](../research/fixes-after-apollo11/catalogue-099-116.md).
 - Virtual AGC, source code of Luminary 099 (Apollo 11) and Luminary 116 (Apollo 12), commit b2608ca: <https://github.com/virtualagc/virtualagc>.
 - D. Eyles, LUMINARY Memo #88, "LUMINARY Anomaly #64", 11 June 1969: <https://www.ibiblio.org/apollo/Documents/LUM88_text.pdf>.
+- James Tomayko, [*Computers in Spaceflight: The NASA Experience*](https://ntrs.nasa.gov/citations/19880069935), NASA CR-182505 (1988), chapter 2, p. 38 (software delivered months before a mission so the rope could be made and tested).
 - C. Schulenberg, LUMINARY Memo #103, "LUMINARY Revisions 108 - 113", 6 August 1969 (PCR 848): <https://www.ibiblio.org/apollo/Documents/LUM103_text.pdf>.
 - C. Schulenberg, LUMINARY Memo #91, "LUMINARY Revisions 100-105", 7 July 1969: <https://www.ibiblio.org/apollo/Documents/LUM91_text.pdf>.
 - D. Eyles, LUMINARY Memo #97, "Anomaly 79 Test Data", 16 July 1969: <https://www.ibiblio.org/apollo/Documents/LUM97_text.pdf>.

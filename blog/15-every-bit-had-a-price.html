@@ -4,7 +4,9 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Every Bit Had a Price</title>
+  <meta name="description" content="The lost art of computing with fixed
+decimal points, and all the weird issues that pop up with it." />
+  <title>Every Bit Had a Price | Apollo 11, read from its code</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -134,12 +136,13 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SU
 lines 91-92</a>).</p>
 <h2 id="a-fraction-with-a-note-beside-it">A fraction with a note beside
 it</h2>
-<p>A bit is a single 0 or 1. The AGC kept everything in words of 15 bits
-(<a href="06-the-fourth-astronaut.html">The Fourth Astronaut</a> describes
-the rest of the machine). One bit gave the sign and the other 14 the
-size, so a word could tell apart 16,384 steps between zero and one,
-about four decimal digits. A laptop’s double keeps 53 bits for its
-digits alone.</p>
+<p>A bit is a single 0 or 1. The AGC kept everything in words of 15
+bits, plus a check bit that arithmetic never sees (<a
+href="06-the-fourth-astronaut.html">The Fourth Astronaut</a> describes the
+rest of the machine). One bit gave the sign and the other 14 the size,
+so a word could tell apart 16,384 steps between zero and one, about four
+decimal digits. A laptop’s double keeps 53 bits for its digits
+alone.</p>
 <p>The AGC read every word as a fraction, with the binary point (the
 base-two version of a decimal point) fixed just after the sign. To store
 anything that was not a fraction, the programmer picked a power of two
@@ -157,11 +160,11 @@ millisecond, and nothing longer than 4 seconds fits.</p>
 <p>The landing position shows the cost. At a scale of 2<sup>24</sup>
 meters, one word would move in steps of 1,024 meters, far too coarse to
 land with. So positions, velocities and times took two words, read
-together as one number with 28 bits of size. Programmers called this
-double precision. At 2<sup>24</sup> meters it gives a range of about
-16,800 km and a step of about 6 cm. The phrase “SCALED AT” appears 194
-times in Luminary 099 and 68 times in Comanche 055, by our count, and
-the programmers wrote scales in other ways too.</p>
+together as one number with 28 bits for the size. Programmers called
+this double precision. At 2<sup>24</sup> meters it gives a range of
+about 16,800 km and a step of about 6 cm. By our count the phrase
+“SCALED AT” appears 194 times in Luminary 099 and 68 times in Comanche
+055, and the programmers wrote scales in other ways too.</p>
 <p>The bookkeeping never stopped. Multiply a quantity scaled at
 2<sup>3</sup> by another scaled at 2<sup>3</sup> and the product is
 scaled at 2<sup>6</sup>. A laptop adjusts the point after every
@@ -176,13 +179,14 @@ and a Moon scale</h2>
 the Earth a spacecraft’s distance from the center can be hundreds of
 thousands of kilometers; in lunar orbit it is under 2,000. One scale for
 both would waste precision near the Moon. So the navigation code kept
-two sets of scales and switched between them. The orbit integration’s
-header lists them; each small number is a power of two, typed on the
-line above its 2:</p>
+two sets of scales and switched between them, and the orbit
+integration’s header lists both.</p>
 <details class="curious">
 <summary>
 For the curious: the code’s own table of scales
 </summary>
+<p>Each small number is a power of two, typed on the line above its
+2.</p>
 <pre><code>#                                       EARTH   MOON
 #                                        29  27
 #   RRECTCSM(LEM)   -   RECTIFIED POSITION VECTOR   METERS      2   2
@@ -197,8 +201,8 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRAT
 lines 120-128</a></small></p>
 </details>
 <!-- EDITOR: on a phone this tab-aligned block will not line up. Replace with an image or reflow with spaces before publishing. -->
-<p>In plainer units, with the 28 bits of double precision (a centisecond
-is a hundredth of a second):</p>
+<p>The table below gives them in plainer units, with the 28 bits of
+double precision (a centisecond is a hundredth of a second).</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -433,7 +437,7 @@ zero, the kind of recipe Cecil Hastings published in his 1955 book
 AGC’s three terms beat four textbook ones. As the machine ran them, the
 worst error is about four steps of the last bit, near 88 degrees. Above
 about 88.6 degrees the doubled answer would no longer fit in the word.
-The routine expects that overflow: it catches it and returns the largest
+The routine expects that overflow, catches it and returns the largest
 value a word can hold, just under one (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc#L40-L70">lines
 40-70</a>). The listing does not say who chose the constants or how.</p>
@@ -453,8 +457,7 @@ MATCH INTERPRETER OUTPUTS” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L127-L143">POWERED_FLIGHT_SUBROUTINES.agc,
 lines 127-143</a>). The angles it starts from are gimbal readings, each
 a single word, so a longer sine could not have recovered digits the
-input never had. How much time the swap saved is measured in <a
-href="16-math-against-the-clock.html">Math Against the Clock</a>.</p>
+input never had.</p>
 <h2 id="storing-only-the-change">Storing only the change</h2>
 <p>When a number is large but changes only a little, the programmers
 stored the little change at a fine scale instead of the whole number.
@@ -552,6 +555,17 @@ distance-to-the-Moon opening kept); the closing’s five-item summary cut
 to the laptop against two of the AGC’s choices, still ending on the
 owner’s sentence; Next teaser unchanged (a concrete Lambert
 hook).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05
+series+article review (blog/reviews/series-tracks-2026-12-05/) applied:
+“How much time the swap saved is measured in Math Against the Clock” cut
+(05 never measures it); scales lead-in now stands with the fold closed
+(the power-of-two note moved inside the fold, the table lead-in no
+longer ends in a colon); 15-bit word gains “plus a check bit that
+arithmetic never sees” to match 01; “28 bits for the size”; SCALED AT
+sentence reordered; the overflow colon setup cut. Rejected: “until this
+article” -&gt; “until I read this code” (owner’s first-person line, left
+for the owner). Not done: calculator caveat on the sine table (could);
+bit-ruler figure.</label></p></li>
 <li><p><label><input type="checkbox" />Figures (publisher): static “bit
 ruler” and a sine error chart; fix the tab-aligned scale header for
 phones.</label></p></li>

@@ -82,7 +82,7 @@ R is the spacecraft's position, stored as three fractions. Nothing in the hardwa
 
 ## A fraction with a note beside it
 
-A bit is a single 0 or 1. The AGC kept everything in words of 15 bits ([The Fourth Astronaut](06-the-fourth-astronaut.md) describes the rest of the machine). One bit gave the sign and the other 14 the size, so a word could tell apart 16,384 steps between zero and one, about four decimal digits. A laptop's double keeps 53 bits for its digits alone.
+A bit is a single 0 or 1. The AGC kept everything in words of 15 bits, plus a check bit that arithmetic never sees ([The Fourth Astronaut](06-the-fourth-astronaut.md) describes the rest of the machine). One bit gave the sign and the other 14 the size, so a word could tell apart 16,384 steps between zero and one, about four decimal digits. A laptop's double keeps 53 bits for its digits alone.
 
 The AGC read every word as a fraction, with the binary point (the base-two version of a decimal point) fixed just after the sign. To store anything that was not a fraction, the programmer picked a power of two larger than the biggest value the quantity could reach, called its scale, and stored the value divided by that:
 
@@ -90,16 +90,18 @@ The AGC read every word as a fraction, with the binary point (the base-two versi
 
 A firing-time limit in the lunar module's thruster code shows the idea at its smallest, "17.5 MS, SCALED AT 4 SECONDS" ([AOSTASK_AND_AOSJOB.agc, line 629](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/AOSTASK_AND_AOSJOB.agc#L629)). The word holds 17.5 milliseconds divided by 4 seconds, about 0.0044. At that scale one step of the word is a quarter of a millisecond, and nothing longer than 4 seconds fits.
 
-The landing position shows the cost. At a scale of 2<sup>24</sup> meters, one word would move in steps of 1,024 meters, far too coarse to land with. So positions, velocities and times took two words, read together as one number with 28 bits of size. Programmers called this double precision. At 2<sup>24</sup> meters it gives a range of about 16,800 km and a step of about 6 cm. The phrase "SCALED AT" appears 194 times in Luminary 099 and 68 times in Comanche 055, by our count, and the programmers wrote scales in other ways too.
+The landing position shows the cost. At a scale of 2<sup>24</sup> meters, one word would move in steps of 1,024 meters, far too coarse to land with. So positions, velocities and times took two words, read together as one number with 28 bits for the size. Programmers called this double precision. At 2<sup>24</sup> meters it gives a range of about 16,800 km and a step of about 6 cm. By our count the phrase "SCALED AT" appears 194 times in Luminary 099 and 68 times in Comanche 055, and the programmers wrote scales in other ways too.
 
 The bookkeeping never stopped. Multiply a quantity scaled at 2<sup>3</sup> by another scaled at 2<sup>3</sup> and the product is scaled at 2<sup>6</sup>. A laptop adjusts the point after every multiplication by itself. On the AGC the programmer tracked it by hand and shifted the result back to where the next line expected it. If a result grew past its scale it overflowed. The hardware noticed when that happened, and code could test for it. Where nobody tested, the answer was simply wrong.
 
 ## Too big: an Earth scale and a Moon scale
 
-A scale has to fit the biggest value a quantity will ever reach. Near the Earth a spacecraft's distance from the center can be hundreds of thousands of kilometers; in lunar orbit it is under 2,000. One scale for both would waste precision near the Moon. So the navigation code kept two sets of scales and switched between them. The orbit integration's header lists them; each small number is a power of two, typed on the line above its 2:
+A scale has to fit the biggest value a quantity will ever reach. Near the Earth a spacecraft's distance from the center can be hundreds of thousands of kilometers; in lunar orbit it is under 2,000. One scale for both would waste precision near the Moon. So the navigation code kept two sets of scales and switched between them, and the orbit integration's header lists both.
 
 <details class="curious">
 <summary>For the curious: the code's own table of scales</summary>
+
+Each small number is a power of two, typed on the line above its 2.
 
 ```
 #										EARTH	MOON
@@ -119,7 +121,7 @@ A scale has to fit the biggest value a quantity will ever reach. Near the Earth 
 
 <!-- EDITOR: on a phone this tab-aligned block will not line up. Replace with an image or reflow with spaces before publishing. -->
 
-In plainer units, with the 28 bits of double precision (a centisecond is a hundredth of a second):
+The table below gives them in plainer units, with the 28 bits of double precision (a centisecond is a hundredth of a second).
 
 | Quantity | Near the Earth | Near the Moon | Landing |
 |---|---|---|---|
@@ -193,13 +195,13 @@ Why only three terms? Each extra term costs one more multiplication and addition
 | 3 terms, the AGC's constants | 0.00011 | about 2 |
 | The same, as the machine ran it (constants and every product cut to 14 bits) | 0.00025 | about 4 |
 
-The AGC's constants are not the textbook ones. They were fitted to keep the error small across the whole range instead of perfect near zero, the kind of recipe Cecil Hastings published in his 1955 book *Approximations for Digital Computers*. In exact arithmetic the AGC's three terms beat four textbook ones. As the machine ran them, the worst error is about four steps of the last bit, near 88 degrees. Above about 88.6 degrees the doubled answer would no longer fit in the word. The routine expects that overflow: it catches it and returns the largest value a word can hold, just under one ([lines 40-70](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc#L40-L70)). The listing does not say who chose the constants or how.
+The AGC's constants are not the textbook ones. They were fitted to keep the error small across the whole range instead of perfect near zero, the kind of recipe Cecil Hastings published in his 1955 book *Approximations for Digital Computers*. In exact arithmetic the AGC's three terms beat four textbook ones. As the machine ran them, the worst error is about four steps of the last bit, near 88 degrees. Above about 88.6 degrees the doubled answer would no longer fit in the word. The routine expects that overflow, catches it and returns the largest value a word can hold, just under one ([lines 40-70](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc#L40-L70)). The listing does not say who chose the constants or how.
 
 </details>
 
 Where a calculation needed more, it paid for more. The interpreter's double-precision sine sets up, in its comment's words, "TO EVALUATE HASTINGS POLYNOMIAL", a "FOURTH ORDER POLYNOMIAL" with five two-word constants ([INTERPRETER.agc, lines 2682-2697](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2682-L2697)). In ordinary arithmetic it comes within about five billionths of the true sine.
 
-Yet the navigation loop during engine burns, the landing included, used the short sine. Its routine QUICTRIG is "INTENDED FOR GUIDANCE CYCLE USE WHERE TIME IS CRITICAL". It calls the three-term routine, then halves each answer and stores it as a two-word number, "SCALE DOWN TO MATCH INTERPRETER OUTPUTS" ([POWERED_FLIGHT_SUBROUTINES.agc, lines 127-143](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L127-L143)). The angles it starts from are gimbal readings, each a single word, so a longer sine could not have recovered digits the input never had. How much time the swap saved is measured in [Math Against the Clock](16-math-against-the-clock.md).
+Yet the navigation loop during engine burns, the landing included, used the short sine. Its routine QUICTRIG is "INTENDED FOR GUIDANCE CYCLE USE WHERE TIME IS CRITICAL". It calls the three-term routine, then halves each answer and stores it as a two-word number, "SCALE DOWN TO MATCH INTERPRETER OUTPUTS" ([POWERED_FLIGHT_SUBROUTINES.agc, lines 127-143](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L127-L143)). The angles it starts from are gimbal readings, each a single word, so a longer sine could not have recovered digits the input never had.
 
 ## Storing only the change
 
@@ -229,6 +231,7 @@ One routine promised its answer in twenty tries at a fifth of a second each, on 
 - [x] 2026-12-04 review fixes, each checked in the source: sine table split into exact-arithmetic and machine rows (stored constants FIXED-FIXED :131/181/208 octal comments; tools/post4/spsin_machine.py); overflow is detected and used (SPSIN TS skip and ARG90, SINGLE_PRECISION_SUBROUTINES.agc:40-70); LSPOS stores amplitude and phase (the phases AARG, BARG, CARG, LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc:82), so the "saves a word" claim is cut; MUNFLAG line and the flag citations moved out; TIME_OF_FREE_FALL quote is line 189; ZONE3LIM is a firing-time limit (ERASABLE_ASSIGNMENTS.agc:1927); OVFIND covers any interpretive overflow; TEPHEM is the time from 1 July before launch (:92-93); QUICTRIG reframed (single-word gimbal angles); one's complement stated; 30-degree table labeled as our model in the text; stored constants shown; error split stated; scale section moved before the sine.
 - [x] 2026-12-05 orchestrator: the owner's key sentence ("Precision is not a property...") restored above the answer paragraph; the frame's no-moral rule does not override the owner's own line. "The only one in the series" dropped (00 and 15 also name hand-planned memory overlays as retired).
 - [x] 2026-12-05 three-track pass: the re-asked question ("How do you fly to the Moon on a computer that cannot move a decimal point?") cut from the opening (laptop and distance-to-the-Moon opening kept); the closing's five-item summary cut to the laptop against two of the AGC's choices, still ending on the owner's sentence; Next teaser unchanged (a concrete Lambert hook).
+- [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: "How much time the swap saved is measured in Math Against the Clock" cut (05 never measures it); scales lead-in now stands with the fold closed (the power-of-two note moved inside the fold, the table lead-in no longer ends in a colon); 15-bit word gains "plus a check bit that arithmetic never sees" to match 01; "28 bits for the size"; SCALED AT sentence reordered; the overflow colon setup cut. Rejected: "until this article" -> "until I read this code" (owner's first-person line, left for the owner). Not done: calculator caveat on the sine table (could); bit-ruler figure.
 - [ ] Figures (publisher): static "bit ruler" and a sine error chart; fix the tab-aligned scale header for phones.
 
 - [ ] Re-run the 30-degree walk-through on yaAGC (SPSIN with A = 2731, octal 05253) and correct the table if any last digit differs (our model truncates each product to 14 bits; the real MP and DDOUBL keep more of the low word).

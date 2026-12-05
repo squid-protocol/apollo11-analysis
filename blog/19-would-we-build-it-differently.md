@@ -24,22 +24,22 @@ methods are a lost art, they had no libraries, and no new language makes the har
 
 ## A reset on Mars
 
-In July 1997, soon after it landed, NASA's Mars Pathfinder lander began resetting its computer, losing data each time. Every part of what went wrong, and of the fix, has a counterpart in Apollo 11's lunar module computer of 1969.
+In July 1997, soon after it landed, NASA's Mars Pathfinder lander began resetting its computer, losing data each time. Every part of what went wrong has a counterpart in Apollo 11's lunar module computer of 1969.
 
 Engineers at JPL reproduced the problem on a copy of the hardware on Earth. A low-priority task held a shared resource that a high-priority task needed, and medium-priority tasks kept the low-priority one from finishing and letting go. A check that the high-priority work finished on time caught the stall and reset the machine. The fix went up from Earth as a small software patch that changed one setting in the operating system and switched on *priority inheritance*. With it, a task holding a resource borrows the priority of the most urgent task waiting for it.
 
-Apollo's computer too ran work by priority, guarded shared data with a lock, had a hardware watchdog, and recovered by restarting. Its programmers worked with the hardware as the limit and with no library of other people's code to call. Hardware has since lifted most of those limits. The test here is whether a team handed MIT's brief today would build the software differently.
+Apollo's computer too ran work by priority, guarded shared data with a lock, had a hardware watchdog, and recovered by restarting. Its programmers' limit was the hardware, and they wrote every routine themselves. Hardware has since lifted most of those limits. The test here is whether a team handed MIT's brief today would build the software differently.
 
 ## The question, and how we test it
 
-We expected the answer to be "mostly the same", and the sections below test that expectation instead of assuming it. A design counts as drastically different if it changes at least one of four things:
+We expected the answer to be "mostly the same". To test it, we look at four parts of the design and ask whether a modern team would change each:
 
 1. **Scheduling:** how the computer decides what runs next.
 2. **Memory:** who owns each piece of memory, and when that is decided.
 3. **Recovery:** what happens when something goes wrong.
 4. **Language and checking:** what the program is written in, and how it is checked.
 
-For each, we compare the flown program with how flight software is built now, and say what stayed, what hardware retired, and what modern teams added. The short version is this table.
+For each, we compare the flown program with how flight software is built now, and say what stayed, what hardware retired, and what modern teams added.
 
 | Apollo 11, 1969 | Today | Still used? |
 |---|---|---|
@@ -53,6 +53,7 @@ For each, we compare the flown program with how flight software is built now, an
 | Binary points placed by hand | Floating-point hardware | Retired by hardware, except on small chips |
 | Memory banks and overlays | Large flat memory | Retired by hardware |
 | Assembly language, read by reviewers | Higher-level languages, analyzers, reviewers | Changed |
+| Program woven into rope, fixed at launch | Software that can be patched in flight | Changed |
 
 ## Scheduling: priority, with the timetable coming back
 
@@ -60,20 +61,19 @@ The lunar module's computer ran two kinds of work ([Math Against the Clock](16-m
 
 A modern flight computer runs a real-time operating system that does the same jobs with stronger tools. The operating system forces a switch at any instruction, instead of waiting for the running code to check. Shared data sits behind locks, and the locks bring Pathfinder's failure with them. Apollo's lock could in principle have produced the same kind of stall, though the flown program kept its use narrow.
 
-The bigger change runs the other way. MIT's Hal Laning, who designed the Executive, avoided a fixed timetable, a "boxcar" executive in Don Eyles's word, in which every piece of work gets a fixed slot in a fixed cycle. Even so, the flown program mixed the two, with navigation tied to a two-second beat and everything else by rank ([Math Against the Clock](16-math-against-the-clock.md), "Timetable or priority"). Modern flight software leans further toward the timetable. JPL's F Prime and NASA's core Flight System can run their regular work in fixed-rate groups driven by a clock, and avionics built to the ARINC 653 standard gives each application a fixed slice of every cycle. A timetable is easier to check, and checking has become the expensive part.
+The bigger change runs the other way. MIT's Hal Laning, who designed the Executive, avoided a fixed timetable, a "boxcar" executive in Don Eyles's word, in which every piece of work gets a fixed slot in a fixed cycle. Even so, the flown program mixed the two, with navigation tied to a two-second beat and everything else by rank ([Math Against the Clock](16-math-against-the-clock.md), "Timetable or priority"). Modern flight software leans further toward the timetable. JPL's F Prime and NASA's core Flight System can run their regular work in fixed-rate groups driven by a clock. Avionics built to the ARINC 653 standard goes further and gives each application a fixed slice of every cycle. A timetable is easier to check, and checking has become the expensive part.
 
 <details class="curious">
 <summary>For the curious: the theory that came later</summary>
 
 The theory behind proving that a priority schedule meets its deadlines, rate-monotonic scheduling, was published by Liu and Layland in 1973, four years after the landing. In practice teams still measure how long each piece of work takes and keep a margin, much as MIT estimated what each long calculation cost and fitted the work into the two-second beat.
-
-
 </details>
+
 ## Memory: owned before flight
 
 The Executive kept each active job in a *core set*, and the lunar module had eight, "EIGHT SETS OF 12 REGISTERS EACH" ([ERASABLE_ASSIGNMENTS.agc, line 395](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L395)). Jobs that used the vector interpreter also needed one of five scratch areas, called *VAC areas*. The Executive lent core sets and VAC areas to jobs as they ran, from a pool whose size was fixed before flight. Every one of the 2,048 words of writable memory had owners decided before flight, and programs that never ran together took turns in the same words, an arrangement called an *overlay* ([Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md)).
 
-Safety-critical code today makes the same choice by rule. Gerard Holzmann's "Power of 10" rules, written at NASA's Jet Propulsion Laboratory, forbid handing out memory after start-up, because memory fixed at build time can be checked and memory handed out in flight cannot. Perseverance's flight computer, a RAD750, has about 65,000 times the lunar module's writable memory and about 29,000 times its program memory, so overlays are gone. They took a class of faults with them: our [tooling study](18-would-modern-tooling-have-helped.md) found three flown faults that were clashes in shared memory.
+Safety-critical code today makes the same choice by rule. Gerard Holzmann's "Power of 10" rules, written at NASA's Jet Propulsion Laboratory, forbid handing out memory after start-up, because memory fixed at build time can be checked and memory handed out in flight cannot. Perseverance's flight computer, a RAD750, has about 65,000 times the lunar module's writable memory and about 29,000 times its program memory, so overlays are gone. Our [tooling study](18-would-modern-tooling-have-helped.md) found three flown faults that were clashes in shared memory, and two of them were overlays, a kind of fault that flat memory removes. The third, one name written by a radar routine and by the crew's keyboard, needed no overlay.
 
 ## Recovery: restarts, spares and safe mode
 
@@ -85,18 +85,18 @@ Two parts of Apollo's recovery did not age well. The tables of where to resume w
 
 ## Where modern teams did build differently
 
-Four additions change the picture, and they are real.
+Modern teams did add four things.
 
 - **Spare computers.** The lunar module carried one main computer and a separate, simpler Abort Guidance System that could abort a landing and fly the ascent if the main one failed. The Space Shuttle went further, with four computers running the same software and comparing results, plus a fifth running separately written backup software. Crewed and critical spacecraft still fly redundant computers.
 - **Safe mode.** For most faults, Apollo's programmers chose to keep going ([Carry On](12-carry-on.md)). A robotic spacecraft today usually does the opposite, except during events such as a landing or an orbit insertion. It stops what it is doing, turns to keep its power and its radio link to Earth, and waits for instructions.
 - **Walls between programs.** Partitioned avionics gives each application its own memory and its own slice of time, so one cannot starve or overwrite another. That would not have stopped the rendezvous radar, which stole cycles in the hardware below any software. It does stop the software version of the same problem.
 - **Checking tools.** Model checkers explore every ordering of concurrent events in a model of the design, which is where timing bugs hide, and Holzmann's SPIN is one. Static analyzers and code generated from verified models also catch faults before flight.
 
-All four sit around the core. None of them replaces the priority scheduler, the memory owned before flight, the checkpoints and the restart, or the plan for what to drop.
+All four are built around Apollo's design. Memory owned before flight, the checkpoints and the restart, and the plan for what to drop are all still there, and a priority scheduler still runs beneath the timetables.
 
 ## What better tools buy
 
-A modern language would make the code easier to read and review, and some faults could not be written in it at all. To count them, three readers sorted the 25 known faults that flew on Apollo 11, each working alone: two Claude agents and one Gemini agent. For each fault they named the cheapest modern technique that would have caught it before flight, if the team did not already know about the fault. The categories and the scoring were written down before any reader started ([methods](methods/13-the-bugs-that-flew.md#the-fault-sort-post-15)).
+A modern language would make the code easier to read and review, and some faults could not be written in it at all. To count them, three AI models sorted the 25 flown faults from [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md), each working alone: two Claude agents and one Gemini agent. No person repeated the sort to check it. <!-- EDITOR: methods page and research/fault-sort/ record no human check of the sort; owner to confirm this sentence or name the person who checked it. --> For each fault they named the cheapest modern technique that would have caught it before flight, if the team did not already know about the fault. The categories and the scoring were written down before any reader started ([methods](methods/13-the-bugs-that-flew.md#the-fault-sort-post-15)).
 
 | Cheapest technique that catches it | All three agree | Majority of three |
 |---|---|---|
@@ -106,19 +106,21 @@ A modern language would make the code easier to read and review, and some faults
 | Only someone who knows the intended behavior | 10 | 11 |
 | A design choice, not a defect | 1 | 1 |
 
-The readers agreed on 22 of the 25 faults, and the Gemini reader agreed with each Claude reader at least as often as the two Claude readers agreed with each other. Modern tools reach about half the faults, 11 to 13 of 25. The language and analyzer catches are mostly faults born of 1960s tricks, such as a jump that lands in the middle of the wrong kind of code, or two programs sharing cells to save memory. The model-checking catches are restart and timing faults, and those need someone to write a model of the design first. The other 11 needed someone who knew what the program was supposed to do: a wrong alarm class, a deadband left from an earlier phase, a radar check that raised a false alarm during a routine zeroing. Our [tooling study](18-would-modern-tooling-have-helped.md)'s three simple text checks caught 4. The 25 are only the faults that got past MIT's testing, and the readers knew each one had been found, which favors the tools.
+The readers agreed on 22 of the 25 faults, and the Gemini reader agreed with each Claude reader at least as often as the two Claude readers agreed with each other. Modern tools reach about half the faults, 11 to 13 of 25. The language and analyzer catches are mostly faults born of 1960s tricks, such as a jump that lands in the middle of the wrong kind of code, or two programs sharing cells to save memory. The model-checking catches are restart and timing faults, and those need someone to write a model of the design first. The other 11 needed someone who knew what the program was supposed to do. They include a wrong alarm class, a deadband left over from an earlier phase, and a radar check that raised a false alarm during a routine zeroing. Our [tooling study](18-would-modern-tooling-have-helped.md)'s three simple text checks caught the 4 they were built around, and none of the other 21. The 25 are only the faults that got past MIT's testing, and the readers knew each one had been found, which favors the tools.
 
 A better language buys fewer bugs of some kinds. It buys no memory and no machine time, and those were Apollo's bottlenecks. The faults that hurt modern missions include the old kinds too. Ariane 5 broke up in 1996 when a number too large for its 16-bit slot overflowed in reused code, and both inertial units failed the same way because they ran the same software. Mars Climate Orbiter was lost in 1999 when one team's software produced pound-seconds and another's expected newton-seconds. Apollo's programmers fought those same two kinds of mistake by hand, in the scale notes in the margins of their code ([Every Bit Had a Price](15-every-bit-had-a-price.md)).
 
 ## Where the bottleneck went
 
-Hardware retired the practices built to save memory and time. The interpreter that let a third of the program fit in memory, at about a twentieth of the speed ([A Computer Inside the Computer](09-computer-inside.md)), gave way to compiled code; spacecraft still fly interpreters, now for command scripts that operators write. Floating-point hardware, with its number format standardized as IEEE 754 in 1985, took over most of the hand-placed binary points. Wider addresses ended memory banks, and abundant memory ended overlays. Placing binary points by hand survives mainly on small chips, and planning which programs share each word of memory is a lost art.
+Hardware retired the practices built to save memory and time. The interpreter that let a third of the program fit in memory, at about a twentieth of the speed ([A Computer Inside the Computer](09-computer-inside.md)), gave way to compiled code. Spacecraft still fly interpreters, now for command scripts that operators write. Floating-point hardware, with its number format standardized as IEEE 754 in 1985, took over most of the hand-placed binary points. Wider addresses ended memory banks, and abundant memory ended overlays. Placing binary points by hand survives mainly on small chips, and planning which programs share each word of memory is a lost art.
 
-The design MIT built around those limits is still the core of flight software, with walls, spares and checks added around it. No new language or algorithm has made scheduling, recovery or the choice of what to drop easy. The work moved to checking far more software than Apollo carried, in more combinations, on hardware whose timing is harder to predict.
+Scored part by part, our expectation holds for two of the four. Memory is still owned before flight, and recovery still restarts from checkpoints, now with safe mode beside it. Scheduling was rebalanced, with the priority scheduler now running beneath a timetable, and the language and its checking have changed outright. The four tests are broad, and they miss parts of a modern flight program that Apollo had nothing like, such as onboard command scripts and code that can be patched in flight. No new language or algorithm has made scheduling, recovery or the choice of what to drop easy. The work moved to checking far more software than Apollo carried, in more combinations, on hardware whose timing is harder to predict.
 
-The line between the machine and its people did turn around. Apollo 11's computer kept flying through five alarms and left the go or abort call to a guidance officer in Houston. A robotic spacecraft with no crew aboard more often goes into safe mode when something serious goes wrong, and waits for Earth to answer.
+On spacecraft with no crew, the line between the machine and its people has moved. Apollo 11's computer kept flying through five alarms and left the go or abort call to a guidance officer in Houston. A robotic spacecraft more often goes into safe mode when something serious goes wrong, and waits for Earth to answer. A crewed vehicle today would be the fairer comparison, and we did not make it.
 
-The two fixes traveled differently. Apollo 11's lunar module could not take new code in flight, because its program was woven into rope. The fix for the radar that stole its time, PCR 848, flew about four months after the landing, in Apollo 12's rope. Pathfinder's fix went up from JPL as a patch that changed one setting.
+Most of Apollo 11's code was already in earlier missions' programs ([Frequent Flyers](07-frequent-flyers.md)), and reused code still flies, at the cost Ariane 5 showed. MIT tracked its faults on typed anomaly reports and change requests, and its programmers signed routines in the margins ([The People in the Code](10-the-people-in-the-code.md)). A team today keeps both records in version control and an issue tracker. The outside reading TRW's engineers gave MIT's listings now has a NASA home of its own, the Independent Verification and Validation facility founded in 1993.
+
+The two fixes traveled differently. Apollo 11's lunar module could not take new code in flight, because its program was woven into rope. Pathfinder's fix went up from JPL as a patch that changed one setting. The fix for the radar that stole Apollo 11's time ([Program Alarm](04-program-alarm.md)), PCR 848, flew about four months after the landing, in Apollo 12's rope.
 
 ---
 
@@ -134,6 +136,7 @@ The map of all fifteen posts, and the 36,864 woven words where the teardown bega
 - [x] 2026-12-04: the guess replaced by the registered three-reader fault sort (research/fault-sort/RESULTS.md; owner asked for the Gemini reader).
 - [x] 2026-12-05: series frame applied (blog/outlines/series-frame-2026-12-05.md): subtitle is the frame question; the opening paragraph poses it; the owner's theme (hardware as the limiter, no libraries, the lost arts) named in the opening and in "Where the bottleneck went"; the last paragraph answers the series question as a callback to 00; footer back to 00.
 - [x] 2026-12-05 three-track pass: opening no longer re-asks the dek (Pathfinder scene, then the test stated as a sentence; "This post tests" reworded); closing paragraph that listed the surviving methods cut (it echoed 00 item for item; "Where the bottleneck went" already says what stayed and what went); the trust line now turns before the end (safe mode, in brief, since the body's Safe mode bullet tells it); the last line is Pathfinder's one-setting patch beside PCR 848 in Apollo 12's rope; footer teaser replaced (it described The People in the Code, left from the old order).
+- [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: the four-part test no longer says one change makes a design "drastically different"; it is scored in "Where the bottleneck went" and reported as it comes out (memory and recovery stayed, scheduling and language/checking changed), with one sentence conceding the tests are broad (onboard command scripts, in-flight patching); "still the core of flight software" cut and "None of them replaces the priority scheduler" rescoped (the scheduler now runs beneath timetables); opening's "and of the fix" cut (Apollo could not take the patch); table row added for rope vs in-flight patching; overlay claim corrected (LNY-66 and LNY-74 were overlays, LNY-81 was one name with two writers: research/fault-sort/RESULTS.md, catalogue rows 1, 5, 22); "caught 4" -> the 4 the checks were built around and none of the other 21; fault-sort readers named as AI models in the first sentence and "No person repeated the sort" stated (methods page records none; EDITOR note for the owner); trust paragraph scoped to uncrewed craft, with the crewed comparison named as not made; record track answered (reuse with Frequent Flyers and Ariane 5, faults and signatures with The People in the Code, version control, NASA IV&V now used in the body); last two sentences reversed so the series ends on Apollo 12's rope, PCR 848 kept to one clause + link to Program Alarm; three long sentences split; "instead of assuming it", "The short version is this table.", "and they are real" and "did turn around" cut; "no library of other people's code" no longer repeats 00. Rejected: none.
 - [x] 2026-12-04: eight-reviewer pass applied (structure, concessions, Kepler lock, hardware watchdog, P64 restart limit, language claim scoped, "millions" removed, "five times" confirmed against Program Alarm).
 
 ## Sources

@@ -4,7 +4,10 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Taking Apart the Software That Landed on the Moon</title>
+  <meta name="description" content="A teardown of the two programs that
+flew Apollo 11, read three ways." />
+  <title>Taking Apart the Software That Landed on the Moon | Apollo 11,
+read from its code</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -36,51 +39,47 @@ Frame: blog/outlines/series-frame-2026-12-05.md (trial branch series-frame-trial
 theme after the series-framing review (blog/reviews/series-framing-2026-12-05/). Every fact here is told, with its
 source, in the post it links to; this page adds no new claim.
 -->
-<p>This series is a teardown. We took the source code of the two
-programs that flew Apollo 11, Comanche 055 in the command module and
-Luminary 099 in the lunar module. Then we read it the way an engineer
-reads someone else’s product, routine by routine, with a code scanner
-and by eye. The code is public, transcribed line by line from printed
-listings by the Virtual AGC project. Read that closely, the code tells
-three stories, and the series follows each in turn.</p>
-<p>The first is the wall everyone was working against. Each guidance
-computer held its programs in 36,864 words of memory, woven into wire
-before launch and impossible to change in flight. Everything that
-changed during the flight, from the spacecraft’s position to the crew’s
-last keystroke, had to fit in 2,048 words more. The processor could not
-multiply two vectors or move a decimal point. There was no operating
-system of the kind you know, no files, no disk and no library of other
-people’s code to call. Every tool the programmers needed, they built,
-and the opening posts take those tools apart to see how each one got
-around something the hardware would not do.</p>
+<p>Apollo 11 flew on two programs, one in each spacecraft’s guidance
+computer: Comanche 055 in the command module and Luminary 099 in the
+lunar module. Their source code is public, transcribed line by line from
+printed listings by the Virtual AGC project. We took it apart the way an
+engineer reads someone else’s product, routine by routine, with a code
+scanner and by eye. Read that closely, the code tells three stories.</p>
+<p>Each guidance computer held its programs in 36,864 words of memory,
+woven into wire before launch and impossible to change in flight.
+Everything that changed during the flight, from the spacecraft’s
+position to the crew’s last keystroke, had to fit in 2,048 words more.
+The processor could not multiply two vectors or move a decimal point.
+There was no operating system of the kind you know, no files, no disk
+and no library of other people’s code to call. The programmers built
+every tool they needed, and the first five posts take those tools apart
+to see how each one got around something the hardware would not do.</p>
 <!-- EDITOR (owner): a possible aside here about a friend, a former NASA engineer who did all of that math and now leads instrument design. Owner is thinking it over; leave the slot empty until he decides. -->
-<p>Hardware got better, and most of that wall came down. Many of the
-answers stayed. When a modern system runs short of time or memory, its
-engineers still reach for the ideas the Apollo programmers wrote by
-hand. A scheduler runs the most important work first. Each task gets a
-time budget. There is a plan for what to drop when there is too much to
-do, and there are checkpoints to restart from. Other answers really are
-gone. Almost nobody today places a decimal point by hand, or plans which
-jobs may share each word of memory. Better hardware retired those
-skills. The last two posts sort the survivors from the lost arts.</p>
-<p>The second story is about trust. The lunar module’s computer flew
-most of the landing, and it was built to keep going through trouble. It
-also handed the hardest calls back to people. When the alarms went off
-during the descent, it fell to a 26-year-old guidance officer in Houston
-to say go or abort. When something failed, no automatic answer in the
-code turned off a burning engine. That was left to the crew. Where that
-line sat, and why, runs through the middle of the series.</p>
-<p>The third story is the record the code keeps of the people who made
-it. The programmers signed their work and left their arguments, their
-jokes and their worries in its margins. MIT kept a record of the faults
-that flew anyway, and of why each one was judged safe to fly. The code
-also shows which parts were written for this flight and which had flown
-before.</p>
+<p>Inside those limits, the lunar module’s computer flew most of the
+landing, and it was built to keep going through trouble. It also handed
+the hardest calls back to people. When the alarms went off during the
+descent, it fell to a 26-year-old guidance officer in Houston to say go
+or abort. If something failed while the engine was burning, no automatic
+answer in the code turned the engine off. That was left to the crew.
+Where that line sat, and why, runs through the middle posts.</p>
+<p>The code also keeps a record of the people who made it. They signed
+their work and left their arguments, their jokes and their worries in
+its margins, and a comment still greets anyone entering the engine-burn
+program with “HELLO THERE.” By our count from MIT’s paperwork, 25 faults
+flew in the lunar module’s program and were fixed by Apollo 12. Most
+were known before launch, and the paperwork says why those were allowed
+to fly. The code also shows which parts were written for this flight and
+which had flown before.</p>
+<p>Hardware got better, and most of those limits fell away. The last two
+posts ask which of the programmers’ answers came down with it, and which
+a flight programmer today would still recognize.</p>
 <h2 id="how-to-read-the-series">How to read the series</h2>
 <p>The posts run in three tracks, each with its own question, and a
 closing pair holds the methods up against today’s practice. Each post
-takes one piece of its track’s question and follows it to an answer. The
-posts about the flight itself carry a still from a cartoon of the
+takes one piece of its track’s question and follows it to an answer. If
+you came for the landing, you can start with <a
+href="04-program-alarm.html">Program Alarm</a> and come back to the
+machine later. Several posts carry a still from a cartoon of the
 mission, showing where the spacecraft were and what each computer was
 running. Every code quote links to its line in the source, and each post
 has a “How we measured” page for readers who want the method.</p>
@@ -115,7 +114,8 @@ code should protect astronauts from their own mistakes.</li>
 it was made, reused, fixed and signed?</p>
 <ul>
 <li><a href="17-the-bugs-that-flew.html">The Bugs That Flew to the
-Moon</a>: which known faults flew, and why they were allowed to.</li>
+Moon</a>: which faults flew, and why the known ones were allowed
+to.</li>
 <li><a href="11-two-spacecraft-one-program.html">Two Spacecraft, One
 Program</a>: how much of the two programs was one.</li>
 <li><a href="07-frequent-flyers.html">Frequent Flyers</a>: how much of
@@ -127,11 +127,11 @@ what the programmers left of themselves in the margins.</li>
 ours?</p>
 <ul>
 <li><a href="18-would-modern-tooling-have-helped.html">Would Modern
-Tooling Have Helped the Apollo 11 Project?</a>: what today’s automatic
-checks would have caught, and at what cost.</li>
+Tooling Have Helped the Apollo 11 Project?</a>, on what today’s
+automatic checks would have caught, and at what cost.</li>
 <li><a href="19-would-we-build-it-differently.html">Does the Apollo 11
-Architecture Stand Up to Modern-Day Standards?</a>: which methods are
-still ours, and which are gone.</li>
+Architecture Stand Up to Modern-Day Standards?</a>, on Mars Pathfinder’s
+reset and how much of Apollo’s design flight software still uses.</li>
 </ul>
 <hr />
 <p><strong>Next:</strong> <a href="06-the-fourth-astronaut.html">The
@@ -154,6 +154,22 @@ the record”, each posing its track’s question in prose (the machine
 paragraph points to the closing pair for what survived); “Each post
 takes up one question” now names the tracks; map lists and EDITOR slot
 unchanged.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 series+article
+review (blog/reviews/series-tracks-2026-12-05/) applied: opens on the
+two programs instead of “This series is a teardown.”; ordinal track
+paragraphs (“The first is…”, “The second story…”, “The third story…”)
+now flow as prose, each with an image (the record paragraph gets “HELLO
+THERE.”, from 13’s jokes); “each one was judged safe to fly” replaced by
+the 25 as defined (fixed by Apollo 12, most known before launch, why the
+known ones flew); the “Hardware got better” paragraph now only poses the
+closing pair’s question (scheduler/budget/drop list, “Almost nobody…by
+hand” and “lost arts” cut, so 15 owns the answer); Program Alarm named
+as a door for landing readers; “The posts about the flight itself carry
+a still” -&gt; “Several posts” (05, 11, 12 also carry stills); the 17
+map line no longer calls all 25 “known”; the two question-title map
+lines lose “?:” and the 15 line no longer repeats the track question;
+announcing clause “and the series follows each in turn” cut. Rejected:
+none. Kept: subtitle, map lists, EDITOR slot.</label></li>
 </ul>
 </body>
 </html>

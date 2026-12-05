@@ -4,7 +4,10 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Would Modern Tooling Have Helped the Apollo 11 Project?</title>
+  <meta name="description" content="Would today's automatic checks have
+caught the faults that flew, and at what cost?" />
+  <title>Would Modern Tooling Have Helped the Apollo 11 Project? |
+Apollo 11, read from its code</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -43,42 +46,48 @@ Credit rule: the faults are MIT's and its reviewers' findings from 1969; the che
 Judged today · 1 of 2
 </p>
 <blockquote>
-<p><strong>Draft.</strong> The answer key is MIT’s own record of 25
-faults in Apollo 11’s lunar module program, written down in 1969 and
-fixed by Apollo 12. The checks were written down before we ran them, and
-two later corrections are dated and published.</p>
+<p><strong>Draft.</strong> The answer key is our count, from MIT’s 1969
+records, of 25 faults in Apollo 11’s lunar module program that Apollo
+12’s program had fixed. The checks were written down before we ran them,
+and two later corrections are dated and published.</p>
 </blockquote>
 <h2 id="flags">1,411 flags</h2>
 <p>An engineer is handed 1,411 flags, raised by automatic checks run
 over the program that landed Apollo 11. Each one points at code that
 might be a mistake, and each needs a person to decide it. A few of them
 mark faults that really flew to the Moon. In a sample we read, about
-seven in ten were harmless, and telling the two apart is the engineer’s
-job.</p>
-<p>Until now the series has read the code on its own terms. The last two
-posts set it beside today’s practice, starting with the cheapest help a
-modern team would bring. A <em>linter</em> is a program that reads
-source code and flags patterns that are often mistakes, and the 1,411
-flags come from three simple checks of that kind.</p>
-<p>The answer key is the list of faults told in <a
+seven in ten were harmless, nearly all the rest could not be settled
+from the code, and one was a real hazard. Telling them apart is the
+engineer’s job.</p>
+<p>The last two posts set the code beside today’s practice, starting
+with the cheapest help a modern team would bring. A <em>linter</em> is a
+program that reads source code and flags patterns that are often
+mistakes, and the 1,411 flags come from three simple checks of that
+kind.</p>
+<p>The answer key is the 25 faults told in <a
 href="17-the-bugs-that-flew.html">The Bugs That Flew to the Moon</a>. By
-our count, Apollo 11’s lunar module flew with 25 faults that MIT’s memos
-record and Apollo 12’s program fixed. The first check, an alias check,
-flags <code>ZOOM = P40ZOOMA</code> on its first run, along with 56
-others. That line, the throttle fault in the same post, could have left
-the engine at low thrust after a badly timed restart.</p>
+our count from MIT’s memos, anomaly reports and change requests, Apollo
+11’s lunar module flew with 25 faults that Apollo 12’s program had
+fixed. Most were known before launch, and at least three were reported
+during or after the flight. MIT numbered its anomaly reports for this
+program, LNY-58 to LNY-92, and most of the faults go by those numbers.
+The first check, an alias check, looks for one routine known by two
+names. It flags <code>ZOOM = P40ZOOMA</code> on its first run, along
+with 56 others. That line is the throttle fault from The Bugs That Flew.
+After a badly timed restart, it could have left the engine at low
+thrust.</p>
 <h2 id="three-checks-written-down-first">Three checks, written down
 first</h2>
 <p>Modern teams run automatic checks over their code every time they
-build it. The checks run on the developers’ machines, so they add
-nothing to the flight computer’s load, and they would suit Apollo 11’s
-hardware as well as any. We wrote down three such checks before running
-them on the program that flew:</p>
+build it. The checks run on the developers’ machines and add nothing to
+the flight computer’s load, so Apollo 11’s tiny hardware is no obstacle.
+We wrote down three such checks before running them on the program that
+flew:</p>
 <ul>
 <li><strong>Two names for one routine</strong>, the pattern behind
 <code>ZOOM = P40ZOOMA</code>.</li>
 <li><strong>A cancel or a restart aimed at no scheduled task</strong>,
-where <code>ZOOM</code> led.</li>
+the other half of the <code>ZOOM</code> faults.</li>
 <li><strong>Shared memory with two writers</strong>, meaning two names
 for the same memory, each written by a different part of the
 program.</li>
@@ -102,7 +111,7 @@ timing analysis, which we did not try.</p>
 <tbody>
 <tr class="odd">
 <td>Two names for one routine</td>
-<td>LNY-63 and LNY-64</td>
+<td>LNY-63 and LNY-64, the <code>ZOOM</code> faults</td>
 <td>57</td>
 </tr>
 <tr class="even">
@@ -129,7 +138,9 @@ the other 21 faults in the flown code, and the checks found none of
 them. Most were mistakes of logic and timing, such as a display that
 overwrote another, a step left out, or a guard that asked the wrong
 question. Two were design choices. A text pattern cannot show any of
-those. Even one memory clash slipped through, Jack Garman’s LNY-81,
+those. Even one memory clash slipped through, LNY-81, reported by Jack
+Garman, the NASA engineer who checked the alarm list before the 1202
+call in <a href="04-program-alarm.html">Program Alarm</a>. It got past
 because it involved one name, <code>TANG</code>, written both by a radar
 routine and by the crew’s keyboard.</p>
 <h2 id="the-work-they-make">The work they make</h2>
@@ -139,8 +150,9 @@ fall into 87 groups, so an engineer would face about 166 separate
 questions: 57 aliases, 22 task references and 87 memory groups. We read
 a random sample of 65 flags. One was a real hazard, the known
 <code>ZOOM</code> restart entry. Of 20 memory flags, 14 were harmless by
-design and 6 we could not settle from the code. Weighted across the
-checks, about seven flags in ten were harmless.</p>
+design and 6 we could not settle from the code. Weighted by how many
+flags each check raised, about seven in ten were harmless. Nearly all
+the rest we could not settle from the code.</p>
 <p>Most of that work comes from the memory check. With 2,048 words of
 erasable memory, MIT laid whole sections of memory over one another on
 purpose, because their owners never ran together (<a
@@ -151,10 +163,9 @@ the flags automatically also threw out a real fault. Requiring two fully
 separate writers, for instance, dropped the clash behind LNY-74, because
 one file writes both of its names. A modern team would settle each group
 by hand and then write the answer into the code, overlay by overlay.</p>
-<h2 id="can-we-trust-the-numbers">Can we trust the numbers?</h2>
 <details class="curious">
 <summary>
-For the curious: the limits of these checks
+For the curious: can we trust the numbers?
 </summary>
 <ul>
 <li><strong>The checks are ours and simple.</strong> They read the
@@ -166,18 +177,19 @@ around the <code>ZOOM</code> bugs and one around the two memory clashes,
 so those catches show only that the checks work. The 21 other faults are
 the fair test.</li>
 <li><strong>Two corrections came after the run</strong>, both dated.
-Amendment 1 read each “catch” by hand and found that every catch among
-the 21 was a flag that only sat near a fault. It also credited the
-restart check with LNY-64’s restart entry, which the registered rule
-scored as a miss because the entry sits outside the fault’s listed
-lines. Amendment 2 fixed a gap in our scheduler list, which removed 5
-false flags, grouped the memory flags, and recorded a memory clash the
-checks missed, Jack Garman’s LNY-81. The registered numbers (1,416
-flags) are kept alongside.</li>
+Amendment 1 read each “catch” by hand. Every flag the registered rule
+had scored as catching one of the 21 sat near the fault without pointing
+at it. It also credited the restart check with LNY-64’s restart entry,
+which the registered rule scored as a miss because the entry sits
+outside the fault’s listed lines. Amendment 2 fixed a gap in our
+scheduler list, which removed 5 false flags, grouped the memory flags,
+and recorded a memory clash the checks missed, Jack Garman’s LNY-81. The
+registered numbers (1,416 flags) are kept alongside.</li>
 <li><strong>One person read the sample</strong>, 65 flags, without
 blinding. Of the 20 memory flags read, 6 could not be settled from the
-code, and the sample cannot rule out that up to about 17% of memory
-flags, about 210 of 1,269, are real.</li>
+code, and the sample cannot rule out that up to about 17% of the memory
+flags are real. That is about 210 of 1,269, the 1,332 memory flags less
+the 63 that fall on the lines of a known fault.</li>
 <li><strong>Some writes are invisible to the checks</strong>, such as
 writes through index registers, subroutines or the crew’s keyboard.
 Number scaling and overflow were not checked.</li>
@@ -188,19 +200,21 @@ href="methods/13-the-bugs-that-flew.html#the-three-checks-study">methods
 page</a> gives the rules, both amendments, the counts, and links to
 every flag.</p>
 <h2 id="the-trade">The trade</h2>
-<p>On these three checks, the trade comes out like this. Four of the 25
-flown faults would probably have been stopped before a listing was
-printed, at the price of about 166 questions for engineers who knew
-which programs could run together. The other 21 were found in 1969 by
-tests, simulators and outside reviewers. So was the <code>ZOOM</code>
-line, in a memo TRW’s engineers sent MIT in April 1969 after reading a
-printed listing.</p>
+<p>Of the 21 faults the checks were not built around, they caught none.
+The four they were built for would probably have been stopped before a
+listing was printed, at the price of about 166 questions for engineers
+who knew which programs could run together. Broader tools reach further,
+and the next post sorts all 25 faults by the cheapest modern technique
+that could have caught each. In 1969 the 21 were found by tests,
+simulators, outside reviewers and the flight itself. So was the
+<code>ZOOM</code> line, in a memo TRW’s engineers sent MIT in April 1969
+after reading a printed listing.</p>
 <hr />
 <p><strong>Next:</strong> <a
 href="19-would-we-build-it-differently.html">Does the Apollo 11
 Architecture Stand Up to Modern-Day Standards?</a><br />
-A lander on Mars that kept resetting itself in July 1997, and a fix sent
-up from Earth that Apollo’s woven rope could never have taken.</p>
+A JPL rule against handing out memory in flight, and the same 25 faults
+sorted again.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
 <li><label><input type="checkbox" />Owner: placement (drafted as post
@@ -229,6 +243,23 @@ Moon, with the link, for readers arriving from The People in the Code;
 closing now ends on TRW’s April 1969 listing read (told in post 13);
 teaser for post 15 rewritten around Pathfinder and the
 rope.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 series+article
+review (blog/reviews/series-tracks-2026-12-05/) applied: the 25 defined
+per the series rule (our count from MIT’s records, fixed by Apollo 12,
+four found during or after the flight; draft box no longer says “MIT’s
+own record”); opening and “The work they make” say what the other three
+in ten were (mostly undecided, one real hazard; AMENDMENT-2 section 4);
+LNY, the alias check and Garman glossed at first use; 1,269 explained as
+1,332 less the 63 flags at known faults (RESULTS.md); “Until now the
+series…” signpost and “On these three checks, the trade comes out like
+this.” cut; “The trade” leads with 0 of 21 and points to 15’s fault
+sort; “found by tests, simulators and outside reviewers” now includes
+the flight itself (LNY-89 was seen on Apollo 11); “Can we trust the
+numbers?” heading merged into the fold title; footer no longer gives
+away 15’s rope ending (now a middle hook: Power of 10 and the fault
+sort); “where ZOOM led” and the Amendment 1 sentence rewritten.
+Rejected: none. Not done: a scale for the 166 questions (no source; the
+post gives it as a count of questions).</label></li>
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>
