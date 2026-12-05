@@ -25,7 +25,9 @@ def copy(rel):
     d.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(s, d)
 
 # blog pages, images, methods, stylesheet
-for p in src.glob('blog/[0-9]*.html'): copy(p.relative_to(src))
+SUPERSEDED = {'03-math-in-slices.html', '05-when-to-give-up.html'}   # older drafts, folded into later posts; published only if linked
+for p in src.glob('blog/[0-9]*.html'):
+    if p.name not in SUPERSEDED: copy(p.relative_to(src))
 for p in (src / 'blog/methods').glob('*.html'): copy(p.relative_to(src))
 for p in (src / 'blog/img').rglob('*'):
     if p.is_file() and p.suffix.lower() in WEB | {'.txt'}: copy(p.relative_to(src))
