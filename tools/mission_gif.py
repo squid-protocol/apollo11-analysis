@@ -7,6 +7,8 @@ Mission elapsed times are from the Apollo 11 Mission Report; Eastern times are d
 range zero 13:32:00 GMT, 16 July 1969 (EDT = GMT - 4).
 
 Usage: python3 -I tools/mission_gif.py <repo root>   -> blog/img/06-mission.gif (+ .mp4 if ffmpeg is present)
+       python3 -I tools/mission_gif.py <repo root> --stills   -> also blog/img/stills/phase-NN.png, one "you are here"
+       frame per phase (mid-phase), plus phase-06-alarm.png with the alarm banner lit
 """
 import datetime as dt, math, pathlib, random, shutil, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -411,6 +413,8 @@ def panel(d, i, ph, u, frame):
         d.text((600 + (W - 30 - 600) / 2, y0 + 155), 'PROGRAM ALARM 1202 / 1201  ·  "GO"', fill=WHITE, font=F(13, True), anchor='mm')
 
 
+STILLS = '--stills' in sys.argv[2:]
+still_dir = out_dir / 'stills'
 frames, durations, frame = [], [], 0
 for i, ph in enumerate(PH):
     n = ph['n']
@@ -422,6 +426,15 @@ for i, ph in enumerate(PH):
         panel(d, i, ph, u, frame)
         frames.append(im)
         durations.append(1400 if f == 0 else 90)    # pause on each new title
+        if STILLS:
+            mid = f == n // 2
+            lit = ph['alarm'] and ph['alarm'][0] <= u <= ph['alarm'][1] and (frame // 3) % 2 == 0
+            if mid and not (ph['alarm'] and ph['alarm'][0] <= u <= ph['alarm'][1]):
+                still_dir.mkdir(exist_ok=True); im.save(still_dir / f'phase-{i + 1:02d}.png', optimize=True)
+            if lit and not (still_dir / f'phase-{i + 1:02d}-alarm.png').exists():
+                still_dir.mkdir(exist_ok=True); im.save(still_dir / f'phase-{i + 1:02d}-alarm.png', optimize=True)
+            if ph['alarm'] and f == max(0, int(ph['alarm'][0] * (n - 1)) - 2):
+                still_dir.mkdir(exist_ok=True); im.save(still_dir / f'phase-{i + 1:02d}.png', optimize=True)
         frame += 1
 durations[-1] = 3000
 
