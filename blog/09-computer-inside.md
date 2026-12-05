@@ -35,11 +35,15 @@ METHODS PAGE (moved out of the body):
 - Interpreter shared 99.6% between Comanche 055 and Luminary 099: shared_code/FINDING.md line 19 (outline said 99.7%).
 -->
 
-> **Draft.** Part 2 of 12. Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca. Word counts come from Virtual AGC's assembled listings and our own script; the memory saving near the end is a model, and labeled as one.
+> **Draft.** Part 2 of 12. Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca. Word counts come from Virtual AGC's assembled listings and our own script; the memory saving is a model, and labeled as one.
 
-Apollo 11's guidance computer had no instruction for multiplying two vectors, and navigating to the Moon is mostly vector arithmetic. So the programmers at MIT's Instrumentation Laboratory did something that sounds like a joke. They designed a better computer, one that thought in vectors and matrices, and ran it as a program inside the real one. About a third of the instructions in the flight software were written for that imaginary machine. The real hardware never ran them directly.
+Apollo 11's guidance computer had 36,864 words of program memory, woven into wire before launch and impossible to change in flight ([The Fourth Astronaut](06-the-fourth-astronaut.md) describes the rope). For everything that changed during the flight, it had 2,048 words more. The two programs that flew to the Moon filled 99% of the program memory. Every routine on board, from landing guidance to the keyboard program, was fitted into that space by hand.
 
-You can watch the two machines take turns in one short routine. `DELTIME` works out how long a spacecraft takes to travel part of its orbit, and the Kepler loop, which predicts orbits, calls it on every pass:
+The hardware gave the programmers very little to start from. It had no instruction for multiplying two vectors, and navigating to the Moon is mostly vector arithmetic. So they built each tool they needed out of the few the machine had. They fixed every decimal point by hand and gave each number only the bits it needed ([Every Bit Had a Price](15-every-bit-had-a-price.md)). They had jobs take turns in the same words of working memory; in the command module, one word had five tenants ([Two Thousand Words, Many Tenants](08-many-tenants.md)). It reads like a survival story. Drop a skilled programmer in the wilderness with a knife and some string, and watch them make every other tool on the long walk home.
+
+The most ambitious tool was a whole second computer. The programmers at MIT's Instrumentation Laboratory did something that sounds like a joke. They designed a better computer, one that thought in vectors and matrices, and ran it as a program inside the real one. About a third of the instructions in the flight software were written for that imaginary machine. The real hardware never ran them directly. The imaginary machine ran around twenty times slower than the real one, and it was there to save memory. By our estimate, a model explained below, it saved the lunar module between 3,200 and 11,400 words, 9% to 31% of its program memory.
+
+You can watch the two machines take turns in one short routine. `DELTIME` works out how long a spacecraft takes to travel part of its orbit, and the Kepler loop, which calculates orbits, calls it on every pass:
 
 ```
 DELTIME		EXIT
@@ -64,8 +68,6 @@ The Apollo Guidance Computer was designed to run a spacecraft's equipment: read 
 
 Navigation is mostly vectors. The spacecraft's position is three numbers, its velocity three more, and the guidance platform's orientation a three-by-three table of nine. Each number needed more digits than one word holds, so it took two words, sometimes three. "Take the cross product of position and velocity, then scale it to length one" is two lines on paper and dozens of machine instructions.
 
-All of it had to fit in program memory that could not be changed after it was woven ([The Fourth Astronaut](06-the-fourth-astronaut.md) describes the rope). Apollo 11's two programs fill 99% of it.
-
 ## An imaginary machine
 
 The interpreter is about 2,000 words of real machine code that pretends to be a different computer. That imaginary computer has vectors, matrices and two-word numbers as basic types: `VLOAD` loads a whole vector, `VXV` takes a cross product, `MXV` multiplies a matrix by a vector, and `UNIT` scales a vector to length one. It also has `SQRT`, `SIN` and `COS`.
@@ -78,7 +80,23 @@ The interpreter also chooses the right bank of working memory for each variable 
 
 MIT's design documents say plainly what this was for. Charles Muntz designed and documented the interpreter. He opened his 1965 *Users Guide to the Block II AGC/LGC Interpreter* with the bargain: "The limitations of a space-borne guidance computer indicate the desirability of storage savings at the expense of some execution time ... Such a trade-off may be achieved with an interpreter." ([R-489](https://www.ibiblio.org/apollo/hrst/archive/1687.pdf), p. 1). His first memo on it, in January 1963, was titled "A List Processing Interpreter for AGC4", for an earlier version of the computer. MIT sources credit the idea to Hal Laning, who had written one of the first algebraic compilers, for MIT's Whirlwind computer in the early 1950s.
 
-## Two instructions in every word
+## What it saved: memory (a model)
+
+Each instruction for the imaginary machine, an interpretive operation, takes about 1.4 words of memory on average in the lunar module. Two operation codes share one 15-bit word, and each address takes a word of its own (the section on how it worked, below, takes one word apart). The question is what the same work would have cost in native code, the real machine's own instructions.
+
+Nobody wrote an all-native Apollo program, so the saving can only be estimated. The cost of the native version depends on the operation. Adding 29.9 seconds to the engine's ignition time is three native words ([BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc, lines 227-229](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L227-L229)), about one word per interpretive operation it replaces. Vector work goes the other way. Loading one vector natively takes about nine words, and each cross product would need a call to a shared routine with its setup: ten words or more, where the interpretive version takes one or two.
+
+If the lunar module's 8,263 interpretive operations had each cost 2 native words, the same work would need about 16,500 words. The interpretive code plus the interpreter take about 13,400, a saving of about 3,200 words, 9% of program memory. At 3 words each the saving is about 11,400 words, 31%. The command module comes out at 4,000 to 13,900 words (11% to 38%). Those two rates are our assumption, not a measurement, and the mix of operations decides where the truth falls. With 99% of both memories already used, even the low end is more room than either program had to spare.
+
+<!-- EDITOR: calibrate the 2-3 words per operation by hand-writing native versions of a few real interpretive sequences (one scalar, one vector, one matrix formula). Expert review: the rate should be set per kind of operation (scalar about 1, data moves about 1.4, vector operations several), weighted by the opcode mix in interpreter/summary.json. -->
+
+## What it cost: time
+
+Every interpretive operation pays for the dispatcher, the part of the interpreter that reads each operation and jumps to the native code that carries it out, before any arithmetic happens. According to MIT's own figures, "A double-precision add order in basic machine language takes about 35 microseconds to be executed, while the analogous interpretive language order has been estimated to take about 660 microseconds" ([R-700, Vol. III](https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf), p. 157). For an add, that is about nineteen times slower. Muntz's guide lists the cross product at 4.90 milliseconds ([R-489](https://www.ibiblio.org/apollo/hrst/archive/1687.pdf), p. 55). The code's own note agrees: the two-word multiply, which each cross product calls six times, takes "49 MCT = .573 MS." ([INTERPRETER.agc, line 939](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L939)), at 11.7 microseconds a memory cycle. [Math Against the Clock](16-math-against-the-clock.md) shows the programmers pricing whole routines the same way.
+
+So they chose a language for each job. Just after touchdown, the landing program switches into interpretive code with the comment "TO INTERPRETIVE AS TIME IS NOT CRITICAL" ([THE_LUNAR_LANDING.agc, line 302](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L302)). Inside the Kepler loop, `DELTIME` leaves the interpreter for its two polynomials, the busiest arithmetic in the loop.
+
+## How it worked: two instructions in every word
 
 Interpretive code is small because of its word format. An interpretive operation code is 7 bits, so two fit in one 15-bit word. Each operand, the address of the number to work on, takes a word of its own. Operations on the accumulator alone, such as squaring it, take none. An operation that finds no address word after it takes its number off the stack. A store packs its code and its address into a single word. The interpreter tells the two kinds of word apart by their sign. A word holding two operations is stored inverted, every bit flipped, which makes it negative; a store word is positive ([INTERPRETER.agc, lines 98-101](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L98-L101)).
 
@@ -94,34 +112,6 @@ The first line of the Kepler loop is `KEPLOOP DLOAD DSQ`, "load X, square it" ([
 When the program reaches `TC INTPRET`, the interpreter takes over. Its dispatcher, a routine named `DANZIG` ([INTERPRETER.agc, line 85](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L85)), fetches the next word, unpacks the operation codes, fetches any operands, and jumps to a piece of real machine code for each operation. The native code for `VXV`, the cross product, is 42 words ([line 1269](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L1269)) plus a tail it shares with other operations. Each cross product calls the two-word multiply routine six times. Then control goes back to `DANZIG` for the next operation, until an `EXIT` drops back into native code. One instruction, `RTB`, makes a single call out to a native routine and comes straight back.
 
 Operands take words too, so across the whole lunar module program, interpretive code averages about 1.4 words per operation (0.73 operations per word).
-
-## What it cost: time
-
-Every interpretive operation pays for the dispatcher before any arithmetic happens. According to MIT's own figures, "A double-precision add order in basic machine language takes about 35 microseconds to be executed, while the analogous interpretive language order has been estimated to take about 660 microseconds" ([R-700, Vol. III](https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf), p. 157). For an add, that is about nineteen times slower. Muntz's guide lists the cross product at 4.90 milliseconds ([R-489](https://www.ibiblio.org/apollo/hrst/archive/1687.pdf), p. 55). The code's own note agrees: the multiply it calls six times takes "49 MCT = .573 MS." ([INTERPRETER.agc, line 939](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L939)), at 11.7 microseconds a memory cycle. [Math Against the Clock](16-math-against-the-clock.md) shows the programmers pricing whole routines the same way.
-
-So they chose a language for each job. Just after touchdown, the landing program switches into interpretive code with the comment "TO INTERPRETIVE AS TIME IS NOT CRITICAL" ([THE_LUNAR_LANDING.agc, line 302](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L302)). Inside the Kepler loop, `DELTIME` leaves the interpreter for its two polynomials, the busiest arithmetic in the loop.
-
-The clearest evidence is one routine written both ways. `TRNSPSPD` flips a three-by-three matrix on the stack. In the command module it is interpretive, 19 words ([Comanche 055, ANGLFIND.agc, line 298](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ANGLFIND.agc#L298)):
-
-```
-TRNSPSPD	DLOAD	PDDL		# ENTER WITH MATRIX IN PD LIST
-```
-
-In the lunar module someone rewrote it in native code, a run of nine two-word swaps, 21 words in all ([Luminary 099, ATTITUDE_MANEUVER_ROUTINE.agc, line 682](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ATTITUDE_MANEUVER_ROUTINE.agc#L682)):
-
-```
-TRNSPSPD	EXIT			# ENTER WITH MATRIX AT 0 IN PD LIST
-```
-
-The native version is barely bigger and never goes through the dispatcher. For moving numbers around, the interpreter saved almost nothing, and in the lunar module's attitude code someone decided the speed was worth having. The listing does not say why.
-
-## What it saved: memory (a model)
-
-Nobody wrote an all-native Apollo program, so the saving can only be estimated. The cost of the native version depends on the operation. Adding 29.9 seconds to the engine's ignition time is three native words ([BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc, lines 227-229](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L227-L229)), about one word per interpretive operation it replaces. `TRNSPSPD` comes out about even. Vector work goes the other way. Loading one vector natively takes about nine words, and each cross product would need a call to a shared routine with its setup: ten words or more, where the interpretive version takes one or two.
-
-If the lunar module's 8,263 interpretive operations had each cost 2 native words, the same work would need about 16,500 words. The interpretive code plus the interpreter take about 13,400, a saving of about 3,200 words, 9% of program memory. At 3 words each the saving is about 11,400 words, 31%. The command module comes out at 4,000 to 13,900 words (11% to 38%). Those two rates are our assumption, not a measurement, and the mix of operations decides where the truth falls. With 99% of both memories already used, even the low end is more room than either program had to spare.
-
-<!-- EDITOR: calibrate the 2-3 words per operation by hand-writing native versions of a few real interpretive sequences (one scalar, one vector, one matrix formula). Expert review: the rate should be set per kind of operation (scalar about 1, data moves about 1.4, vector operations several), weighted by the opcode mix in interpreter/summary.json. -->
 
 ## Where each language lives
 
@@ -162,6 +152,7 @@ The interpreter saved program memory. Working memory was tighter still, 2,048 wo
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post02-computer-inside-2026-12-04.md): 2 corrections; "Kepler loop" named where first used, one comma added to stop a misreading.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post02-computer-inside-2026-12-04.md): long sentences in the interpreter and cost sections split, superbank caveat moved to a footnote, 0.73-per-word line reframed, colon setups and the profiler "lesson" frame cut.
 - [x] 2026-12-04 review fixes, checked in source and summary.json: "one 15-bit word at a time" corrected (DCA/DAS/DXCH); savings model no longer anchored on the add (1 word per op); cross product costed as a call, not 42 words; VXV "plus a shared tail"; sign rule for opcode vs store words (INTERPRETER.agc:98-101); +1 offset frees zero for EXIT (:110); superbank caveat; RTB named; "every word" claims dropped; table moved to METHODS with the 36,220-of-36,539 split; Kepler price quote replaced by a link (post 5 owns it); TRNSPSPD pair added with word counts; landing guidance and SERVICER shares qualify the math/control split; 99.6% shared line; JVM framing replaced by Speedcoding and SWEET16; third lesson cut; links by title.
+- [x] 2026-12-05 owner review (print copy) applied: opening rewritten to lead with the memory limit (savings figure from the model, 9% to 31% LM); sections reordered to saved / cost / how it worked; TRNSPSPD both-ways section cut (the methods page and the METHODS comment above still describe it, and post 11 tells it); "predicts orbits" to "calculates orbits".
 - [ ] Laning: "had written one of the first algebraic compilers, for MIT's Whirlwind computer in the early 1950s" (the Laning-Zierler system, 1954; Knuth and Trabb Pardo, "The Early Development of Programming Languages", 1976). Confirm and cite; the Mars-probe clause is cut (fact-check 2026-12-03).
 - [ ] Speedcoding (IBM 701, 1953, Backus) and SWEET16 (Wozniak, 1977): confirm dates and add sources.
 - [ ] Owner call: the outline's takeaway names Java and Python; the HN review says their motive is portability, not space. The text keeps them as "same mechanism, different motive".
