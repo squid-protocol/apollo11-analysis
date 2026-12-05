@@ -90,7 +90,9 @@ The AGC read every word as a fraction, with the binary point (the base-two versi
 
 A firing-time limit in the lunar module's thruster code shows the idea at its smallest, "17.5 MS, SCALED AT 4 SECONDS" ([AOSTASK_AND_AOSJOB.agc, line 629](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/AOSTASK_AND_AOSJOB.agc#L629)). The word holds 17.5 milliseconds divided by 4 seconds, about 0.0044. At that scale one step of the word is a quarter of a millisecond, and nothing longer than 4 seconds fits.
 
-The landing position shows the cost. At a scale of 2<sup>24</sup> meters, one word would move in steps of 1,024 meters, far too coarse to land with. So positions, velocities and times took two words, read together as one number with 28 bits for the size. Programmers called this double precision. At 2<sup>24</sup> meters it gives a range of about 16,800 km and a step of about 6 cm. By our count the phrase "SCALED AT" appears 194 times in Luminary 099 and 68 times in Comanche 055, and the programmers wrote scales in other ways too.
+The landing position shows the cost. At a scale of 2<sup>24</sup> meters, one word would move in steps of 1,024 meters, far too coarse to land with. So positions, velocities and times took two words, read together as one number with 28 bits for the size. Programmers called this double precision. At 2<sup>24</sup> meters it gives a range of about 16,800 km and a step of about 6 cm.[^scaledat]
+
+[^scaledat]: By our count the phrase "SCALED AT" appears 194 times in Luminary 099 and 68 times in Comanche 055, and the programmers wrote scales in other ways too.
 
 The bookkeeping never stopped. Multiply a quantity scaled at 2<sup>3</sup> by another scaled at 2<sup>3</sup> and the product is scaled at 2<sup>6</sup>. A laptop adjusts the point after every multiplication by itself. On the AGC the programmer tracked it by hand and shifted the result back to where the next line expected it. If a result grew past its scale it overflowed. The hardware noticed when that happened, and code could test for it. Where nobody tested, the answer was simply wrong.
 
@@ -136,16 +138,31 @@ The Moon is about 384,000 km from the Earth, so the Earth scale has room for the
 </figure>
 
 
-An overflow could also hide. The interpreter, the program inside the computer that ran most of the navigation math, kept an overflow flag called OVFIND. Any overflow in its results set it, and it stayed set until something tested it ([INTERPRETER.agc, line 784](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L784)). The Kepler routine, which predicts where a spacecraft will be after a given time, tests that flag to steer its search. Six months before the landing, its change log gained a line: "MOD. NO. - 4 (JAN 1969) BY ROBERTSON:  CLEAR OVFIND AT KEPLER ENTRY" ([CONIC_SUBROUTINES.agc, line 73](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L73)). The routine's first instruction now does exactly that. The log gives no reason. Our reading is that before the change, an overflow left over from the caller's own arithmetic could have been taken for one of Kepler's.
+An overflow could also hide. A warning flag left over from one calculation could be mistaken for a warning in the next. Six months before the landing, the Kepler routine, which predicts where a spacecraft will be after a given time, was changed to clear the flag as it starts: "MOD. NO. - 4 (JAN 1969) BY ROBERTSON:  CLEAR OVFIND AT KEPLER ENTRY" ([CONIC_SUBROUTINES.agc, line 73](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L73)).
+
+<details class="curious">
+<summary>For the curious: the leftover overflow flag</summary>
+
+**1. What sets the flag?** The interpreter, the program inside the computer that ran most of the navigation math, kept an overflow flag called OVFIND. Any overflow in its results set it ([INTERPRETER.agc, line 784](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L784)).
+
+**2. How long does it stay set?** Until something tests it. A test clears it; starting a new calculation does not.
+
+**3. Why does Kepler care?** The Kepler routine tests that flag to steer its search. An overflow it finds there tells it to change course.
+
+**4. What did the fix change?** After the January 1969 change, the routine's first instruction clears the flag. The log gives no reason. Our reading is that before the change, an overflow left over from the caller's own arithmetic could have been taken for one of Kepler's.
+
+</details>
 
 Even 28 bits ran out once. One centisecond per step covers about 31 days, plenty for the time stamp on a position. But the Sun and Moon routine counts time from midnight on the 1 July before launch, and for a launch late in the year that midnight lay months back. So that one clock got three words, "CSEC B-42 (TRIPLE PRECISION)" ([ERASABLE_ASSIGNMENTS.agc, line 981](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L981)). Three words cover about 1,400 years.
 
 ## Too coarse: the sine of 30 degrees
 
-The other danger is losing the small digits, and the sine shows it. In the lunar module, the autopilot turned the angles of the gimbals, the rings that hold the guidance platform, into sines and cosines. Its routine's header says it runs "4 TIMES A SECOND" ([T4RUPT_PROGRAM.agc, line 1307](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/T4RUPT_PROGRAM.agc#L1307)). On a laptop the sine of 30 degrees is one call, and Python returns 0.49999999999999994, itself an approximation carried to about 16 digits. The AGC did it in fourteen instructions, four of them multiplications, all in single precision.
+The other danger is losing the small digits, and the sine shows it. In the lunar module, the autopilot turned the angles of the gimbals, the rings that hold the guidance platform, into sines and cosines. Its routine's header says it runs "4 TIMES A SECOND" ([T4RUPT_PROGRAM.agc, line 1307](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/T4RUPT_PROGRAM.agc#L1307)). On a laptop the sine of 30 degrees is one call, and Python returns 0.49999999999999994, itself an approximation carried to about 16 digits.
 
 <details class="curious">
 <summary>For the curious: the code, and the sine of 30 degrees step by step</summary>
+
+The AGC did it in fourteen instructions, four of them multiplications, all in single precision.
 
 ```
 POLLEY		EXTEND
@@ -186,7 +203,7 @@ The true answer is 0.5, and the AGC's comes out two steps of its last bit high. 
 <details class="curious">
 <summary>For the curious: why only three terms</summary>
 
-Why only three terms? Each extra term costs one more multiplication and addition, and a single word cannot show more precision than its last bit. The textbook recipe (the Taylor series, which builds the sine from its behavior near zero) shows how fast precision climbs as terms are added. In ordinary arithmetic, the worst error anywhere between −90 and +90 degrees is:
+Each extra term costs one more multiplication and addition, and a single word cannot show more precision than its last bit. The textbook recipe (the Taylor series, which builds the sine from its behavior near zero) shows how fast precision climbs as terms are added. In ordinary arithmetic, the worst error anywhere between −90 and +90 degrees is:
 
 | Recipe | Worst error | In steps of one word |
 |---|---|---|
@@ -202,13 +219,30 @@ Why only three terms? Each extra term costs one more multiplication and addition
 <figcaption>The same recipes, angle by angle. The textbook terms are nearly perfect near zero and worst at 90 degrees; the AGC's fitted constants spread a small error evenly across the range. Worst error within each degree, in ordinary arithmetic except the dashed line, which models the machine's 14-bit products (our model, not a run on the AGC).</figcaption>
 </figure>
 
-The AGC's constants are not the textbook ones. They were fitted to keep the error small across the whole range instead of perfect near zero, the kind of recipe Cecil Hastings published in his 1955 book *Approximations for Digital Computers*. In exact arithmetic the AGC's three terms beat four textbook ones. As the machine ran them, the worst error is about four steps of the last bit, near 88 degrees. Above about 88.6 degrees the doubled answer would no longer fit in the word. The routine expects that overflow, catches it and returns the largest value a word can hold, just under one ([lines 40-70](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc#L40-L70)). The listing does not say who chose the constants or how.
+**1. Why are the AGC's constants different?** They are not the textbook ones. They were fitted to keep the error small across the whole range instead of perfect near zero, the kind of recipe Cecil Hastings published in his 1955 book *Approximations for Digital Computers*. The listing does not say who chose the constants or how.
+
+**2. How good are they in exact arithmetic?** Better than the textbook: the AGC's three terms beat four textbook ones.
+
+**3. How good are they as the machine ran them?** The worst error is about four steps of the last bit, near 88 degrees.
+
+**4. What happens at the very top?** Above about 88.6 degrees the doubled answer would no longer fit in the word. The routine expects that overflow, catches it and returns the largest value a word can hold, just under one ([lines 40-70](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc#L40-L70)).
 
 </details>
 
-Where a calculation needed more, it paid for more. The interpreter's double-precision sine sets up, in its comment's words, "TO EVALUATE HASTINGS POLYNOMIAL", a "FOURTH ORDER POLYNOMIAL" with five two-word constants ([INTERPRETER.agc, lines 2682-2697](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2682-L2697)). In ordinary arithmetic it comes within about five billionths of the true sine.
+Where a calculation needed more, it paid for more. The interpreter had a double-precision sine, good to about five billionths.
 
-Yet the navigation loop during engine burns, the landing included, used the short sine. Its routine QUICTRIG is "INTENDED FOR GUIDANCE CYCLE USE WHERE TIME IS CRITICAL". It calls the three-term routine, then halves each answer and stores it as a two-word number, "SCALE DOWN TO MATCH INTERPRETER OUTPUTS" ([POWERED_FLIGHT_SUBROUTINES.agc, lines 127-143](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L127-L143)). The angles it starts from are gimbal readings, each a single word, so a longer sine could not have recovered digits the input never had.
+Yet the navigation loop during engine burns, the landing included, used the short sine, in a routine meant for use "WHERE TIME IS CRITICAL". Its angles came from gimbal readings, each a single word, so a longer sine could not have recovered digits the input never had.
+
+<details class="curious">
+<summary>For the curious: the long sine and the short one</summary>
+
+**1. What is the long sine?** The interpreter's double-precision sine sets up, in its comment's words, "TO EVALUATE HASTINGS POLYNOMIAL", a "FOURTH ORDER POLYNOMIAL" with five two-word constants ([INTERPRETER.agc, lines 2682-2697](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2682-L2697)). In ordinary arithmetic it comes within about five billionths of the true sine.
+
+**2. What does the burn loop use instead?** A routine called QUICTRIG, "INTENDED FOR GUIDANCE CYCLE USE WHERE TIME IS CRITICAL" ([POWERED_FLIGHT_SUBROUTINES.agc, line 127](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L127)). It calls the three-term routine above.
+
+**3. How does a one-word answer fit with two-word navigation math?** QUICTRIG halves each answer and stores it as a two-word number, "SCALE DOWN TO MATCH INTERPRETER OUTPUTS" ([POWERED_FLIGHT_SUBROUTINES.agc, lines 127-143](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L127-L143)).
+
+</details>
 
 ## Storing only the change
 
@@ -231,6 +265,7 @@ One routine promised its answer in twenty tries at a fifth of a second each, on 
 
 ## Before publishing
 
+- [x] 2026-12-05 text-dump pass: OVFIND paragraph now point first with a four-step fold; double-precision sine and QUICTRIG reduced to the two ideas with the Hastings quotes and the halving in a fold; "why only three terms" fold rebuilt as four steps; SCALED AT count to a footnote; the fourteen-instruction line moved into the code fold.
 - [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md, branch series-frame-trial): frame question posed in the opening; the 20 July clock sentence cut from the opening; owner's subtitle and first-person line kept; closing moral ("Precision is not a property...") and the "Bits were one budget" hand-off cut; new ending answers the question and names fixed-point scaling as the method hardware retired; Next footer to Math Against the Clock; "Part 4 of 12" dropped; "the answer is meaningless" now "the result is meaningless" (sentence_stats false positive). The Mission Report source still says "(landing time and lunar orbit)" though the landing time left with the clock sentence.
 - [x] 2026-12-05 owner review of the print copy applied: new subtitle; new opening (floating point today, then the AGC); sections retold as overflow and lost-precision scenes; "Spending bits on the small part" rewritten point-first as "Storing only the change"; "Where the bits went" rewritten point-first as the close; cut material moved to the methods page.
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post04-every-bit-had-a-price-2026-12-04.md): 3 corrections; AGC expanded at first use, one comma, "percent".

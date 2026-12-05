@@ -146,14 +146,15 @@ Half an hour later Lovell had worked it out:</p>
 star 01. The 01 was the next thing he would type anyway; it went in one
 step early, as the program number.</p>
 <p>The recovery took the rest of the hour. On Houston’s instructions the
-crew realigned the platform on two stars, and Frank Borman reported it
-done at 106:48:29, about 21 minutes after the error. The ground then
-radioed up a reference orientation and Lovell fine-tuned the platform to
-it, finishing at about 107:00:38. The spacecraft’s estimate of its own
-position and velocity was untouched (“your state vector is just fine;
-it’s still tickety-poo”, Collins said at 107:05:51). Popular accounts,
-including the 2019 magazine article and the 2026 obituary, say Apollo
-8’s navigation data vanished. The transcript does not support that.</p>
+crew realigned the platform on two stars, about 21 minutes after the
+error, and by about 107:00 Lovell had fine-tuned it to a reference
+orientation radioed up from the ground.<a href="#fn1"
+class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> The
+spacecraft’s estimate of its own position and velocity was untouched:
+“your state vector is just fine; it’s still tickety-poo”, Collins said.
+Popular accounts, including the 2019 magazine article and the 2026
+obituary, say Apollo 8’s navigation data vanished, but the transcript
+shows it did not.</p>
 <p>One thing had been damaged. Collins at 107:38:44: “Your W-matrix
 shared some memory locations with P01; therefore, the W-matrix that you
 have right now is not a good one”. The W-matrix is the computer’s
@@ -186,14 +187,11 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/IMU_CALI
 IMU_CALIBRATION_AND_ALIGNMENT.agc, lines 856-857</a></small></p>
 <p>It sets the gyrocompass going. Nothing asks whether the spacecraft is
 still on the pad. We searched the whole path from the keyboard to these
-lines for a check somewhere else, and there is none. Colossus 249, the
-next command module program, flown on Apollo 9, opens P01 the same way
-(<a
+lines for a check somewhere else, and there is none. The program for the
+next flight, finished two months before Christmas 1968, opens P01 the
+same way (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus249/IMU_CALIBRATION_AND_ALIGNMENT.agc#L882">line
-882</a>). MIT’s own records explain the timing. Colossus 249 was
-released to the rope manufacturer in October 1968, two months before
-Apollo 8 flew (MIT R-700, Vol. III, Table 4-II). It was finished before
-anyone had made the mistake for real.</p>
+882</a>).</p>
 <p>Comanche 055, the program in Apollo 11’s command module, starts P01
 differently:</p>
 <pre><code>GTSCPSS     CA  FLAGWRD1    # CALLED BY V37
@@ -221,66 +219,90 @@ themselves (<a href="12-carry-on.html">Carry On</a> describes it), put
 every flag back to its starting value. In Apollo 11’s, the lock survives
 it: <code>MASK   NOP01BIT    # LEAVE NODOP01 FLAG UNTOUCHED</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_START_AND_RESTART.agc#L238-L241">FRESH_START_AND_RESTART.agc,
-lines 238-241</a>). The same lock covers P07, a ground test of the
-platform, and the alarm list names the mistake outright: “P01 ILLEGALLY
-SELECTED” (<a
+lines 238-241</a>). The alarm list names the mistake outright: “P01
+ILLEGALLY SELECTED” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L982">ASSEMBLY_AND_OPERATION_INFORMATION.agc,
 line 982</a>).</p>
 <details class="curious">
 <summary>
-For the curious: the full before and after
+For the curious: Lovell’s keystroke in both programs
 </summary>
-<ul>
-<li><strong>Apollo 8’s other guards.</strong> Verb 37 in Colossus 237
-did refuse new programs at awkward moments, with alarm 1520 (“V37
-REQUEST NOT PERMITTED AT THIS TIME”). If the engine was burning, it
-switched to the idle program (<a
+<p>Follow “Verb 37, 01, Enter” through Colossus 237 (Apollo 8) and
+Comanche 055 (Apollo 11).</p>
+<p><strong>1. Does Verb 37 accept 01?</strong> Yes, in both. P01 is in
+the table of programs Verb 37 accepts (Colossus 237, <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L1205">FRESH_START_AND_RESTART.agc,
+line 1205</a>; Comanche 055, <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_START_AND_RESTART.agc#L1347">line
+1347</a>). The table sends it through a one-line lead-in (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/SYSTEM_TEST_STANDARD_LEAD_INS.agc#L131">SYSTEM_TEST_STANDARD_LEAD_INS.agc,
+line 131</a>) to P01’s entry, <code>GTSCPSS</code>.</p>
+<p><strong>2. Does any guard look at which program was asked
+for?</strong> Not in Apollo 8’s program. Verb 37 in Colossus 237 did
+refuse new programs at awkward moments, with alarm 1520 (“V37 REQUEST
+NOT PERMITTED AT THIS TIME”). If the engine was burning, it switched to
+the idle program (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L784-L832">FRESH_START_AND_RESTART.agc,
 lines 784-832</a>; <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L912">alarm
-list, line 912</a>). None of them looks at which program was asked for.
-P01 is in the table of programs Verb 37 accepts (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L1205">line
-1205</a>), which sends it through a one-line lead-in (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/SYSTEM_TEST_STANDARD_LEAD_INS.agc#L131">SYSTEM_TEST_STANDARD_LEAD_INS.agc,
-line 131</a>) to the lines above. NODOP01 and alarm 1521 appear nowhere
-in Colossus 237 or 249.</li>
-<li><strong>The reset.</strong> Colossus 237’s fresh start resets all
-the flag words (<a
+list, line 912</a>). None of these looks at which program was asked for.
+NODOP01 and alarm 1521 appear nowhere in Colossus 237, or in Colossus
+249, the next command module program, flown on Apollo 9 and released to
+the rope manufacturer in October 1968 (MIT R-700, Vol. III, Table
+4-II).</p>
+<p><strong>3. What does P01’s entry do?</strong> In Apollo 8’s program
+it starts the gyrocompass at once. In Apollo 11’s it first checks the
+NODOP01 bit, which P11 set at liftoff, and so raises alarm 1521 and
+abandons the request (the two code blocks above).</p>
+<p><strong>4. Does a fresh start clear the lock?</strong> Apollo 8’s
+fresh start resets all the flag words (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L206-L224">FRESH_START_AND_RESTART.agc,
-lines 206-224</a>).</li>
-<li><strong>P07.</strong> In Colossus 237, Verb 92 checked only that the
-computer was idle (<a
+lines 206-224</a>); there was no lock to clear. Apollo 11’s leaves
+NODOP01 untouched (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_START_AND_RESTART.agc#L238-L241">lines
+238-241</a>).</p>
+<p><strong>5. Is there a back door?</strong> P07, a ground test of the
+platform, is started with Verb 92. In Colossus 237, Verb 92 checked only
+that the computer was idle (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/EXTENDED_VERBS.agc#L462">EXTENDED_VERBS.agc,
 line 462</a>). Comanche 055 adds “IS NODOP01 FLAGBIT ON? (SET BY P11)”
 (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXTENDED_VERBS.agc#L492-L498">EXTENDED_VERBS.agc,
-lines 492-498</a>).</li>
-<li><strong>The size of the change.</strong> Six files: the P01 entry,
-the flag definition, P11, the fresh start, Verb 92 and the alarm
-list.</li>
-<li><strong>Later programs.</strong> Artemis 072, the command module
-program for Apollo 15 to 17, opens P01 with the same check under a new
-alarm number, 21521 (<a
+lines 492-498</a>), so the same lock covers P07.</p>
+<p>The whole change touched six files: the P01 entry, the flag
+definition, P11, the fresh start, Verb 92 and the alarm list.</p>
+<p>Later programs kept it. Artemis 072, the command module program for
+Apollo 15 to 17, opens P01 with the same check under a new alarm number,
+21521 (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Artemis072/IMU_CALIBRATION_AND_ALIGNMENT.agc#L702-L707">IMU_CALIBRATION_AND_ALIGNMENT.agc,
 lines 702-707</a>), listed as “P01 OR P07 ILLEGALLY SELECTED” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Artemis072/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L996">line
-996</a>). The new number belongs to a renumbering of the whole
-list.</li>
-</ul>
+996</a>); the new number belongs to a renumbering of the whole list.</p>
 </details>
-<p>When did the lock arrive? MIT’s records list Comanche 44 (February
-1969) and Comanche 45 Rev. 2 (April 1969, flown on Apollo 10) as the
-next command module releases after Colossus 249 (R-700, Table 4-II).
-That table lists releases to the manufacturer, not every internal
-revision. Neither original listing has survived. Virtual AGC rebuilt
-Comanche 44, and then 45, starting from Comanche 055. The rebuilt 045
-matches NASA’s recorded checksums, and its P01 entry has the same
-instructions (<a
+<p>When did the lock arrive? It was certainly there on Apollo 11, and
+probably on Apollo 10. Apollo 10’s program survives only as a modern
+rebuild, so we cannot be sure.</p>
+<details class="curious">
+<summary>
+For the curious: dating the lock
+</summary>
+<p><strong>1. What came between Apollo 8’s program and Apollo
+11’s?</strong> MIT’s records list Comanche 44 (February 1969) and
+Comanche 45 Rev. 2 (April 1969, flown on Apollo 10) as the next command
+module releases after Colossus 249 (R-700, Table 4-II). That table lists
+releases to the manufacturer, not every internal revision.</p>
+<p><strong>2. Can we read them?</strong> Not in the original. Neither
+listing has survived. Virtual AGC rebuilt Comanche 44, and then 45,
+starting from Comanche 055.</p>
+<p><strong>3. Does the rebuilt Apollo 10 program have the lock?</strong>
+Yes. Its P01 entry has the same instructions (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche045/IMU_CALIBRATION_AND_ALIGNMENT.agc#L847-L853">IMU_CALIBRATION_AND_ALIGNMENT.agc,
-lines 847-853</a>). The rebuild started partly from the very program we
-are comparing it with, so on its own it is weak evidence. So the lock
-was certainly on Apollo 11 and probably on Apollo 10.</p>
+lines 847-853</a>).</p>
+<p><strong>4. How far can we trust the rebuild?</strong> The rebuilt 045
+matches NASA’s recorded checksums. But the rebuild started partly from
+the very program we are comparing it with, so on its own it is weak
+evidence. Hence “probably”.</p>
+</details>
 <p>The code cannot tell us why. MIT’s obituary of Hamilton says that
 after Apollo 8 “her proposed changes were integrated into the program”
 (<a
@@ -296,9 +318,10 @@ Every check in a flight program cost words of a memory that could not be
 changed once it was woven into <a
 href="06-the-fourth-astronaut.html">rope</a>, time on a busy processor,
 and the testing Hamilton names. Astronauts trained for months on these
-keyboards, so leaving P01 unguarded was not a foolish bet. In the lunar
-module the question never came up. Luminary 099, Apollo 11’s lunar
-module program, has no program 01 in its Verb 37 table at all (<a
+keyboards, so leaving P01 unguarded was not a foolish bet.</p>
+<p>In the lunar module the question never came up: Luminary 099, Apollo
+11’s lunar module program, has no program 01 in its Verb 37 table at all
+(<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L1125-L1155">FRESH_START_AND_RESTART.agc,
 lines 1125-1155</a>), so the same keystrokes there would only have lit
 the operator error lamp.</p>
@@ -384,6 +407,12 @@ flight of Apollo 11 itself, and sums up the cost to the mission in one
 word.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-05 text-dump
+pass: lock dating now conclusion first with the release-list/rebuild
+steps in a fold; before/after fold rebuilt to follow Lovell’s keystroke
+(Comanche 055 V37 table line 1347 added); recovery timestamps to a
+footnote; P07 and Colossus 249’s release date moved into the fold;
+Luminary 099 no-P01 line its own paragraph.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-05
 series+article review (blog/reviews/series-tracks-2026-12-05/) applied:
 nested quote in Hamilton’s block now single quotes (‘You can’t do
@@ -551,5 +580,17 @@ href="https://www.ibiblio.org/apollo/Luminary.html">Luminary</a> pages
 and this repo’s <code>earlier_missions/FINDING.md</code> and
 <code>later_missions/FINDING.md</code>.</li>
 </ul>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Frank Borman reported the two-star realignment done at
+106:48:29; Lovell finished fine-tuning at about 107:00:38; Collins’s
+“tickety-poo” came at 107:05:51 (<a
+href="https://apollojournals.org/afj/ap08fj/24day5_green.html">Apollo 8
+Flight Journal, day 5</a>).<a href="#fnref1" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
 </body>
 </html>

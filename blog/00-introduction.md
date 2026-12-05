@@ -12,19 +12,19 @@ source, in the post it links to; this page adds no new claim.
 
 Apollo 11 flew on two programs, one in each spacecraft's guidance computer: Comanche 055 in the command module and Luminary 099 in the lunar module. Their source code is public, transcribed line by line from printed listings by the Virtual AGC project. We took it apart the way an engineer reads someone else's product, routine by routine, with a code scanner and by eye. Read that closely, the code tells three stories.
 
-Each guidance computer held its programs in 36,864 words of memory, woven into wire before launch and impossible to change in flight. Everything that changed during the flight, from the spacecraft's position to the crew's last keystroke, had to fit in 2,048 words more. The processor could not multiply two vectors or move a decimal point. There was no operating system of the kind you know, no files, no disk and no library of other people's code to call. The programmers built every tool they needed, and the first five posts take those tools apart to see how each one got around something the hardware would not do.
+Each guidance computer held its programs in 36,864 words (about 72 KB) of memory, woven into wire before launch and impossible to change in flight. Everything that changed during the flight, from the spacecraft's position to the crew's last keystroke, had to fit in 2,048 words more. The processor could not multiply two vectors or move a decimal point. There was no operating system of the kind you know, no files, no disk and no library of other people's code to call. The programmers built every tool they needed, and the first five posts take those tools apart to see how each one got around something the hardware would not do.
 
 <!-- EDITOR (owner): a possible aside here about a friend, a former NASA engineer who did all of that math and now leads instrument design. Owner is thinking it over; leave the slot empty until he decides. -->
 
 Inside those limits, the lunar module's computer flew most of the landing, and it was built to keep going through trouble. It also handed the hardest calls back to people. When the alarms went off during the descent, it fell to a 26-year-old guidance officer in Houston to say go or abort. If something failed while the engine was burning, no automatic answer in the code turned the engine off. That was left to the crew. Where that line sat, and why, runs through the middle posts.
 
-The code also keeps a record of the people who made it. They signed their work and left their arguments, their jokes and their worries in its margins, and a comment still greets anyone entering the engine-burn program with "HELLO THERE." By our count from MIT's paperwork, 25 faults flew in the lunar module's program and were fixed by Apollo 12. Most were known before launch, and the paperwork says why those were allowed to fly. The code also shows which parts were written for this flight and which had flown before.
+The code also keeps a record of the people who made it. They signed their work and left their arguments, their jokes and their worries in its margins, and a comment still greets anyone entering the engine-burn program with "HELLO THERE." By our count, 25 faults flew in the lunar module's program and were fixed by Apollo 12; most were known before launch, and MIT's paperwork says why those were allowed to fly. The code also shows which parts were written for this flight and which had flown before.
 
 Hardware got better, and most of those limits fell away. The last two posts ask which of the programmers' answers came down with it, and which a flight programmer today would still recognize.
 
 ## How to read the series
 
-The posts run in three tracks, each with its own question, and a closing pair holds the methods up against today's practice. Each post takes one piece of its track's question and follows it to an answer. If you came for the landing, you can start with [Program Alarm](04-program-alarm.md) and come back to the machine later. Several posts carry a still from a cartoon of the mission, showing where the spacecraft were and what each computer was running. Every code quote links to its line in the source, and each post has a "How we measured" page for readers who want the method.
+The posts run in three tracks, each with its own question, and a closing pair holds the methods up against today's practice. Each post takes one piece of its track's question and follows it to an answer. If you came for the landing, you can start with [Program Alarm](04-program-alarm.md) and come back to the machine later.
 
 **The machine.** What did the hardware refuse the programmers, and what did they build instead?
 
@@ -53,6 +53,8 @@ The posts run in three tracks, each with its own question, and a closing pair ho
 - [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md), on what today's automatic checks would have caught, and at what cost.
 - [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md), on Mars Pathfinder's reset and how much of Apollo's design flight software still uses.
 
+Several posts carry a still from a cartoon of the mission; every code quote links to its line in the source; each post has a "How we measured" page.
+
 ---
 
 **Next:** [The Fourth Astronaut](06-the-fourth-astronaut.md)\
@@ -63,5 +65,6 @@ The machine, the keyboard the crew spoke to it through, and what it did on each 
 - [ ] Owner: the series question and title of this page.
 - [ ] Owner: the friend aside (EDITOR note above).
 - [ ] Retitle links if any post titles change.
+- [x] 2026-12-05 text-dump pass: the faults cut to one sentence (25 flew, fixed by Apollo 12, most known before launch, why they flew); the stills/code-link/methods notes moved after the track lists as one line; "36,864 words (about 72 KB)".
 - [x] 2026-12-05 three-track pass: subtitle is now a dek ("read three ways"), no longer the old single series question; the three middle paragraphs now open "The first is the wall", "The second story is about trust" and "The third story is the record", each posing its track's question in prose (the machine paragraph points to the closing pair for what survived); "Each post takes up one question" now names the tracks; map lists and EDITOR slot unchanged.
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: opens on the two programs instead of "This series is a teardown."; ordinal track paragraphs ("The first is...", "The second story...", "The third story...") now flow as prose, each with an image (the record paragraph gets "HELLO THERE.", from 13's jokes); "each one was judged safe to fly" replaced by the 25 as defined (fixed by Apollo 12, most known before launch, why the known ones flew); the "Hardware got better" paragraph now only poses the closing pair's question (scheduler/budget/drop list, "Almost nobody...by hand" and "lost arts" cut, so 15 owns the answer); Program Alarm named as a door for landing readers; "The posts about the flight itself carry a still" -> "Several posts" (05, 11, 12 also carry stills); the 17 map line no longer calls all 25 "known"; the two question-title map lines lose "?:" and the 15 line no longer repeats the track question; announcing clause "and the series follows each in turn" cut. Rejected: none. Kept: subtitle, map lists, EDITOR slot.

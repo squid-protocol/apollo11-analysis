@@ -92,11 +92,8 @@ Allan Klumpp worked out the descent guidance at MIT.
 <!-- EDITOR: Klumpp's role is cited to his report R-695 (Sources); check the link before publishing. --></p>
 <p>If the tries ran out before the descent engine was lit, the program
 gave up. Once the engine was burning, the same failure only lit a lamp
-and tried again two seconds later. A small table with one entry per
-phase (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L101-L103">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:101-103</a>)
-picks between two places two lines apart. Before ignition it leads to
-the first; in the braking and approach phases, to the second:</p>
+and tried again two seconds later. The two answers sit two lines apart
+in the code:</p>
 <pre><code>1406POO     TC  POODOO
         OCT 01406
 1406ALM     TC  ALARM
@@ -105,9 +102,7 @@ the first; in the braking and approach phases, to the second:</p>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1422-L1426">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1422-1426</a></small></p>
 <p>Both raise alarm 1406. The first, POODOO, abandons the landing
-program. The second lights a warning lamp, skips this round’s commands
-to the engine and the steering, and lets the guidance try again on its
-next pass, two seconds later. The programmers’ own table of alarms
+program; the second carries on. The programmers’ own table of alarms
 spells it out: “1406 IS A POODOO DURING THE IGNITION ALGORITHM / AND AN
 ALARM DURING THE ACTUAL GUIDANCE PHASE.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L987-L991">ASSEMBLY_AND_OPERATION_INFORMATION.agc:990-991</a>).</p>
@@ -190,9 +185,7 @@ alone.</li>
 <p>We found 116 places in the lunar module’s program that call one of
 the alarm routines, leaving out three calls inside the alarm file
 itself. The routine called doesn’t settle what happens, so we read what
-each place does next. Some calls that only light the lamp go on to flash
-a question to the crew, and two end the program. Sorted by what
-happens:</p>
+each place does next. Sorted by what happens:</p>
 <table>
 <thead>
 <tr class="header">
@@ -222,7 +215,9 @@ happens:</p>
 <td>1</td>
 </tr>
 <tr class="even">
-<td><em>The last step of giving up, called from inside it</em></td>
+<td><em>The last step of giving up, called from inside it</em><a
+href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a></td>
 <td><em>1</em></td>
 </tr>
 <tr class="odd">
@@ -232,10 +227,9 @@ happens:</p>
 </tbody>
 </table>
 <!-- EDITOR: outline asks for a figure here (a ladder, 58 vs the rest), static SVG from tools/alarm_ladder.py. Not built. -->
-<p>Carrying on is the commonest answer, at half of the places. Counted
-by routine instead, 68 calls go to the routines that only light the
-lamp, and in 58 of them the next instructions simply continue. One of us
-made that split by hand; the methods page lists every place.</p>
+<p>About half the places simply carry on.<a href="#fn2"
+class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> One
+of us sorted the places by hand; the methods page lists every place.</p>
 <h2 id="carry-on">Carry on</h2>
 <p>The landing guidance checks for overflow on every pass. The computer
 does its arithmetic in fixed-size numbers (see <a
@@ -261,16 +255,31 @@ in position for a reading, the navigation does without it, in the
 comment’s words “LR NOT IN PROPER POS-ALARM-BYPASS UPDATE” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L786-L787">SERVICER.agc:786-787</a>).</p>
 <h2 id="ask-the-crew">Ask the crew</h2>
-<p>Seven places call PRIOLARM, which flashes the alarm code on the
-display and offers the crew three keys’ worth of choices: give up the
-program, proceed, or try again. Seven more light the lamp first and then
-put up the same flashing question; the star that can’t be found is one
-of them. The landing radar asks this way if its antenna has not moved to
-its second position partway down (<a
+<p>When the computer asks, the crew sees the alarm code flashing on the
+display and has three keys’ worth of choices: give up the program,
+proceed, or try again. The star that can’t be found in the telescope,
+from the quiz, is one example: the crew can give up, go on without the
+star, or try another (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P51-P53.agc#L1456-L1463">P51-P53.agc:1456-1463</a>).
+Fourteen places ask this way, half of them in the radar programs.</p>
+<details class="curious">
+<summary>
+For the curious: two ways to ask
+</summary>
+<p><strong>1. Which places ask straight away?</strong> Seven call
+PRIOLARM, which flashes the alarm code on the display and waits for the
+crew’s choice.</p>
+<p><strong>2. Which light the lamp first?</strong> Seven more light the
+lamp and then put up the same flashing question. The star that can’t be
+found is one of them.</p>
+<p><strong>3. Where are they?</strong> The landing radar asks if its
+antenna has not moved to its second position partway down (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1647-L1651">SERVICER.agc:1647-1651</a>).
-Most of the rest are in the rendezvous radar programs, for example when
-the command module is more than 400 nautical miles away (<a
+Most of the other PRIOLARM calls are in the rendezvous radar programs,
+for example when the command module is more than 400 nautical miles away
+(<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P20-P25.agc#L294-L296">P20-P25.agc:294-296</a>).</p>
+</details>
 <p>The hardest question the computer put to the crew, Verb 97, “perform
 engine fail procedure”, belongs to <a href="13-the-only-way-home.html">The
 Only Way Home</a>.</p>
@@ -306,40 +315,55 @@ does, it asks whether SERVICER is running, in the comment’s words “IS
 SERVICER CURRENTLY IN OPERATION?” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L170-L182">ALARM_AND_ABORT.agc:170-182</a>).</p>
 <p>SERVICER is the job that measures the spacecraft’s motion and keeps
-its position and velocity up to date. If it is running, POODOO
-disconnects it from the guidance and leaves it running “IN A GROUND
-STATE WHERE … ONLY STATE-VECTOR DEPENDENT FUNCTIONS … ARE MAINTAINED”
-(<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L398-L439">SERVICER.agc:398-439</a>).
-The last step of that path is a jump to WHIMPER, which performs the
-software restart; that jump is the odd “1” in the ladder table, and it
-is not a separate failure.</p>
+its position and velocity up to date. POODOO unhooks it from the
+guidance but leaves it tracking position (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L398-L439">SERVICER.agc:398-439</a>).</p>
 <p>Giving up does not touch the engine either. If POODOO struck
 mid-burn, the engine would keep firing with no guidance behind it.</p>
-<p>Alarm 1210, “TWO PROGRAMS USING DEVICE AT SAME TIME” (<a
+<p>The same kind of failure can get different answers in different
+places: in the quiz, a full list of timed tasks makes the computer
+restart (1203), while a program asking for a task to run zero or fewer
+seconds from now, usually a sign of a mistake in that program, is given
+up (1204).</p>
+<details class="curious">
+<summary>
+For the curious: one alarm number, two answers
+</summary>
+<p><strong>1. What is alarm 1210?</strong> “TWO PROGRAMS USING DEVICE AT
+SAME TIME” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L981">alarm
-table, line 981</a>), restarts in one place and gives up in another (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L840-L842">IMU_MODE_SWITCHING_ROUTINES.agc:840-842</a>,
-<a
+table, line 981</a>).</p>
+<p><strong>2. What does the computer do about it?</strong> It depends
+where. In one place it restarts (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L840-L842">IMU_MODE_SWITCHING_ROUTINES.agc:840-842</a>);
+in another it gives up (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L855-L860">:859</a>).
-The same number had two answers. The timed-task list splits its failures
-too. When the list is full, the computer restarts (1203). When a program
-asks for a task to run zero or fewer seconds from now, usually a sign of
-a mistake in that program, it gives the program up (1204).</p>
-<p>The 22 traps are for things that cannot happen. The computer’s
-decision instruction, CCS, sends the program four ways, for positive,
-plus zero, negative and minus zero (its arithmetic has two zeros). Every
-branch needs an instruction, even when the programmer knows only two can
-occur. In the jet-firing logic one author filled an impossible branch
-with a trap and wrote down why it could not be reached:
+The same number had two answers.</p>
+</details>
+<p>The 22 traps are for things that cannot happen. They fill branches of
+the code that the programmer knew could never run. In the jet-firing
+logic one author filled such a branch with a trap and wrote down why it
+could not be reached:
 <code>TC CCSHOLE # CANNOT BE BECAUSE NEG EDOT COMPLEMENTED.</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/TJET_LAW.agc#L361-L365">TJET_LAW.agc:364</a>).
-CCSHOLE raises alarm 1103, “UNUSED CCS BRANCH EXECUTED” (<a
+If a trap ever fired, it raised alarm 1103, “UNUSED CCS BRANCH EXECUTED”
+(<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L967">alarm
-table, line 967</a>), and gives up the same way POODOO does (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L183-L186">ALARM_AND_ABORT.agc:183-186</a>).
-Ten of the 22 sit in the Executive, the part of the program that decides
-which job runs next.</p>
+table, line 967</a>), and gave up the same way POODOO does (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L183-L186">ALARM_AND_ABORT.agc:183-186</a>).</p>
+<details class="curious">
+<summary>
+For the curious: why a program has branches that never run
+</summary>
+<p><strong>1. What makes the branches?</strong> The computer’s decision
+instruction, CCS, sends the program four ways, for positive, plus zero,
+negative and minus zero (its arithmetic has two zeros).</p>
+<p><strong>2. Why fill the impossible ones?</strong> Every branch needs
+an instruction, even when the programmer knows only two can occur. A
+trap there turns “can’t happen” into an alarm if it ever does.</p>
+<p><strong>3. Where are the 22 traps?</strong> Ten of them sit in the
+Executive, the part of the program that decides which job runs next.</p>
+</details>
 <h2 id="start-fresh">Start fresh</h2>
 <p>The deepest fall is a restart that cannot trust its own checkpoints.
 If one was damaged, by a memory fault or by a restart that struck while
@@ -359,9 +383,28 @@ their starting values, except a few it is told to keep. One of those is
 whether the lunar module is on the surface:
 <code>CA SURFFBIT # DO NOT ALTER SURFFLAG ON FRESH START.</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L158-L184">FRESH_START_AND_RESTART.agc:158-184</a>).</p>
-<p>The full fresh start begins by switching the engine off. The
-automatic routes come in a few lines below that, and the branch that
-chooses the entrance says why:</p>
+<p>A fresh start has two doors. The upper one switches the engine off,
+and only a crewman can open it. Every automatic route goes through the
+lower door, which leaves the engine alone. There is one odd catch: the
+fresh start also clears the flag that records whether the engine should
+be on, so a second hardware restart soon after would switch a burning
+engine off.</p>
+<details class="curious">
+<summary>
+For the curious: follow a fresh start mid-burn
+</summary>
+<p>Say the descent engine is burning when a restart finds a damaged
+checkpoint and raises alarm 1107.</p>
+<p><strong>1. What does the full fresh start do to the engine?</strong>
+Its first lines switch the engine off (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L74-L78">FRESH_START_AND_RESTART.agc:74</a>).
+That is the upper door.</p>
+<p><strong>2. Which door does an automatic fresh start use?</strong> The
+lower one, <code>DOFSTRT1</code>, which starts a few lines below the
+engine-off line. The 1107 path jumps straight to it (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L356-L359">:356-359</a>),
+and the branch that chooses the entrance for the other automatic routes
+says why:</p>
 <pre><code>NONAVKEY    TC  Q
 
         TC  STARTSUB
@@ -369,43 +412,41 @@ chooses the entrance says why:</p>
  +3     TC  STARTSUB
         TCF DOFSTRT1    # DO FRESH START BUT DON&#39;T TOUCH ENGINE</code></pre>
 <p><small><a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L387-L392">FRESH_START_AND_RESTART.agc:387-392</a>;
-the engine-off line is <a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L74-L78">:74</a></small></p>
-<p>We looked for every way into the upper entrance, the one that turns
-the engine off. There are two, and a crewman starts both. One is Verb
-36, the crew’s fresh-start command (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L387-L392">FRESH_START_AND_RESTART.agc:387-392</a></small></p>
+<p><strong>3. Who can open the other door?</strong> We looked for every
+way into it. There are two, and a crewman starts both. One is Verb 36,
+the crew’s fresh-start command (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1036">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:1036</a>).
 The other is a restart during which a crewman is holding the MARK REJECT
 key and pressing ERROR RESET (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L376-L385">FRESH_START_AND_RESTART.agc:376-385</a>).
-Every automatic route enters below the engine-off line.</p>
-<p>There is a catch we only found on a second reading. The flag that
-records whether the engine should be on lives in one of the flag words a
-fresh start resets to zero (<a
+So in our case the engine keeps burning.</p>
+<p><strong>4. What happens to the “engine should be on” flag?</strong>
+It lives in one of the flag words a fresh start resets to zero (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FLAGWORD_ASSIGNMENTS.agc#L657">FLAGWORD_ASSIGNMENTS.agc:657</a>;
 <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L611-L618">FRESH_START_AND_RESTART.agc:611-618</a>).
-So a fresh start in the middle of a burn leaves the engine burning, but
-if the hardware forced another restart after it, that restart would read
-the cleared flag and command the engine off. We found no comment on
-whether that was intended.</p>
+The engine is burning, but the flag now says it should be off.</p>
+<p><strong>5. What if the hardware forces another restart?</strong> That
+restart reads the cleared flag and commands the engine to match it: off
+(<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L274-L288">FRESH_START_AND_RESTART.agc:274-288</a>).
+We found this only on a second reading, and found no comment on whether
+it was intended.</p>
+</details>
 <h2 id="how-much-of-the-program-is-for-failure">How much of the program
 is for failure?</h2>
 <p>We counted <em>code lines</em>, lines that are not blank and not only
-a comment, over the whole lunar module program: 40,039 of them. The
-files whose whole job is failure come to about 2,500 lines: the alarm
-routines, the restart machinery, the abort programs, the jet monitor,
-the feed to the backup computer and the self-test. The checkpoint calls
-and alarm calls scattered through every other file add roughly 500 more,
-at about two lines each. That makes about one line in fifteen, roughly
-7%. It is a rough figure. One file in our list also holds unrelated
-code, and many checks sit inside the main path, such as SERVICER’s own
-engine-thrust check, which we did not pull out.</p>
+a comment, over the whole lunar module program. About one line in
+fifteen (roughly 7%) is there for failure. It is a rough figure.</p>
 <details class="curious">
 <summary>
 For the curious: the count, file by file
 </summary>
+<p><strong>1. How big is the program?</strong> 40,039 code lines.</p>
+<p><strong>2. Which files are all about failure?</strong> About 2,500
+lines: the alarm routines, the restart machinery, the abort programs,
+the jet monitor, the feed to the backup computer and the self-test.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -468,11 +509,17 @@ V37)</td>
 </tr>
 </tbody>
 </table>
-<p>Scattered calls: 131 checkpoint calls (counted in <a
+<p><strong>3. What about failure code in the other files?</strong> The
+checkpoint calls and alarm calls scattered through every other file add
+roughly 500 more: 131 checkpoint calls (counted in <a
 href="16-math-against-the-clock.html">Math Against the Clock</a>) and 116
-alarm calls, about two lines each, about 494 lines. Total 6.6% without
-the self-test and 7.4% with it. The 494 is an estimate, and a few of
-those calls sit inside the files above.</p>
+alarm calls, about two lines each, about 494 lines. That makes 6.6%
+without the self-test and 7.4% with it, about one line in fifteen.</p>
+<p><strong>4. Why only a rough figure?</strong> The 494 is an estimate,
+and a few of those calls sit inside the files above. One file in our
+list also holds unrelated code (the program-change verb in
+FRESH_START_AND_RESTART). And many checks sit inside the main path, such
+as SERVICER’s own engine-thrust check, which we did not pull out.</p>
 </details>
 <h2 id="a-hole-they-wrote-down">A hole they wrote down</h2>
 <p>The lunar module steered with sixteen small thrusters. The jet
@@ -510,12 +557,10 @@ combination “QUITE REMOTE, BUT NOT IMPOSSIBLE”, and impossible if the
 crew left half a second or more between switch movements. Miller left it
 open and wrote down the cure: reverse the switch and put it back,
 slowly.</p>
-<p>We found the paragraph word for word in the later lunar module
-listings typed from printouts, Luminary 116, 131 and 210, so it flew on
-Apollo 12, 13 and 15 to 17. Apollo 14’s program, Luminary 178, survives
-only as a reconstruction, which has it too but cannot vouch for a
-comment. Whether the hole itself was ever closed in the code, we did not
-check.</p>
+<p>The comment stayed in the lunar module program through Apollo 17.<a
+href="#fn3" class="footnote-ref" id="fnref3"
+role="doc-noteref"><sup>3</sup></a> Whether the hole itself was ever
+closed in the code, we did not check.</p>
 <h2 id="the-engine">The engine</h2>
 <p>No automatic answer to a failure, from the lamp to the fresh start,
 commands a burning engine off at that moment. Work can be thrown away
@@ -533,6 +578,12 @@ Two weak pushes in a row from the only engine off the Moon, and the
 computer stops steering and flashes a question to the crew.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><label><input type="checkbox" checked="" />2026-12-05 text-dump
+pass: “Start fresh” cut to the two doors and the catch with a five-step
+fold; the repeated 1406 lamp sentence and the phase-table sentence cut;
+1210, ask-the-crew routes, CCS traps into stepped folds; WHIMPER, the
+68/58 split and the RCS listings into footnotes; failure-share figure
+first, its files and caveats into the fold.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-05 series+article
 review (blog/reviews/series-tracks-2026-12-05/) applied: paragraph 2
 gives the plain answer before the code (announcing sentence cut); quiz
@@ -661,5 +712,30 @@ href="04-program-alarm.html">Program Alarm</a> (1201 and 1202 on the day),
 <a href="13-the-only-way-home.html">The Only Way Home</a> (abort switches,
 Verb 97, the ascent engine).</li>
 </ul>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>When POODOO gives up while SERVICER is running, it
+leaves SERVICER “IN A GROUND STATE WHERE … ONLY STATE-VECTOR DEPENDENT
+FUNCTIONS … ARE MAINTAINED” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L398-L439">SERVICER.agc:398-439</a>).
+The last step of that path is a jump to WHIMPER, which performs the
+software restart. That jump is the odd “1” in the table; it is not a
+separate failure.<a href="#fnref1" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Counted by routine instead, 68 calls go to the routines
+that only light the lamp, and in 58 of them the next instructions simply
+continue. Some of the others go on to flash a question to the crew, and
+two end the program.<a href="#fnref2" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>We found the paragraph word for word in the later lunar
+module listings typed from printouts, Luminary 116, 131 and 210, so it
+flew on Apollo 12, 13 and 15 to 17. Apollo 14’s program, Luminary 178,
+survives only as a reconstruction, which has it too but cannot vouch for
+a comment.<a href="#fnref3" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
 </body>
 </html>

@@ -45,9 +45,9 @@ lunar module. Their source code is public, transcribed line by line from
 printed listings by the Virtual AGC project. We took it apart the way an
 engineer reads someone else’s product, routine by routine, with a code
 scanner and by eye. Read that closely, the code tells three stories.</p>
-<p>Each guidance computer held its programs in 36,864 words of memory,
-woven into wire before launch and impossible to change in flight.
-Everything that changed during the flight, from the spacecraft’s
+<p>Each guidance computer held its programs in 36,864 words (about 72
+KB) of memory, woven into wire before launch and impossible to change in
+flight. Everything that changed during the flight, from the spacecraft’s
 position to the crew’s last keystroke, had to fit in 2,048 words more.
 The processor could not multiply two vectors or move a decimal point.
 There was no operating system of the kind you know, no files, no disk
@@ -65,11 +65,11 @@ Where that line sat, and why, runs through the middle posts.</p>
 <p>The code also keeps a record of the people who made it. They signed
 their work and left their arguments, their jokes and their worries in
 its margins, and a comment still greets anyone entering the engine-burn
-program with “HELLO THERE.” By our count from MIT’s paperwork, 25 faults
-flew in the lunar module’s program and were fixed by Apollo 12. Most
-were known before launch, and the paperwork says why those were allowed
-to fly. The code also shows which parts were written for this flight and
-which had flown before.</p>
+program with “HELLO THERE.” By our count, 25 faults flew in the lunar
+module’s program and were fixed by Apollo 12; most were known before
+launch, and MIT’s paperwork says why those were allowed to fly. The code
+also shows which parts were written for this flight and which had flown
+before.</p>
 <p>Hardware got better, and most of those limits fell away. The last two
 posts ask which of the programmers’ answers came down with it, and which
 a flight programmer today would still recognize.</p>
@@ -79,10 +79,7 @@ closing pair holds the methods up against today’s practice. Each post
 takes one piece of its track’s question and follows it to an answer. If
 you came for the landing, you can start with <a
 href="04-program-alarm.html">Program Alarm</a> and come back to the
-machine later. Several posts carry a still from a cartoon of the
-mission, showing where the spacecraft were and what each computer was
-running. Every code quote links to its line in the source, and each post
-has a “How we measured” page for readers who want the method.</p>
+machine later.</p>
 <p><strong>The machine.</strong> What did the hardware refuse the
 programmers, and what did they build instead?</p>
 <ul>
@@ -133,6 +130,9 @@ automatic checks would have caught, and at what cost.</li>
 Architecture Stand Up to Modern-Day Standards?</a>, on Mars Pathfinder’s
 reset and how much of Apollo’s design flight software still uses.</li>
 </ul>
+<p>Several posts carry a still from a cartoon of the mission; every code
+quote links to its line in the source; each post has a “How we measured”
+page.</p>
 <hr />
 <p><strong>Next:</strong> <a href="06-the-fourth-astronaut.html">The
 Fourth Astronaut</a><br />
@@ -146,6 +146,11 @@ of this page.</label></li>
 above).</label></li>
 <li><label><input type="checkbox" />Retitle links if any post titles
 change.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 text-dump
+pass: the faults cut to one sentence (25 flew, fixed by Apollo 12, most
+known before launch, why they flew); the stills/code-link/methods notes
+moved after the track lists as one line; “36,864 words (about 72
+KB)”.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-05 three-track
 pass: subtitle is now a dek (“read three ways”), no longer the old
 single series question; the three middle paragraphs now open “The first

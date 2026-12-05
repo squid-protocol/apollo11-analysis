@@ -4,9 +4,8 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="description" content="What was this computer, how did the
-crew talk to it, and how much of the flying was it trusted with? The
-short version" />
+  <meta name="description" content="What was this computer, and how did
+the crew talk to it? The short version" />
   <title>The Fourth Astronaut | Apollo 11, read from its code</title>
   <style>
     code{white-space: pre-wrap;}
@@ -30,8 +29,8 @@ short version" />
 <body>
 <header id="title-block-header">
 <h1 class="title">The Fourth Astronaut</h1>
-<p class="subtitle">What was this computer, how did the crew talk to it,
-and how much of the flying was it trusted with? The short version</p>
+<p class="subtitle">What was this computer, and how did the crew talk to
+it? The short version</p>
 </header>
 <!--
 SHORT VERSION, made 2026-12-04 from 06-the-fourth-astronaut.md at commit 26330f3. Every fact, number, name, date and
@@ -60,40 +59,63 @@ Apollo 11’s spacecraft: 73,728. Rocket emoji from Google’s
 Apache License 2.0.
 </figcaption>
 </figure>
-<p>Typed as text, though, an emoji is 4 bytes, and the program memory
-had room for about 18,000 of them.</p>
-<p>A BBC radio series later called this computer the fourth astronaut.
-This post is a field guide to what it was, how the crew talked to it,
-and what it did on each day of the flight. Along the way it keeps one
-question in view. How much of the flying was it trusted with?</p>
+<p>A BBC radio series later called this computer <a
+href="https://www.bbc.co.uk/programmes/w3csz4dn">the fourth
+astronaut</a>. Like any crewmate, it had limits. The first stretch of
+this series is about those limits, and about what the programmers built
+to get around each one.</p>
 <h2 id="smaller-than-an-emoji">1. Smaller than an emoji</h2>
 <p>In July 1969 three people rode to the Moon with two copies of the
 same small computer, the Apollo Guidance Computer (AGC), one in each
 spacecraft. Memory is counted in bytes: one byte holds one typed letter,
 digit or punctuation mark (A to Z, 0 to 9, a comma), and a kilobyte (KB)
 is 1,024 bytes, about half a page of text. The AGC stored everything in
-<em>words</em> of 16 bits, which is two bytes.</p>
-<p>Each copy had two kinds of memory. Program memory was about 72 KB:
-36,864 words of <em>core rope</em>, woven by hand and read-only. The
-programs, with their tables and constants, were built into the wire, and
-nothing in flight could change them. Working memory was about 4 KB:
-2,048 words of rewritable <em>magnetic core</em>. It held the numbers
-the computer was working on: where the spacecraft was, how fast it was
-going, when the next engine burn was due.</p>
+<em>words</em> of 16 bits, which is two bytes. One bit in each was a
+check bit, so programmers speak of a 15-bit word.<a href="#fn2"
+class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
+Each copy had two kinds of memory:</p>
+<ul>
+<li><strong>Program memory: about 72 KB.</strong> 36,864 words of
+<em>core rope</em>, woven by hand and read-only. The programs, with
+their tables and constants, were built into the wire, and nothing in
+flight could change them.</li>
+<li><strong>Working memory: about 4 KB.</strong> 2,048 words of
+rewritable <em>magnetic core</em>, for the numbers the computer was
+working on: where the spacecraft was, how fast it was going, when the
+next engine burn was due.</li>
+</ul>
 <p>The 72 KB held every program that flew the lunar module. That meant
 navigation, landing guidance, the autopilot, rendezvous, the self-tests,
 the alarm handling and the program that ran the crew’s keyboard.</p>
-<p>It fit because there was no operating system of the kind you know.
-There were no files, no disk and no text, just a small scheduler that
-ran jobs by priority. About a third of the code was written in a compact
-made-up language for vector math (<a href="09-computer-inside.html">A
-Computer Inside the Computer</a>). Jobs took turns in the same words of
-the 4 KB of working memory (<a href="08-many-tenants.html">Travel tips!
-How to visit the Moon when your memory budget says no!</a>). Numbers
-were fractions with the binary point placed by hand (<a
+<p>Now take the smiley face, drawn as a picture on your screen:</p>
+<figure>
+<img src="img/06-smiley-emoji-noto-3d-512.png" width="160" alt="A yellow grinning smiley face emoji">
+<figcaption>
+This picture of a smiley: 262,795 bytes. Smiley emoji from Google’s
+<a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>,
+Apache License 2.0.
+</figcaption>
+</figure>
+<p>All the programs that flew one of Apollo 11’s spacecraft came to
+about a quarter of the size of this one emoji.<a href="#fn3"
+class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>Four tricks made a Moon landing fit:</p>
+<ul>
+<li>No operating system of the kind you know: no files, no disk and no
+screen, just a small scheduler that ran jobs by priority (section
+4).</li>
+<li>About a third of the code (35% of the lunar module’s instructions,
+43% of the command module’s) was written in a compact made-up language
+for vector math (<a href="09-computer-inside.html">A Computer Inside the
+Computer</a>).</li>
+<li>Jobs took turns in the same words of the 4 KB of working memory (<a
+href="08-many-tenants.html">Travel tips! How to visit the Moon when your
+memory budget says no!</a>).</li>
+<li>Numbers were fractions with the binary point placed by hand (<a
 href="15-every-bit-had-a-price.html">Every Bit Had a Price</a>), and every
 step was timed (<a href="16-math-against-the-clock.html">Math Against the
-Clock</a>).</p>
+Clock</a>).</li>
+</ul>
 <p>The machine did about 40,000 additions a second, one every 23.4
 microseconds. It weighed about 32 kg (70 lb) and drew about 55 W. Those
 figures are from MIT’s own account, R-700 Vol. III, Table 2-I
@@ -102,8 +124,8 @@ figures are from MIT’s own account, R-700 Vol. III, Table 2-I
 <p>The computers were designed at the MIT Instrumentation Laboratory and
 built by Raytheon (Tomayko, p. 39). They were among the first computers
 built from integrated circuits, at a time when such chips were still
-new. The logic used one kind of chip over and over, about 2,800 of them.
-Each was a sliver of silicon holding two three-input NOR gates.</p>
+new.<a href="#fn4" class="footnote-ref" id="fnref4"
+role="doc-noteref"><sup>4</sup></a></p>
 <p>The programs were written at MIT. Margaret Hamilton led the lab’s
 onboard flight software, later as director of its Software Engineering
 Division. In her words, she “began to use the term ‘software
@@ -111,9 +133,9 @@ engineering’ to distinguish it from hardware and other kinds of
 engineering” (<a
 href="https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007">MIT
 News</a>). She died on 30 September 2026, at 90.</p>
-<p>Her team planned for every failure they could imagine, and tested
-until the plan held. Part 3 of this series reads that plan in the code
-(<a href="12-carry-on.html">Carry On</a>, <a
+<p>Her team planned for the failures they could imagine and tested
+against them. Later posts read that plan in the code (<a
+href="12-carry-on.html">Carry On</a>, <a
 href="13-the-only-way-home.html">The Only Way Home</a>, <a
 href="14-never-would-happen.html">“Never Would Happen”</a>).</p>
 <p>We can read their work because people typed it back in. The Virtual
@@ -134,7 +156,7 @@ watched.</p>
 <p>The two AGCs were the same machine with different programs. How alike
 those two programs are is a story of its own (<a
 href="../article.html">Two Spacecraft, One Program</a>).</p>
-<p>The AGC was not a lone box. It was the brain of the primary guidance,
+<p>The AGC was the brain of a larger system, the primary guidance,
 navigation and control system. The rest of that system was the inertial
 platform that kept track of which way was which, the sextant and
 telescope or the radars, and the electronics that tied them to the
@@ -142,16 +164,15 @@ computer. Houston also tracked the spacecraft by radio and sent fresh
 positions up to the AGC, so the computer was never the only judge of
 where the spacecraft was.</p>
 <h2 id="what-it-did-all-day">4. What it did all day</h2>
-<p>The AGC sat in the middle of a loop: read the sensors, do the math,
-command the engines and thrusters, show the crew what it was doing, and
-do it again, on a fixed beat.</p>
-<p>The programs ran as jobs, picked by priority; the lunar module had 8
-job slots. Short tasks due at a set time went on a waitlist, like an
-alarm clock. Interrupts broke in when something couldn’t wait: a timer,
-a key press, a radar reading, a downlink word. After a restart,
-protected jobs picked up again from their last saved restart point. <a
-href="16-math-against-the-clock.html">Math Against the Clock</a> shows
-that scheduler at work in a live emulator.</p>
+<p>The AGC sat in the middle of a loop. It read the sensors, did the
+math, commanded the engines and thrusters, showed the crew what it was
+doing, and did it all again, on a fixed beat. In powered flight that
+beat was two seconds long, and <a
+href="16-math-against-the-clock.html">Math Against the Clock</a> shows how
+much work had to fit inside it.</p>
+<p>The programs ran as jobs, picked by priority. Short tasks due at a
+set time went on a waitlist, like an alarm clock. After a restart,
+protected jobs picked up again from their last saved restart point.</p>
 <h2 id="programs-you-could-hold-core-rope">5. Programs you could hold:
 core rope</h2>
 <p>The programs lived in <strong>core rope memory</strong>. Each bit was
@@ -163,18 +184,18 @@ different words. The weave is the program.</p>
 Blair-Smith, who was there, remembered “white-haired ladies with gentle
 voices and an infinitely patient dexterity”. Many had come from the
 local textile industry and the Waltham Watch Company (Ken Shirriff’s
-history). Machines pointed them to the next ring.</p>
+history). A machine showed each weaver which ring to thread next.</p>
 <p>Software “had to be delivered months before a scheduled mission so
 that the rope could be properly manufactured and tested” (Tomayko,
-p. 38), so the program had to be finished long before launch. A rope
-cannot be changed in flight. Nothing in flight, not even a power cut,
-could corrupt the programs.</p>
-<p>The 4 KB of working memory was different: ordinary magnetic core,
+p. 38). A rope cannot be changed in flight. Nothing in flight, not even
+a power cut, could corrupt the programs. The printout of the lunar
+module program that we read today is stamped with the day it was
+assembled, 14 July 1969, two days before launch.<a href="#fn5"
+class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> The
+rope itself had been woven long before.</p>
+<p>Working memory was different. Its 4 KB were ordinary magnetic core,
 rings that could be flipped either way and that kept their state with
 the power off.</p>
-<p>The printout of the lunar module program that we read today is
-stamped with the date it was assembled: 16:27 on 14 July 1969, two days
-before launch. The rope itself had been woven long before.</p>
 <h2 id="talking-to-it-pinball-verbs-and-nouns">6. Talking to it:
 Pinball, verbs and nouns</h2>
 <p>The crew talked to the AGC through the DSKY (“display and keyboard”),
@@ -198,8 +219,8 @@ the braking phase and the difference between the radar’s altitude and
 the computer’s. The landing code gets that display ready itself:
 <code>STOVL DELTAH # INITIALIZE DELTAH FOR V16N68 DISPLAY</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L111">THE_LUNAR_LANDING.agc:111</a>).
-What that display meant on the way down is <a
-href="04-program-alarm.html">Program Alarm</a>.</p>
+<a href="04-program-alarm.html">Program Alarm</a> tells what that display
+meant on the way down.</p>
 <p>The computer used the same grammar to talk back. When it needed the
 crew, it <strong>flashed</strong> a verb and noun: verb 50, “PLEASE
 PERFORM”, or verb 99, “PLEASE ENABLE ENGINE” (Luminary 099’s verb list,
@@ -218,18 +239,11 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BA
 823-826</a>). Keying V34, “terminate”, would have ended the program
 instead.</p>
 <p>The programmers knew how this sounded. Above Pinball’s code they left
-a Shakespeare quotation, attributed to the wrong act and scene (a
-Virtual AGC note gives the right one: <em>Henry VI</em>, Part 2, Act IV,
-Scene VII):</p>
-<pre><code># THE FOLLOWING QUOTATION IS PROVIDED THROUGH THE COURTESY OF THE AUTHORS.
-#
-# ::IT WILL BE PROVED TO THY FACE THAT THOU HAST MEN ABOUT THEE THAT
-# USUALLY TALK OF A NOUN AND A VERB, AND SUCH ABOMINABLE WORDS AS NO
-# CHRISTIAN EAR CAN ENDURE TO HEAR.::
-#                   HENRY 6, ACT 2, SCENE 4</code></pre>
-<p><small><a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L226-L232">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:226-232</a>
-(a transcriber’s page mark inside the range is left out)</small></p>
+a line of Shakespeare about men who “USUALLY TALK OF A NOUN AND A VERB”
+(<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L226-L232">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:226-232</a>),
+and <a href="10-the-people-in-the-code.html">The People in the Code</a>
+prints it whole.</p>
 <p>Every verb family, the pairs Pinball refuses and a DSKY you can try
 are in <a href="06-the-fourth-astronaut.html">the full version</a>.</p>
 <h2 id="the-flight-in-brief">7. The flight in brief</h2>
@@ -249,11 +263,11 @@ module computer runs P11, which watches the climb to Earth orbit. The
 Saturn V’s own computer flies the rocket. The lunar module is switched
 off, folded inside its adapter.</p>
 <p><strong>Coasting out: days 1 to 3.</strong> The command module
-computer takes star sightings (P23), realigns its platform (P52) and
-steers one course correction with the service engine (P40): 20.9 ft/s at
-MET 026:44:58. The other planned corrections were not needed. Standing
-by all along is P37, the command module’s way home from anywhere on the
-trip. Its header reads <code>P37, RETURN TO EARTH</code> (<a
+computer takes star sightings, realigns its platform and steers one
+course correction with the service engine, 20.9 ft/s at MET 026:44:58.
+The other planned corrections were not needed. Standing by all along is
+P37, the command module’s way home from anywhere on the trip. Its header
+reads <code>P37, RETURN TO EARTH</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P37,P70.agc#L50">P37,P70.agc:50</a>).
 Houston called P37 “a Return-to-Earth program in the computer for use in
 an abort situation” and kept sending it fresh numbers. On day 2 Collins
@@ -311,13 +325,14 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.
 (Comanche 055)</small></p>
 <p>POOH is the idle program. The rest of the way down belongs to the
 parachutes.</p>
-<p>After eight days, the fourth astronaut’s last act was to let go.</p>
-<p>Part 3 comes back to how much of the flying it was trusted with, and
-what it left to the crew when something failed.</p>
+<p>For eight days the computer had timed and steered the spacecraft’s
+own engine burns, flown most of the descent and steered the re-entry.
+Its last act was to let go.</p>
 <hr />
 <p><strong>Next:</strong> <a href="09-computer-inside.html">A Computer
-Inside the Computer</a>. How do you navigate by vectors on a computer
-that cannot multiply them?</p>
+Inside the Computer</a><br />
+Just after touchdown, the landing program switches into a language
+twenty times slower, and a comment says why that is fine.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
 <li><label><input type="checkbox" checked="" />2026-12-05 series-frame
@@ -325,6 +340,13 @@ trial: re-synced with the long version (question subtitle,
 trust-question paragraph after the opening, Part 3 pointer, one Part 3
 line after “let go”, standard <strong>Next</strong> footer; “Part 1 of
 12” dropped).</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 text-dump
+pass: re-synced with the long version (machine-only subtitle, BBC limits
+paragraph instead of the trust question, four tricks as bullets, smiley
+figure and footnotes, “Later posts”, “no screen”, no “lone box”,
+printout date without the time, one-clause Shakespeare, long closing and
+Next footer); stray emoji line cut; section 4 trimmed to jobs, waitlist
+and restarts.</label></li>
 <li><label><input type="checkbox" />Re-sync with the long version after
 any fact change there.</label></li>
 </ul>
@@ -381,18 +403,40 @@ draws for it can be far bigger. Google’s free Noto Emoji set has a
 210,440 bytes. All the program memory in each guidance computer was
 73,728 bytes. That one picture of a rocket is almost three times the
 size of the programs that flew Apollo 11’s spacecraft to the Moon and
-back. How big the picture is depends on the emoji set and the size. We
-measured the file <code>3D/png/512/emoji_u1f680.png</code> (U+1F680,
-ROCKET) in Google’s <a
+back. How big the picture is depends on the emoji set and the size. The
+73,728 counts every bit of the AGC’s program memory, including a check
+bit in each word (see the next note). Measurement: we measured the file
+<code>3D/png/512/emoji_u1f680.png</code> (U+1F680, ROCKET) in Google’s
+<a
 href="https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png">noto-emoji
 repository</a> at commit 99701e0 (26 October 2026): 210,440 bytes, and
-210,440 ÷ 73,728 = 2.85. The 73,728 counts every bit of the AGC’s
-program memory, including a check bit in each word (see the next note).
-Other versions of the same rocket are smaller. The flat (2D) picture at
-the same size is 36,067 bytes, about half the program memory. The small
-rocket built into the Noto Color Emoji font (version 2.047, as installed
-on Ubuntu 24.04) is 3,273 bytes.<a href="#fnref1" class="footnote-back"
+210,440 ÷ 73,728 = 2.85. Other versions of the same rocket are smaller.
+The flat (2D) picture at the same size is 36,067 bytes, about half the
+program memory. The small rocket built into the Noto Color Emoji font
+(version 2.047, as installed on Ubuntu 24.04) is 3,273 bytes.<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The check bit is a parity bit, which catches a bit
+flipped by mistake. The 72 KB and the 4 KB here count all 16 bits. The
+data bits alone come to 69,120 bytes of program memory (36,864 × 15 ÷
+8).<a href="#fnref2" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>The smiley is Noto Emoji’s 3D grinning face (U+1F600),
+file <code>3D/png/512/emoji_u1f600.png</code> in Google’s <a
+href="https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f600.png">noto-emoji
+repository</a> at commit 99701e0, 512 by 512 pixels: 262,795 bytes, and
+73,728 ÷ 262,795 = 0.28. The rocket picture at the top of this post is
+about three times the AGC’s program memory. Typed as text, though, an
+emoji is 4 bytes, and the program memory had room for about 18,000 of
+them.<a href="#fnref3" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>The logic used one kind of chip over and over, about
+2,800 of them. Each was a sliver of silicon holding two three-input NOR
+gates, sealed in a flat package with ten leads (R-700 Vol. III,
+pp. 12-13 and Table 2-I).<a href="#fnref4" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>The date is written on the printed listing; Virtual AGC
+records it in a note at the top of each file.<a href="#fnref5"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>
 </body>

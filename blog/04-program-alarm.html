@@ -117,46 +117,80 @@ descent. It was switched on so that it would be warm if the crew had to
 abort back to orbit. Its mode switch sat away from the
 computer-controlled setting, in AUTO or SLEW, in Eyles’s words “simply
 to keep the antenna from moving uselessly”.</p>
-<p>The radar’s angle sensors reported to the computer through counters.
-With the switch in its computer setting, the sensors ran on the
-computer’s own 800-cycle power supply. In the other settings they ran on
-a second supply, in another box. The document that defined how the two
-boxes connected required the two supplies to be “frequency locked”, and
-did not say “phase synchronized” (Eyles). They ran at the same rate but
-out of step, like two clocks ticking at the same speed but not together.
-How far out of step depended on the moment each was switched on. The
-counters read that mismatch as a nonsense angle and kept counting, up to
-6,400 counts a second for each of two angles (Mission Report
-§16.2.5).</p>
-<p>Every count took one memory cycle, 11.72 microseconds, from whatever
-the computer was doing, and at the full rate the counters asked for
-12,800 of them a second. That adds up to 15% of the machine. Grumman’s
-later tests found the most it actually lost was 13.36% (Eyles). The
-software had no way to see the stolen time. The problem had been found
-in launch-site testing of an earlier lunar module, LM-3, and written up,
-“but it was never corrected” (Eyles).</p>
+<p>Picture two clocks ticking at the same speed but not together. The
+radar’s angle sensors and the computer were like that. With the switch
+away from its computer setting, the sensors ran on a second power
+supply, in another box, at the same rate as the computer’s own supply
+but out of step. The document that defined how the two boxes connected
+required the two supplies to be “frequency locked”, and did not say
+“phase synchronized” (Eyles).</p>
+<p>The sensors reported to the computer through counters, and the
+counters read that mismatch as a nonsense angle. They counted without
+end, and each count stole a sliver of the computer’s time: about 13% in
+all. The software had no way to see the stolen time. The problem had
+been found in launch-site testing of an earlier lunar module, LM-3, and
+written up, “but it was never corrected” (Eyles).</p>
+<details class="curious">
+<summary>
+For the curious: how the counters stole the time
+</summary>
+<p>Follow one second of the radar’s counters.</p>
+<p><strong>1. Why were the two supplies out of step?</strong> With the
+switch in its computer setting, the sensors ran on the computer’s own
+800-cycle power supply. In the other settings they ran on the second
+supply. The two ran at the same rate, but how far out of step they were
+depended on the moment each was switched on.</p>
+<p><strong>2. How fast did the counters count?</strong> Up to 6,400
+counts a second for each of two angles (Mission Report §16.2.5), so
+12,800 counts a second in all.</p>
+<p><strong>3. What did each count cost?</strong> One memory cycle, 11.72
+microseconds, taken from whatever the computer was doing. At the full
+rate that adds up to 15% of the machine.</p>
+<p><strong>4. Then why “about 13%”?</strong> Grumman’s later tests found
+the most it actually lost was 13.36% (Eyles).</p>
+</details>
 <p>Eyles, who had once called it a checklist error himself, wrote in
 2004 that the switch settings “should not have caused any problem”. The
 fault was in the interface document.</p>
 <h2 id="how-small-the-margin-was">How small the margin was</h2>
-<p>During the braking phase, before the landing radar locked on, the
-computer had over 15% of its time to spare. Converting the landing
-radar’s readings cut the spare time to “perhaps 13%”. Eyles again: “When
-a monitor display such as Verb 16 Noun 68 was added, the margin shrank
-again, to 10% or less.” Against those margins stood the rendezvous
-radar’s drain of about 13%. “With a 10% margin and a 13% drain, the LGC
-simply did not have enough CPU time to perform all the functions that
-were required.”</p>
-<p>Verb 16 Noun 68 was a display Buzz Aldrin keyed in himself, to watch
-DELTAH, the difference between the landing radar’s altitude and the
-altitude the computer had worked out (the crew’s keyboard-and-display
-unit is described in <a href="06-the-fourth-astronaut.html">The Fourth
-Astronaut</a>). The job that refreshed it each second ran at priority
-30, navigation and guidance at 20.</p>
-<p>So navigation stopped finishing its two-second passes. Each
-unfinished copy kept its place while the next one started, and Eyles
-calls those leftovers “stubs”. Within a few beats every place was
+<p>Verb 16 Noun 68 was Buzz Aldrin’s own check on the landing radar: a
+display he keyed in himself to compare the radar’s height with the
+computer’s (the crew’s keyboard-and-display unit is described in <a
+href="06-the-fourth-astronaut.html">The Fourth Astronaut</a>).</p>
+<p>After the landing radar locked on, the computer had about 13% of its
+time to spare, and about 10% with the display up, against the rendezvous
+radar’s drain of about 13%. In Eyles’s words, “With a 10% margin and a
+13% drain, the LGC simply did not have enough CPU time to perform all
+the functions that were required.”</p>
+<p>The display job ran ahead of navigation, so navigation could no
+longer finish each two-second pass before the next one began.</p>
+<p>Each unfinished pass kept its place while the next one started, and
+Eyles calls those leftovers “stubs”. Within a few beats every place was
 taken.</p>
+<details class="curious">
+<summary>
+For the curious: one two-second pass, step by step
+</summary>
+<p>Follow one navigation pass with the display up, stage by stage as the
+margin shrank.</p>
+<p><strong>1. How much time was spare to begin with?</strong> During the
+braking phase, before the landing radar locked on, the computer had over
+15% of its time to spare.</p>
+<p><strong>2. What did the landing radar take?</strong> Converting the
+landing radar’s readings cut the spare time to “perhaps 13%”.</p>
+<p><strong>3. What did the display add?</strong> Eyles again: “When a
+monitor display such as Verb 16 Noun 68 was added, the margin shrank
+again, to 10% or less.” The display showed DELTAH, the difference
+between the landing radar’s altitude and the altitude the computer had
+worked out, and a job refreshed it each second.</p>
+<p><strong>4. Who goes first?</strong> Every job carries a priority, a
+number that says which waiting job the computer runs first: the higher
+number wins. The display job ran at priority 30, navigation and guidance
+at 20. So each time the display was due, navigation waited.</p>
+<p><strong>5. What is left at the end of the two seconds?</strong> With
+about 10% spare and about 13% stolen by the rendezvous radar, the pass
+is not finished when the next one starts. It becomes a stub.</p>
+</details>
 <h2 id="act-one-braking">Act one: braking</h2>
 <figure class="scroll-x">
 <img src="img/04-spare-time.svg" width="100%" alt="Timeline of the Apollo 11 landing from ignition at 102:33 to touchdown at 102:45:40. The computer's spare time starts above 15%, falls to about 13% when landing-radar data arrives, and to 10% or less once Aldrin keys Verb 16 Noun 68, staying under 10% in P64. A dashed line at 13% marks the rendezvous radar's drain; from 102:38 the spare time sits below it, and the five alarms (1202, 1202, 1201, 1202, 1202) fall inside that stretch. In P66 the load eased and no alarm followed.">
@@ -237,13 +271,14 @@ up.”</td>
 href="16-math-against-the-clock.html">Math Against the Clock</a> explains
 what one keeps and what it drops). Displays the crew had asked the
 computer to keep refreshing were not brought back. The restart switches
-them off on purpose, <code>TS MONSAVE # KILL MONITOR</code> (<a
+them off on purpose (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559">FRESH_START_AND_RESTART.agc,
-line 559</a>), which is why the crew saw Noun 68 vanish and the display
-fall back to Noun 63. With the stubs and the display gone, the load fell
-below the drain. Eyles: “the problem fixed itself.” Then Aldrin called
-the display up again, and with it the overload returned: the second 1202
-came at 102:39:02.</p>
+line 559</a>),<a href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a> which is why the crew saw Noun 68
+vanish and the display fall back to Noun 63. With the stubs and the
+display gone, the load fell below the drain. Eyles: “the problem fixed
+itself.” Then Aldrin called the display up again, and with it the
+overload returned: the second 1202 came at 102:39:02.</p>
 <h2 id="act-two-approach">Act two: approach</h2>
 <p>At high gate, 102:41:32, the landing program changed to P64, the
 approach phase, in which the crew could move the landing site. P64’s new
@@ -356,11 +391,10 @@ four lines:</p>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L214-L217">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc,
 lines 214-217</a></small></p>
-<p>He flew the last 2 minutes 18 seconds in P66 (Mission Report; Eyles
-has 2 minutes 20 seconds). The last alarm had come 2 minutes 42 seconds
-before touchdown. The Mission Report gives his heart rate as ranging
-“from 100 to 150 beats/min during descent” (§12.1); Eyles, reading the
-report’s chart, puts it at 120 to 150 during this stretch.</p>
+<p>He flew about the last 2 minutes 20 seconds in P66. The last alarm
+had come 2 minutes 42 seconds before touchdown. His heart rate rose as
+high as 150 beats a minute.<a href="#fn2" class="footnote-ref"
+id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
 <h2 id="the-people-on-the-ground">The people on the ground</h2>
 <p>In Mission Control, the call fell to Steve Bales, the 26-year-old
 guidance officer. He had taken part in a recent review that judged a
@@ -433,12 +467,27 @@ href="methods/06-program-alarm.html">the methods page</a>.</p>
 </tbody>
 </table>
 <p>All five model alarms fall within about 12 seconds of the record, and
-none comes after P66. Every one is the wrong code. The model runs out of
-VAC areas first, where the flight mostly ran out of core sets. Which
-runs out first depends on how long the small jobs hold their places at
-that instant, and nothing in the code sets those durations. The model’s
-timing follows from its tuned margin, so the match shows that the
-explanation hangs together. The model did not predict the alarms.</p>
+none comes after P66. Every one is the wrong code, because the model
+runs out of the other kind of space first. The model’s timing follows
+from its tuned margin, so the match shows that the explanation hangs
+together. The model did not predict the alarms.</p>
+<details class="curious">
+<summary>
+For the curious: why every code comes out wrong
+</summary>
+<p>Take the model’s first alarm, a 1201 at 38:18, against the flight’s
+1202 at 38:22.</p>
+<p><strong>1. What are the two kinds of space?</strong> Core sets and
+VAC areas, two kinds of place a job can hold (<a
+href="16-math-against-the-clock.html">Math Against the Clock</a> explains
+both). Running out of core sets raises a 1202; running out of VAC areas
+raises a 1201.</p>
+<p><strong>2. Which ran out?</strong> The model runs out of VAC areas
+first, where the flight mostly ran out of core sets.</p>
+<p><strong>3. Why can’t the model get that right?</strong> Which runs
+out first depends on how long the small jobs hold their places at that
+instant, and nothing in the code sets those durations.</p>
+</details>
 <details>
 <summary>
 Myths, checked
@@ -469,10 +518,10 @@ during ascent, as had occurred during descent” (Mission Report §13.1,
 p. 13-1).</p>
 <p>The software gained a check: if the radar switch was not in its
 computer setting, zero the radar’s counters. Eyles wrote the change
-request, “Prevent RR ECDUs from Stealing LGC Memory Cycles”, PCR 848,
-dated 23 July 1969, three days after the landing. It flew four months
-later. Luminary 116, Apollo 12’s program, checks the switch on every
-pass of its timer routine:</p>
+request three days after the landing, and it flew four months later.<a
+href="#fn3" class="footnote-ref" id="fnref3"
+role="doc-noteref"><sup>3</sup></a> Apollo 12’s program checks the
+switch on every pass of its timer routine:</p>
 <pre><code>NORRGMON    CA      RADMODES            # IF SELECT SWITCH IS NOT IN LGC, SEND RR
         MASK        AUTOMBIT            #  CDU ZERO BIT TO PREVENT MEMORY CYCLE
         CCS     A               #  SNATCHING BY MANIC RR CDUS.  BIT2 OF
@@ -485,25 +534,35 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/T4RUPT_P
 <p>“Manic RR CDUs” is the radar’s angle counters, the same ones that
 stole the time on Apollo 11. The credit, “HUGH B-S”, is most likely Hugh
 Blair-Smith, who appears in <a href="06-the-fourth-astronaut.html">The
-Fourth Astronaut</a>. The same lines are in Luminary 131, the first
-release for Apollo 13 (December 1969).</p>
+Fourth Astronaut</a>.</p>
 <p>Allan Klumpp then found a quieter danger (<a
 href="https://www.ibiblio.org/apollo/Documents/LUM140_text.pdf">LUMINARY
 Memo #140</a>, 4 March 1970). With a little less time lost, “about 8% to
 8½%”, navigation passes could fall behind without ever filling every
-place, “leaving the current job lurking in the background”. The leftover
-jobs could “issue attitude commands which are valid at a time
-considerably prior to issuance”. In that range they could pile up for
-the whole of P64 with no alarm at all. His worst case: “without any
-forewarning, the LM could suddenly pitch back to around 45°.” His fix
-dropped an occasional whole navigation pass to catch up (Eyles). The
-change request, A. Klumpp’s PCR-1013, “Multiple Servicers Avoidance in
-P66”, was marked for Luminary 1C, Apollo 13’s program (Virtual AGC
-change list), and Eyles dates the fix to Apollo 13. But Luminary 131,
-the Apollo 13 listing, does not contain it. Its counter,
-<code>TOOFEW</code>, first appears in the code for Apollo 14, and it is
-in Luminary 210, which flew on Apollo 15 to 17.
+place, “leaving the current job lurking in the background”. In that
+range they could pile up for the whole of P64 with no alarm at all. His
+worst case: “without any forewarning, the LM could suddenly pitch back
+to around 45°.” His fix dropped an occasional whole navigation pass to
+catch up (Eyles). It was in the flight code by Apollo 14.
 <!-- EDITOR: checked 2026-12-05: TOOFEW/CNTTHROT absent from Luminary131 (Dec 1969, before PCR-1013 of 2 Feb 1970); present in Luminary178 (reconstruction) LLGE:167, 985 and Luminary210; Norton's TRW memo of 23 May 1970 finds TOOFEW "(see PCR 1013)" in Luminary 163 (fact-check 2026-12-03 row 139). Apollo 13 flew LM131 rev 001, which we have not seen; a rope-module revision is unlikely to carry new P66 logic. --></p>
+<details class="curious">
+<summary>
+For the curious: Klumpp’s danger and when his fix flew
+</summary>
+<p>Follow the danger from the memo to the flight code.</p>
+<p><strong>1. What would the leftover jobs do?</strong> They could
+“issue attitude commands which are valid at a time considerably prior to
+issuance”: steering orders already out of date when they were given.</p>
+<p><strong>2. What was asked for?</strong> A change request, A. Klumpp’s
+PCR-1013, “Multiple Servicers Avoidance in P66”. It was marked for
+Luminary 1C, Apollo 13’s program (Virtual AGC change list), and Eyles
+dates the fix to Apollo 13.</p>
+<p><strong>3. Did Apollo 13’s listing have it?</strong> No. Luminary
+131, the Apollo 13 listing, does not contain it.</p>
+<p><strong>4. Where does it first appear?</strong> Its counter,
+<code>TOOFEW</code>, first appears in the code for Apollo 14, and it is
+in Luminary 210, which flew on Apollo 15 to 17.</p>
+</details>
 <p>Nobody in the cockpit had known what a 1202 was, but the program did.
 The programmers had settled long before what it should do when it ran
 out of room. It kept flying.</p>
@@ -513,6 +572,11 @@ A programmer who found a hole in the jet monitor, judged it “QUITE
 REMOTE, BUT NOT IMPOSSIBLE”, and wrote the cure into his comment.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-05 text-dump
+pass: margin, radar-drain, model and Klumpp paragraphs now lead with the
+point and move their numbers into step-by-step folds; P66/heart-rate
+source differences, PCR 848/Luminary 116/131 and the MONSAVE line moved
+to footnotes.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-05
 series+article review (blog/reviews/series-tracks-2026-12-05/) applied:
 P66 quote now prints all four source lines (EXTEND restored, “four
@@ -665,5 +729,27 @@ href="13-the-only-way-home.html">The Only Way Home</a>.</li>
 href="https://github.com/virtualagc/virtualagc">virtualagc/virtualagc</a>
 at commit b2608ca; file names and line links are that commit’s.</li>
 </ul>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>The line reads <code>TS MONSAVE # KILL MONITOR</code>
+(<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559">FRESH_START_AND_RESTART.agc,
+line 559</a>).<a href="#fnref1" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The Mission Report’s times give 2 minutes 18 seconds in
+P66; Eyles has 2 minutes 20 seconds. The Mission Report gives
+Armstrong’s heart rate as ranging “from 100 to 150 beats/min during
+descent” (§12.1); Eyles, reading the report’s chart, puts it at 120 to
+150 during this stretch.<a href="#fnref2" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>PCR 848, “Prevent RR ECDUs from Stealing LGC Memory
+Cycles”, dated 23 July 1969. Apollo 12’s program is Luminary 116. The
+same lines are in Luminary 131, the first release for Apollo 13
+(December 1969).<a href="#fnref3" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
 </body>
 </html>

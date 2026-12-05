@@ -27,7 +27,11 @@ Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos
 
 ## A shared mistake
 
-Both of Apollo 11's computers carried the same mistake. In the command module and in the lunar module, the Executive, the part of the program that runs jobs, labels its job space "SEVEN SETS OF ELEVEN REGISTERS EACH." ([Luminary 099, line 162](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L162-L162); [Comanche 055, line 163](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L163-L163)). A set is one job's scratch space, and in both programs each set held 12 words ("12 REGISTERS PER CORE SET.", [Luminary 099, line 323](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L323-L323); [Comanche 055, line 322](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L322-L322)). The command module did have seven sets, and its memory map says "SEVEN SETS OF 12 REGISTERS EACH" ([Comanche055 `ERASABLE_ASSIGNMENTS.agc`, line 1646](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L1646-L1646)). The lunar module had eight: "EIGHT SETS OF 12 REGISTERS EACH" ([Luminary099 `ERASABLE_ASSIGNMENTS.agc`, line 395](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L395-L395)). The same comment is already in Sundance, the Apollo 9 lunar module program ([Sundance306ish `EXECUTIVE.agc`, line 140](https://github.com/virtualagc/virtualagc/blob/b2608ca/Sundance306ish/EXECUTIVE.agc#L140)), and nobody updated it. When two documents share a copying error, they usually share an ancestor.
+Both of Apollo 11's computers carried the same mistake. In the command module, the Executive, the part of the program that runs jobs, labels its job space ["SEVEN SETS OF ELEVEN REGISTERS EACH."](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L163-L163) The lunar module's Executive [says the same](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L162-L162).
+
+The comment is wrong twice. A set is one job's scratch space, and both programs used 12 registers per set, not eleven: the command module's code says ["12 REGISTERS PER CORE SET."](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L322-L322), and the lunar module's [says the same](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L323-L323). And the lunar module had eight sets, not seven. Its memory map says ["EIGHT SETS OF 12 REGISTERS EACH"](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L395-L395), where the command module's says ["SEVEN SETS OF 12 REGISTERS EACH."](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L1646-L1646)
+
+The same comment is already in [Sundance](https://github.com/virtualagc/virtualagc/blob/b2608ca/Sundance306ish/EXECUTIVE.agc#L140), the Apollo 9 lunar module program, and nobody updated it. When two documents share a copying error, they usually share an ancestor.
 
 ## The two programs
 
@@ -61,7 +65,10 @@ The code lines tell the same story. Take Pinball, the program that ran the keybo
 
 <!-- EDITOR: Collins was on relay at touchdown ("I was missing all the action", ALSJ 102:58:12); his P22 searches for Eagle began on the next pass (103:06:11). Do not put him at the keyboard at landing. Post 6 (Program Alarm) owns the Noun 68 scene. -->
 
-In the command module's program, these files are almost entirely also in the lunar module's:
+<details class="curious">
+<summary>For the curious: the per-file shares</summary>
+
+**How much of each shared file is the same?** In the command module's program, these files are almost entirely also in the lunar module's:
 
 - the interpreter, 99.6% of its code lines (see [A Computer Inside the Computer](09-computer-inside.md));
 - the self-check, 99%; the Executive, 98%; the restart routine, 98%; the Waitlist, 95%;
@@ -69,8 +76,20 @@ In the command module's program, these files are almost entirely also in the lun
 - conic subroutines (orbit math), 97%; orbital integration, 95%;
 - the rendezvous targeting programs P32-P35, 87-93%.
 
+</details>
 
-The shared layer is older than either program. MIT's final report on its Apollo work says that the test programs it built in 1964-67, to support checkout before launch, each "contained various interface routines common to all. Such routines included INTERPRETER, EXECUTIVE, WAITLIST, PHASE TABLE MAINTENANCE, FRESH START and RESTART, T4RUPT including DSKY servicing, IMU TURN-ON, FAILURE MONITOR, OPTICS servicing, IMU MODE SWITCHING, OPTICS MARKING, EXTENDED VERBS, UPLINK and DOWNLINK, ALARM and ABORT, INFLIGHT ALIGNMENT, PINBALL, AND AGC SELF-CHECK" (R-700, Vol. I, J. A. Hand, ed., October 1971, §10.1, p. 148). Most of that list is the shared layer we measure. The report describes those early test programs, not Comanche and Luminary, so the list shows the shared layer's ancestry. From that common base the two lines grew apart flight by flight: Colossus and then Comanche for the command module, Sundance and then Luminary for the lunar module ([Frequent Flyers](07-frequent-flyers.md) follows both lines from flight to flight). Virtual AGC adds that an early lunar module program, Retread, marks the point where MIT went "from writing CM code to writing LM code".
+The shared layer is older than either program. MIT's final report on its Apollo work says that the test programs it built in 1964-67, to support checkout before launch, each "contained various interface routines common to all. Such routines included INTERPRETER, EXECUTIVE, WAITLIST, ... PINBALL, AND AGC SELF-CHECK" (R-700, Vol. I, J. A. Hand, ed., October 1971, §10.1, p. 148). Most of that list is the shared layer we measure. The report describes those early test programs, not Comanche and Luminary, so the list shows the shared layer's ancestors.
+
+From that common base the two lines grew apart flight by flight: Colossus and then Comanche for the command module, Sundance and then Luminary for the lunar module ([Frequent Flyers](07-frequent-flyers.md) follows both lines from flight to flight).
+
+<details class="curious">
+<summary>For the curious: the full list, and where MIT switched</summary>
+
+**1. What else is on MIT's list?** In full, the routines "common to all" were: "INTERPRETER, EXECUTIVE, WAITLIST, PHASE TABLE MAINTENANCE, FRESH START and RESTART, T4RUPT including DSKY servicing, IMU TURN-ON, FAILURE MONITOR, OPTICS servicing, IMU MODE SWITCHING, OPTICS MARKING, EXTENDED VERBS, UPLINK and DOWNLINK, ALARM and ABORT, INFLIGHT ALIGNMENT, PINBALL, AND AGC SELF-CHECK".
+
+**2. Is there a marker of the switch to lunar module work?** Virtual AGC adds that an early lunar module program, Retread, marks the point where MIT went "from writing CM code to writing LM code".
+
+</details>
 
 ## Where the two programs differ, and why
 
@@ -80,23 +99,34 @@ A common ancestor explains the sameness. We sorted the differences into four gro
 
 This group is the biggest. Pairing renamed files leaves 21 command module files and 26 lunar module files with no counterpart at all. On one side: re-entry, thrust-vector control and the command module's autopilots. On the other: landing, ascent, the throttle and the lunar module's autopilots. Their files have names like `BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc` and `THE_LUNAR_LANDING.agc` (the people behind those names are in [The People in the Code](10-the-people-in-the-code.md)).
 
-Even files with the same name can hold different code. In the command module:
+Even files with the same name can hold different code. The command module's autopilots share at most about a fifth of their code lines with the lunar module's, and its re-entry code almost none.
+
+The rendezvous file P20-P25 has 85 routines in one program and 146 in the other, and only 2% of their names are shared. The lunar module's landing programs are the mirror image.
+
+<details class="curious">
+<summary>For the curious: the shares, file by file</summary>
+
+**How much of the command module's mission code is also in the lunar module's?**
 
 - the autopilots, jet selection and automatic maneuvers share 0-21% of their code lines with the lunar module;
 - re-entry (`REENTRY_CONTROL`, the entry autopilot, P61-P67) shares 1-8%;
 - the engine-burn programs P40-P47 share 18%;
 - sextant marking and its own rendezvous navigation, P20-P25, share 10-18%.
 
-The rendezvous file P20-P25 has 85 routines in one program and 146 in the other, and only 2% of their names are shared. The lunar module's landing programs are the mirror image.
+</details>
 
 ### 2. Same entry, a vehicle-specific body
 
 Both programs call one name, `LOCSKIRT`, to choose how fast to turn the spacecraft. Behind that name, each has its own code.
 
+The two menus of turning speeds differ. The command module offers ".05 DEG/SEC" up to "2 DEG/SEC" ([Comanche055, lines 72-78](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L72-L78)). The lunar module offers "0.2 DEG/SEC" up to "10.0 DEG/SEC" ([Luminary099, lines 69-75](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/GIMBAL_LOCK_AVOIDANCE.agc#L69-L75)). The lunar module could turn five times faster than the command module's fastest choice, and the command module had a very slow setting the lunar module did not offer. <!-- EDITOR: a sentence on WHY (mass, inertia, the CSM as a stable platform) needs a source; do not explain without one. Despite the header "DETECTING GIMBAL LOCK", neither file has a gimbal-lock check in this release; Figure 1's 0% for this file is a naming effect (the shared code sits under a different entry label). -->
+
+The command module's version also does extra steps that the lunar module's lacks.
+
 <details class="curious">
 <summary>For the curious: the two listings side by side</summary>
 
-The command module ([Comanche055 `GIMBAL_LOCK_AVOIDANCE.agc`, lines 41-46](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L41-L46)):
+**1. Where does the name lead in each program?** The command module ([Comanche055 `GIMBAL_LOCK_AVOIDANCE.agc`, lines 41-46](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L41-L46)):
 
 ```
 # DETECTING GIMBAL LOCK
@@ -120,15 +150,26 @@ WCALC		LXC,1	DLOAD*
 			ARATE,1		# FROM A LIST OF FOUR
 ```
 
+In the lunar module, `LOCSKIRT` first sets a flag for "no final roll" and then falls into its own `WCALC`.
+
+**2. What extra steps does the command module's take?** It turns the rates into its own control axes, with a ["ROTATION MATRIX FROM S/C AXES TO CONTROL"](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L83-L83). It adds an ["ATTITUDE ERROR BIAS TO PREVENT OVERSHOOT"](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L65-L65). The lunar module's has neither.
+
 </details>
-
-In the lunar module, `LOCSKIRT` first sets a flag for "no final roll" and then falls into its own `WCALC`. The command module's version also turns the rates into its own control axes, with a "ROTATION MATRIX FROM S/C AXES TO CONTROL" ([Comanche055, line 83](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L83-L83)). It adds an "ATTITUDE ERROR BIAS TO PREVENT OVERSHOOT" ([line 65](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L65-L65)). The lunar module's has neither.
-
-The two menus of turning speeds differ. The command module offers ".05 DEG/SEC" up to "2 DEG/SEC" ([Comanche055, lines 72-78](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L72-L78)). The lunar module offers "0.2 DEG/SEC" up to "10.0 DEG/SEC" ([Luminary099, lines 69-75](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/GIMBAL_LOCK_AVOIDANCE.agc#L69-L75)). The lunar module could turn five times faster than the command module's fastest choice, and the command module had a very slow setting the lunar module did not offer. <!-- EDITOR: a sentence on WHY (mass, inertia, the CSM as a stable platform) needs a source; do not explain without one. Despite the header "DETECTING GIMBAL LOCK", neither file has a gimbal-lock check in this release; Figure 1's 0% for this file is a naming effect (the shared code sits under a different entry label). -->
 
 ### 3. Same code, reached differently
 
-The file of powered-flight helper routines is mostly the same in both programs: four-fifths of the command module's code lines are in the lunar module's file. Both contain the same coordinate-conversion helpers, which turn a direction between the spacecraft's own axes and the guidance platform's. The two programs reach them through different doors. The lunar module calls the short entries `CDU*SMNB`, `TRG*SMNB` and `CDU*NBSM` in ten places in its landing, alignment, rendezvous and burn code. One is in rendezvous navigation: "ROTATE LOS AT MARKTIME FROM SM TO NB." ([Luminary099 `P20-P25.agc`, line 3426](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P20-P25.agc#L3426-L3426)). The command module never uses those three entries. It reaches the same conversion through others, `*SMNB*` and `*NBSM*`, from its sextant, burn and antenna code ([Comanche055 `P20-P25.agc`, line 1642](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P20-P25.agc#L1642-L1642); [`S-BAND_ANTENNA_FOR_CM.agc`, line 73](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/S-BAND_ANTENNA_FOR_CM.agc#L73-L73)). The shared library was carried whole, including entry points one craft never used.
+The file of powered-flight helper routines is mostly the same in both programs: four-fifths of the command module's code lines are also in the lunar module's file. Both carry the same helpers for converting a direction between the spacecraft's own axes and the guidance platform's.
+
+The two programs reach those helpers through different doors. The lunar module uses one set of entry points, in ten places, that the command module never touches; the command module uses different ones. The library was carried whole, including doors one craft never used.
+
+<details class="curious">
+<summary>For the curious: the doors, by name</summary>
+
+**1. Which doors does the lunar module use?** The short entries `CDU*SMNB`, `TRG*SMNB` and `CDU*NBSM`, in ten places in its landing, alignment, rendezvous and burn code. One is in rendezvous navigation: ["ROTATE LOS AT MARKTIME FROM SM TO NB."](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P20-P25.agc#L3426-L3426)
+
+**2. Which does the command module use?** It never uses those three. It reaches the same conversion through others, `*SMNB*` and `*NBSM*`, from its sextant and burn code ([Comanche055 `P20-P25.agc`, line 1642](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P20-P25.agc#L1642-L1642)) and its [antenna code](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/S-BAND_ANTENNA_FOR_CM.agc#L73-L73).
+
+</details>
 
 ### 4. Same algorithm, different wording
 
@@ -154,12 +195,16 @@ NEGTOVFL	STORE	XMIN
 
 `STCALL` stores a result and then calls the next routine; here it does the same job as the lunar module's `STORE` then `GOTO`. In this file the command module uses `STCALL` 12 times and the lunar module once.
 
-We first read this as two teams' habits. The command module's own older programs say otherwise. Colossus 249, which flew Apollo 9, has the same `STORE` and `GOTO` lines as the lunar module ([Colossus249 `CONIC_SUBROUTINES.agc`, lines 844-849](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus249/CONIC_SUBROUTINES.agc#L844-L849)). The `STCALL` version first appears in Comanche 045, the Apollo 10 command module program ([lines 776-779](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche045/CONIC_SUBROUTINES.agc#L776-L779)). Across the whole program, Colossus 249 uses `STCALL` 206 times and Comanche 045 244 times (Comanche 055: 245; Luminary 099: 200). So someone went through the command module's code between those two flights and folded pairs of instructions into one. We found no record of why. (Each `STCALL` also leaves a return point, which our scanner counts as a routine; that is why the command module's file has 19 routines to the lunar module's 13.)
+We first read this as two teams' habits. The command module's own older programs say otherwise. Colossus 249, which flew Apollo 9, has [the lunar module's `STORE` and `GOTO` lines](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus249/CONIC_SUBROUTINES.agc#L844-L849). The `STCALL` version [first appears in Comanche 045](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche045/CONIC_SUBROUTINES.agc#L776-L779), the Apollo 10 command module program. So someone went through the command module's code between those two flights and folded pairs of instructions into one. We found no record of why.
 
 <details class="curious">
-<summary>For the curious: a second example, TRNSPSPD</summary>
+<summary>For the curious: the STCALL counts, and a second example</summary>
 
-A second example is `TRNSPSPD`, which transposes a 3-by-3 matrix (swaps its rows and columns). Both programs carry the same header comment, "TRANSPOS TRANSPOSES A 3X3 MATRIX" ([Comanche055 `ANGLFIND.agc`, line 291](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ANGLFIND.agc#L291-L291); [Luminary099 `ATTITUDE_MANEUVER_ROUTINE.agc`, line 675](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ATTITUDE_MANEUVER_ROUTINE.agc#L675-L675)). Then they part ways. The command module does it in the interpreter's language ([Comanche055 `ANGLFIND.agc`, lines 298-303](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ANGLFIND.agc#L298-L303)):
+**1. How often does each program use `STCALL`?** Across the whole program, Colossus 249 uses `STCALL` 206 times and Comanche 045 244 times (Comanche 055: 245; Luminary 099: 200).
+
+**2. Does it change our counts?** Each `STCALL` also leaves a return point, which our scanner counts as a routine. That is why the command module's orbit-math file has 19 routines to the lunar module's 13.
+
+**3. Is there another example?** Yes: `TRNSPSPD`, which transposes a 3-by-3 matrix (swaps its rows and columns). Both programs carry the same header comment, "TRANSPOS TRANSPOSES A 3X3 MATRIX" ([Comanche055 `ANGLFIND.agc`, line 291](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ANGLFIND.agc#L291-L291); [Luminary099 `ATTITUDE_MANEUVER_ROUTINE.agc`, line 675](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ATTITUDE_MANEUVER_ROUTINE.agc#L675-L675)). Then they part ways. The command module does it in the interpreter's language ([Comanche055 `ANGLFIND.agc`, lines 298-303](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ANGLFIND.agc#L298-L303)):
 
 ```
 TRNSPSPD	DLOAD	PDDL		# ENTER WITH MATRIX IN PD LIST
@@ -184,19 +229,24 @@ TRNSPSPD	EXIT			# ENTER WITH MATRIX AT 0 IN PD LIST
 
 </details>
 
-The source does not say which version came first: each program line keeps its own from Apollo 8 and 9 on. ([A Computer Inside the Computer](09-computer-inside.md) explains the two languages.)
+The source does not say which version came first: each spacecraft's family of programs keeps its own from Apollo 8 and 9 on. ([A Computer Inside the Computer](09-computer-inside.md) explains the two languages.)
 
 ## Renamed files and routines
 
-Nine files have different names in the two programs but still pair up, by their code or by their job. The rendezvous programs (`P32-P33,_P72-P73` and `P32-P35,_P72-P75`) and the attitude files (`ANGLFIND` and `ATTITUDE_MANEUVER_ROUTINE`) were renamed with most of their code. The command module's star tables sit, almost whole, inside the lunar module's `CONTROLLED_CONSTANTS`, and one command module file was split into two. The other four were largely rewritten to do the same job for a different vehicle, so they pair by role more than by code. They are sextant and telescope marking (`SXTMARK` and `AOTMARK`), the two geometry files, the two `SERVICER` files and the two S-band antenna files.
+Nine files have different names in the two programs but still pair up, by their code or by their job. Some kept most of their code under the new name, such as the rendezvous programs. Four were largely rewritten to do the same job for the other vehicle, such as the command module's sextant marking and the lunar module's telescope marking, so they pair by role more than by code.
 
 <details class="curious">
-<summary>For the curious: renamed routines</summary>
+<summary>For the curious: the renamed files and routines</summary>
 
-Routines were renamed too. Matching by code and shape alone, without names, turns up 41 pairs of routines with different names. `R60CSM` and `R60LEM` are the same attitude-maneuver routine, renamed for each vehicle; they agree on five of the six layers we could measure (shape, comments, data, calls and place in the file). `P40BLNKR` and `P41BLANK` are another pair. <!-- EDITOR: the renamed-files table (code and name scores) goes to the methods page. Not R62DISP/R62FLASH: Luminary keeps R62DISP as an alias (`R62DISP EQUALS R62FLASH`, R60,R62.agc:576), so it is not a clean rename. -->
+**1. Which files kept their code?** The rendezvous programs (`P32-P33,_P72-P73` and `P32-P35,_P72-P75`) and the attitude files (`ANGLFIND` and `ATTITUDE_MANEUVER_ROUTINE`) were renamed with most of their code. The command module's star tables sit, almost whole, inside the lunar module's `CONTROLLED_CONSTANTS`, and one command module file was split into two.
+
+**2. Which were rewritten?** Sextant and telescope marking (`SXTMARK` and `AOTMARK`), the two geometry files, the two `SERVICER` files and the two S-band antenna files.
+
+**3. Were routines renamed too?** Yes. Matching by code and shape alone, without names, turns up 41 pairs of routines with different names. `R60CSM` and `R60LEM` are the same attitude-maneuver routine, renamed for each vehicle; they agree on five of the six layers we could measure (shape, comments, data, calls and place in the file). `P40BLNKR` and `P41BLANK` are another pair. <!-- EDITOR: the renamed-files table (code and name scores) goes to the methods page. Not R62DISP/R62FLASH: Luminary keeps R62DISP as an alias (`R62DISP EQUALS R62FLASH`, R60,R62.agc:576), so it is not a clean rename. -->
 
 
 </details>
+
 ## Read them yourself
 
 The twin viewer puts any routine from one program beside its twin in the other. It shows the measurements first, then both listings. Pick a file or a kind of pair, or search for a name.
@@ -230,7 +280,15 @@ So we matched routines without reading their names, by the shape of each routine
 <details class="curious">
 <summary>For the curious: how well the name-blind matching works</summary>
 
-The matcher pairs 1,164 of the lunar module's 1,460 routines (and, the other way, 1,162 of the command module's 1,533). Where a pair can be checked by name, 86% are right (694 of 809). Of the 470 pairs whose names differ, though, 382 agree on nothing but shape, so many of those are probably wrong. On the borrowed map the lunar module's links are about a third as long (0.35) as when the same routines are placed at random, and none of 1,000 random placements came close. Matching by link shape helps produce that, which is why the picture is only an illustration.
+**1. How many routines got a partner?** The matcher pairs 1,164 of the lunar module's 1,460 routines (and, the other way, 1,162 of the command module's 1,533).
+
+**2. When we can check by name, how often is it right?** 86% of the time (694 of 809 pairs).
+
+**3. Where are the doubtful ones?** Among the 470 pairs whose names differ, 382 agree on nothing but shape, so many of those are probably wrong.
+
+**4. Do the links really line up?** On the borrowed map the lunar module's links are about a third as long (0.35) as when the same routines are placed at random, and none of 1,000 random placements came close.
+
+**5. Why is the picture still only an illustration?** Matching by link shape helps produce that short-link result, so it cannot also prove the wiring is shared.
 
 </details>
 
@@ -260,6 +318,7 @@ The gap between 45% and 51% is almost all renamed and split files, such as the r
 
 
 </details>
+
 ## Has anyone measured this before?
 
 Not that we found. Daniel Rankin's 1972 MIT thesis counted how many words changed in each release of the programs. Derek Jones re-plotted Rankin's counts on *The Shape of Code* in 2025 and, in the comments, wondered how much code the two spacecraft shared. AGC-Bench (Raj, 2026) checks whether its benchmark routines appear word for word in Comanche 055 and Luminary 099, but does not compare the two programs. Virtual AGC notes the overlap but publishes no comparison. The methods we use are not new: matching call graphs is how binary-diffing tools work, and comparing products copied from one code base is a known kind of study. We have not seen them applied to Apollo. <!-- EDITOR: AGC-Bench URL unverified (fact-check 2026-12-03); preprint not fully read. Mindell and Sunburst and Luminary not yet searched. Never say "first". -->
@@ -277,6 +336,7 @@ By Apollo 9, MIT had written more than three times as much code as either comput
 
 ## Before publishing
 
+- [x] 2026-12-05 text-dump pass: opening split into comment / two errors / Sundance-and-ancestor paragraphs with links on the quoted words; detail (per-file shares, mission-code shares, MIT's full list and Retread, LOCSKIRT internals, helper entry names, STCALL counts, renamed-file list) moved into step-style folds; wiring fold rebuilt as five questions.
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: opening now says what the hardware had (12 words per set in both; the command module's seven sets from Comanche055 ERASABLE_ASSIGNMENTS line 1646, the lunar module's eight), bare link labels replaced by program and line; Figure 1 text no longer claims an operating-system-then-missions order (the 100% block includes P21, P38-P39, P76); the 81% gets a plain "no baseline yet" sentence (none on the methods page); "The wiring, drawn" statistics moved into a For-the-curious fold; ending no longer echoes the opening (ends on Columbia's copy coming home); undocking still moved to the closing section; footer now hooks 12's middle (143,000 words) instead of its last line; four murky sentences rewritten (LOCSKIRT, renamed files, renamed routines, "under every rule"), "turn out to" cut, "traces the family tree" fixed; rejected: none. Figure 2 link counts (3,826 / 3,926) disagree with the table: the table's 3,869 / 3,960 is right (live/sym-vagc/sym_files.txt, BEFORE_AFTER.md); the figure is the figures fixer's.
 - [x] 2026-12-05 three-track pass: opening ends on the shared-ancestor sentence (the "This post follows…" line cut; the undocking moved to the close); closing now ends on the undocking scene and the uncorrected comment, not on a restatement of half and 81% (both stay in the body); teaser to Frequent Flyers now CALCTFF's 16 trips, so it no longer previews that post's opening.
 - [x] 2026-12-05 series frame applied: question subtitle; opening on the shared Executive comment (re-checked against b2608ca; Sundance306ish `EXECUTIVE.agc` line 140); undocking still; Aldrin moved to the Pinball paragraph, no clock; wiring and "How we counted" moved late; ending answers, then the Next footer.

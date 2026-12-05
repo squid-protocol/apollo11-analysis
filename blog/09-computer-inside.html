@@ -90,8 +90,8 @@ one. About a third of the instructions in the flight software were
 written for that imaginary machine. The real hardware never ran them
 directly. The imaginary machine ran around twenty times slower than the
 real one, and it was there to save memory. By our estimate, a model
-explained below, it saved the lunar module between 3,200 and 11,400
-words, 9% to 31% of its program memory. The price was time.</p>
+explained below, it saved the lunar module roughly a tenth to a third of
+its program memory. The price was time.</p>
 <p><code>DELTIME</code> shows the programmers choosing, a few lines at a
 time, where they could afford to pay it. This short routine in the lunar
 module’s flight program works out how long a spacecraft takes to travel
@@ -138,82 +138,114 @@ vectors, matrices and two-word numbers as basic types. Its instructions
 say so. <code>VLOAD</code> loads a whole vector, <code>VXV</code> takes
 a cross product, <code>MXV</code> multiplies a matrix by a vector, and
 <code>UNIT</code> scales a vector to length one. It also has
-<code>SQRT</code>, <code>SIN</code> and <code>COS</code>.</p>
-<p>It has a stack for intermediate results, which it calls the push-down
-list, and index registers for stepping through tables. Its accumulator
-even knows what kind of number it holds. A memory word called
-<code>MODE</code> records whether the result in progress is “+1 FOR TP,
-+0 FOR DP, OR -1 FOR VECTOR” (triple precision, double precision or
-vector; <a
+<code>SQRT</code>, <code>SIN</code> and <code>COS</code>. It even kept
+track of whether it was holding a vector or a single number.</p>
+<details class="curious">
+<summary>
+For the curious: what else the imaginary machine knew
+</summary>
+<p><strong>1. Where does it keep results in progress?</strong> On a
+stack, which it calls the push-down list.</p>
+<p><strong>2. How does it step through tables?</strong> With index
+registers.</p>
+<p><strong>3. How does it know what kind of number it holds?</strong> A
+memory word called <code>MODE</code> records whether the result in
+progress is “+1 FOR TP, +0 FOR DP, OR -1 FOR VECTOR” (triple precision,
+double precision or vector; <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L389">ERASABLE_ASSIGNMENTS.agc,
-line 389</a>). So one instruction, <code>VXSC</code>, can scale a vector
-by a number without being told which operand is which.</p>
-<p>The interpreter also chooses the right bank of working memory for
-each variable it touches (<a
+line 389</a>).</p>
+<p><strong>4. What does that buy?</strong> One instruction,
+<code>VXSC</code>, can scale a vector by a number without being told
+which operand is which.</p>
+<p><strong>5. What about memory banks?</strong> The interpreter chooses
+the right bank of working memory for each variable it touches (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L46-L49">INTERPRETER.agc,
 lines 46-49</a>), a chore native code did by hand (<a
 href="08-many-tenants.html">Travel tips!</a> explains banks).<a
 href="#fn1" class="footnote-ref" id="fnref1"
 role="doc-noteref"><sup>1</sup></a></p>
+</details>
 <p>MIT’s design documents say plainly what this was for. Charles Muntz
-designed and documented the interpreter. He opened his 1965 <em>Users
-Guide to the Block II AGC/LGC Interpreter</em> with the bargain: “The
+designed and documented the interpreter, from an idea MIT sources credit
+to Hal Laning.<a href="#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a> He opened his 1965 <em>Users Guide
+to the Block II AGC/LGC Interpreter</em> with the bargain: “The
 limitations of a space-borne guidance computer indicate the desirability
 of storage savings at the expense of some execution time … Such a
 trade-off may be achieved with an interpreter.” (<a
 href="https://www.ibiblio.org/apollo/hrst/archive/1687.pdf">R-489</a>,
-p. 1). His first memo on it, in January 1963, was titled “A List
-Processing Interpreter for AGC4”, for an earlier version of the
-computer. MIT sources credit the idea to Hal Laning, who had written one
-of the first algebraic compilers, for MIT’s Whirlwind computer in the
-early 1950s.</p>
+p. 1).</p>
 <h2 id="what-it-saved-memory-a-model">What it saved: memory (a
 model)</h2>
-<p>Each instruction for the imaginary machine, an interpretive
-operation, takes about 1.4 words of memory on average in the lunar
-module (how, below). The question is what the same work would have cost
-in native code, the real machine’s own instructions.</p>
+<p>By our estimate, the interpreter saved the lunar module between 3,200
+and 11,400 words of program memory.</p>
+<p>Why does it save anything? Interpretive code packs an operation into
+well under two words: about 1.4 on average in the lunar module (<a
+href="#how-it-worked-two-instructions-in-every-word">“How it
+worked”</a>, below, shows how). Native code, the real machine’s own
+instructions, needs several words for the same vector work.</p>
+<p>That comes to 9% to 31% of the lunar module’s program memory, in a
+program that already used 99% of it.</p>
 <details class="curious">
 <summary>
 For the curious: how we estimated the saving
 </summary>
 <p>Nobody wrote an all-native Apollo program, so the saving can only be
-estimated. The cost of the native version depends on the operation.
-Adding 29.9 seconds to the engine’s ignition time is three native words
-(<a
+estimated. Here is the lunar module, step by step.</p>
+<p><strong>1. How many operations?</strong> The lunar module’s program
+has 8,263 interpretive operations.</p>
+<p><strong>2. What would each cost natively?</strong> It depends on the
+operation. Simple arithmetic costs about one native word: adding 29.9
+seconds to the engine’s ignition time is three native words (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L227-L229">BURN,_BABY,<em>BURN</em>–_MASTER_IGNITION_ROUTINE.agc,
 lines 227-229</a>), about one word per interpretive operation it
 replaces. Vector work goes the other way. Loading one vector natively
 takes about nine words, and each cross product would need a call to a
 shared routine with its setup: ten words or more, where the interpretive
-version takes one or two.</p>
-<p>If the lunar module’s 8,263 interpretive operations had each cost 2
-native words, the same work would need about 16,500 words. The
-interpretive code plus the interpreter take about 13,400, a saving of
-about 3,200 words, 9% of program memory. At 3 words each the saving is
-about 11,400 words, 31%. The command module comes out at 4,000 to 13,900
-words (11% to 38%). Both rates are our assumption; the mix of operations
-decides where the truth falls. With 99% of both memories already used,
-even the low end is more room than either program had to spare.</p>
+version takes one or two. So we assume 2 to 3 native words per
+operation, on average.</p>
+<p><strong>3. What would the native version total?</strong> At 2 words
+each, about 16,500 words; at 3, half as much again.</p>
+<p><strong>4. What does the interpretive version total?</strong> The
+interpretive code plus the interpreter take about 13,400 words.</p>
+<p><strong>5. What is the difference?</strong> At 2 words each, a saving
+of about 3,200 words, 9% of program memory. At 3 words each, about
+11,400 words, 31%. The command module comes out at 4,000 to 13,900 words
+(11% to 38%).</p>
+<p>Both rates are our assumption; the mix of operations decides where
+the truth falls. With 99% of both memories already used, even the low
+end is more room than either program had to spare.</p>
 </details>
 <!-- EDITOR: calibrate the 2-3 words per operation by hand-writing native versions of a few real interpretive sequences (one scalar, one vector, one matrix formula). Expert review: the rate should be set per kind of operation (scalar about 1, data moves about 1.4, vector operations several), weighted by the opcode mix in interpreter/summary.json. -->
 <h2 id="what-it-cost-time">What it cost: time</h2>
-<p>Before any arithmetic happens, every interpretive operation passes
-through the dispatcher, which reads the operation and jumps to the
-native code that carries it out. According to MIT’s own figures, “A
+<p>Before any arithmetic happens, every interpretive operation is first
+read and looked up, and only then does the native code that carries it
+out run. That costs time. According to MIT’s own figures, “A
 double-precision add order in basic machine language takes about 35
 microseconds to be executed, while the analogous interpretive language
 order has been estimated to take about 660 microseconds” (<a
 href="https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf">R-700,
-Vol. III</a>, p. 157). For an add, that is about nineteen times slower.
-Muntz’s guide lists the cross product at 4.90 milliseconds (<a
+Vol. III</a>, p. 157). For an add, that is about nineteen times
+slower.</p>
+<p>Vector work took longer still. A cross product took about 5
+milliseconds: Muntz’s guide lists it at 4.90 (<a
 href="https://www.ibiblio.org/apollo/hrst/archive/1687.pdf">R-489</a>,
-p. 55). The code’s own note prices the two-word multiply, which each
-cross product calls six times, at “49 MCT = .573 MS.” (<a
+p. 55). The code’s own comments price even the small pieces; the
+two-word multiply is “49 MCT = .573 MS.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L939">INTERPRETER.agc,
-line 939</a>), 49 memory cycles of 11.7 microseconds each. <a
-href="16-math-against-the-clock.html">Math Against the Clock</a> shows the
-programmers pricing whole routines the same way.</p>
+line 939</a>). <a href="16-math-against-the-clock.html">Math Against the
+Clock</a> shows the programmers pricing whole routines the same way.</p>
+<details class="curious">
+<summary>
+For the curious: reading “.573 MS”
+</summary>
+<p><strong>1. What is an MCT?</strong> One memory cycle, 11.7
+microseconds long.</p>
+<p><strong>2. So what does the note say?</strong> The two-word multiply
+takes 49 memory cycles, or .573 milliseconds.</p>
+<p><strong>3. Where does it matter?</strong> Each cross product calls
+that multiply six times.</p>
+</details>
 <p>So they chose a language for each job. Just after touchdown, the
 landing program switches into interpretive code with the comment “TO
 INTERPRETIVE AS TIME IS NOT CRITICAL” (<a
@@ -296,19 +328,31 @@ two spacecraft. Drawn by <code>tools/interpreter_chart.py</code> from
 <code>interpreter/summary.json</code>.
 </figcaption>
 </figure>
-<p>The orbit math is almost all interpretive:
+<p>The split follows time pressure more than subject. Math went into the
+interpreter where it could afford to run slowly, so the orbit math is
+almost all interpretive. Code that talks to hardware or must react
+quickly is entirely native: the display and keyboard program, the
+autopilots, the timed interrupt that services the platform and displays,
+and the interpreter itself.</p>
+<p>The landing is the telling case: all math, but against the clock. Its
+guidance equations are only 35% interpretive, and SERVICER, the
+navigation loop that ran every two seconds during powered flight,
+26%.</p>
+<details class="curious">
+<summary>
+For the curious: the numbers behind the split
+</summary>
+<p><strong>1. How interpretive is the orbit math?</strong>
 <code>ORBITAL_INTEGRATION</code> and <code>CONIC_SUBROUTINES</code> are
 99% interpretive, the rendezvous programs about 90%, and in the command
-module the re-entry control 90%. Code that talks to hardware or must
-react quickly is entirely native. That includes the display and keyboard
-program (about 2,100 words), the autopilots, the timed interrupt that
-services the platform and displays, and the interpreter itself. The
-landing shows where the line really fell. Its guidance equations are
-only 35% interpretive, and SERVICER, the navigation loop that ran every
-two seconds during powered flight, 26%. The split follows time pressure
-more than subject. Math went into the interpreter where it could afford
-to run slowly. In the lunar module, 188 routines mix the two languages,
-like <code>DELTIME</code>; in the command module, 217.</p>
+module the re-entry control 90%.</p>
+<p><strong>2. How big is the all-native display program?</strong> The
+display and keyboard program is about 2,100 words, none of them
+interpretive.</p>
+<p><strong>3. How often do the two languages share a routine?</strong>
+In the lunar module, 188 routines mix the two languages, like
+<code>DELTIME</code>; in the command module, 217.</p>
+</details>
 <p>The two spacecraft carried nearly the same interpreter; 99.6% of its
 code lines are the same in both, as <a
 href="11-two-spacecraft-one-program.html">Two Spacecraft, One Program</a>
@@ -435,6 +479,12 @@ clock could spare it) after Speedcoding/SWEET16; glossary moved below
 the ending; Next teaser no longer previews 03’s opening (now LNY-81,
 from 03’s middle). Rejected: none. Not done: the 63545 word figure and
 phone still (figure work).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 text-dump
+pass: opening saving said in words; “What it saved” now range, question,
+answer, with a five-step estimate fold; cost section split into the add
+and the cross product with the MCT chain folded; imaginary-machine
+details, per-file shares and the 1963 memo/Laning detail moved to folds
+and a footnote.</label></p></li>
 <li><p><label><input type="checkbox" />Laning: “had written one of the
 first algebraic compilers, for MIT’s Whirlwind computer in the early
 1950s” (the Laning-Zierler system, 1954; Knuth and Trabb Pardo, “The
@@ -532,6 +582,11 @@ role="doc-endnotes">
 <li id="fn1"><p>The same comment block warns that the interpreter “DOES
 NOT SWITCH SUPERBANKS”, a second level of program-memory banking.<a
 href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Muntz’s first memo on it, in January 1963, was titled “A
+List Processing Interpreter for AGC4”, for an earlier version of the
+computer. Laning had written one of the first algebraic compilers, for
+MIT’s Whirlwind computer in the early 1950s.<a href="#fnref2"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>
 </body>

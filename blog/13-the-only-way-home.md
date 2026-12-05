@@ -49,7 +49,7 @@ The lunar module's computer had its own answer for an engine that stopped pushin
 
 During the powered descent, the crew could give up on the landing at any moment by pressing ABORT or ABORT STAGE. ABORT started program P70, which flew the whole lunar module back toward orbit on the descent engine. ABORT STAGE started P71, which dropped the descent stage and lit the ascent engine instead. Either way the spacecraft climbed back toward the command module, *Columbia*.
 
-The computer had to be ready for that from the first second of the burn. When the descent engine is lit, the ignition code raises a flag called LETABORT, with the comment "SET FLAG FOR P70-P71" ([BURN, BABY, BURN, lines 458-460](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L458-L460)). A *flag* is one bit in memory that one part of the program sets and another reads; this one says "an abort is possible now". We searched the whole program for it, and that is the only place it is ever raised.
+The computer had to be ready for that from the first second of the burn. It used a *flag*, one bit in memory that one part of the program sets and another reads. When the descent engine is lit, the ignition code raises a flag called LETABORT, which says "an abort is possible now", with the comment "SET FLAG FOR P70-P71" ([BURN, BABY, BURN, lines 458-460](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L458-L460)). We searched the whole program for it, and that is the only place it is ever raised.
 
 While the flag is up, a small routine checks the two abort controls about four times a second, asking "IS AN ABORT STAGE COMMANDED?" and then "IS AN ABORT COMMANDED?" ([P70-P71.agc, lines 78-106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L78-L106)). The computer never starts an abort itself; a crewman has to press the button. Once one starts, an early line in the shared abort code reads "INSURE THAT THE ENGINE IS ON, IF ARMED." ([P70-P71.agc, line 162](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L162)).
 
@@ -72,7 +72,9 @@ Then the crew selected the landing confirmation program, P68. Choosing a new pro
 
 The program notes it has time to spare, marks the spacecraft as on the surface, and takes the abort option away. P70 and P71 were written for a descent in progress, and the descent was over. If a crewman now tries to start either from the keyboard, the entry check asks "ARE THE ABORTS ENABLED?", finds they are not, and lights the operator error lamp ([P70-P71.agc, lines 381-399](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L381-L399)).
 
-The crew got ready for the other direction at once. Aldrin loaded the ascent program, P12, with the time of an early liftoff, in case Houston told them to leave. The crew also lined up the backup computer against the main one on the surface ([ALSJ, post-landing](https://apollojournals.org/alsj/a11/a11.postland.html)). PGNS was the main guidance system and AGS the backup, and at 102:50:59 Aldrin asked Houston how they would like the "AGS to PGNS align". Armstrong later explained why: "We wanted to be able to get off (the Moon) on either PGNS or AGS without comm, if we had to." (ALSJ, post-landing commentary).
+The crew got ready for the other direction at once. Aldrin loaded the ascent program, P12, with the time of an early liftoff, in case Houston told them to leave. The crew also lined up the backup computer against the main one on the surface ([ALSJ, post-landing](https://apollojournals.org/alsj/a11/a11.postland.html)).[^align] PGNS was the main guidance system and AGS the backup. Armstrong later explained why: "We wanted to be able to get off (the Moon) on either PGNS or AGS without comm, if we had to." (ALSJ, post-landing commentary).
+
+[^align]: At 102:50:59 Aldrin asked Houston how they would like the "AGS to PGNS align".
 
 ## One engine
 
@@ -109,7 +111,18 @@ LOTHRUST	TC	QUIKFAZ5
 
 <small>[SERVICER.agc, lines 309-322](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L309-L322)</small>
 
-Only one COMFAIL ever runs at a time. The PHASCHNG line saves a checkpoint, so if the computer restarts in the middle of this, it comes back to COMFAIL instead of forgetting it ([Math Against the Clock](16-math-against-the-clock.md) explains restarts). And COMFAIL starts at priority 25, above the navigation job's 20 ([SERVICER.agc, line 106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106)), so it runs next, ahead of the work that noticed the failure.
+It starts one failure job and no more, puts it ahead of the navigation job that noticed the trouble, and saves a checkpoint so a restart won't lose it.
+
+<details class="curious">
+<summary>For the curious: how the check starts COMFAIL</summary>
+
+**1. Why only one?** The line marked "COMFAIL JOB ACTIVE?" looks for a COMFAIL already running. If there is one, the check "WON'T NEED ANOTHER." Only one COMFAIL ever runs at a time.
+
+**2. What does PHASCHNG do?** The PHASCHNG line saves a checkpoint, so if the computer restarts in the middle of this, it comes back to COMFAIL instead of forgetting it ([Math Against the Clock](16-math-against-the-clock.md) explains restarts).
+
+**3. Why priority 25?** COMFAIL starts at priority 25, above the navigation job's 20 ([SERVICER.agc, line 106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106)), so it runs next, ahead of the work that noticed the failure.
+
+</details>
 
 ## Your turn
 
@@ -192,9 +205,20 @@ Of COMFAIL's 44 lines, we counted 31 instructions by hand: lines that tell the c
 
 **Then it acts on the answer.** A flashing display in this computer takes one of three answers from the keyboard: terminate, proceed, or "DATA IN, OR RESEQUENCE" ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc, lines 3149-3151](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L3149-L3151)). Terminate ends the burn program and drops the computer to its idle program. Proceed means a false alarm: the ascent's guidance gets its displays back and the thrust check is switched on again. The third, "DATA IN, OR RESEQUENCE", means the engine really failed, and the last eleven instructions, COMFAIL2, run (the routing is at [BURN, BABY, BURN, lines 752-759](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L752-L759)).
 
-COMFAIL2, read with its own comments, does this. It cancels a pending step that throttles the descent engine up: "KILL ZOOM, IN CASE IT'S STILL TO COME". COMFAIL serves the landing too, so that step may still be waiting ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) tells ZOOM's story). It commands the engine off. It sets "THE DRIFT BIT FOR THE DAP", so the autopilot lets the spacecraft drift instead of fighting to hold it. It switches to the "OTHER RCS SYSTEM" of small steering thrusters. It turns on ullage, a gentle push from those thrusters that settles the propellants at the bottom of their tanks. And it starts the ignition countdown again, five seconds before ignition ([lines 635-654](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L635-L654)).
+COMFAIL2, read with its own comments, does six things ([lines 635-654](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L635-L654)):
 
-COMFAIL2 commands the engine off only after the crew has said it failed. [Carry On](12-carry-on.md) found only two other ways a failure turns an engine off: the crew's own fresh start, and a hardware restart that follows a fresh start in mid-burn.
+1. It cancels a pending step that throttles the descent engine up: "KILL ZOOM, IN CASE IT'S STILL TO COME" ([line 639](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L639)).
+2. It commands the engine off.
+3. It sets "THE DRIFT BIT FOR THE DAP" ([line 643](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L643)), so the autopilot lets the spacecraft drift instead of fighting to hold it.
+4. It switches to the "OTHER RCS SYSTEM" ([line 646](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L646)) of small steering thrusters.
+5. It turns on ullage, a gentle push from those thrusters that settles the propellants at the bottom of their tanks.
+6. It starts the ignition countdown again, five seconds before ignition.
+
+The first step is there because COMFAIL serves the landing too, so the ZOOM step may still be waiting ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) tells ZOOM's story).
+
+COMFAIL2 commands the engine off only after the crew has said it failed.[^offpaths]
+
+[^offpaths]: [Carry On](12-carry-on.md) found only two other ways a failure turns an engine off: the crew's own fresh start, and a hardware restart that follows a fresh start in mid-burn.
 
 The new countdown hands the decision back to the crew a second time. For the ascent, its display is Verb 99, "PLEASE ENABLE ENGINE" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc, line 278](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L278); [BURN, BABY, BURN, lines 363-389](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L363-L389)). Five seconds later the ignition code checks "HAS ASTRONAUT RESPONDED ... TO OUR ENGINE ENABLE REQUEST?" before it does anything ([lines 417-418](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L417-L418)). The computer offers one more try at lighting the engine, and asks permission for it.
 
@@ -202,7 +226,9 @@ Nothing in COMFAIL tries to work out what went wrong with the engine. If the rel
 
 ## Liftoff
 
-*Eagle* lifted off at 1:54 PM Eastern on Monday 21 July 1969, mission elapsed time 124:22:00.8 (Mission Report, Table 3-I and §7.4.7, p. 7-4). It had been on the surface 21 hours 36 minutes. The ascent engine burned for 435 seconds, and the report says "All aspects of system performance were nominal" (§9.9, p. 9-27). To start the climb, Armstrong had pressed ABORT STAGE, the button that had been the way out during the descent, as Aldrin counted down: "9, 8, 7, 6, 5, Abort Stage, Engine Arm, Ascent, Proceed." ([ALSJ, liftoff](https://apollojournals.org/alsj/a11/a11.launch.html), 124:21:54). We found no sign in the record that Verb 97 came up. *Eagle* docked with *Columbia* at 128:03:00, 5:35 PM.
+Aldrin counted down: "9, 8, 7, 6, 5, Abort Stage, Engine Arm, Ascent, Proceed." ([ALSJ, liftoff](https://apollojournals.org/alsj/a11/a11.launch.html), 124:21:54). To start the climb, Armstrong pressed ABORT STAGE, the button that had been the way out during the descent. *Eagle* lifted off at 1:54 PM Eastern on Monday 21 July 1969, after 21 hours 36 minutes on the surface.[^liftoff] The Mission Report says "All aspects of system performance were nominal", and we found no sign in the record that Verb 97 came up. *Eagle* docked with *Columbia* at 128:03:00, 5:35 PM.
+
+[^liftoff]: Liftoff was at mission elapsed time 124:22:00.8 (Mission Report, Table 3-I and §7.4.7, p. 7-4). The "nominal" quote is from the report's ascent engine section, §9.9, p. 9-27.
 
 Safire's statement stayed in the files.
 
@@ -213,6 +239,7 @@ Christmas Day 1968, on the way home from the Moon, Jim Lovell types 01 one step 
 
 ## Before publishing
 
+- [x] 2026-12-05 text-dump pass: COMFAIL start explained in one sentence with a three-step fold (one job, checkpoint, priority 25 over 20); liftoff leads with Aldrin's count and ABORT STAGE, 435 s repeat dropped, citations to a footnote; align time and quote to a footnote; COMFAIL2 as a numbered list, Carry On detail to a footnote; flag defined before LETABORT.
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: "COMFAIL2 is the one place..." rescoped (Carry On's other two engine-off paths, the crew's fresh start and a hardware restart after a mid-burn fresh start, named); "abort stage, reset ... a sign" replaced by the checked liftoff record (ALSJ a11.launch: Armstrong 124:21:15 "I'm gonna get Abort Stage and Engine Arm"; Aldrin 124:21:54 "9, 8, 7, 6, 5, Abort Stage, Engine Arm, Ascent, Proceed."), AFJ day-6 source swapped for it; 31/13 counting rule moved inside the COMFAIL fold; T2/P12 sentence cut (ALSJ post-landing link kept on the AGS sentence); "Carry On found no automatic answer" duplicate of the engine-belongs-to-the-crew point cut (said once, "The decision belongs to the two men in the cabin"); "months before" -> "before launch". Rejected: none.
 - [x] 2026-12-05 three-track pass: opening (Safire's memo) kept; the summary paragraph before the Safire line cut (its points are all in the body), so the liftoff and docking lead straight to "Safire's statement stayed in the files."; teaser now hooks on Lovell's Apollo 8 keystroke, not the Lauren scene that opens post 09.
 - [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): subtitle is the post's question (old subtitle kept in the header comment); phase-08 still under the draft note; "Part 8 of 12" dropped; one answer paragraph added before the Safire line (what the computer could do, what was left to the crew); old hand-off replaced by the Next footer; ZOOM gets a link to post 13, the rope a link to post 01, restarts now point at post 05.

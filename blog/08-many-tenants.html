@@ -112,16 +112,27 @@ line 1359</a> (Luminary 099)</small></p>
 <p>Eleven lines above it, the same file calls <code>W</code>
 “ESSENTIALLY UNSHARABLE” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1348">line
-1348</a>). It is shared anyway. <code>TLAND</code> starts a block of 128
-words headed “W-MATRIX PADLOADS”, landing targets loaded into the
-computer on the launch pad (<a
+1348</a>). It is shared anyway.</p>
+<details class="curious">
+<summary>
+For the curious: how three jobs fit one word
+</summary>
+<p><strong>1. What is loaded before launch?</strong> <code>TLAND</code>
+starts a block of 128 words headed “W-MATRIX PADLOADS”, landing targets
+loaded into the computer on the launch pad (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1353-L1357">lines
-1353-1357</a>). On our reading, those numbers had to sit undisturbed in
-<code>W</code>‘s words until the landing, and only then could the
-rendezvous matrix be built there. The test programs’ section is headed
-“SYSTEM TEST ERASABLES. CAN OVERLAY W MATRIX.” (<a
+1353-1357</a>).</p>
+<p><strong>2. When does the landing finish with it?</strong> On our
+reading, at the landing: those numbers had to sit undisturbed in
+<code>W</code>’s words until then.</p>
+<p><strong>3. When may rendezvous build <code>W</code> there?</strong>
+Only after the landing, once the landing targets are no longer
+needed.</p>
+<p><strong>4. Where do the test programs fit?</strong> Their section is
+headed “SYSTEM TEST ERASABLES. CAN OVERLAY W MATRIX.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1595">line
 1595</a>).</p>
+</details>
 <h2 id="a-very-small-hotel">A very small hotel</h2>
 <p>Everything in the computer that changed during a flight lived in
 2,048 words of <em>erasable</em> memory: where the spacecraft was, how
@@ -129,11 +140,9 @@ fast it was going, which program was running, what the crew had typed.
 That is about 4 KB counting each word’s parity bit. The memory was
 magnetic core, which keeps its contents with the power off. The
 computer’s restart design relied on it.</p>
-<p>The erasable memory came in eight banks of 256 words, E0 to E7. Banks
-E0 to E2 could always be reached; for E3 to E7 the code had to select
-the bank first. The interpretive language of <a
-href="09-computer-inside.html">A Computer Inside the Computer</a> did that
-selecting for the programmer; native code did it by hand.</p>
+<p>The erasable memory came in eight banks of 256 words, E0 to E7.<a
+href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a></p>
 <p>There was nowhere near enough room to give every variable its own
 word for the whole flight. The lunar module program names 1,520 things
 in erasable memory, many of them several words long.</p>
@@ -163,18 +172,32 @@ whether it may be shared:</p>
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L82-L92">ERASABLE_ASSIGNMENTS.agc,
 lines 82-92</a> (“WITHANY” [sic])</small></p>
 <p>The last line is the safety rule: share only with code that never
-runs at the same time. Most names carry no tag at all; the lunar module
-file tags 77 PRM and 152 TMP of its 1,520, the command module file 99
-PRM and 356 TMP of its 1,550. The section headings carry the rest of the
-rules: “KALCMANU STORAGE. CAN OVERLAY GSAV.” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1147">line
-1147</a>); “CAN OVERLAY GSAV WITH CARE, USED DURING POWERED DESCENT
-ONLY.” (<a
+runs at the same time. Most names carry no tag at all; the section
+headings carry the rest of the rules.</p>
+<p>Here is one. The alignment programs keep their storage in a block
+named <code>GSAV</code>. The landing radar’s velocity readings are laid
+on the same words, under a heading that says when that is safe: “CAN
+OVERLAY GSAV WITH CARE, USED DURING POWERED DESCENT ONLY.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1157">line
-1157</a>); “CONIC INTEGRATION STORAGE. -MAY NOT SHARE WITH SERVICER-”
-(<a
+1157</a>).</p>
+<details class="curious">
+<summary>
+For the curious: how often the rules are written down
+</summary>
+<p><strong>1. How many names carry a tag?</strong> The lunar module file
+tags 77 PRM and 152 TMP of its 1,520 names, the command module file 99
+PRM and 356 TMP of its 1,550.</p>
+<p><strong>2. Does <code>GSAV</code> have other tenants?</strong> Yes.
+The heading just above the radar’s says “KALCMANU STORAGE. CAN OVERLAY
+GSAV.” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1147">line
+1147</a>).</p>
+<p><strong>3. Can a heading forbid sharing?</strong> Yes. In the command
+module’s file: “CONIC INTEGRATION STORAGE. -MAY NOT SHARE WITH
+SERVICER-” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2365">Comanche
 055, line 2365</a>).</p>
+</details>
 <h2 id="who-lives-where">Who lives where</h2>
 <details class="curious">
 <summary>
@@ -223,46 +246,63 @@ scheduler lends to jobs while they run. Nobody names a VAC-area word; a
 job just gets one. Space lent this way ran out during the Apollo 11
 landing, and <a href="04-program-alarm.html">Program Alarm</a> tells
 how.</p>
-<p>Banks E4, E5 and E7 are the crowded ones, 1.9 to 2.7 tenants per used
-word in the lunar module. Here whole sections, called <em>overlays</em>,
-are laid on top of each other, because the programmers had worked out
-that their owners never run together. The file numbers them: “*******
-OVERLAY NUMBER 1 IN EBANK 5 *******” (<a
+<p>In some banks, whole sections, called <em>overlays</em>, are laid on
+top of each other, because the programmers had worked out that their
+owners never run together. The file numbers them: “******* OVERLAY
+NUMBER 1 IN EBANK 5 *******” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1353">line
-1353</a>), with overlays 0 to 3 on the same 256 words of E5 and 0 to 5
-in E7. E4 has no numbered overlays. Its header says it “IS, FOR THE MOST
-PART RESERVED FOR PAD LOADED AND UNSHARABLE ERASE.” (<a
+1353</a>).</p>
+<details class="curious">
+<summary>
+For the curious: the crowded banks
+</summary>
+<p><strong>1. Which banks are crowded?</strong> E4, E5 and E7, with 1.9
+to 2.7 tenants per used word in the lunar module.</p>
+<p><strong>2. How many overlays share one bank?</strong> Overlays 0 to 3
+sit on the same 256 words of E5, and overlays 0 to 5 in E7.</p>
+<p><strong>3. What about E4?</strong> It has no numbered overlays. Its
+header says it “IS, FOR THE MOST PART RESERVED FOR PAD LOADED AND
+UNSHARABLE ERASE.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1010">line
 1010</a>), and its sharing comes from a few sections laid over others by
 name.</p>
+</details>
 <p>The two kinds fail differently. When the scheduler runs out of areas
 to lend, it raises an alarm and restarts. When two overlaid tenants run
 at once, no alarm names the cause; one overwrites the other, and the
 trouble shows up later, somewhere else.</p>
-<p>The flight code itself enforced some of the planned exclusions. The
-extended verbs, the crew’s commands for occasional jobs, run one at a
-time; a second one lights the OPR ERR (operator error) lamp (<a
+<p>The flight code itself enforced some of the planned exclusions.<a
+href="#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a> The extended verbs, the crew’s
+commands for occasional jobs, run one at a time; a second one lights the
+OPR ERR (operator error) lamp (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXTENDED_VERBS.agc#L129-L134">EXTENDED_VERBS.agc,
-lines 129-134</a>). The system tests refuse to start unless the computer
-is idling in program 00: <code>SYSTEST TC CHKPOOH # DEMAND POO</code>
-(<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXTENDED_VERBS.agc#L1232">line
-1232</a>). The landing program shuts down rendezvous navigation as it
-starts, “TERMINATE P20 IF IT IS RUNNING” (<a
+lines 129-134</a>). The landing program shuts down rendezvous navigation
+as it starts, “TERMINATE P20 IF IT IS RUNNING” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L78-L79">THE_LUNAR_LANDING.agc,
 lines 78-79</a>). People checked the rest of the plan, in review and in
 simulation.</p>
 <p>Review and simulation did not catch everything the first time.
 Software anomaly reports, filed on the lab’s forms (several of them by
 NASA engineers), record overlay clashes found in simulation. In March
-1969, rendezvous runs hit “An erasable conflict between R65 and
-MIDTOAVE”, with the symptom “1201 Alarm, possibly followed by other
-anomalous behavior”; the fix was “Unshare R65 and MIDTOAVE erasables”
-(<a
-href="https://www.ibiblio.org/apollo/Documents/LNY-44.pdf">LNY-44</a>).
-In May: “Indeterminate Program behavior occurs when R04 or R77 is run
-simultaneously with P25”, cause “Erasable overlay” (<a
+1969, in simulated rendezvous runs, the scratch memory of two routines,
+R65 and MIDTOAVE, clashed. The symptom was a 1201 alarm, and the fix was
+to stop them sharing (<a
+href="https://www.ibiblio.org/apollo/Documents/LNY-44.pdf">LNY-44</a>).</p>
+<details class="curious">
+<summary>
+For the curious: two clashes found in simulation
+</summary>
+<p><strong>1. What did the March report say?</strong> “An erasable
+conflict between R65 and MIDTOAVE”, with the symptom “1201 Alarm,
+possibly followed by other anomalous behavior”; the fix was “Unshare R65
+and MIDTOAVE erasables” (<a
+href="https://www.ibiblio.org/apollo/Documents/LNY-44.pdf">LNY-44</a>).</p>
+<p><strong>2. Was there another?</strong> In May: “Indeterminate Program
+behavior occurs when R04 or R77 is run simultaneously with P25”, cause
+“Erasable overlay” (<a
 href="https://www.ibiblio.org/apollo/Documents/LNY-66.pdf">LNY-66</a>).</p>
+</details>
 <p>In June 1969 Jack Garman of NASA, who appears in <a
 href="04-program-alarm.html">Program Alarm</a>, logged one against
 Luminary revision 99, the program Apollo 11 would fly: “Sharing of
@@ -309,16 +349,23 @@ retesting.” (p. 69).</p>
 </table>
 <p>Four of the five belong to rendezvous, the same phase of the flight,
 so phase alone does not keep them apart. The file shows another dividing
-line. <code>W</code> is not always its full size. One heading in the
-command module’s file reads “P32,P33 STORAGE OVERLAYING 9X9 W-MATRIX
-LOCATIONS” (<a
+line: <code>W</code> is not always its full size, and which tenant may
+use the word depends on how the matrix is being used at the time. We
+have not traced that rule through every program.</p>
+<details class="curious">
+<summary>
+For the curious: how the file shows W changing size
+</summary>
+<p><strong>1. What uses the matrix’s words when it is smaller?</strong>
+One heading in the command module’s file reads “P32,P33 STORAGE
+OVERLAYING 9X9 W-MATRIX LOCATIONS” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2782">Comanche
-055, line 2782</a>), and another location is “USED TO CONVERT W TO 6X6”
-(<a
+055, line 2782</a>).</p>
+<p><strong>2. Does the file say the matrix shrinks?</strong> Another
+location is “USED TO CONVERT W TO 6X6” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2471">line
-2471</a>). Which tenant may use the word depends on how the matrix is
-being used at the time. We have not traced that rule through every
-program.</p>
+2471</a>).</p>
+</details>
 <!-- EDITOR: deep link to the map at this word: ../memory/index.html#Comanche055/E5,1610 -->
 <h2 id="when-permanent-meant-for-this-phase">When “permanent” meant “for
 this phase”</h2>
@@ -370,12 +417,13 @@ the opening</a> is a good place to start.</p>
 together. The Apollo programmers could know it because a mission was a
 fixed sequence of phases, each with its own programs, and the memory
 plan is that sequence written in addresses.</p>
-<p>Later tools took over some of the checking. FORTRAN’s
-<code>COMMON</code> and <code>EQUIVALENCE</code> statements let
-programmers place variables on the same storage. Linkers for small
-microcontrollers, such as Keil’s for the 8051, work out from the call
-tree which functions can never be active together, and overlay their
-variables automatically.</p>
+<p>Later tools took over some of the checking. Programming languages
+gained ways to put two variables on the same storage on purpose
+(FORTRAN’s <code>COMMON</code> and <code>EQUIVALENCE</code> statements).
+Tools that build programs for small chips can work out which functions
+can never run at the same time and lay their variables over each other
+automatically (Keil’s linker for the 8051 chip does this from the call
+tree).</p>
 <p>The Apollo programmers had no such tool. They wrote the rules beside
 the names (PRM, TMP, “MAY NOT SHARE WITH SERVICER”, “DO NOT DISTURB THE
 ORDER”), in the one file everyone had to edit.</p>
@@ -439,6 +487,12 @@ longer previews 04’s opening position comment (now the three-word clock
 from 04’s middle). Rejected: none. Not done: E1 chart label and phone
 still (figure work); the “W’s” curly quote is a render issue, not in the
 .md.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 text-dump
+pass: the opening’s pad-load reasoning, the tag counts and heading
+quotes, the crowded-bank counts, LNY-66 and the 9X9/6X6 quotes moved
+into step-by-step folds; GSAV kept as the one main-text example; LNY-44
+told in plain words; bank selection and CHKPOOH moved to footnotes; the
+FORTRAN/Keil paragraph reworded in plain words.</label></p></li>
 <li><p><label><input type="checkbox" />Owner call: the three lessons are
 kept (outline) but rewritten as plain paragraphs; the HN review would
 cut them.</label></p></li>
@@ -508,5 +562,22 @@ Price</a>, <a href="16-math-against-the-clock.html">Math Against the
 Clock</a>, <a href="04-program-alarm.html">Program Alarm</a>, <a
 href="10-the-people-in-the-code.html">The People in the Code</a>.</p></li>
 </ul>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Banks E0 to E2 could always be reached; for E3 to E7 the
+code had to select the bank first. The interpretive language of <a
+href="09-computer-inside.html">A Computer Inside the Computer</a> did that
+selecting for the programmer; native code did it by hand.<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Another: the system tests refuse to start unless the
+computer is idling in program 00:
+<code>SYSTEST TC CHKPOOH # DEMAND POO</code> (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXTENDED_VERBS.agc#L1232">line
+1232</a>).<a href="#fnref2" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
 </body>
 </html>

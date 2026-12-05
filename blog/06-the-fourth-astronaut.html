@@ -240,10 +240,8 @@ Table 2-I (p. 27); the 19 keys are from Tomayko (p. 53).</p>
 <p>The computers were designed at the MIT Instrumentation Laboratory and
 built by Raytheon (Tomayko, p. 39). They were among the first computers
 built from integrated circuits, at a time when such chips were still
-new. The logic used one kind of chip over and over, about 2,800 of them.
-Each was a sliver of silicon holding two three-input NOR gates, sealed
-in a flat package with ten leads (R-700 Vol. III, pp. 12-13 and Table
-2-I).</p>
+new.<a href="#fn5" class="footnote-ref" id="fnref5"
+role="doc-noteref"><sup>5</sup></a></p>
 <p>The programs were written at MIT. Margaret Hamilton led the lab’s
 onboard flight software, later as director of its Software Engineering
 Division. In her words, she “began to use the term ‘software
@@ -307,14 +305,11 @@ rocket</h2>
 </svg>
 <figcaption>Where the four computers sat.</figcaption>
 </figure>
-<p>In the command module, the AGC sat in the lower equipment bay, near
-the navigator’s station. One DSKY was on the main control panel and a
-second in the lower bay (Tomayko, pp. 34 and 53). The lunar module had
-one AGC and one DSKY between the two crewmen, plus a separate, smaller
-backup computer built by TRW, the Abort Guidance System, which the crew
-could check against the main one. The Saturn V had its own computer,
-built by IBM, in the ring on top of the rocket stages; it flew the
-rocket from launch to the push toward the Moon, and the AGC watched.</p>
+<p>The drawing leaves out how they worked together. In the lunar module,
+the crew could check the backup computer against the main one. From
+launch to the push toward the Moon, the Saturn V’s own computer flew the
+rocket while the AGC only watched.<a href="#fn6" class="footnote-ref"
+id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
 <p>The two AGCs were the same machine with different programs. How alike
 those two programs are is a story of its own (<a
 href="../article.html">Two Spacecraft, One Program</a>).</p>
@@ -404,19 +399,18 @@ different words.</p>
 Blair-Smith, who was there, remembered “white-haired ladies with gentle
 voices and an infinitely patient dexterity”. Many had come from the
 local textile industry and the Waltham Watch Company (Ken Shirriff’s
-history). A machine showed each weaver which ring to thread next.
-Software “had to be delivered months before a scheduled mission so that
-the rope could be properly manufactured and tested” (Tomayko, p. 38). A
-rope cannot be changed in flight. Nothing in flight, not even a power
-cut, could corrupt the programs.</p>
-<p>The 4 KB of working memory was ordinary magnetic core, rings that
-could be flipped either way and that kept their state with the power
-off.</p>
-<p>The printout of the lunar module program that we read today is
-stamped with the day it was assembled, 14 July 1969, two days before
-launch.<a href="#fn5" class="footnote-ref" id="fnref5"
-role="doc-noteref"><sup>5</sup></a> The rope itself had been woven long
-before.</p>
+history). A machine showed each weaver which ring to thread next.</p>
+<p>Software “had to be delivered months before a scheduled mission so
+that the rope could be properly manufactured and tested” (Tomayko,
+p. 38). A rope cannot be changed in flight. Nothing in flight, not even
+a power cut, could corrupt the programs. The printout of the lunar
+module program that we read today is stamped with the day it was
+assembled, 14 July 1969, two days before launch.<a href="#fn7"
+class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> The
+rope itself had been woven long before.</p>
+<p>Working memory was different. Its 4 KB were ordinary magnetic core,
+rings that could be flipped either way and that kept their state with
+the power off.</p>
 <h2 id="talking-to-it-pinball-verbs-and-nouns">6. Talking to it:
 Pinball, verbs and nouns</h2>
 <p>The crew talked to the AGC through the DSKY, and the program behind
@@ -424,10 +418,9 @@ the DSKY was called, in the source itself, “PINBALL GAME BUTTONS AND
 LIGHTS” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L46">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:46</a>).
 The name was a programmers’ joke about a box of buttons and blinking
-lights. The Pinball file is the second-largest of Luminary 099’s 89
-source files. It has 2,460 lines of code, not counting blank lines and
-comments, plus a noun table of 589 more. Together that is about one line
-in every thirteen of the whole program.</p>
+lights. Pinball and its noun table make up about one line in every
+thirteen of the whole program.<a href="#fn8" class="footnote-ref"
+id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
 <p>Every command was a two-word sentence: a <strong>verb</strong> (what
 to do) and a <strong>noun</strong> (what to do it to). Each is a
 two-digit number. To watch the slant range to the landing site, the crew
@@ -468,11 +461,122 @@ and <a href="10-the-people-in-the-code.html">The People in the Code</a>
 prints it whole.</p>
 <details class="curious">
 <summary>
-<b>For the curious: every verb family, the combinations the software
-used, the pairs Pinball refuses, and a DSKY to try</b>
+For the curious: reading V16 N68, and a DSKY to try
 </summary>
-<p>Verbs come in families. The second digit often says how many
-components (numbers) to show or load.</p>
+<p>Take the landing display the crew keyed, VERB 1 6 NOUN 6 8 ENTR, and
+read it one digit at a time.</p>
+<p><strong>1. What does the 1 in V16 say?</strong> The first digit picks
+the verb’s family. Verbs 01 to 06 display a value once. Verbs 11 to 16
+do the same thing but keep the display refreshed, about once a second,
+so a 1 in front means “monitor”. The 20s load new values, the 30s
+control the computer, and 40 to 99 start whole routines.</p>
+<p><strong>2. What does the 6 say?</strong> The second digit often says
+how many of the noun’s components (numbers) to show. A 1, 2 or 3 shows
+that one component, in octal; a 6 shows all of them, in decimal. So V16
+means “monitor every component, in decimal”.</p>
+<p><strong>3. Why can noun 68 show three different things?</strong>
+Nouns 01 to 39 are “normal” nouns: one kind of number, repeated, such as
+machine addresses, alarm codes and clock times. Nouns 40 to 99 are
+“mixed” nouns: up to three different quantities shown together. Noun 68
+is a mixed noun, so its three rows hold the slant range, the time to go
+in the braking phase and the difference between the radar’s altitude and
+the computer’s. Mixed nouns are also how one landing display could show
+speed, altitude rate and altitude at once.</p>
+<p><strong>4. What if you ask for V05 N68?</strong> Verb 05 is an octal
+display, and noun 68 is decimal only. Pinball checks for this in a
+routine called DCOMPTST, which “ALARMS IF DECIMAL ONLY BIT … = 1” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1267">PINBALL:1267</a>).
+The DSKY lights <strong>OPR ERR</strong> (operator error) and waits for
+the crew to try again.</p>
+<p><strong>5. Try your own pair.</strong> The lists below are the 78
+verbs and 84 nouns in use, read straight from Luminary 099’s verb and
+noun list. The reference tables after the DSKY list every verb family,
+the combinations the software put up itself, and the pairs Pinball
+refuses.</p>
+<div id="vn" style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin:1.5em 0">
+<div style="background:#3b3d40;border-radius:10px;padding:14px;color:#fff;font-family:'DejaVu Sans Mono',Menlo,monospace;width:300px;box-shadow:0 2px 6px rgba(0,0,0,.3)">
+<div style="display:flex;gap:10px">
+<div id="vn-lights" style="display:grid;grid-template-columns:1fr 1fr;gap:4px;width:118px;font-size:8.5px;text-align:center"></div>
+<div style="background:#111;border-radius:6px;padding:8px;flex:1;color:#5df58a">
+<div style="display:flex;justify-content:space-between;font-size:8px;color:#9a9"><span id="vn-comp" style="background:#5df58a;color:#111;padding:1px 3px;border-radius:2px;visibility:hidden">COMP<br>ACTY</span><span>PROG<br><b id="vn-prog" style="font-size:16px;color:#5df58a">63</b></span></div>
+<div style="display:flex;justify-content:space-between;font-size:8px;color:#9a9;margin-top:4px"><span>VERB<br><b id="vn-v" style="font-size:16px;color:#5df58a">16</b></span><span>NOUN<br><b id="vn-n" style="font-size:16px;color:#5df58a">68</b></span></div>
+<div id="vn-r" style="font-size:15px;line-height:1.35;margin-top:6px;text-align:right;letter-spacing:1px"></div>
+</div></div>
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;font-size:9px;text-align:center" aria-hidden="true">
+<span class="vk">VERB</span><span class="vk">+</span><span class="vk">7</span><span class="vk">8</span><span class="vk">9</span><span class="vk">CLR</span><span class="vk">ENTR</span>
+<span class="vk">NOUN</span><span class="vk">−</span><span class="vk">4</span><span class="vk">5</span><span class="vk">6</span><span class="vk">PRO</span><span class="vk">RSET</span>
+<span></span><span class="vk">0</span><span class="vk">1</span><span class="vk">2</span><span class="vk">3</span><span class="vk">KEY REL</span><span></span>
+</div>
+</div>
+<div style="flex:1;min-width:280px">
+<label style="display:block;font-weight:bold">Verb <select id="vn-vsel" style="max-width:100%;font-size:14px"></select></label>
+<label style="display:block;font-weight:bold;margin-top:8px">Noun <select id="vn-nsel" style="max-width:100%;font-size:14px"></select></label>
+<div style="margin-top:10px;font-size:13px">Try: <button data-p="16,68">V16 N68</button> <button data-p="6,63">V06 N63</button> <button data-p="5,9">V05 N09</button> <button data-p="6,43">V06 N43</button> <button data-p="5,68">V05 N68</button> <button data-p="6,9">V06 N09</button> <button data-p="25,68">V25 N68</button> <button data-p="37,0">V37</button></div>
+<div id="vn-out" style="margin-top:12px;padding:10px 12px;border-left:4px solid #b07a10;background:#fff8e6;font-size:15px"></div>
+<div style="margin-top:6px;font-size:12px;color:#666">The verdicts apply the rules written in the code's comments (noun restrictions and Pinball's checks) to the verb and noun tables. They are not a run of Pinball itself.</div>
+</div></div>
+<style>#vn .vk{background:#202124;border-radius:4px;padding:6px 0;color:#eee}#vn .lt{background:#6b6d70;color:#222;border-radius:2px;padding:3px 0}#vn .lt.on{background:#f5c542}#vn button{font-size:12px;margin:2px 0;cursor:pointer}</style>
+<script src="img/06-verbnoun.js"></script>
+<script>
+(function(){
+var VN=window.VN; if(!VN) return;
+var $=function(id){return document.getElementById(id)};
+var pad=function(n){return (n<10?'0':'')+n};
+var LIGHTS=['UPLINK ACTY','TEMP','NO ATT','GIMBAL LOCK','STBY','PROG','KEY REL','RESTART','OPR ERR','TRACKER','','ALT','','VEL'];
+$('vn-lights').innerHTML=LIGHTS.map(function(l){return '<span class="lt"'+(l?' data-l="'+l+'"':' style="visibility:hidden"')+'>'+(l||'.')+'</span>'}).join('');
+var verbs=VN.verbs.filter(function(v){return v.n>0}), nouns=VN.nouns.filter(function(n){return !n.spare});
+var src='https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/';
+var link=function(f,l,t){return '<a href="'+src+f+'#L'+l+'">'+(t||f.replace('.agc','')+':'+l)+'</a>'};
+$('vn-vsel').innerHTML=verbs.map(function(v){return '<option value="'+v.n+'">V'+pad(v.n)+'  '+v.text+'</option>'}).join('');
+$('vn-nsel').innerHTML=nouns.map(function(n){return '<option value="'+n.n+'">N'+pad(n.n)+'  '+n.name+'</option>'}).join('');
+function comps(n){
+  if(n.names.length>=n.comps) return n.names.slice(0,n.comps).map(function(x){return n.name+' '+x});
+  if(n.names.length===n.comps-1) return [n.name].concat(n.names);
+  var out=[]; for(var i=0;i<n.comps;i++) out.push(n.name+(n.comps>1?' (component '+(i+1)+')':'')); return out;
+}
+function scale(n,i){var s=n.scales.length>1?n.scales[i]:n.scales[0];return (s||'').replace(' FOR EACH','').replace(' FOR EA.','')}
+function face(n,i){var s=scale(n,i); if(/OCTAL/.test(s)) return ' 00000'; var m=s.match(/^[+.0xXB]+\.?[xX]*/); if(!m) return '+00000'; var f=m[0].replace(/[xX]/g,'0').replace(/B/,' '); return ('+'+f.replace(/^\+/,'')).slice(0,7)}
+function lit(on){Array.prototype.forEach.call(document.querySelectorAll('#vn .lt'),function(e){e.classList.toggle('on',e.dataset.l==='OPR ERR'&&on)})}
+var timer=null;
+function show(){
+  var v=+$('vn-vsel').value, n=nouns.filter(function(x){return x.n===+$('vn-nsel').value})[0], V=verbs.filter(function(x){return x.n===v})[0];
+  var c=comps(n), err=null, msg='', regs=['','',''], usesNoun=true;
+  var fam=Math.floor(v/10), k=v%10;
+  var need={1:1,2:2,3:3,4:2,5:3}[k];
+  var which=function(){return (k<=3?[k-1]:(k===4?[0,1]:[0,1,2]))};
+  if((v>=1&&v<=5)||(v>=11&&v<=15)){
+    if(n.dec_only) err='Noun '+pad(n.n)+' is decimal only, and this is an octal verb. '+link('PINBALL_GAME__BUTTONS_AND_LIGHTS.agc',1267,'Pinball DCOMPTST');
+    else if(n.comps<need) err='Noun '+pad(n.n)+' has '+n.comps+' component'+(n.comps>1?'s':'')+'; this verb asks for '+(k<=3?'component '+k:need)+'. '+link('PINBALL_GAME__BUTTONS_AND_LIGHTS.agc',1264,'Pinball: noun comp less than verb comp');
+    else { var w=which(); msg=(fam===1?'Monitor':'Display')+' in octal'+(fam===1?', refreshed about once a second':'')+': '+w.map(function(i){return '<b>'+c[i]+'</b>'}).join('; ')+(k<=3&&k>1?' (shown in R1)':''); w.forEach(function(i,j){regs[k<=3?0:j]=' 00000'}); }
+  } else if(v===6||v===16){
+    if(n.octal_only) err='Noun '+pad(n.n)+' is octal only, and this is a decimal verb. '+link('PINBALL_GAME__BUTTONS_AND_LIGHTS.agc',1385,'Pinball: "ALARM IF DEC DISP WITH OCTAL ONLY NOUN"');
+    else { msg=(v===16?'Monitor':'Display')+' in decimal'+(v===16?', refreshed about once a second':'')+': '+c.map(function(x,i){return 'R'+(i+1)+' = <b>'+x+'</b> <small>('+scale(n,i)+')</small>'}).join('; '); c.forEach(function(x,i){regs[i]=face(n,i)}); }
+  } else if(v===7||v===17){ msg='Double-precision decimal; marked TEST ONLY in the verb list.'; }
+  else if(v>=21&&v<=25){
+    var idx=(k<=3?[k-1]:(k===4?[0,1]:[0,1,2]));
+    if(n.comps<need) err='Noun '+pad(n.n)+' has '+n.comps+' component'+(n.comps>1?'s':'')+'; this load verb needs '+(k<=3?'component '+k:need)+'. '+link('PINBALL_GAME__BUTTONS_AND_LIGHTS.agc',1264,'Pinball');
+    else if(n.no_load&&(v===24||v===25)) err='Noun '+pad(n.n)+' is NO LOAD (it holds a value that cannot be typed in), so verbs 24 and 25 are not allowed. '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',281,'noun list note');
+    else if(k<=3&&n.unloadable.indexOf(k-1)>=0) err='Component '+k+' of noun '+pad(n.n)+' is a minutes:seconds or radar-position value, which cannot be loaded. '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',281,'noun list note');
+    else if(n.must3&&v!==25) err='This is an hours, minutes, seconds noun: all three must be loaded (use V25). Pinball refuses it at the final ENTR. '+link('PINBALL_GAME__BUTTONS_AND_LIGHTS.agc',1747,'Pinball load-verb alarms, item 6');
+    else { msg='Load: the verb and noun numbers flash and the crew types '+(n.octal_only?'octal digits':'+ or − then decimal digits')+' into '+idx.map(function(i){return 'R'+(i+1)+' (<b>'+c[i]+'</b>)'}).join(', ')+', each followed by ENTR.'; idx.forEach(function(i){regs[i]=n.octal_only?' _____':'+_____'}); }
+  } else if(v===27){ usesNoun=false; msg='Display fixed memory: the crew keys a rope address (an FCADR) instead of using this noun.'; }
+  else if(v===37){ usesNoun=false; msg='Change program. Key VERB 3 7 ENTR, then the program number in the noun digits: <b>V37 E 63 E</b> starts P63, the landing. '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',211,'verb list'); }
+  else if(v>=30&&v<=36){ usesNoun=false; msg='<b>'+V.text+'</b>. Keyed as VERB '+pad(v)+' ENTR; no noun.'+(v===35?' Every light and segment comes on so the crew can check the bulbs.':''); }
+  else { usesNoun=false; msg='Extended verb: <b>'+V.text+'</b>. Keyed as VERB '+pad(v)+' ENTR; it starts a routine, which puts up its own verb and noun if it needs the crew. '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',V.line,'verb list'); }
+  $('vn-v').textContent=pad(v); $('vn-n').textContent=usesNoun?pad(n.n):'';
+  lit(!!err);
+  if(v===35){Array.prototype.forEach.call(document.querySelectorAll('#vn .lt'),function(e){e.classList.add('on')}); regs=['+88888','+88888','+88888'];}
+  $('vn-r').innerHTML=regs.map(function(r){return (r||'&nbsp;')}).join('<br>');
+  $('vn-nsel').disabled=!usesNoun;
+  $('vn-out').innerHTML=err?'<b style="color:#b0281c">OPR ERR</b>: '+err:msg+(usesNoun?' <small>(noun '+pad(n.n)+': '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',n.line,'noun list')+')</small>':'');
+  $('vn-comp').style.visibility='hidden'; clearInterval(timer);
+}
+$('vn-vsel').onchange=show; $('vn-nsel').onchange=show;
+Array.prototype.forEach.call(document.querySelectorAll('#vn button[data-p]'),function(b){b.onclick=function(){var p=b.dataset.p.split(',');$('vn-vsel').value=p[0];if(+p[1])$('vn-nsel').value=p[1];show()}});
+$('vn-vsel').value=16; $('vn-nsel').value=68; show();
+})();
+</script>
+<p>Reference: the verb families.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -521,16 +625,6 @@ perform”); the routine puts up its own display</td>
 </tr>
 </tbody>
 </table>
-<p>Nouns 01 to 39 are “normal” nouns (one kind of number, repeated),
-such as machine addresses, alarm codes and clock times. Nouns 40 to 99
-are “mixed” nouns: up to three different quantities shown together,
-which is how one landing display could show speed, altitude rate and
-altitude at once.</p>
-<p>Extended verbs reached well beyond the display. In the command
-module, verb 46 is “ESTABLISH G+C CONTROL” (Comanche 055’s verb list, <a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L202">ASSEMBLY_AND_OPERATION_INFORMATION.agc:202</a>).
-With the right settings it could even hand the Saturn rocket’s steering
-to the crew (see the flight, below).</p>
 <p>Some combinations the flight software put up itself:</p>
 <table>
 <colgroup>
@@ -658,91 +752,6 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_
 </tr>
 </tbody>
 </table>
-<p>Try any pair yourself. The lists below are the 78 verbs and 84 nouns
-in use, read straight from Luminary 099’s verb and noun list:</p>
-<div id="vn" style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin:1.5em 0">
-<div style="background:#3b3d40;border-radius:10px;padding:14px;color:#fff;font-family:'DejaVu Sans Mono',Menlo,monospace;width:300px;box-shadow:0 2px 6px rgba(0,0,0,.3)">
-<div style="display:flex;gap:10px">
-<div id="vn-lights" style="display:grid;grid-template-columns:1fr 1fr;gap:4px;width:118px;font-size:8.5px;text-align:center"></div>
-<div style="background:#111;border-radius:6px;padding:8px;flex:1;color:#5df58a">
-<div style="display:flex;justify-content:space-between;font-size:8px;color:#9a9"><span id="vn-comp" style="background:#5df58a;color:#111;padding:1px 3px;border-radius:2px;visibility:hidden">COMP<br>ACTY</span><span>PROG<br><b id="vn-prog" style="font-size:16px;color:#5df58a">63</b></span></div>
-<div style="display:flex;justify-content:space-between;font-size:8px;color:#9a9;margin-top:4px"><span>VERB<br><b id="vn-v" style="font-size:16px;color:#5df58a">16</b></span><span>NOUN<br><b id="vn-n" style="font-size:16px;color:#5df58a">68</b></span></div>
-<div id="vn-r" style="font-size:15px;line-height:1.35;margin-top:6px;text-align:right;letter-spacing:1px"></div>
-</div></div>
-<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;font-size:9px;text-align:center" aria-hidden="true">
-<span class="vk">VERB</span><span class="vk">+</span><span class="vk">7</span><span class="vk">8</span><span class="vk">9</span><span class="vk">CLR</span><span class="vk">ENTR</span>
-<span class="vk">NOUN</span><span class="vk">−</span><span class="vk">4</span><span class="vk">5</span><span class="vk">6</span><span class="vk">PRO</span><span class="vk">RSET</span>
-<span></span><span class="vk">0</span><span class="vk">1</span><span class="vk">2</span><span class="vk">3</span><span class="vk">KEY REL</span><span></span>
-</div>
-</div>
-<div style="flex:1;min-width:280px">
-<label style="display:block;font-weight:bold">Verb <select id="vn-vsel" style="max-width:100%;font-size:14px"></select></label>
-<label style="display:block;font-weight:bold;margin-top:8px">Noun <select id="vn-nsel" style="max-width:100%;font-size:14px"></select></label>
-<div style="margin-top:10px;font-size:13px">Try: <button data-p="16,68">V16 N68</button> <button data-p="6,63">V06 N63</button> <button data-p="5,9">V05 N09</button> <button data-p="6,43">V06 N43</button> <button data-p="5,68">V05 N68</button> <button data-p="6,9">V06 N09</button> <button data-p="25,68">V25 N68</button> <button data-p="37,0">V37</button></div>
-<div id="vn-out" style="margin-top:12px;padding:10px 12px;border-left:4px solid #b07a10;background:#fff8e6;font-size:15px"></div>
-<div style="margin-top:6px;font-size:12px;color:#666">The verdicts apply the rules written in the code's comments (noun restrictions and Pinball's checks) to the verb and noun tables. They are not a run of Pinball itself.</div>
-</div></div>
-<style>#vn .vk{background:#202124;border-radius:4px;padding:6px 0;color:#eee}#vn .lt{background:#6b6d70;color:#222;border-radius:2px;padding:3px 0}#vn .lt.on{background:#f5c542}#vn button{font-size:12px;margin:2px 0;cursor:pointer}</style>
-<script src="img/06-verbnoun.js"></script>
-<script>
-(function(){
-var VN=window.VN; if(!VN) return;
-var $=function(id){return document.getElementById(id)};
-var pad=function(n){return (n<10?'0':'')+n};
-var LIGHTS=['UPLINK ACTY','TEMP','NO ATT','GIMBAL LOCK','STBY','PROG','KEY REL','RESTART','OPR ERR','TRACKER','','ALT','','VEL'];
-$('vn-lights').innerHTML=LIGHTS.map(function(l){return '<span class="lt"'+(l?' data-l="'+l+'"':' style="visibility:hidden"')+'>'+(l||'.')+'</span>'}).join('');
-var verbs=VN.verbs.filter(function(v){return v.n>0}), nouns=VN.nouns.filter(function(n){return !n.spare});
-var src='https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/';
-var link=function(f,l,t){return '<a href="'+src+f+'#L'+l+'">'+(t||f.replace('.agc','')+':'+l)+'</a>'};
-$('vn-vsel').innerHTML=verbs.map(function(v){return '<option value="'+v.n+'">V'+pad(v.n)+'  '+v.text+'</option>'}).join('');
-$('vn-nsel').innerHTML=nouns.map(function(n){return '<option value="'+n.n+'">N'+pad(n.n)+'  '+n.name+'</option>'}).join('');
-function comps(n){
-  if(n.names.length>=n.comps) return n.names.slice(0,n.comps).map(function(x){return n.name+' '+x});
-  if(n.names.length===n.comps-1) return [n.name].concat(n.names);
-  var out=[]; for(var i=0;i<n.comps;i++) out.push(n.name+(n.comps>1?' (component '+(i+1)+')':'')); return out;
-}
-function scale(n,i){var s=n.scales.length>1?n.scales[i]:n.scales[0];return (s||'').replace(' FOR EACH','').replace(' FOR EA.','')}
-function face(n,i){var s=scale(n,i); if(/OCTAL/.test(s)) return ' 00000'; var m=s.match(/^[+.0xXB]+\.?[xX]*/); if(!m) return '+00000'; var f=m[0].replace(/[xX]/g,'0').replace(/B/,' '); return ('+'+f.replace(/^\+/,'')).slice(0,7)}
-function lit(on){Array.prototype.forEach.call(document.querySelectorAll('#vn .lt'),function(e){e.classList.toggle('on',e.dataset.l==='OPR ERR'&&on)})}
-var timer=null;
-function show(){
-  var v=+$('vn-vsel').value, n=nouns.filter(function(x){return x.n===+$('vn-nsel').value})[0], V=verbs.filter(function(x){return x.n===v})[0];
-  var c=comps(n), err=null, msg='', regs=['','',''], usesNoun=true;
-  var fam=Math.floor(v/10), k=v%10;
-  var need={1:1,2:2,3:3,4:2,5:3}[k];
-  var which=function(){return (k<=3?[k-1]:(k===4?[0,1]:[0,1,2]))};
-  if((v>=1&&v<=5)||(v>=11&&v<=15)){
-    if(n.dec_only) err='Noun '+pad(n.n)+' is decimal only, and this is an octal verb. '+link('PINBALL_GAME__BUTTONS_AND_LIGHTS.agc',1267,'Pinball DCOMPTST');
-    else if(n.comps<need) err='Noun '+pad(n.n)+' has '+n.comps+' component'+(n.comps>1?'s':'')+'; this verb asks for '+(k<=3?'component '+k:need)+'. '+link('PINBALL_GAME__BUTTONS_AND_LIGHTS.agc',1264,'Pinball: noun comp less than verb comp');
-    else { var w=which(); msg=(fam===1?'Monitor':'Display')+' in octal'+(fam===1?', refreshed about once a second':'')+': '+w.map(function(i){return '<b>'+c[i]+'</b>'}).join('; ')+(k<=3&&k>1?' (shown in R1)':''); w.forEach(function(i,j){regs[k<=3?0:j]=' 00000'}); }
-  } else if(v===6||v===16){
-    if(n.octal_only) err='Noun '+pad(n.n)+' is octal only, and this is a decimal verb. '+link('PINBALL_GAME__BUTTONS_AND_LIGHTS.agc',1385,'Pinball: "ALARM IF DEC DISP WITH OCTAL ONLY NOUN"');
-    else { msg=(v===16?'Monitor':'Display')+' in decimal'+(v===16?', refreshed about once a second':'')+': '+c.map(function(x,i){return 'R'+(i+1)+' = <b>'+x+'</b> <small>('+scale(n,i)+')</small>'}).join('; '); c.forEach(function(x,i){regs[i]=face(n,i)}); }
-  } else if(v===7||v===17){ msg='Double-precision decimal; marked TEST ONLY in the verb list.'; }
-  else if(v>=21&&v<=25){
-    var idx=(k<=3?[k-1]:(k===4?[0,1]:[0,1,2]));
-    if(n.comps<need) err='Noun '+pad(n.n)+' has '+n.comps+' component'+(n.comps>1?'s':'')+'; this load verb needs '+(k<=3?'component '+k:need)+'. '+link('PINBALL_GAME__BUTTONS_AND_LIGHTS.agc',1264,'Pinball');
-    else if(n.no_load&&(v===24||v===25)) err='Noun '+pad(n.n)+' is NO LOAD (it holds a value that cannot be typed in), so verbs 24 and 25 are not allowed. '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',281,'noun list note');
-    else if(k<=3&&n.unloadable.indexOf(k-1)>=0) err='Component '+k+' of noun '+pad(n.n)+' is a minutes:seconds or radar-position value, which cannot be loaded. '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',281,'noun list note');
-    else if(n.must3&&v!==25) err='This is an hours, minutes, seconds noun: all three must be loaded (use V25). Pinball refuses it at the final ENTR. '+link('PINBALL_GAME__BUTTONS_AND_LIGHTS.agc',1747,'Pinball load-verb alarms, item 6');
-    else { msg='Load: the verb and noun numbers flash and the crew types '+(n.octal_only?'octal digits':'+ or − then decimal digits')+' into '+idx.map(function(i){return 'R'+(i+1)+' (<b>'+c[i]+'</b>)'}).join(', ')+', each followed by ENTR.'; idx.forEach(function(i){regs[i]=n.octal_only?' _____':'+_____'}); }
-  } else if(v===27){ usesNoun=false; msg='Display fixed memory: the crew keys a rope address (an FCADR) instead of using this noun.'; }
-  else if(v===37){ usesNoun=false; msg='Change program. Key VERB 3 7 ENTR, then the program number in the noun digits: <b>V37 E 63 E</b> starts P63, the landing. '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',211,'verb list'); }
-  else if(v>=30&&v<=36){ usesNoun=false; msg='<b>'+V.text+'</b>. Keyed as VERB '+pad(v)+' ENTR; no noun.'+(v===35?' Every light and segment comes on so the crew can check the bulbs.':''); }
-  else { usesNoun=false; msg='Extended verb: <b>'+V.text+'</b>. Keyed as VERB '+pad(v)+' ENTR; it starts a routine, which puts up its own verb and noun if it needs the crew. '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',V.line,'verb list'); }
-  $('vn-v').textContent=pad(v); $('vn-n').textContent=usesNoun?pad(n.n):'';
-  lit(!!err);
-  if(v===35){Array.prototype.forEach.call(document.querySelectorAll('#vn .lt'),function(e){e.classList.add('on')}); regs=['+88888','+88888','+88888'];}
-  $('vn-r').innerHTML=regs.map(function(r){return (r||'&nbsp;')}).join('<br>');
-  $('vn-nsel').disabled=!usesNoun;
-  $('vn-out').innerHTML=err?'<b style="color:#b0281c">OPR ERR</b>: '+err:msg+(usesNoun?' <small>(noun '+pad(n.n)+': '+link('ASSEMBLY_AND_OPERATION_INFORMATION.agc',n.line,'noun list')+')</small>':'');
-  $('vn-comp').style.visibility='hidden'; clearInterval(timer);
-}
-$('vn-vsel').onchange=show; $('vn-nsel').onchange=show;
-Array.prototype.forEach.call(document.querySelectorAll('#vn button[data-p]'),function(b){b.onclick=function(){var p=b.dataset.p.split(',');$('vn-vsel').value=p[0];if(+p[1])$('vn-nsel').value=p[1];show()}});
-$('vn-vsel').value=16; $('vn-nsel').value=68; show();
-})();
-</script>
 </details>
 <h2 id="what-the-agc-did-across-different-flight-stages">7. What the AGC
 did across different flight stages</h2>
@@ -755,11 +764,10 @@ landing software.</p>
 <figcaption>Apollo 11, launch to splashdown, with the program each computer was running (about one minute, no sound). The command module computer is blue, the lunar module computer orange. Not to scale.</figcaption>
 </figure>
 <p>Times are mission elapsed time (MET), counted from launch, and US
-Eastern time (EDT in July 1969). All are from the <a
+Eastern time, all from NASA’s <a
 href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=18">Mission
-Report</a>, Table 3-I, counted from range zero, 13:32:00 GMT on 16 July
-1969; Eastern time is that clock minus four hours. Burn sizes are from
-its Table 7-III and section 7.4.9.</p>
+Report</a>.<a href="#fn9" class="footnote-ref" id="fnref9"
+role="doc-noteref"><sup>9</sup></a></p>
 <p><strong>1. Launch: MET 000:00:00, Wednesday 16 July, 9:32
 AM.</strong> The command module computer runs P11, which watches the
 climb to Earth orbit. The Saturn V’s own computer flies the rocket. The
@@ -767,10 +775,21 @@ lunar module is switched off, folded inside its adapter.</p>
 <p><strong>2. The push toward the Moon: MET 002:44:16, 12:16
 PM.</strong> The Saturn fires the burn; the AGC monitors. While the
 spacecraft coasted with the Saturn’s third stage still attached, the
-crew could have steered the rocket by hand through the command module
-computer. Comanche 055 describes it below. While the third stage coasts,
-the pilot’s hand controller steers it at half a degree a second, and
-letting go of the controller stops the turn.</p>
+command module computer’s code let the crew steer the rocket by hand,
+half a degree a second; we found no record that the Apollo 11 crew used
+it.</p>
+<details class="curious">
+<summary>
+For the curious: steering a Saturn by hand
+</summary>
+<p><strong>1. How would the crew ask?</strong> With an extended verb. In
+the command module, verb 46 is “ESTABLISH G+C CONTROL” (Comanche 055’s
+verb list, <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L202">ASSEMBLY_AND_OPERATION_INFORMATION.agc:202</a>).
+With the right settings it could hand the Saturn rocket’s steering to
+the crew.</p>
+<p><strong>2. What does the code say?</strong> This is the comment in
+Comanche 055’s P11 file.</p>
 <pre><code>#   DURING THE COASTING PHASE OF SIVB ATTACHED, THE
 #   ASTRONAUT MAY REQUEST SATURN TAKEOVER THROUGH
 #   EXTENDED VERB 46 (BITS 13,14 OF DAPDATR1 SET ).
@@ -782,20 +801,23 @@ letting go of the controller stops the turn.</p>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P11.agc#L795-L803">P11.agc:795-803</a>
 (Comanche 055; a transcriber’s page mark is left out)</small></p>
-<p>That is what the code allowed; we found no record that the Apollo 11
-crew used it.</p>
+<p><strong>3. What does that mean in plain words?</strong> While the
+third stage coasts, the pilot’s hand controller steers it at half a
+degree a second, and letting go of the controller stops the turn.</p>
+</details>
 <p><strong>3. Coasting out: days 1 to 3.</strong> The command module
-computer takes star sightings (P23), realigns its platform (P52) and
-steers one course correction with the service engine (P40): 20.9 ft/s at
-MET 026:44:58. The other planned corrections were not needed. The lunar
-module stays off. Standing by all along is P37, the command module’s way
-home from anywhere on the trip; its header reads
-<code>P37, RETURN TO EARTH</code> (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P37,P70.agc#L50">P37,P70.agc:50</a>).</p>
-<p>P37 handed its answer to the big engine’s program, P40, or the
-thrusters’ program, P41. Houston called P37 “a Return-to-Earth program
-in the computer for use in an abort situation” and kept sending it fresh
-numbers. On day 2 Collins briefly called it up (<a
+computer takes star sightings, realigns its platform and steers one
+course correction with the service engine, 20.9 ft/s at MET 026:44:58.
+The other planned corrections were not needed. The lunar module stays
+off. Standing by all along is P37, the command module’s way home from
+anywhere on the trip; its header reads <code>P37, RETURN TO EARTH</code>
+(<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P37,P70.agc#L50">P37,P70.agc:50</a>).<a
+href="#fn10" class="footnote-ref" id="fnref10"
+role="doc-noteref"><sup>10</sup></a></p>
+<p>Houston called P37 “a Return-to-Earth program in the computer for use
+in an abort situation” and kept sending it fresh numbers. On day 2
+Collins briefly called it up (<a
 href="https://apollojournals.org/afj/ap11fj/04nav-housekeep.html">Apollo
 Flight Journal, day 1</a>; <a
 href="https://apollojournals.org/afj/ap11fj/06day2-tv.html">day 2</a>).
@@ -821,14 +843,12 @@ module, a whole program exists for this one event:
 <code>P68: LANDING CONFIRMATION</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L283">THE_LUNAR_LANDING.agc:283</a>).</p>
 <p>P68 sets a flag that says “we are on the surface” (SURFFLAG) and
-clears another, LETABORT (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L303-L305">THE_LUNAR_LANDING.agc:303-305</a>).
-<a href="13-the-only-way-home.html">The Only Way Home</a> explains why
-clearing it matters.</p>
-<p>It works out where they landed and keeps it for the trip home:
-<code>SETPD VLOAD # COMPUTE RLS AND STORE IT AWAY</code> (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L314">THE_LUNAR_LANDING.agc:314</a>;
-RLS is the landing site’s position). Then it flashes V06 N43, latitude,
+clears another, LETABORT, whose story is <a
+href="13-the-only-way-home.html">The Only Way Home</a> (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L303-L305">THE_LUNAR_LANDING.agc:303-305</a>).</p>
+<p>It works out where they landed and stores that position for the trip
+home.<a href="#fn11" class="footnote-ref" id="fnref11"
+role="doc-noteref"><sup>11</sup></a> Then it flashes V06 N43, latitude,
 longitude and altitude, with the comment
 <code>ASTRONAUT: NOW LOOK WHERE YOU ENDED UP</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L323">THE_LUNAR_LANDING.agc:323</a>).</p>
@@ -850,14 +870,11 @@ this were written for the colleague at the next desk.</p>
 <p><strong>8. Liftoff from the Moon: MET 124:22:00, Monday 21 July, 1:54
 PM,</strong> after 21 hours 36 minutes on the surface. The lunar module
 runs P12, powered ascent, on its one ascent engine. The command module
-tracks it (P20). The command module’s computer carried the rendezvous
-programs in two versions. P32 to P35 are for when it is the active
-vehicle, chasing the other craft. P72 to P75 are for when it is the
-passive one, working out <em>Eagle</em>’s burns so Collins could check
-them (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P34-P35,_P74-P75.agc#L127-L131">P34-P35,_P74-P75.agc:127-131</a>).
-Had <em>Eagle</em> not reached a proper orbit, the active versions were
-how <em>Columbia</em> could go and fetch it.</p>
+tracks it. <em>Columbia</em>’s computer worked out <em>Eagle</em>’s
+burns so Collins could check them, and it carried programs to go and
+fetch <em>Eagle</em> had it not reached a proper orbit.<a href="#fn12"
+class="footnote-ref" id="fnref12"
+role="doc-noteref"><sup>12</sup></a></p>
 <p><strong>9. Rendezvous and docking: MET 128:03:00, 5:35 PM.</strong>
 The lunar module’s radar (P20) and its rendezvous burns (P32 to P35)
 bring it back to <em>Columbia</em>, which tracks it (P20).</p>
@@ -871,15 +888,15 @@ with the thrusters (P41): 4.8 ft/s at MET 150:29:57, the only one needed
 on the way home.</p>
 <p><strong>12. Entry and splashdown: MET 195:03:06 to 195:18:35,
 Thursday 24 July, 12:35 to 12:50 PM.</strong> The command module runs
-entry guidance, P61 to P67. Its P63 and P64 are entry programs; in the
-lunar module the same numbers are the landing’s braking and approach
-phases. It keeps track of the range left to the splash point (<a
+entry guidance, P61 to P67. The last of them, P67, stops steering when
+the spacecraft has slowed to 1,000 feet per second, then hands back to
+the idle program. Until then it keeps track of the range left to the
+splash point (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L63">P61-P67.agc:63</a>)
 and picks how to fly the entry from the spacecraft’s speed (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L358-L362">lines
-358-362</a>). The last of them, P67, stops steering when the spacecraft
-has slowed to 1,000 feet per second, then hands back to the idle
-program.</p>
+358-362</a>).<a href="#fn13" class="footnote-ref" id="fnref13"
+role="doc-noteref"><sup>13</sup></a></p>
 <pre><code># PROGRAM-  P67
 # MOD NO.-  0   MAR. 16, 1967
 # MOD BY-   R. HIRSCHKOP
@@ -1085,6 +1102,13 @@ and moving the Pinball counts to methods (counts have no other home yet;
 phases are the owner’s animation walk). Not done: the reviewer’s “This
 post is the tour” clause (would add a second series
 sentence).</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 text-dump
+pass: Saturn takeover cut to one sentence plus a fold (with the verb 46
+aside); program numbers, MET rules, Pinball counts, chip detail and code
+quotes moved to footnotes; verb/noun fold rebuilt as a five-step walk
+through V16 N68 with the tables after; section 3 trimmed to what the
+drawing cannot show; rope paragraph split; emoji note’s measurement
+moved to its end.</label></li>
 <li><label><input type="checkbox" />The verb/noun picker: spot-check ten
 verdicts against the Virtual AGC simulator (yaAGC + DSKY).</label></li>
 <li><label><input type="checkbox" />The animation: owner check for
@@ -1150,18 +1174,18 @@ draws for it can be far bigger. Google’s free Noto Emoji set has a
 210,440 bytes. All the program memory in each guidance computer was
 73,728 bytes. That one picture of a rocket is almost three times the
 size of the programs that flew Apollo 11’s spacecraft to the Moon and
-back. How big the picture is depends on the emoji set and the size. We
-measured the file <code>3D/png/512/emoji_u1f680.png</code> (U+1F680,
-ROCKET) in Google’s <a
+back. How big the picture is depends on the emoji set and the size. The
+73,728 counts every bit of the AGC’s program memory, including a check
+bit in each word (see the next note). Measurement: we measured the file
+<code>3D/png/512/emoji_u1f680.png</code> (U+1F680, ROCKET) in Google’s
+<a
 href="https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png">noto-emoji
 repository</a> at commit 99701e0 (26 October 2026): 210,440 bytes, and
-210,440 ÷ 73,728 = 2.85. The 73,728 counts every bit of the AGC’s
-program memory, including a check bit in each word (see the next note).
-Other versions of the same rocket are smaller. The flat (2D) picture at
-the same size is 36,067 bytes, about half the program memory. The small
-rocket built into the Noto Color Emoji font (version 2.047, as installed
-on Ubuntu 24.04) is 3,273 bytes.<a href="#fnref1" class="footnote-back"
-role="doc-backlink">↩︎</a></p></li>
+210,440 ÷ 73,728 = 2.85. Other versions of the same rocket are smaller.
+The flat (2D) picture at the same size is 36,067 bytes, about half the
+program memory. The small rocket built into the Noto Color Emoji font
+(version 2.047, as installed on Ubuntu 24.04) is 3,273 bytes.<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>The check bit is a parity bit, which catches a bit
 flipped by mistake. The 72 KB and the 4 KB here count all 16 bits. The
 data bits alone come to 69,120 bytes of program memory (36,864 × 15 ÷
@@ -1179,9 +1203,48 @@ role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p>R-700 gives 55 W. Tomayko (p. 34) gives 70 W at 28
 volts. We use R-700, MIT’s own figure.<a href="#fnref4"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p>The date is written on the printed listing; Virtual AGC
-records it in a note at the top of each file.<a href="#fnref5"
+<li id="fn5"><p>The logic used one kind of chip over and over, about
+2,800 of them. Each was a sliver of silicon holding two three-input NOR
+gates, sealed in a flat package with ten leads (R-700 Vol. III,
+pp. 12-13 and Table 2-I).<a href="#fnref5" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>In the command module, the AGC sat in the lower
+equipment bay, near the navigator’s station; one DSKY was on the main
+control panel and a second in the lower bay (Tomayko, pp. 34 and 53).
+The Saturn V’s computer sat in the ring on top of the rocket stages.<a
+href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>The date is written on the printed listing; Virtual AGC
+records it in a note at the top of each file.<a href="#fnref7"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>The Pinball file is the second-largest of Luminary 099’s
+89 source files. It has 2,460 lines of code, not counting blank lines
+and comments, plus a noun table of 589 more.<a href="#fnref8"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Mission times are from the Mission Report’s Table 3-I,
+counted from range zero, 13:32:00 GMT on 16 July 1969. Eastern time (EDT
+in July 1969) is that clock minus four hours. Burn sizes are from its
+Table 7-III and section 7.4.9.<a href="#fnref9" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>The program numbers: star sightings are P23, platform
+alignment P52, and the service engine burn P40. P37 handed its answer to
+the big engine’s program, P40, or the thrusters’ program, P41.<a
+href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>The line is
+<code>SETPD VLOAD # COMPUTE RLS AND STORE IT AWAY</code> (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L314">THE_LUNAR_LANDING.agc:314</a>);
+RLS is the landing site’s position.<a href="#fnref11"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>The command module tracks with P20. Its rendezvous
+programs came in two versions. P32 to P35 are for when it is the active
+vehicle, chasing the other craft; these were how <em>Columbia</em> could
+go and fetch <em>Eagle</em>. P72 to P75 are for when it is the passive
+one, working out <em>Eagle</em>’s burns (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P34-P35,_P74-P75.agc#L127-L131">P34-P35,_P74-P75.agc:127-131</a>).<a
+href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>The command module’s P63 and P64 are entry programs; in
+the lunar module the same numbers are the landing’s braking and approach
+phases.<a href="#fnref13" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>
 </body>

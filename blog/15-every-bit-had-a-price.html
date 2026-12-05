@@ -162,9 +162,8 @@ meters, one word would move in steps of 1,024 meters, far too coarse to
 land with. So positions, velocities and times took two words, read
 together as one number with 28 bits for the size. Programmers called
 this double precision. At 2<sup>24</sup> meters it gives a range of
-about 16,800 km and a step of about 6 cm. By our count the phrase
-“SCALED AT” appears 194 times in Luminary 099 and 68 times in Comanche
-055, and the programmers wrote scales in other ways too.</p>
+about 16,800 km and a step of about 6 cm.<a href="#fn1"
+class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <p>The bookkeeping never stopped. Multiply a quantity scaled at
 2<sup>3</sup> by another scaled at 2<sup>3</sup> and the product is
 scaled at 2<sup>6</sup>. A laptop adjusts the point after every
@@ -264,20 +263,34 @@ INTEGRATION_INITIALIZATION.agc, lines 120-133, and SERVICER.agc, line
 1065. Drawn by <code>tools/word_figures.py</code>.
 </figcaption>
 </figure>
-<p>An overflow could also hide. The interpreter, the program inside the
-computer that ran most of the navigation math, kept an overflow flag
-called OVFIND. Any overflow in its results set it, and it stayed set
-until something tested it (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L784">INTERPRETER.agc,
-line 784</a>). The Kepler routine, which predicts where a spacecraft
-will be after a given time, tests that flag to steer its search. Six
-months before the landing, its change log gained a line: “MOD. NO. - 4
-(JAN 1969) BY ROBERTSON: CLEAR OVFIND AT KEPLER ENTRY” (<a
+<p>An overflow could also hide. A warning flag left over from one
+calculation could be mistaken for a warning in the next. Six months
+before the landing, the Kepler routine, which predicts where a
+spacecraft will be after a given time, was changed to clear the flag as
+it starts: “MOD. NO. - 4 (JAN 1969) BY ROBERTSON: CLEAR OVFIND AT KEPLER
+ENTRY” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L73">CONIC_SUBROUTINES.agc,
-line 73</a>). The routine’s first instruction now does exactly that. The
-log gives no reason. Our reading is that before the change, an overflow
-left over from the caller’s own arithmetic could have been taken for one
-of Kepler’s.</p>
+line 73</a>).</p>
+<details class="curious">
+<summary>
+For the curious: the leftover overflow flag
+</summary>
+<p><strong>1. What sets the flag?</strong> The interpreter, the program
+inside the computer that ran most of the navigation math, kept an
+overflow flag called OVFIND. Any overflow in its results set it (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L784">INTERPRETER.agc,
+line 784</a>).</p>
+<p><strong>2. How long does it stay set?</strong> Until something tests
+it. A test clears it; starting a new calculation does not.</p>
+<p><strong>3. Why does Kepler care?</strong> The Kepler routine tests
+that flag to steer its search. An overflow it finds there tells it to
+change course.</p>
+<p><strong>4. What did the fix change?</strong> After the January 1969
+change, the routine’s first instruction clears the flag. The log gives
+no reason. Our reading is that before the change, an overflow left over
+from the caller’s own arithmetic could have been taken for one of
+Kepler’s.</p>
+</details>
 <p>Even 28 bits ran out once. One centisecond per step covers about 31
 days, plenty for the time stamp on a position. But the Sun and Moon
 routine counts time from midnight on the 1 July before launch, and for a
@@ -294,12 +307,13 @@ routine’s header says it runs “4 TIMES A SECOND” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/T4RUPT_PROGRAM.agc#L1307">T4RUPT_PROGRAM.agc,
 line 1307</a>). On a laptop the sine of 30 degrees is one call, and
 Python returns 0.49999999999999994, itself an approximation carried to
-about 16 digits. The AGC did it in fourteen instructions, four of them
-multiplications, all in single precision.</p>
+about 16 digits.</p>
 <details class="curious">
 <summary>
 For the curious: the code, and the sine of 30 degrees step by step
 </summary>
+<p>The AGC did it in fourteen instructions, four of them
+multiplications, all in single precision.</p>
 <pre><code>POLLEY      EXTEND
         MP  TEMK
         TS  SQ
@@ -386,12 +400,11 @@ rounded constants and the cut after each product.</p>
 <summary>
 For the curious: why only three terms
 </summary>
-<p>Why only three terms? Each extra term costs one more multiplication
-and addition, and a single word cannot show more precision than its last
-bit. The textbook recipe (the Taylor series, which builds the sine from
-its behavior near zero) shows how fast precision climbs as terms are
-added. In ordinary arithmetic, the worst error anywhere between −90 and
-+90 degrees is:</p>
+<p>Each extra term costs one more multiplication and addition, and a
+single word cannot show more precision than its last bit. The textbook
+recipe (the Taylor series, which builds the sine from its behavior near
+zero) shows how fast precision climbs as terms are added. In ordinary
+arithmetic, the worst error anywhere between −90 and +90 degrees is:</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -449,34 +462,51 @@ ordinary arithmetic except the dashed line, which models the machine’s
 14-bit products (our model, not a run on the AGC).
 </figcaption>
 </figure>
-<p>The AGC’s constants are not the textbook ones. They were fitted to
-keep the error small across the whole range instead of perfect near
-zero, the kind of recipe Cecil Hastings published in his 1955 book
-<em>Approximations for Digital Computers</em>. In exact arithmetic the
-AGC’s three terms beat four textbook ones. As the machine ran them, the
-worst error is about four steps of the last bit, near 88 degrees. Above
-about 88.6 degrees the doubled answer would no longer fit in the word.
-The routine expects that overflow, catches it and returns the largest
-value a word can hold, just under one (<a
+<p><strong>1. Why are the AGC’s constants different?</strong> They are
+not the textbook ones. They were fitted to keep the error small across
+the whole range instead of perfect near zero, the kind of recipe Cecil
+Hastings published in his 1955 book <em>Approximations for Digital
+Computers</em>. The listing does not say who chose the constants or
+how.</p>
+<p><strong>2. How good are they in exact arithmetic?</strong> Better
+than the textbook: the AGC’s three terms beat four textbook ones.</p>
+<p><strong>3. How good are they as the machine ran them?</strong> The
+worst error is about four steps of the last bit, near 88 degrees.</p>
+<p><strong>4. What happens at the very top?</strong> Above about 88.6
+degrees the doubled answer would no longer fit in the word. The routine
+expects that overflow, catches it and returns the largest value a word
+can hold, just under one (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc#L40-L70">lines
-40-70</a>). The listing does not say who chose the constants or how.</p>
+40-70</a>).</p>
 </details>
-<p>Where a calculation needed more, it paid for more. The interpreter’s
+<p>Where a calculation needed more, it paid for more. The interpreter
+had a double-precision sine, good to about five billionths.</p>
+<p>Yet the navigation loop during engine burns, the landing included,
+used the short sine, in a routine meant for use “WHERE TIME IS
+CRITICAL”. Its angles came from gimbal readings, each a single word, so
+a longer sine could not have recovered digits the input never had.</p>
+<details class="curious">
+<summary>
+For the curious: the long sine and the short one
+</summary>
+<p><strong>1. What is the long sine?</strong> The interpreter’s
 double-precision sine sets up, in its comment’s words, “TO EVALUATE
 HASTINGS POLYNOMIAL”, a “FOURTH ORDER POLYNOMIAL” with five two-word
 constants (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2682-L2697">INTERPRETER.agc,
 lines 2682-2697</a>). In ordinary arithmetic it comes within about five
 billionths of the true sine.</p>
-<p>Yet the navigation loop during engine burns, the landing included,
-used the short sine. Its routine QUICTRIG is “INTENDED FOR GUIDANCE
-CYCLE USE WHERE TIME IS CRITICAL”. It calls the three-term routine, then
-halves each answer and stores it as a two-word number, “SCALE DOWN TO
-MATCH INTERPRETER OUTPUTS” (<a
+<p><strong>2. What does the burn loop use instead?</strong> A routine
+called QUICTRIG, “INTENDED FOR GUIDANCE CYCLE USE WHERE TIME IS
+CRITICAL” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L127">POWERED_FLIGHT_SUBROUTINES.agc,
+line 127</a>). It calls the three-term routine above.</p>
+<p><strong>3. How does a one-word answer fit with two-word navigation
+math?</strong> QUICTRIG halves each answer and stores it as a two-word
+number, “SCALE DOWN TO MATCH INTERPRETER OUTPUTS” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L127-L143">POWERED_FLIGHT_SUBROUTINES.agc,
-lines 127-143</a>). The angles it starts from are gimbal readings, each
-a single word, so a longer sine could not have recovered digits the
-input never had.</p>
+lines 127-143</a>).</p>
+</details>
 <h2 id="storing-only-the-change">Storing only the change</h2>
 <p>When a number is large but changes only a little, the programmers
 stored the little change at a fine scale instead of the whole number.
@@ -517,6 +547,12 @@ One routine promised its answer in twenty tries at a fifth of a second
 each, on a computer that had to steer every two seconds.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-05 text-dump
+pass: OVFIND paragraph now point first with a four-step fold;
+double-precision sine and QUICTRIG reduced to the two ideas with the
+Hastings quotes and the halving in a fold; “why only three terms” fold
+rebuilt as four steps; SCALED AT count to a footnote; the
+fourteen-instruction line moved into the code fold.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-05 series
 frame applied (blog/outlines/series-frame-2026-12-05.md, branch
 series-frame-trial): frame question posed in the opening; the 20 July
@@ -706,5 +742,15 @@ Astronaut</a>, <a href="09-computer-inside.html">A Computer Inside the
 Computer</a>, <a href="16-math-against-the-clock.html">Math Against the
 Clock</a>.</li>
 </ul>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>By our count the phrase “SCALED AT” appears 194 times in
+Luminary 099 and 68 times in Comanche 055, and the programmers wrote
+scales in other ways too.<a href="#fnref1" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
 </body>
 </html>
