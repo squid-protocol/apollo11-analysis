@@ -1,10 +1,10 @@
 ---
-title: "Two Thousand Words, Many Tenants"
-subtitle: "All the working data of a Moon landing fit in 2,048 words, because jobs took turns in the same words, planned in advance and written into the margins of the code."
+title: "Travel tips! How to visit the Moon when your memory budget says no!"
+subtitle: "Learn how the travel-maxxers at the MIT Instrumentation Lab triple-book their working memory to visit the most exclusive destination hot spots."
 ---
 
 <!--
-Title: the post list called this "Two Kilobytes, Many Tenants"; 2,048 sixteen-bit words is 4 KB, so the title says words.
+Title: owner review 2026-12-05 retitled it (was "Two Thousand Words, Many Tenants"; the post list called it "Two Kilobytes, Many Tenants") and asked for an intro on the travel hook.
 DRAFT for gitgalaxy.io: series post 3 of 12 (Part 1, "The Machine"), file 08. Planning copy, kept in the repo.
 Revised 2026-12-04 after four reviews (blog/reviews/post03-many-tenants-2026-12-04.md) and the owner's outline edits
 (blog/outlines/part1-the-machine.md, "Post 3").
@@ -47,7 +47,9 @@ METHODS PAGE (moved out of the body):
 
 > **Draft.** Part 3 of 12. Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca, and link to their lines. "Tenant" is our word, not the programmers'; the methods notes say how we counted.
 
-In the lunar module's computer, one word of working memory had three names. To the rendezvous navigation it was the first word of `W`, a block of 162 words recording how unsure the computer was about where the other spacecraft was. To the landing program it was `TLAND`, the planned time of touchdown. To the factory test programs it was `AZIMUTH`. Nobody minded, because the three never needed the word at the same time, and the programmers wrote that down beside it. More than a third of the working memory that Apollo 11's code names was shared this way.
+Here is a travel hack for the truly broke. Book one hotel room for three guests whose stays never overlap. Each guest has the room to themselves, nobody ever meets, and the bill covers one room instead of three. The programmers at MIT's Instrumentation Laboratory ran Apollo 11's working memory the same way. Everything that changed during the flight had to fit in 2,048 words, so they booked the same words to different jobs at different times. They planned every booking before launch and kept the ledger in the margins of the code.
+
+In the lunar module's computer, one word of working memory had three names. To the rendezvous navigation it was the first word of `W`, a block of 162 words recording how unsure the computer was about where the other spacecraft was. To the landing program it was `TLAND`, the planned time of touchdown. To the factory test programs it was `AZIMUTH`. Nobody minded, because the three never needed the word at the same time, and the programmers wrote that down beside it. More than a third of the working memory that Apollo 11's code names was shared this way. Some shared words had two guests. About one used word in five or six had three or more, and the busiest had five.
 
 The landing time's line in the memory-assignment file:
 
@@ -61,7 +63,7 @@ Eleven lines above it, the same file calls `W` "ESSENTIALLY UNSHARABLE" ([line 1
 
 ## A very small house
 
-Everything in the computer that changed during a flight lived in 2,048 words of *erasable* memory: where the spacecraft was, how fast it was going, which program was running, what the crew had typed. That is about 4 KB counting each word's parity bit ([The Fourth Astronaut](06-the-fourth-astronaut.md) describes both of the computer's memories). The memory was magnetic core, which keeps its contents with the power off. The computer's restart design relied on it.
+Everything in the computer that changed during a flight lived in 2,048 words of *erasable* memory: where the spacecraft was, how fast it was going, which program was running, what the crew had typed. That is about 4 KB counting each word's parity bit. The memory was magnetic core, which keeps its contents with the power off. The computer's restart design relied on it.
 
 The erasable memory came in eight banks of 256 words, E0 to E7. Banks E0 to E2 could always be reached; for E3 to E7 the code had to select the bank first. The interpretive language of [A Computer Inside the Computer](09-computer-inside.md) did that selecting for the programmer; native code did it by hand.
 

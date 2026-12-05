@@ -12,7 +12,7 @@ Status as of 2026-12-04: all 12 posts drafted, reviewed (four reviewer personas 
 | 1 | [The Fourth Astronaut](06-the-fourth-astronaut.md) (full field guide) | `06-the-fourth-astronaut.md` | Apollo 11 was flown by a 72 KB computer that you talked to in verbs and nouns. | mission GIF, verb/noun picker |
 | 1s | [The Fourth Astronaut, short version](06-the-fourth-astronaut-short.md) | `06-the-fourth-astronaut-short.md` | The same story at series length; facts and quotes come from the full version. | |
 | 2 | [A Computer Inside the Computer](09-computer-inside.md) | `09-computer-inside.md` | About a third of Apollo 11's code was written for an imaginary vector machine, to save memory. | [interpreter viewer](../interpreter/index.html) |
-| 3 | [Two Thousand Words, Many Tenants](08-many-tenants.md) | `08-many-tenants.md` | All the working data of a Moon landing fit in 2,048 words, because jobs took turns in the same words. | [memory map](../memory/index.html) |
+| 3 | [Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md) | `08-many-tenants.md` | All the working data of a Moon landing fit in 2,048 words, because jobs took turns in the same words. | [memory map](../memory/index.html) |
 | 4 | [Every Bit Had a Price](15-every-bit-had-a-price.md) | `15-every-bit-had-a-price.md` | The computer couldn't move a decimal point; its programmers fixed every one by hand. | |
 | | **Part 2. The landing** | | | |
 | 5 | [Math Against the Clock](16-math-against-the-clock.md) | `16-math-against-the-clock.md` | Steering on a two-second beat: what each calculation cost, and what to throw away when time ran out. | [scheduler emulator](../emulator/index.html) |
