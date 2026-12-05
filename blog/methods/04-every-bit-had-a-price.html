@@ -111,5 +111,68 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRAT
 lines 120-137</a> and <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1065">SERVICER.agc,
 line 1065</a>.</p>
+<h2 id="detail-cut-from-the-post">Detail cut from the post</h2>
+<p>The owner’s review of 5 December 2026 found the post too dense, so
+these facts left it. Each was checked in the source before it was
+cut.</p>
+<ul>
+<li><strong>The word.</strong> Besides its 15 bits, each word carried a
+sixteenth bit used only to catch memory faults. A negative number was
+stored by flipping every bit of the positive one, a scheme called one’s
+complement, which leaves the machine with two zeros, a plus zero and a
+minus zero.</li>
+<li><strong>Other ways to write a scale.</strong> In places the
+programmers tracked the power of two line by line, one figure for an
+Earth orbit and one for a lunar orbit, as in
+<code>E:(-29+NR) M:(-27+NR)</code> (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/TIME_OF_FREE_FALL.agc#L189">TIME_OF_FREE_FALL.agc,
+line 189</a>).</li>
+<li><strong>The conic scales.</strong> The conic header’s full sentence:
+“ONLY ONE SET OF CODING IS USED, WHETHER THE / EARTH, MOON, OR ANY OTHER
+CELESTIAL BODY IS SPECIFIED AS THE CENTRAL BODY OF THE PROBLEM, PROVIDED
+ONE OBSERVES / THE INHERENT SCALE CHANGE REQUIRED IN POSITION, VELOCITY,
+MU, AND TIME” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L48-L50">CONIC_SUBROUTINES.agc,
+lines 48-50</a>). Mu is the strength of the central body’s gravity. The
+same header says the scales “WERE CHOSEN SO THAT ALL FEASIBLE TRAJEC- /
+TORIES COULD BE HANDLED” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L59-L61">lines
+59-61</a>).</li>
+<li><strong>Encke near the Earth.</strong> Between the Earth and the
+Moon, the integration also adds the Sun’s pull and that of whichever
+body is not at the center. The position deviation is scaled at 2^22 m
+near the Earth (step about 1.6 cm, 128 times finer than the 2 m of the
+whole position) and 2^18 m near the Moon (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L131-L133">INTEGRATION_INITIALIZATION.agc,
+lines 131-133</a>).</li>
+<li><strong>Square root.</strong> The routine picks one of two straight
+lines as a rough guess (“LINEAR APPROXIMATION FOR THIS RANGE.”), then
+improves it by division, the method usually credited to Newton (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2561-L2573">INTERPRETER.agc,
+lines 2561-2573</a>). Rounding can leave a quantity that should be zero
+slightly below it, so the routine treats a tiny negative number as zero.
+Anything more negative stops the job with alarm 1302 (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2508-L2546">lines
+2508-2546</a>).</li>
+<li><strong>POLY.</strong> The “DOUBLE PRECISION POLYNOMIAL EVALUATOR”
+works out any polynomial from a table of constants placed right after
+the call (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L1007-L1039">INTERPRETER.agc,
+lines 1007-1039</a>). The double-precision sine uses it, and <a
+href="../09-computer-inside.html">A Computer Inside the Computer</a> opens
+on another of its callers.</li>
+<li><strong>Sun and Moon positions.</strong> There is no table of the
+Moon’s positions in memory. A routine called LSPOS works out the
+directions to both from short formulas, “THE SIMPLIFIED POSITION VECTOR
+OF THE MOON” in its header’s words (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc#L69">LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc,
+line 69</a>). Its constants are “FUDGE FACTORS TO MINIMIZE THE
+DEVIATION” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc#L59-L61">lines
+59-61</a>), and its header reminds the reader that “ALL CONSTANTS ARE
+UPDATED BY YEAR.” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES.agc#L82">line
+82</a>).</li>
+</ul>
 </body>
 </html>
