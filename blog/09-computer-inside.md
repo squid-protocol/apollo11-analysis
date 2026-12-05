@@ -83,9 +83,14 @@ MIT's design documents say plainly what this was for. Charles Muntz designed and
 
 Each instruction for the imaginary machine, an interpretive operation, takes about 1.4 words of memory on average in the lunar module. Two operation codes share one 15-bit word, and each address takes a word of its own (the section on how it worked, below, takes one word apart). The question is what the same work would have cost in native code, the real machine's own instructions.
 
+<details class="curious">
+<summary>For the curious: how we estimated the saving</summary>
+
 Nobody wrote an all-native Apollo program, so the saving can only be estimated. The cost of the native version depends on the operation. Adding 29.9 seconds to the engine's ignition time is three native words ([BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc, lines 227-229](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L227-L229)), about one word per interpretive operation it replaces. Vector work goes the other way. Loading one vector natively takes about nine words, and each cross product would need a call to a shared routine with its setup: ten words or more, where the interpretive version takes one or two.
 
 If the lunar module's 8,263 interpretive operations had each cost 2 native words, the same work would need about 16,500 words. The interpretive code plus the interpreter take about 13,400, a saving of about 3,200 words, 9% of program memory. At 3 words each the saving is about 11,400 words, 31%. The command module comes out at 4,000 to 13,900 words (11% to 38%). Those two rates are our assumption, not a measurement, and the mix of operations decides where the truth falls. With 99% of both memories already used, even the low end is more room than either program had to spare.
+
+</details>
 
 <!-- EDITOR: calibrate the 2-3 words per operation by hand-writing native versions of a few real interpretive sequences (one scalar, one vector, one matrix formula). Expert review: the rate should be set per kind of operation (scalar about 1, data moves about 1.4, vector operations several), weighted by the opcode mix in interpreter/summary.json. -->
 
@@ -99,8 +104,8 @@ So they chose a language for each job. Just after touchdown, the landing program
 
 Interpretive code is small because of its word format. An interpretive operation code is 7 bits, so two fit in one 15-bit word. Each operand, the address of the number to work on, takes a word of its own. Operations on the accumulator alone, such as squaring it, take none. An operation that finds no address word after it takes its number off the stack. A store packs its code and its address into a single word. The interpreter tells the two kinds of word apart by their sign. A word holding two operations is stored inverted, every bit flipped, which makes it negative; a store word is positive ([INTERPRETER.agc, lines 98-101](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L98-L101)).
 
-<details>
-<summary>Taking one word apart</summary>
+<details class="curious">
+<summary>For the curious: taking one word apart</summary>
 
 The first line of the Kepler loop is `KEPLOOP DLOAD DSQ`, "load X, square it" ([CONIC_SUBROUTINES.agc, line 711](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L711)). The assembler turned it into the octal word 63545. Flip every bit and you get 14232. Split that into two 7-bit fields and subtract one from each (codes are stored plus one, so that zero is free to mean `EXIT`): 031 is `DLOAD` and 060 is `DSQ`.
 

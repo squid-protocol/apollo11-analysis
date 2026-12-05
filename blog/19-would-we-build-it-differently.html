@@ -187,12 +187,17 @@ regular work in fixed-rate groups driven by a clock, and avionics built
 to the ARINC 653 standard gives each application a fixed slice of every
 cycle. A timetable is easier to check, and checking has become the
 expensive part.</p>
+<details class="curious">
+<summary>
+For the curious: the theory that came later
+</summary>
 <p>The theory behind proving that a priority schedule meets its
 deadlines, rate-monotonic scheduling, was published by Liu and Layland
 in 1973, four years after the landing. In practice teams still measure
 how long each piece of work takes and keep a margin, much as MIT
 estimated what each long calculation cost and fitted the work into the
 two-second beat.</p>
+</details>
 <h2 id="memory-owned-before-flight">Memory: owned before flight</h2>
 <p>The Executive kept each active job in a <em>core set</em>, and the
 lunar module had eight, “EIGHT SETS OF 12 REGISTERS EACH” (<a

@@ -89,7 +89,12 @@ The rendezvous file P20-P25 has 85 routines in one program and 146 in the other,
 
 ### 2. Same entry, a vehicle-specific body
 
-The rest of each program reaches the attitude-maneuver rates through one name, `LOCSKIRT`. Behind that name, each spacecraft has its own code. Here is the command module ([Comanche055 `GIMBAL_LOCK_AVOIDANCE.agc`, lines 41-46](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L41-L46)):
+The rest of each program reaches the attitude-maneuver rates through one name, `LOCSKIRT`. Behind that name, each spacecraft has its own code.
+
+<details class="curious">
+<summary>For the curious: the two listings side by side</summary>
+
+The command module ([Comanche055 `GIMBAL_LOCK_AVOIDANCE.agc`, lines 41-46](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L41-L46)):
 
 ```
 # DETECTING GIMBAL LOCK
@@ -112,6 +117,8 @@ WCALC		LXC,1	DLOAD*
 			RATEINDX	# CHOOSE THE DESIRED MANEUVER RATE
 			ARATE,1		# FROM A LIST OF FOUR
 ```
+
+</details>
 
 In the lunar module, `LOCSKIRT` first sets a flag for "no final roll" and then falls into its own `WCALC`. The command module's version also turns the rates into its own control axes, with a "ROTATION MATRIX FROM S/C AXES TO CONTROL" ([Comanche055, line 83](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L83-L83)). It adds an "ATTITUDE ERROR BIAS TO PREVENT OVERSHOOT" ([line 65](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L65-L65)). The lunar module's has neither.
 
@@ -147,6 +154,9 @@ NEGTOVFL	STORE	XMIN
 
 We first read this as two teams' habits. The command module's own older programs say otherwise. Colossus 249, which flew Apollo 9, has the same `STORE` and `GOTO` lines as the lunar module ([Colossus249 `CONIC_SUBROUTINES.agc`, lines 844-849](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus249/CONIC_SUBROUTINES.agc#L844-L849)). The `STCALL` version first appears in Comanche 045, the Apollo 10 command module program ([lines 776-779](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche045/CONIC_SUBROUTINES.agc#L776-L779)). Across the whole program, Colossus 249 uses `STCALL` 206 times and Comanche 045 244 times (Comanche 055: 245; Luminary 099: 200). So someone went through the command module's code between those two flights and folded pairs of instructions into one. We found no record of why. (Each `STCALL` also leaves a return point, which our scanner counts as a routine; that is why the command module's file has 19 routines to the lunar module's 13.)
 
+<details class="curious">
+<summary>For the curious: a second example, TRNSPSPD</summary>
+
 A second example is `TRNSPSPD`, which transposes a 3-by-3 matrix (swaps its rows and columns). Both programs carry the same header comment, "TRANSPOS TRANSPOSES A 3X3 MATRIX" ([Comanche055 `ANGLFIND.agc`, line 291](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ANGLFIND.agc#L291-L291); [Luminary099 `ATTITUDE_MANEUVER_ROUTINE.agc`, line 675](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ATTITUDE_MANEUVER_ROUTINE.agc#L675-L675)). Then they part ways. The command module does it in the interpreter's language ([Comanche055 `ANGLFIND.agc`, lines 298-303](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ANGLFIND.agc#L298-L303)):
 
 ```
@@ -170,14 +180,21 @@ TRNSPSPD	EXIT			# ENTER WITH MATRIX AT 0 IN PD LIST
 		DXCH	12
 ```
 
+</details>
+
 The source does not say which version came first: each program line keeps its own from Apollo 8 and 9 on. ([A Computer Inside the Computer](09-computer-inside.md) explains the two languages.)
 
 ## Renamed files and routines
 
 Nine files that a name match misses pair up on their content or their job. The rendezvous programs (`P32-P33,_P72-P73` and `P32-P35,_P72-P75`) and the attitude files (`ANGLFIND` and `ATTITUDE_MANEUVER_ROUTINE`) were renamed with most of their code. The command module's star tables sit, almost whole, inside the lunar module's `CONTROLLED_CONSTANTS`, and one command module file was split into two. The other four were largely rewritten to do the same job for a different vehicle, so they pair by role more than by code. They are sextant and telescope marking (`SXTMARK` and `AOTMARK`), the two geometry files, the two `SERVICER` files and the two S-band antenna files.
 
+<details class="curious">
+<summary>For the curious: renamed routines</summary>
+
 Routines were renamed too. The matcher that never reads names finds 41 routine pairs with different names whose code or shape still agree. `R60CSM` and `R60LEM` are the same attitude-maneuver routine, renamed for each vehicle; they agree on five of the six layers we could measure (shape, comments, data, calls and place in the file). `P40BLNKR` and `P41BLANK` are another pair. <!-- EDITOR: the renamed-files table (code and name scores) goes to the methods page. Not R62DISP/R62FLASH: Luminary keeps R62DISP as an alias (`R62DISP EQUALS R62FLASH`, R60,R62.agc:576), so it is not a clean rename. -->
 
+
+</details>
 ## Read them yourself
 
 The twin viewer puts any routine from one program beside its twin in the other. It shows the measurements first, then both listings. Pick a file or a kind of pair, or search for a name.
@@ -204,6 +221,9 @@ So we matched routines without reading their names, by the shape of each routine
 
 GitGalaxy read every routine, call and jump in both programs. The rules are below, with how much the answers move when they change. A separate recount, written without GitGalaxy, checked the main figures. <!-- EDITOR: the old line "checked against hand readings of every file" is gone: those keys (8,860 of 8,861 calls, 5,826 of 5,838 jumps) were graded on the older mirror copy. Methods page, with that caveat, until re-graded on Virtual AGC. -->
 
+<details class="curious">
+<summary>For the curious: the counting rules, and how much they move the answers</summary>
+
 **Code lines.** A code line is a line of source that is not blank and not only a comment. Each file is paired with one partner file in the other program, usually the file of the same name; renamed, split and merged files are paired by their content. The two files' lines are lined up in order, and a line counts as shared if it is found in the partner too. Here is how much the answer moves with the rule:
 
 | Way of counting | Command module code lines also in the lunar module's program |
@@ -219,6 +239,8 @@ The gap between 45% and 51% is almost all renamed and split files, such as the r
 
 **Twins.** A shared name does not mean shared code. So we compared each of the 967 name pairs layer by layer: the instructions, the shape of the code, the comments, the data it touches, its calls and its place in the file. 690 pairs (71%) are full twins, matching on the code or on its shape. That is 82% in the system files and 50% in the mission code. At the other end, 45 pairs share nothing but a name. Comments held up better than code: where both routines have them, they match in 90% of pairs, against 76% for the code text. One reading is that a comment was kept as the specification while the code under it changed, but the source does not say so. <!-- EDITOR: full layer table (all / system / mission; calls 95%, data 91%, place 85%; the comment figure counts ties) goes to the methods page; twins/FINDING.md has it. ENEMA (78 lines vs 3) is a routine-boundary effect of the LM's new GOPROG2 label: methods page, not evidence. -->
 
+
+</details>
 ## Has anyone measured this before?
 
 Not that we found. Daniel Rankin's 1972 MIT thesis counted how many words changed in each release of the programs. Derek Jones re-plotted Rankin's counts on *The Shape of Code* in 2025 and, in the comments, wondered how much code the two spacecraft shared. AGC-Bench (Raj, 2026) checks whether its benchmark routines appear word for word in Comanche 055 and Luminary 099, but does not compare the two programs. Virtual AGC notes the overlap but publishes no comparison. The methods we use are not new: matching call graphs is how binary-diffing tools work, and comparing products copied from one code base is a known kind of study. We have not seen them applied to Apollo. <!-- EDITOR: AGC-Bench URL unverified (fact-check 2026-12-03); preprint not fully read. Mindell and Sunburst and Luminary not yet searched. Never say "first". -->

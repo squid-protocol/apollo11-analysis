@@ -200,8 +200,8 @@ We found the paragraph word for word in the later flown lunar module programs we
 
 We counted *code lines*, lines that are not blank and not only a comment, over the whole lunar module program: 40,039 of them. The files whose whole job is failure come to about 2,500 lines: the alarm routines, the restart machinery, the abort programs, the jet monitor, the feed to the backup computer and the self-test. The checkpoint calls and alarm calls scattered through every other file add roughly 500 more, at about two lines each. That makes about one line in fifteen, roughly 7%. It is a rough figure. One file in our list also holds unrelated code, and many checks sit inside the main path, such as SERVICER's own engine-thrust check, which we did not pull out.
 
-<details>
-<summary>The count, file by file</summary>
+<details class="curious">
+<summary>For the curious: the count, file by file</summary>
 
 | Files | Code lines | Share of the program |
 |---|---|---|

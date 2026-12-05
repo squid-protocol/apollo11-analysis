@@ -31,7 +31,15 @@ Each of Apollo 11's two guidance computers held its programs in 72 KB of memory,
 
 [^emoji]: The crew of Apollo 11 did, if you count the emoji's picture. Typed as text, an emoji is tiny: 4 bytes. The picture a screen draws for it can be far bigger. Google's free Noto Emoji set has a 3D-style rocket; at 512 by 512 pixels, saved as a PNG file, it is 210,440 bytes. All the program memory in each guidance computer was 73,728 bytes. That one picture of a rocket is almost three times the size of the programs that flew Apollo 11's spacecraft to the Moon and back. How big the picture is depends on the emoji set and the size. We measured the file `3D/png/512/emoji_u1f680.png` (U+1F680, ROCKET) in Google's [noto-emoji repository](https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png) at commit 99701e0 (26 October 2026): 210,440 bytes, and 210,440 ÷ 73,728 = 2.85. The 73,728 counts every bit of the AGC's program memory, including a check bit in each word (see the next note). Other versions of the same rocket are smaller. The flat (2D) picture at the same size is 36,067 bytes, about half the program memory. The small rocket built into the Noto Color Emoji font (version 2.047, as installed on Ubuntu 24.04) is 3,273 bytes.
 
-A BBC radio series later called this computer the fourth astronaut. This post is a field guide to what it was, how the crew talked to it, and what it did on each day of the flight. Along the way it keeps one question in view. How much of the flying was it trusted with?
+A BBC radio series later called this computer [the fourth astronaut](https://www.bbc.co.uk/programmes/w3csz4dn). This post is a field guide to what it was, how the crew talked to it, and what it did on each day of the flight. Along the way it keeps one question in view. How much of the flying was it trusted with?
+
+<div class="podcast">
+<p class="kicker">Listen first</p>
+<p class="title">13 Minutes to the Moon, episode 5: "The fourth astronaut"</p>
+<p>BBC World Service, first broadcast 12 June 2019, about 48 minutes. The episode about this computer, with Margaret Hamilton among the people interviewed.</p>
+<audio controls preload="none" src="https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss/proto/https/vpid/p07ckchh.mp3">Your browser cannot play this audio. <a href="https://www.bbc.co.uk/programmes/w3csz4dn">Listen on the BBC</a>.</audio>
+<p class="listen"><a href="https://www.bbc.co.uk/programmes/w3csz4dn">Listen on BBC Sounds</a> · <a href="https://podcasts.files.bbci.co.uk/w13xttx2.rss">podcast feed</a></p>
+</div>
 
 ## 1. Smaller than an emoji
 
@@ -290,7 +298,7 @@ The programmers knew how this sounded. Above Pinball's code they left a Shakespe
 
 <small>[PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:226-232](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L226-L232) (a transcriber's page mark inside the range is left out)</small>
 
-<details>
+<details class="curious">
 <summary><b>For the curious: every verb family, the combinations the software used, the pairs Pinball refuses, and a DSKY to try</b></summary>
 
 

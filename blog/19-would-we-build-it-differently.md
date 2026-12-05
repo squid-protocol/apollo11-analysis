@@ -60,8 +60,13 @@ A modern flight computer runs a real-time operating system that does the same jo
 
 The bigger change runs the other way. MIT's Hal Laning, who designed the Executive, avoided a fixed timetable, a "boxcar" executive in Don Eyles's word, in which every piece of work gets a fixed slot in a fixed cycle. Even so, the flown program mixed the two, with navigation tied to a two-second beat and everything else by rank ([Math Against the Clock](16-math-against-the-clock.md), "Timetable or priority"). Modern flight software leans further toward the timetable. JPL's F Prime and NASA's core Flight System can run their regular work in fixed-rate groups driven by a clock, and avionics built to the ARINC 653 standard gives each application a fixed slice of every cycle. A timetable is easier to check, and checking has become the expensive part.
 
+<details class="curious">
+<summary>For the curious: the theory that came later</summary>
+
 The theory behind proving that a priority schedule meets its deadlines, rate-monotonic scheduling, was published by Liu and Layland in 1973, four years after the landing. In practice teams still measure how long each piece of work takes and keep a margin, much as MIT estimated what each long calculation cost and fitted the work into the two-second beat.
 
+
+</details>
 ## Memory: owned before flight
 
 The Executive kept each active job in a *core set*, and the lunar module had eight, "EIGHT SETS OF 12 REGISTERS EACH" ([ERASABLE_ASSIGNMENTS.agc, line 395](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L395)). Jobs that used the vector interpreter also needed one of five scratch areas, called *VAC areas*. The Executive lent core sets and VAC areas to jobs as they ran, from a pool whose size was fixed before flight. Every one of the 2,048 words of writable memory had owners decided before flight, and programs that never ran together took turns in the same words, an arrangement called an *overlay* ([Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md)).

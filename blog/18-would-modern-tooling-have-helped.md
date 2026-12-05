@@ -49,11 +49,16 @@ Most of that work comes from the memory check. With 2,048 words of erasable memo
 
 ## Can we trust the numbers?
 
+<details class="curious">
+<summary>For the curious: the limits of these checks</summary>
+
 - **The checks are ours and simple.** They read the source text; they do not run the program. A team with a model checker or timing analysis would aim at the logic and timing faults these missed, and we did not try those tools.
 - **We knew four answers.** Two checks were designed around the `ZOOM` bugs and one around the two memory clashes, so those catches show only that the checks work. The 21 other faults are the fair test.
 - **Two corrections came after the run**, both dated. Amendment 1 read each "catch" by hand and found that every catch among the 21 was a flag that only sat near a fault. It also credited the restart check with LNY-64's restart entry, which the registered rule scored as a miss because the entry sits outside the fault's listed lines. Amendment 2 fixed a gap in our scheduler list, which removed 5 false flags, grouped the memory flags, and recorded a memory clash the checks missed, Jack Garman's LNY-81. The registered numbers (1,416 flags) are kept alongside.
 - **One person read the sample**, 65 flags, without blinding. Of the 20 memory flags read, 6 could not be settled from the code, and the sample cannot rule out that up to about 17% of memory flags, about 210 of 1,269, are real.
 - **Some writes are invisible to the checks**, such as writes through index registers, subroutines or the crew's keyboard. Number scaling and overflow were not checked.
+
+</details>
 
 The [methods page](methods/13-the-bugs-that-flew.md#the-three-checks-study) gives the rules, both amendments, the counts, and links to every flag.
 

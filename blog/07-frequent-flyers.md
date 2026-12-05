@@ -58,10 +58,15 @@ MIT's Instrumentation Laboratory kept two growing programs, one per spacecraft, 
 
 Rankin's Table 1 counts the new words in each release. From the first release (ECLIPSE, December 1963) through Sundance for Apollo 9, the lab coded about **143,000** new words for programs that each held at most about 40,000. Most of that code was replaced before Apollo 9. After that the changes shrank, more slowly for the lunar module, whose landing software was still being finished: 10,560 new words for Apollo 10 and 2,310 for Apollo 11. The command module line added 2,035 words for Apollo 10. For Apollo 11 it added only 110; for Apollo 12, 215; for Apollo 13, 34.
 
+<details class="curious">
+<summary>For the curious: the release names, in order</summary>
+
 The releases, in order:
 
 - **Command module:** Colossus (Apollo 8, 9), then Colossus 2, called Comanche (Apollo 10 to 13, and 14, whose source is lost), then Colossus 3, called Artemis (Apollo 15-17), then Skylark (Skylab and Apollo-Soyuz).
 - **Lunar module:** Sundance (Apollo 9), then Luminary (Apollo 10 to 17).
+
+</details>
 
 <!-- EDITOR: figure owed: our own redrawn family tree of release names (two lines of releases). Rankin's Figure 6
 (p. 33) may not be copied; link the thesis. Names and dates: Rankin Table 1 (pp. 34-35); Virtual AGC Colossus/Luminary pages. -->
@@ -125,19 +130,29 @@ This is the twin viewer from [Two Spacecraft, One Program](11-two-spacecraft-one
 
 ## How we counted
 
+<details class="curious">
+<summary>For the curious: what counts as a code line</summary>
+
 A *code line* is a line of source that is not blank and not only a comment. We pair each Apollo 11 file with its counterpart in the program being compared, line the two up in order, and count a line as present if it is found there (the same method as in [Two Spacecraft, One Program](11-two-spacecraft-one-program.md)). Shares of a whole program count every such line: Apollo 11's command module program has 39,787 and its lunar module program 40,039. Where we work routine by routine (which routines kept every line, the P32-P33 file, the Moon trips, the Rankin check), we count only the code lines inside routines. Those cover about 85% of each program, and we say so each time.
 
+
+</details>
 ## Can we trust the numbers?
 
 ![Our counts vs MIT's own 1972 counts (our side: code lines inside routines)](img/07-rankin.svg)
 
 The main worry is transcription. Volunteers typed these programs back in from printouts, and they often started each file from a neighboring version's file and edited it to match the scan. A difference they missed would make two versions look more alike than they were.
 
+<details class="curious">
+<summary>For the curious: checking against MIT's own counts</summary>
+
 So we checked against MIT's own records. Rankin's 1972 thesis records how many words were added or changed in each release; we count the Apollo 11 code lines (inside routines) missing from each program. The two are different units, so we expect the same size, not the same number. They are the same size; ours is 0.97 to 1.37 times his, across changes from 215 to 2,310 words.[^whole] His changes are a few percent of each program, so differences the typists missed can add only a few points of similarity. Only one of our counts comes out below his, by 3%: Luminary 069, whose transcription was started from Luminary 099's files, the one place where a missed difference would show. We leave out Comanche 045, which was rebuilt from Apollo 11's program and so cannot test anything, and the Sundance reconstruction (0.58 times), which is why its 77% is a hollow dot. The check stops at Apollo 14: it cannot vouch for the Apollo 15-17 or Skylab figures.
 
 Six of the 15 sources were rebuilt rather than transcribed. Five match the flown memory's bank checksums. That is a strong sign their code is right, though not a perfect one; their comments were copied. Assembly code repeats short instructions everywhere, so some matches could be chance. To measure that, we paired each file with the wrong partner on purpose: only about 1.5% of lines matched. Counting only runs of four or more identical lines moves the results by 0.1 to 6 points.
 
 Has anyone measured Apollo's code reuse routine by routine before? Not that we found. The nearest work is Rankin's own per-release counts. Derek Jones re-plotted them in 2025 on his blog *The Shape of Code*, and wrote in the comments that he had wondered how much code was shared. AGC-Bench (Raj, 2026) checks whether its test routines appear word for word in the Apollo 11 programs.
+
+</details>
 
 The full method, every check and the reconstructions table are on [this post's methods page](methods/11-frequent-flyers.md).
 

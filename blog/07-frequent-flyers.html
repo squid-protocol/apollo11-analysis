@@ -155,6 +155,10 @@ whose landing software was still being finished: 10,560 new words for
 Apollo 10 and 2,310 for Apollo 11. The command module line added 2,035
 words for Apollo 10. For Apollo 11 it added only 110; for Apollo 12,
 215; for Apollo 13, 34.</p>
+<details class="curious">
+<summary>
+For the curious: the release names, in order
+</summary>
 <p>The releases, in order:</p>
 <ul>
 <li><strong>Command module:</strong> Colossus (Apollo 8, 9), then
@@ -164,6 +168,7 @@ lost), then Colossus 3, called Artemis (Apollo 15-17), then Skylark
 <li><strong>Lunar module:</strong> Sundance (Apollo 9), then Luminary
 (Apollo 10 to 17).</li>
 </ul>
+</details>
 <!-- EDITOR: figure owed: our own redrawn family tree of release names (two lines of releases). Rankin's Figure 6
 (p. 33) may not be copied; link the thesis. Names and dates: Rankin Table 1 (pp. 34-35); Virtual AGC Colossus/Luminary pages. -->
 <h2 id="before-apollo-11-91-already-written">Before Apollo 11: 91%
@@ -324,6 +329,10 @@ href="04-program-alarm.html">Program Alarm</a> tells the P66 story).</li>
 <!-- EDITOR: the viewer is lineage/index.html, styled after viewer/index.html (post 10). Links take the form
 #Program/ROUTINE@OtherProgram[/ROUTINE]; names with "/" are URL-encoded (S33%2F34.1). -->
 <h2 id="how-we-counted">How we counted</h2>
+<details class="curious">
+<summary>
+For the curious: what counts as a code line
+</summary>
 <p>A <em>code line</em> is a line of source that is not blank and not
 only a comment. We pair each Apollo 11 file with its counterpart in the
 program being compared, line the two up in order, and count a line as
@@ -335,6 +344,7 @@ Program</a>). Shares of a whole program count every such line: Apollo
 line, the P32-P33 file, the Moon trips, the Rankin check), we count only
 the code lines inside routines. Those cover about 85% of each program,
 and we say so each time.</p>
+</details>
 <h2 id="can-we-trust-the-numbers">Can we trust the numbers?</h2>
 <figure>
 <img src="img/07-rankin.svg"
@@ -346,6 +356,10 @@ side: code lines inside routines)</figcaption>
 in from printouts, and they often started each file from a neighboring
 version’s file and edited it to match the scan. A difference they missed
 would make two versions look more alike than they were.</p>
+<details class="curious">
+<summary>
+For the curious: checking against MIT’s own counts
+</summary>
 <p>So we checked against MIT’s own records. Rankin’s 1972 thesis records
 how many words were added or changed in each release; we count the
 Apollo 11 code lines (inside routines) missing from each program. The
@@ -375,6 +389,7 @@ Derek Jones re-plotted them in 2025 on his blog <em>The Shape of
 Code</em>, and wrote in the comments that he had wondered how much code
 was shared. AGC-Bench (Raj, 2026) checks whether its test routines
 appear word for word in the Apollo 11 programs.</p>
+</details>
 <p>The full method, every check and the reconstructions table are on <a
 href="methods/11-frequent-flyers.html">this post’s methods page</a>.</p>
 <h2 id="the-frequent-flyers">The frequent flyers</h2>

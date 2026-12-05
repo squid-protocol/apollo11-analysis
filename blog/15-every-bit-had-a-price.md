@@ -96,6 +96,9 @@ The bookkeeping never stopped. Multiply a quantity scaled at 2<sup>3</sup> by an
 
 A scale has to fit the biggest value a quantity will ever reach. Near the Earth a spacecraft's distance from the center can be hundreds of thousands of kilometers; in lunar orbit it is under 2,000. One scale for both would waste precision near the Moon. So the navigation code kept two sets of scales and switched between them. The orbit integration's header lists them; each small number is a power of two, typed on the line above its 2:
 
+<details class="curious">
+<summary>For the curious: the code's own table of scales</summary>
+
 ```
 #										EARTH	MOON
 #										 29	 27
@@ -109,6 +112,8 @@ A scale has to fit the biggest value a quantity will ever reach. Near the Earth 
 ```
 
 <small>[INTEGRATION_INITIALIZATION.agc, lines 120-128](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L120-L128)</small>
+
+</details>
 
 <!-- EDITOR: on a phone this tab-aligned block will not line up. Replace with an image or reflow with spaces before publishing. -->
 
@@ -131,7 +136,10 @@ Even 28 bits ran out once. One centisecond per step covers about 31 days, plenty
 
 ## Too coarse: the sine of 30 degrees
 
-The other danger is losing the small digits, and the sine shows it. In the lunar module, the autopilot turned the angles of the gimbals, the rings that hold the guidance platform, into sines and cosines. Its routine's header says it runs "4 TIMES A SECOND" ([T4RUPT_PROGRAM.agc, line 1307](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/T4RUPT_PROGRAM.agc#L1307)). On a laptop the sine of 30 degrees is one call, and Python returns 0.49999999999999994, itself an approximation carried to about 16 digits. The AGC did it with this:
+The other danger is losing the small digits, and the sine shows it. In the lunar module, the autopilot turned the angles of the gimbals, the rings that hold the guidance platform, into sines and cosines. Its routine's header says it runs "4 TIMES A SECOND" ([T4RUPT_PROGRAM.agc, line 1307](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/T4RUPT_PROGRAM.agc#L1307)). On a laptop the sine of 30 degrees is one call, and Python returns 0.49999999999999994, itself an approximation carried to about 16 digits. The AGC did it in fourteen instructions, four of them multiplications, all in single precision.
+
+<details class="curious">
+<summary>For the curious: the code, and the sine of 30 degrees step by step</summary>
 
 ```
 POLLEY		EXTEND
@@ -165,7 +173,12 @@ Here is the sine of 30 degrees, one step at a time, with every number cut to the
 | 5 | Times the square again, plus the largest (0.78534) | 0.75012 |
 | 6 | Times the doubled angle, then double | **0.50012** |
 
+</details>
+
 The true answer is 0.5, and the AGC's comes out two steps of its last bit high. Most of the error comes from step 1, where 30 degrees could not be stored exactly. The rest comes from the formula's shape, its rounded constants and the cut after each product.
+
+<details class="curious">
+<summary>For the curious: why only three terms</summary>
 
 Why only three terms? Each extra term costs one more multiplication and addition, and a single word cannot show more precision than its last bit. The textbook recipe (the Taylor series, which builds the sine from its behavior near zero) shows how fast precision climbs as terms are added. In ordinary arithmetic, the worst error anywhere between −90 and +90 degrees is:
 
@@ -179,6 +192,8 @@ Why only three terms? Each extra term costs one more multiplication and addition
 | The same, as the machine ran it (constants and every product cut to 14 bits) | 0.00025 | about 4 |
 
 The AGC's constants are not the textbook ones. They were fitted to keep the error small across the whole range instead of perfect near zero, the kind of recipe Cecil Hastings published in his 1955 book *Approximations for Digital Computers*. In exact arithmetic the AGC's three terms beat four textbook ones. As the machine ran them, the worst error is about four steps of the last bit, near 88 degrees. Above about 88.6 degrees the doubled answer would no longer fit in the word. The routine expects that overflow: it catches it and returns the largest value a word can hold, just under one ([lines 40-70](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc#L40-L70)). The listing does not say who chose the constants or how.
+
+</details>
 
 Where a calculation needed more, it paid for more. The interpreter's double-precision sine sets up, in its comment's words, "TO EVALUATE HASTINGS POLYNOMIAL", a "FOURTH ORDER POLYNOMIAL" with five two-word constants ([INTERPRETER.agc, lines 2682-2697](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2682-L2697)). In ordinary arithmetic it comes within about five billionths of the true sine.
 

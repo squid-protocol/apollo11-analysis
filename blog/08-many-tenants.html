@@ -170,6 +170,10 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2365">Comanche
 055, line 2365</a>).</p>
 <h2 id="who-lives-where">Who lives where</h2>
+<details class="curious">
+<summary>
+For the curious: how we found who shared each word
+</summary>
 <p>We worked out the address of every name the way the assembler does,
 and checked each one against Virtual AGC’s assembled listing; all agree.
 Then we found every line of code in the rest of each program that uses
@@ -179,6 +183,7 @@ source file, or declared the same data with <code>=</code>, count as one
 tenant. The source files are large, so where two variables share a file
 we merge them. The methods notes say whether each shortcut makes our
 counts too high or too low.</p>
+</details>
 <p>By that measure, two or more tenants shared 623 of the 1,737 words
 the lunar module’s code uses by name (36%), and 722 of the command
 module’s 1,694 (43%). About one used word in five or six had three or
@@ -190,6 +195,10 @@ alt="How many jobs took turns in each word of erasable memory" />
 erasable memory</figcaption>
 </figure>
 <!-- EDITOR: the chart shows bank E1 nearly white; label it "lent at run time" (HN review: its words are the most heavily shared, by jobs the source does not name). -->
+<details class="curious">
+<summary>
+For the curious: MIT’s own estimate
+</summary>
 <p>The lab’s own estimate was higher. Daniel Rankin’s 1972 MIT thesis on
 the cost of the Apollo software says “Each eraseable location is used
 for an average of 6 to 7 different variables during the course of
@@ -198,6 +207,7 @@ many of the programs are specific to certain mission phases” (<a
 href="https://dspace.mit.edu/handle/1721.1/14107">Rankin</a>, p. 37;
 “eraseable” as printed). He gives no method. Ours counts only words the
 source names, which leaves out the memory every job borrows in turn.</p>
+</details>
 <h2 id="two-kinds-of-sharing">Two kinds of sharing</h2>
 <p>Bank E1 looks almost empty on our map: 78 of its 256 words are used
 by name, each by one tenant. Yet its sharing is the kind that ran out

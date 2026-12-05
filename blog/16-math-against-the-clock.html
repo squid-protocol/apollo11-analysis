@@ -377,7 +377,11 @@ computing, and no more.</p>
 is running</h3>
 <p>Lambert’s cap is set by its caller, and it depends on whether the
 clock is running. In the lunar module’s program, every call of LAMBERT
-comes from a single routine:</p>
+comes from a single routine, SETITCTR.</p>
+<details class="curious">
+<summary>
+For the curious: the code that sets the cap
+</summary>
 <pre><code>SETITCTR    SSP BOFF        # SET ITERCTR FOR LAMBERT CALLS.  THIS
             ITERCTR     # CODING BELONGS IN INITVEL AND IS HERE
             20D     # FOR PURPOSES OF A ONE-MODULE
@@ -399,6 +403,7 @@ line 813</a>). If the flag is off, it jumps straight to Lambert with
 twenty tries. If it is on, it falls through, stores five instead, and
 then goes to Lambert. Five tries cost about 1.2 seconds instead of
 4.3.</p>
+</details>
 <p>The callers show why. Planning a rendezvous while coasting runs with
 the beat off and gets twenty tries. Only one caller runs with the beat
 on. During a burn aimed by Lambert, a job at priority 10 re-solves the

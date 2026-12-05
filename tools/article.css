@@ -1,3 +1,20 @@
 body{max-width:980px;margin:2em auto;padding:0 1em;font-family:Georgia,serif;line-height:1.55;color:#222}
 img{max-width:100%;border:1px solid #ddd}figure{margin:1.5em 0}figcaption{font-size:.9em;color:#555}
 table{border-collapse:collapse;margin:1em 0}td,th{border:1px solid #ccc;padding:.3em .6em}code{background:#f3f3f3;padding:0 .2em}
+
+/* "For the curious" folds: counting rules, listings and step-by-step tables a general reader may skip */
+details.curious { border-left: 3px solid #c9a227; background: #faf7ee; margin: 1.2em 0; padding: .3em .9em; }
+details.curious > summary { cursor: pointer; font-style: italic; color: #6b5512; padding: .25em 0; }
+details.curious[open] > summary { margin-bottom: .6em; }
+
+/* Podcast card (The Fourth Astronaut) */
+.podcast { border: 1px solid #d8d2c4; border-radius: 8px; background: #fbfaf6; padding: .9em 1.1em; margin: 1.4em 0; }
+.podcast .kicker { font-size: .8em; letter-spacing: .06em; text-transform: uppercase; color: #8a6d1d; margin: 0 0 .2em; }
+.podcast .title { font-size: 1.15em; font-weight: bold; margin: 0 0 .3em; }
+.podcast audio { width: 100%; margin: .5em 0 .3em; }
+.podcast .listen { font-weight: bold; }
+
+@media print {
+  details.curious { background: none; }
+  .podcast audio { display: none; }
+}

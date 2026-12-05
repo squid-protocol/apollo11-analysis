@@ -178,6 +178,10 @@ module. Two operation codes share one 15-bit word, and each address
 takes a word of its own (the section on how it worked, below, takes one
 word apart). The question is what the same work would have cost in
 native code, the real machine’s own instructions.</p>
+<details class="curious">
+<summary>
+For the curious: how we estimated the saving
+</summary>
 <p>Nobody wrote an all-native Apollo program, so the saving can only be
 estimated. The cost of the native version depends on the operation.
 Adding 29.9 seconds to the engine’s ignition time is three native words
@@ -197,6 +201,7 @@ words (11% to 38%). Those two rates are our assumption, not a
 measurement, and the mix of operations decides where the truth falls.
 With 99% of both memories already used, even the low end is more room
 than either program had to spare.</p>
+</details>
 <!-- EDITOR: calibrate the 2-3 words per operation by hand-writing native versions of a few real interpretive sequences (one scalar, one vector, one matrix formula). Expert review: the rate should be set per kind of operation (scalar about 1, data moves about 1.4, vector operations several), weighted by the opcode mix in interpreter/summary.json. -->
 <h2 id="what-it-cost-time">What it cost: time</h2>
 <p>Every interpretive operation pays for the dispatcher, the part of the
@@ -235,9 +240,9 @@ word holding two operations is stored inverted, every bit flipped, which
 makes it negative; a store word is positive (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L98-L101">INTERPRETER.agc,
 lines 98-101</a>).</p>
-<details>
+<details class="curious">
 <summary>
-Taking one word apart
+For the curious: taking one word apart
 </summary>
 <p>The first line of the Kepler loop is <code>KEPLOOP DLOAD DSQ</code>,
 “load X, square it” (<a

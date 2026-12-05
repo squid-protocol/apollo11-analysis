@@ -228,7 +228,12 @@ landing programs are the mirror image.</p>
 vehicle-specific body</h3>
 <p>The rest of each program reaches the attitude-maneuver rates through
 one name, <code>LOCSKIRT</code>. Behind that name, each spacecraft has
-its own code. Here is the command module (<a
+its own code.</p>
+<details class="curious">
+<summary>
+For the curious: the two listings side by side
+</summary>
+<p>The command module (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L41-L46">Comanche055
 <code>GIMBAL_LOCK_AVOIDANCE.agc</code>, lines 41-46</a>):</p>
 <pre><code># DETECTING GIMBAL LOCK
@@ -248,6 +253,7 @@ NOGIMLOC    SET
 WCALC       LXC,1   DLOAD*
             RATEINDX    # CHOOSE THE DESIRED MANEUVER RATE
             ARATE,1     # FROM A LIST OF FOUR</code></pre>
+</details>
 <p>In the lunar module, <code>LOCSKIRT</code> first sets a flag for “no
 final roll” and then falls into its own <code>WCALC</code>. The command
 module’s version also turns the rates into its own control axes, with a
@@ -326,6 +332,10 @@ code between those two flights and folded pairs of instructions into
 one. We found no record of why. (Each <code>STCALL</code> also leaves a
 return point, which our scanner counts as a routine; that is why the
 command module’s file has 19 routines to the lunar module’s 13.)</p>
+<details class="curious">
+<summary>
+For the curious: a second example, TRNSPSPD
+</summary>
 <p>A second example is <code>TRNSPSPD</code>, which transposes a 3-by-3
 matrix (swaps its rows and columns). Both programs carry the same header
 comment, “TRANSPOS TRANSPOSES A 3X3 MATRIX” (<a
@@ -354,6 +364,7 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ATTITUDE
         DXCH    16
         INDEX   FIXLOC
         DXCH    12</code></pre>
+</details>
 <p>The source does not say which version came first: each program line
 keeps its own from Apollo 8 and 9 on. (<a href="09-computer-inside.html">A
 Computer Inside the Computer</a> explains the two languages.)</p>
@@ -370,6 +381,10 @@ different vehicle, so they pair by role more than by code. They are
 sextant and telescope marking (<code>SXTMARK</code> and
 <code>AOTMARK</code>), the two geometry files, the two
 <code>SERVICER</code> files and the two S-band antenna files.</p>
+<details class="curious">
+<summary>
+For the curious: renamed routines
+</summary>
 <p>Routines were renamed too. The matcher that never reads names finds
 41 routine pairs with different names whose code or shape still agree.
 <code>R60CSM</code> and <code>R60LEM</code> are the same
@@ -378,6 +393,7 @@ of the six layers we could measure (shape, comments, data, calls and
 place in the file). <code>P40BLNKR</code> and <code>P41BLANK</code> are
 another pair.
 <!-- EDITOR: the renamed-files table (code and name scores) goes to the methods page. Not R62DISP/R62FLASH: Luminary keeps R62DISP as an alias (`R62DISP EQUALS R62FLASH`, R60,R62.agc:576), so it is not a clean rename. --></p>
+</details>
 <h2 id="read-them-yourself">Read them yourself</h2>
 <p>The twin viewer puts any routine from one program beside its twin in
 the other. It shows the measurements first, then both listings. Pick a
@@ -434,6 +450,10 @@ that, so read the picture as an illustration of the shared wiring; the
 rules are below, with how much the answers move when they change. A
 separate recount, written without GitGalaxy, checked the main figures.
 <!-- EDITOR: the old line "checked against hand readings of every file" is gone: those keys (8,860 of 8,861 calls, 5,826 of 5,838 jumps) were graded on the older mirror copy. Methods page, with that caveat, until re-graded on Virtual AGC. --></p>
+<details class="curious">
+<summary>
+For the curious: the counting rules, and how much they move the answers
+</summary>
 <p><strong>Code lines.</strong> A code line is a line of source that is
 not blank and not only a comment. Each file is paired with one partner
 file in the other program, usually the file of the same name; renamed,
@@ -499,6 +519,7 @@ match in 90% of pairs, against 76% for the code text. One reading is
 that a comment was kept as the specification while the code under it
 changed, but the source does not say so.
 <!-- EDITOR: full layer table (all / system / mission; calls 95%, data 91%, place 85%; the comment figure counts ties) goes to the methods page; twins/FINDING.md has it. ENEMA (78 lines vs 3) is a routine-boundary effect of the LM's new GOPROG2 label: methods page, not evidence. --></p>
+</details>
 <h2 id="has-anyone-measured-this-before">Has anyone measured this
 before?</h2>
 <p>Not that we found. Daniel Rankin’s 1972 MIT thesis counted how many

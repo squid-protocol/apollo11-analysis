@@ -168,7 +168,10 @@ Kepler's equation has no formula that gives the answer directly, so the computer
 
 ### Five tries when the clock is running
 
-Lambert's cap is set by its caller, and it depends on whether the clock is running. In the lunar module's program, every call of LAMBERT comes from a single routine:
+Lambert's cap is set by its caller, and it depends on whether the clock is running. In the lunar module's program, every call of LAMBERT comes from a single routine, SETITCTR.
+
+<details class="curious">
+<summary>For the curious: the code that sets the cap</summary>
 
 ```
 SETITCTR	SSP	BOFF		# SET ITERCTR FOR LAMBERT CALLS.  THIS
@@ -185,6 +188,8 @@ SETITCTR	SSP	BOFF		# SET ITERCTR FOR LAMBERT CALLS.  THIS
 <small>[ORBITAL_INTEGRATION.agc, lines 866-874](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_INTEGRATION.agc#L866-L874)</small>
 
 `SSP` stores a number, and `BOFF` jumps if a flag is off. So the code stores twenty in the try counter, then tests AVEGFLAG, the flag that says SERVICER's two-second navigation is running ([FLAGWORD_ASSIGNMENTS.agc, line 813](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FLAGWORD_ASSIGNMENTS.agc#L812-L813)). If the flag is off, it jumps straight to Lambert with twenty tries. If it is on, it falls through, stores five instead, and then goes to Lambert. Five tries cost about 1.2 seconds instead of 4.3.
+
+</details>
 
 The callers show why. Planning a rendezvous while coasting runs with the beat off and gets twenty tries. Only one caller runs with the beat on. During a burn aimed by Lambert, a job at priority 10 re-solves the problem to keep the aim current, and its header says it does so "EVERY TWO / COMPUTATION CYCLES (4 SECONDS)" ([P40-P47.agc, lines 1124-1126](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P40-P47.agc#L1124-L1126)). It starts each solve from the last answer, so a few tries are enough, and five tries take about 1.2 seconds of a 4-second cycle. The comment on SETITCTR gives no reason for the five; this is our reading of the code around it.
 

@@ -102,7 +102,12 @@ The last line is the safety rule: share only with code that never runs at the sa
 
 ## Who lives where
 
+<details class="curious">
+<summary>For the curious: how we found who shared each word</summary>
+
 We worked out the address of every name the way the assembler does, and checked each one against Virtual AGC's assembled listing; all agree. Then we found every line of code in the rest of each program that uses each name. We call each group of names that different code uses on one word a *tenant*. Our grouping is coarse. Names used in the same source file, or declared the same data with `=`, count as one tenant. The source files are large, so where two variables share a file we merge them. The methods notes say whether each shortcut makes our counts too high or too low.
+
+</details>
 
 By that measure, two or more tenants shared 623 of the 1,737 words the lunar module's code uses by name (36%), and 722 of the command module's 1,694 (43%). About one used word in five or six had three or more.
 
@@ -110,8 +115,13 @@ By that measure, two or more tenants shared 623 of the 1,737 words the lunar mod
 
 <!-- EDITOR: the chart shows bank E1 nearly white; label it "lent at run time" (HN review: its words are the most heavily shared, by jobs the source does not name). -->
 
+<details class="curious">
+<summary>For the curious: MIT's own estimate</summary>
+
 The lab's own estimate was higher. Daniel Rankin's 1972 MIT thesis on the cost of the Apollo software says "Each eraseable location is used for an average of 6 to 7 different variables during the course of exercising all of the programs in the assembly. This is possible since many of the programs are specific to certain mission phases" ([Rankin](https://dspace.mit.edu/handle/1721.1/14107), p. 37; "eraseable" as printed). He gives no method. Ours counts only words the source names, which leaves out the memory every job borrows in turn.
 
+
+</details>
 ## Two kinds of sharing
 
 Bank E1 looks almost empty on our map: 78 of its 256 words are used by name, each by one tenant. Yet its sharing is the kind that ran out during the Apollo 11 landing, and [Math Against the Clock](16-math-against-the-clock.md) explains the 1201 and 1202 alarms it produced. Most of the bank holds the restart tables and the five *VAC areas*, scratch spaces that the computer's job scheduler lends to jobs while they run. Nobody names a VAC-area word; a job just gets one.

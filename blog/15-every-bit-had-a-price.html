@@ -177,6 +177,10 @@ both would waste precision near the Moon. So the navigation code kept
 two sets of scales and switched between them. The orbit integration’s
 header lists them; each small number is a power of two, typed on the
 line above its 2:</p>
+<details class="curious">
+<summary>
+For the curious: the code’s own table of scales
+</summary>
 <pre><code>#                                       EARTH   MOON
 #                                        29  27
 #   RRECTCSM(LEM)   -   RECTIFIED POSITION VECTOR   METERS      2   2
@@ -189,6 +193,7 @@ line above its 2:</p>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L120-L128">INTEGRATION_INITIALIZATION.agc,
 lines 120-128</a></small></p>
+</details>
 <!-- EDITOR: on a phone this tab-aligned block will not line up. Replace with an image or reflow with spaces before publishing. -->
 <p>In plainer units, with the 28 bits of double precision (a centisecond
 is a hundredth of a second):</p>
@@ -274,7 +279,12 @@ routine’s header says it runs “4 TIMES A SECOND” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/T4RUPT_PROGRAM.agc#L1307">T4RUPT_PROGRAM.agc,
 line 1307</a>). On a laptop the sine of 30 degrees is one call, and
 Python returns 0.49999999999999994, itself an approximation carried to
-about 16 digits. The AGC did it with this:</p>
+about 16 digits. The AGC did it in fourteen instructions, four of them
+multiplications, all in single precision.</p>
+<details class="curious">
+<summary>
+For the curious: the code, and the sine of 30 degrees step by step
+</summary>
 <pre><code>POLLEY      EXTEND
         MP  TEMK
         TS  SQ
@@ -352,10 +362,15 @@ the word holds 2,731/16,384)</td>
 </tr>
 </tbody>
 </table>
+</details>
 <p>The true answer is 0.5, and the AGC’s comes out two steps of its last
 bit high. Most of the error comes from step 1, where 30 degrees could
 not be stored exactly. The rest comes from the formula’s shape, its
 rounded constants and the cut after each product.</p>
+<details class="curious">
+<summary>
+For the curious: why only three terms
+</summary>
 <p>Why only three terms? Each extra term costs one more multiplication
 and addition, and a single word cannot show more precision than its last
 bit. The textbook recipe (the Taylor series, which builds the sine from
@@ -420,6 +435,7 @@ The routine expects that overflow: it catches it and returns the largest
 value a word can hold, just under one (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc#L40-L70">lines
 40-70</a>). The listing does not say who chose the constants or how.</p>
+</details>
 <p>Where a calculation needed more, it paid for more. The interpreter’s
 double-precision sine sets up, in its comment’s words, “TO EVALUATE
 HASTINGS POLYNOMIAL”, a “FOURTH ORDER POLYNOMIAL” with five two-word
