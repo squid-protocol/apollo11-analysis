@@ -48,13 +48,14 @@ Each post asks one question in its subtitle and answers it at the end. The posts
 
 - [Two Spacecraft, One Program](11-two-spacecraft-one-program.md): how much of the two programs was one.
 - [Frequent Flyers](07-frequent-flyers.md): how much of Apollo 11's software was written for Apollo 11.
-- [The People in the Code](10-the-people-in-the-code.md): what the programmers left of themselves.
 - [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md): which known faults flew, and why they were allowed to.
 
 **Part 5. Judged today.** Which of their methods are still ours?
 
 - [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md): what today's automatic checks would have caught, and at what cost.
 - [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md): which methods are still ours, and which are gone.
+
+**Epilogue.** [The People in the Code](10-the-people-in-the-code.md): what the programmers left of themselves in code that had to work.
 
 ---
 

@@ -7,7 +7,7 @@ subtitle: "Should code protect astronauts from their own mistakes?"
 DRAFT SHELL for gitgalaxy.io: series post 09 (Part 3, "Failure"), file 14. Planning copy, kept in the repo.
 Frame: blog/outlines/series-frame-2026-12-05.md. Old subtitle (2026-12-04): "Margaret Hamilton was told Apollo's
 astronauts would never call up the launch-pad program in flight. On Apollo 8, one did. The command module's code
-before and after shows what changed." No still: the re-captioned Apollo 8 still (phase 11, coasting home) is owed.
+before and after shows what changed." Still: img/stills/apollo8-p01.png (Apollo 8, coasting home, re-captioned; tools/mission_gif.py --stills).
 Outline: blog/outlines/part2-3-landing-and-failure.md, 'Post 9. "Never Would Happen"', with the owner's edits of
 2026-12-03 evening (no interactive; the GTSCPSS guard quoted inline as a short code block).
 Source material: blog/05-when-to-give-up.md "What it says about hope" (the Hamilton paragraph and the Apollo 14
@@ -27,6 +27,8 @@ Conventions as in the other drafts: "EDITOR" notes are for us and come out befor
 -->
 
 > **Draft.** The code is quoted from the Virtual AGC transcription of the Apollo flight programs (commit b2608ca) and linked to its lines. Before-and-after comparisons use listings typed from original printouts unless the text says a program is a reconstruction. People's words come from transcripts and interviews, cited where they appear.
+
+![Apollo 8, coasting home: P01 by mistake. Mission time 106:27:28, Wednesday 25 December 1968, 6:18 PM EST. Command module computer (Colossus 237): Lovell keys a star number where a program number belongs, P01 (prelaunch) starts, platform alignment lost; the crew realigns on the stars. No lunar module on Apollo 8.](img/stills/apollo8-p01.png)
 
 Margaret Hamilton led the software work for the command module at MIT's Instrumentation Laboratory, and she often brought her daughter Lauren to the lab on nights and weekends. As Hamilton told it, Lauren, then four, was playing astronaut at a simulator one day and crashed it. She had called up P01, a program meant only for the launch pad, "in the middle of the mission", in Hamilton's words ([MIT Technology Review, 2019](https://www.technologyreview.com/2019/08/16/579/margaret-hamilton/); [MIT News, 2026](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)). Hamilton wanted the flight software to refuse. On Christmas Day 1968, on the way home from the Moon, an astronaut made the same keystroke. The listings for Apollo 8 and Apollo 11 show what the program did before that day, and what it did after.
 

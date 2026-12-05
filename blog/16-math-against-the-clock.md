@@ -192,11 +192,11 @@ When the tries run out, Lambert checks whether its last answer is close enough, 
 
 ### Watch it
 
-We built an emulator of the Executive for this series. It models the ranks above, a two-second READACCS, the job slots described below, and an orbit job that runs a Kepler-style bracketed search. During the real descent no orbit job was running, and the lunar module's orbit display does not call Kepler at all, so the orbit job is a stand-in chosen to show the slicing.
+We built an emulator of the Executive for this series, with the ranks above, a two-second READACCS and the job slots described below. Its orbit job is a stand-in chosen to show the slicing, since no orbit job ran during the real descent ([methods](methods/05-math-against-the-clock.md)).
 
 <!-- EDITOR: still image or short looping GIF here (alt text), linking to the emulator. Owner call: iframe or link (publisher: link plus still). -->
 
-[Open the emulator](../emulator/index.html), press **Coasting**, then **Powered descent**, and watch the orbit job's strip. In our runs the same 0.28 seconds of computing per solve stretched to about a second of clock time, in about six pieces. Switch the first guess to **Poor but valid** and count the extra passes.
+[Open the emulator](../emulator/index.html), press **Coasting**, then **Powered descent**, and watch the orbit job's strip. In our runs the same 0.28 seconds of computing per solve stretched to about a second of clock time, in about six pieces.
 
 ## Overflow: when the queue fills
 

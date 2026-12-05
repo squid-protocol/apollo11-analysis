@@ -456,3 +456,109 @@ if shutil.which('ffmpeg'):
                     '-pix_fmt', 'yuv420p', '-vcodec', 'libx264', '-crf', '23', str(mp4)], check=True)
     shutil.rmtree(tmp)
     print(mp4.relative_to(root), f'{mp4.stat().st_size / 1024:.0f} KB')
+
+
+# ---------------------------------------------------------------- extra figures (with --stills)
+# Apollo 8 still for "Never Would Happen" (post 9): Lovell's P01 selection on the way home.
+# Times: Apollo 8 range zero 12:51:00 GMT, 21 Dec 1968 (EST = GMT - 5); event MET 106:27:28 and
+# splashdown MET 147:00:42 from the Apollo 8 Flight Journal, as cited in the post.
+def apollo8_still():
+    set_scene('wide')
+    im, d = background(0)
+    d.rectangle([0, 0, 520, 26], fill=NAVY)
+    d.text((10, 10), 'Apollo 8: what the computer was doing', fill=WHITE, font=F(15, True))
+    uu = 0.55
+    x, y = p_return(uu)
+    draw_csm(d, x, y, heading(p_return, uu))
+    y0 = SKY_H
+    d.rectangle([0, y0, W, H], fill=PANEL)
+    d.line([(0, y0), (W, y0)], fill=PANEL_EDGE, width=2)
+    tx0, tx1, ty = 30, W - 30, y0 + 22
+    d.line([(tx0, ty), (tx1, ty)], fill=DIM, width=3)
+    ev, spl = met(106, 27, 28), met(147, 0, 42)
+    xn = tx0 + (tx1 - tx0) * ev.total_seconds() / spl.total_seconds()
+    d.polygon([(xn - 6, ty - 12), (xn + 6, ty - 12), (xn, ty - 5)], fill=GOLD)
+    d.text((tx0, ty + 9), 'launch', fill=DIM, font=F(10))
+    d.text((tx1, ty + 9), 'splashdown, day 7', fill=DIM, font=F(10), anchor='ra')
+    d.text((30, y0 + 46), 'Apollo 8, coasting home: P01 by mistake', fill=WHITE, font=F(20, True))
+    t = dt.datetime(1968, 12, 21, 12, 51, 0) + ev - dt.timedelta(hours=5)
+    d.text((W - 30, y0 + 46), f'MET {fmt_met(ev)}', fill=GOLD, font=MONO(16), anchor='ra')
+    d.text((W - 30, y0 + 68), t.strftime('%a %d %b %Y, ') + t.strftime('%I:%M %p').lstrip('0') + ' EST', fill=GREY, font=F(12), anchor='ra')
+    rows = (('Command module computer (Colossus 237)', CMCOL,
+             'Lovell keys a star number where a program number belongs  ·  P01 (prelaunch) starts  ·  platform alignment lost; the crew realigns on the stars', WHITE),
+            ('Lunar module', LMCOL, 'none: Apollo 8 flew without one', DIM))
+    for k, (label, col, text, tc) in enumerate(rows):
+        yy = y0 + 92 + k * 62
+        d.rectangle([30, yy + 2, 40, yy + 12], fill=col)
+        d.text((48, yy), label, fill=col, font=F(12, True))
+        for m, line in enumerate(wrap_text(d, text, MONO(13), W - 110)[:2]):
+            d.text((48, yy + 17 + m * 16), line, fill=tc, font=MONO(13))
+    return im
+
+
+# Mission strip for Part 4: which surviving program flew on each mission, Apollo 8 to Apollo-Soyuz.
+# Program-to-flight table as in tools/lineage_data.py (PROGS); Apollo 14's command module source is lost.
+STRIP = [  # mission, launch, CM program, LM program, reached Moon, landed
+    ('Apollo 8', 'Dec 1968', 'Colossus 237', None, True, False),
+    ('Apollo 9', 'Mar 1969', 'Colossus 249', 'Sundance*', False, False),
+    ('Apollo 10', 'May 1969', 'Comanche 045*', 'Luminary 069', True, False),
+    ('Apollo 11', 'Jul 1969', 'Comanche 055', 'Luminary 099', True, True),
+    ('Apollo 12', 'Nov 1969', 'Comanche 067*', 'Luminary 116', True, True),
+    ('Apollo 13', 'Apr 1970', 'Comanche 072*', 'Luminary 131', True, False),
+    ('Apollo 14', 'Jan 1971', 'lost', 'Luminary 178*', True, True),
+    ('Apollo 15', 'Jul 1971', 'Artemis 072', 'Luminary 210', True, True),
+    ('Apollo 16', 'Apr 1972', 'Artemis 072', 'Luminary 210', True, True),
+    ('Apollo 17', 'Dec 1972', 'Artemis 072', 'Luminary 210', True, True),
+    ('Skylab 2-4', '1973', 'Skylark 048*', None, False, False),
+    ('Apollo-Soyuz', 'Jul 1975', 'Skylark 048*', None, False, False),
+]
+
+
+def mission_strip(mark='Apollo 11'):
+    SW, SH = 1100, 300
+    im = Image.new('RGB', (SW, SH), PANEL)
+    d = ImageDraw.Draw(im)
+    for x, y, b in STARS[:60]:
+        d.point((x * SW // W, y * 70 // SKY_H), fill=tuple(int(v * (0.3 + 0.5 * b)) for v in STAR))
+    d.text((16, 12), 'Apollo 8 to Skylab: the program each computer flew', fill=WHITE, font=F(16, True))
+    d.text((SW - 16, 14), '15 surviving programs', fill=DIM, font=F(11, True), anchor='ra')
+    n = len(STRIP)
+    x0, x1, ty = 118, SW - 62, 92
+    d.line([(x0, ty), (x1, ty)], fill=DIM, width=3)
+    for j, (mis, when, cm, lm, moon, landed) in enumerate(STRIP):
+        x = x0 + (x1 - x0) * j / (n - 1)
+        hot = mis == mark
+        if moon:
+            d.ellipse([x - 6, ty - 6, x + 6, ty + 6], fill=WHITE if hot else GREY)
+        else:
+            d.ellipse([x - 6, ty - 6, x + 6, ty + 6], outline=GREY, width=2, fill=PANEL)
+        if landed:
+            d.line([(x, ty - 8), (x, ty - 24)], fill=GREY, width=2)
+            d.polygon([(x, ty - 24), (x + 10, ty - 20), (x, ty - 16)], fill=ALARM)
+        if hot:
+            d.polygon([(x - 8, ty - 40), (x + 8, ty - 40), (x, ty - 30)], fill=GOLD)
+        d.text((x, ty + 16), mis, fill=GOLD if hot else WHITE, font=F(12, True), anchor='ma')
+        d.text((x, ty + 32), when, fill=GREY, font=F(10), anchor='ma')
+        for k, (prog, col) in enumerate(((cm, CMCOL), (lm, LMCOL))):
+            yy = ty + 62 + k * 46
+            if prog is None:
+                d.text((x, yy + 6), '—', fill=DIM, font=MONO(13), anchor='ma')
+                continue
+            name, _, num = prog.partition(' ')
+            dim = prog == 'lost'
+            d.text((x, yy), name, fill=DIM if dim else col, font=MONO(12), anchor='ma')
+            if num:
+                d.text((x, yy + 15), num, fill=WHITE if not hot else GOLD, font=MONO(12), anchor='ma')
+    for k, (label, col) in enumerate((('CM', CMCOL), ('LM', LMCOL))):
+        yy = ty + 62 + k * 46
+        d.rectangle([16, yy + 3, 26, yy + 13], fill=col)
+        d.text((30, yy), label, fill=col, font=F(12, True))
+    d.text((16, SH - 22), 'filled dot: reached the Moon   flag: landed   * reconstruction (Sundance unconfirmed; Skylark disassembled from flown ropes)   lost: no surviving source',
+           fill=DIM, font=F(11))
+    return im
+
+
+if STILLS:
+    apollo8_still().save(still_dir / 'apollo8-p01.png', optimize=True)
+    mission_strip().save(still_dir / 'mission-strip.png', optimize=True)
+    print('stills:', ', '.join(sorted(p.name for p in still_dir.glob('*.png'))))

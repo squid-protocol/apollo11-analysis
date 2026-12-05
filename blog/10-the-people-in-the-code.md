@@ -46,11 +46,11 @@ Many of these lines flew in both spacecraft. The Shakespeare passage, MR.KLEAN, 
 
 ## Signed and unsigned
 
-None of this was needed to fly. It survived review and went to the Moon anyway. The work was serious, and the people who did it were tired, unsure, proud and funny. They left their names, their reading, their doubts and their tempers next to the code that had to work. Adler and Eyles signed the code that lights the engine, under a Garter motto and a Latin warning not to touch it. A few files away, a programmer who left no name hoped three times that a call in the landing code was temporary, and it flew.
+None of this was needed to fly. It survived review and went to the Moon anyway. They left their names, their reading, their doubts and their tempers next to the code that had to work. Adler and Eyles signed the code that lights the engine, under a Garter motto and a Latin warning not to touch it. A few files away, a programmer who left no name hoped three times that a call in the landing code was temporary, and it flew.
 
 ---
 
-**Next:** [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md). Which known faults flew to the Moon, and why were they allowed to?
+**Back to the start:** [Taking Apart the Software That Landed on the Moon](00-introduction.md).
 
 ## Before publishing
 

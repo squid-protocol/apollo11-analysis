@@ -236,6 +236,11 @@ other job, so those are round numbers:</p>
 </table>
 <p>In priority ties the emulator picks the lowest core set, as the
 Executive’s scan (EJSCAN) does.</p>
+<p>The orbit job is a stand-in. It runs a Kepler-style bracketed search
+to show the slicing. During the real descent no orbit job was running,
+and the lunar module’s orbit display does not call Kepler at all. To see
+the cost of a bad first guess, switch the first guess to <strong>Poor
+but valid</strong> and count the extra passes.</p>
 <h2 id="three-scheduler-designs">Three scheduler designs</h2>
 <p>The emulator’s <strong>Scheduler design</strong> switch runs one load
 under three designs. Only the first flew. Boxcar and variable SERVICER

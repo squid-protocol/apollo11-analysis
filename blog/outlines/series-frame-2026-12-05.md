@@ -21,8 +21,9 @@ Three threads run under the question. Every post serves at least one, and its en
 | 1. The machine | 01-04 | What did the hardware leave them, and how did they make it enough? |
 | 2. The landing | 05-06 | What did the computer do when there was more work than time? |
 | 3. Failure | 07-09 | What did the computer decide, and what did it leave to people? |
-| 4. The code as a record | 10-13 | What does the code say about how it was built, and by whom? |
+| 4. The code as a record | 10, 11, 13 | What does the code say about how it was built, and by whom? |
 | 5. Judged today | 14-15 | Which of their methods are still ours? |
+| Epilogue | 12 | What did the programmers leave of themselves? (moved to the end 2026-12-05, owner OK) |
 
 Drop "Part N of 12" from the draft notes at the top of each post (the series has 16 posts now, counting 00); write "Post N" if a number is needed.
 
@@ -82,7 +83,7 @@ Stills are in `blog/img/stills/` (from `tools/mission_gif.py . --stills`). Place
 
 ## Owner calls left open by this trial
 
-- Fold 14 into 15; move 12 to the end as a finale (publisher). Not done here.
-- Don Eyles as the series' guide (general reader). Not done.
+- Fold 14 into 15 (publisher): owner said not yet (2026-12-05). Post 12 moved to the end as the epilogue (done).
+- Don Eyles as the series' guide (general reader): owner said not now (2026-12-05).
 - The owner's friend (a former NASA engineer, now leading instrument design) as an aside in 00: an EDITOR note marks the spot.
-- Mission strip for Part 4 and a re-captioned Apollo 8 still for 09: owed figures.
+- Mission strip (post 11) and Apollo 8 still (post 09): made 2026-12-05, `tools/mission_gif.py . --stills`.

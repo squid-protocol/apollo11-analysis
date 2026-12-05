@@ -61,6 +61,8 @@ The code gives the Kepler and Lambert timings, the priorities, the slot counts a
 
 In priority ties the emulator picks the lowest core set, as the Executive's scan (EJSCAN) does.
 
+The orbit job is a stand-in. It runs a Kepler-style bracketed search to show the slicing. During the real descent no orbit job was running, and the lunar module's orbit display does not call Kepler at all. To see the cost of a bad first guess, switch the first guess to **Poor but valid** and count the extra passes.
+
 ## Three scheduler designs
 
 The emulator's **Scheduler design** switch runs one load under three designs. Only the first flew. Boxcar and variable SERVICER are our sketches from Eyles's descriptions, and variable SERVICER follows [LUMINARY Memo 139](https://www.ibiblio.org/apollo/Documents/LUM139_text.pdf) (3 March 1970). Each run is 120 simulated seconds, 60 navigation beats.

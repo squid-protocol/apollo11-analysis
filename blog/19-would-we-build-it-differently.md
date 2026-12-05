@@ -115,7 +115,7 @@ When the hardware says no, engineers today still answer the way Apollo's program
 
 ---
 
-**Back to the start:** [Taking Apart the Software That Landed on the Moon](00-introduction.md).
+**Next:** [The People in the Code](10-the-people-in-the-code.md). What did the programmers leave of themselves in code that had to work?
 
 ## Before publishing
 

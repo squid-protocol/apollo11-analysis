@@ -422,19 +422,17 @@ so the last answer is used. We know of no record of a flight solve that
 used all twenty tries; the 4.3 seconds is the budgeted worst case, not a
 measured one.</p>
 <h3 id="watch-it">Watch it</h3>
-<p>We built an emulator of the Executive for this series. It models the
-ranks above, a two-second READACCS, the job slots described below, and
-an orbit job that runs a Kepler-style bracketed search. During the real
-descent no orbit job was running, and the lunar module’s orbit display
-does not call Kepler at all, so the orbit job is a stand-in chosen to
-show the slicing.</p>
+<p>We built an emulator of the Executive for this series, with the ranks
+above, a two-second READACCS and the job slots described below. Its
+orbit job is a stand-in chosen to show the slicing, since no orbit job
+ran during the real descent (<a
+href="methods/05-math-against-the-clock.html">methods</a>).</p>
 <!-- EDITOR: still image or short looping GIF here (alt text), linking to the emulator. Owner call: iframe or link (publisher: link plus still). -->
 <p><a href="../emulator/index.html">Open the emulator</a>, press
 <strong>Coasting</strong>, then <strong>Powered descent</strong>, and
 watch the orbit job’s strip. In our runs the same 0.28 seconds of
 computing per solve stretched to about a second of clock time, in about
-six pieces. Switch the first guess to <strong>Poor but valid</strong>
-and count the extra passes.</p>
+six pieces.</p>
 <h2 id="overflow-when-the-queue-fills">Overflow: when the queue
 fills</h2>
 <p>A website’s servers can work on only so many requests at once. The

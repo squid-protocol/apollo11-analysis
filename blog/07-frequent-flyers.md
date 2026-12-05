@@ -28,9 +28,7 @@ DECIDED (owner 2026-12-03 late): the Rankin check prints the lines-inside-routin
 
 > **Draft.** Numbers come from comparing the surviving source code of 15 Apollo Guidance Computer programs, routine by routine, with GitGalaxy. Six of the 15 sources are reconstructions; each number below says when it rests on one, and "Can we trust the numbers?" near the end says how far to rely on them.
 
-<!-- EDITOR: figure owed here, the Part 4 mission strip: the film's timeline bar redrawn as a strip of missions,
-Apollo 8 to Skylab, with the marker on Apollo 11 (series frame 2026-12-05; publisher's review, section 3). No phase still
-for this post. -->
+![Apollo 8 to Skylab, the program each computer flew. Command module: Colossus 237 (Apollo 8), Colossus 249 (Apollo 9), Comanche 045 (Apollo 10), Comanche 055 (Apollo 11, marked), Comanche 067 (Apollo 12), Comanche 072 (Apollo 13), lost (Apollo 14), Artemis 072 (Apollo 15-17), Skylark 048 (Skylab 2-4 and Apollo-Soyuz). Lunar module: Sundance (Apollo 9), Luminary 069, 099, 116, 131, 178 (Apollo 10-14), Luminary 210 (Apollo 15-17). Reconstructions are starred.](img/stills/mission-strip.png)
 
 ## A room with no code
 
@@ -176,11 +174,11 @@ Little of Apollo 11's software was written for Apollo 11. The new part was the l
 
 ---
 
-**Next:** [The People in the Code](10-the-people-in-the-code.md). What did the programmers leave of themselves in code that had to work?
+**Next:** [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md). Which known faults flew to the Moon, and why were they allowed to?
 
 ## Before publishing
 
-- [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): dek is the frame question; retold as a mystery (Apollo 8's empty room for P32-P33, opening quotes and lines rechecked against Colossus 237; the crossing and Tindall's "back"; recycling was the plan; CALCTFF as the coda); "How we count lines" moved to "How we counted" near the end; ending answers the dek; Next footer to The People in the Code; mission-strip figure owed (EDITOR note).
+- [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): dek is the frame question; retold as a mystery (Apollo 8's empty room for P32-P33, opening quotes and lines rechecked against Colossus 237; the crossing and Tindall's "back"; recycling was the plan; CALCTFF as the coda); "How we count lines" moved to "How we counted" near the end; ending answers the dek; Next footer to The People in the Code; mission-strip figure owed (EDITOR note). Later 2026-12-05: mission strip added (tools/mission_gif.py --stills); footer now to The Bugs That Flew (post 12 moved to the end).
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post11-frequent-flyers-2026-12-04.md): 5 corrections; AGC-Bench sentence fragment, wrong "its", "sixteen" as numerals, next-post link title-cased.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post11-frequent-flyers-2026-12-04.md): split the longest sentences (P32-P33 evidence, Tindall/PCR 681, Virtual AGC shortcut, prior work), fixed the garbled Rankin-check sentence, active voice in "How we count lines", added the bridge before the wrong-partner test.
 
