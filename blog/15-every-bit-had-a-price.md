@@ -119,8 +119,6 @@ Each small number is a power of two, typed on the line above its 2.
 
 </details>
 
-<!-- EDITOR: on a phone this tab-aligned block will not line up. Replace with an image or reflow with spaces before publishing. -->
-
 The table below gives them in plainer units, with the 28 bits of double precision (a centisecond is a hundredth of a second).
 
 | Quantity | Near the Earth | Near the Moon | Landing |
@@ -137,7 +135,6 @@ The Moon is about 384,000 km from the Earth, so the Earth scale has room for the
 <figcaption>The smallest step one stored number can take, on a scale where each tick is ten times the last: the scale divided by 2<sup>28</sup> for two words, or by 2<sup>14</sup> for one. Inset: one word, a sign and 14 bits with the binary point after the sign. Scales from INTEGRATION_INITIALIZATION.agc, lines 120-133, and SERVICER.agc, line 1065. Drawn by <code>tools/word_figures.py</code>.</figcaption>
 </figure>
 
-<!-- EDITOR: the "Pick your scale" interactive (spec in the comment at the top) can replace or follow this static figure if the owner wants it later (owner call below). -->
 
 An overflow could also hide. The interpreter, the program inside the computer that ran most of the navigation math, kept an overflow flag called OVFIND. Any overflow in its results set it, and it stayed set until something tested it ([INTERPRETER.agc, line 784](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L784)). The Kepler routine, which predicts where a spacecraft will be after a given time, tests that flag to steer its search. Six months before the landing, its change log gained a line: "MOD. NO. - 4 (JAN 1969) BY ROBERTSON:  CLEAR OVFIND AT KEPLER ENTRY" ([CONIC_SUBROUTINES.agc, line 73](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L73)). The routine's first instruction now does exactly that. The log gives no reason. Our reading is that before the change, an overflow left over from the caller's own arithmetic could have been taken for one of Kepler's.
 
@@ -200,6 +197,11 @@ Why only three terms? Each extra term costs one more multiplication and addition
 | 3 terms, the AGC's constants | 0.00011 | about 2 |
 | The same, as the machine ran it (constants and every product cut to 14 bits) | 0.00025 | about 4 |
 
+<figure class="scroll-x">
+<img src="img/15-sine-error.svg" alt="Error of each sine recipe from 0 to 90 degrees on a log scale. Each textbook term cuts the worst error by ten times or more, from 0.57 to 0.00016. The AGC's three fitted terms stay near one step of a word across the whole range and beat four textbook terms; as the machine ran them, cut to 14 bits, the worst error is about four steps, near 88 degrees.">
+<figcaption>The same recipes, angle by angle. The textbook terms are nearly perfect near zero and worst at 90 degrees; the AGC's fitted constants spread a small error evenly across the range. Worst error within each degree, in ordinary arithmetic except the dashed line, which models the machine's 14-bit products (our model, not a run on the AGC).</figcaption>
+</figure>
+
 The AGC's constants are not the textbook ones. They were fitted to keep the error small across the whole range instead of perfect near zero, the kind of recipe Cecil Hastings published in his 1955 book *Approximations for Digital Computers*. In exact arithmetic the AGC's three terms beat four textbook ones. As the machine ran them, the worst error is about four steps of the last bit, near 88 degrees. Above about 88.6 degrees the doubled answer would no longer fit in the word. The routine expects that overflow, catches it and returns the largest value a word can hold, just under one ([lines 40-70](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc#L40-L70)). The listing does not say who chose the constants or how.
 
 </details>
@@ -237,7 +239,7 @@ One routine promised its answer in twenty tries at a fifth of a second each, on 
 - [x] 2026-12-05 orchestrator: the owner's key sentence ("Precision is not a property...") restored above the answer paragraph; the frame's no-moral rule does not override the owner's own line. "The only one in the series" dropped (00 and 15 also name hand-planned memory overlays as retired).
 - [x] 2026-12-05 three-track pass: the re-asked question ("How do you fly to the Moon on a computer that cannot move a decimal point?") cut from the opening (laptop and distance-to-the-Moon opening kept); the closing's five-item summary cut to the laptop against two of the AGC's choices, still ending on the owner's sentence; Next teaser unchanged (a concrete Lambert hook).
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: "How much time the swap saved is measured in Math Against the Clock" cut (05 never measures it); scales lead-in now stands with the fold closed (the power-of-two note moved inside the fold, the table lead-in no longer ends in a colon); 15-bit word gains "plus a check bit that arithmetic never sees" to match 01; "28 bits for the size"; SCALED AT sentence reordered; the overflow colon setup cut. Rejected: "until this article" -> "until I read this code" (owner's first-person line, left for the owner). Not done: calculator caveat on the sine table (could); bit-ruler figure.
-- [ ] Figures (publisher): a sine error chart; fix the tab-aligned scale header for phones. (The static bit ruler is done; see the next line.)
+- [x] Figures (publisher): the tab-aligned scale header now scrolls sideways on phones (tools/article.css: listings no longer wrap). (Sine error chart done 2026-12-05: img/15-sine-error.svg from tools/sine_chart.py, which stops if the curves' worst errors drift from the table.) (The static bit ruler is done; see the next line.)
 - [x] 2026-12-05 figure added: img/15-step-ruler.svg (log ruler of the smallest step: 1 mm drift near the Moon, 6 cm landing, 0.5 m Moon, 2 m Earth, 1,024 m one word at the landing scale; inset of a sign + 14-bit word with the binary point).
 
 - [ ] Re-run the 30-degree walk-through on yaAGC (SPSIN with A = 2731, octal 05253) and correct the table if any last digit differs (our model truncates each product to 14 bits; the real MP and DDOUBL keep more of the low word).
@@ -248,7 +250,7 @@ One routine promised its answer in twenty tries at a fifth of a second each, on 
 - [x] Phone sine now "Python on a laptop" (CPython x86-64 prints 0.49999999999999994).
 - [ ] "In a low lunar orbit, about 1,850 km from the Moon's center": 1,737 km radius + about 110 km altitude; the Apollo 11 CSM orbit was roughly 100 x 120 km. Round figure only.
 - [ ] Reader test: can someone who has not read the earlier posts follow "interpreter" and "Kepler" from the one-line definitions here?
-- [ ] Owner call: the "Pick your scale" interactive (spec at the top) is the outline's centrepiece and is not built. The post stands on the static table without it.
+- [x] 2026-12-05 owner asked Claude to choose: the static ruler stays and the interactive is not built (its spec stays at the top for a later version). Owner call was: the "Pick your scale" interactive (spec at the top) is the outline's centrepiece and is not built. The post stands on the static table without it.
 - [ ] Owner call: a closing parallel (quantized AI models) was deleted by the owner; the SGP4 satellite-tracking parallel is not used either.
 - [ ] Retarget links to other posts when the series is published; [Math Against the Clock](16-math-against-the-clock.md) is being drafted in parallel.
 

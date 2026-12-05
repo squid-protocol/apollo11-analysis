@@ -44,3 +44,9 @@ p.track { font-size: .8em; letter-spacing: .07em; text-transform: uppercase; col
   .wide-only { display: none; }
   .narrow-only { display: block; }
 }
+
+/* Code listings keep the listing's own columns: scroll sideways on narrow screens instead of wrapping
+   (pandoc's default sets code to pre-wrap, which breaks tab-aligned AGC tables on phones). */
+pre { overflow-x: auto; tab-size: 8; -webkit-overflow-scrolling: touch; }
+pre code { white-space: pre; }
+@media print { pre code { white-space: pre-wrap; } }

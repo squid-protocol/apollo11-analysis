@@ -200,7 +200,6 @@ For the curious: the code’s own table of scales
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L120-L128">INTEGRATION_INITIALIZATION.agc,
 lines 120-128</a></small></p>
 </details>
-<!-- EDITOR: on a phone this tab-aligned block will not line up. Replace with an image or reflow with spaces before publishing. -->
 <p>The table below gives them in plainer units, with the 28 bits of
 double precision (a centisecond is a hundredth of a second).</p>
 <table>
@@ -265,7 +264,6 @@ INTEGRATION_INITIALIZATION.agc, lines 120-133, and SERVICER.agc, line
 1065. Drawn by <code>tools/word_figures.py</code>.
 </figcaption>
 </figure>
-<!-- EDITOR: the "Pick your scale" interactive (spec in the comment at the top) can replace or follow this static figure if the owner wants it later (owner call below). -->
 <p>An overflow could also hide. The interpreter, the program inside the
 computer that ran most of the navigation math, kept an overflow flag
 called OVFIND. Any overflow in its results set it, and it stayed set
@@ -441,6 +439,16 @@ added. In ordinary arithmetic, the worst error anywhere between −90 and
 </tr>
 </tbody>
 </table>
+<figure class="scroll-x">
+<img src="img/15-sine-error.svg" alt="Error of each sine recipe from 0 to 90 degrees on a log scale. Each textbook term cuts the worst error by ten times or more, from 0.57 to 0.00016. The AGC's three fitted terms stay near one step of a word across the whole range and beat four textbook terms; as the machine ran them, cut to 14 bits, the worst error is about four steps, near 88 degrees.">
+<figcaption>
+The same recipes, angle by angle. The textbook terms are nearly perfect
+near zero and worst at 90 degrees; the AGC’s fitted constants spread a
+small error evenly across the range. Worst error within each degree, in
+ordinary arithmetic except the dashed line, which models the machine’s
+14-bit products (our model, not a run on the AGC).
+</figcaption>
+</figure>
 <p>The AGC’s constants are not the textbook ones. They were fitted to
 keep the error small across the whole range instead of perfect near
 zero, the kind of recipe Cecil Hastings published in his 1955 book
@@ -577,9 +585,12 @@ sentence reordered; the overflow colon setup cut. Rejected: “until this
 article” -&gt; “until I read this code” (owner’s first-person line, left
 for the owner). Not done: calculator caveat on the sine table (could);
 bit-ruler figure.</label></p></li>
-<li><p><label><input type="checkbox" />Figures (publisher): a sine error
-chart; fix the tab-aligned scale header for phones. (The static bit
-ruler is done; see the next line.)</label></p></li>
+<li><p><label><input type="checkbox" checked="" />Figures (publisher):
+the tab-aligned scale header now scrolls sideways on phones
+(tools/article.css: listings no longer wrap). (Sine error chart done
+2026-12-05: img/15-sine-error.svg from tools/sine_chart.py, which stops
+if the curves’ worst errors drift from the table.) (The static bit ruler
+is done; see the next line.)</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-05 figure
 added: img/15-step-ruler.svg (log ruler of the smallest step: 1 mm drift
 near the Moon, 6 cm landing, 0.5 m Moon, 2 m Earth, 1,024 m one word at
@@ -620,9 +631,12 @@ only.</label></p></li>
 <li><p><label><input type="checkbox" />Reader test: can someone who has
 not read the earlier posts follow “interpreter” and “Kepler” from the
 one-line definitions here?</label></p></li>
-<li><p><label><input type="checkbox" />Owner call: the “Pick your scale”
-interactive (spec at the top) is the outline’s centrepiece and is not
-built. The post stands on the static table without it.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 owner asked
+Claude to choose: the static ruler stays and the interactive is not
+built (its spec stays at the top for a later version). Owner call was:
+the “Pick your scale” interactive (spec at the top) is the outline’s
+centrepiece and is not built. The post stands on the static table
+without it.</label></p></li>
 <li><p><label><input type="checkbox" />Owner call: a closing parallel
 (quantized AI models) was deleted by the owner; the SGP4
 satellite-tracking parallel is not used either.</label></p></li>
