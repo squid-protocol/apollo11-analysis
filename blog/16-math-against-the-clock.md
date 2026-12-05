@@ -1,6 +1,6 @@
 ---
 title: "Math Against the Clock"
-subtitle: "Apollo 11's lunar module computer steered on a two-second beat. Its programmers wrote down what each long calculation cost, cut the work into slices, capped the tries, and planned what to throw away when time ran out. The planned throw-away is alarms 1201 and 1202."
+subtitle: "How Apollo 11 implemented priority scheduling, interrupts and overflows on a limited compute budget"
 ---
 
 <!--
@@ -8,6 +8,13 @@ DRAFT for gitgalaxy.io: series post 5 of 12 (Part 2, "The landing"), file 16. Pl
 Outline: blog/outlines/part2-3-landing-and-failure.md, "Post 5. Math Against the Clock", with the owner's edits of
 2026-12-03 evening (the 2 s vs 4 s question up front). Drafted 2026-12-04 from blog/03-math-in-slices.md (old post 5)
 and the timing half of math-against-the-clock.md (old post 4). First draft 458293f; revised 2026-12-04 after four reviews (blog/reviews/post05-math-against-the-clock-2026-12-04.md).
+Owner review 2026-12-05: new subtitle (the owner's); restructured as a story told side by side with modern practice
+(time budgets, interrupts and deadlines, preemptive vs cooperative scheduling, timeouts and iteration caps, bounded
+pools and 503s, load shedding and checkpoints). Modern claims are kept general (no stats, no named systems): post 15
+(19-would-we-build-it-differently.md) owns Pathfinder, rate-monotonic scheduling, ARINC 653, F Prime/cFS, watchdogs,
+crash-only software and Eyles's "could not shed load". "Overflow" in the subtitle is the code's own word: the alarm
+table names 1201/1202 "EXECUTIVE OVERFLOW" (ASSEMBLY_AND_OPERATION_INFORMATION.agc:975-976). The SETITCTR stopgap
+sentence ("BACK TO INITVEL FOR LUMINARY 1B") was cut from the prose; the line is still in the code block.
 Owns (one home per fact): the conic price list (Kepler, Lambert, time-theta, time-radius, apsides); the twenty-pass caps
 and Lambert's five-pass cap under SERVICER; KEPLOOP's bracket and POOR BUT VALID GUESS; the Executive and the priority
 rule; Waitlist and READACCS; the interpreter's yield point; the conic one-job-at-a-time rule; core sets (8 LM / 7 CM)
@@ -15,7 +22,7 @@ and the stale "SEVEN SETS" comment; VAC areas (5, 220 words); what 1201 and 1202
 the 131 checkpoint calls; the timetable vs priority comparison (condensed).
 Links out (about four in the body): Every Bit Had a Price (fixed point, POLY); A Computer Inside the Computer (the
 interpreter); Program Alarm (1202 on the day, Noun 68, the descent job list, the 13% drain); Carry On (the alarm
-ladder, CCSHOLE, what a fresh start does).
+ladder, CCSHOLE, what a fresh start does); Does the Apollo 11 Architecture Stand Up (the modern verdict).
 EDITOR: links to other posts point at the current drafts: post 2 = 09-computer-inside.md, post 4 =
 15-every-bit-had-a-price.md (being drafted in parallel), post 6 = 04-program-alarm.md, post 7 = 12-carry-on.md.
 Retarget them when the series is published. Posts 6 and 7 still link to 03-math-in-slices.md for this post.
@@ -68,7 +75,11 @@ METHODS PAGE additions (2026-12-04 review):
 
 > **Draft.** Part 5 of 12. Code quotes come from Luminary 099, the program that flew in Apollo 11's lunar module (Virtual AGC transcription, commit b2608ca), and link to their lines. Mission times are from the Apollo 11 Mission Report, in US Eastern time. Numbers from our emulator are model output and are labeled.
 
-At 4:10 PM Eastern on 20 July 1969, about seven minutes before *Eagle* touched down, its computer flashed an alarm the crew did not recognize: 1202. The programmers at MIT had planned for that moment years earlier, and the evidence is in their code. Beside the long calculations they wrote how much computing time each one took. The routine that works out a rendezvous carries a stopwatch and a promise a few lines apart: about .205 seconds a try, and "TWENTY ITERATIONS ARE SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS." Twenty tries would take more than four seconds of computing. The navigation it shared the machine with ran every two.
+At 4:10 PM Eastern on 20 July 1969, about seven minutes before *Eagle* touched down, its computer flashed an alarm the crew did not recognize: 1202. The computer's own table of alarms names 1201 and 1202 "EXECUTIVE OVERFLOW" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc, lines 975-976](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L975-L976)). More work had arrived than the computer had room to hold.
+
+Anyone who has kept a busy web service running knows that problem. Requests arrive faster than the servers can finish them, the queue grows, and something has to give. Today the answers have familiar names: a time budget for each piece of work, interrupts for what cannot wait, a scheduler that ranks the rest, and a plan for what to drop under load. The programmers at MIT needed every one of them on a single small processor, and they wrote the software for each one themselves. This post sets them side by side: what a modern system does, and what Apollo 11's code did.
+
+The squeeze shows in one routine, the one that works out a rendezvous. It carries a stopwatch and a promise a few lines apart: about .205 seconds a try, and "TWENTY ITERATIONS ARE SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS." Twenty tries would take more than four seconds of computing. The navigation it shared the machine with ran every two.
 
 The routine solves Lambert's problem, which asks what velocity will carry a spacecraft from here to there in a given time. The lunar module used it to aim the rendezvous burns that closed on the command module. Its header:
 
@@ -79,11 +90,13 @@ The routine solves Lambert's problem, which asks what velocity will carry a spac
 
 <small>[CONIC_SUBROUTINES.agc, lines 192-193](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L191-L193); the promise is at [line 226](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L223-L226)</small>
 
-Twenty tries at .205 seconds, plus the setup and the finish, come to about 4.3 seconds. Those are seconds of computing on an otherwise idle machine. The two-second beat is clock time, and the processor spent much of every beat on other work. Fitting a 4.3-second solve inside a two-second beat took four things: a price for every long calculation, a way to run it in slices, a cap on its tries, and a plan for when the slices ran out.
+Twenty tries at .205 seconds, plus the setup and the finish, come to about 4.3 seconds. Those are seconds of computing on an otherwise idle machine. The two-second beat is clock time, and the processor spent much of every beat on other work. A 4.3-second solve had to fit around a two-second beat, and the rest of this post is how.
 
-## The price list
+## A time budget for every calculation
 
-Lambert is not alone. The conic subroutines, the part of the program that handles orbits, state the cost of each main routine. Kepler's routine, which predicts where a spacecraft will be after a given time, gives three numbers: "APPROXIMATELY .061 SECONDS FOR INITIALIZATION, .065 SECONDS FOR THE / FINAL COMPUTATIONS, PLUS .083 SECONDS FOR EACH ITERATION." ([CONIC_SUBROUTINES.agc, lines 95-96](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L94-L96)).
+A game draws a new frame about every 16 milliseconds to run at 60 frames a second. Its programmers profile each piece of work and know what it costs, because a frame that runs late is a stutter the player sees. MIT's programmers kept the same kind of budget, worked out by hand and written into the code.
+
+Lambert is not alone. The conic subroutines, the part of the program that handles orbits, state the cost of each main routine. Kepler's routine, which calculates where a spacecraft will be after a given time, gives three numbers: "APPROXIMATELY .061 SECONDS FOR INITIALIZATION, .065 SECONDS FOR THE / FINAL COMPUTATIONS, PLUS .083 SECONDS FOR EACH ITERATION." ([CONIC_SUBROUTINES.agc, lines 95-96](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L94-L96)).
 
 | Routine | What it answers | Price in the comment |
 |---|---|---|
@@ -99,13 +112,21 @@ Lambert is not alone. The conic subroutines, the part of the program that handle
 
 Every price says "approximately". These are estimates written for other programmers, who needed to know whether an answer would be ready before a burn, or before the crew wanted it on the display. [Every Bit Had a Price](15-every-bit-had-a-price.md) covers how the numbers themselves were stored, with no decimal point in the hardware. This post is about the seconds.
 
-## A beat and a queue
+## Interrupts and a two-second deadline
 
-Two kinds of work shared the processor. The first came from the clock. A *task* was a few instructions the computer had promised to run at a set time. The program kept the list of them in memory, a list called the *Waitlist*. It set a hardware counter to raise an *interrupt* when the next one fell due. The hardware then stopped whatever was running, ran the task, and went back. Tasks had to be short, because nothing else ran while one did.
+In a modern computer, a timer or a device can raise an *interrupt*. The processor stops what it is doing, runs a short piece of code called a handler, and goes back. Operating systems keep handlers short. A handler does the urgent part and hands the rest to a thread that runs later, because nothing else runs while it does.
 
-The most important task in powered flight was READACCS. Every two seconds it read the accelerometers, started a job called SERVICER to do the real work, and booked itself again two seconds on ([SERVICER.agc, lines 82 and 106-109](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L80-L109)). SERVICER was the navigation and guidance of powered flight. Each pass took the reading, worked out where the spacecraft was and how fast it was going, and computed the next steering and throttle commands. Nothing in READACCS asks whether the last SERVICER has finished. We read the whole task, lines 78 to 147. READACCS stops only when the program lowers the flag that says navigation is wanted ([lines 115-118](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L115-L118)). If a pass ever needed more than the two seconds it was given, the next pass would start anyway.
+The lunar module's computer split its work the same way. A *task* was a few instructions the computer had promised to run at a set time. The program kept the list of them in memory, a list called the *Waitlist*. It set a hardware counter to raise an interrupt when the next one fell due. The hardware then stopped whatever was running, ran the task, and went back. Tasks had to be short, because nothing else ran while one did. The longer work went to *jobs*, which come in the next section.
 
-Jobs, the second kind of work, could run for a long time and could be paused. A part of the program called the *Executive* gave each one a *priority*, a number. When a new job arrives, the Executive compares its priority with the highest already active, to see whether a flag called NEWJOB "SHOULD BE SET TO SIGNAL A SWITCH." ([EXECUTIVE.agc, lines 197-203](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L197-L203)). A newcomer of equal or lower rank leaves the flag alone. Even a higher one does not stop the running job; the running job gives way when it next looks at the flag, goes to sleep, or ends. Don Eyles, who wrote much of the landing software, describes the effect: "This system gave the illusion that jobs ran simultaneously, although of course they merely took turns."
+The most important task in powered flight was READACCS. Every two seconds it read the accelerometers, started a job called SERVICER to do the real work, and booked itself again two seconds on ([SERVICER.agc, lines 82 and 106-109](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L80-L109)). SERVICER was the navigation and guidance of powered flight. Each pass took the reading, worked out where the spacecraft was and how fast it was going, and computed the next steering and throttle commands. A modern engineer would call this a hard real-time deadline: the reading has to happen on time, every time, or the steering goes wrong.
+
+Many modern control loops check whether the last cycle finished and report or skip a late one. Nothing in READACCS asks whether the last SERVICER has finished. We read the whole task, lines 78 to 147. READACCS stops only when the program lowers the flag that says navigation is wanted ([lines 115-118](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L115-L118)). If a pass ever needed more than the two seconds it was given, the next pass would start anyway.
+
+## Priority scheduling: taking turns by rank
+
+A modern operating system gives each thread a priority. When a timer interrupt fires, it can stop the running thread at almost any instruction and hand the processor to a more urgent one. That is *preemptive* scheduling. JavaScript in a web page works another way. A piece of code runs until it finishes or reaches an `await`, and only then can anything else run. That is *cooperative* scheduling, and it is what Apollo 11's jobs had.
+
+A part of the program called the *Executive* gave each job a *priority*, a number. When a new job arrives, the Executive compares its priority with the highest already active, to see whether a flag called NEWJOB "SHOULD BE SET TO SIGNAL A SWITCH." ([EXECUTIVE.agc, lines 197-203](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L197-L203)). A newcomer of equal or lower rank leaves the flag alone. Even a higher one does not stop the running job; the running job gives way when it next looks at the flag, goes to sleep, or ends. Don Eyles, who wrote much of the landing software, describes the effect: "This system gave the illusion that jobs ran simultaneously, although of course they merely took turns."
 
 A few of the ranks in the lunar module, highest first:
 
@@ -122,13 +143,13 @@ A few of the ranks in the lunar module, highest first:
 
 <!-- EDITOR: figure here, the priority ladder (static SVG, alt text): 32, 30, 21, 20, 10, 7, with Waitlist tasks and the autopilot's interrupts drawn above every job. Do not add the full descent job list; Program Alarm owns it. -->
 
-The crew's keystrokes ranked above navigation and guidance. The autopilot that held the spacecraft's attitude did not appear on this ladder at all; it ran in timer interrupts, above every job. That ordering matters on landing day, and [Program Alarm](04-program-alarm.md) tells how.
+The crew's keystrokes ranked above navigation and guidance. The autopilot that held the spacecraft's attitude, which way it pointed, did not appear on this ladder at all; it ran in timer interrupts, above every job. That ordering matters on landing day, and [Program Alarm](04-program-alarm.md) tells how.
 
-## Math in slices
+## Long math in slices
 
-A long solve never had to fit inside one beat. It ran at a low rank in whatever time the higher jobs left, a slice here and a slice there, and picked up where it stopped.
+A long solve never had to fit inside one beat. It ran at a low rank in whatever time the higher jobs left, a slice at a time. Under cooperative scheduling, that works only if the long code gives way often.
 
-The *interpreter* made that possible. Most of the orbit math was not written in the computer's own instructions. The programmers wrote it in a compact made-up language for vectors and matrices. A program called the interpreter read that language and carried it out ([A Computer Inside the Computer](09-computer-inside.md) explains why). The made-up language packed two operations into each word of memory. Each time the interpreter fetched a new word, it checked the flag:
+The *interpreter* made sure it did. Most of the orbit math was not written in the computer's own instructions. The programmers wrote it in a compact made-up language for vectors and matrices. A program called the interpreter read that language and carried it out ([A Computer Inside the Computer](09-computer-inside.md) explains why). The made-up language packed two operations into each word of memory. Each time the interpreter fetched a new word, it checked the flag:
 
 ```
 		CCS	NEWJOB			# SEE IF A JOB OF HIGHER PRIORITY IS
@@ -137,13 +158,19 @@ The *interpreter* made that possible. Most of the orbit math was not written in 
 
 <small>[INTERPRETER.agc, lines 92-93](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L87-L93)</small>
 
-So a Kepler or Lambert solve could be paused every couple of operations, halfway through a try, and resumed later with its working numbers intact. The pause is cooperative. The code checks a flag; the hardware does not force the job off. Programmers relied on the rule. The orbit display fetches the position (RN) and velocity (VN) with no check between them, so the two come from the same update. Its comment says the arrangement "HOLDS OFF CCS NEWJOB BETWEEN RN AND" VN ([R30.agc, lines 294-296](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/R30.agc#L294-L296)).
+In JavaScript terms, every word of orbit math ended in an `await`. A Kepler or Lambert solve could be paused every couple of operations, halfway through a try, and resumed later with its working numbers intact. Programmers relied on the rule, the way a JavaScript programmer relies on the code between two `await`s running without a break. The orbit display fetches the position (RN) and velocity (VN) with no check between them, so the two come from the same update. Its comment says the arrangement "HOLDS OFF CCS NEWJOB BETWEEN RN AND" VN ([R30.agc, lines 294-296](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/R30.agc#L294-L296)).
+
+Pausing a solve was allowed; running two at once was not. Kepler kept its working numbers in fixed places in memory, and its header warns that "AN INTERRUPTION OF IT WOULD DESTROY THE ERASABLES IT NEEDS TO COMPLETE / THE INTERRUPTED JOB" ([CONIC_SUBROUTINES.agc, lines 131-133](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L131-L133)). So the lunar module's two entrances to Kepler first call INTSTALL, which asks "IS THIS STALL AREA FREE" and puts the caller to sleep if another job is inside ([INTEGRATION_INITIALIZATION.agc, lines 532-544](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L532-L544), [792-799](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L792-L799)). A modern programmer would call INTSTALL a mutex, a lock that lets in one job at a time. The solve inside can still be paused.
+
+## A cap on every search
+
+A modern service puts a timeout on every slow call. A numerical solver takes a maximum number of iterations and reports whether it converged. Both trade a perfect answer for a wait with an upper limit. Apollo 11's orbit routines did both.
 
 Kepler's equation has no formula that gives the answer directly, so the computer searches. Each pass of its loop turns a guess into a flight time, compares that with the time wanted, and moves one side of a bracket inward. The comments say "MOVE MAX BOUND IN" or "MOVE MIN BOUND IN" ([CONIC_SUBROUTINES.agc, lines 744](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L744) [and 762](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L762)). A good first guess means few passes; a guess that broke the rules was reset "BY KEPLER TO A POOR BUT VALID GUESS." ([lines 117-118](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L115-L118)). Kepler also loads its own counter with twenty as it starts and counts it down each pass; at zero the search takes what it has ([lines 612-615](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L612-L615), [779-783](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L779-L783)). Twenty passes at the comment's prices come to about 1.8 seconds of computing, and no more.
 
 ### Five tries when the clock is running
 
-Lambert's cap is set by the routine that calls it. In the lunar module's program, a search for every call of LAMBERT finds a single routine, and it does this:
+Lambert's cap is set by the routine that calls it, and it depends on whether the clock is running. In the lunar module's program, a search for every call of LAMBERT finds a single routine, and it does this:
 
 ```
 SETITCTR	SSP	BOFF		# SET ITERCTR FOR LAMBERT CALLS.  THIS
@@ -161,11 +188,9 @@ SETITCTR	SSP	BOFF		# SET ITERCTR FOR LAMBERT CALLS.  THIS
 
 `SSP` stores a number, and `BOFF` jumps if a flag is off. So the code stores twenty in the try counter, then tests AVEGFLAG, the flag that says SERVICER's two-second navigation is running ([FLAGWORD_ASSIGNMENTS.agc, line 813](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FLAGWORD_ASSIGNMENTS.agc#L812-L813)). If the flag is off, it jumps straight to Lambert with twenty tries. If it is on, it falls through, stores five instead, and then goes to Lambert. Five tries cost about 1.2 seconds instead of 4.3.
 
-The callers show why. The programs that plan a rendezvous while the spacecraft is coasting call Lambert with the beat off, and get twenty tries. One caller runs with the beat on. During a burn aimed by Lambert, a job at priority 10 re-solves the problem to keep the aim current, and its header says it does so "EVERY TWO / COMPUTATION CYCLES (4 SECONDS)" ([P40-P47.agc, lines 1124-1126](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P40-P47.agc#L1124-L1126)). It starts each solve from the last answer, so a few tries are enough, and five tries take about 1.2 seconds of a 4-second cycle. The comment on SETITCTR gives no reason for the five; this is our reading of the code around it. The comment does say the lines were a stopgap, placed here so that only one module of the rope memory had to be remade, and due to move "BACK TO INITVEL FOR LUMINARY 1B" ([lines 866-870](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_INTEGRATION.agc#L866-L870)).
+The callers show why. Planning a rendezvous while coasting runs with the beat off and gets twenty tries. Only one caller runs with the beat on. During a burn aimed by Lambert, a job at priority 10 re-solves the problem to keep the aim current, and its header says it does so "EVERY TWO / COMPUTATION CYCLES (4 SECONDS)" ([P40-P47.agc, lines 1124-1126](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P40-P47.agc#L1124-L1126)). It starts each solve from the last answer, so a few tries are enough, and five tries take about 1.2 seconds of a 4-second cycle. The comment on SETITCTR gives no reason for the five; this is our reading of the code around it.
 
-When the tries run out, Lambert checks whether its last answer is close enough, and if not, it sets a switch meaning "no solution" ([CONIC_SUBROUTINES.agc, lines 1536-1546](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1536-L1546)). It still produces a velocity, and in the lunar module's program nothing outside the conic routines reads that switch, so the last answer is used. We know of no record of a flight solve that used all twenty tries; the 4.3 seconds is the budgeted worst case, not a measured one.
-
-Pausing a solve was allowed; running two at once was not. Kepler kept its working numbers in fixed places in memory, and its header warns that "AN INTERRUPTION OF IT WOULD DESTROY THE ERASABLES IT NEEDS TO COMPLETE / THE INTERRUPTED JOB" ([CONIC_SUBROUTINES.agc, lines 131-133](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L131-L133)). So the lunar module's two entrances to Kepler first call INTSTALL, which asks "IS THIS STALL AREA FREE" and puts the caller to sleep if another job is inside ([INTEGRATION_INITIALIZATION.agc, lines 532-544](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L532-L544), [792-799](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L792-L799)). INTSTALL works as a lock, letting in one job at a time, and the solve inside can still be paused.
+When the tries run out, Lambert checks whether its last answer is close enough, and if not, it sets a switch meaning "no solution" ([CONIC_SUBROUTINES.agc, lines 1536-1546](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1536-L1546)). That is the solver's "did not converge". It still produces a velocity, and in the lunar module's program nothing outside the conic routines reads that switch, so the last answer is used. We know of no record of a flight solve that used all twenty tries; the 4.3 seconds is the budgeted worst case, not a measured one.
 
 ### Watch it
 
@@ -175,38 +200,44 @@ We built an emulator of the Executive for this series. It is a model: the ranks 
 
 [Open the emulator](../emulator/index.html), press **Coasting**, then **Powered descent**, and watch the orbit job's strip. In our runs the same 0.28 seconds of computing per solve stretched to about a second of clock time, in about six pieces. Switch the first guess to **Poor but valid** and count the extra passes.
 
-## When the slices run out
+## Overflow: when the queue fills
 
-A job that is waiting still needs somewhere to keep its place: where it was in its program, its priority, a few working numbers. The Executive kept these in a *core set*, and the lunar module had eight, "EIGHT SETS OF 12 REGISTERS EACH" ([ERASABLE_ASSIGNMENTS.agc, line 395](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L386-L395)). A job written for the interpreter also needed a *VAC area*, a scratch pad for its vectors, and there were five ([lines 444-455](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L444-L455)). SERVICER asks for both, VAC area first.
+A web server has a fixed pool of workers. When every worker is busy, new requests wait in a queue. When the queue is full, the server turns them away, often with the error "503 Service Unavailable". The limits are there on purpose: a queue with no limit grows until the machine runs out of memory.
 
-Asking for a VAC area when all five are taken ends at `OCT 1201 # NO VAC AREAS.` Asking for a core set when all eight are taken ends at `TC BAILOUT1 # NO CORE SETS AVAILABLE.` and `OCT 1202` ([EXECUTIVE.agc, lines 151-152 and 212-213](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L137-L213)). Those are the two alarms of the Apollo 11 landing. Either one means more work was waiting than the computer had room to hold.
+The lunar module's computer had the same kind of fixed pool. A job that is waiting still needs somewhere to keep its place: where it was in its program, its priority, a few working numbers. The Executive kept these in a *core set*, and the lunar module had eight, "EIGHT SETS OF 12 REGISTERS EACH" ([ERASABLE_ASSIGNMENTS.agc, line 395](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L386-L395)). A job written for the interpreter also needed a *VAC area*, a scratch pad for its vectors, and there were five ([lines 444-455](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L444-L455)). SERVICER asks for both, VAC area first.
 
-In powered flight READACCS starts a new SERVICER every two seconds. If a pass needs more time than the higher jobs leave it, the next copy starts before the last is done. The old copy still holds its core set and its VAC area, and both copies have priority 20, so neither can push the other aside. If the shortfall goes on, copies pile up, one more every beat, until a request finds no room. In the emulator's overload setting, which leaves navigation almost no spare time, the first alarm came about 8 seconds in and then one about every 13 seconds. That is model output; the real landing-day load is in [Program Alarm](04-program-alarm.md).
+Asking for a VAC area when all five are taken ends at `OCT 1201 # NO VAC AREAS.` Asking for a core set when all eight are taken ends at `TC BAILOUT1 # NO CORE SETS AVAILABLE.` and `OCT 1202` ([EXECUTIVE.agc, lines 151-152 and 212-213](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L137-L213)). Those are the two alarms of the Apollo 11 landing, the computer's 503. Either one means more work was waiting than the computer had room to hold.
 
-## Starting again
+The interrupts and the priorities explain how the pool could fill. In powered flight READACCS starts a new SERVICER every two seconds. If a pass needs more time than the higher jobs leave it, the next copy starts before the last is done. The old copy still holds its core set and its VAC area, and both copies have priority 20, so neither can push the other aside. If the shortfall goes on, copies pile up, one more every beat, until a request finds no room. In the emulator's overload setting, which leaves navigation almost no spare time, the first alarm came about 8 seconds in and then one about every 13 seconds. That is model output; the real landing-day load is in [Program Alarm](04-program-alarm.md).
 
-The alarm routine records the code and ends in a jump to ENEMA, the *software restart* ([ALARM_AND_ABORT.agc, lines 149-154](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L149-L154)). It is not a reboot. The program stays in memory, and so do the spacecraft's position and velocity, the flags and every other stored number; the autopilot's interrupts keep running. What the restart clears is the queue. It empties the Waitlist, then marks every core set and VAC area free:
+## Load shedding: restart and keep what matters
+
+An overloaded modern service sheds load. It drops the least important work so that the most important keeps running. A worker that crashes is restarted, and long jobs save checkpoints, so a restart costs minutes of work instead of the whole run.
+
+Apollo 11's computer did both at once. The alarm routine records the code and ends in a jump to ENEMA, the *software restart* ([ALARM_AND_ABORT.agc, lines 149-154](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L149-L154)). It is not a reboot. The program stays in memory, and so do the spacecraft's position and velocity, the flags and every other stored number; the autopilot's interrupts keep running. What the restart clears is the queue. It empties the Waitlist, then marks every core set and VAC area free:
 
 > `CS ZERO # MAKE ALL EXECUTIVE REGISTER SETS` / `TS PRIORITY # AVAILABLE.` ... `CAF VAC1ADRC # MAKE ALL VAC AREAS AVAILABLE.` ([FRESH_START_AND_RESTART.agc, lines 516-534](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L516-L534))
 
 Then it brings some of the work back. Programs that mattered had been leaving *checkpoints* as they ran. Each checkpoint is a call that records, in a small table, which step a group of work has reached and where to start it again. The restart checks the table against its own backup copy and restarts every group that has a step recorded, from that step ([lines 332-343](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L332-L343)). SERVICER's very first instruction is a checkpoint, `SERVICER TC PHASCHNG # RESTART REREADAC + SERVICER` ([SERVICER.agc, line 184](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L184)). So after a restart the accelerometers are read again and one navigation job starts again, and the pile of unfinished copies is gone.
 
-Work without a checkpoint was lost. The orbit display program has no checkpoint call at all, so a half-finished orbit solve was dropped with all its slices, and a display the crew had keyed in had to be keyed again. The lunar module's program has 131 checkpoint calls, in 21 of its files; we counted every call of the three checkpoint routines, comments excluded. What else can end in a restart, and what the deeper "fresh start" clears, is in [Carry On](12-carry-on.md).
+Work without a checkpoint was the load that got shed. The orbit display program has no checkpoint call at all, so a half-finished orbit solve was dropped with all its slices, and a display the crew had keyed in had to be keyed again. The lunar module's program has 131 checkpoint calls, in 21 of its files; we counted every call of the three checkpoint routines, comments excluded. Each one is a decision, made years before the landing, about what to keep. What else can end in a restart, and what the deeper "fresh start" clears, is in [Carry On](12-carry-on.md).
 
 ## Timetable or priority
 
 The usual alternative was a fixed timetable: every piece of work gets a fixed slot in a fixed cycle and runs in order. Eyles calls that a "boxcar" executive and explains why Hal Laning, who designed the Apollo Guidance Computer's Executive at MIT, avoided it: "A boxcar executive is painful to implement because computations must be broken up arbitrarily. ... Worst of all, a boxcar executive is a brittle system during operation. It breaks down completely as soon as any function takes longer than the time it is allocated." In a timetable the price list would have been a contract. Under priority it was an estimate, and a routine finished in as many slices as it took. Eyles names the cost of that freedom too: the system "was not deterministic in the sense that what executed when could be determined a priori".
 
-The program that flew mixed the two. Jobs took turns by rank, but navigation was tied to a timetable, READACCS every two seconds whether or not the last pass was done. The alarms come from mixing the two. The timed half kept handing over work, and the ranked half ran out of room to queue it. Eyles and his colleagues later worked out "variable SERVICER, in which the guidance period was allowed to stretch if it needed to", so navigation could never pile up behind itself. It never flew. The emulator's **Scheduler design** switch runs all three on the same load; the two that never flew are our sketches, and the methods page lists what they assume.
+The program that flew mixed the two. Jobs took turns by rank, but navigation was tied to a timetable, READACCS every two seconds whether or not the last pass was done. The alarms come from mixing the two. The timed half kept handing over work, and the ranked half ran out of room to queue it. Eyles and his colleagues later worked out "variable SERVICER, in which the guidance period was allowed to stretch if it needed to", so navigation could never pile up behind itself. It never flew. The emulator's **Scheduler design** switch runs all three on the same load; the two that never flew are our sketches, and the methods page lists what they assume. Designers of real-time software still weigh the same trade, and [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md) follows it into today's flight software.
 
-The programmers wrote down what every long calculation cost, and they built a computer that could drop work when the seconds ran out. On 20 July 1969, about seven minutes before touchdown, it had to.
+The programmers priced every long calculation, ranked the work, capped the tries and decided in advance what to drop when the seconds ran out. On 20 July 1969, about seven minutes before touchdown, the computer dropped it and kept steering.
 
 ## Before publishing
 
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post05-math-against-the-clock-2026-12-04.md): 4 corrections; AGC spelled out, three comma fixes.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post05-math-against-the-clock-2026-12-04.md): long sentences split (104, 106, 131, 140, 142, 200), vague "it"s named, two pseudo-clefts and the "Here is how" setup cut.
 - [x] 2026-12-04 review fixes, each checked in the source: hook reframed (4.3 s is computing time with the beat off; 5 tries with it on); S40.9 named as the AVEGFLAG-on caller (P40-P47.agc:524-528, 1124-1126, 1155-1169); SOLNSW is not read by INITVEL; interpreter yields once per instruction word (INTERPRETER.agc:88-93; R30.agc:294-295); Waitlist is a software list; "flying the spacecraft" corrected (autopilot runs in interrupts); Lambert is rendezvous targeting, not ascent; job also yields by sleeping; "biggest so ranked low" cut; boxcar quote ellipsis restored; "a priori" restored (fact-check-2026-12-03 line 108); "seven was never the LM's" cut (Sundance306ish DEC 6); emulator orbit job labeled a stand-in; restart says what is kept; FINDVAC asks for a VAC area first (EXECUTIVE.agc:154-160); "seven minutes before touchdown"; Aldrin display-loss line moved to Program Alarm's ownership; deep dives moved to METHODS.
-- [ ] Owner call: headline. Keep "Math Against the Clock" (series title) or use the publisher's "Twenty Tries, Two Seconds: How Apollo 11's Computer Budgeted Its Math" for sharing.
+- [x] 2026-12-05 owner review applied: subtitle "How Apollo 11 implemented priority scheduling, interrupts and overflows on a limited compute budget"; body restructured around the modern concepts, each section opening with what a modern system does; "predicts" -> "calculates" (Kepler); "attitude" kept (the autopilot holds orientation, not height) with "which way it pointed" added.
+- [ ] Owner call: headline. Title kept as "Math Against the Clock"; the 2026-12-05 review set the subtitle only. The publisher's alternative was "Twenty Tries, Two Seconds: How Apollo 11's Computer Budgeted Its Math".
+- [ ] Post 15 refers to this post's section "Timetable or priority" by name; the heading is kept. Other section names changed on 2026-12-05.
 - [ ] Owner call: post 6 ("Program Alarm") should cut its own mechanism explanation to a link here (publisher's split: post 5 = mechanism, post 6 = the day).
 
 - [x] Every AGC quote copied from Virtual AGC b2608ca and checked with `python3 -I tools/check_quotes.py ../apollo12/virtualagc blog/16-math-against-the-clock.md`.
