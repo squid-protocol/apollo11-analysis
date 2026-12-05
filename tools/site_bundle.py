@@ -10,7 +10,7 @@ The droplet's nginx has `location ^~ /apollo-11/ { alias /var/www/apollo11/; ...
 and Cache-Control no-cache (config backup /etc/nginx/sites-available/gitgalaxy.bak-2026-12-05-apollo11).
 When the Draft label comes off: drop the noindex meta below and the X-Robots-Tag line on the server.
 Public copy only: strips HTML comments (EDITOR/OWNER notes) and "Before publishing" sections from the blog pages,
-adds a robots noindex meta to every page, writes an index page from blog/README.md's reading-order table,
+adds a robots noindex meta to every page, serves post 00 (the introduction) as the landing page,
 then crawls every local link and reports anything missing.
 """
 import html, pathlib, re, shutil, sys
@@ -85,60 +85,13 @@ def strip(text):
 for page in list((out / 'blog').rglob('*.html')):
     page.write_text(strip(page.read_text()))
 
-# index page from the README's reading-order table
-readme = (src / 'blog/README.md').read_text()
-table = readme.split('## The series, in reading order', 1)[1].split('\n## ', 1)[0]
-rows = []
-for line in table.splitlines():
-    cells = [c.strip() for c in line.strip().strip('|').split('|')]
-    if len(cells) >= 2 and cells[1].startswith('**'):
-        rows.append(('track', cells[1].strip('*'))); continue
-    if len(cells) < 4 or set(cells[0]) <= set('-: ') or cells[0] == '#': continue
-    m = re.match(r'\[(.+?)\]\(([^)]+)\.md\)(.*)', cells[1])
-    if not m: continue
-    title, target, extra = m.groups()
-    blurb = re.sub(r'\s*Draft.*$', '', cells[3])
-    blurb = re.sub(r'\s*Frame:.*$', '', blurb)
-    inter = re.sub(r'\]\(\.\./([^)]+)\)', r'](\1)', cells[4]) if len(cells) > 4 else ''
-    rows.append(('post', cells[0], title, f'blog/{target}.html', extra.strip(), blurb, inter))
-def md_links(s):
-    s = html.escape(s, quote=False)
-    return re.sub(r'\[([^\]]+)\]\(([^)]+)\)', lambda m: m.group(1) if m.group(2).endswith('.md') else f'<a href="{m.group(2)}">{m.group(1)}</a>', s)
-items = []
-for r in rows:
-    if r[0] == 'track':
-        items.append(f'</ol>\n<h2>{html.escape(r[1])}</h2>\n<ol class="series">')
-    else:
-        _, n, title, href, extra, blurb, inter = r
-        x = f' <span class="extra">{html.escape(extra)}</span>' if extra else ''
-        i = f'<br><span class="inter">Try it: {md_links(inter)}</span>' if inter.strip() and inter.strip().lower() != 'none' else ''
-        items.append(f'<li value="{re.sub(r"[^0-9]", "", n) or 0}"><a href="{href}">{html.escape(title)}</a>{x}<br>{md_links(blurb)}{i}</li>')
-body = '<ol class="series">\n' + '\n'.join(items) + '\n</ol>'
-body = body.replace('<ol class="series">\n</ol>\n', '')
-index = f'''<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Apollo 11, read from its code</title>
-<link rel="stylesheet" href="tools/article.css">
-<style>ol.series{{padding-left:1.6em}} ol.series li{{margin:0 0 1em}} .extra,.inter{{color:#666;font-size:.95em}}</style>
-</head>
-<body>
-<header><h1 class="title">Apollo 11, read from its code</h1>
-<p class="subtitle">A series about the software that flew Apollo 11, built on the 1969 source code itself.</p></header>
-<blockquote><p><strong>Draft.</strong> These posts are drafts and still changing. Every quotation of the Apollo code is copied from the
-<a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a> transcription (commit b2608ca) and linked to its lines.</p></blockquote>
-<p>Start anywhere. If you only read one, read <a href="blog/04-program-alarm.html">Program Alarm</a>.
-How we measured: <a href="blog/methods/index.html">methods</a> and a <a href="blog/methods/glossary.html">glossary</a>.
-The work behind it: <a href="https://github.com/squid-protocol/apollo11-analysis">squid-protocol/apollo11-analysis</a>.</p>
-{body}
-<p><a href="https://gitgalaxy.io/">GitGalaxy</a></p>
-</body>
-</html>
-'''
-(out / 'index.html').write_text(index)
+# the landing page is post 00 itself, with its relative links rewritten to work from the series root
+intro = out / 'blog/00-introduction.html'
+def reroot(m):
+    attr, u = m.group(1), m.group(2)
+    if re.match(r'^[a-z]+:', u) or u.startswith(('#', '/', '//')): return m.group(0)
+    return f'{attr}="{pathlib.PurePosixPath(*pathlib.PurePosixPath("blog", u).parts) if not u.startswith("../") else u[3:]}"'
+(out / 'index.html').write_text(re.sub(r'(src|href)="([^"]+)"', reroot, intro.read_text()))
 
 # the repo's planning index is not public: send it to the series index
 if (out / 'blog/README.html').exists():

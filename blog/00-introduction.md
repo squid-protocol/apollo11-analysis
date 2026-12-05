@@ -10,6 +10,8 @@ theme after the series-framing review (blog/reviews/series-framing-2026-12-05/).
 source, in the post it links to; this page adds no new claim.
 -->
 
+> **Draft.** These posts are drafts and still changing. Every quotation of the Apollo code is copied from the Virtual AGC transcription (commit b2608ca) and linked to its lines.
+
 Apollo 11 flew on two programs, one in each spacecraft's guidance computer: Comanche 055 in the command module and Luminary 099 in the lunar module. Their source code is public, transcribed line by line from printed listings by the Virtual AGC project. We took it apart the way an engineer reads someone else's product, routine by routine, with a code scanner and by eye. Read that closely, the code tells three stories.
 
 Each guidance computer held its programs in 36,864 words (about 72 KB) of memory, woven into wire before launch and impossible to change in flight. Everything that changed during the flight, from the spacecraft's position to the crew's last keystroke, had to fit in 2,048 words more. The processor could not multiply two vectors or move a decimal point. There was no operating system of the kind you know, no files, no disk and no library of other people's code to call. The programmers built every tool they needed, and the first five posts take those tools apart to see how each one got around something the hardware would not do.
