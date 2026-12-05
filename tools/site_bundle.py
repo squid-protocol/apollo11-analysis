@@ -97,6 +97,67 @@ def reroot(m):
 if (out / 'blog/README.html').exists():
     (out / 'blog/README.html').write_text('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../index.html"><title>Apollo 11, read from its code</title></head>\n<body><p><a href="../index.html">Apollo 11, read from its code</a></p></body></html>\n')
 
+# ---- dark site theme (gitgalaxy.io): stylesheet, site header/footer, charts recoloured for the dark ground ----
+shutil.copy2(src / 'tools/site/apollo.css', out / 'apollo.css')
+BASE = '/apollo-11/'
+# one pass over every hex colour: light-ground greys and series hues -> their dark-ground steps
+NEUTRAL = {
+    '#fff': '#07080d', '#ffffff': '#07080d', 'white': '#07080d', '#fdfdfd': '#07080d', '#fafafa': '#07080d',
+    '#f4f4f4': '#121722', '#f3f3f3': '#121722',
+    '#eee': '#1c2230', '#eeeeee': '#1c2230', '#e8e8e8': '#1c2230', '#e6e6e6': '#1c2230', '#e4e4e4': '#1c2230',
+    '#ddd': '#2e3644', '#dddddd': '#2e3644', '#d0d0d0': '#2e3644', '#ccc': '#2e3644', '#cccccc': '#2e3644',
+    '#bbb': '#4a5563', '#bbbbbb': '#4a5563', '#aaa': '#5b6673', '#aaaaaa': '#5b6673',
+    '#999': '#7f8b97', '#999999': '#7f8b97', '#9a9a9a': '#7f8b97', '#888': '#7f8b97', '#888888': '#7f8b97',
+    '#777': '#9aa6b1', '#777777': '#9aa6b1', '#767676': '#9aa6b1', '#666': '#9aa6b1', '#666666': '#9aa6b1', '#5f5f5f': '#9aa6b1',
+    '#555': '#b7c1ca', '#555555': '#b7c1ca', '#444': '#c4ccd4', '#444444': '#c4ccd4', '#3d3d3d': '#c4ccd4',
+    '#222': '#e8eef2', '#222222': '#e8eef2', '#1f1f1f': '#e8eef2', '#191919': '#e8eef2', '#1a1a1a': '#e8eef2',
+    '#141814': '#e8eef2', '#000': '#e8eef2', '#000000': '#e8eef2', 'black': '#e8eef2',
+}
+SERIES = {
+    '#2a6db0': '#4f9be8', '#4a8fd4': '#5fa6ee', '#2563c9': '#4d8eea', '#257de0': '#338ced',
+    '#b5651d': '#e8913f', '#e08a3c': '#ef9a4c', '#b3261e': '#eb6263', '#8a5cc7': '#a98be8',
+    '#5b3fc4': '#9887ef', '#6a4ce2': '#9887ef', '#008a17': '#0aac23', '#ee7fac': '#e24d8b',
+    '#f47230': '#e76624', '#00b894': '#00a888', '#a9b4c4': '#56606e',
+    # post 01's drawings: label inks and pale shape fills
+    '#556': '#b7c1ca', '#6e5420': '#e0b860', '#7a5a10': '#e0b860', '#b07a10': '#e0a830', '#2f7d4a': '#5fd08a',
+    '#7a4a9a': '#c39be8', '#c0392b': '#eb6263', '#c8ccd6': '#4a5466', '#d9dde6': '#2e3644', '#eceef3': '#1c2230',
+    '#eef3fa': '#0f1622', '#eef7f0': '#0f1a14', '#fff8e6': '#1a160c', '#f3e3b4': '#3a3018', '#f7f7f7': '#121722',
+}
+PER_FILE = {  # an ordinal blue ramp keeps "more" brightest on the dark ground
+    '08-tenants.svg': {'#b6d5f8': '#0f4a96', '#6aabf1': '#1b64be', '#257de0': '#338ced', '#1b64be': '#6aabf1', '#0e3d7e': '#b6d5f8'},
+}
+COLOR = re.compile(r'#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|\b(?:white|black)\b')
+def recolour(svg, extra=None):
+    m = {**NEUTRAL, **SERIES, **(extra or {})}
+    svg = re.sub(r"Georgia,\s*(?:'Times New Roman',\s*)?serif", 'system-ui,-apple-system,Segoe UI,Roboto,sans-serif', svg)
+    return COLOR.sub(lambda c: m.get(c.group(0).lower(), c.group(0)), svg)
+for f in (out / 'blog/img').glob('*.svg'):
+    f.write_text(recolour(f.read_text(), PER_FILE.get(f.name)))
+HEADER = ('<a class="skip" href="#main">Skip to content</a>\n<header class="site-header">\n<a class="brand" href="/">GitGalaxy</a>\n'
+          '<nav aria-label="Site">\n<a href="/">Viewer</a>\n<a href="/blog/">Blog</a>\n'
+          f'<a href="{BASE}" aria-current="page">Apollo 11</a>\n'
+          '<a href="https://github.com/squid-protocol/apollo11-analysis">GitHub</a>\n</nav>\n</header>\n<main id="main">\n')
+FOOTER = (f'</main>\n<footer class="site-footer"><a href="{BASE}">Apollo 11, read from its code</a> · a GitGalaxy series · draft<br>'
+          'Apollo source: <a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a> transcription, commit b2608ca</footer>\n')
+INTERACTIVE = {'emulator', 'viewer', 'bugs', 'eggs', 'interpreter', 'lineage', 'memory'}
+for page in out.rglob('*.html'):
+    rel = page.relative_to(out)
+    t = page.read_text(errors='replace')
+    if rel.parts[0] in INTERACTIVE:
+        # their own dark palette (DSKY green), on the site's ground
+        t = re.sub(r'<html([^>]*)>', lambda m: m.group(0) if 'data-theme' in m.group(1) else f'<html{m.group(1)} data-theme="dark">', t, count=1)
+        t = t.replace('</head>', '<style>:root{--bg:#010103!important;--paper:#07080d!important}</style>\n</head>', 1)
+        page.write_text(t); continue
+    if 'http-equiv="refresh"' in t: continue
+    t = re.sub(r'<link rel="stylesheet" href="[^"]*article\.css"\s*/?>', f'<link rel="stylesheet" href="{BASE}apollo.css">', t)
+    if 'apollo.css' not in t:
+        t = t.replace('</head>', f'<link rel="stylesheet" href="{BASE}apollo.css">\n</head>', 1)
+    t = t.replace('</head>', '<meta name="theme-color" content="#010103">\n</head>', 1)
+    t = re.sub(r'<svg\b.*?</svg>', lambda m: recolour(m.group(0)), t, flags=re.S)
+    t = re.sub(r'<body([^>]*)>', lambda m: f'<body{m.group(1)}>\n' + HEADER, t, count=1)
+    t = t.replace('</body>', FOOTER + '</body>', 1)
+    page.write_text(t)
+
 # noindex on every page
 for page in out.rglob('*.html'):
     t = page.read_text(errors='replace')
