@@ -28,9 +28,8 @@
 <header id="title-block-header">
 <h1 class="title">The Fourth Astronaut</h1>
 <p class="subtitle">Apollo 11 was flown by a 72 KB computer that you
-talked to in verbs and nouns. Where it sat, what it was made of, how the
-crew spoke to it, and what its code was saying at each moment of the
-flight.</p>
+talked to in verbs and nouns. This is how it worked and what it did
+during its voyage.</p>
 </header>
 <!--
 DRAFT for gitgalaxy.io: series post 1 of 12 (Part 1, "The machine"). Planning copy, kept in the repo.
@@ -56,17 +55,9 @@ name their sources.</p>
 </blockquote>
 <p>Each of Apollo 11’s two guidance computers held its programs in 72 KB
 of memory, woven into wire before launch and impossible to change in
-flight. If your life depended on that code, would its programming be
-engineering, or faith? Would you go to space armed with less than one
-emoji’s worth of data?</p>
-<p>The crew of Apollo 11 did, if you count the emoji’s picture. Typed as
-text, an emoji is tiny: 4 bytes. The picture a screen draws for it can
-be far bigger. Google’s free Noto Emoji set has a 3D-style rocket; at
-512 by 512 pixels, saved as a PNG file, it is 210,440 bytes. All the
-program memory in each guidance computer was 73,728 bytes. That one
-picture of a rocket is almost three times the size of the programs that
-flew Apollo 11’s spacecraft to the Moon and back.<a href="#fn1"
-class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+flight. Would you go to space armed with less than one emoji’s worth of
+data?<a href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a></p>
 <figure>
 <img src="img/06-rocket-emoji-noto-3d-512.png" width="160" alt="A cartoon rocket emoji, blue and silver with orange flames">
 <figcaption>
@@ -223,11 +214,10 @@ elsewhere by 1966 (Oettinger, president's letter, CACM vol. 9 no. 8, Aug 1966; A
 1968 conference; Hamilton herself wrote that the work "would become known years later as 'software engineering'"
 (IEEE Software, 2018: https://wehackthemoon.com/sites/default/files/2019-07/what-the-errors-tell-us-3%20%281%29.pdf p. 1).
 Restore it here as a footnote if the owner wants it in the post. -->
-<p>Her team chose engineering over faith. They planned for every failure
-they could imagine, and tested until the plan held. What that looked
-like in the code is the subject of posts 7 to 9 (<a
-href="05-when-to-give-up.html">Carry On, The Only Way Home, “Never Would
-Happen”</a>).</p>
+<p>Her team planned for every failure they could imagine, and tested
+until the plan held. What that looked like in the code is the subject of
+posts 7 to 9 (<a href="05-when-to-give-up.html">Carry On, The Only Way
+Home, “Never Would Happen”</a>).</p>
 <p>We can read their work because people typed it back in. The Virtual
 AGC project transcribed the MIT printouts by hand, page by page, so the
 full source of both programs can now be read, assembled and run.</p>
@@ -386,10 +376,9 @@ LIGHTS” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L46">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:46</a>).
 The name was a programmers’ joke about a box of buttons and blinking
 lights. The Pinball file is the second-largest of Luminary 099’s 89
-source files, each one section of the printed listing. It has 2,460
-lines of code, not counting blank lines and comments, plus a noun table
-of 589 more. Together that is about one line in every thirteen of the
-whole program.</p>
+source files. It has 2,460 lines of code, not counting blank lines and
+comments, plus a noun table of 589 more. Together that is about one line
+in every thirteen of the whole program.</p>
 <p>Every command was a two-word sentence: a <strong>verb</strong> (what
 to do) and a <strong>noun</strong> (what to do it to). Each is a
 two-digit number. To watch the slant range to the landing site, the crew
@@ -713,13 +702,12 @@ $('vn-vsel').value=16; $('vn-nsel').value=68; show();
 })();
 </script>
 </details>
-<h2 id="the-flight-moment-by-moment">7. The flight, moment by
-moment</h2>
-<p>The cartoon below is the whole flight. It is not to scale: the Moon
-is about 30 Earth-widths away, and the spacecraft would be invisible at
-any honest scale. The program numbers, though, are real: each is a
-program in the code that flew. After the video comes the same flight in
-words, with a few lines of the code that ran it.</p>
+<h2 id="what-the-agc-did-across-different-flight-stages">7. What the AGC
+did across different flight stages</h2>
+<p>The cartoon below is the whole flight. It is not to scale. I
+challenged myself to make it smaller than the Apollo 11 memory
+footprint; I failed. This lame video is six times the size of the Moon
+landing software.</p>
 <figure>
 <video src="img/06-mission.mp4" controls muted loop playsinline preload="metadata" width="960" height="560" style="width:100%;height:auto" aria-label="Cartoon of the Apollo 11 mission: launch, Earth orbit, coast to the Moon, lunar orbit, undocking, powered descent with program alarms, landing, liftoff, rendezvous, the trip home and splashdown. A panel under each scene shows the mission time and what the command module and lunar module computers were running."></video>
 <figcaption>Apollo 11, launch to splashdown, with the program each computer was running (about one minute, no sound). The command module computer is blue, the lunar module computer orange. Not to scale.</figcaption>
@@ -1001,9 +989,9 @@ phase table moved to the methods-page comment; verb/noun reference in a
 fold-out box.</label></li>
 <li><label><input type="checkbox" />Owner calls kept from the review
 (middle path): emoji opening kept with the caveat in the text;
-“engineering or faith” kept, “the void” removed; closing “let go” line
-kept. Change any of these if you prefer the reviewers’
-version.</label></li>
+“engineering or faith” cut by the owner (2026-12-05), “the void”
+removed; closing “let go” line kept. Change any of these if you prefer
+the reviewers’ version.</label></li>
 <li><label><input type="checkbox" />The verb/noun picker: spot-check ten
 verdicts against the Virtual AGC simulator (yaAGC + DSKY).</label></li>
 <li><label><input type="checkbox" />The animation: owner check for
@@ -1062,9 +1050,16 @@ picker).</li>
 role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>How big the picture is depends on the emoji set and the
-size. We measured the file <code>3D/png/512/emoji_u1f680.png</code>
-(U+1F680, ROCKET) in Google’s <a
+<li id="fn1"><p>The crew of Apollo 11 did, if you count the emoji’s
+picture. Typed as text, an emoji is tiny: 4 bytes. The picture a screen
+draws for it can be far bigger. Google’s free Noto Emoji set has a
+3D-style rocket; at 512 by 512 pixels, saved as a PNG file, it is
+210,440 bytes. All the program memory in each guidance computer was
+73,728 bytes. That one picture of a rocket is almost three times the
+size of the programs that flew Apollo 11’s spacecraft to the Moon and
+back. How big the picture is depends on the emoji set and the size. We
+measured the file <code>3D/png/512/emoji_u1f680.png</code> (U+1F680,
+ROCKET) in Google’s <a
 href="https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png">noto-emoji
 repository</a> at commit 99701e0 (26 October 2026): 210,440 bytes, and
 210,440 ÷ 73,728 = 2.85. The 73,728 counts every bit of the AGC’s

@@ -44,16 +44,9 @@ lunar module (Virtual AGC transcription, commit b2608ca).</p>
 </blockquote>
 <p>Each of Apollo 11’s two guidance computers held its programs in 72 KB
 of memory, woven into wire before launch and impossible to change in
-flight. If your life depended on that code, would its programming be
-engineering, or faith? Would you go to space armed with less than one
-emoji’s worth of data?</p>
-<p>The crew of Apollo 11 did, if you count the emoji’s picture. Typed as
-text, an emoji is tiny: 4 bytes. The picture a screen draws for it can
-be far bigger. Google’s free Noto Emoji set has a 3D-style rocket; at
-512 by 512 pixels, saved as a PNG file, it is 210,440 bytes. All the
-program memory in each guidance computer was 73,728 bytes. That one
-picture of a rocket is almost three times the size of the programs that
-flew Apollo 11’s spacecraft to the Moon and back.</p>
+flight. Would you go to space armed with less than one emoji’s worth of
+data?<a href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a></p>
 <figure>
 <img src="img/06-rocket-emoji-noto-3d-512.png" width="160" alt="A cartoon rocket emoji, blue and silver with orange flames">
 <figcaption>
@@ -109,11 +102,10 @@ engineering’ to distinguish it from hardware and other kinds of
 engineering” (<a
 href="https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007">MIT
 News</a>). She died on 30 September 2026, at 90.</p>
-<p>Her team chose engineering over faith. They planned for every failure
-they could imagine, and tested until the plan held. What that looked
-like in the code is the subject of posts 7 to 9 (<a
-href="05-when-to-give-up.html">Carry On, The Only Way Home, “Never Would
-Happen”</a>).</p>
+<p>Her team planned for every failure they could imagine, and tested
+until the plan held. What that looked like in the code is the subject of
+posts 7 to 9 (<a href="05-when-to-give-up.html">Carry On, The Only Way
+Home, “Never Would Happen”</a>).</p>
 <p>We can read their work because people typed it back in. The Virtual
 AGC project transcribed the MIT printouts by hand, page by page, so the
 full source of both programs can now be read, assembled and run.</p>
@@ -231,9 +223,10 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_
 <p>Every verb family, the pairs Pinball refuses and a DSKY you can try
 are in <a href="06-the-fourth-astronaut.html">the full version</a>.</p>
 <h2 id="the-flight-in-brief">7. The flight in brief</h2>
-<p>The cartoon below is the whole flight. It is not to scale: the Moon
-is about 30 Earth-widths away. The program numbers, though, are real:
-each is a program in the code that flew.</p>
+<p>The cartoon below is the whole flight. It is not to scale. I
+challenged myself to make it smaller than the Apollo 11 memory
+footprint; I failed. This lame video is six times the size of the Moon
+landing software.</p>
 <figure>
 <video src="img/06-mission.mp4" controls muted loop playsinline preload="metadata" width="960" height="560" style="width:100%;height:auto" aria-label="Cartoon of the Apollo 11 mission: launch, Earth orbit, coast to the Moon, lunar orbit, undocking, powered descent with program alarms, landing, liftoff, rendezvous, the trip home and splashdown. A panel under each scene shows the mission time and what the command module and lunar module computers were running."></video>
 <figcaption>Apollo 11, launch to splashdown, with the program each computer was running (about one minute, no sound). The command module computer is blue, the lunar module computer orange. Not to scale.</figcaption>
@@ -361,5 +354,30 @@ opening).</li>
 <li>Generated here: <code>tools/mission_gif.py</code> (the
 animation).</li>
 </ul>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>The crew of Apollo 11 did, if you count the emoji’s
+picture. Typed as text, an emoji is tiny: 4 bytes. The picture a screen
+draws for it can be far bigger. Google’s free Noto Emoji set has a
+3D-style rocket; at 512 by 512 pixels, saved as a PNG file, it is
+210,440 bytes. All the program memory in each guidance computer was
+73,728 bytes. That one picture of a rocket is almost three times the
+size of the programs that flew Apollo 11’s spacecraft to the Moon and
+back. How big the picture is depends on the emoji set and the size. We
+measured the file <code>3D/png/512/emoji_u1f680.png</code> (U+1F680,
+ROCKET) in Google’s <a
+href="https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png">noto-emoji
+repository</a> at commit 99701e0 (26 October 2026): 210,440 bytes, and
+210,440 ÷ 73,728 = 2.85. The 73,728 counts every bit of the AGC’s
+program memory, including a check bit in each word (see the next note).
+Other versions of the same rocket are smaller. The flat (2D) picture at
+the same size is 36,067 bytes, about half the program memory. The small
+rocket built into the Noto Color Emoji font (version 2.047, as installed
+on Ubuntu 24.04) is 3,273 bytes.<a href="#fnref1" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
 </body>
 </html>

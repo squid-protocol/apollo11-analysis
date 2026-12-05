@@ -10,14 +10,14 @@ quote here comes from that long version, copied exactly. Edit facts in the long 
 
 > **Draft.** Part 1 of 12, the short version. The full field guide, with the memory charts, the verb and noun tables, a DSKY to try and every phase of the flight, is [The Fourth Astronaut](06-the-fourth-astronaut.md). Code quotes come from Comanche 055 in the command module and Luminary 099 in the lunar module (Virtual AGC transcription, commit b2608ca).
 
-Each of Apollo 11's two guidance computers held its programs in 72 KB of memory, woven into wire before launch and impossible to change in flight. If your life depended on that code, would its programming be engineering, or faith? Would you go to space armed with less than one emoji's worth of data?
-
-The crew of Apollo 11 did, if you count the emoji's picture. Typed as text, an emoji is tiny: 4 bytes. The picture a screen draws for it can be far bigger. Google's free Noto Emoji set has a 3D-style rocket; at 512 by 512 pixels, saved as a PNG file, it is 210,440 bytes. All the program memory in each guidance computer was 73,728 bytes. That one picture of a rocket is almost three times the size of the programs that flew Apollo 11's spacecraft to the Moon and back.
+Each of Apollo 11's two guidance computers held its programs in 72 KB of memory, woven into wire before launch and impossible to change in flight. Would you go to space armed with less than one emoji's worth of data?[^emoji]
 
 <figure>
 <img src="img/06-rocket-emoji-noto-3d-512.png" width="160" alt="A cartoon rocket emoji, blue and silver with orange flames">
 <figcaption>This picture of a rocket: 210,440 bytes. The programs that flew each of Apollo 11's spacecraft: 73,728. Rocket emoji from Google's <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, Apache License 2.0.</figcaption>
 </figure>
+
+[^emoji]: The crew of Apollo 11 did, if you count the emoji's picture. Typed as text, an emoji is tiny: 4 bytes. The picture a screen draws for it can be far bigger. Google's free Noto Emoji set has a 3D-style rocket; at 512 by 512 pixels, saved as a PNG file, it is 210,440 bytes. All the program memory in each guidance computer was 73,728 bytes. That one picture of a rocket is almost three times the size of the programs that flew Apollo 11's spacecraft to the Moon and back. How big the picture is depends on the emoji set and the size. We measured the file `3D/png/512/emoji_u1f680.png` (U+1F680, ROCKET) in Google's [noto-emoji repository](https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png) at commit 99701e0 (26 October 2026): 210,440 bytes, and 210,440 ÷ 73,728 = 2.85. The 73,728 counts every bit of the AGC's program memory, including a check bit in each word (see the next note). Other versions of the same rocket are smaller. The flat (2D) picture at the same size is 36,067 bytes, about half the program memory. The small rocket built into the Noto Color Emoji font (version 2.047, as installed on Ubuntu 24.04) is 3,273 bytes.
 
 Typed as text, though, an emoji is 4 bytes, and the program memory had room for about 18,000 of them.
 
@@ -39,7 +39,7 @@ The computers were designed at the MIT Instrumentation Laboratory and built by R
 
 The programs were written at MIT. Margaret Hamilton led the lab's onboard flight software, later as director of its Software Engineering Division. In her words, she "began to use the term 'software engineering' to distinguish it from hardware and other kinds of engineering" ([MIT News](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)). She died on 30 September 2026, at 90.
 
-Her team chose engineering over faith. They planned for every failure they could imagine, and tested until the plan held. What that looked like in the code is the subject of posts 7 to 9 ([Carry On, The Only Way Home, "Never Would Happen"](05-when-to-give-up.md)).
+Her team planned for every failure they could imagine, and tested until the plan held. What that looked like in the code is the subject of posts 7 to 9 ([Carry On, The Only Way Home, "Never Would Happen"](05-when-to-give-up.md)).
 
 We can read their work because people typed it back in. The Virtual AGC project transcribed the MIT printouts by hand, page by page, so the full source of both programs can now be read, assembled and run.
 
@@ -102,7 +102,7 @@ Every verb family, the pairs Pinball refuses and a DSKY you can try are in [the 
 
 ## 7. The flight in brief
 
-The cartoon below is the whole flight. It is not to scale: the Moon is about 30 Earth-widths away. The program numbers, though, are real: each is a program in the code that flew.
+The cartoon below is the whole flight. It is not to scale. I challenged myself to make it smaller than the Apollo 11 memory footprint; I failed. This lame video is six times the size of the Moon landing software.
 
 ```{=html}
 <figure>

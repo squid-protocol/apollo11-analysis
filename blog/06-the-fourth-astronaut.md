@@ -1,6 +1,6 @@
 ---
 title: "The Fourth Astronaut"
-subtitle: "Apollo 11 was flown by a 72 KB computer that you talked to in verbs and nouns. Where it sat, what it was made of, how the crew spoke to it, and what its code was saying at each moment of the flight."
+subtitle: "Apollo 11 was flown by a 72 KB computer that you talked to in verbs and nouns. This is how it worked and what it did during its voyage."
 ---
 
 <!--
@@ -21,16 +21,14 @@ posts 7 to 9 to 05-when-to-give-up.md.
 
 > **Draft.** Program numbers, verb and noun meanings and code quotes come from the two programs that flew on Apollo 11: Comanche 055 in the command module and Luminary 099 in the lunar module (Virtual AGC transcription, commit b2608ca). Hardware figures and mission times name their sources.
 
-Each of Apollo 11's two guidance computers held its programs in 72 KB of memory, woven into wire before launch and impossible to change in flight. If your life depended on that code, would its programming be engineering, or faith? Would you go to space armed with less than one emoji's worth of data?
-
-The crew of Apollo 11 did, if you count the emoji's picture. Typed as text, an emoji is tiny: 4 bytes. The picture a screen draws for it can be far bigger. Google's free Noto Emoji set has a 3D-style rocket; at 512 by 512 pixels, saved as a PNG file, it is 210,440 bytes. All the program memory in each guidance computer was 73,728 bytes. That one picture of a rocket is almost three times the size of the programs that flew Apollo 11's spacecraft to the Moon and back.[^emoji]
+Each of Apollo 11's two guidance computers held its programs in 72 KB of memory, woven into wire before launch and impossible to change in flight. Would you go to space armed with less than one emoji's worth of data?[^emoji]
 
 <figure>
 <img src="img/06-rocket-emoji-noto-3d-512.png" width="160" alt="A cartoon rocket emoji, blue and silver with orange flames">
 <figcaption>This picture of a rocket: 210,440 bytes. The programs that flew each of Apollo 11's spacecraft: 73,728. Rocket emoji from Google's <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, Apache License 2.0.</figcaption>
 </figure>
 
-[^emoji]: How big the picture is depends on the emoji set and the size. We measured the file `3D/png/512/emoji_u1f680.png` (U+1F680, ROCKET) in Google's [noto-emoji repository](https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png) at commit 99701e0 (26 October 2026): 210,440 bytes, and 210,440 ÷ 73,728 = 2.85. The 73,728 counts every bit of the AGC's program memory, including a check bit in each word (see the next note). Other versions of the same rocket are smaller. The flat (2D) picture at the same size is 36,067 bytes, about half the program memory. The small rocket built into the Noto Color Emoji font (version 2.047, as installed on Ubuntu 24.04) is 3,273 bytes.
+[^emoji]: The crew of Apollo 11 did, if you count the emoji's picture. Typed as text, an emoji is tiny: 4 bytes. The picture a screen draws for it can be far bigger. Google's free Noto Emoji set has a 3D-style rocket; at 512 by 512 pixels, saved as a PNG file, it is 210,440 bytes. All the program memory in each guidance computer was 73,728 bytes. That one picture of a rocket is almost three times the size of the programs that flew Apollo 11's spacecraft to the Moon and back. How big the picture is depends on the emoji set and the size. We measured the file `3D/png/512/emoji_u1f680.png` (U+1F680, ROCKET) in Google's [noto-emoji repository](https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png) at commit 99701e0 (26 October 2026): 210,440 bytes, and 210,440 ÷ 73,728 = 2.85. The 73,728 counts every bit of the AGC's program memory, including a check bit in each word (see the next note). Other versions of the same rocket are smaller. The flat (2D) picture at the same size is 36,067 bytes, about half the program memory. The small rocket built into the Noto Color Emoji font (version 2.047, as installed on Ubuntu 24.04) is 3,273 bytes.
 
 ## 1. Smaller than an emoji
 
@@ -125,7 +123,7 @@ elsewhere by 1966 (Oettinger, president's letter, CACM vol. 9 no. 8, Aug 1966; A
 (IEEE Software, 2018: https://wehackthemoon.com/sites/default/files/2019-07/what-the-errors-tell-us-3%20%281%29.pdf p. 1).
 Restore it here as a footnote if the owner wants it in the post. -->
 
-Her team chose engineering over faith. They planned for every failure they could imagine, and tested until the plan held. What that looked like in the code is the subject of posts 7 to 9 ([Carry On, The Only Way Home, "Never Would Happen"](05-when-to-give-up.md)).
+Her team planned for every failure they could imagine, and tested until the plan held. What that looked like in the code is the subject of posts 7 to 9 ([Carry On, The Only Way Home, "Never Would Happen"](05-when-to-give-up.md)).
 
 We can read their work because people typed it back in. The Virtual AGC project transcribed the MIT printouts by hand, page by page, so the full source of both programs can now be read, assembled and run.
 
@@ -264,7 +262,7 @@ The printout of the lunar module program that we read today is stamped with the 
 
 ## 6. Talking to it: Pinball, verbs and nouns
 
-The crew talked to the AGC through the DSKY, and the program behind the DSKY was called, in the source itself, "PINBALL GAME BUTTONS AND LIGHTS" ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:46](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L46)). The name was a programmers' joke about a box of buttons and blinking lights. The Pinball file is the second-largest of Luminary 099's 89 source files, each one section of the printed listing. It has 2,460 lines of code, not counting blank lines and comments, plus a noun table of 589 more. Together that is about one line in every thirteen of the whole program.
+The crew talked to the AGC through the DSKY, and the program behind the DSKY was called, in the source itself, "PINBALL GAME BUTTONS AND LIGHTS" ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:46](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L46)). The name was a programmers' joke about a box of buttons and blinking lights. The Pinball file is the second-largest of Luminary 099's 89 source files. It has 2,460 lines of code, not counting blank lines and comments, plus a noun table of 589 more. Together that is about one line in every thirteen of the whole program.
 
 Every command was a two-word sentence: a **verb** (what to do) and a **noun** (what to do it to). Each is a two-digit number. To watch the slant range to the landing site, the crew keyed:
 
@@ -422,9 +420,9 @@ $('vn-vsel').value=16; $('vn-nsel').value=68; show();
 
 </details>
 
-## 7. The flight, moment by moment
+## 7. What the AGC did across different flight stages
 
-The cartoon below is the whole flight. It is not to scale: the Moon is about 30 Earth-widths away, and the spacecraft would be invisible at any honest scale. The program numbers, though, are real: each is a program in the code that flew. After the video comes the same flight in words, with a few lines of the code that ran it.
+The cartoon below is the whole flight. It is not to scale. I challenged myself to make it smaller than the Apollo 11 memory footprint; I failed. This lame video is six times the size of the Moon landing software.
 
 ```{=html}
 <figure>
@@ -573,7 +571,7 @@ And: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-
 - [x] Emoji opening: the named Noto 3D rocket is shown on the page with an Apache-2.0 credit (owner, 2026-12-03); licence note in `img/06-rocket-emoji-noto-3d-512.LICENSE.txt`.
 - [x] Phone comparisons dropped (review pass, 2026-12-03): the photo and phone-RAM bars had no source and read as the old phone-vs-Apollo trope.
 - [x] Review pass 2026-12-03 (`reviews/post01-the-fourth-astronaut-2026-12-03.md`) applied: P72-P75 are the passive-vehicle versions (P34-P35,_P74-P75.agc:127-131), rescue = P32-P35; one outbound correction on the SPS (MR Table 7-III, 26:44:58, 20.9 ft/s) and one homebound on the RCS = P41 (MR §7.4.9, 150:29:57, 4.8 ft/s); binary point; DOI 101:36:14 (MR Table 3-I); "in", not "under the floor of", the lower equipment bay; restart wording; 25,000 ft radar line dropped; ICs from R-700 Vol. III pp. 12-13 and Table 2-I (5,600 gates, 2,800 packages); V99/PRO/V34 from BURN, BABY, BURN 782-787 and 823-826; DSKY widget no longer blinks COMP ACTY and says the verb/noun numbers flash; phase table moved to the methods-page comment; verb/noun reference in a fold-out box.
-- [ ] Owner calls kept from the review (middle path): emoji opening kept with the caveat in the text; "engineering or faith" kept, "the void" removed; closing "let go" line kept. Change any of these if you prefer the reviewers' version.
+- [ ] Owner calls kept from the review (middle path): emoji opening kept with the caveat in the text; "engineering or faith" cut by the owner (2026-12-05), "the void" removed; closing "let go" line kept. Change any of these if you prefer the reviewers' version.
 - [ ] The verb/noun picker: spot-check ten verdicts against the Virtual AGC simulator (yaAGC + DSKY).
 - [ ] The animation: owner check for cheesiness level. NEW idea from the outline, not built: a clickable phase strip that shows each phase's line of code.
 - [ ] Retarget links to other posts when the series is published (see the note at the top).
