@@ -36,6 +36,8 @@ DECIDED (owner 2026-12-03 late): the Rankin check prints the lines-inside-routin
 
 </div>
 
+All 15 programs were scanned with [GitGalaxy](https://github.com/squid-protocol/gitgalaxy), our own code scanner, which finds every routine in each. Our scripts then lined up each routine's code from program to program; the [lineage viewer](../lineage/index.html) shows the result.
+
 ## A room with no code
 
 When Apollo 8 left for the Moon in December 1968, its command module program kept a room for code it did not have. Its rendezvous file is headed "LOG SECTION - P32-P35, P72-P75" ([Colossus 237, P34-P35,_P74-P75.agc, line 22](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/P34-P35,_P74-P75.agc#L22)). Its memory map sets aside "RENDEZVOUS GUIDANCE STORAGE" for P32 to P35 ([line 3879](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ERASABLE_ASSIGNMENTS.agc#L3879)), and its alarm list names an alarm for P32 ([ASSEMBLY_AND_OPERATION_INFORMATION.agc, line 885](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L885)). P32 and P33 plan two of the engine burns in a rendezvous chase (the CSI and CDH burns), and their code is nowhere in it.

@@ -257,6 +257,8 @@ The arrangement stayed fragile. In May 1970 a TRW review of a later revision, Lu
 
 ## Try it
 
+The map below joins two sources: the memory assignments in the Apollo source, and [GitGalaxy](https://github.com/squid-protocol/gitgalaxy)'s scan of which routine uses each name.
+
 <!-- EDITOR: on phones, a screenshot linking to the map instead of the iframe (publisher review). Needs ../memory/ deployed next to the article. -->
 
 <iframe src="../memory/index.html#Comanche055/E5,1610" title="Apollo 11 memory map" width="100%" height="1150" style="border:0"></iframe>

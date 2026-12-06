@@ -35,7 +35,7 @@ The same comment is already in [Sundance](https://github.com/virtualagc/virtuala
 
 ## The two programs
 
-Apollo 11 carried two identical guidance computers (see [The Fourth Astronaut](06-the-fourth-astronaut.md) for the machine). The command module, *Columbia*, ran a program called Comanche 055. The lunar module, *Eagle*, ran Luminary 099. A program is built from *routines*, named pieces that each do one job. Side by side, the two look like separate programs of about the same size.
+Apollo 11 carried two identical guidance computers (see [The Fourth Astronaut](06-the-fourth-astronaut.md) for the machine). The command module, *Columbia*, ran a program called Comanche 055. The lunar module, *Eagle*, ran Luminary 099. A program is built from *routines*, named pieces that each do one job. Side by side, the two look like separate programs of about the same size. To see how far they overlap, we ran both through [GitGalaxy](https://github.com/squid-protocol/gitgalaxy), our own code scanner, which lists every routine in a program and every call and jump between them, then read the source wherever the scan pointed.
 
 | | Comanche 055 (command module) | Luminary 099 (lunar module) |
 | --- | ---: | ---: |

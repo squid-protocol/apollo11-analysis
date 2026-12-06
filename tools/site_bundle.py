@@ -248,9 +248,14 @@ for page in out.rglob('*.html'):
     t = tidy_embeds(t)
     if rel.parts[0] == 'blog' and len(rel.parts) == 2:
         name = rel.parts[1]
+        credit = ('<aside class="made-with"><span>Initial data exploration</span> by <a href="https://github.com/squid-protocol/gitgalaxy">GitGalaxy</a>, '
+                  'our code scanner. It mapped every routine, call and jump in the Apollo programs, and we read the code from there. '
+                  '<a href="https://github.com/squid-protocol/gitgalaxy">github.com/squid-protocol/gitgalaxy</a></aside>\n')
+        if name not in TRACK:
+            t = re.sub(r'(<(?:section|aside)[^>]*class="footnotes)', lambda m: credit + m.group(1), t, count=1) if 'class="footnotes' in t else t.replace('</body>', credit + '</body>', 1)
         if name in TRACK:
+            pg = credit + pager(name)
             t = re.sub(r'<p class="track">([^<]*)</p>', lambda m: f'<p class="track"><a href="{BASE}#{slug(TRACK[name])}">{m.group(1)}</a></p>', t, count=1)
-            pg = pager(name)
             t = re.sub(r'(<(?:section|aside)[^>]*class="footnotes)', lambda m: pg + m.group(1), t, count=1) if 'class="footnotes' in t else t.replace('</body>', pg + '</body>', 1)
     t = re.sub(r'<body([^>]*)>', lambda m: f'<body{m.group(1)}>\n' + HEADER, t, count=1)
     t = t.replace('</body>', FOOTER + '</body>', 1)
