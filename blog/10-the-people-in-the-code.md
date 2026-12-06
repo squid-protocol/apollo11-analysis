@@ -51,7 +51,7 @@ The abort path passes through WHIMPER, as in T. S. Eliot's "not with a bang but 
 
 ## How long a joke flew
 
-No comment went into the rope, but the comments stayed in the listings, release after release. So each one has a flight record. We looked for the lines above in every surviving program, from Apollo 8's to the last. Six of the fifteen survive only as reconstructions, whose comments were copied from a neighboring version. The record below counts only the nine typed from original printouts: four for the command module and five for the lunar module.
+No comment went into the rope, but the comments stayed in the listings, release after release, so each one has a flight record. This table follows a few of them through the nine surviving programs that were typed from original printouts.
 
 | Comment | Earliest listing that has it | Latest listing that has it |
 |---|---|---|
@@ -65,16 +65,9 @@ No comment went into the rope, but the comments stayed in the listings, release 
 | "TEMPORARY, I HOPE HOPE HOPE" | Apollo 10 ([Luminary 069](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary069/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L173-L174)) | Apollo 13 ([Luminary 131](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary131/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L187-L188)) |
 | "BETTER THAN A NOOP, PERHAPS" | Apollo 10 ([Luminary 069](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary069/SERVICER.agc#L923)) | Apollo 11 ([Luminary 099](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L906)) |
 | "MANIC RR CDUS" | Apollo 12 ([Luminary 116](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/T4RUPT_PROGRAM.agc#L1280)) | Apollo 15-17 ([Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/T4RUPT_PROGRAM.agc#L1322)) |
+| "DOES ANYONE SEE ANY NEED FOR THIS?" | Apollo 15-17 ([Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L204)) | the same listing |
 
-The oldest are the ones in the shared system code. The Shakespeare passage, the dare in the restart code and "NO ROOM IN THE INN" are in Apollo 8's command module listing, from 1968, and in the last listings of both spacecraft. They are in every one of the nine.
-
-The lunar module's jokes are in its earliest typed listing, Apollo 10's, where the ignition routine already says hello and goodbye. One arrived for the first landing. Apollo 10's listing has neither "NUMERO MYSTERIOSO" nor the gain it labels. Apollo 11's has both, and so does the program that flew Apollo 17.
-
-Two of the doubts were shorter-lived. "BETTER THAN A NOOP, PERHAPS" is gone from Apollo 12's listing. "TEMPORARY, I HOPE HOPE HOPE" lasted four listings; the last section follows it.
-
-The alarms of Apollo 11 left a comment of their own. "MANIC RR CDUS" first appears in Apollo 12's listing, in the fix for the radar counters that had stolen the computer's time during the landing ([Program Alarm](04-program-alarm.md)), and it stays.
-
-The last lunar module program added a new one. Beside a line in the landing guidance that sets a phase number, [Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L204) asks: "***DOES ANYONE SEE ANY NEED FOR THIS?***" It is in no earlier listing.
+The Shakespeare passage and the dare in the restart code are in every one of the nine, from Apollo 8 to the last flights. "NUMERO MYSTERIOSO" arrived with the first landing. "MANIC RR CDUS" arrived one flight later, in the fix for the radar counters behind Apollo 11's alarms ([Program Alarm](04-program-alarm.md)). Two of the doubts were removed along the way, and the last program added a new one.
 
 ## Shared along with the code
 
