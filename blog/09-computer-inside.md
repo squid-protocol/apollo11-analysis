@@ -42,26 +42,8 @@ METHODS PAGE (moved out of the body):
 
 Memory was the bottleneck. The two programs that flew to the Moon filled 99% of their computer's program memory, and the hardware gave the programmers very little to start from. It had no instruction for multiplying two vectors, and navigating to the Moon is mostly vector arithmetic. So they built each tool they needed out of the few the machine had. It reads like a survival story. Drop a skilled programmer in the wilderness with a knife and some string, and watch them make every other tool on the long walk home.
 
-The most ambitious tool was a whole second computer. The programmers at MIT's Instrumentation Laboratory designed a better computer, one that thought in vectors and matrices, and ran it as a program inside the real one. About a third of the instructions in the flight software were written for that imaginary machine. The real hardware never ran them directly. The imaginary machine ran around twenty times slower than the real one, and it was there to save memory. By our estimate, a model explained below, it saved the lunar module roughly a tenth to a third of its program memory. The price was time.
+The most ambitious tool was a whole second computer. The programmers at MIT's Instrumentation Laboratory designed a better computer, one that thought in vectors and matrices, and ran it as a program inside the real one. About a third of the instructions in the flight software were written for that imaginary machine. The real hardware never ran them directly. On a simple addition the imaginary machine ran about twenty times slower than the real one. It was there to save memory. By our estimate, a model explained below, it saved the lunar module roughly a tenth to a third of its program memory. The price was time, and the programmers chose, a few lines at a time, where they could afford to pay it.
 
-`DELTIME` shows the programmers choosing, a few lines at a time, where they could afford to pay it. This short routine in the lunar module's flight program works out how long a spacecraft takes to travel part of its orbit. The Kepler loop, which calculates where a spacecraft will be after a given time, calls it on every pass. In 31 lines it changes language four times.
-
-```
-DELTIME         EXIT
-                TC      POLY
-                DEC     8
-                2DEC    .083333334
-                ...
-                TC      INTPRET
-                STODL   S(XI)
-                        XI
-                EXIT
-                TC      POLY
-```
-
-<small>[CONIC_SUBROUTINES.agc, line 876 on](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L876-L906) (Luminary 099)</small>
-
-`EXIT` belongs to the imaginary machine and means "stop interpreting; what follows is real machine code". `TC POLY` is real machine code, a fast routine for a polynomial ([Every Bit Had a Price](15-every-bit-had-a-price.md) shows a polynomial like it computing the sine). `TC INTPRET` hands control back to the imaginary machine, which stores the result and leaves again for a second polynomial.
 
 ## A control computer asked to do vector math
 
@@ -186,7 +168,26 @@ A cross product needs six of these multiplies: 6 × 49 = 294 cycles, about 3.4 m
 
 </details>
 
-So they chose a language for each job. Just after touchdown, the landing program switches into interpretive code with the comment "TO INTERPRETIVE AS TIME IS NOT CRITICAL" ([THE_LUNAR_LANDING.agc, line 302](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L302)). Inside the Kepler loop, `DELTIME` leaves the interpreter for its two polynomials, the busiest arithmetic in the loop.
+So they chose a language for each job. Just after touchdown, the landing program switches into interpretive code with the comment "TO INTERPRETIVE AS TIME IS NOT CRITICAL" ([THE_LUNAR_LANDING.agc, line 302](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L302)).
+
+`DELTIME` shows the same choice made inside one routine. This short routine in the lunar module's flight program works out how long a spacecraft takes to travel part of its orbit. The Kepler loop, which calculates where a spacecraft will be after a given time, calls it on every pass. In 31 lines it changes language four times.
+
+```
+DELTIME         EXIT
+                TC      POLY
+                DEC     8
+                2DEC    .083333334
+                ...
+                TC      INTPRET
+                STODL   S(XI)
+                        XI
+                EXIT
+                TC      POLY
+```
+
+<small>[CONIC_SUBROUTINES.agc, line 876 on](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L876-L906) (Luminary 099)</small>
+
+`EXIT` belongs to the imaginary machine and means "stop interpreting; what follows is real machine code". `TC POLY` is real machine code, a fast routine for a polynomial ([Every Bit Had a Price](15-every-bit-had-a-price.md) shows a polynomial like it computing the sine). `TC INTPRET` hands control back to the imaginary machine, which stores the result and leaves again for a second polynomial.
 
 ## How it worked: two instructions in every word
 

@@ -32,17 +32,12 @@ That little rocket, drawn as a picture, is 210,440 bytes. The programs that flew
 
 A BBC radio series later called this computer [the fourth astronaut](https://www.bbc.co.uk/programmes/w3csz4dn). Like any crewmate, it had limits. The first stretch of this series is about those limits, and about what the programmers built to get around each one.
 
-<div class="podcast">
-<p class="kicker">Listen first</p>
-<p class="title">13 Minutes to the Moon, episode 5: "The fourth astronaut"</p>
-<p>BBC World Service, first broadcast 12 June 2019, about 48 minutes. The episode about this computer, with Margaret Hamilton among the people interviewed.</p>
-<audio controls preload="none" src="https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss/proto/https/vpid/p07ckchh.mp3">Your browser cannot play this audio. <a href="https://www.bbc.co.uk/programmes/w3csz4dn">Listen on the BBC</a>.</audio>
-<p class="listen"><a href="https://www.bbc.co.uk/programmes/w3csz4dn">Listen on BBC Sounds</a> · <a href="https://podcasts.files.bbci.co.uk/w13xttx2.rss">podcast feed</a></p>
-</div>
 
 ## 1. A program 28% the size of this <img class="emoji-inline" src="img/06-smiley-emoji-noto-3d-512.png" alt="grinning smiley emoji">
 
-In July 1969 three people rode to the Moon with two copies of the same small computer, the Apollo Guidance Computer (AGC), one in each spacecraft. Memory is counted in bytes: one byte holds one typed letter, digit or punctuation mark (A to Z, 0 to 9, a comma), and a kilobyte (KB) is 1,024 bytes, about half a page of text. The AGC stored everything in *words* of 16 bits, which is two bytes. One bit in each was a check bit, so programmers speak of a 15-bit word.[^parity] Each copy had two kinds of memory:
+In July 1969 three people rode to the Moon with two copies of the same small computer, the Apollo Guidance Computer (AGC), one in each spacecraft.
+
+Memory is counted in bytes: one byte holds one typed letter, digit or punctuation mark (A to Z, 0 to 9, a comma), and a kilobyte (KB) is 1,024 bytes, about half a page of text. The AGC stored everything in *words* of 16 bits, which is two bytes. One bit in each was a check bit, so programmers speak of a 15-bit word.[^parity] Each copy had two kinds of memory:
 
 - **Program memory: about 72 KB.** 36,864 words of *core rope*, woven by hand and read-only. The programs, with their tables and constants, were built into the wire, and nothing in flight could change them.
 - **Working memory: about 4 KB.** 2,048 words of rewritable *magnetic core*, for the numbers the computer was working on: where the spacecraft was, how fast it was going, when the next engine burn was due.
@@ -552,7 +547,7 @@ On the Moon no engine is burning and there is nothing to count, so the routine s
 
 POOH is the idle program. The rest of the way down belongs to the parachutes.
 
-For eight days the computer had timed and steered the spacecraft's own engine burns, flown most of the descent and steered the re-entry. Its last act was to let go.
+For eight days the computer had timed and steered the spacecraft's own engine burns, flown most of the descent and steered the re-entry.
 
 ---
 
@@ -562,6 +557,14 @@ Just after touchdown, the landing program switches into a language twenty times 
 ## Listen
 
 The title comes from a BBC radio episode:
+
+<div class="podcast">
+<p class="kicker">Listen</p>
+<p class="title">13 Minutes to the Moon, episode 5: "The fourth astronaut"</p>
+<p>BBC World Service, first broadcast 12 June 2019, about 48 minutes. The episode about this computer, with Margaret Hamilton among the people interviewed.</p>
+<audio controls preload="none" src="https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss/proto/https/vpid/p07ckchh.mp3">Your browser cannot play this audio. <a href="https://www.bbc.co.uk/programmes/w3csz4dn">Listen on the BBC</a>.</audio>
+<p class="listen"><a href="https://www.bbc.co.uk/programmes/w3csz4dn">Listen on BBC Sounds</a> · <a href="https://podcasts.files.bbci.co.uk/w13xttx2.rss">podcast feed</a></p>
+</div>
 
 - **BBC World Service, *13 Minutes to the Moon*, season 1, episode 5: "The fourth astronaut"** (first broadcast 12 June 2019). The story of the Apollo Guidance Computer; Margaret Hamilton is among the people interviewed. <https://www.bbc.com/audio/play/w3csz4dn>
 - **Science Friday, "The Women Who Brought Us Apollo 11"** (22 July 2016, about 12 minutes). Ira Flatow talks with Nathalia Holt, author of *Rise of the Rocket Girls*, about the women behind Apollo, including Hamilton and the 1201/1202 alarms. <https://www.sciencefriday.com/segments/the-women-who-brought-us-apollo-11/>

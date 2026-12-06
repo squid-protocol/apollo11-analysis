@@ -113,10 +113,6 @@ prints it and get the right answer, without once asking how large or
 small the numbers inside it will grow.</p>
 <p>We have it that good and hardly notice. Honestly, I never appreciated
 floating-point computation until this article.</p>
-<p>So this post goes into the details on purpose. A laptop gives you the
-sine of an angle in one call; we follow the Apollo programmers’ version
-instruction by instruction, because the work behind that one number is
-the point.</p>
 <p>Apollo 11 had none of this. The Apollo Guidance Computer (AGC) had no
 floating point. Every number it held was a fraction between minus one
 and one, with the point fixed in one place. The programmers at MIT’s
@@ -313,8 +309,8 @@ spacecraft follows under one body’s pull. Their header says “ONLY ONE
 SET OF CODING IS USED” for the Earth and the Moon (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L48-L50">CONIC_SUBROUTINES.agc,
 lines 48-50</a>). The program stays the same; only the scales change.
-Outside them, as the routine quoted at the start warns, the result is
-meaningless.</p>
+Outside those scales the result is meaningless, as the header quoted at
+the top of this post warns.</p>
 <figure class="scroll-x">
 <img src="img/15-step-ruler.svg" width="100%" alt="The same 28 bits step 2 m near the Earth, 0.5 m near the Moon and about 6 cm for the landing; the drift from the ellipse near the Moon steps about 1 mm, 512 times finer than the whole position; one word at the landing scale would step 1,024 m.">
 <figcaption>
@@ -392,10 +388,69 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/T4RUPT_P
 line 1307</a>). On a laptop the sine of 30 degrees is one call, and
 Python returns 0.49999999999999994, itself an approximation carried to
 about 16 digits.</p>
+<p>The AGC’s routine is fourteen words of code. It takes the angle as a
+fraction <em>x</em> of 90 degrees and computes <em>x</em>(C1 +
+C3<em>x</em>² + C5<em>x</em>⁴) from three constants stored in the rope.
+Here is the sine of 30 degrees the way the machine worked it, with every
+number cut to the 14 bits a word could hold. This is our own calculation
+of the machine’s arithmetic, not a run on an emulator:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What the code does</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Take 30° as a fraction of a half-turn. 1/6 is not exact in binary;
+the word holds 2,731 steps (octal 05253)</td>
+<td>0.16669</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Double it, so it is a fraction of 90°</td>
+<td>0.33337</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Square it</td>
+<td>0.11108</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Times C5 (0.03638), plus C3 (−0.32159)</td>
+<td>−0.31757</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Times the square again, plus C1 (0.78534)</td>
+<td>0.75012</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Times the doubled angle, then double</td>
+<td><strong>0.50012</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The answer word is octal 20002. One half is 20000, so the machine’s
+sine of 30 degrees is one half plus two steps of its last bit.</p>
+<p>The true answer is 0.5, and the AGC’s comes out two steps of its last
+bit high. The largest share, almost half, comes from step 1, where 30
+degrees could not be stored exactly. The rest comes from the formula’s
+shape, its rounded constants and the cut after each product, in about
+equal parts.</p>
 <details class="curious">
 <summary>
-For the curious: the code, the constants, and the sine of 30 degrees
-step by step
+For the curious: the code, the constants, and what it cost
 </summary>
 <p><strong>1. How does the angle get into range?</strong> It arrives as
 a fraction of a half-turn (“ARGUMENTS SCALED AT PI”, <a
@@ -478,59 +533,7 @@ angle as a fraction of 90 degrees, the routine computes <em>x</em>(C1 +
 C3<em>x</em>² + C5<em>x</em>⁴): square the angle, times C5, plus C3,
 times the square, plus C1, times the angle, then double
 (<code>DDOUBL</code>).</p>
-<p><strong>4. The sine of 30 degrees, step by step.</strong> Every
-number is cut to the 14 bits a word could hold. This is our own
-calculation of the machine’s arithmetic, not a run on an emulator:</p>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Step</th>
-<th>What the code does</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1</td>
-<td>Take 30° as a fraction of a half-turn. 1/6 is not exact in binary;
-the word holds 2,731 steps (octal 05253)</td>
-<td>0.16669</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td>Double it, so it is a fraction of 90°</td>
-<td>0.33337</td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td>Square it</td>
-<td>0.11108</td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td>Times C5 (0.03638), plus C3 (−0.32159)</td>
-<td>−0.31757</td>
-</tr>
-<tr class="odd">
-<td>5</td>
-<td>Times the square again, plus C1 (0.78534)</td>
-<td>0.75012</td>
-</tr>
-<tr class="even">
-<td>6</td>
-<td>Times the doubled angle, then double</td>
-<td><strong>0.50012</strong></td>
-</tr>
-</tbody>
-</table>
-<p>The answer word is octal 20002. One half is 20000, so the machine’s
-sine of 30 degrees is one half plus two steps of its last bit.</p>
-<p><strong>5. What did it cost?</strong> In memory cycles of 11.72
+<p><strong>4. What did it cost?</strong> In memory cycles of 11.72
 microseconds each: <code>EXTEND</code> 1, <code>MP</code> 3,
 <code>TS</code> 2, <code>AD</code> 2, <code>DDOUBL</code> 3,
 <code>TC</code> 1. The polynomial is 4×1 + 4×3 + 2×2 + 2×2 + 3 + 1 = 28
@@ -538,11 +541,6 @@ cycles, about 0.33 milliseconds. For an angle under 90 degrees, the
 range check before it adds 8 more, about 0.42 ms in all. (Cycle counts
 from Virtual AGC’s emulator, <code>yaAGC/agc_engine.c</code>.)</p>
 </details>
-<p>The true answer is 0.5, and the AGC’s comes out two steps of its last
-bit high. The largest share, almost half, comes from step 1, where 30
-degrees could not be stored exactly. The rest comes from the formula’s
-shape, its rounded constants and the cut after each product, in about
-equal parts.</p>
 <details class="curious">
 <summary>
 For the curious: why only three terms
@@ -705,19 +703,7 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_
 lines 531-542</a>). In a low lunar orbit, roughly 1,850 km from the
 Moon’s center, that happens once the drift reaches about 18 km.</p>
 <h2 id="a-lost-art">A lost art</h2>
-<p>On a laptop the sine of an angle is one line. On the AGC it took a
-range check, three constants halved to fit in a word, four
-multiplications, a doubling at the end, and a scale for every
-intermediate value that lived only in a comment. The answer still came
-out two steps high, and we can say why only because the programmers
-wrote their scales down.</p>
-<p>Nothing in this software comes for free. Every quantity needed a
-scale chosen by hand, between overflowing and losing its small digits,
-and the choice changed between the Earth and the Moon. Every
-multiplication moved the binary point, and the programmer moved it back.
-A flag left over from one calculation could steer the next until someone
-cleared it on purpose.</p>
-<p>So a good programmer had to be part mathematician. One sine took the
+<p>A good programmer had to be part mathematician. One sine took the
 series and how far to trust a shortened one, binary and ones’ complement
 to store the constants, and the analysis to know how large the worst
 error could get. The navigation around it ran on vectors and matrices
@@ -730,7 +716,6 @@ hardware, libraries and languages that keep the point for you. That is
 mostly a gift; this post’s first paragraph is one. But the kind of
 programming that flew to the Moon, where the maths and the code were the
 same work, is now a lost art.</p>
-<h2 id="where-the-bits-went">Where the bits went</h2>
 <p>A laptop gives every number 64 bits and never asks. On the AGC the
 sine got one word and three terms, even during the landing, and the date
 got three words.</p>

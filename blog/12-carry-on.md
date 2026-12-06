@@ -117,7 +117,7 @@ We found 116 places in the lunar module's program that call one of the alarm rou
 
 <!-- EDITOR: outline asks for a figure here (a ladder, 58 vs the rest), static SVG from tools/alarm_ladder.py. Not built. -->
 
-About half the places simply carry on.[^lamp] One of us sorted the places by hand; the methods page lists every place.
+About half the places simply carry on.[^lamp] The places were sorted by hand, one at a time; the methods page lists every one.
 
 [^whimper]: When POODOO gives up while SERVICER is running, it leaves SERVICER "IN A GROUND STATE WHERE ... ONLY STATE-VECTOR DEPENDENT FUNCTIONS ... ARE MAINTAINED" ([SERVICER.agc:398-439](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L398-L439)). The last step of that path is a jump to WHIMPER, which performs the software restart. That jump is the odd "1" in the table; it is not a separate failure.
 
@@ -162,7 +162,7 @@ POSALARM        CA      OCT523
 
 The hardest question the computer put to the crew, Verb 97, "perform engine fail procedure", belongs to [The Only Way Home](13-the-only-way-home.md).
 
-## Start over
+## Restart
 
 Eight places drop the work in progress and restart ([Math Against the Clock](16-math-against-the-clock.md) shows what a restart keeps). [Program Alarm](04-program-alarm.md) tells how two of these eight, alarms 1201 and 1202, went off during Apollo 11's landing.
 
@@ -284,7 +284,7 @@ NONAVKEY        TC      Q
 
 ## How much of the program is for failure?
 
-We counted *code lines*, lines that are not blank and not only a comment, over the whole lunar module program. About one line in fifteen (roughly 7%) is there for failure. It is a rough figure.
+We counted *code lines*, lines that are not blank and not only a comment, over the whole lunar module program. Roughly one line in fifteen is there for failure.
 
 <details class="method">
 <summary>How we counted: the failure code, file by file</summary>

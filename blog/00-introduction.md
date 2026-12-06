@@ -14,7 +14,9 @@ source, in the post it links to; this page adds no new claim.
 
 [![The lunar module's computer during the powered descent, 4:10 PM EDT on 20 July 1969, as the first 1202 program alarm comes up. A still from the mission cartoon in The Fourth Astronaut.](img/stills/phase-06-alarm.png)](../emulator/landing.html)
 
-Apollo 11 flew on two programs, one in each spacecraft's guidance computer: Comanche 055 in the command module and Luminary 099 in the lunar module. Their source code is public, transcribed line by line from printed listings by the Virtual AGC project. We took it apart the way an engineer reads someone else's product, routine by routine, with [GitGalaxy](https://github.com/squid-protocol/gitgalaxy), our own code scanner, and by eye. The scanner drew the first map: every routine, call and jump in both programs and in thirteen other Apollo programs. That map is where the twin programs, the routines that flew mission after mission and the shared memory first showed up; then we read the code to check each one. Read that closely, the code tells three stories.
+I build a code scanner called [GitGalaxy](https://github.com/squid-protocol/gitgalaxy), and I wanted to see what it would make of the software that landed on the Moon. Apollo 11 flew on two programs, one in each spacecraft's guidance computer: Comanche 055 in the command module and Luminary 099 in the lunar module. Their source code is public, transcribed line by line from printed listings by the Virtual AGC project.
+
+The scanner drew the first map: every routine, call and jump in both programs and in thirteen other Apollo programs. Before I trusted the map, it was checked against line-by-line readings of the source, and by the end the two agreed on 6,005 of 6,006 calls in one check and on all 5,666 in another ([how](how-this-was-made.md)). Then I wrote down what stood out. The two programs looked like twins. Some routines turned up in mission after mission. The same words of memory were booked two and three times over. There were jokes in the comments, and one routine was about leaving the Moon if the engine failed. Each of those became a post, once the code had been read to check it.
 
 Each guidance computer held its programs in 36,864 words (about 72 KB) of memory, woven into wire before launch and impossible to change in flight. Everything that changed during the flight, from the spacecraft's position to the crew's last keystroke, had to fit in 2,048 words more. The processor could not multiply two vectors or move a decimal point. There was no operating system of the kind you know, no files, no disk and no library of other people's code to call. The programmers built every tool they needed, and the first five posts take those tools apart to see how each one got around something the hardware would not do.
 
@@ -26,9 +28,25 @@ The code also keeps a record of the people who made it. They signed their work a
 
 Hardware got better, and most of those limits fell away. The last two posts ask which of the programmers' answers came down with it, and which a flight programmer today would still recognize.
 
+## Try it
+
+Each of these opens in its own page; the post beside it explains what you are looking at.
+
+- [Landing replay](../emulator/landing.html): the descent on the mission clock through a model of the computer's scheduler: watch its job slots fill up and each restart clear them ([Program Alarm](04-program-alarm.md)).
+- [Interpreter](../interpreter/index.html): pick a line of interpretive code and take its word apart, down to the native routine that runs it ([A Computer Inside the Computer](09-computer-inside.md)).
+- [Memory map](../memory/index.html): every word of working memory and the routines that share it ([Travel tips!](08-many-tenants.md)).
+- [Bugs that flew](../bugs/index.html): faults MIT and its reviewers wrote down in 1969: the lines that flew, and the fix that came after ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md)).
+- [Twin routines](../viewer/index.html): a command module routine beside its lunar module twin ([Two Spacecraft, One Program](11-two-spacecraft-one-program.md)).
+- [Routine lineage](../lineage/index.html): any routine across the missions, side by side ([Frequent Flyers](07-frequent-flyers.md)).
+- [Easter eggs](../eggs/index.html): the jokes, names and worries in the margins ([The People in the Code](10-the-people-in-the-code.md)).
+
+Several posts carry a still from a cartoon of the mission; every code quote links to its line in the source; each post has a "How we measured" page.
+
 ## How to read the series
 
 The posts run in three tracks, each with its own question, and a closing pair holds the methods up against today's practice. Each post takes one piece of its track's question and follows it to an answer.
+
+Not a programmer? Start with the flight. [Program Alarm](04-program-alarm.md) needs nothing from the five posts before it, and you can come back for the machine.
 
 **The machine.** What did the hardware refuse the programmers, and what did they build instead?
 
@@ -57,19 +75,6 @@ The posts run in three tracks, each with its own question, and a closing pair ho
 - [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md), on what today's automatic checks would have caught, and at what cost.
 - [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md), on Mars Pathfinder's reset and how much of Apollo's design flight software still uses.
 
-## Try it
-
-Each of these opens in its own page; the post beside it explains what you are looking at.
-
-- [Landing replay](../emulator/landing.html): the descent on the mission clock through a model of the computer's scheduler: watch its job slots fill up and each restart clear them ([Program Alarm](04-program-alarm.md)).
-- [Interpreter](../interpreter/index.html): pick a line of interpretive code and take its word apart, down to the native routine that runs it ([A Computer Inside the Computer](09-computer-inside.md)).
-- [Memory map](../memory/index.html): every word of working memory and the routines that share it ([Travel tips!](08-many-tenants.md)).
-- [Bugs that flew](../bugs/index.html): faults MIT and its reviewers wrote down in 1969: the lines that flew, and the fix that came after ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md)).
-- [Twin routines](../viewer/index.html): a command module routine beside its lunar module twin ([Two Spacecraft, One Program](11-two-spacecraft-one-program.md)).
-- [Routine lineage](../lineage/index.html): any routine across the missions, side by side ([Frequent Flyers](07-frequent-flyers.md)).
-- [Easter eggs](../eggs/index.html): the jokes, names and worries in the margins ([The People in the Code](10-the-people-in-the-code.md)).
-
-Several posts carry a still from a cartoon of the mission; every code quote links to its line in the source; each post has a "How we measured" page.
 
 ---
 

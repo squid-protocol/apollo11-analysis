@@ -30,14 +30,6 @@ DECIDED (owner 2026-12-03 late): the Rankin check prints the lines-inside-routin
 
 > **Draft.** Numbers come from comparing the surviving source code of 15 Apollo Guidance Computer programs, routine by routine, with GitGalaxy. Six of the 15 sources are reconstructions; each number below says when it rests on one, and "Can we trust the numbers?" near the end says how far to rely on them.
 
-<div class="scroll-x">
-
-![Apollo 8 to Skylab, the program each computer flew. Command module: Colossus 237 (Apollo 8), Colossus 249 (Apollo 9), Comanche 045 (Apollo 10), Comanche 055 (Apollo 11, marked), Comanche 067 (Apollo 12), Comanche 072 (Apollo 13), lost (Apollo 14), Artemis 072 (Apollo 15-17), Skylark 048 (Skylab 2-4 and Apollo-Soyuz). Lunar module: Sundance (Apollo 9), Luminary 069, 099, 116, 131, 178 (Apollo 10-14), Luminary 210 (Apollo 15-17). Reconstructions are starred.](img/stills/mission-strip.png)
-
-</div>
-
-All 15 programs were scanned with [GitGalaxy](https://github.com/squid-protocol/gitgalaxy), our own code scanner, which finds every routine in each. Our scripts then lined up each routine's code from program to program; the [lineage viewer](../lineage/index.html) shows the result.
-
 ## A room with no code
 
 When Apollo 8 left for the Moon in December 1968, its command module program kept a room for code it did not have. Its rendezvous file is headed "LOG SECTION - P32-P35, P72-P75" ([Colossus 237, P34-P35,_P74-P75.agc, line 22](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/P34-P35,_P74-P75.agc#L22)). Its memory map sets aside "RENDEZVOUS GUIDANCE STORAGE" for P32 to P35 ([line 3879](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ERASABLE_ASSIGNMENTS.agc#L3879)), and its alarm list names an alarm for P32 ([ASSEMBLY_AND_OPERATION_INFORMATION.agc, line 885](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L885)). P32 and P33 plan two of the engine burns in a rendezvous chase (the CSI and CDH burns), and their code is nowhere in it.
@@ -45,6 +37,14 @@ When Apollo 8 left for the Moon in December 1968, its command module program kep
 The missing code would turn up in the other spacecraft first. Most of the rest was already in place. The same Apollo 8 program held **91%** of the code lines that would fly in Apollo 11's command module seven months later.
 
 Apollo 11's two computers ran Comanche 055 in the command module and Luminary 099 in the lunar module. We followed each of their *routines*, the named blocks of code that each do one job, through the 15 programs that survive, from Apollo 8 to Skylab.
+
+<div class="scroll-x">
+
+![Apollo 8 to Skylab, the program each computer flew. Command module: Colossus 237 (Apollo 8), Colossus 249 (Apollo 9), Comanche 045 (Apollo 10), Comanche 055 (Apollo 11, marked), Comanche 067 (Apollo 12), Comanche 072 (Apollo 13), lost (Apollo 14), Artemis 072 (Apollo 15-17), Skylark 048 (Skylab 2-4 and Apollo-Soyuz). Lunar module: Sundance (Apollo 9), Luminary 069, 099, 116, 131, 178 (Apollo 10-14), Luminary 210 (Apollo 15-17). Reconstructions are starred.](img/stills/mission-strip.png)
+
+</div>
+
+All 15 programs were scanned with [GitGalaxy](https://github.com/squid-protocol/gitgalaxy), our own code scanner, which finds every routine in each. Our scripts then lined up each routine's code from program to program; the [lineage viewer](../lineage/index.html) shows the result.
 
 ## Code that changed spacecraft
 
@@ -240,15 +240,6 @@ This is the twin viewer from [Two Spacecraft, One Program](11-two-spacecraft-one
 <!-- EDITOR: the viewer is lineage/index.html, styled after viewer/index.html (post 10). Links take the form
 #Program/ROUTINE@OtherProgram[/ROUTINE]; names with "/" are URL-encoded (S33%2F34.1). -->
 
-## How we counted
-
-<details class="method">
-<summary>How we counted: what counts as a code line</summary>
-
-A *code line* is a line of source that is not blank and not only a comment. We pair each Apollo 11 file with its counterpart in the program being compared and line the two up in order. A line counts as present if it is found there (the same method as in [Two Spacecraft, One Program](11-two-spacecraft-one-program.md)). Shares of a whole program count every such line: Apollo 11's command module program has 39,787 and its lunar module program 40,039. Where we work routine by routine (which routines kept every line, the P32-P33 file, the Moon trips, the Rankin check), we count only the code lines inside routines. Those cover about 85% of each program, and we say so each time.
-
-
-</details>
 ## Can we trust the numbers?
 
 <div class="scroll-x">
@@ -277,6 +268,14 @@ So we checked against MIT's own records.
 We also paired each file with the wrong partner on purpose: only about 1.5% of lines matched, so chance matches are small.
 
 We found no earlier routine-by-routine measure of Apollo's code reuse; [Two Spacecraft, One Program](11-two-spacecraft-one-program.md#has-anyone-measured-this-before) lists the nearest work.
+
+</details>
+
+<details class="method">
+<summary>How we counted: what counts as a code line</summary>
+
+A *code line* is a line of source that is not blank and not only a comment. We pair each Apollo 11 file with its counterpart in the program being compared and line the two up in order. A line counts as present if it is found there (the same method as in [Two Spacecraft, One Program](11-two-spacecraft-one-program.md)). Shares of a whole program count every such line: Apollo 11's command module program has 39,787 and its lunar module program 40,039. Where we work routine by routine (which routines kept every line, the P32-P33 file, the Moon trips, the Rankin check), we count only the code lines inside routines. Those cover about 85% of each program, and we say so each time.
+
 
 </details>
 

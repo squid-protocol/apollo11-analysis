@@ -77,11 +77,9 @@ programmers’ limit was the hardware, and they wrote every routine
 themselves. Hardware has since lifted most of those limits. The test
 here is whether a team handed MIT’s brief today would build the software
 differently.</p>
-<h2 id="the-question-and-how-we-test-it">The question, and how we test
-it</h2>
-<p>We expected the answer to be “mostly the same”. To test it, we look
-at four parts of the design and ask whether a modern team would change
-each:</p>
+<h2 id="four-parts-of-the-design">Four parts of the design</h2>
+<p>We look at four parts of the design and ask whether a modern team
+would change each:</p>
 <ol type="1">
 <li><strong>Scheduling:</strong> how the computer decides what runs
 next.</li>
@@ -507,17 +505,6 @@ role="doc-noteref"><sup>3</sup></a> and placing them by hand survives
 mainly on small chips. Wider addresses ended memory banks and abundant
 memory ended overlays. Planning which programs share each word of memory
 is a lost art.</p>
-<p>Scored part by part, our expectation holds for two of the four.
-Memory is still owned before flight, and recovery still restarts from
-checkpoints, now with safe mode beside it. Scheduling was rebalanced,
-with the priority scheduler now running beneath a timetable, and the
-language and its checking have changed outright. The four tests are
-broad, and they miss parts of a modern flight program that Apollo had
-nothing like, such as onboard command scripts and code that can be
-patched in flight. No new language or algorithm has made scheduling,
-recovery or the choice of what to drop easy. The work moved to checking
-far more software than Apollo carried, in more combinations, on hardware
-whose timing is harder to predict.</p>
 <p>On spacecraft with no crew, the line between the machine and its
 people has moved. Apollo 11’s computer kept flying through five alarms
 and left the go or abort call to a guidance officer in Houston. A
@@ -538,6 +525,17 @@ Pathfinder’s fix went up from JPL as a patch that changed one setting.
 The fix for the radar that stole Apollo 11’s time (<a
 href="04-program-alarm.html">Program Alarm</a>), PCR 848, flew about four
 months after the landing, in Apollo 12’s rope.</p>
+<p>Scored part by part, two of the four stand as they were. Memory is
+still owned before flight, and recovery still restarts from checkpoints,
+now with safe mode beside it. Scheduling was rebalanced, with the
+priority scheduler now running beneath a timetable, and the language and
+its checking have changed outright. The four tests are broad, and they
+miss parts of a modern flight program that Apollo had nothing like, such
+as onboard command scripts and code that can be patched in flight. No
+new language or algorithm has made scheduling, recovery or the choice of
+what to drop easy. The work moved to checking far more software than
+Apollo carried, in more combinations, on hardware whose timing is harder
+to predict.</p>
 <hr />
 <p><strong>Back to the start:</strong> <a
 href="00-introduction.html">Taking Apart the Software That Landed on the

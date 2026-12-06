@@ -103,7 +103,7 @@ programs it was <code>AZIMUTH</code>. Nobody minded, because the three
 never needed the word at the same time, and the programmers wrote that
 down beside it. More than a third of the working memory that Apollo 11’s
 code names was shared this way. Some shared words had two guests, and
-the busiest had five.</p>
+the busiest had five. From here on we call them tenants.</p>
 <p>The landing time’s line in the memory-assignment file:</p>
 <pre><code>TLAND           EQUALS  W               # I(2)  NOMINAL TIME OF LANDING</code></pre>
 <p><small><a
@@ -144,6 +144,9 @@ reading: the pad loads <code>TLAND</code> and the landing uses it until
 touchdown; the rendezvous builds <code>W</code> there only after
 that.</p>
 </details>
+<p>The bookings mostly held. One that did not was found in June 1969, in
+the program Apollo 11 was about to fly, and it flew anyway. That story
+is further down.</p>
 <h2 id="a-very-small-hotel">A very small hotel</h2>
 <p>Everything in the computer that changed during a flight lived in
 2,048 words of <em>erasable</em> memory: where the spacecraft was, how
@@ -210,6 +213,9 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE
 055, line 2365</a>).</p>
 </details>
 <h2 id="who-lives-where">Who lives where</h2>
+<p>By our count, two or more tenants shared 623 of the 1,737 words the
+lunar module’s code uses by name (36%), and 722 of the command module’s
+1,694 (43%). About one used word in five or six had three or more.</p>
 <details class="method">
 <summary>
 How we counted: who shared each word
@@ -223,10 +229,6 @@ is coarse. Names used in the same source file, or declared the same data
 with <code>=</code>, count as one tenant. The methods notes say whether
 each shortcut makes our counts too high or too low.</p>
 </details>
-<p>By that measure, two or more tenants shared 623 of the 1,737 words
-the lunar module’s code uses by name (36%), and 722 of the command
-module’s 1,694 (43%). About one used word in five or six had three or
-more.</p>
 <div class="scroll-x">
 <figure>
 <img src="img/08-tenants.svg"

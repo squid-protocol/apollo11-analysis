@@ -79,9 +79,9 @@ METHODS PAGE additions (2026-12-04 review):
 
 ![Rendezvous and docking, Apollo 11, mission time 128:03:00, Monday 21 July, 5:35 PM EDT. The lunar module computer (Luminary 099) runs P20 radar tracking, then P32 CSI, P33 CDH, P34 TPI and P35; the command module computer (Comanche 055) runs P20 tracking and P72-P75 to check Eagle's burns.](img/stills/phase-09.png)
 
-Hal Laning, who designed the Apollo Guidance Computer's Executive at MIT, avoided the usual way of sharing a computer's time, a fixed timetable with a slot for every job. In his design, jobs took turns by rank, and a long calculation could take as many turns as it needed.
+A busy website faces a squeeze. Visitors arrive faster than the servers can answer them, the line grows, and something has to give. Today the answers have familiar names: a time budget for each piece of work, interrupts for what cannot wait, a scheduler that ranks the rest, and a plan for what to drop under load. The programmers at MIT needed every one of them on a single small processor, and they wrote the software for each one themselves.
 
-One routine works out what velocity will carry a spacecraft from here to there in a given time, a question called Lambert's problem; it aimed the lunar module's rendezvous burns. It carries a stopwatch in its header, and a few lines down it makes a promise: "TWENTY ITERATIONS ARE SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS." Twenty tries at its own prices come to about 4.3 seconds of computing, on an otherwise idle machine. The navigation it shared the machine with ran every two seconds of clock time, and the processor spent much of every beat on other work.
+Start with the budget. One routine in the lunar module's program works out what velocity will carry a spacecraft from here to there in a given time, a question called Lambert's problem; it aimed the lunar module's rendezvous burns. It carries a stopwatch in its header, and a few lines down it makes a promise: "TWENTY ITERATIONS ARE SUFFICIENT TO SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS." Twenty tries at its own prices come to about 4.3 seconds of computing, on an otherwise idle machine. The navigation it shared the machine with ran every two seconds of clock time, and the processor spent much of every beat on other work. While that beat was running, the routine was allowed five tries, not twenty.
 
 ```
 # ... THE AGC COMPUTATION TIME IS APPROXIMATE-
@@ -90,7 +90,7 @@ One routine works out what velocity will carry a spacecraft from here to there i
 
 <small>[CONIC_SUBROUTINES.agc, lines 192-193](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L191-L193); the promise is at [line 226](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L223-L226)</small>
 
-A busy website faces the same squeeze. Visitors arrive faster than the servers can answer them, the line grows, and something has to give. Today the answers have familiar names: a time budget for each piece of work, interrupts for what cannot wait, a scheduler that ranks the rest, and a plan for what to drop under load. The programmers at MIT needed every one of them on a single small processor, and they wrote the software for each one themselves.
+That a calculation could run for seconds at all was a design choice. Hal Laning, who designed the Apollo Guidance Computer's Executive at MIT, avoided the usual way of sharing a computer's time, a fixed timetable with a slot for every job. In his design, jobs took turns by rank, and a long calculation could take as many turns as it needed.
 
 ## A time budget for every calculation
 
@@ -340,15 +340,7 @@ A free VAC area's use register holds a positive number, and a job that takes the
 
 </details>
 
-Nothing in READACCS asks whether the last SERVICER has finished; every two seconds it starts a new one.
-
-**1. What if a pass runs long?** If a pass needs more time than the higher jobs leave it, the next copy starts before the last is done.
-
-**2. Why can't the new copy push the old aside?** Both copies have priority 20, so neither outranks the other. The old copy still holds its core set and its VAC area.
-
-**3. What if it keeps happening?** Copies pile up, one more every beat.
-
-**4. When does it end?** When a request finds no room: alarm 1201 or 1202.
+Nothing in READACCS asks whether the last SERVICER has finished; every two seconds it starts a new one. If a pass needs more time than the higher jobs leave it, the next copy starts before the last is done. Both copies have priority 20, so neither outranks the other, and the old copy still holds its core set and its VAC area. If that keeps happening, copies pile up, one more every beat, until a request finds no room: alarm 1201 or 1202.
 
 Our emulator shows the same pile-up. In its overload setting, which leaves navigation almost no spare time, the first alarm came about 8 seconds in and then one about every 13 seconds. That is model output; the real landing-day load is in [Program Alarm](04-program-alarm.md).
 
@@ -404,8 +396,6 @@ The program that flew mixed the two. Jobs took turns by rank, but navigation was
 Eyles and his colleagues later worked out "variable SERVICER, in which the guidance period was allowed to stretch if it needed to", so navigation could never pile up behind itself. It never flew.
 
 Designers of real-time software still weigh the same trade, and [the series' last post](19-would-we-build-it-differently.md) follows it into today's flight software.
-
-The flown mix had no way to stretch the beat, so an overrun that went on would end in a restart. That restart kept the spacecraft's numbers, the checkpoints said what to bring back, and work without one was dropped. The restart waited in the rope for a beat that ran long.
 
 ---
 

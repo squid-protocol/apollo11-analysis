@@ -49,18 +49,23 @@ used in it.</p>
 <p><a href="../emulator/landing.html"><img
 src="img/stills/phase-06-alarm.png"
 alt="The lunar module’s computer during the powered descent, 4:10 PM EDT on 20 July 1969, as the first 1202 program alarm comes up. A still from the mission cartoon in The Fourth Astronaut." /></a></p>
-<p>Apollo 11 flew on two programs, one in each spacecraft’s guidance
+<p>I build a code scanner called <a
+href="https://github.com/squid-protocol/gitgalaxy">GitGalaxy</a>, and I
+wanted to see what it would make of the software that landed on the
+Moon. Apollo 11 flew on two programs, one in each spacecraft’s guidance
 computer: Comanche 055 in the command module and Luminary 099 in the
 lunar module. Their source code is public, transcribed line by line from
-printed listings by the Virtual AGC project. We took it apart the way an
-engineer reads someone else’s product, routine by routine, with <a
-href="https://github.com/squid-protocol/gitgalaxy">GitGalaxy</a>, our
-own code scanner, and by eye. The scanner drew the first map: every
-routine, call and jump in both programs and in thirteen other Apollo
-programs. That map is where the twin programs, the routines that flew
-mission after mission and the shared memory first showed up; then we
-read the code to check each one. Read that closely, the code tells three
-stories.</p>
+printed listings by the Virtual AGC project.</p>
+<p>The scanner drew the first map: every routine, call and jump in both
+programs and in thirteen other Apollo programs. Before I trusted the
+map, it was checked against line-by-line readings of the source, and by
+the end the two agreed on 6,005 of 6,006 calls in one check and on all
+5,666 in another (<a href="how-this-was-made.html">how</a>). Then I wrote
+down what stood out. The two programs looked like twins. Some routines
+turned up in mission after mission. The same words of memory were booked
+two and three times over. There were jokes in the comments, and one
+routine was about leaving the Moon if the engine failed. Each of those
+became a post, once the code had been read to check it.</p>
 <p>Each guidance computer held its programs in 36,864 words (about 72
 KB) of memory, woven into wire before launch and impossible to change in
 flight. Everything that changed during the flight, from the spacecraft’s
@@ -89,10 +94,46 @@ before.</p>
 <p>Hardware got better, and most of those limits fell away. The last two
 posts ask which of the programmers’ answers came down with it, and which
 a flight programmer today would still recognize.</p>
+<h2 id="try-it">Try it</h2>
+<p>Each of these opens in its own page; the post beside it explains what
+you are looking at.</p>
+<ul>
+<li><a href="../emulator/landing.html">Landing replay</a>: the descent
+on the mission clock through a model of the computer’s scheduler: watch
+its job slots fill up and each restart clear them (<a
+href="04-program-alarm.html">Program Alarm</a>).</li>
+<li><a href="../interpreter/index.html">Interpreter</a>: pick a line of
+interpretive code and take its word apart, down to the native routine
+that runs it (<a href="09-computer-inside.html">A Computer Inside the
+Computer</a>).</li>
+<li><a href="../memory/index.html">Memory map</a>: every word of working
+memory and the routines that share it (<a
+href="08-many-tenants.html">Travel tips!</a>).</li>
+<li><a href="../bugs/index.html">Bugs that flew</a>: faults MIT and its
+reviewers wrote down in 1969: the lines that flew, and the fix that came
+after (<a href="17-the-bugs-that-flew.html">The Bugs That Flew to the
+Moon</a>).</li>
+<li><a href="../viewer/index.html">Twin routines</a>: a command module
+routine beside its lunar module twin (<a
+href="11-two-spacecraft-one-program.html">Two Spacecraft, One
+Program</a>).</li>
+<li><a href="../lineage/index.html">Routine lineage</a>: any routine
+across the missions, side by side (<a
+href="07-frequent-flyers.html">Frequent Flyers</a>).</li>
+<li><a href="../eggs/index.html">Easter eggs</a>: the jokes, names and
+worries in the margins (<a href="10-the-people-in-the-code.html">The
+People in the Code</a>).</li>
+</ul>
+<p>Several posts carry a still from a cartoon of the mission; every code
+quote links to its line in the source; each post has a “How we measured”
+page.</p>
 <h2 id="how-to-read-the-series">How to read the series</h2>
 <p>The posts run in three tracks, each with its own question, and a
 closing pair holds the methods up against today’s practice. Each post
 takes one piece of its track’s question and follows it to an answer.</p>
+<p>Not a programmer? Start with the flight. <a
+href="04-program-alarm.html">Program Alarm</a> needs nothing from the five
+posts before it, and you can come back for the machine.</p>
 <p><strong>The machine.</strong> What did the hardware refuse the
 programmers, and what did they build instead?</p>
 <ul>
@@ -143,39 +184,6 @@ automatic checks would have caught, and at what cost.</li>
 Architecture Stand Up to Modern-Day Standards?</a>, on Mars Pathfinder’s
 reset and how much of Apollo’s design flight software still uses.</li>
 </ul>
-<h2 id="try-it">Try it</h2>
-<p>Each of these opens in its own page; the post beside it explains what
-you are looking at.</p>
-<ul>
-<li><a href="../emulator/landing.html">Landing replay</a>: the descent
-on the mission clock through a model of the computer’s scheduler: watch
-its job slots fill up and each restart clear them (<a
-href="04-program-alarm.html">Program Alarm</a>).</li>
-<li><a href="../interpreter/index.html">Interpreter</a>: pick a line of
-interpretive code and take its word apart, down to the native routine
-that runs it (<a href="09-computer-inside.html">A Computer Inside the
-Computer</a>).</li>
-<li><a href="../memory/index.html">Memory map</a>: every word of working
-memory and the routines that share it (<a
-href="08-many-tenants.html">Travel tips!</a>).</li>
-<li><a href="../bugs/index.html">Bugs that flew</a>: faults MIT and its
-reviewers wrote down in 1969: the lines that flew, and the fix that came
-after (<a href="17-the-bugs-that-flew.html">The Bugs That Flew to the
-Moon</a>).</li>
-<li><a href="../viewer/index.html">Twin routines</a>: a command module
-routine beside its lunar module twin (<a
-href="11-two-spacecraft-one-program.html">Two Spacecraft, One
-Program</a>).</li>
-<li><a href="../lineage/index.html">Routine lineage</a>: any routine
-across the missions, side by side (<a
-href="07-frequent-flyers.html">Frequent Flyers</a>).</li>
-<li><a href="../eggs/index.html">Easter eggs</a>: the jokes, names and
-worries in the margins (<a href="10-the-people-in-the-code.html">The
-People in the Code</a>).</li>
-</ul>
-<p>Several posts carry a still from a cartoon of the mission; every code
-quote links to its line in the source; each post has a “How we measured”
-page.</p>
 <hr />
 <p><strong>Next:</strong> <a href="06-the-fourth-astronaut.html">The
 Fourth Astronaut</a><br />

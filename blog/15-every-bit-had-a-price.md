@@ -70,8 +70,6 @@ The laptop works that out by itself, because it uses floating point. Each number
 
 We have it that good and hardly notice. Honestly, I never appreciated floating-point computation until this article.
 
-So this post goes into the details on purpose. A laptop gives you the sine of an angle in one call; we follow the Apollo programmers' version instruction by instruction, because the work behind that one number is the point.
-
 Apollo 11 had none of this. The Apollo Guidance Computer (AGC) had no floating point. Every number it held was a fraction between minus one and one, with the point fixed in one place. The programmers at MIT's Instrumentation Laboratory decided, for each quantity, how many meters or seconds a full word stood for. Every choice balanced two dangers. Make the range too small and a large value overflows, growing too big to fit. Make it too large and the fine digits fall off the end. They made that choice by hand, again and again, and wrote it in a comment beside the code:
 
 ```
@@ -144,7 +142,7 @@ The table below gives them in plainer units, with the 28 bits of double precisio
 | Velocity: largest value | 12,800 m/s | 3,200 m/s | |
 | Time: largest value, smallest step | about 31 days, 1 centisecond | same | |
 
-The Moon is about 384,000 km from the Earth, so the Earth scale has room for the whole trip. Near the Moon the same 28 bits buy four times the precision. The conic routines work out the simple curved path a spacecraft follows under one body's pull. Their header says "ONLY ONE SET OF CODING IS USED" for the Earth and the Moon ([CONIC_SUBROUTINES.agc, lines 48-50](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L48-L50)). The program stays the same; only the scales change. Outside them, as the routine quoted at the start warns, the result is meaningless.
+The Moon is about 384,000 km from the Earth, so the Earth scale has room for the whole trip. Near the Moon the same 28 bits buy four times the precision. The conic routines work out the simple curved path a spacecraft follows under one body's pull. Their header says "ONLY ONE SET OF CODING IS USED" for the Earth and the Moon ([CONIC_SUBROUTINES.agc, lines 48-50](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L48-L50)). The program stays the same; only the scales change. Outside those scales the result is meaningless, as the header quoted at the top of this post warns.
 
 <figure class="scroll-x">
 <img src="img/15-step-ruler.svg" width="100%" alt="The same 28 bits step 2 m near the Earth, 0.5 m near the Moon and about 6 cm for the landing; the drift from the ellipse near the Moon steps about 1 mm, 512 times finer than the whole position; one word at the landing scale would step 1,024 m.">
@@ -182,8 +180,23 @@ Even 28 bits ran out once. One centisecond per step covers about 31 days, plenty
 
 The other danger is losing the small digits, and the sine shows it. In the lunar module, the autopilot turned the angles of the gimbals, the rings that hold the guidance platform, into sines and cosines. Its routine's header says it runs "4 TIMES A SECOND" ([T4RUPT_PROGRAM.agc, line 1307](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/T4RUPT_PROGRAM.agc#L1307)). On a laptop the sine of 30 degrees is one call, and Python returns 0.49999999999999994, itself an approximation carried to about 16 digits.
 
+The AGC's routine is fourteen words of code. It takes the angle as a fraction *x* of 90 degrees and computes *x*(C1 + C3*x*² + C5*x*⁴) from three constants stored in the rope. Here is the sine of 30 degrees the way the machine worked it, with every number cut to the 14 bits a word could hold. This is our own calculation of the machine's arithmetic, not a run on an emulator:
+
+| Step | What the code does | Value |
+|---|---|---|
+| 1 | Take 30° as a fraction of a half-turn. 1/6 is not exact in binary; the word holds 2,731 steps (octal 05253) | 0.16669 |
+| 2 | Double it, so it is a fraction of 90° | 0.33337 |
+| 3 | Square it | 0.11108 |
+| 4 | Times C5 (0.03638), plus C3 (−0.32159) | −0.31757 |
+| 5 | Times the square again, plus C1 (0.78534) | 0.75012 |
+| 6 | Times the doubled angle, then double | **0.50012** |
+
+The answer word is octal 20002. One half is 20000, so the machine's sine of 30 degrees is one half plus two steps of its last bit.
+
+The true answer is 0.5, and the AGC's comes out two steps of its last bit high. The largest share, almost half, comes from step 1, where 30 degrees could not be stored exactly. The rest comes from the formula's shape, its rounded constants and the cut after each product, in about equal parts.
+
 <details class="curious">
-<summary>For the curious: the code, the constants, and the sine of 30 degrees step by step</summary>
+<summary>For the curious: the code, the constants, and what it cost</summary>
 
 **1. How does the angle get into range?** It arrives as a fraction of a half-turn ("ARGUMENTS SCALED AT PI", [SINGLE_PRECISION_SUBROUTINES.agc, lines 38-53](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SINGLE_PRECISION_SUBROUTINES.agc#L38-L53)), so −1 to +1 means −180 to +180 degrees. `DOUBLE` turns it into a fraction of 90 degrees; beyond ±90 the doubling overflows, and six instructions fold the angle back with sin(180° − θ) = sin θ. The cosine enters one line earlier and adds a half, 90 degrees.
 
@@ -220,24 +233,9 @@ POLLEY          EXTEND
 
 Fourteen words of code: ten instructions, four of them multiplications, each behind an `EXTEND`. With *x* the angle as a fraction of 90 degrees, the routine computes *x*(C1 + C3*x*² + C5*x*⁴): square the angle, times C5, plus C3, times the square, plus C1, times the angle, then double (`DDOUBL`).
 
-**4. The sine of 30 degrees, step by step.** Every number is cut to the 14 bits a word could hold. This is our own calculation of the machine's arithmetic, not a run on an emulator:
-
-| Step | What the code does | Value |
-|---|---|---|
-| 1 | Take 30° as a fraction of a half-turn. 1/6 is not exact in binary; the word holds 2,731 steps (octal 05253) | 0.16669 |
-| 2 | Double it, so it is a fraction of 90° | 0.33337 |
-| 3 | Square it | 0.11108 |
-| 4 | Times C5 (0.03638), plus C3 (−0.32159) | −0.31757 |
-| 5 | Times the square again, plus C1 (0.78534) | 0.75012 |
-| 6 | Times the doubled angle, then double | **0.50012** |
-
-The answer word is octal 20002. One half is 20000, so the machine's sine of 30 degrees is one half plus two steps of its last bit.
-
-**5. What did it cost?** In memory cycles of 11.72 microseconds each: `EXTEND` 1, `MP` 3, `TS` 2, `AD` 2, `DDOUBL` 3, `TC` 1. The polynomial is 4×1 + 4×3 + 2×2 + 2×2 + 3 + 1 = 28 cycles, about 0.33 milliseconds. For an angle under 90 degrees, the range check before it adds 8 more, about 0.42 ms in all. (Cycle counts from Virtual AGC's emulator, `yaAGC/agc_engine.c`.)
+**4. What did it cost?** In memory cycles of 11.72 microseconds each: `EXTEND` 1, `MP` 3, `TS` 2, `AD` 2, `DDOUBL` 3, `TC` 1. The polynomial is 4×1 + 4×3 + 2×2 + 2×2 + 3 + 1 = 28 cycles, about 0.33 milliseconds. For an angle under 90 degrees, the range check before it adds 8 more, about 0.42 ms in all. (Cycle counts from Virtual AGC's emulator, `yaAGC/agc_engine.c`.)
 
 </details>
-
-The true answer is 0.5, and the AGC's comes out two steps of its last bit high. The largest share, almost half, comes from step 1, where 30 degrees could not be stored exactly. The rest comes from the formula's shape, its rounded constants and the cut after each product, in about equal parts.
 
 <details class="curious">
 <summary>For the curious: why only three terms</summary>
@@ -295,15 +293,9 @@ The catch is that a small scale only holds a small number. Before each step the 
 
 ## A lost art
 
-On a laptop the sine of an angle is one line. On the AGC it took a range check, three constants halved to fit in a word, four multiplications, a doubling at the end, and a scale for every intermediate value that lived only in a comment. The answer still came out two steps high, and we can say why only because the programmers wrote their scales down.
-
-Nothing in this software comes for free. Every quantity needed a scale chosen by hand, between overflowing and losing its small digits, and the choice changed between the Earth and the Moon. Every multiplication moved the binary point, and the programmer moved it back. A flag left over from one calculation could steer the next until someone cleared it on purpose.
-
-So a good programmer had to be part mathematician. One sine took the series and how far to trust a shortened one, binary and ones' complement to store the constants, and the analysis to know how large the worst error could get. The navigation around it ran on vectors and matrices ([A Computer Inside the Computer](09-computer-inside.md)), and orbits were stepped forward a small interval at a time, calculus done in finite steps and fixed point.
+A good programmer had to be part mathematician. One sine took the series and how far to trust a shortened one, binary and ones' complement to store the constants, and the analysis to know how large the worst error could get. The navigation around it ran on vectors and matrices ([A Computer Inside the Computer](09-computer-inside.md)), and orbits were stepped forward a small interval at a time, calculus done in finite steps and fixed point.
 
 Our view, after reading this code, is that software has spent the decades since moving that mathematics out of sight, into floating-point hardware, libraries and languages that keep the point for you. That is mostly a gift; this post's first paragraph is one. But the kind of programming that flew to the Moon, where the maths and the code were the same work, is now a lost art.
-
-## Where the bits went
 
 A laptop gives every number 64 bits and never asks. On the AGC the sine got one word and three terms, even during the landing, and the date got three words.
 

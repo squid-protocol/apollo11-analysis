@@ -64,25 +64,6 @@ with GitGalaxy. Six of the 15 sources are reconstructions; each number
 below says when it rests on one, and “Can we trust the numbers?” near
 the end says how far to rely on them.</p>
 </blockquote>
-<div class="scroll-x">
-<figure>
-<img src="img/stills/mission-strip.png"
-alt="Apollo 8 to Skylab, the program each computer flew. Command module: Colossus 237 (Apollo 8), Colossus 249 (Apollo 9), Comanche 045 (Apollo 10), Comanche 055 (Apollo 11, marked), Comanche 067 (Apollo 12), Comanche 072 (Apollo 13), lost (Apollo 14), Artemis 072 (Apollo 15-17), Skylark 048 (Skylab 2-4 and Apollo-Soyuz). Lunar module: Sundance (Apollo 9), Luminary 069, 099, 116, 131, 178 (Apollo 10-14), Luminary 210 (Apollo 15-17). Reconstructions are starred." />
-<figcaption aria-hidden="true">Apollo 8 to Skylab, the program each
-computer flew. Command module: Colossus 237 (Apollo 8), Colossus 249
-(Apollo 9), Comanche 045 (Apollo 10), Comanche 055 (Apollo 11, marked),
-Comanche 067 (Apollo 12), Comanche 072 (Apollo 13), lost (Apollo 14),
-Artemis 072 (Apollo 15-17), Skylark 048 (Skylab 2-4 and Apollo-Soyuz).
-Lunar module: Sundance (Apollo 9), Luminary 069, 099, 116, 131, 178
-(Apollo 10-14), Luminary 210 (Apollo 15-17). Reconstructions are
-starred.</figcaption>
-</figure>
-</div>
-<p>All 15 programs were scanned with <a
-href="https://github.com/squid-protocol/gitgalaxy">GitGalaxy</a>, our
-own code scanner, which finds every routine in each. Our scripts then
-lined up each routine’s code from program to program; the <a
-href="../lineage/index.html">lineage viewer</a> shows the result.</p>
 <h2 id="a-room-with-no-code">A room with no code</h2>
 <p>When Apollo 8 left for the Moon in December 1968, its command module
 program kept a room for code it did not have. Its rendezvous file is
@@ -103,6 +84,25 @@ command module seven months later.</p>
 Luminary 099 in the lunar module. We followed each of their
 <em>routines</em>, the named blocks of code that each do one job,
 through the 15 programs that survive, from Apollo 8 to Skylab.</p>
+<div class="scroll-x">
+<figure>
+<img src="img/stills/mission-strip.png"
+alt="Apollo 8 to Skylab, the program each computer flew. Command module: Colossus 237 (Apollo 8), Colossus 249 (Apollo 9), Comanche 045 (Apollo 10), Comanche 055 (Apollo 11, marked), Comanche 067 (Apollo 12), Comanche 072 (Apollo 13), lost (Apollo 14), Artemis 072 (Apollo 15-17), Skylark 048 (Skylab 2-4 and Apollo-Soyuz). Lunar module: Sundance (Apollo 9), Luminary 069, 099, 116, 131, 178 (Apollo 10-14), Luminary 210 (Apollo 15-17). Reconstructions are starred." />
+<figcaption aria-hidden="true">Apollo 8 to Skylab, the program each
+computer flew. Command module: Colossus 237 (Apollo 8), Colossus 249
+(Apollo 9), Comanche 045 (Apollo 10), Comanche 055 (Apollo 11, marked),
+Comanche 067 (Apollo 12), Comanche 072 (Apollo 13), lost (Apollo 14),
+Artemis 072 (Apollo 15-17), Skylark 048 (Skylab 2-4 and Apollo-Soyuz).
+Lunar module: Sundance (Apollo 9), Luminary 069, 099, 116, 131, 178
+(Apollo 10-14), Luminary 210 (Apollo 15-17). Reconstructions are
+starred.</figcaption>
+</figure>
+</div>
+<p>All 15 programs were scanned with <a
+href="https://github.com/squid-protocol/gitgalaxy">GitGalaxy</a>, our
+own code scanner, which finds every routine in each. Our scripts then
+lined up each routine’s code from program to program; the <a
+href="../lineage/index.html">lineage viewer</a> shows the result.</p>
 <h2 id="code-that-changed-spacecraft">Code that changed spacecraft</h2>
 <p>Through Apollo 9, the command module programs have no code for P32
 and P33. The lunar module already had most of it in Sundance (October
@@ -501,23 +501,6 @@ href="04-program-alarm.html">Program Alarm</a> tells the P66 story).</li>
 </ul>
 <!-- EDITOR: the viewer is lineage/index.html, styled after viewer/index.html (post 10). Links take the form
 #Program/ROUTINE@OtherProgram[/ROUTINE]; names with "/" are URL-encoded (S33%2F34.1). -->
-<h2 id="how-we-counted">How we counted</h2>
-<details class="method">
-<summary>
-How we counted: what counts as a code line
-</summary>
-<p>A <em>code line</em> is a line of source that is not blank and not
-only a comment. We pair each Apollo 11 file with its counterpart in the
-program being compared and line the two up in order. A line counts as
-present if it is found there (the same method as in <a
-href="11-two-spacecraft-one-program.html">Two Spacecraft, One
-Program</a>). Shares of a whole program count every such line: Apollo
-11’s command module program has 39,787 and its lunar module program
-40,039. Where we work routine by routine (which routines kept every
-line, the P32-P33 file, the Moon trips, the Rankin check), we count only
-the code lines inside routines. Those cover about 85% of each program,
-and we say so each time.</p>
-</details>
 <h2 id="can-we-trust-the-numbers">Can we trust the numbers?</h2>
 <div class="scroll-x">
 <figure>
@@ -561,6 +544,22 @@ about 1.5% of lines matched, so chance matches are small.</p>
 reuse; <a
 href="11-two-spacecraft-one-program.html#has-anyone-measured-this-before">Two
 Spacecraft, One Program</a> lists the nearest work.</p>
+</details>
+<details class="method">
+<summary>
+How we counted: what counts as a code line
+</summary>
+<p>A <em>code line</em> is a line of source that is not blank and not
+only a comment. We pair each Apollo 11 file with its counterpart in the
+program being compared and line the two up in order. A line counts as
+present if it is found there (the same method as in <a
+href="11-two-spacecraft-one-program.html">Two Spacecraft, One
+Program</a>). Shares of a whole program count every such line: Apollo
+11’s command module program has 39,787 and its lunar module program
+40,039. Where we work routine by routine (which routines kept every
+line, the P32-P33 file, the Moon trips, the Rankin check), we count only
+the code lines inside routines. Those cover about 85% of each program,
+and we say so each time.</p>
 </details>
 <p>The full method, every check and the reconstructions table are on <a
 href="methods/11-frequent-flyers.html">this post’s methods page</a>.</p>

@@ -30,9 +30,9 @@ Engineers at JPL reproduced the problem on a copy of the hardware on Earth. A lo
 
 Apollo's computer too ran work by priority, guarded shared data with a lock, had a hardware watchdog, and recovered by restarting. Its programmers' limit was the hardware, and they wrote every routine themselves. Hardware has since lifted most of those limits. The test here is whether a team handed MIT's brief today would build the software differently.
 
-## The question, and how we test it
+## Four parts of the design
 
-We expected the answer to be "mostly the same". To test it, we look at four parts of the design and ask whether a modern team would change each:
+We look at four parts of the design and ask whether a modern team would change each:
 
 1. **Scheduling:** how the computer decides what runs next.
 2. **Memory:** who owns each piece of memory, and when that is decided.
@@ -214,13 +214,13 @@ Hardware retired the practices built to save memory and time. The interpreter th
 
 [^ieee]: Its number format was standardized as IEEE 754 in 1985.
 
-Scored part by part, our expectation holds for two of the four. Memory is still owned before flight, and recovery still restarts from checkpoints, now with safe mode beside it. Scheduling was rebalanced, with the priority scheduler now running beneath a timetable, and the language and its checking have changed outright. The four tests are broad, and they miss parts of a modern flight program that Apollo had nothing like, such as onboard command scripts and code that can be patched in flight. No new language or algorithm has made scheduling, recovery or the choice of what to drop easy. The work moved to checking far more software than Apollo carried, in more combinations, on hardware whose timing is harder to predict.
-
 On spacecraft with no crew, the line between the machine and its people has moved. Apollo 11's computer kept flying through five alarms and left the go or abort call to a guidance officer in Houston. A robotic spacecraft more often goes into safe mode when something serious goes wrong, and waits for Earth to answer. A crewed vehicle today would be the fairer comparison, and we did not make it.
 
 MIT's record-keeping and outside review now have formal homes. MIT tracked its faults on typed anomaly reports and change requests, and its programmers signed routines in the margins ([The People in the Code](10-the-people-in-the-code.md)). A team today keeps both records in version control and an issue tracker. The outside reading TRW's engineers gave MIT's listings now has a NASA home of its own, the Independent Verification and Validation facility founded in 1993.
 
 The two fixes traveled differently. Apollo 11's lunar module could not take new code in flight, because its program was woven into rope. Pathfinder's fix went up from JPL as a patch that changed one setting. The fix for the radar that stole Apollo 11's time ([Program Alarm](04-program-alarm.md)), PCR 848, flew about four months after the landing, in Apollo 12's rope.
+
+Scored part by part, two of the four stand as they were. Memory is still owned before flight, and recovery still restarts from checkpoints, now with safe mode beside it. Scheduling was rebalanced, with the priority scheduler now running beneath a timetable, and the language and its checking have changed outright. The four tests are broad, and they miss parts of a modern flight program that Apollo had nothing like, such as onboard command scripts and code that can be patched in flight. No new language or algorithm has made scheduling, recovery or the choice of what to drop easy. The work moved to checking far more software than Apollo carried, in more combinations, on hardware whose timing is harder to predict.
 
 ---
 

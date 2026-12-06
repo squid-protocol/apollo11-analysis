@@ -88,36 +88,12 @@ at MIT’s Instrumentation Laboratory designed a better computer, one that
 thought in vectors and matrices, and ran it as a program inside the real
 one. About a third of the instructions in the flight software were
 written for that imaginary machine. The real hardware never ran them
-directly. The imaginary machine ran around twenty times slower than the
-real one, and it was there to save memory. By our estimate, a model
-explained below, it saved the lunar module roughly a tenth to a third of
-its program memory. The price was time.</p>
-<p><code>DELTIME</code> shows the programmers choosing, a few lines at a
-time, where they could afford to pay it. This short routine in the lunar
-module’s flight program works out how long a spacecraft takes to travel
-part of its orbit. The Kepler loop, which calculates where a spacecraft
-will be after a given time, calls it on every pass. In 31 lines it
-changes language four times.</p>
-<pre><code>DELTIME         EXIT
-                TC      POLY
-                DEC     8
-                2DEC    .083333334
-                ...
-                TC      INTPRET
-                STODL   S(XI)
-                        XI
-                EXIT
-                TC      POLY</code></pre>
-<p><small><a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L876-L906">CONIC_SUBROUTINES.agc,
-line 876 on</a> (Luminary 099)</small></p>
-<p><code>EXIT</code> belongs to the imaginary machine and means “stop
-interpreting; what follows is real machine code”. <code>TC POLY</code>
-is real machine code, a fast routine for a polynomial (<a
-href="15-every-bit-had-a-price.html">Every Bit Had a Price</a> shows a
-polynomial like it computing the sine). <code>TC INTPRET</code> hands
-control back to the imaginary machine, which stores the result and
-leaves again for a second polynomial.</p>
+directly. On a simple addition the imaginary machine ran about twenty
+times slower than the real one. It was there to save memory. By our
+estimate, a model explained below, it saved the lunar module roughly a
+tenth to a third of its program memory. The price was time, and the
+programmers chose, a few lines at a time, where they could afford to pay
+it.</p>
 <h2 id="a-control-computer-asked-to-do-vector-math">A control computer
 asked to do vector math</h2>
 <p>The Apollo Guidance Computer was designed to run a spacecraft’s
@@ -337,9 +313,32 @@ operation.</p>
 landing program switches into interpretive code with the comment “TO
 INTERPRETIVE AS TIME IS NOT CRITICAL” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L302">THE_LUNAR_LANDING.agc,
-line 302</a>). Inside the Kepler loop, <code>DELTIME</code> leaves the
-interpreter for its two polynomials, the busiest arithmetic in the
-loop.</p>
+line 302</a>).</p>
+<p><code>DELTIME</code> shows the same choice made inside one routine.
+This short routine in the lunar module’s flight program works out how
+long a spacecraft takes to travel part of its orbit. The Kepler loop,
+which calculates where a spacecraft will be after a given time, calls it
+on every pass. In 31 lines it changes language four times.</p>
+<pre><code>DELTIME         EXIT
+                TC      POLY
+                DEC     8
+                2DEC    .083333334
+                ...
+                TC      INTPRET
+                STODL   S(XI)
+                        XI
+                EXIT
+                TC      POLY</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L876-L906">CONIC_SUBROUTINES.agc,
+line 876 on</a> (Luminary 099)</small></p>
+<p><code>EXIT</code> belongs to the imaginary machine and means “stop
+interpreting; what follows is real machine code”. <code>TC POLY</code>
+is real machine code, a fast routine for a polynomial (<a
+href="15-every-bit-had-a-price.html">Every Bit Had a Price</a> shows a
+polynomial like it computing the sine). <code>TC INTPRET</code> hands
+control back to the imaginary machine, which stores the result and
+leaves again for a second polynomial.</p>
 <h2 id="how-it-worked-two-instructions-in-every-word">How it worked: two
 instructions in every word</h2>
 <p>Interpretive code is small because two instructions fit in one memory

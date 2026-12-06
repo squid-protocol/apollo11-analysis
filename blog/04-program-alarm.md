@@ -95,7 +95,7 @@ Eyles, who had once called it a checklist error himself, wrote in 2004 that the 
 
 Verb 16 Noun 68 was Buzz Aldrin's own check on the landing radar: a display he keyed in himself to compare the radar's height with the computer's (the crew's keyboard-and-display unit is described in [The Fourth Astronaut](06-the-fourth-astronaut.md)).
 
-After the landing radar locked on, the computer had about 13% of its time to spare, and about 10% with the display up, against the rendezvous radar's drain of about 13%. In Eyles's words, "With a 10% margin and a 13% drain, the LGC simply did not have enough CPU time to perform all the functions that were required."
+After the landing radar locked on, the computer had about 13% of its time spare, and about 10% with the display up. The rendezvous radar was draining about 13%. These are Eyles's estimates, not measurements: spare time and drain were about level until the display came up, and then the drain won. In Eyles's words, "With a 10% margin and a 13% drain, the LGC simply did not have enough CPU time to perform all the functions that were required."
 
 The display job ran ahead of navigation, so navigation could no longer finish each two-second pass before the next one began.
 
@@ -150,6 +150,10 @@ The pass is not finished when `READACCS` books the next one. It becomes a stub, 
 | 102:39:14 | 4:11:14 PM | Aldrin: "Same alarm, and it appears to come up when we have a 16/68 up." |
 | 102:39:31 | 4:11:31 PM | The engine throttles down on schedule: guidance is working. |
 
+The 31 seconds between the first alarm and Duke's Go belonged to Mission Control. The call fell to Steve Bales, the 26-year-old guidance officer. He had taken part in a recent review that judged a 1202 acceptable unless it came too often or the trajectory went wrong (Eyles). Behind him, in a back room, sat Jack Garman of NASA and Russ Larson of MIT. In Garman's own account, they kept a handwritten list of every alarm "under the glass on the console". Bales asked, "What is it?" Garman checked the list and told him, "As long as it doesn't reoccur, it's fine". Bales, looking at the rest of the data, made the call ([Garman oral history](https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf), 2001, pp. 21-25). According to Eyles, Larson gave a thumbs-up and later said he had been too scared to form words.
+
+The list under the glass was the human copy of decisions written into the program before launch. Every alarm code already had its answer, from carrying on to giving up.
+
 Each alarm led into a software restart ([Math Against the Clock](16-math-against-the-clock.md) explains what one keeps and what it drops). Displays the crew had asked the computer to keep refreshing were not brought back. The restart switches them off on purpose ([FRESH_START_AND_RESTART.agc, line 559](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559)),[^monsave] which is why the crew saw Noun 68 vanish and the display fall back to Noun 63. With the stubs and the display gone, the load fell below the drain. Eyles: "the problem fixed itself." Then Aldrin called the display up again, and with it the overload returned: the second 1202 came at 102:39:02.
 
 [^monsave]: The line reads `TS MONSAVE # KILL MONITOR` ([FRESH_START_AND_RESTART.agc, line 559](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559)).
@@ -192,12 +196,6 @@ The load came off because of how Armstrong chose to fly. Switching the autopilot
 He flew about the last 2 minutes 20 seconds in P66. The last alarm had come 2 minutes 42 seconds before touchdown. His heart rate rose as high as 150 beats a minute.[^p66]
 
 [^p66]: The Mission Report's times give 2 minutes 18 seconds in P66; Eyles has 2 minutes 20 seconds. The Mission Report gives Armstrong's heart rate as ranging "from 100 to 150 beats/min during descent" (§12.1); Eyles, reading the report's chart, puts it at 120 to 150 during this stretch.
-
-## The people on the ground
-
-In Mission Control, the call fell to Steve Bales, the 26-year-old guidance officer. He had taken part in a recent review that judged a 1202 acceptable unless it came too often or the trajectory went wrong (Eyles). Behind him, in a back room, sat Jack Garman of NASA and Russ Larson of MIT. In Garman's own account, they kept a handwritten list of every alarm "under the glass on the console". Bales asked, "What is it?" Garman checked the list and told him, "As long as it doesn't reoccur, it's fine". Bales, looking at the rest of the data, made the call ([Garman oral history](https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf), 2001, pp. 21-25). According to Eyles, Larson gave a thumbs-up and later said he had been too scared to form words.
-
-The list under the glass was the human copy of decisions written into the program before launch. Every alarm code already had its answer, from carrying on to giving up.
 
 ## Model versus flight
 

@@ -51,7 +51,7 @@ METHODS PAGE (moved out of the body):
 
 Here is a travel hack for the truly broke. Book one hotel room for three guests whose stays never overlap. Each guest has the room to themselves, nobody ever meets, and the bill covers one room instead of three. The programmers at MIT's Instrumentation Laboratory ran Apollo 11's working memory like that hotel room, booking the same words to different jobs at different times. They planned every booking before launch and kept the ledger in the margins of the code.
 
-In the lunar module's computer, one word of working memory had three names. To the rendezvous navigation it was the first word of `W`, a block of 162 words recording how unsure the computer was about where the other spacecraft was. To the landing program it was `TLAND`, the planned time of touchdown. To the factory test programs it was `AZIMUTH`. Nobody minded, because the three never needed the word at the same time, and the programmers wrote that down beside it. More than a third of the working memory that Apollo 11's code names was shared this way. Some shared words had two guests, and the busiest had five.
+In the lunar module's computer, one word of working memory had three names. To the rendezvous navigation it was the first word of `W`, a block of 162 words recording how unsure the computer was about where the other spacecraft was. To the landing program it was `TLAND`, the planned time of touchdown. To the factory test programs it was `AZIMUTH`. Nobody minded, because the three never needed the word at the same time, and the programmers wrote that down beside it. More than a third of the working memory that Apollo 11's code names was shared this way. Some shared words had two guests, and the busiest had five. From here on we call them tenants.
 
 The landing time's line in the memory-assignment file:
 
@@ -84,6 +84,8 @@ ENDW            EQUALS  W +162D
 **3. When does each tenant own the word?** On our reading: the pad loads `TLAND` and the landing uses it until touchdown; the rendezvous builds `W` there only after that.
 
 </details>
+
+The bookings mostly held. One that did not was found in June 1969, in the program Apollo 11 was about to fly, and it flew anyway. That story is further down.
 
 ## A very small hotel
 
@@ -141,14 +143,15 @@ Here is one. The alignment programs keep their storage in a block named `GSAV`. 
 
 ## Who lives where
 
+
+By our count, two or more tenants shared 623 of the 1,737 words the lunar module's code uses by name (36%), and 722 of the command module's 1,694 (43%). About one used word in five or six had three or more.
+
 <details class="method">
 <summary>How we counted: who shared each word</summary>
 
 We worked out the address of every name the way the assembler does, and checked each one against Virtual AGC's assembled listing; all agree. Then we found every line of code in the rest of each program that uses each name. When code in different source files uses names on the same word, we call each file's group of names a *tenant*. Our grouping is coarse. Names used in the same source file, or declared the same data with `=`, count as one tenant. The methods notes say whether each shortcut makes our counts too high or too low.
 
 </details>
-
-By that measure, two or more tenants shared 623 of the 1,737 words the lunar module's code uses by name (36%), and 722 of the command module's 1,694 (43%). About one used word in five or six had three or more.
 
 <div class="scroll-x">
 

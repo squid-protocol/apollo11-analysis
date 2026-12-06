@@ -43,7 +43,7 @@ METHODS PAGE (moved out of the body 2026-12-04):
 
 On 18 July 1969, two days before the landing, the White House speechwriter William Safire wrote a statement for President Nixon to read if Neil Armstrong and Buzz Aldrin could not leave the Moon. Its first sentence is "Fate has ordained that the men who went to the moon to explore in peace will stay on the moon to rest in peace." It was never delivered (Safire, ["In Event of Moon Disaster"](https://www.archives.gov/files/presidential-libraries/events/centennials/nixon/images/exhibit/rn100-6-1-2.pdf), memo to H. R. Haldeman, 18 July 1969; U.S. National Archives).
 
-The lunar module's computer had its own answer for an engine that stopped pushing, woven into its [memory](06-the-fourth-astronaut.md) before launch. It is a routine called COMFAIL, 31 instructions long. An *instruction* is one step the computer carries out, like one line of a recipe. COMFAIL served every burn the lunar module's computer controlled, the landing included. On the way up from the Moon it was the only answer the software had. Almost none of it tries to fix anything. It gets out of the way and asks the two men in the cabin what to do.
+The lunar module's computer had its own answer for an engine that stopped pushing, woven into its [memory](06-the-fourth-astronaut.md) before launch. It is a routine called COMFAIL, 31 instructions long (an *instruction* is one step the computer carries out, like one line of a recipe). COMFAIL served every burn the lunar module's computer controlled, the landing included. On the way up from the Moon it was the only answer the software had. Almost none of it tries to fix anything. It gets out of the way and asks the two men in the cabin what to do.
 
 ## The way down had an exit
 

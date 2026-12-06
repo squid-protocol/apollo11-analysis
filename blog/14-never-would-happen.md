@@ -32,7 +32,9 @@ Conventions as in the other drafts: "EDITOR" notes are for us and come out befor
 
 ![Apollo 8, coasting home: P01 by mistake. Mission time 106:27:28, Wednesday 25 December 1968, 6:18 PM EST. Command module computer (Colossus 237): Lovell keys a star number where a program number belongs, P01 (prelaunch) starts, platform alignment lost; the crew realigns on the stars. No lunar module on Apollo 8.](img/stills/apollo8-p01.png)
 
-Margaret Hamilton led the software work for the command module at MIT's Instrumentation Laboratory, and she often brought her daughter Lauren to the lab on nights and weekends. As Hamilton told it, Lauren, then four, was playing astronaut at a simulator one day and crashed it. She had called up P01, a program meant only for the launch pad, "in the middle of the mission", in Hamilton's words ([MIT Technology Review, 2019](https://www.technologyreview.com/2019/08/16/579/margaret-hamilton/); [MIT News, 2026](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)). Hamilton wanted the flight software to refuse. On Christmas Day 1968, on the way home from the Moon, an astronaut made the same keystroke. The listings for Apollo 8 and Apollo 11 show what the program did before that day, and what it did after.
+Margaret Hamilton led the software work for the command module at MIT's Instrumentation Laboratory, and she often brought her daughter Lauren to the lab on nights and weekends. As Hamilton told it, Lauren, then four, was playing astronaut at a simulator one day and crashed it. She had called up P01, a program meant only for the launch pad, "in the middle of the mission", in Hamilton's words ([MIT Technology Review, 2019](https://www.technologyreview.com/2019/08/16/579/margaret-hamilton/); [MIT News, 2026](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)).
+
+Hamilton wanted the flight software to refuse. On Christmas Day 1968, on the way home from the Moon, an astronaut made the same keystroke. The listings for Apollo 8 and Apollo 11 show what the program did before that day, and what it did after.
 
 <!-- EDITOR: the Lauren story is second-hand in every version we have (TR 2019 quoting her; MIT News 2026; the FT obituary). TR says "the team's simulators", MIT News "the command module simulator". Check Lauren's age against the dates: if she was born in 1959, "four" would put the incident before the Apollo flight-software work. -->
 
@@ -56,7 +58,9 @@ The "No Attitude" light meant the computer no longer knew which way the ship was
 
 He meant to call up P23, the star-sighting program, and then name star 01. The 01 was the next thing he would type anyway; it went in one step early, as the program number.
 
-The recovery took the rest of the hour. On Houston's instructions the crew realigned the platform on two stars, about 21 minutes after the error, and by about 107:00 Lovell had fine-tuned it to a reference orientation radioed up from the ground.[^recovery] The spacecraft's estimate of its own position and velocity was untouched: "your state vector is just fine; it's still tickety-poo", Collins said. Popular accounts, including the 2019 magazine article and the 2026 obituary, say Apollo 8's navigation data vanished, but the transcript shows it did not.
+The recovery took the rest of the hour. On Houston's instructions the crew realigned the platform on two stars, about 21 minutes after the error, and by about 107:00 Lovell had fine-tuned it to a reference orientation radioed up from the ground.[^recovery] The spacecraft's estimate of its own position and velocity was untouched: "your state vector is just fine; it's still tickety-poo", Collins said.
+
+That is not the story usually told. Popular accounts, including the 2019 magazine article and the 2026 obituary, say Apollo 8's navigation data vanished. The transcript shows it did not.
 
 [^recovery]: Frank Borman reported the two-star realignment done at 106:48:29; Lovell finished fine-tuning at about 107:00:38; Collins's "tickety-poo" came at 107:05:51 ([Apollo 8 Flight Journal, day 5](https://apollojournals.org/afj/ap08fj/24day5_green.html)).
 
