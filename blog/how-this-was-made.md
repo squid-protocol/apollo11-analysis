@@ -56,7 +56,7 @@ GitGalaxy did the first pass in five posts. What it reported was then checked ag
 
 | Post | What GitGalaxy did | What was done by reading, or by other scripts |
 |---|---|---|
-| [Two Spacecraft, One Program](11-two-spacecraft-one-program.md) | Listed every routine, call and jump in both programs. Those lists give the shared routine names and the share of matching links. | The line-by-line comparison and the file pairing (scripts). The name-blind matching (sfs, a separate structural-fingerprint tool). Every example was read in the source. |
+| [Two Spacecraft, One Program](11-two-spacecraft-one-program.md) | Listed every routine, call and jump in both programs. Those lists give the shared routine names and the share of matching links. GitGalaxy's structural-fingerprint matcher (sfs) paired routines by shape, without reading their names. | The line-by-line comparison and the file pairing (separate scripts). Every example was read in the source. |
 | [Frequent Flyers](07-frequent-flyers.md) | Found the routines in all 15 programs. | Lining up each routine's lines from program to program (scripts), and the check against Rankin's 1972 counts. |
 | [Travel tips!](08-many-tenants.md) | Said which routine each line of code belongs to, so every use of a memory name could be credited to a routine. | Working out every address (a script, checked against Virtual AGC's assembled listing), and reading the sharing rules in the comments. |
 | [A Computer Inside the Computer](09-computer-inside.md) | Gave the routine boundaries for the count of routines that mix the two languages. | Sorting every line into native, interpretive or data (a script, checked against the assembled listings). |

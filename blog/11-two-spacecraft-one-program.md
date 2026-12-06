@@ -47,7 +47,7 @@ Apollo 11 carried two identical guidance computers (see [The Fourth Astronaut](0
 The routine and link counts are the scan's; the file and line counts come from a short script of ours. A *link* is one routine handing work to another, by calling it or jumping to it. Counted line by line and link by link, the two programs are one shared base with two different mission layers on top. Two numbers say how alike they are:
 
 - **About half of the code is the same.** 51.4% of the command module's code lines are also in the lunar module's program, in the same order, and 52.3% the other way.
-- **Where both programs have the same routine, the wiring is almost the same.** 967 routine names appear in both programs (48% of all the distinct names). Of the links between those routines, 81% are identical: the same routine calls or jumps to the same other routine. We have no baseline to set it against yet, such as the share between two releases of the same program.
+- **Where both programs have the same routine, the wiring is almost the same.** 967 routine names appear in both programs (48% of all the distinct names). Of the links between those routines, 81% are identical: the same routine calls or jumps to the same other routine. For a baseline, we ran the same count on two releases of one program, the lunar module's programs for Apollo 11 and Apollo 12 (Luminary 099 and Luminary 116): 97% of their links are identical. Between two releases, about 3 links in 100 differ; between the two spacecraft, 19 in 100.
 
 ## Has anyone measured this before?
 
@@ -306,7 +306,7 @@ Drawn on its own, each program's web of routines and links is a tangle, and the 
 
 </div>
 
-So we matched routines without reading their names, by the shape of each routine and its links alone, and drew each lunar module routine where its partner sits in the command module's picture. Read the picture as an illustration of the shared wiring; the 81% of matching links above is the measurement.
+So we matched routines without reading their names, by the shape of each routine and its links alone, using GitGalaxy's structural-fingerprint matcher, and drew each lunar module routine where its partner sits in the command module's picture. Read the picture as an illustration of the shared wiring; the 81% of matching links above is the measurement.
 
 <details class="method">
 <summary>How we checked: how well the name-blind matching works</summary>

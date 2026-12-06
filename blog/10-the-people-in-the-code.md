@@ -49,6 +49,33 @@ The abort path passes through WHIMPER, as in T. S. Eliot's "not with a bang but 
 
 [Open the viewer full screen](../eggs/index.html). Pick a voice, click through, or press "Surprise me". Each egg shows the lines around it, so you can see what the joke sits next to.
 
+## How long a joke flew
+
+No comment went into the rope, but the comments stayed in the listings, release after release. So each one has a flight record. We looked for the lines above in every surviving program, from Apollo 8's to the last. Six of the fifteen survive only as reconstructions, whose comments were copied from a neighboring version. The record below counts only the nine typed from original printouts: four for the command module and five for the lunar module.
+
+| Comment | Earliest listing that has it | Latest listing that has it |
+|---|---|---|
+| Shakespeare on nouns and verbs | Apollo 8, command module ([Colossus 237](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L177)) | Apollo 15-17, both spacecraft ([Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L184)) |
+| "THIS MAY LOOK BAD BUT LET:S SEE YOU DO" | Apollo 8, command module ([Colossus 237](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/RESTARTS_ROUTINE.agc#L288)) | Apollo 15-17, both spacecraft ([Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/RESTARTS_ROUTINE.agc#L293)) |
+| "NO ROOM IN THE INN" | Apollo 8, command module ([Colossus 237](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/WAITLIST.agc#L326)) | Apollo 15-17, both spacecraft ([Artemis 072](https://github.com/virtualagc/virtualagc/blob/b2608ca/Artemis072/WAITLIST.agc#L338)) |
+| "HELLO THERE." and "GOODBYE.  COME AGAIN SOON." | Apollo 10 ([Luminary 069](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary069/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L881-L902)) | Apollo 15-17 ([Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L923-L949)) |
+| "TRASHY LITTLE SUBROUTINES" | Apollo 10 ([Luminary 069](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary069/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1224)) | Apollo 15-17 ([Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1608)) |
+| "KLUMPP SAYS GIVE UP AFTER EIGHT PASSES" | Apollo 10 ([Luminary 069](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary069/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1200)) | Apollo 15-17 ([Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1582)) |
+| "NUMERO MYSTERIOSO" | Apollo 11 ([Luminary 099](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L676)) | Apollo 15-17 ([Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L721)) |
+| "TEMPORARY, I HOPE HOPE HOPE" | Apollo 10 ([Luminary 069](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary069/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L173-L174)) | Apollo 13 ([Luminary 131](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary131/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L187-L188)) |
+| "BETTER THAN A NOOP, PERHAPS" | Apollo 10 ([Luminary 069](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary069/SERVICER.agc#L923)) | Apollo 11 ([Luminary 099](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L906)) |
+| "MANIC RR CDUS" | Apollo 12 ([Luminary 116](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/T4RUPT_PROGRAM.agc#L1280)) | Apollo 15-17 ([Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/T4RUPT_PROGRAM.agc#L1322)) |
+
+The oldest are the ones in the shared system code. The Shakespeare passage, the dare in the restart code and "NO ROOM IN THE INN" are in Apollo 8's command module listing, from 1968, and in the last listings of both spacecraft. They are in every one of the nine.
+
+The lunar module's jokes are in its earliest typed listing, Apollo 10's, where the ignition routine already says hello and goodbye. One arrived for the first landing. Apollo 10's listing has neither "NUMERO MYSTERIOSO" nor the gain it labels. Apollo 11's has both, and so does the program that flew Apollo 17.
+
+Two of the doubts were shorter-lived. "BETTER THAN A NOOP, PERHAPS" is gone from Apollo 12's listing. "TEMPORARY, I HOPE HOPE HOPE" lasted four listings; the last section follows it.
+
+The alarms of Apollo 11 left a comment of their own. "MANIC RR CDUS" first appears in Apollo 12's listing, in the fix for the radar counters that had stolen the computer's time during the landing ([Program Alarm](04-program-alarm.md)), and it stays.
+
+The last lunar module program added a new one. Beside a line in the landing guidance that sets a phase number, [Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L204) asks: "***DOES ANYONE SEE ANY NEED FOR THIS?***" It is in no earlier listing.
+
 ## Shared along with the code
 
 Many of these lines flew in both spacecraft. The Shakespeare passage, MR.KLEAN, "HUGH BLAIR-SMITH WARNS US", the apology "SORRY." and the dare in the restart code all appear in the command module's program as well as the lunar module's. The two spacecraft shared most of their system code (see [Two Spacecraft, One Program](11-two-spacecraft-one-program.md)), and the jokes came with it.

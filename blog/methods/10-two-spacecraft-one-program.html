@@ -44,12 +44,89 @@ repository (exploratory, not registered).</p>
 scanned by GitGalaxy (engine fbe02c1647) into routines, calls and jumps.
 Routines were paired two ways: by name (the 967 names both programs
 have, each unique within its program), and without reading names, by
-sfs, a matcher that pairs routines by their code shape and links alone
-(1,164 pairs, 694 of them on a shared name, 470 renamed).</p>
+sfs, GitGalaxy’s structural-fingerprint matcher, which pairs routines by
+their code shape and links alone (1,164 pairs, 694 of them on a shared
+name, 470 renamed).</p>
 <h2 id="links">Links</h2>
 <p>The 81% in the post counts links between the 967 shared-name
 routines: 1,861 links are in both programs, 209 only in the command
 module, 227 only in the lunar module, so 1,861 of 2,297.</p>
+<p><strong>Baseline: two releases of one program.</strong> The same rule
+(<code>tools/link_share.py</code>) was applied to pairs of releases of
+the same program, each scanned by GitGalaxy the same way. A link is a
+(from routine, to routine, call or jump) triple; only links whose two
+ends are routine names both programs have are counted; the share is
+links in both programs over links in either.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pair</th>
+<th style="text-align: right;">Shared routine names</th>
+<th style="text-align: right;">Links in both</th>
+<th style="text-align: right;">Only in first</th>
+<th style="text-align: right;">Only in second</th>
+<th style="text-align: right;">Identical</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Comanche 055 and Luminary 099 (the post’s 81%)</td>
+<td style="text-align: right;">967</td>
+<td style="text-align: right;">1,861</td>
+<td style="text-align: right;">209</td>
+<td style="text-align: right;">227</td>
+<td style="text-align: right;">81.0% (of 2,297)</td>
+</tr>
+<tr class="even">
+<td>Luminary 099 and Luminary 116 (Apollo 11 and 12)</td>
+<td style="text-align: right;">1,430</td>
+<td style="text-align: right;">3,785</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">96.6% (of 3,918)</td>
+</tr>
+<tr class="odd">
+<td>Luminary 099 and Luminary 131 (Apollo 11 and 13)</td>
+<td style="text-align: right;">1,427</td>
+<td style="text-align: right;">3,769</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">96.2% (of 3,917)</td>
+</tr>
+<tr class="even">
+<td>Luminary 069 and Luminary 099 (Apollo 10 and 11)</td>
+<td style="text-align: right;">1,418</td>
+<td style="text-align: right;">3,694</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">113</td>
+<td style="text-align: right;">95.1% (of 3,884)</td>
+</tr>
+<tr class="odd">
+<td>Colossus 249 and Comanche 055 (Apollo 9 and 11)</td>
+<td style="text-align: right;">1,457</td>
+<td style="text-align: right;">3,519</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">95.1% (of 3,701)</td>
+</tr>
+</tbody>
+</table>
+<p>The post quotes the Luminary 099 and 116 row. One difference to keep
+in mind: two releases share almost all their routine names (1,430 of
+Luminary 099’s 1,460), so their count covers nearly the whole program,
+while the two spacecraft share 967 names, about half. Counting only the
+routines the command module also has (950 of the 967 names are still in
+Luminary 116), the two lunar module releases agree on 2,020 of 2,040
+links, 99.0%. Programs that Virtual AGC reconstructed rather than
+transcribed from a printout were left out of the baseline.</p>
 <h2 id="twins-layer-by-layer">Twins, layer by layer</h2>
 <p>For each pair we asked, layer by layer, whether the two routines
 still agree. A layer is <strong>kept</strong> if the pair beats the 99th
