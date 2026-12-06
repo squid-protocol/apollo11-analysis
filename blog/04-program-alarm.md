@@ -253,15 +253,15 @@ The software gained a check: if the radar switch was not in its computer setting
 Apollo 12's program checks the switch on every pass of its timer routine:
 
 ```
-NORRGMON        CA              RADMODES                        # IF SELECT SWITCH IS NOT IN LGC, SEND RR
-                MASK            AUTOMBIT                        #  CDU ZERO BIT TO PREVENT MEMORY CYCLE
-                CCS             A                               #  SNATCHING BY MANIC RR CDUS.  BIT2 OF
-                NOOP                                            #  RADMODES AGREES WITH BIT2 OF CHANNEL
-                EXTEND                                          #  33.  FOR THIS CODING, WHICH ASSUMES
-                WOR             CHAN12                          #  AUTOMBIT = BIT2, THANKS TO HUGH B-S.
+NORRGMON        CA              RADMODES      # IF SELECT SWITCH IS NOT IN LGC, SEND RR
+                MASK            AUTOMBIT      #  CDU ZERO BIT TO PREVENT MEMORY CYCLE
+                CCS             A             #  SNATCHING BY MANIC RR CDUS.  BIT2 OF
+                NOOP                          #  RADMODES AGREES WITH BIT2 OF CHANNEL
+                EXTEND                        #  33.  FOR THIS CODING, WHICH ASSUMES
+                WOR             CHAN12        #  AUTOMBIT = BIT2, THANKS TO HUGH B-S.
 ```
 
-<small>[Luminary 116, T4RUPT_PROGRAM.agc, lines 1278-1283](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/T4RUPT_PROGRAM.agc#L1278-L1283)</small>
+<small>[Luminary 116, T4RUPT_PROGRAM.agc, lines 1278-1283](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/T4RUPT_PROGRAM.agc#L1278-L1283). The spaces before the comments are narrowed here so the lines fit the page; every word is the source's.</small>
 
 "Manic RR CDUs" is the radar's angle counters, the same ones that stole the time on Apollo 11. The credit, "HUGH B-S", is most likely Hugh Blair-Smith, who appears in [The Fourth Astronaut](06-the-fourth-astronaut.md).
 
@@ -292,6 +292,7 @@ A programmer who found a hole in the jet monitor, judged it "QUITE REMOTE, BUT N
 
 ## Before publishing
 
+- [x] 2026-12-06 owner: the NORRGMON listing was hard to read, so the gap before its comments is narrowed (words unchanged) and a note under it says so.
 - [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): spare-time caption cut to three sentences (the bounds' figures, the arrows note, the Mission Report credit, the P66 note and the script credit dropped); the repeated interface-document sentence cut and Eyles's "should not have caused any problem" moved into the myths fold; the NORRGMON listing and the Hugh B-S credit moved into the NORRGMON fold.
 - [x] 2026-12-06 owner's notes on the print proof (edited copy of proof 06): banner and caption no longer say "GO" at the first 1202 (the Go came 31 s later); "How small the margin was" reopened with what spare time is (work per two-second pass, 87% then 90% or more, against a 13% drain); "the list under the glass" -> Garman's handwritten list; replay paragraph replaced by the owner's (light emulator, have fun exploring) with the alarm table and the tuned 14.7% moved into the fold; Klumpp's Memo #140 paragraph and fold deleted by the owner (now in no post); new first-person ending (would I have signed off on a 10% margin?), set up by one question at the end of the opening; spare-time figure redrawn larger.
 - [x] 2026-12-05 text-dump pass: margin, radar-drain, model and Klumpp paragraphs now lead with the point and move their numbers into step-by-step folds; P66/heart-rate source differences, PCR 848/Luminary 116/131 and the MONSAVE line moved to footnotes.

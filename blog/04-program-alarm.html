@@ -591,15 +591,17 @@ For the curious: how six instructions zero the counters
 </summary>
 <p>Apollo 12’s program checks the switch on every pass of its timer
 routine:</p>
-<pre><code>NORRGMON        CA              RADMODES                        # IF SELECT SWITCH IS NOT IN LGC, SEND RR
-                MASK            AUTOMBIT                        #  CDU ZERO BIT TO PREVENT MEMORY CYCLE
-                CCS             A                               #  SNATCHING BY MANIC RR CDUS.  BIT2 OF
-                NOOP                                            #  RADMODES AGREES WITH BIT2 OF CHANNEL
-                EXTEND                                          #  33.  FOR THIS CODING, WHICH ASSUMES
-                WOR             CHAN12                          #  AUTOMBIT = BIT2, THANKS TO HUGH B-S.</code></pre>
+<pre><code>NORRGMON        CA              RADMODES      # IF SELECT SWITCH IS NOT IN LGC, SEND RR
+                MASK            AUTOMBIT      #  CDU ZERO BIT TO PREVENT MEMORY CYCLE
+                CCS             A             #  SNATCHING BY MANIC RR CDUS.  BIT2 OF
+                NOOP                          #  RADMODES AGREES WITH BIT2 OF CHANNEL
+                EXTEND                        #  33.  FOR THIS CODING, WHICH ASSUMES
+                WOR             CHAN12        #  AUTOMBIT = BIT2, THANKS TO HUGH B-S.</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/T4RUPT_PROGRAM.agc#L1278-L1283">Luminary
-116, T4RUPT_PROGRAM.agc, lines 1278-1283</a></small></p>
+116, T4RUPT_PROGRAM.agc, lines 1278-1283</a>. The spaces before the
+comments are narrowed here so the lines fit the page; every word is the
+source’s.</small></p>
 <p>“Manic RR CDUs” is the radar’s angle counters, the same ones that
 stole the time on Apollo 11. The credit, “HUGH B-S”, is most likely Hugh
 Blair-Smith, who appears in <a href="06-the-fourth-astronaut.html">The
@@ -651,6 +653,9 @@ A programmer who found a hole in the jet monitor, judged it “QUITE
 REMOTE, BUT NOT IMPOSSIBLE”, and wrote the cure into his comment.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-06 owner: the
+NORRGMON listing was hard to read, so the gap before its comments is
+narrowed (words unchanged) and a note under it says so.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-06 tightening
 pass (owner: “delete the repeats and add in more folds”): spare-time
 caption cut to three sentences (the bounds’ figures, the arrows note,
