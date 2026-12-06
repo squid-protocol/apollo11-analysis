@@ -1,0 +1,168 @@
+{
+ "routines_comanche": 1533,
+ "routines_luminary": 1460,
+ "shared_names": 967,
+ "links_between_shared": {
+  "both": 1861,
+  "comanche_only": 209,
+  "luminary_only": 227
+ },
+ "links_between_parts": {
+  "both": 667,
+  "either": 953
+ },
+ "links_inside_parts": {
+  "both": 1194,
+  "either": 1344
+ },
+ "parts": [
+  {
+   "part": "pinball",
+   "label": "Keyboard and display",
+   "does": "reads the crew's keys and writes the display: Pinball, its verbs and nouns",
+   "shared_routines": 325,
+   "links_inside_both": 501,
+   "links_inside_either": 524,
+   "links_inside_same": 0.956,
+   "cm_code_lines": 4529,
+   "cm_code_lines_also_in_lm": 3836,
+   "cm_files": [
+    "PINBALL_GAME_BUTTONS_AND_LIGHTS",
+    "PINBALL_NOUN_TABLES",
+    "DISPLAY_INTERFACE_ROUTINES",
+    "KEYRUPT_UPRUPT",
+    "EXTENDED_VERBS"
+   ]
+  },
+  {
+   "part": "interp",
+   "label": "Interpreter",
+   "does": "runs the vector-math language most of the navigation is written in",
+   "shared_routines": 118,
+   "links_inside_both": 190,
+   "links_inside_either": 203,
+   "links_inside_same": 0.936,
+   "cm_code_lines": 2364,
+   "cm_code_lines_also_in_lm": 2294,
+   "cm_files": [
+    "INTERPRETER",
+    "RTB_OP_CODES",
+    "SINGLE_PRECISION_SUBROUTINES",
+    "INTERPRETIVE_CONSTANTS"
+   ]
+  },
+  {
+   "part": "platform",
+   "label": "Guidance platform",
+   "does": "switches on, aligns and corrects the gyroscope platform",
+   "shared_routines": 101,
+   "links_inside_both": 97,
+   "links_inside_either": 120,
+   "links_inside_same": 0.808,
+   "cm_code_lines": 3699,
+   "cm_code_lines_also_in_lm": 2053,
+   "cm_files": [
+    "IMU_MODE_SWITCHING_ROUTINES",
+    "IMU_CALIBRATION_AND_ALIGNMENT",
+    "IMU_COMPENSATION_PACKAGE",
+    "INFLIGHT_ALIGNMENT_ROUTINES",
+    "P51_P53"
+   ]
+  },
+  {
+   "part": "orbit",
+   "label": "Orbit math",
+   "does": "predicts where a spacecraft will be: conics, integration, time of free fall",
+   "shared_routines": 100,
+   "links_inside_both": 123,
+   "links_inside_either": 143,
+   "links_inside_same": 0.86,
+   "cm_code_lines": 4010,
+   "cm_code_lines_also_in_lm": 3702,
+   "cm_files": [
+    "CONIC_SUBROUTINES",
+    "ORBITAL_INTEGRATION",
+    "INTEGRATION_INITIALIZATION",
+    "TIME_OF_FREE_FALL",
+    "LATITUDE_LONGITUDE_SUBROUTINES",
+    "PLANETARY_INERTIAL_ORIENTATION",
+    "LUNAR_AND_SOLAR_EPHEMERIDES_SUBROUTINES",
+    "MEASUREMENT_INCORPORATION",
+    "R30"
+   ]
+  },
+  {
+   "part": "rendezvous",
+   "label": "Rendezvous and burns",
+   "does": "plans the burns that bring the two craft together, and fires an engine",
+   "shared_routines": 126,
+   "links_inside_both": 120,
+   "links_inside_either": 168,
+   "links_inside_same": 0.714,
+   "cm_code_lines": 7943,
+   "cm_code_lines_also_in_lm": 3178,
+   "cm_files": [
+    "P34_P35_P74_P75",
+    "P32_P33_P72_P73",
+    "STABLE_ORBIT_P38_P39",
+    "P40_P47",
+    "P30_P37",
+    "P20_P25",
+    "P76",
+    "POWERED_FLIGHT_SUBROUTINES",
+    "SERVICER207",
+    "GROUND_TRACKING_DETERMINATION_PROGRAM_P21"
+   ]
+  },
+  {
+   "part": "sched",
+   "label": "Jobs and timers",
+   "does": "decides what runs next: the Executive, the Waitlist and the timer housekeeping",
+   "shared_routines": 77,
+   "links_inside_both": 66,
+   "links_inside_either": 72,
+   "links_inside_same": 0.917,
+   "cm_code_lines": 1767,
+   "cm_code_lines_also_in_lm": 1339,
+   "cm_files": [
+    "EXECUTIVE",
+    "WAITLIST",
+    "INTER_BANK_COMMUNICATION",
+    "INTERRUPT_LEAD_INS",
+    "SERVICE_ROUTINES",
+    "T4RUPT_PROGRAM"
+   ]
+  },
+  {
+   "part": "restart",
+   "label": "Restarts and alarms",
+   "does": "recovers from trouble: restart, the alarm routines, the self-test",
+   "shared_routines": 69,
+   "links_inside_both": 53,
+   "links_inside_either": 62,
+   "links_inside_same": 0.855,
+   "cm_code_lines": 2145,
+   "cm_code_lines_also_in_lm": 1368,
+   "cm_files": [
+    "FRESH_START_AND_RESTART",
+    "RESTARTS_ROUTINE",
+    "PHASE_TABLE_MAINTENANCE",
+    "RESTART_TABLES",
+    "ALARM_AND_ABORT",
+    "AGC_BLOCK_TWO_SELF_CHECK"
+   ]
+  },
+  {
+   "part": "other",
+   "label": "Other shared",
+   "does": "telemetry, uplink, attitude maneuvers and smaller pieces",
+   "shared_routines": 51,
+   "links_inside_both": 44,
+   "links_inside_either": 52,
+   "links_inside_same": 0.846,
+   "cm_code_lines": 0,
+   "cm_code_lines_also_in_lm": 0,
+   "cm_files": []
+  }
+ ]
+}

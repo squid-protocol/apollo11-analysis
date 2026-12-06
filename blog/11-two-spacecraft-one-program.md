@@ -1,6 +1,6 @@
 ---
 title: "Two Spacecraft, One Program"
-subtitle: "Apollo 11 flew two programs. How much of them was one?"
+subtitle: "Apollo 11 flew two programs. What they share is what an Apollo spacecraft could do."
 ---
 
 <!--
@@ -17,6 +17,9 @@ Every number is from the Virtual AGC re-run (b2608ca, GitGalaxy fbe02c1647):
   figures/4_file_overlap_chart.json -> figures/4_file_overlap.png   per-file chart (tools/fig4_png.py)
 Series frame 2026-12-05 (blog/outlines/series-frame-2026-12-05.md): reframed as an investigation, opening on the shared
 out-of-date comment (publisher, reviews/series-framing-2026-12-05/publisher.md).
+Owner's notes 2026-12-06: reshaped from a list of evidence into a lesson on sameness: Venn (Figure 1), the shared core by
+part with what each part does and the core drawn twice (Figure 2, tools/fig_sameness.py, shared_code/core_parts.json),
+then what each craft kept, then project design; the shared-comment opening moved into a fold in the design section.
 Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos kept, [sic]) with their lines;
 "EDITOR" notes come out before publishing.
 -->
@@ -25,17 +28,13 @@ Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos
 
 > **Draft.** Every number here comes from comparing the two Apollo 11 flight programs routine by routine with GitGalaxy, our own code scanner, on the Virtual AGC transcription (commit b2608ca). Quotes are copied from that source and linked to their lines.
 
-## A shared mistake
+## Two spacecraft, two jobs
 
-Both of Apollo 11's computers carried the same mistake. In the command module, the Executive, the part of the program that runs jobs, labels its job space ["SEVEN SETS OF ELEVEN REGISTERS EACH."](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L163-L163) The lunar module's Executive [says the same](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L162-L162).
+Apollo 11 carried two identical guidance computers (see [The Fourth Astronaut](06-the-fourth-astronaut.md) for the machine), and gave them very different jobs. *Columbia*, the command module, had to carry three men to the Moon, wait in orbit and bring them home through the atmosphere. *Eagle*, the lunar module, had to land two of them, lift them off again and find *Columbia*. Each computer ran its own program: Comanche 055 in *Columbia*, Luminary 099 in *Eagle*.
 
-The comment is wrong twice. A set is one job's scratch space, and both programs used 12 registers per set, not eleven: the command module's code says ["12 REGISTERS PER CORE SET."](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L322-L322), and the lunar module's [says the same](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L323-L323). And the lunar module had eight sets, not seven. Its memory map says ["EIGHT SETS OF 12 REGISTERS EACH"](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L395-L395), where the command module's says ["SEVEN SETS OF 12 REGISTERS EACH."](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L1646-L1646)
+One way to understand a program is to hold it against a close relative. What both programs have is what any Apollo spacecraft needed. What only one has is what made that spacecraft itself. So we laid the two programs side by side and asked three questions: how much is shared, what does the shared part do, and what did each craft keep for itself?
 
-The same comment is already in [Sundance](https://github.com/virtualagc/virtualagc/blob/b2608ca/Sundance306ish/EXECUTIVE.agc#L140), the Apollo 9 lunar module program, and nobody updated it. When two documents share a copying error, they usually share an ancestor.
-
-## The two programs
-
-Apollo 11 carried two identical guidance computers (see [The Fourth Astronaut](06-the-fourth-astronaut.md) for the machine). The command module, *Columbia*, ran a program called Comanche 055. The lunar module, *Eagle*, ran Luminary 099. A program is built from *routines*, named pieces that each do one job. Side by side, the two look like separate programs of about the same size. To see how far they overlap, we ran both through [GitGalaxy](https://github.com/squid-protocol/gitgalaxy), which lists every routine in a program and every call and jump between them, then read the source wherever the scan pointed.
+A program is built from *routines*, named pieces that each do one job. A *link* is one routine handing work to another, by calling it or jumping to it. We ran both programs through [GitGalaxy](https://github.com/squid-protocol/gitgalaxy), which lists every routine and every link, then read the source wherever the scan pointed.
 
 | | Comanche 055 (command module) | Luminary 099 (lunar module) |
 | --- | ---: | ---: |
@@ -44,10 +43,17 @@ Apollo 11 carried two identical guidance computers (see [The Fourth Astronaut](0
 | Routines | 1,533 | 1,460 |
 | Links between routines (calls and jumps) | 3,869 | 3,960 |
 
-A *link* is one routine handing work to another, by calling it or jumping to it. Counted line by line and link by link, the two programs are one shared base with two different mission layers on top. Two numbers say how alike they are:
+Side by side, they look like two separate programs of about the same size.
 
-- **About half of the code is the same.** 51.4% of the command module's code lines are also in the lunar module's program, in the same order, and 52.3% the other way.
-- **Where both programs have the same routine, the wiring is almost the same.** 967 routine names appear in both programs (48% of all the distinct names). Of the links between those routines, 81% are identical: the same routine calls or jumps to the same other routine. For a baseline, we ran the same count on two releases of one program, the lunar module's programs for Apollo 11 and Apollo 12 (Luminary 099 and Luminary 116): 97% of their links are identical. Between two releases, about 3 links in 100 differ; between the two spacecraft, 19 in 100.
+## How much is shared
+
+![Figure 1. Routine names in Comanche 055 and Luminary 099, drawn to scale: 967 names are in both programs, 566 only in the command module's and 493 only in the lunar module's (GitGalaxy scans of Virtual AGC b2608ca, engine fbe02c1647).](img/11-venn.svg)
+
+About two of every three routines in each program have a twin of the same name in the other: 967 routines, which we will call the shared core. Three numbers say how alike the two programs are:
+
+- **Two-thirds of the routines are shared by name.** 967 of the command module's 1,533 routines and of the lunar module's 1,460.
+- **About half of the code is the same.** 51.4% of the command module's code lines are also in the lunar module's program, in the same order, and 52.3% the other way. The share of lines is lower than the share of names because a shared name does not promise identical code behind it.
+- **The shared core is wired almost the same way.** Of the links between those 967 routines, 81% are identical: the same routine calls or jumps to the same other routine. For a baseline, we ran the same count on two releases of one program, the lunar module's programs for Apollo 11 and Apollo 12 (Luminary 099 and Luminary 116): 97% of their links are identical. Between two releases, about 3 links in 100 differ; between the two spacecraft, 19 in 100.
 
 <details class="curious">
 <summary>For the curious: has anyone measured this before?</summary>
@@ -56,19 +62,40 @@ Not that we found. Daniel Rankin's 1972 MIT thesis counted how many words change
 
 </details>
 
-## The shared skeleton
+## What the shared core does
 
-Figure 1 shows, file by file, how many routine names the two programs share.
+The shared core is a list of what any Apollo spacecraft had to be able to do, whatever its mission. We sorted its 967 routines into parts by the file each one sits in. The grouping is ours, not MIT's.
+
+| Part of the shared core | What it does | Shared routines | Links inside the part that are identical |
+| --- | --- | ---: | ---: |
+| Jobs and timers | Decides what runs next: the Executive, the Waitlist and the timer housekeeping | 77 | 92% |
+| Restarts and alarms | Recovers from trouble: restart, the alarm routines and the self-check | 69 | 86% |
+| Interpreter | Runs the vector-math language most of the navigation is written in | 118 | 94% |
+| Keyboard and display | Reads the crew's keys and writes the display: Pinball, its verbs and its nouns | 325 | 96% |
+| Guidance platform | Switches on, aligns and corrects the gyroscope platform | 101 | 81% |
+| Orbit math | Predicts where a spacecraft will be: conics, integration, time of free fall | 100 | 86% |
+| Rendezvous and burns | Plans the burns that bring two spacecraft together, and runs an engine burn | 126 | 71% |
+| Other shared routines | Telemetry, uplink, attitude maneuvers and smaller pieces | 51 | 85% |
+
+The first four rows are an operating system: something to schedule the work, something to recover when it goes wrong, a language for the math and a way to talk to the crew. The next three are skills both spacecraft needed. Each had a gyroscope platform to keep aligned. Each had to know its own orbit. And each had to be able to do the rendezvous: *Eagle* was meant to fly up to *Columbia*, but *Columbia* carried the same rendezvous programs, so it could come for *Eagle* if it had to. <!-- EDITOR: CSM-active rendezvous as the reason for P32-P35 in Comanche is from the CM's own program list (P72-P75 are the other vehicle's versions); a mission-rules source for "in case it had to fetch Eagle" would be better. -->
+
+Figure 2 draws the shared core twice, once with each program's links. Every dot is a routine, and it sits in the same place in both drawings.
+
+![Figure 2. The 967 routines both programs have, grouped into the eight parts of the table and drawn twice at the same positions: with Comanche 055's links (top) and Luminary 099's (bottom). Grey lines are the 1,861 links both programs have. Red lines are links only that program has: 209 in Comanche 055, 227 in Luminary 099. The positions are for reading only.](img/11-core-map.svg)
+
+The grey web is the same in both drawings, and it is most of the picture. The red lines are where the two programs part, and most of them run between the parts, not inside them. Inside a part, 89% of the links are identical (1,194 of 1,344). Between parts, 70% are (667 of 953). The parts were carried over nearly whole. What changed more was how each spacecraft plugged them together.
+
+Figure 3 shows the same thing file by file: how many routine names each file shares.
 
 <div class="scroll-x">
 
-![Figure 1. Routine names shared per file, Comanche 055 vs Luminary 099 (48 files with routines in both programs; GitGalaxy scans of Virtual AGC b2608ca, engine fbe02c1647)](../figures/4_file_overlap.png)
+![Figure 3. Routine names shared per file, Comanche 055 vs Luminary 099 (48 files with routines in both programs; GitGalaxy scans of Virtual AGC b2608ca, engine fbe02c1647)](../figures/4_file_overlap.png)
 
 </div>
 
 Most of the files near the top belong to the operating system. There, 19 files share 90% or more of their routine names: the Executive (which runs jobs), the Waitlist (which runs timed tasks), the interpreter, Pinball, restarts and the self-check. A few small mission programs, such as Stable Orbit (P38-P39), share as much. Most of the files at the bottom are mission programs: rendezvous (P20-P25), engine burns (P40-P47), star alignment (P51-P53).
 
-The code lines tell the same story. Take Pinball, the program that ran the keyboard and little display through which Buzz Aldrin kept asking *Eagle*'s computer for numbers during the landing ([Program Alarm](04-program-alarm.md) tells that story). *Columbia*'s computer ran Pinball too, with the same keys, the same "verb and noun" grammar and almost the same code. Pinball's main file has 243 routines in the lunar module and 242 in the command module. Of its 2,460 lines of code, 96.5% are the same in both, in the same order.
+The code lines agree. Take Pinball, the program that ran the keyboard and little display through which Buzz Aldrin kept asking *Eagle*'s computer for numbers during the landing ([Program Alarm](04-program-alarm.md) tells that story). *Columbia*'s computer ran Pinball too, with the same keys, the same "verb and noun" grammar and almost the same code. Pinball's main file has 243 routines in the lunar module and 242 in the command module. Of its 2,460 lines of code, 96.5% are the same in both, in the same order.
 
 <!-- EDITOR: Collins was on relay at touchdown ("I was missing all the action", ALSJ 102:58:12); his P22 searches for Eagle began on the next pass (103:06:11). Do not put him at the keyboard at landing. Post 6 (Program Alarm) owns the Noun 68 scene. -->
 
@@ -98,13 +125,13 @@ From that common base the two lines grew apart flight by flight: Colossus and th
 
 </details>
 
-## Where the two programs differ, and why
+## What each spacecraft kept for itself
 
-A common ancestor explains the sameness. We sorted the differences into four groups, from different jobs down to different wording, and followed each back as far as the source goes.
+A common ancestor explains the sameness. The differences say what made each spacecraft itself. We sorted them into four groups, from different jobs down to different wording, and followed each back as far as the source goes.
 
 ### 1. Different missions, different code
 
-This group is the biggest. Pairing renamed files leaves 21 command module files and 26 lunar module files with no counterpart at all. On one side: re-entry, thrust-vector control and the command module's autopilots. On the other: landing, ascent, the throttle and the lunar module's autopilots. Their files have names like `BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc` and `THE_LUNAR_LANDING.agc` (the people behind those names are in [The People in the Code](10-the-people-in-the-code.md)).
+This group is the biggest, and it is the two outer parts of Figure 1. Pairing renamed files leaves 21 command module files and 26 lunar module files with no counterpart at all. On one side: re-entry, thrust-vector control and the command module's autopilots. On the other: landing, ascent, the throttle and the lunar module's autopilots. Their files have names like `BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc` and `THE_LUNAR_LANDING.agc` (the people behind those names are in [The People in the Code](10-the-people-in-the-code.md)).
 
 Even files with the same name can hold different code. The rendezvous file P20-P25 has 85 routines in one program and 146 in the other, and only 2% of their names are shared.
 
@@ -139,7 +166,7 @@ Nine files have different names in the two programs but still pair up, by their 
 
 Both programs call one name, `LOCSKIRT`, to choose how fast to turn the spacecraft. Behind that name, each has its own code.
 
-The two menus of turning speeds differ. The command module offers ".05 DEG/SEC" up to "2 DEG/SEC" ([Comanche055, lines 72-78](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L72-L78)). The lunar module offers "0.2 DEG/SEC" up to "10.0 DEG/SEC" ([Luminary099, lines 69-75](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/GIMBAL_LOCK_AVOIDANCE.agc#L69-L75)). The lunar module could turn five times faster than the command module's fastest choice, and the command module had a very slow setting the lunar module did not offer. <!-- EDITOR: a sentence on WHY (mass, inertia, the CSM as a stable platform) needs a source; do not explain without one. Despite the header "DETECTING GIMBAL LOCK", neither file has a gimbal-lock check in this release; Figure 1's 0% for this file is a naming effect (the shared code sits under a different entry label). -->
+The two menus of turning speeds differ. The command module offers ".05 DEG/SEC" up to "2 DEG/SEC" ([Comanche055, lines 72-78](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L72-L78)). The lunar module offers "0.2 DEG/SEC" up to "10.0 DEG/SEC" ([Luminary099, lines 69-75](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/GIMBAL_LOCK_AVOIDANCE.agc#L69-L75)). The lunar module could turn five times faster than the command module's fastest choice, and the command module had a very slow setting the lunar module did not offer. <!-- EDITOR: a sentence on WHY (mass, inertia, the CSM as a stable platform) needs a source; do not explain without one. Despite the header "DETECTING GIMBAL LOCK", neither file has a gimbal-lock check in this release; Figure 3's 0% for this file is a naming effect (the shared code sits under a different entry label). -->
 
 The command module's version also does extra steps that the lunar module's lacks.
 
@@ -292,16 +319,16 @@ The twin viewer puts any routine from one program beside its twin in the other. 
 - [`TRNSPSPD`](../viewer/index.html#r=TRNSPSPD): same comment, different handwriting.
 - [`R60CSM` and `R60LEM`](../viewer/index.html#cm=R60CSM&lm=R60LEM): a twin with two names.
 
-## The wiring, drawn
+## The whole programs, drawn
 
-We also drew the wiring, as an illustration.
+Figure 2 draws only the shared core. We also drew each whole program, as an illustration.
 
 <details class="curious">
-<summary>For the curious: the two call graphs, drawn</summary>
+<summary>For the curious: the two whole call graphs, drawn</summary>
 
 <div class="scroll-x wide">
 
-![Figure 2. Each program's call graph, laid out on its own. Every dot is a routine and every line a call or jump. Blue dots: routines both programs have; orange dots: routines only one has. Grey lines: links both programs have; orange lines: links only this program has. The panel subtitles count each caller-to-callee pair once (3,826 and 3,926 links); the table above counts every call or jump (3,869 and 3,960), because some routines call the same routine more than once.](../figures/1_raw.png)
+![Figure 4. Each program's call graph, laid out on its own. Every dot is a routine and every line a call or jump. Blue dots: routines both programs have; orange dots: routines only one has. Grey lines: links both programs have; orange lines: links only this program has. The panel subtitles count each caller-to-callee pair once (3,826 and 3,926 links); the table above counts every call or jump (3,869 and 3,960), because some routines call the same routine more than once.](../figures/1_raw.png)
 
 </div>
 
@@ -309,7 +336,7 @@ Drawn on its own, each program's web of routines and links is a tangle, and the 
 
 <div class="scroll-x wide">
 
-![Figure 3. Left: Comanche 055's own layout, the same picture as Figure 2's left panel. Right: Luminary 099 on that layout, matched by structure only (name-blind): its 1,164 matched routines sit where their partners sit, and the rest settle around their neighbors.](../figures/2_luminary_on_comanche_sfs.png)
+![Figure 5. Left: Comanche 055's own layout, the same picture as Figure 4's left panel. Right: Luminary 099 on that layout, matched by structure only (name-blind): its 1,164 matched routines sit where their partners sit, and the rest settle around their neighbors.](../figures/2_luminary_on_comanche_sfs.png)
 
 </div>
 
@@ -332,7 +359,7 @@ So we matched routines without reading their names, by the shape of each routine
 
 </details>
 
-<!-- EDITOR: methods page: Figure 4 (Comanche on Luminary, ../figures/3_comanche_on_luminary_sfs.png, ratio 0.347), the name-matched maps (ratio 0.245 / 0.28), z = 24 to 40, Figures 2b/3b; data link_length_vs_random.json. A stronger null (degree-preserving shuffle, or an unrelated program) is owed before any claim beyond illustration. -->
+<!-- EDITOR: methods page: the mirror figure (Comanche on Luminary, ../figures/3_comanche_on_luminary_sfs.png, ratio 0.347), the name-matched maps (ratio 0.245 / 0.28), z = 24 to 40, Figures 2b/3b; data link_length_vs_random.json. A stronger null (degree-preserving shuffle, or an unrelated program) is owed before any claim beyond illustration. -->
 
 ## How we counted
 
@@ -352,17 +379,42 @@ The rules are below, with how much the answers move when they change. <!-- EDITO
 | Any matching line anywhere, order ignored (an upper bound) | about 64% |
 | Each file against a deliberately wrong partner (chance) | 1.1-1.5% |
 
-**Links.** The 81% counts only links between the 967 routines both programs have under the same name: 1,861 of 2,297 are in both. A separate recount, written without GitGalaxy, draws routine boundaries two other ways and gets 79-85%; its report and scripts are in [`recount/`](../recount/README.md). <!-- EDITOR: post 11 (Frequent Flyers) links here for this reconciliation. Methods page: the recount's per-side figures (87-93%) are identical / one side, not identical / all, so they are not comparable with 81%. Still owed: a baseline, the identical-link share between two releases of the same line. -->
+**Links.** The 81% counts only links between the 967 routines both programs have under the same name: 1,861 of 2,297 are in both. A separate recount, written without GitGalaxy, draws routine boundaries two other ways and gets 79-85%; its report and scripts are in [`recount/`](../recount/README.md). <!-- EDITOR: post 11 (Frequent Flyers) links here for this reconciliation. Methods page: the recount's per-side figures (87-93%) are identical / one side, not identical / all, so they are not comparable with 81%. -->
+
+**The parts of the shared core.** A routine's part is the file it sits in, in the command module's program; the list of files in each part, and the counts behind the table and Figure 2, are in [`shared_code/core_parts.json`](../shared_code/core_parts.json), written by `tools/fig_sameness.py`. The same link counted in both programs is one where caller, callee and kind (call or jump) all match.
 
 **Twins.** Of the 967 name pairs, 690 (71%) match on the code or on its shape, layer by layer; 45 share nothing but a name. <!-- EDITOR: full layer table (all / system / mission; calls 95%, data 91%, place 85%; the comment figure counts ties) goes to the methods page; twins/FINDING.md has it. ENEMA (78 lines vs 3) is a routine-boundary effect of the LM's new GOPROG2 label: methods page, not evidence. Cut 12-05 owner notes: 82%/50% system/mission split, comments 90% vs code 76% and the specification reading. -->
 
 </details>
 
-## One base, two mission layers
+## What a shared base buys
+
+The code cannot say why MIT built the two programs this way. The record says the common routines came first, and the comparison shows what the arrangement gave the project.
+
+**One thing to learn.** Both spacecraft had the same keyboard, the same display and the same grammar of verbs and nouns, run by a Pinball that is 96.5% the same code. A crewman who could work the computer in one spacecraft could work it in the other.
+
+**One thing to troubleshoot.** The Executive is 98% the same in both programs, the interpreter 99.6% and the self-check 99%. A fault understood in one computer's operating system was understood in the other's. The Executive that ran out of room during *Eagle*'s landing ([Program Alarm](04-program-alarm.md)) was, almost line for line, the Executive in *Columbia*.
+
+**The differences sit where the spacecraft differ.** Each craft's own work is in whole files the other does not have: 21 in the command module's program and 26 in the lunar module's. Inside the shared core, the wiring changed most in the guidance platform and in the rendezvous and burns, the parts that touch each vehicle's own hardware and flight plan, and the joins between parts changed more than the parts.
+
+**The price is two copies.** The base was copied into each program, not shared from one place, and copies drift. Someone reworded the command module's orbit math between Apollo 9 and Apollo 10, and the lunar module's copy kept the older wording (group 4 above). And a mistake made before the split is carried by both.
+
+<details class="curious">
+<summary>For the curious: a mistake both programs carry</summary>
+
+In the command module, the Executive labels its job space ["SEVEN SETS OF ELEVEN REGISTERS EACH."](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L163-L163) The lunar module's Executive [says the same](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L162-L162).
+
+The comment is wrong twice. A set is one job's scratch space, and both programs used 12 registers per set, not eleven: the command module's code says ["12 REGISTERS PER CORE SET."](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXECUTIVE.agc#L322-L322), and the lunar module's [says the same](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L323-L323). And the lunar module had eight sets, not seven. Its memory map says ["EIGHT SETS OF 12 REGISTERS EACH"](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L395-L395), where the command module's says ["SEVEN SETS OF 12 REGISTERS EACH."](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L1646-L1646)
+
+The same comment is already in [Sundance](https://github.com/virtualagc/virtualagc/blob/b2608ca/Sundance306ish/EXECUTIVE.agc#L140), the Apollo 9 lunar module program, and nobody updated it.
+
+</details>
+
+## Twins with separate roles
 
 ![Still 5 of the Apollo 11 mission cartoon, undocking: Eagle and Columbia split up in orbit around the Moon at mission time 100:12:00, Sunday 20 July, 1:44 PM EDT. The command module computer (Comanche 055) runs P20/P22 tracking as Collins flies on alone; the lunar module computer (Luminary 099) wakes up for a P52 alignment and the P40 descent-engine burn (DOI).](img/stills/phase-05.png)
 
-When *Eagle* undocked from *Columbia* in lunar orbit, the two computers parted, each with its own copy of the Executive, the Waitlist, the interpreter, Pinball and the orbit math. On top of that base, *Eagle*'s carried landing and ascent, and *Columbia*'s carried re-entry. Only *Columbia*'s came home.
+When *Eagle* undocked from *Columbia* in lunar orbit, the two computers parted as twins with separate roles. Each carried its own copy of the shared core: the Executive, the Waitlist, the interpreter, Pinball, the platform routines, the orbit math and the rendezvous. That core is what an Apollo spacecraft could do. Around it, *Eagle*'s program carried landing and ascent, and *Columbia*'s carried re-entry. Only *Columbia*'s came home.
 
 ---
 
