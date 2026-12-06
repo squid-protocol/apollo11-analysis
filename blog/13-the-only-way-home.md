@@ -265,7 +265,7 @@ Aldrin counted down: "9, 8, 7, 6, 5, Abort Stage, Engine Arm, Ascent, Proceed." 
 
 [^liftoff]: Liftoff was at mission elapsed time 124:22:00.8 (Mission Report, Table 3-I and §7.4.7, p. 7-4). The "nominal" quote is from the report's ascent engine section, §9.9, p. 9-27.
 
-Safire's statement stayed in the files.
+Safire's statement stayed in the files, and some branches of the code, thankfully, were never executed.
 
 ---
 
@@ -274,6 +274,7 @@ Christmas Day 1968, on the way home from the Moon, Jim Lovell types 01 one step 
 
 ## Before publishing
 
+- [x] 2026-12-06 owner: closing line now ends "and some branches of the code, thankfully, were never executed".
 - [x] 2026-12-06 owner's proof notes: still caption says the liftoff is "to dock with Columbia"; "two people in the cabin"; "prioritizes it ahead of"; the ABORT STAGE sentence (owner: "is this true?") rewritten from the journal: Armstrong's plan at 124:21:15 gives him Abort Stage and Engine Arm and Aldrin Proceed, so the button was the first of three steps, not the one act that started the climb. The page does not say what the button did at liftoff, so the post does not either.
 - [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the separate ZOOM sentence (now a clause in COMFAIL2 step 1); folded "Stay for T1", the P68 abort-monitor stop, the P12 load, the AGS align and Armstrong's reason into a new "minutes after touchdown" fold; moved the LOTHRUST listing into the COMFAIL-start fold; moved the "INSURE THAT THE ENGINE IS ON" line and the 1966 pressure-fed quote to footnotes.
 - [x] 2026-12-05 owner review notes: folds thinned to one line each.
