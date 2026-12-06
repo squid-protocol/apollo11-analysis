@@ -684,7 +684,7 @@ def alarm_still():
     ph = dict(PH[i])
     first = met(102, 38, 22)
     ph['clock'] = (f'MET {fmt_met(first)}', edt(first) + ' EDT  ·  first 1202')
-    ph['alarm_text'] = 'PROGRAM ALARM 1202  ·  "GO"'    # the first 1201 came later, at 102:42:18
+    ph["alarm_text"] = "PROGRAM ALARM 1202"    # no "GO" yet: Houston's Go came 31 s later; the first 1201 came later, at 102:42:18
     nxt = PH[i + 1]['t']
     u = (first - ph['t']).total_seconds() / (nxt - ph['t']).total_seconds()
     set_scene(ph['scene'](u) if callable(ph['scene']) else ph['scene'])

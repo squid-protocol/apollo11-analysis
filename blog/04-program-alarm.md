@@ -32,7 +32,7 @@ METHODS PAGE (moved out of the body):
 
 > **Draft.** Event times are from the Apollo 11 Mission Report (Table 5-I, p. 5-13) unless marked, given as mission elapsed time (hours:minutes:seconds since launch) and US Eastern time. Crew words are from the Apollo Lunar Surface Journal transcript, whose times can run a few seconds off. Margins and the cause come from Don Eyles, one of the landing software's authors. Code links go to Luminary 099, the program that flew (Virtual AGC transcription, commit b2608ca).
 
-![Powered descent, Apollo 11, mission time 102:38:22, Sunday 20 July, 4:10 PM EDT, the first 1202. The command module computer (Comanche 055) is alone in orbit, out of the loop; the lunar module computer (Luminary 099) runs P63 braking, then P64 approach, then P66 rate of descent. A red banner reads PROGRAM ALARM 1202 · "GO".](img/stills/phase-06-alarm.png)
+![Powered descent, Apollo 11, mission time 102:38:22, Sunday 20 July, 4:10 PM EDT, the first 1202. The command module computer (Comanche 055) is alone in orbit, out of the loop; the lunar module computer (Luminary 099) runs P63 braking, then P64 approach, then P66 rate of descent. A red banner reads PROGRAM ALARM 1202.](img/stills/phase-06-alarm.png)
 
 "Program Alarm," Neil Armstrong said, flatly. Four seconds later: "It's a 1202." Then, to Houston: "Give us a reading on the 1202 Program Alarm." *Eagle* was a little over seven minutes from the surface of the Moon. Nobody in the cockpit knew what a 1202 was. The computer's own table of alarms says it in one line:
 
@@ -47,6 +47,8 @@ The computer had more work waiting than it had places to keep it. [Math Against 
 Over the next four and a half minutes the computer raised five alarms: 1202, 1202, 1201, 1202, 1202. Each time it cleared its queue of jobs, restarted the work that had been marked as essential, and went on steering. *Eagle* landed at 4:17:40 PM.
 
 The computer had been told long before the flight to keep going through an overload like this one. Whether to let it was a call for people, and it fell to a guidance officer in Houston.
+
+Keep one question in mind as you read: would you have signed off on this flight?
 
 <figure>
 <img src="img/04-dsky-nasa.jpg" width="60%" alt="An Apollo display and keyboard unit: warning lamps at upper left, unlit number displays at upper right, a keypad of 19 keys below.">
@@ -93,9 +95,11 @@ Eyles, who had once called it a checklist error himself, wrote in 2004 that the 
 
 ## How small the margin was
 
-Verb 16 Noun 68 was Buzz Aldrin's own check on the landing radar: a display he keyed in himself to compare the radar's height with the computer's (the crew's keyboard-and-display unit is described in [The Fourth Astronaut](06-the-fourth-astronaut.md)).
+The descent ran on a two-second beat. Every two seconds the computer read its accelerometers, worked out where it was and steered: one navigation pass. Whatever was left of the two seconds when that work was done was its spare time, the margin.
 
-After the landing radar locked on, the computer had about 13% of its time spare, and about 10% with the display up. The rendezvous radar was draining about 13%. These are Eyles's estimates, not measurements: spare time and drain were about level until the display came up, and then the drain won. In Eyles's words, "With a 10% margin and a 13% drain, the LGC simply did not have enough CPU time to perform all the functions that were required."
+After the landing radar locked on, the work filled about 87% of every two seconds and left about 13% spare. The rendezvous radar's counters were taking about 13%. These are Eyles's estimates, not measurements, and on them the margin and the drain were about level. The work still fit, with nothing left over.
+
+Then Buzz Aldrin keyed in Verb 16 Noun 68. It was his own check on the landing radar, a display that compared the radar's height with the computer's (the crew's keyboard-and-display unit is described in [The Fourth Astronaut](06-the-fourth-astronaut.md)). Keeping that display fresh was more work. Now the computer's jobs filled 90% or more of every two seconds, and the radar was still taking 13%. Together that is more than 100%. In Eyles's words, "With a 10% margin and a 13% drain, the LGC simply did not have enough CPU time to perform all the functions that were required."
 
 The display job ran ahead of navigation, so navigation could no longer finish each two-second pass before the next one began.
 
@@ -134,8 +138,8 @@ The pass is not finished when `READACCS` books the next one. It becomes a stub, 
 ## Act one: braking
 
 <figure class="scroll-x">
-<img src="img/04-spare-time.svg" width="100%" alt="Timeline of the Apollo 11 landing from ignition at 102:33 to touchdown at 102:45:40. The computer's spare time starts above 15%, falls to about 13% when landing-radar data arrives, and to 10% or less once Aldrin keys Verb 16 Noun 68, staying under 10% in P64. A dashed line at 13% marks the rendezvous radar's drain; from 102:38 the spare time sits below it, and the five alarms (1202, 1202, 1201, 1202, 1202) fall inside that stretch. In P66 the load eased and no alarm followed.">
-<figcaption>Spare time is Eyles's estimate for each stage and is given as a bound (over 15%, 10% or less), not a measurement; the arrows show which way each bound points. Alarm and phase times are from the Mission Report; the two Noun 68 keyings are approximate (Eyles). In P66 Eyles says the load eased but gives no figure. Drawn by <code>tools/fig_spare_time.py</code> from the numbers in this post.</figcaption>
+<img src="img/04-spare-time.svg" width="100%" alt="Chart of the Apollo 11 landing from ignition at 4:05 PM Eastern to touchdown at 4:17:40 PM. One line shows the computer's work plus the rendezvous radar's drain as a share of every two seconds. It runs under 98% through most of braking, reaches about 100% when landing-radar data arrives, and steps up to 103% or more at about 4:10 PM, when Aldrin calls up his radar display. It stays above the 100% line through P64. The five alarms (1202, 1202, 1201, 1202, 1202) all fall in that stretch. In P66, with Armstrong flying, the load eased and no alarm followed.">
+<figcaption>How much of every two seconds the landing needed: the computer's own work plus the 13% the radar was taking. Above the 100% line there is more work than time, and that is where all five alarms fall. The levels are Eyles's estimates and are bounds (under 98%, 103% or more), not measurements; the arrows show which way each bound points. Alarm and phase times are from the Mission Report; the moment Aldrin called up the display is approximate (Eyles). In P66 Eyles says the load eased but gives no figure. Drawn by <code>tools/fig_spare_time.py</code> from the numbers in this post.</figcaption>
 </figure>
 
 | Mission time | Eastern | What happened |
@@ -152,7 +156,7 @@ The pass is not finished when `READACCS` books the next one. It becomes a stub, 
 
 The 31 seconds between the first alarm and Duke's Go belonged to Mission Control. The call fell to Steve Bales, the 26-year-old guidance officer. He had taken part in a recent review that judged a 1202 acceptable unless it came too often or the trajectory went wrong (Eyles). Behind him, in a back room, sat Jack Garman of NASA and Russ Larson of MIT. In Garman's own account, they kept a handwritten list of every alarm "under the glass on the console". Bales asked, "What is it?" Garman checked the list and told him, "As long as it doesn't reoccur, it's fine". Bales, looking at the rest of the data, made the call ([Garman oral history](https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf), 2001, pp. 21-25). According to Eyles, Larson gave a thumbs-up and later said he had been too scared to form words.
 
-The list under the glass was the human copy of decisions written into the program before launch. Every alarm code already had its answer, from carrying on to giving up.
+Garman's handwritten list was the human copy of decisions written into the program before launch. Every alarm code already had its answer, from carrying on to giving up.
 
 Each alarm led into a software restart ([Math Against the Clock](16-math-against-the-clock.md) explains what one keeps and what it drops). Displays the crew had asked the computer to keep refreshing were not brought back. The restart switches them off on purpose ([FRESH_START_AND_RESTART.agc, line 559](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559)),[^monsave] which is why the crew saw Noun 68 vanish and the display fall back to Noun 63. With the stubs and the display gone, the load fell below the drain. Eyles: "the problem fixed itself." Then Aldrin called the display up again, and with it the overload returned: the second 1202 came at 102:39:02.
 
@@ -201,22 +205,22 @@ He flew about the last 2 minutes 20 seconds in P66. The last alarm had come 2 mi
 
 <figure class="scroll-x">
 <a href="../emulator/landing.html"><img src="img/04-landing-replay-still.png" width="100%" alt="The landing replay at 102:38:26, four seconds after the flight's first 1202. The model's strip chart shows navigation (green) filling almost every moment, hardware stealing 13% of the time, and the model's own first alarm, a 1201, at 38:18. The panel shows alarm 1201, one restart, and 1 of 8 job slots in use."></a>
-<figcaption>The replay at 102:38:26. The model's first alarm was a 1201 at 38:18, four seconds before the flight's first alarm, a 1202; the table below lists all five. Tap the picture to open the replay full screen.</figcaption>
+<figcaption>The replay at 102:38:26. The model's first alarm was a 1201 at 38:18, four seconds before the flight's first alarm, a 1202; the fold below lists all five. Tap the picture to open the replay full screen.</figcaption>
 </figure>
 
-We built a [replay of the descent](../emulator/landing.html) on the scheduler model from [Math Against the Clock](16-math-against-the-clock.md). We give it the jobs, the crew's keystrokes and the radar's drain on the mission clock, and we do not tell it when to alarm. It does contain one number we tuned to the flight. At Eyles's "perhaps 13%" of spare time, the model raised alarms even with no display on the screen, which the flight did not, so the replay uses 14.7%. Every setting is on [the methods page](methods/06-program-alarm.md).
+We built a light emulator, a [replay of the descent](../emulator/landing.html), that recreates the computer's limits so you can see them for yourself. Watch the navigation row of its chart fill up as the load builds, and see how close the computer ran to its limit under normal load and under strain. The emulator is not perfect. It matches the timing of the alarms well, but it calls them all 1201, where the flight had four 1202s. Have fun exploring.
+
+<details class="curious">
+<summary>For the curious: how close the replay comes, and why it gets the code wrong</summary>
 
 | | 1st | 2nd | 3rd | 4th | 5th |
 |---|---|---|---|---|---|
 | Flight | 1202 at 38:22 | 1202 at 39:02 | 1201 at 42:18 | 1202 at 42:43 | 1202 at 42:58 |
 | Model | 1201 at 38:18 | 1201 at 38:58 | 1201 at 42:10 | 1201 at 42:40 | 1201 at 43:10 |
 
-All five model alarms fall within about 12 seconds of the record, and none comes after P66. Every one is the wrong code, because the model runs out of the other kind of space first. The model's timing follows from its tuned margin, so the match shows that the explanation hangs together. The model did not predict the alarms.
+All five model alarms fall within about 12 seconds of the record, and none comes after P66. We do not tell the model when to alarm, but it does contain one number we tuned to the flight: its spare time after radar lock is 14.7%, not Eyles's "perhaps 13%", because at 13% it raised alarms with no display up, which the flight did not. So the match shows that the explanation hangs together. The model did not predict the alarms. Every setting is on [the methods page](methods/06-program-alarm.md).
 
-<details class="curious">
-<summary>For the curious: 1201 or 1202, and why the model gets the code wrong</summary>
-
-Take the model's first alarm, a 1201 at 38:18, against the flight's 1202 at 38:22.
+Now the code. Take the model's first alarm, a 1201 at 38:18, against the flight's 1202 at 38:22.
 
 **1. Where do the two codes come from?** From two searches in the job scheduler: five VAC areas, then eight core sets. Run out of the first and the code gives up with 1201; run out of the second, 1202 ([Math Against the Clock](16-math-against-the-clock.md) shows the code).
 
@@ -277,35 +281,9 @@ Follow `NORRGMON` once with the switch away from the computer setting, and once 
 
 "Manic RR CDUs" is the radar's angle counters, the same ones that stole the time on Apollo 11. The credit, "HUGH B-S", is most likely Hugh Blair-Smith, who appears in [The Fourth Astronaut](06-the-fourth-astronaut.md).
 
-Allan Klumpp then found a quieter danger ([LUMINARY Memo #140](https://www.ibiblio.org/apollo/Documents/LUM140_text.pdf), 4 March 1970). With a little less time lost, "about 8% to 8½%", navigation passes could fall behind without ever filling every place, "leaving the current job lurking in the background". In that range they could pile up for the whole of P64 with no alarm at all. His worst case: "without any forewarning, the LM could suddenly pitch back to around 45°." His fix dropped an occasional whole navigation pass to catch up (Eyles). It was in the flight code by Apollo 14. <!-- EDITOR: checked 2026-12-05: TOOFEW/CNTTHROT absent from Luminary131 (Dec 1969, before PCR-1013 of 2 Feb 1970); present in Luminary178 (reconstruction) LLGE:167, 985 and Luminary210; Norton's TRW memo of 23 May 1970 finds TOOFEW "(see PCR 1013)" in Luminary 163 (fact-check 2026-12-03 row 139). Apollo 13 flew LM131 rev 001, which we have not seen; a rope-module revision is unlikely to carry new P66 logic. -->
+Today, a 10% margin on compute is considered bad. It is the kind of number that parks a project, in reports that say things like "the technology does not yet support the goals" or "the risk to human life and mission success is unacceptable". After reading this story and really taking it in, I am on the fence. I am not sure I would have signed off on Apollo 11. While the crew was descending to the Moon, their computer was in effect shouting, "I have more work than I have time for, and nowhere left to write down what you want me to do, so I am going to restart."
 
-<details class="curious">
-<summary>For the curious: what Klumpp's fix does</summary>
-
-**1. Where is it?** Not in Apollo 11's program. In Luminary 210, which flew on Apollo 15 to 17, each P66 pass first asks whether it is already too late to be worth running ([Luminary 210, LUNAR_LANDING_GUIDANCE_EQUATIONS.agc, lines 988-999](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L988-L999)):
-
-```
-P66             TC              PHASCHNG                # TERMINATE GROUP 3
-                OCT             00003
-
-                TC              INTPRET
-                RTB             DSU                     # IS THERE TIME FOR P66?
-                                LOADTIME
-                                PIPTIME
-                BDSU            BPL
-                                2LATE466
-                                P66HZ                   # Y: DOIT
-                CLEAR           EXIT                    # N: OMIT
-                                RODFLAG
-```
-
-**2. How does it decide?** `LOADTIME` minus `PIPTIME` is how long ago this pass's accelerometer reading was taken. If that age is more than `2LATE466`, a number loaded on the pad, the pass is dropped ("N: OMIT") and the next one starts from fresh data.
-
-**3. And if it keeps happening?** The lines after count the throttle commands since the last dropped pass; if passes are being dropped too often, the computer drops this one with alarm 1466 instead of quietly.
-
-</details>
-
-Nobody in the cockpit had known what a 1202 was, but the program did. The programmers had settled long before what it should do when it ran out of room. It kept flying.
+But the MIT Instrumentation Laboratory had prepared for this. The radar's drain was in nobody's plan for the landing, but a computer out of room was a known case, and its answer was already written. Nobody in the cockpit had known what a 1202 was, but the program did. The programmers had settled it long before. So *Eagle* kept flying, and landed.
 
 ---
 
@@ -314,6 +292,7 @@ A programmer who found a hole in the jet monitor, judged it "QUITE REMOTE, BUT N
 
 ## Before publishing
 
+- [x] 2026-12-06 owner's notes on the print proof (edited copy of proof 06): banner and caption no longer say "GO" at the first 1202 (the Go came 31 s later); "How small the margin was" reopened with what spare time is (work per two-second pass, 87% then 90% or more, against a 13% drain); "the list under the glass" -> Garman's handwritten list; replay paragraph replaced by the owner's (light emulator, have fun exploring) with the alarm table and the tuned 14.7% moved into the fold; Klumpp's Memo #140 paragraph and fold deleted by the owner (now in no post); new first-person ending (would I have signed off on a 10% margin?), set up by one question at the end of the opening; spare-time figure redrawn larger.
 - [x] 2026-12-05 text-dump pass: margin, radar-drain, model and Klumpp paragraphs now lead with the point and move their numbers into step-by-step folds; P66/heart-rate source differences, PCR 848/Luminary 116/131 and the MONSAVE line moved to footnotes.
 
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: P66 quote now prints all four source lines (EXTEND restored, "four lines"); PCR-1013 corrected: marked for Luminary 1C and dated by Eyles to Apollo 13, but absent from Luminary 131 (no TOOFEW/CNTTHROT); first in Apollo 14 code and in Luminary 210 (EDITOR note gives the evidence); restart paragraph cut to a clause + link to Math Against the Clock, "It is not a reboot." removed; both in-body hand-offs (Carry On, The Only Way Home) cut; track signpost sentence ("where the series turns") cut; "outranked" line replaced by the two priorities (CHRPRIO 30, SERVICER 20); ascent checklist sentence split; "months before" -> "before launch". Rejected: none. Left (could): "Nobody in the cockpit knew" unsourced universal; myths fold kept; fig_spare_time credit kept in caption.
@@ -337,7 +316,6 @@ A programmer who found a hole in the jet monitor, judged it "QUITE REMOTE, BUT N
 - [x] 2 min 18 s (Mission Report: P66 at 102:43:22, landing 102:45:40) and Eyles's 2 min 20 s (his P66 time 102:43:20) both measure time in P66. Fixed the section 6 sentence that called it the alarm-free time: the last alarm (102:42:58) came 2 min 42 s before landing.
 - [x] Mission Report pages: Table 5-I is p. 5-13 (PDF p. 62), "Lunar descent event times" (not an alarms table; it lists the alarms); §16.2.5 is pp. 16-12 to 16-13 (PDF pp. 291-292). Links added.
 - [x] Keying times for Noun 68 are estimates: said in the table and in the figure caption.
-- [x] Klumpp's finding read in the source (Luminary Memo #140, 4 March 1970) and cited; "about 8% to 8½%" confirmed on the scan (fact check 2026-12-03).
 - [x] Photos or figures: none of Eyles's figures copied; the spare-time figure is ours, drawn from his cited numbers. DSKY photo is NASA, public domain.
 
 ## Sources
@@ -345,7 +323,6 @@ A programmer who found a hole in the jet monitor, judged it "QUITE REMOTE, BUT N
 - How we measured: [methods for this post](methods/06-program-alarm.md), and [the rules for the whole series](methods/index.md); terms are in the [glossary](methods/glossary.md).
 - *Apollo 11 Mission Report*, MSC-00171, NASA, 1969: [Table 5-I, lunar descent event times, p. 5-13](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=62); [§16.2.5, computer alarms during descent, pp. 16-12 to 16-13](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=291); [§13.1, checklist changes, p. 13-1](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=269); §12.1, crew heart rates, pp. 12-1 to 12-2.
 - Jack Garman, [NASA Johnson Space Center oral history](https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf), 27 March 2001. <!-- UNVERIFIED (fact-check 2026-12-03): not re-read (archive.org refuses automated fetching); spot-check by hand. -->
-- Allan Klumpp, [LUMINARY Memo #140](https://www.ibiblio.org/apollo/Documents/LUM140_text.pdf), "A Collection of the Known Manifestations of Time Loss in Luminary Revision 131 and LM131 revision 001", 4 March 1970.
 - Don Eyles, ["Tales from the Lunar Module Guidance Computer"](https://www.doneyles.com/LM/Tales.html), 2004.
 - Apollo Lunar Surface Journal, [Apollo 11 landing transcript and commentary](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html).
 - Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md), [Math Against the Clock](16-math-against-the-clock.md), [Carry On](12-carry-on.md), [The Only Way Home](13-the-only-way-home.md).
