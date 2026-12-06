@@ -35,7 +35,7 @@ The same comment is already in [Sundance](https://github.com/virtualagc/virtuala
 
 ## The two programs
 
-Apollo 11 carried two identical guidance computers (see [The Fourth Astronaut](06-the-fourth-astronaut.md) for the machine). The command module, *Columbia*, ran a program called Comanche 055. The lunar module, *Eagle*, ran Luminary 099. A program is built from *routines*, named pieces that each do one job. Side by side, the two look like separate programs of about the same size. To see how far they overlap, we ran both through [GitGalaxy](https://github.com/squid-protocol/gitgalaxy), our own code scanner, which lists every routine in a program and every call and jump between them, then read the source wherever the scan pointed.
+Apollo 11 carried two identical guidance computers (see [The Fourth Astronaut](06-the-fourth-astronaut.md) for the machine). The command module, *Columbia*, ran a program called Comanche 055. The lunar module, *Eagle*, ran Luminary 099. A program is built from *routines*, named pieces that each do one job. Side by side, the two look like separate programs of about the same size. To see how far they overlap, we ran both through [GitGalaxy](https://github.com/squid-protocol/gitgalaxy), which lists every routine in a program and every call and jump between them, then read the source wherever the scan pointed.
 
 | | Comanche 055 (command module) | Luminary 099 (lunar module) |
 | --- | ---: | ---: |
@@ -44,7 +44,7 @@ Apollo 11 carried two identical guidance computers (see [The Fourth Astronaut](0
 | Routines | 1,533 | 1,460 |
 | Links between routines (calls and jumps) | 3,869 | 3,960 |
 
-A *link* is one routine handing work to another, by calling it or jumping to it. Counted line by line and link by link, the two programs are one shared base with two different mission layers on top. Two numbers say how alike they are:
+The routine and link counts are the scan's; the file and line counts come from a short script of ours. A *link* is one routine handing work to another, by calling it or jumping to it. Counted line by line and link by link, the two programs are one shared base with two different mission layers on top. Two numbers say how alike they are:
 
 - **About half of the code is the same.** 51.4% of the command module's code lines are also in the lunar module's program, in the same order, and 52.3% the other way.
 - **Where both programs have the same routine, the wiring is almost the same.** 967 routine names appear in both programs (48% of all the distinct names). Of the links between those routines, 81% are identical: the same routine calls or jumps to the same other routine. We have no baseline to set it against yet, such as the share between two releases of the same program.
@@ -226,7 +226,7 @@ NEGTOVFL        STORE   XMIN
 
 `STCALL` stores a result and then calls the next routine; here it does the same job as the lunar module's `STORE` then `GOTO`. In this file the command module uses `STCALL` 12 times and the lunar module once.
 
-We first read this as two teams' habits. The command module's own older programs say otherwise. Colossus 249, which flew Apollo 9, has [the lunar module's `STORE` and `GOTO` lines](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus249/CONIC_SUBROUTINES.agc#L844-L849). The `STCALL` version [first appears in Comanche 045](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche045/CONIC_SUBROUTINES.agc#L776-L779), the Apollo 10 command module program. So someone went through the command module's code between those two flights and folded pairs of instructions into one. We found no record of why.
+We first read this as two teams' habits. The command module's own older programs say otherwise. Colossus 249, which flew Apollo 9, has [the lunar module's `STORE` and `GOTO` lines](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus249/CONIC_SUBROUTINES.agc#L844-L849). The `STCALL` version [first appears in Comanche 045](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche045/CONIC_SUBROUTINES.agc#L776-L779), the Apollo 10 command module program. So someone went through the command module's code between those two flights and folded pairs of instructions into one. We found no record of why. The scan has a quirk here, too: it counts each `STCALL` return point as a routine, so it reports 19 routines in the command module's orbit-math file and 13 in the lunar module's, for the same math.
 
 <details class="curious">
 <summary>For the curious: the STCALL counts, and a second example</summary>

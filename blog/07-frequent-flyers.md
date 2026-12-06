@@ -44,7 +44,7 @@ Apollo 11's two computers ran Comanche 055 in the command module and Luminary 09
 
 </div>
 
-All 15 programs were scanned with [GitGalaxy](https://github.com/squid-protocol/gitgalaxy), our own code scanner, which finds every routine in each. Our scripts then lined up each routine's code from program to program; the [lineage viewer](../lineage/index.html) shows the result.
+All 15 programs were scanned with [GitGalaxy](https://github.com/squid-protocol/gitgalaxy), which finds every routine in each. Our scripts then lined up each routine's code from program to program; the [lineage viewer](../lineage/index.html) shows the result.
 
 ## Code that changed spacecraft
 

@@ -91,10 +91,9 @@ Comanche 055. The lunar module, <em>Eagle</em>, ran Luminary 099. A
 program is built from <em>routines</em>, named pieces that each do one
 job. Side by side, the two look like separate programs of about the same
 size. To see how far they overlap, we ran both through <a
-href="https://github.com/squid-protocol/gitgalaxy">GitGalaxy</a>, our
-own code scanner, which lists every routine in a program and every call
-and jump between them, then read the source wherever the scan
-pointed.</p>
+href="https://github.com/squid-protocol/gitgalaxy">GitGalaxy</a>, which
+lists every routine in a program and every call and jump between them,
+then read the source wherever the scan pointed.</p>
 <table>
 <thead>
 <tr class="header">
@@ -126,10 +125,11 @@ pointed.</p>
 </tr>
 </tbody>
 </table>
-<p>A <em>link</em> is one routine handing work to another, by calling it
-or jumping to it. Counted line by line and link by link, the two
-programs are one shared base with two different mission layers on top.
-Two numbers say how alike they are:</p>
+<p>The routine and link counts are the scan’s; the file and line counts
+come from a short script of ours. A <em>link</em> is one routine handing
+work to another, by calling it or jumping to it. Counted line by line
+and link by link, the two programs are one shared base with two
+different mission layers on top. Two numbers say how alike they are:</p>
 <ul>
 <li><strong>About half of the code is the same.</strong> 51.4% of the
 command module’s code lines are also in the lunar module’s program, in
@@ -420,8 +420,11 @@ lunar module’s <code>STORE</code> and <code>GOTO</code> lines</a>. The
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche045/CONIC_SUBROUTINES.agc#L776-L779">first
 appears in Comanche 045</a>, the Apollo 10 command module program. So
 someone went through the command module’s code between those two flights
-and folded pairs of instructions into one. We found no record of
-why.</p>
+and folded pairs of instructions into one. We found no record of why.
+The scan has a quirk here, too: it counts each <code>STCALL</code>
+return point as a routine, so it reports 19 routines in the command
+module’s orbit-math file and 13 in the lunar module’s, for the same
+math.</p>
 <details class="curious">
 <summary>
 For the curious: the STCALL counts, and a second example

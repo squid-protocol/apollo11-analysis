@@ -50,6 +50,26 @@ The ideas, the questions and the final calls are mine. I chose what to look at a
 
 <!-- OWNER: say here if anyone besides you (a friend, an editor) read drafts; the evidence only shows you. -->
 
+## Where the scanner was used
+
+GitGalaxy did the first pass in five posts. What it reported was then checked against the source. The other posts rest on reading the code, MIT's memos and reports and the mission transcripts, with a few short counting scripts.
+
+| Post | What GitGalaxy did | What was done by reading, or by other scripts |
+|---|---|---|
+| [Two Spacecraft, One Program](11-two-spacecraft-one-program.md) | Listed every routine, call and jump in both programs. Those lists give the shared routine names and the share of matching links. | The line-by-line comparison and the file pairing (scripts). The name-blind matching (sfs, a separate structural-fingerprint tool). Every example was read in the source. |
+| [Frequent Flyers](07-frequent-flyers.md) | Found the routines in all 15 programs. | Lining up each routine's lines from program to program (scripts), and the check against Rankin's 1972 counts. |
+| [Travel tips!](08-many-tenants.md) | Said which routine each line of code belongs to, so every use of a memory name could be credited to a routine. | Working out every address (a script, checked against Virtual AGC's assembled listing), and reading the sharing rules in the comments. |
+| [A Computer Inside the Computer](09-computer-inside.md) | Gave the routine boundaries for the count of routines that mix the two languages. | Sorting every line into native, interpretive or data (a script, checked against the assembled listings). |
+| [The People in the Code](10-the-people-in-the-code.md) | Pulled each program's comments out as a stream of their own, where the candidates were found. | Choosing the list, and checking each entry on its line. |
+
+**What it gets wrong.**
+
+- It did not read this code correctly at first. Step 1 above is the repair: fixed and rerun about two dozen times, until its call graph matched the line-by-line readings.
+- Where a routine starts and stops is the scanner's call, and it shows. Each `STCALL` return point counts as a routine, so the command module's orbit-math file has 19 routines to the lunar module's 13 for the same math. An added entry label splits a routine: ENEMA is 3 lines in the lunar module and 78 in the command module for that reason.
+- Its routines cover about 85% of each program's code lines (33,967 of 40,039 in the lunar module). The rest sits outside any routine, so numbers counted routine by routine say so.
+
+**To rerun it.** The scans used GitGalaxy at commit `fbe02c1647`, one scan per program, on a copy of the Virtual AGC source at commit b2608ca. The exact command and the scripts that read the scans are in the repository's [README](https://github.com/squid-protocol/apollo11-analysis#readme).
+
 ## What might still be wrong
 
 The interactive pages are partly labelled by algorithms and agents: the twin pairs, the easter-egg tags and the interpreter labels. These were spot-checked, not read line by line, so expect some mislabels. If you find a mistake anywhere, please open an issue on [apollo11-analysis](https://github.com/squid-protocol/apollo11-analysis/issues).

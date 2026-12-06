@@ -259,7 +259,7 @@ The landing is the telling case: all math, but against the clock. Its guidance e
 
 **2. How big is the all-native display program?** The display and keyboard program is about 2,100 words, none of them interpretive.
 
-**3. How often do the two languages share a routine?** In the lunar module, 188 routines mix the two languages, like `DELTIME`; in the command module, 217.
+**3. How often do the two languages share a routine?** In the lunar module, 188 routines mix the two languages, like `DELTIME`; in the command module, 217. The routine boundaries are from the [GitGalaxy](https://github.com/squid-protocol/gitgalaxy) scan; sorting each line into native, interpretive or data is our own script's work.
 
 </details>
 

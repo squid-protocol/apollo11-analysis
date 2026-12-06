@@ -40,7 +40,7 @@ Each of these opens in its own page; the post beside it explains what you are lo
 - [Routine lineage](../lineage/index.html): any routine across the missions, side by side ([Frequent Flyers](07-frequent-flyers.md)).
 - [Easter eggs](../eggs/index.html): the jokes, names and worries in the margins ([The People in the Code](10-the-people-in-the-code.md)).
 
-Several posts carry a still from a cartoon of the mission; every code quote links to its line in the source; each post has a "How we measured" page.
+Several posts carry a still from a cartoon of the mission; every code quote links to its line in the source; each post has a "How we measured" page. [Where the scanner was used, and where it was not](how-this-was-made.md#where-the-scanner-was-used), is on one page.
 
 ## How to read the series
 

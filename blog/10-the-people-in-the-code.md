@@ -38,6 +38,8 @@ The abort path passes through WHIMPER, as in T. S. Eliot's "not with a bang but 
 
 ## Read them yourself
 
+[GitGalaxy](https://github.com/squid-protocol/gitgalaxy), the code scanner behind this series, reads a program's comments as a stream of their own, apart from the code. The candidates for this list came out of that stream, for both programs. Each one that made the list was then checked on its line in the source.
+
 <figure class="narrow-only">
 <a href="../eggs/index.html#egg-52"><img src="img/10-eggs-still.png" alt="The easter-egg viewer open on egg 52, Shakespeare on nouns and verbs: a list of 54 eggs sorted into four voices on the left, and on the right the lunar module's keyboard-and-display code with line 226, 'THE FOLLOWING QUOTATION IS PROVIDED THROUGH THE COURTESY OF THE AUTHORS', lit, above the quotation and its 'HENRY 6, ACT 2, SCENE 4' citation."></a>
 <figcaption>The easter-egg viewer, open on the Shakespeare egg. <a href="../eggs/index.html#egg-52">Open the viewer full screen</a> to click through all 54.</figcaption>
