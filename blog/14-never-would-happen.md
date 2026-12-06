@@ -246,7 +246,7 @@ Shepard and Mitchell kept the lunar module's program from acting on a switch it 
 
 In 1968 the argument went against Hamilton. Against her check stood a deadline, a memory with no words to spare, and the testing that every added line would need. Those were real costs. And the people at the keyboard were arguably the best-trained users any program has had, with months of practice on these very keys. One of them still typed 01 a step too early.
 
-We know more now about people under strain, and about how far a program should trust the hand on its keyboard. But every project that has run short of time or memory has had to make a choice like this one. After watching a child walk into a mode that "never would happen", what would you have argued for, and what protections would you have wanted?
+We know more now about people under strain, and about how far a program should trust the hand on its keyboard. But every project that has run up against one deadline or another has had to make a choice like this one. After watching a child walk into a mode that "never would happen", what would you have argued for, and what protections would you have wanted?
 
 ---
 
