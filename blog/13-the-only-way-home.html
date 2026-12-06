@@ -75,12 +75,13 @@ Everything else names its source.</p>
 </blockquote>
 <figure>
 <img src="img/stills/phase-08.png"
-alt="Phase 8, liftoff from the Moon, Monday 21 July 1969 at 1:54 PM EDT (mission elapsed time 124:22:00). The command module computer (Comanche 055) runs P20 tracking and P72-P75 to check Eagle’s burns; the lunar module computer (Luminary 099) runs P12, powered ascent on one engine with no backup engine." />
-<figcaption aria-hidden="true">Phase 8, liftoff from the Moon, Monday 21
-July 1969 at 1:54 PM EDT (mission elapsed time 124:22:00). The command
-module computer (Comanche 055) runs P20 tracking and P72-P75 to check
-Eagle’s burns; the lunar module computer (Luminary 099) runs P12,
-powered ascent on one engine with no backup engine.</figcaption>
+alt="Phase 8, liftoff from the Moon to dock with Columbia, Monday 21 July 1969 at 1:54 PM EDT (mission elapsed time 124:22:00). The command module computer (Comanche 055) runs P20 tracking and P72-P75 to check Eagle’s burns; the lunar module computer (Luminary 099) runs P12, powered ascent on one engine with no backup engine." />
+<figcaption aria-hidden="true">Phase 8, liftoff from the Moon to dock
+with Columbia, Monday 21 July 1969 at 1:54 PM EDT (mission elapsed time
+124:22:00). The command module computer (Comanche 055) runs P20 tracking
+and P72-P75 to check Eagle’s burns; the lunar module computer (Luminary
+099) runs P12, powered ascent on one engine with no backup
+engine.</figcaption>
 </figure>
 <p>On 18 July 1969, two days before the landing, the White House
 speechwriter William Safire wrote a statement for President Nixon to
@@ -99,7 +100,7 @@ one step the computer carries out, like one line of a recipe). COMFAIL
 served every burn the lunar module’s computer controlled, the landing
 included. On the way up from the Moon it was the only answer the
 software had. Almost none of it tries to fix anything. It gets out of
-the way and asks the two men in the cabin what to do.</p>
+the way and asks the two people in the cabin what to do.</p>
 <h2 id="the-way-down-had-an-exit">The way down had an exit</h2>
 <p>During the powered descent, the crew could give up on the landing at
 any moment by pressing ABORT or ABORT STAGE. ABORT started program P70,
@@ -218,7 +219,7 @@ spacecraft is told to stop turning (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L331-L333">SERVICER.agc,
 lines 331-333</a>). When the two passes are used up, the check starts
 the failure job.</p>
-<p>It starts one failure job and no more, puts it ahead of the
+<p>It starts one failure job and no more, prioritizes it ahead of the
 navigation job that noticed the trouble, and saves a checkpoint so a
 restart won’t lose it.</p>
 <details class="curious">
@@ -450,10 +451,13 @@ orbit with that.” (ALSJ, post-landing commentary).</p>
 <p>Aldrin counted down: “9, 8, 7, 6, 5, Abort Stage, Engine Arm, Ascent,
 Proceed.” (<a
 href="https://apollojournals.org/alsj/a11/a11.launch.html">ALSJ,
-liftoff</a>, 124:21:54). To start the climb, Armstrong pressed ABORT
-STAGE, the button that had been the way out during the descent.
-<em>Eagle</em> lifted off at 1:54 PM Eastern on Monday 21 July 1969,
-after 21 hours 36 minutes on the surface.<a href="#fn4"
+liftoff</a>, 124:21:54). Those were the last three steps before the
+engine lit, and Armstrong had just said who would take which: “At five
+seconds (before ignition) I’m gonna get Abort Stage and Engine Arm.
+You’re going to get Proceed.” (124:21:15). So the first button of the
+liftoff was ABORT STAGE, the same one that had been a way out during the
+descent. <em>Eagle</em> lifted off at 1:54 PM Eastern on Monday 21 July
+1969, after 21 hours 36 minutes on the surface.<a href="#fn4"
 class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> The
 Mission Report says “All aspects of system performance were nominal”,
 and we found no sign in the record that Verb 97 came up. <em>Eagle</em>
@@ -466,6 +470,14 @@ Christmas Day 1968, on the way home from the Moon, Jim Lovell types 01
 one step too early.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><label><input type="checkbox" checked="" />2026-12-06 owner’s proof
+notes: still caption says the liftoff is “to dock with Columbia”; “two
+people in the cabin”; “prioritizes it ahead of”; the ABORT STAGE
+sentence (owner: “is this true?”) rewritten from the journal:
+Armstrong’s plan at 124:21:15 gives him Abort Stage and Engine Arm and
+Aldrin Proceed, so the button was the first of three steps, not the one
+act that started the climb. The page does not say what the button did at
+liftoff, so the post does not either.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-06 tightening
 pass (owner: “delete the repeats and add in more folds”): cut the
 separate ZOOM sentence (now a clause in COMFAIL2 step 1); folded “Stay

@@ -244,7 +244,9 @@ Shepard and Mitchell kept the lunar module's program from acting on a switch it 
 
 <!-- EDITOR: the 2001 talk, per the expert review, also says controllers went back to "read the program notes" after Apollo 8; the full block could not be re-fetched. Proof the whole 2001 quote and this sentence against the transcript by hand. -->
 
-Knowing only what Lauren had done, would you have spent the memory on the check in 1968?
+In 1968 the argument went against Hamilton. Against her check stood a deadline, a memory with no words to spare, and the testing that every added line would need. Those were real costs. And the people at the keyboard were arguably the best-trained users any program has had, with months of practice on these very keys. One of them still typed 01 a step too early.
+
+We know more now about people under strain, and about how far a program should trust the hand on its keyboard. But every project that has run short of time or memory has had to make a choice like this one. After watching a child walk into a mode that "never would happen", what would you have argued for, and what protections would you have wanted?
 
 ---
 
@@ -253,6 +255,7 @@ One of MIT's fault reports from July 1969 describes its run as the flight of Apo
 
 ## Before publishing
 
+- [x] 2026-12-06 owner's proof note: the one-line closing question is replaced by the owner's closing discussion (deadline, memory and testing against user error and training; the best-trained users; what we know now about people under strain; every project's hard choices; what would you have argued for). "Fresh out of astronaut training" became "months of practice on these very keys", which the post already sources; Lovell was a veteran by 1968.
 - [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the second mention of the obituary's vanished-navigation story, the repeated "we assembled the program" sentence and the body's fresh-start listing line (all still in folds or earlier text); folded the Apollo 14 keystroke-by-keystroke account and the Apollo 17 erasable-memory-programs coda into a new fold, and the "P01 ILLEGALLY SELECTED" line, the Luminary 099 no-P01 paragraph and the Apollo 10 rebuild caveat into existing folds.
 - [x] 2026-12-05 owner review notes: folds thinned to one line each (keystroke fold: guards list, back door via Verb 92, Artemis renumbering cut).
 - [x] 2026-12-05 text-dump pass: lock dating now conclusion first with the release-list/rebuild steps in a fold; before/after fold rebuilt to follow Lovell's keystroke (Comanche 055 V37 table line 1347 added); recovery timestamps to a footnote; P07 and Colossus 249's release date moved into the fold; Luminary 099 no-P01 line its own paragraph.

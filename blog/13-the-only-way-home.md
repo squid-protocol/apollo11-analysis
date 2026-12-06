@@ -39,11 +39,11 @@ METHODS PAGE (moved out of the body 2026-12-04):
 
 > **Draft.** Code quotes are copied from Luminary 099, the program that flew in Apollo 11's lunar module (Virtual AGC transcription, commit b2608ca), and link to their lines. Mission times come from the Apollo 11 Mission Report and are given in US Eastern time. Everything else names its source.
 
-![Phase 8, liftoff from the Moon, Monday 21 July 1969 at 1:54 PM EDT (mission elapsed time 124:22:00). The command module computer (Comanche 055) runs P20 tracking and P72-P75 to check Eagle's burns; the lunar module computer (Luminary 099) runs P12, powered ascent on one engine with no backup engine.](img/stills/phase-08.png)
+![Phase 8, liftoff from the Moon to dock with Columbia, Monday 21 July 1969 at 1:54 PM EDT (mission elapsed time 124:22:00). The command module computer (Comanche 055) runs P20 tracking and P72-P75 to check Eagle's burns; the lunar module computer (Luminary 099) runs P12, powered ascent on one engine with no backup engine.](img/stills/phase-08.png)
 
 On 18 July 1969, two days before the landing, the White House speechwriter William Safire wrote a statement for President Nixon to read if Neil Armstrong and Buzz Aldrin could not leave the Moon. Its first sentence is "Fate has ordained that the men who went to the moon to explore in peace will stay on the moon to rest in peace." It was never delivered (Safire, ["In Event of Moon Disaster"](https://www.archives.gov/files/presidential-libraries/events/centennials/nixon/images/exhibit/rn100-6-1-2.pdf), memo to H. R. Haldeman, 18 July 1969; U.S. National Archives).
 
-The lunar module's computer had its own answer for an engine that stopped pushing, woven into its [memory](06-the-fourth-astronaut.md) before launch. It is a routine called COMFAIL, 31 instructions long (an *instruction* is one step the computer carries out, like one line of a recipe). COMFAIL served every burn the lunar module's computer controlled, the landing included. On the way up from the Moon it was the only answer the software had. Almost none of it tries to fix anything. It gets out of the way and asks the two men in the cabin what to do.
+The lunar module's computer had its own answer for an engine that stopped pushing, woven into its [memory](06-the-fourth-astronaut.md) before launch. It is a routine called COMFAIL, 31 instructions long (an *instruction* is one step the computer carries out, like one line of a recipe). COMFAIL served every burn the lunar module's computer controlled, the landing included. On the way up from the Moon it was the only answer the software had. Almost none of it tries to fix anything. It gets out of the way and asks the two people in the cabin what to do.
 
 ## The way down had an exit
 
@@ -107,7 +107,7 @@ The computer had no sensor on the engine. It knew the engine was working only fr
 
 Once the engine has shown real thrust, the check allows two weak passes in a row and no more: "ALLOW TWO PASSES MAXIMUM NOW THAT ... THRUST HAS BEEN DETECTED." ([SERVICER.agc, lines 280-282](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L280-L282)). While thrust is low, the steering stops and the spacecraft is told to stop turning ([SERVICER.agc, lines 331-333](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L331-L333)). When the two passes are used up, the check starts the failure job.
 
-It starts one failure job and no more, puts it ahead of the navigation job that noticed the trouble, and saves a checkpoint so a restart won't lose it.
+It starts one failure job and no more, prioritizes it ahead of the navigation job that noticed the trouble, and saves a checkpoint so a restart won't lose it.
 
 <details class="curious">
 <summary>For the curious: how the check starts COMFAIL, instruction by instruction</summary>
@@ -261,7 +261,7 @@ Nothing in COMFAIL tries to work out what went wrong with the engine. If the rel
 
 ## Liftoff
 
-Aldrin counted down: "9, 8, 7, 6, 5, Abort Stage, Engine Arm, Ascent, Proceed." ([ALSJ, liftoff](https://apollojournals.org/alsj/a11/a11.launch.html), 124:21:54). To start the climb, Armstrong pressed ABORT STAGE, the button that had been the way out during the descent. *Eagle* lifted off at 1:54 PM Eastern on Monday 21 July 1969, after 21 hours 36 minutes on the surface.[^liftoff] The Mission Report says "All aspects of system performance were nominal", and we found no sign in the record that Verb 97 came up. *Eagle* docked with *Columbia* at 128:03:00, 5:35 PM.
+Aldrin counted down: "9, 8, 7, 6, 5, Abort Stage, Engine Arm, Ascent, Proceed." ([ALSJ, liftoff](https://apollojournals.org/alsj/a11/a11.launch.html), 124:21:54). Those were the last three steps before the engine lit, and Armstrong had just said who would take which: "At five seconds (before ignition) I'm gonna get Abort Stage and Engine Arm. You're going to get Proceed." (124:21:15). So the first button of the liftoff was ABORT STAGE, the same one that had been a way out during the descent. *Eagle* lifted off at 1:54 PM Eastern on Monday 21 July 1969, after 21 hours 36 minutes on the surface.[^liftoff] The Mission Report says "All aspects of system performance were nominal", and we found no sign in the record that Verb 97 came up. *Eagle* docked with *Columbia* at 128:03:00, 5:35 PM.
 
 [^liftoff]: Liftoff was at mission elapsed time 124:22:00.8 (Mission Report, Table 3-I and §7.4.7, p. 7-4). The "nominal" quote is from the report's ascent engine section, §9.9, p. 9-27.
 
@@ -274,6 +274,7 @@ Christmas Day 1968, on the way home from the Moon, Jim Lovell types 01 one step 
 
 ## Before publishing
 
+- [x] 2026-12-06 owner's proof notes: still caption says the liftoff is "to dock with Columbia"; "two people in the cabin"; "prioritizes it ahead of"; the ABORT STAGE sentence (owner: "is this true?") rewritten from the journal: Armstrong's plan at 124:21:15 gives him Abort Stage and Engine Arm and Aldrin Proceed, so the button was the first of three steps, not the one act that started the climb. The page does not say what the button did at liftoff, so the post does not either.
 - [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the separate ZOOM sentence (now a clause in COMFAIL2 step 1); folded "Stay for T1", the P68 abort-monitor stop, the P12 load, the AGS align and Armstrong's reason into a new "minutes after touchdown" fold; moved the LOTHRUST listing into the COMFAIL-start fold; moved the "INSURE THAT THE ENGINE IS ON" line and the 1966 pressure-fed quote to footnotes.
 - [x] 2026-12-05 owner review notes: folds thinned to one line each.
 - [x] 2026-12-05 technical folds: COMFAIL fold decodes CCS PHASE4, OCT 00374 bit by bit against PHASCHNG's TL0 00P PPP PPP GGG format (group 4, phase 37 = 4.37SPOT, RESTART_TABLES 252-254), the checkpoint-before-request order, and FINDVAC vs NOVAC (EXECUTIVE 138-213: NOVAC skips the VAC search ending in 1201, still needs a core set, 1202); code blocks re-expanded at 8-column tabs.
