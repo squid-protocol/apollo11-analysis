@@ -83,12 +83,13 @@ confirm the landing, P57 to align on the surface, then P00,
 idle.</figcaption>
 </figure>
 <p>Eight tries. That was the limit the lunar module’s landing guidance
-gave itself. To steer, the guidance had to work out how much time was
-left in the current phase of the descent, and it did that by guessing
-and correcting. The line that sets the limit names the man who chose it:
+gave itself during the descent to the Moon. To steer, the guidance had
+to work out how much time was left in the current phase of the descent,
+and it did that by guessing and correcting. The line that sets the limit
+names the man who chose it:
 <code>MASK BIT4 # KLUMPP SAYS GIVE UP AFTER EIGHT PASSES</code> (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1362">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1362</a>).
-Allan Klumpp worked out the descent guidance at MIT.
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1362">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1362</a>),
+referring to Allan Klumpp, who worked on the descent guidance at MIT.
 <!-- EDITOR: Klumpp's role is cited to his report R-695 (Sources); check the link before publishing. --></p>
 <p>If the tries ran out before the descent engine was lit, the program
 gave up. Once the engine was burning, the same failure only lit a lamp
@@ -106,26 +107,28 @@ program; the second carries on. The programmers’ own table of alarms
 spells it out: “1406 IS A POODOO DURING THE IGNITION ALGORITHM / AND AN
 ALARM DURING THE ACTUAL GUIDANCE PHASE.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L987-L991">ASSEMBLY_AND_OPERATION_INFORMATION.agc:990-991</a>).</p>
-<p>The comments don’t give a reason. We read it this way. Before
+<p>The comments don’t give a reason, so we inferred one. Before
 ignition, stopping costs nothing, and the crew and the ground have time
-to look. A computer that quits in the middle of a burn leaves the
-spacecraft without guidance low over the Moon. The same failure got
-opposite answers, depending only on whether the engine was lit. Neither
-answer turned the engine off.</p>
+to look. A computer that quits in the middle of a burn leaves them no
+time at all. Perhaps, once the engine was lit, they were committed to
+the burn, and a guess that would not settle was no reason to stop it.
+The same failure got opposite answers, depending only on whether the
+engine was lit. Neither answer turned the engine off, and that is a
+thread through the whole program: when something fails, the software
+does not turn a burning engine off by itself.</p>
 <h2 id="decided-months-ahead">Decided months ahead</h2>
 <p>The programs were woven into rope memory months before launch, and
 nothing in the rope could be changed in flight (<a
 href="06-the-fourth-astronaut.html">The Fourth Astronaut</a> shows how).
 Every failure the programmers could foresee needed its answer written in
-before the weaving, and each answer settled who decided next, the
+before the weaving, and each answer settled who was in charge next, the
 computer or the crew.</p>
-<p>An <em>alarm</em> is a numbered code the computer stores while it
-lights the PROG warning lamp on the crew’s display and keyboard; the
-crew can ask to see the stored codes. Every alarm goes through one small
-file, <code>ALARM_AND_ABORT.agc</code>, with 155 lines of code. Its
-routines carry the programmers’ names for them: ALARM, PRIOLARM,
-BAILOUT, POODOO, CURTAINS, WHIMPER. The source doesn’t say where the
-names came from.</p>
+<p>An <em>alarm</em> is a numbered code the computer stores, and it
+lights the PROG warning lamp on the crew’s display; the crew can ask to
+see the stored codes. Every alarm goes through one small file,
+<code>ALARM_AND_ABORT.agc</code>, with 155 lines of code. Its routines
+carry the programmers’ names for them: ALARM, PRIOLARM, BAILOUT, POODOO,
+CURTAINS, WHIMPER. Sources are light on where the names came from.</p>
 <p>Read through, the code gives five answers. From mildest to most
 drastic, the computer could:</p>
 <ol type="1">
@@ -158,7 +161,7 @@ damaged.</li>
 </ol>
 <details>
 <summary>
-What the program that flew did
+Answers
 </summary>
 <ol type="1">
 <li><strong>Carry on.</strong> The navigation does without the radar
@@ -464,11 +467,11 @@ The alarm table’s entry for 1107 reads “PHASE TABLE FAILURE. ASSUME …
 ERASABLE MEMORY IS SUSPECT.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L973-L974">ASSEMBLY_AND_OPERATION_INFORMATION.agc:973-974</a>).</p>
 <p>A fresh start clears every checkpoint, so no job will resume. It has
-two doors. The upper one switches the engine off, and only a crewman can
-open it. Every automatic route goes through the lower door, which leaves
-the engine alone. There is one odd catch: the fresh start also clears
-the flag that records whether the engine should be on, so a second
-hardware restart soon after would switch a burning engine off.</p>
+two paths. One switches the engine off, and only a crewman can start it.
+Every automatic route takes the other, which leaves the engine alone.
+There is one odd catch: the fresh start also clears the flag that
+records whether the engine should be on, so a second hardware restart
+soon after would switch a burning engine off.</p>
 <details class="curious">
 <summary>
 For the curious: follow a fresh start mid-burn
@@ -478,9 +481,9 @@ checkpoint and raises alarm 1107.</p>
 <p><strong>1. What does the full fresh start do to the engine?</strong>
 Its first lines switch the engine off (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L74-L78">FRESH_START_AND_RESTART.agc:74</a>).
-That is the upper door.</p>
-<p><strong>2. Which door does an automatic fresh start use?</strong> The
-lower one, <code>DOFSTRT1</code>, which starts a few lines below the
+That is the first path.</p>
+<p><strong>2. Which path does an automatic fresh start take?</strong>
+The other one, <code>DOFSTRT1</code>, which starts a few lines below the
 engine-off line. The 1107 path jumps straight to it (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L356-L359">:356-359</a>),
 and the branch that chooses the entrance for the other automatic routes
@@ -493,9 +496,9 @@ says why:</p>
                 TCF     DOFSTRT1        # DO FRESH START BUT DON&#39;T TOUCH ENGINE</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L387-L392">FRESH_START_AND_RESTART.agc:387-392</a></small></p>
-<p><strong>3. Who can open the other door?</strong> We looked for every
-way into it. There are two, and a crewman starts both. One is Verb 36,
-the crew’s fresh-start command (<a
+<p><strong>3. Who can start the engine-off path?</strong> We looked for
+every way into it. There are two, and a crewman starts both. One is Verb
+36, the crew’s fresh-start command (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1036">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:1036</a>).
 The other is a restart during which a crewman is holding the MARK REJECT
 key and pressing ERROR RESET (<a
@@ -618,37 +621,55 @@ it missed a change, the autopilot would keep firing a jet that had been
 shut off, or stop using one that worked. Its author, named in the header
 as J. S. Miller, found one way that could happen and wrote it into the
 comment:</p>
-<pre><code># THE CODING IN THE FAILURE MONITOR HAS BEEN WRITTEN SO AS TO HAVE ALMOST COMPLETE RESTART PROTECTION.  FOR
-# EXAMPLE, NO ASSUMPTION IS MADE WHEN SETTING A &#39;CH5MASK&#39; BIT TO 1 THAT THE PREVIOUS STATE IS 0, ALTHOUGH IT OF
-# COURSE SHOULD BE.  ONE CASE WHICH MAY BE SEEN TO EVADE PROTECTION IS THE OCCURRENCE OF A RESTART AFTER UPDATING
-# ONE OR BOTH DAP MASK-WORDS BUT BEFORE UPDATING &#39;PVALVEST&#39;, COUPLED WITH A CHANGE IN THE VALVE-BIT BACK TO ITS
-# FORMER STATE.  THE CONSEQUENCE OF THIS IS THAT THE NEXT ENTRY WOULD NOT SEE THE CHANGE INCOMPLETELY INCORP-
-# ORATED BY THE LAST PASS (BECAUSE IT WENT AWAY AT JUST THE RIGHT TIME), BUT THE DAP MASK-WORDS WILL BE INCORRECT.
-# THIS COMBINATION OF EVENTS SEEMS QUITE REMOTE, BUT NOT IMPOSSIBLE UNLESS THE CREW OPERATES THE SWITCHES AT HALF-
-# SECOND INTERVALS OR LONGER.  IN ANY EVENT, A DISAGREEMENT BETWEEN REALITY AND THE DAP MASKS WILL BE CURED IF
-# THE MISINTERPRETED SWITCH IS REVERSED AND THEN RESTORED TO ITS CORRECT POSITION (SLOWLY).</code></pre>
+<pre><code># THE CODING IN THE FAILURE MONITOR HAS BEEN WRITTEN SO AS TO HAVE
+# ALMOST COMPLETE RESTART PROTECTION. FOR EXAMPLE, NO ASSUMPTION IS
+# MADE WHEN SETTING A &#39;CH5MASK&#39; BIT TO 1 THAT THE PREVIOUS STATE IS 0,
+# ALTHOUGH IT OF COURSE SHOULD BE. ONE CASE WHICH MAY BE SEEN TO EVADE
+# PROTECTION IS THE OCCURRENCE OF A RESTART AFTER UPDATING ONE OR BOTH
+# DAP MASK-WORDS BUT BEFORE UPDATING &#39;PVALVEST&#39;, COUPLED WITH A CHANGE
+# IN THE VALVE-BIT BACK TO ITS FORMER STATE. THE CONSEQUENCE OF THIS
+# IS THAT THE NEXT ENTRY WOULD NOT SEE THE CHANGE INCOMPLETELY INCORP-
+# ORATED BY THE LAST PASS (BECAUSE IT WENT AWAY AT JUST THE RIGHT
+# TIME), BUT THE DAP MASK-WORDS WILL BE INCORRECT. THIS COMBINATION OF
+# EVENTS SEEMS QUITE REMOTE, BUT NOT IMPOSSIBLE UNLESS THE CREW
+# OPERATES THE SWITCHES AT HALF-
+# SECOND INTERVALS OR LONGER. IN ANY EVENT, A DISAGREEMENT BETWEEN
+# REALITY AND THE DAP MASKS WILL BE CURED IF THE MISINTERPRETED SWITCH
+# IS REVERSED AND THEN RESTORED TO ITS CORRECT POSITION (SLOWLY).</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RCS_FAILURE_MONITOR.agc#L48-L56">RCS_FAILURE_MONITOR.agc:48-56</a>
 (author: <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RCS_FAILURE_MONITOR.agc#L35">line
 35</a>; every 480 ms: <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RCS_FAILURE_MONITOR.agc#L39">line
-39</a>)</small></p>
+39</a>). The comment is rewrapped here so its lines fit the page; every
+word is the source’s.</small></p>
 <p>The hole needs a restart at exactly the wrong instant while a crewman
 flips a jet switch and flips it back within half a second. Miller left
 it open and wrote down the cure: reverse the switch and put it back,
 slowly.<a href="#fn4" class="footnote-ref" id="fnref4"
 role="doc-noteref"><sup>4</sup></a></p>
 <h2 id="the-engine">The engine</h2>
-<p>No automatic answer to a failure, from the lamp to the fresh start,
-commands a burning engine off at that moment. Work can be thrown away
-and programs abandoned while the engine keeps doing what it was doing.
-The one exception we found is the delayed case above, a second hardware
-restart after a fresh start mid-burn.</p>
-<p>When the guidance’s time-to-go failed mid-burn, the program lit a
-lamp, left the throttle where it was and tried again two seconds later.
-The engine kept burning, and the hand that could stop it was in the
-cabin.</p>
+<p>For all of the computer’s failure answers, none turns a burning
+engine off. Work can be thrown away and programs abandoned while the
+engine keeps doing what it was doing. The one exception we found is the
+delayed case above, a second hardware restart after a fresh start
+mid-burn, and no comment says it was meant.</p>
+<p>The computer could stop the engine. It ended its planned burns
+itself, on a timer: a burn in orbit when the time to go ran out (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P40-P47.agc#L430-L433">P40-P47.agc:430-433</a>),
+the ascent when the lunar module reached orbit (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASCENT_GUIDANCE.agc#L495-L497">ASCENT_GUIDANCE.agc:495-497</a>).
+Every other command that stops the engine waits for a keystroke: Verb
+36, a change of program, or the crew’s answer to the engine-fail
+question in <a href="13-the-only-way-home.html">The Only Way Home</a>.</p>
+<p>The comments don’t say why the line falls there, so again we
+inferred. A failure answer runs at the moment the computer has the least
+reason to trust itself: a pass that ran out of time, a guess that would
+not settle, a memory it has just called suspect. Work it throws away can
+be done again on the next pass. Thrust cut low over the Moon cannot be
+taken back. The computer was allowed to give up on its own work. It was
+never allowed to give up on the engine.</p>
 <hr />
 <p><strong>Next:</strong> <a href="13-the-only-way-home.html">The Only Way
 Home</a><br />
@@ -656,6 +677,18 @@ Two weak pushes in a row from the only engine off the Moon, and the
 computer stops steering and flashes a question to the crew.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><label><input type="checkbox" checked="" />2026-12-06 owner’s notes
+on the print proof (edited copy of proof 07): Klumpp sentence and
+“during the descent to the Moon” in the opening; “we read it this way”
+-&gt; “we inferred one”, the no-time reading and the engine thread added
+at the two-answers paragraph (scoped to failure answers: planned
+cut-offs are the computer’s); “who was in charge next”; alarm definition
+simplified; “Sources are light on where the names came from”; quiz
+answers fold renamed “Answers”; fresh start’s two doors -&gt; two paths
+(fold steps 1-3 too); the jet-monitor comment rewrapped to fit the page
+with a note (check_quotes accepts a rewrapped comment-only block word
+for word); new ending on the engine the computer was never allowed to
+stop.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-06 tightening
 pass (owner: “delete the repeats and add in more folds”): cut the body
 repeats of quiz answers 1, 2, 3 and 7 (the landing-radar comment quote
@@ -748,10 +781,13 @@ the list and fold-out answers stand in.</label></li>
 review says “Carry On” doesn’t tell a reader from search that this is
 Apollo; suggested “Don’t Touch the Engine: How Apollo 11’s Computer Was
 Told to Fail” or “The Same Failure, Two Opposite Answers”.</label></li>
-<li><label><input type="checkbox" />Owner call: the closing engine
-paragraph, now qualified to “at that moment” with the ENGONFLG case
-stated. Planned cut-offs at the end of a burn are not failure answers
-and are not covered.</label></li>
+<li><label><input type="checkbox" checked="" />Owner call: the closing
+engine paragraph. Owner 2026-12-06: end the post on the engine (“the
+system couldn’t turn the engine off”); the ending now says planned
+cut-offs (P40-P47.agc:430-433, ENGOFTSK; ASCENT_GUIDANCE.agc:495-497,
+ENGOFF1) are the computer’s own, every other engine-off is behind a
+keystroke (V36 DOFSTART, V37 SEUDOPOO-&gt;ENGINOF1, the V97 answer
+COMFAIL2-&gt;ENGINOF4), and gives our reading of why.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-05 series frame
 applied (blog/outlines/series-frame-2026-12-05.md): dek is now the frame
 question; “Part 7 of 12” dropped; phase-07 still added under the draft

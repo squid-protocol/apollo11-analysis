@@ -12,7 +12,8 @@ For each Markdown file it checks:
      the cited lines (+-2). A quote may span lines (written with " / " or across a line break); "..." or an ellipsis
      splits it into fragments that must each be found. A quote found elsewhere in the program is reported as MOVED.
   4. Code blocks. Every non-blank line of a fenced code block next to a citation must appear, in order, in the cited
-     file (whitespace normalised; "..." lines skipped).
+     file (whitespace normalised; "..." lines skipped). A block of comment lines only may be rewrapped to fit the
+     page: then its words, in order, must be the words of the cited lines.
 
 Lines starting "##" in the Virtual AGC files are modern transcriber notes, not 1969 code: a quote that matches only
 a "##" line is reported as TRANSCRIBER.
@@ -245,6 +246,14 @@ for doc in DOCS:
                     ok_lines += 1; pos = k + 1
             if best is None or ok_lines > best[0]:
                 best = (ok_lines, f)
+        if best[0] != len(body) and all(x.startswith('#') for x in body):
+            # a comment-only block rewrapped to fit the page: its words, in order, must be the cited lines' words
+            words = ' '.join(x.lstrip('#').strip() for x in body).split()
+            for p, f, a, b, _ in near:
+                cited = ' '.join(x.lstrip('#').strip() for x in lines_of(p, f)[max(a - 3, 0):b + 2]).split()
+                if any(cited[k:k + len(words)] == words for k in range(len(cited) - len(words) + 1)):
+                    best = (len(body), f + ', rewrapped comment')
+                    break
         if best[0] == len(body):
             counts['ok'] += 1; report('OK', doc, start, f'code block ({len(body)} lines) in {best[1]}')
         else:
