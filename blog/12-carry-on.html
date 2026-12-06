@@ -296,22 +296,13 @@ channel 33 again to see whether the antenna has arrived), the crew’s
 Verb 32, which here ends the landing radar routine (“V 32 E TERMINATE
 R12”, <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1652">line
-1652</a>), and the immediate return, which ends this job. The crew’s key
-later starts the matching word.</p>
-<p><strong>3. Which light the lamp first?</strong> Seven more light the
-lamp and then put up the same flashing question. The star that can’t be
-found is one of them. The lamp routine keeps the codes for the crew to
-read: the first alarm goes into FAILREG and turns the light on, “TURN
-ALARM LIGHT ON FOR FIRST ALARM”, the second into the next register, and
-any later one into the third (<a
+1652</a>), and the immediate return, which ends this job.</p>
+<p><strong>3. And the other way?</strong> Seven more places light the
+alarm lamp first and then put up the same flashing question; the lamp
+routine keeps the codes in three registers for the crew to read with
+Verb 05 Noun 09 (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L71-L86">ALARM_AND_ABORT.agc,
-lines 71-86</a>). Those three registers are what the alarm display, Verb
-05 Noun 09, shows.</p>
-<p><strong>4. Where are they?</strong> The landing radar’s is the one
-above. Most of the other PRIOLARM calls are in the rendezvous radar
-programs, for example when the command module is more than 400 nautical
-miles away (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P20-P25.agc#L294-L296">P20-P25.agc:294-296</a>).</p>
+lines 71-86</a>).</p>
 </details>
 <p>The hardest question the computer put to the crew, Verb 97, “perform
 engine fail procedure”, belongs to <a href="13-the-only-way-home.html">The
@@ -379,44 +370,19 @@ operation calls STALL to wait for it:</p>
                 TCF     MODABORT        # ALLOWABLE STATES ARE +0, -1, AND -0.
                 TCF     MODESLP         # OPERATION INCOMPLETE.
                 TCF     MODEGOOD        # COMPLETE AND GOOD IF = -1.
-
-MG2             INDEX   RUPTREG2        # COMPLETE AND FAILED IF -0.  RESET TO +0.
-                TS      MODECADR        # RETURN TO CALLER.
-                TCF     MODEEXIT
-
-MODEGOOD        CCS     A               # MAKE SURE INITIAL STATE -1.
-                TCF     MODABORT
-
-                INCR    BUF2            # IF SO, INCREMENT RETURN ADDRESS AND
-                TCF     MG2             # RETURN IMMEDIATELY, SETTING CADR = +0.
-
-MODESLP         TC      MAKECADR        # CALL FROM SWITCHABLE FIXED ONLY.
-                INDEX   RUPTREG2
-                TS      MODECADR
-                TCF     JOBSLEEP
-
+...
 MODABORT        DXCH    BUF2
                 TC      BAILOUT1        # TWO PROGRAMS USING THE SAME DEVICE.
                 OCT     1210</code></pre>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_MODE_SWITCHING_ROUTINES.agc#L817-L842">IMU_MODE_SWITCHING_ROUTINES.agc,
-lines 817-842</a></small></p>
-<p><code>CCS MODECADR</code> reads the device’s word four ways, and all
-four are used:</p>
-<ul>
-<li><strong>Positive:</strong> another program’s wake-up address is
-already stored there, so two programs are waiting on one device. That
-goes to MODABORT, <code>TC BAILOUT1</code>, <code>OCT 1210</code>: a
-restart.</li>
-<li><strong>+0:</strong> the operation is still going. MODESLP stores
-this caller’s address and puts it to sleep.</li>
-<li><strong>Negative:</strong> finished. MODEGOOD checks that the word
-was exactly −1, “COMPLETE AND GOOD IF = -1”: CCS of −1 leaves 0, and the
-second <code>CCS A</code> on 0 skips to <code>INCR BUF2</code>, the good
-return. Any other negative number goes to MODABORT.</li>
-<li><strong>−0:</strong> finished and failed. MG2 sets the word back to
-+0 and returns.</li>
-</ul>
+lines 817-823 and 840-842</a></small></p>
+<p><code>CCS MODECADR</code> reads the device’s word: +0 means the
+operation is still going, so the caller sleeps (MODESLP); −1 or −0 mean
+finished. A positive word means another program’s wake-up address is
+already stored there: two programs waiting on one device. That goes to
+MODABORT, <code>TC BAILOUT1</code>, <code>OCT 1210</code>: a
+restart.</p>
 <p><strong>3. And the other answer?</strong> The attitude-maneuver
 routine has only one user at a time. A second caller gets
 <code>TC POODOO</code> and <code>OCT 1210</code> (<a
@@ -495,13 +461,6 @@ lines 185-189</a></small></p>
 <p>A positive NEWJOB goes to SETLOC; −0 skips three words to
 <code>TS NEWJOB</code>. The +0 and negative branches are traps,
 <code>TC CCSHOLE</code>, which raise alarm 1103 if they ever run.</p>
-<p><strong>4. Does an impossible branch always hold a trap?</strong>
-No. A few lines earlier, in the search for a free core set, the +0 slot
-holds a number instead of an instruction, the count the loop starts from
-(<a href="16-math-against-the-clock.html">Math Against the Clock</a> shows
-it). Memory was too short to waste the word.</p>
-<p><strong>5. Where are the 22 traps?</strong> Ten of them sit in the
-Executive, the part of the program that decides which job runs next.</p>
 </details>
 <h2 id="start-fresh">Start fresh</h2>
 <p>The deepest fall is a restart that cannot trust its own checkpoints.
@@ -654,11 +613,9 @@ roughly 500 more: 131 checkpoint calls (counted in <a
 href="16-math-against-the-clock.html">Math Against the Clock</a>) and 116
 alarm calls, about two lines each, about 494 lines. That makes 6.6%
 without the self-test and 7.4% with it, about one line in fifteen.</p>
-<p><strong>4. Why only a rough figure?</strong> The 494 is an estimate,
-and a few of those calls sit inside the files above. One file in our
-list also holds unrelated code (the program-change verb in
-FRESH_START_AND_RESTART). And many checks sit inside the main path, such
-as SERVICER’s own engine-thrust check, which we did not pull out.</p>
+<p>The 494 is an estimate, and many checks sit inside the main path,
+such as SERVICER’s own engine-thrust check, which we did not pull out: a
+rough figure.</p>
 </details>
 <h2 id="a-hole-they-wrote-down">A hole they wrote down</h2>
 <p>The lunar module steered with sixteen small thrusters. The jet
@@ -819,6 +776,8 @@ recap (58 / 14 / the rest) cut, ending now returns to Klumpp’s eight
 tries as an image of the lamp, the held throttle and the crew’s hand;
 “belongs to the next post” now links The Only Way Home; teaser hooks on
 LETABORT and COMFAIL’s 31 instructions.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 owner review
+notes: folds thinned to one line each.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-05 technical
 folds: PRIOLARM fold shows its calling rule (ALARM_AND_ABORT 106-107)
 and the landing radar’s call with its four return words (SERVICER

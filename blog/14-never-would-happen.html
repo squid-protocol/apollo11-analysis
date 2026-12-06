@@ -303,39 +303,17 @@ the table of programs Verb 37 accepts (Colossus 237, <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L1205">FRESH_START_AND_RESTART.agc,
 line 1205</a>; Comanche 055, <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_START_AND_RESTART.agc#L1347">line
-1347</a>). The table sends it through a one-line lead-in (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/SYSTEM_TEST_STANDARD_LEAD_INS.agc#L131">SYSTEM_TEST_STANDARD_LEAD_INS.agc,
-line 131</a>) to P01’s entry, <code>GTSCPSS</code>.</p>
-<p><strong>2. Does any guard look at which program was asked
-for?</strong> Not in Apollo 8’s program. Verb 37 in Colossus 237 did
-refuse new programs at awkward moments, with alarm 1520 (“V37 REQUEST
-NOT PERMITTED AT THIS TIME”). If the engine was burning, it switched to
-the idle program (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L784-L832">FRESH_START_AND_RESTART.agc,
-lines 784-832</a>; <a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L912">alarm
-list, line 912</a>). None of these looks at which program was asked for.
-NODOP01 and alarm 1521 appear nowhere in Colossus 237, or in Colossus
-249, the next command module program, flown on Apollo 9 and released to
-the rope manufacturer in October 1968 (MIT R-700, Vol. III, Table
-4-II).</p>
-<p><strong>3. What does P01’s entry do?</strong> In Apollo 8’s program
+1347</a>). Nothing on the way checks which program was asked for.</p>
+<p><strong>2. What does P01’s entry do?</strong> In Apollo 8’s program
 it starts the gyrocompass at once. In Apollo 11’s it first checks the
-NODOP01 bit, which P11 set at liftoff, and so raises alarm 1521 and
-abandons the request (the two code blocks above).</p>
-<p><strong>4. Which bit is it, exactly?</strong> Flags are numbered, and
-the definition gives both forms (<a
+NODOP01 bit, which P11 set at liftoff (the two code blocks above).</p>
+<p><strong>3. Which bit is it?</strong> Flag 18,
+<code>NOP01BIT = BIT12</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L511-L513">Comanche
-055, ERASABLE_ASSIGNMENTS.agc, lines 511-513</a>):</p>
-<pre><code># BIT 12 FLAG 1
-NODOP01         =       018D            # P01 NOT ALLOWED       P01 ALLOWED
-NOP01BIT        =       BIT12</code></pre>
-<p>Flag word 1 holds flags 15 to 29, flag 15 in its top bit, bit 15.
-Flag 18 is three further down: bit 15 − 3 = bit 12. <code>BIT12</code>
-is octal 04000, the number 2,048 (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FIXED-FIXED_CONSTANT_POOL.agc#L52">FIXED-FIXED_CONSTANT_POOL.agc,
-line 52</a>).</p>
-<p><strong>5. Follow Lovell’s keystroke through the check.</strong> At
+055, ERASABLE_ASSIGNMENTS.agc, lines 511-513</a>). Flag word 1 holds
+flags 15 to 29, flag 15 in its top bit, bit 15, so flag 18 is bit 15 − 3
+= bit 12: octal 04000, the number 2,048.</p>
+<p><strong>4. Follow Lovell’s keystroke through the check.</strong> At
 liftoff P11 sets the flag (<code>TC UPFLAG</code>,
 <code>ADRES NODOP01</code>, <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P11.agc#L233-L234">P11.agc,
@@ -379,48 +357,19 @@ home:</p>
 </table>
 <p>On the pad, before liftoff, the same <code>MASK</code> leaves 00000,
 <code>BZF</code> branches, and P01 runs as before.</p>
-<p><strong>6. How does the fresh start keep the lock?</strong> In Apollo
-8’s program a fresh start copied a whole set of starting values over the
-flag words, two at a time (<a
+<p><strong>5. Why doesn’t a restart clear it?</strong> Apollo 8’s fresh
+start copied starting values over all the flag words (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L206-L208">Colossus
-237, FRESH_START_AND_RESTART.agc, lines 206-208</a>):</p>
-<pre><code>                EXTEND                  # INITIALIZE SWITCHES ONLY ON FRESH START.
-                DCA     SWINIT
-                DXCH    STATE</code></pre>
-<p>Apollo 11’s handles flag word 1 on its own (<a
+237, lines 206-208</a>). Apollo 11’s handles flag word 1 on its own (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_START_AND_RESTART.agc#L238-L241">Comanche
 055, lines 238-241</a>):</p>
 <pre><code>                CA      FLAGWRD1
                 MASK    NOP01BIT        # LEAVE NODOP01 FLAG UNTOUCHED
                 AD      SWINIT +1
                 TS      FLAGWRD1</code></pre>
-<p><code>MASK NOP01BIT</code> clears every bit of the old flag word
-except bit 12, then <code>AD SWINIT +1</code> adds the starting values
-for the other flags. A lock that was set stays set.</p>
-<p><strong>7. Does a fresh start clear the lock?</strong> Apollo 8’s
-fresh start resets all the flag words (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L206-L224">FRESH_START_AND_RESTART.agc,
-lines 206-224</a>); there was no lock to clear. Apollo 11’s leaves
-NODOP01 untouched (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_START_AND_RESTART.agc#L238-L241">lines
-238-241</a>).</p>
-<p><strong>8. Is there a back door?</strong> P07, a ground test of the
-platform, is started with Verb 92. In Colossus 237, Verb 92 checked only
-that the computer was idle (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/EXTENDED_VERBS.agc#L462">EXTENDED_VERBS.agc,
-line 462</a>). Comanche 055 adds “IS NODOP01 FLAGBIT ON? (SET BY P11)”
-(<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/EXTENDED_VERBS.agc#L492-L498">EXTENDED_VERBS.agc,
-lines 492-498</a>), so the same lock covers P07.</p>
-<p>The whole change touched six files: the P01 entry, the flag
-definition, P11, the fresh start, Verb 92 and the alarm list.</p>
-<p>Later programs kept it. Artemis 072, the command module program for
-Apollo 15 to 17, opens P01 with the same check under a new alarm number,
-21521 (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Artemis072/IMU_CALIBRATION_AND_ALIGNMENT.agc#L702-L707">IMU_CALIBRATION_AND_ALIGNMENT.agc,
-lines 702-707</a>), listed as “P01 OR P07 ILLEGALLY SELECTED” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Artemis072/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L996">line
-996</a>); the new number belongs to a renumbering of the whole list.</p>
+<p><code>MASK</code> keeps only bit 12 of the old word;
+<code>AD SWINIT +1</code> adds the starting values for every other flag.
+A lock that was set stays set.</p>
 </details>
 <p>When did the lock arrive? It was certainly there on Apollo 11, and
 probably on Apollo 10. Apollo 10’s program survives only as a modern
@@ -550,6 +499,9 @@ flight of Apollo 11 itself, and sums up the cost to the mission in one
 word.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-05 owner
+review notes: folds thinned to one line each (keystroke fold: guards
+list, back door via Verb 92, Artemis renumbering cut).</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-05 text-dump
 pass: lock dating now conclusion first with the release-list/rebuild
 steps in a fold; before/after fold rebuilt to follow Lovell’s keystroke

@@ -62,6 +62,8 @@ select,input,button{font:inherit;font-size:15px;padding:6px 8px;border:1px solid
 <header>
 <h1>A computer inside the computer: the Apollo 11 interpreter</h1>
 <p class="lede">Apollo 11's programs are written in two languages. Native code (blue, <b>N</b>) is the computer's own instructions. Interpretive code (orange, <b>I</b>) is a compact language for vector and matrix maths that a program inside the computer, the interpreter, reads and carries out one operation at a time. Pick an orange line to take its word apart and see the native routine that runs it.</p>
+  <details class="made" style="margin:10px 0 0;max-width:84ch;font-size:13.5px;line-height:1.5;opacity:.9"><summary style="cursor:pointer;font-weight:600">How this page was made, and how far to trust its labels</summary>
+<p>An AI model (Anthropic's Claude Opus) built this viewer and wrote its labels and descriptions, working from Virtual AGC's transcription (commit b2608ca) and its assembled listings. A script labels every line as native, interpretive or data from the line's operator. As a check, it decodes every interpretive instruction word in the assembled listings and compares it with the opcode names written on the source line: all 4,167 such words in Luminary 099 and all 5,004 in Comanche 055 agree. The labels were spot-checked by hand, not read line by line, so some may be wrong. If you find one, <a href="https://github.com/squid-protocol/apollo11-analysis/issues">open an issue</a>.</p></details>
 </header>
 <main>
 <div class="bar">

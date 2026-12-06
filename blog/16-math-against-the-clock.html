@@ -262,60 +262,35 @@ next section shows where.</p>
 For the curious: how a newcomer gets its turn
 </summary>
 <p><strong>1. Where is a job’s rank kept?</strong> In the PRIORITY
-register of the job’s core set (the next fold but one shows the core
-sets). Ranks are octal numbers placed high in the word:
-<code>PRIO20</code> is <code>BIT14</code>, 20000 in octal (<a
+register of its core set, high in the word: <code>PRIO20</code> is
+<code>BIT14</code>, 20000 in octal (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FIXED-FIXED_CONSTANT_POOL.agc#L257">FIXED-FIXED_CONSTANT_POOL.agc,
-line 257</a>), so rank <em>n</em> sits at <em>n</em> × 1000 octal,
-<em>n</em> × 512 in decimal. That leaves the low nine bits free, and the
-Executive uses them: it stores the VAC area’s “ADDRESS OF THE FIRST WORD
-OF IT IN THE … LOW NINE BITS OF THE PRIORITY WORD.” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L154-L158">EXECUTIVE.agc,
-lines 154-158</a>)</p>
+line 257</a>), so rank <em>n</em> sits at <em>n</em> × 1000 octal. The
+low nine bits hold other bookkeeping.</p>
 <p><strong>2. What does the Executive do when a new job
-arrives?</strong> It finds the newcomer a core set, stores its location,
-and then compares ranks:</p>
-<pre><code>SETLOC          DXCH    NEWLOC          # SET UP THE LOCATION REGISTERS FOR THIS
-                INDEX   LOCCTR
-                DXCH    LOC
-                INDEX   NEWJOB          # THIS INDEX INSTRUCTION INSURES THAT THE
+arrives?</strong> It compares ranks:</p>
+<pre><code>                INDEX   NEWJOB          # THIS INDEX INSTRUCTION INSURES THAT THE
                 CS      PRIORITY        # HIGHEST ACTIVE PRIORITY WILL BE COMPARED
                 AD      NEWPRIO         # WITH THE NEW PRIORITY TO SEE IF NEWJOB
                 EXTEND                  # SHOULD BE SET TO SIGNAL A SWITCH.
                 BZMF    ENDFIND
                 CA      LOCCTR          # LOCCTR IS LEFT SET AT THIS CORE SET IF
-                TS      NEWJOB          # THE CALLER WANTS TO LOAD ANY MPAC
-                TCF     ENDFIND         # REGISTERS, ETC.</code></pre>
+                TS      NEWJOB          # THE CALLER WANTS TO LOAD ANY MPAC</code></pre>
 <p><small><a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L194-L204">EXECUTIVE.agc,
-lines 194-204</a></small></p>
-<p><code>INDEX NEWJOB</code> aims the next instruction at the core set
-NEWJOB names: a job already waiting to take over, if there is one, or
-else core set 0, which always holds the running job.
-<code>CS PRIORITY</code> loads minus that job’s priority word,
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L197-L203">EXECUTIVE.agc,
+lines 197-203</a></small></p>
+<p><code>CS PRIORITY</code> loads minus the running job’s priority word,
 <code>AD NEWPRIO</code> adds the newcomer’s, and <code>BZMF</code>
-(“branch if zero or minus”) leaves for ENDFIND when the newcomer does
-not rank higher. Otherwise the newcomer’s core set goes into NEWJOB, and
-that is the flag.</p>
-<p><strong>3. A worked case.</strong> SERVICER is running at rank 20
-when the crew presses a key. The keyboard interrupt starts the job
-CHARIN at <code>CHRPRIO</code>, “OCT 30000” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/KEYRUPT,_UPRUPT.agc#L51-L54">KEYRUPT,_UPRUPT.agc,
-lines 51-54</a>; <a
+(“branch if zero or minus”) leaves when the newcomer does not rank
+higher. Otherwise the newcomer’s core set goes into NEWJOB: that is the
+flag.</p>
+<p><strong>3. A worked case.</strong> SERVICER runs at rank 20; the crew
+presses a key, which starts a job at “OCT 30000” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L3428">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc,
-line 3428</a>). In octal, with <em>a</em> and <em>b</em> the low nine
-bits of each word:</p>
-<p>(30000 + <em>b</em>) − (20000 + <em>a</em>) = 10000 + (<em>b</em> −
-<em>a</em>)</p>
-<p>10000 octal is 4,096, and <em>b</em> − <em>a</em> is less than 512
-either way, so the sum is positive. <code>BZMF</code> does not branch,
-and NEWJOB now names CHARIN’s core set. A newcomer at rank 7 gives 07000
-− 20000 = −11000 octal, −4,608 give or take the low bits:
-<code>BZMF</code> branches and the flag stays down. The low bits can
-only decide between two equal ranks.</p>
-<p><strong>4. Then what?</strong> The flag is up, but the running job
-keeps the processor until it next looks at NEWJOB (the interpreter does
-so on every new word, shown below), goes to sleep, or ends.</p>
+line 3428</a>). 30000 − 20000 = 10000 octal = 4,096: positive, so the
+flag goes up. A newcomer at rank 7 gives 07000 − 20000 = −11000 octal =
+−4,608: <code>BZMF</code> branches and the flag stays down. Either way
+the running job keeps the processor until it next looks at NEWJOB.</p>
 </details>
 <p>A few of the ranks in the lunar module, highest first:</p>
 <table>
@@ -396,26 +371,15 @@ entrances had a lock, which a modern programmer would call a
 still be paused.</p>
 <details class="curious">
 <summary>
-For the curious: the rule, used both ways
+For the curious: the lock on Kepler
 </summary>
-<p><strong>1. Could code count on not being interrupted?</strong>
-Between two checks, yes, and programmers relied on it. The orbit display
-fetches the position (RN) and velocity (VN) with no check between them,
-so the two come from the same update. Its comment says the arrangement
-“HOLDS OFF CCS NEWJOB BETWEEN RN AND” VN (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/R30.agc#L294-L296">R30.agc,
-lines 294-296</a>).</p>
-<p><strong>2. Why could two jobs not share Kepler?</strong> Its header
+<p><strong>1. Why could two jobs not share Kepler?</strong> Its header
 warns that “AN INTERRUPTION OF IT WOULD DESTROY THE ERASABLES IT NEEDS
 TO COMPLETE / THE INTERRUPTED JOB” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L131-L133">CONIC_SUBROUTINES.agc,
 lines 131-133</a>).</p>
-<p><strong>3. How was the second job kept out?</strong> The lunar
-module’s two entrances to Kepler, CSMCONIC and LEMCONIC, first call
-INTSTALL (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L532-L544">INTEGRATION_INITIALIZATION.agc,
-lines 532-544</a>). INTSTALL is the lock: a test, and further down, the
-claim.</p>
+<p><strong>2. How was the second job kept out?</strong> Both entrances
+to Kepler first call INTSTALL, a test and, further down, a claim:</p>
 <pre><code>INTSTALL        EXIT
                 CA      RASFLAG
                 MASK    INTBITAB        # IS THIS STALL AREA FREE
@@ -431,23 +395,15 @@ OKTOGRAB        CAF     INTFLBIT
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L792-L837">INTEGRATION_INITIALIZATION.agc,
 lines 792-799 and 835-837</a></small></p>
-<p><code>MASK INTBITAB</code> picks the stall-area bits out of the flag
-word RASFLAG, and <code>BZF</code> (“branch if zero”) goes to OKTOGRAB
-when they are clear, where <code>ADS RASFLAG</code> sets them. If they
-are set, the caller goes to sleep with <code>JOBSLEEP</code>, and its
-wake-up address <code>WAKESTAL</code> is “CADR INTSTALL +1” (line 840):
-a woken job runs the test again instead of assuming the lock is free.
-When the holder finishes, INTWAKE wakes every job sleeping on that
-address and then clears the bits, “RELEASE STALL AREA” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L824-L834">lines
-824-834</a>).</p>
-<p><strong>4. Why is a separate test and claim safe?</strong> Between
-<code>BZF OKTOGRAB</code> and <code>ADS RASFLAG</code> there is no
-<code>CCS NEWJOB</code>, so no other job can run in between, and the
-claim itself is made with interrupts off (<code>INHINT</code>). A modern
-lock needs a special atomic instruction, such as compare-and-swap,
-because another processor or a preemptive switch can strike between the
-test and the claim. Cooperative scheduling made the plain sequence
+<p><code>MASK INTBITAB</code> picks the lock bits out of the flag word
+RASFLAG. If they are clear, <code>BZF</code> goes to OKTOGRAB and
+<code>ADS RASFLAG</code> sets them. If not, the job goes to sleep, and
+when it wakes it runs the test again.</p>
+<p><strong>3. Why is a separate test and claim safe?</strong> Between
+the test and the claim there is no <code>CCS NEWJOB</code>, so no other
+job can run in between. A modern lock needs a special atomic
+instruction, such as compare-and-swap, because a preemptive switch can
+strike between the two. Cooperative turns made the plain sequence
 enough.</p>
 </details>
 <h2 id="a-cap-on-every-search">A cap on every search</h2>
@@ -464,29 +420,12 @@ perfect answer for a wait with an upper limit.</p>
 For the curious: one search, pass by pass
 </summary>
 <p><strong>1. What is it solving?</strong> Given a position, a velocity
-and a time, where the spacecraft will be. The unknown is not an angle.
-The header calls it the “ROOT X OF KEPLERS EQN IN SQRT(METERS)”, and one
-routine covers any orbit, “CIRCULAR, ELLIPTIC, PARABOLIC, HYPERBOLIC, OR
-RECTILINEAR” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L76-L115">CONIC_SUBROUTINES.agc,
-lines 76-81 and 115</a>). Textbooks call this the universal-variable
-form of Kepler’s equation.</p>
-<p><strong>2. What does it know about the orbit before it
-starts?</strong> One number, ALPHA. The code computes C2 = R·V²/μ − 1
-and then ALPHA = (1 − C2)/R (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L624-L638">lines
-624-638</a>). Multiplied out, that is 2/r − v²/μ, the vis-viva
-equation’s 1/a: one over the orbit’s semi-major axis. It is positive for
-an ellipse, zero for a parabola and negative for a hyperbola.</p>
-<p><strong>3. Where does the search start?</strong> From a guess handed
-in by the caller. A good first guess means few passes; a guess that
-broke the rules was reset “BY KEPLER TO A POOR BUT VALID GUESS.” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L115-L118">lines
-117-118</a>) The range around it runs from zero to XMAX, and the comment
-notes that the “MAXIMUM X DEPENDS ON TYPE OF CONIC” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L640">line
-640</a>).</p>
-<p><strong>4. What does one pass do?</strong></p>
+and a time, where the spacecraft will be. The unknown is a “ROOT X OF
+KEPLERS EQN IN SQRT(METERS)” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L115">CONIC_SUBROUTINES.agc,
+line 115</a>), the textbook universal-variable form of Kepler’s
+equation.</p>
+<p><strong>2. What does one pass do?</strong></p>
 <pre><code>KEPLOOP         DLOAD   DSQ
                         X               # X=XKEP
                 NORM    PUSH            # 0D=XSQ (+34 OR +32 -N1)       PL AT 2
@@ -507,67 +446,20 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SU
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L711-L727">CONIC_SUBROUTINES.agc,
 lines 711-727</a></small></p>
-<p>It squares X, multiplies by ALPHA to get XI, and calls DELTIME, which
-turns the guess into a flight time T. Then <code>BDSU TAU.</code> gives
-DELT = TAU − T, the miss between the time wanted and the time this guess
-gives. If |DELT| is within EPSILONT, <code>BPL KEPCONVG</code> leaves
-the loop.</p>
-<p><strong>5. How close is close enough?</strong> EPSILONT is |TAU|
-times <code>BEE22</code> (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L700-L705">lines
-700-705</a>), and BEE22 is “1.0 B-22”, 2⁻²² (<a
+<p>It squares the guess X, calls DELTIME to turn it into a flight time,
+and takes the miss, DELT = TAU − T, between the time wanted and the time
+this guess gives. If the miss is within EPSILONT,
+<code>BPL KEPCONVG</code> leaves the loop; if not, a secant step picks
+the next guess.</p>
+<p><strong>3. How close is close enough?</strong> EPSILONT is the flight
+time times 2⁻²² (“1.0 B-22”, <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1093">line
-1093</a>). So the flight time has to be right to one part in 2²² =
-4,194,304. For a one-hour coast, 360,000 centiseconds:</p>
-<p>360,000 ÷ 4,194,304 = 0.086 centiseconds, under a millisecond.</p>
-<p><strong>6. How does a pass choose the next guess?</strong> With a
-secant step (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L728-L740">lines
-728-740</a>): the last change in X, times the miss, over how much the
-flight time moved last pass,</p>
-<p>ΔX(new) = ΔX × DELT ÷ (T − TC)</p>
-<p>where TC is the previous pass’s flight time. Then it moves one side
-of the range to the current X, “MOVE MAX BOUND IN” or “MOVE MIN BOUND
-IN” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L744">lines
-744</a> <a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L764">and
-764</a>). If the step would carry X past the bound it is heading for, it
-goes nine tenths of the way to that bound instead (<code>DP9/10</code>,
-<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L755-L760">lines
-755-760</a>).</p>
-<p><strong>7. When does it stop?</strong> The counter is set as Kepler
-starts, counted down after every pass, and tested:</p>
-<pre><code>                UNIT    SSP
-                        ITERCTR
-                        20D
-...
-BRNCHCTR        RTB     BHIZ
-                        CHECKCTR
-                        KEPCONVG
-                GOTO
-                        KEPLOOP         # ITERATE
-...
-CHECKCTR        CS      ONE
-                INDEX   FIXLOC
-                AD      ITERCTR
-                INDEX   FIXLOC
-                TS      ITERCTR
-                TS      MPAC
-                TC      DANZIG</code></pre>
-<p><small><a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L613-L1022">CONIC_SUBROUTINES.agc,
-lines 613-615, 779-783 and 1016-1022</a></small></p>
-<p><code>SSP</code> stores 20 in ITERCTR. Each pass,
-<code>RTB CHECKCTR</code> adds minus one to it and leaves the result in
-MPAC, and <code>BHIZ</code> (“branch if the high part is zero”) goes to
-KEPCONVG when it reaches zero. At the header’s prices, twenty passes
-cost</p>
-<p>0.061 + 20 × 0.083 + 0.065 = 1.786 seconds,</p>
-<p>about 1.8 seconds of computing, and no more. Lambert at its own
-prices: 0.105 + 20 × 0.205 + 0.069 = 4.274 seconds for twenty tries, and
-0.105 + 5 × 0.205 + 0.069 = 1.199 seconds for five.</p>
+1093</a>). For a one-hour coast, 360,000 centiseconds: 360,000 ÷
+4,194,304 = 0.086 centiseconds, under a millisecond.</p>
+<p><strong>4. When does it give up?</strong> A counter set to 20 (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L613-L615">lines
+613-615</a>) counts down each pass. At the header’s prices, twenty
+passes cost 0.061 + 20 × 0.083 + 0.065 = 1.786 seconds, and no more.</p>
 </details>
 <h3 id="five-tries-when-the-clock-is-running">Five tries when the clock
 is running</h3>
@@ -665,8 +557,8 @@ both went off.</p>
 <summary>
 For the curious: where the two alarms sit in the code
 </summary>
-<p>Both searches use CCS, the computer’s four-way test; <a
-href="12-carry-on.html">Carry On</a> explains it. Here it is enough that
+<p>Both searches use CCS, the computer’s four-way test (<a
+href="12-carry-on.html">Carry On</a> explains it). Here it is enough that
 CCS on a positive number takes the next word and on zero skips one.</p>
 <p><strong>1. Where does 1201 come from?</strong> From the search for a
 VAC area:</p>
@@ -688,66 +580,22 @@ VAC area:</p>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L138-L152">EXECUTIVE.agc,
 lines 138-152</a></small></p>
-<p>Each VAC area has a use register in front of it (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L444-L455">ERASABLE_ASSIGNMENTS.agc,
-lines 444-455</a>). A fresh start fills each one with its own address, a
-positive number (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L529-L538">FRESH_START_AND_RESTART.agc,
-lines 529-538</a>), and a job that takes the area writes a zero there,
-“RESERVE THIS VAC AREA BY STORING A ZERO” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L154">EXECUTIVE.agc,
-line 154</a>). So each <code>CCS</code> either finds a positive number
-and jumps to VACFOUND, or finds zero and skips to the next test. Five
-zeros in a row reach <code>TC BAILOUT1</code> and
-<code>OCT 1201</code>.</p>
-<p><strong>2. And 1202?</strong> From the search for a core set, which
-runs for every job, VAC area or not:</p>
-<pre><code>NOVAC2          CAF     ZERO            # NOVAC ENTERS HERE.  FIND A CORE SET.
-                TS      LOCCTR
-                CAF     NO.CORES        # SEVEN SETS OF ELEVEN REGISTERS EACH.
-NOVAC3          TS      EXECTEM2
-                INDEX   LOCCTR
-                CCS     PRIORITY        # EACH PRIORITY REGISTER CONTAINS -0 IF
-                TCF     NEXTCORE        # THE CORRESPONDING CORE SET IS AVAILABLE.
-NO.CORES        DEC     7
-                TCF     NEXTCORE        # AN ACTIVE JOB HAS A POSITIVE PRIORITY
-...
-NEXTCORE        CAF     COREINC
-                ADS     LOCCTR
-                CCS     EXECTEM2
-                TCF     NOVAC3
-                LXCH    EXECTEM1
-                CA      Q
-                TC      BAILOUT1        # NO CORE SETS AVAILABLE.
-                OCT     1202</code></pre>
-<p><small><a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L160-L213">EXECUTIVE.agc,
-lines 160-168 and 206-213</a></small></p>
-<p>A free core set holds −0 in its PRIORITY register, an active job a
-positive number and a sleeping job a negative one (the comments on lines
-165-169). <code>CCS PRIORITY</code> skips three words on −0, which lands
-on CORFOUND, just past this excerpt; positive and negative both go to
-NEXTCORE. The fourth case, +0, never occurs, so the word where it would
-land holds a number instead of an instruction:
-<code>NO.CORES DEC 7</code>, the starting count that
-<code>CAF NO.CORES</code> loads.</p>
-<p><strong>3. How many core sets does it try?</strong> NEXTCORE moves to
-the next set (<code>COREINC</code> is “DEC 12”, 12 registers per set; <a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L323">line
-323</a>) and counts down with <code>CCS EXECTEM2</code>. The count
-starts at 7, and the search tries a core set at each count from 7 down
-to 0, eight in all, before <code>TC BAILOUT1</code> and
-<code>OCT 1202</code>. The comment on <a
+<p>A free VAC area’s use register holds a positive number, and a job
+that takes the area writes a zero there, “RESERVE THIS VAC AREA BY
+STORING A ZERO” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L154">line
+154</a>). Each <code>CCS</code> either finds a free area and jumps to
+VACFOUND, or skips to the next test. Five taken areas in a row fall
+through to <code>TC BAILOUT1</code> and <code>OCT 1201</code>.</p>
+<p><strong>2. And 1202?</strong> The search for a core set works the
+same way, with a counter instead of a list: it tries each set in turn
+and, when the count runs out, ends in “NO CORE SETS AVAILABLE.” and
+<code>OCT 1202</code> (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L206-L213">lines
+206-213</a>). The count starts at 7 and runs to 0: eight core sets,
+although the comment on <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L162">line
-162</a>, “SEVEN SETS OF ELEVEN REGISTERS EACH”, is out of date: the code
-tries eight sets of 12, and a fresh start marks eight free (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L516-L524">FRESH_START_AND_RESTART.agc,
-lines 516-524</a>).</p>
-<p><strong>4. How much memory is the pool?</strong> Eight core sets of
-12 words is 96 words. Five VAC areas of 43 words, each with its use
-register, is 5 × 44 = 220, the “(220D)” in the heading of the memory
-list. Together, 316 of the 2,048 words of writable memory, about
-15%.</p>
+162</a> still says “SEVEN SETS OF ELEVEN REGISTERS EACH”.</p>
 </details>
 <p>Nothing in READACCS asks whether the last SERVICER has finished;
 every two seconds it starts a new one.</p>
@@ -770,9 +618,7 @@ Alarm</a>.</p>
 <summary>
 For the curious: how we know READACCS never checks
 </summary>
-<p><strong>1. Did the program know when the beat was running?</strong>
-Yes. SETITCTR, above, checks it before choosing Lambert’s cap.</p>
-<p><strong>2. What does READACCS do every two seconds?</strong> We read
+<p><strong>1. What does READACCS do every two seconds?</strong> We read
 the whole task, lines 78 to 147. These are the lines that matter:</p>
 <pre><code>GOREADAX        TC      GNUTFAZ5
                 CA      2SECS           # WAIT TWO SECONDS FOR READACCS
@@ -785,11 +631,6 @@ the whole task, lines 78 to 147. These are the lines that matter:</p>
                 EBANK=  DVCNTR
                 2CADR   SERVICER        # SET UP SERVICER JOB
 ...
-                CA      FLAGWRD7
-                MASK    AVEGFBIT
-                EXTEND
-                BZF     AVEGOUT         # AVEGFLAG DOWN - SET UP FINAL EXIT
-...
 MAKEACCS        CA      FOUR
                 TCF     GOREADAX        # DO PHASE CHANGE AND RECALL READACCS</code></pre>
 <p><small><a
@@ -797,23 +638,15 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER
 lines 81-148</a></small></p>
 <p><code>PIPASR</code> reads the accelerometers. <code>CA PRIO20</code>
 and <code>TC FINDVAC</code> then ask the Executive for a new SERVICER
-job, with a VAC area and a core set, whatever the last SERVICER is
-doing. The only test after that is AVEGFLAG, the flag that says
-navigation is wanted; if it is down, READACCS winds up. Otherwise, after
-setting up the landing radar’s readings when they are wanted (lines
-120-146), MAKEACCS jumps back to GOREADAX, which books READACCS again
-with <code>VARDELAY</code> after <code>2SECS</code>, which is “DEC 200”
+job, whatever the last SERVICER is doing. MAKEACCS jumps back to
+GOREADAX, which books READACCS again after <code>2SECS</code>, “DEC 200”
 centiseconds (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FIXED-FIXED_CONSTANT_POOL.agc#L121">FIXED-FIXED_CONSTANT_POOL.agc,
 line 121</a>).</p>
-<p><strong>3. So what happens when a pass runs long?</strong> Nothing in
-this code asks whether the last SERVICER finished. Each unfinished copy
-keeps one of the five VAC areas and one of the eight core sets from the
-fold above, and a new copy asks for more every 200 centiseconds, until
-FINDVAC finds no VAC area (1201) or no core set (1202).</p>
-<p><strong>4. What would a modern program do?</strong> Many modern
-control programs check whether the last cycle finished and report or
-skip a late one.</p>
+<p><strong>2. So what happens when a pass runs long?</strong> Nothing
+here asks whether the last SERVICER finished. Each unfinished copy keeps
+a VAC area and a core set, and a new copy asks for more every 200
+centiseconds, until FINDVAC finds none left: 1201 or 1202.</p>
 </details>
 <h2 id="load-shedding-restart-and-keep-what-matters">Load shedding:
 restart and keep what matters</h2>
@@ -977,6 +810,8 @@ the curious” folds (priority flag, the rule used both ways, one search
 pass by pass, where the alarms sit, how we know READACCS never checks),
 the repeated Kepler price quote dropped and the checkpoint counting rule
 moved to a footnote.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 owner
+review notes: folds thinned to one line each.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-05 technical
 folds: priority fold shows SETLOC’s compare (EXECUTIVE 194-204), the
 octal rank layout (PRIO20 = BIT14, low nine bits = VAC address) and the

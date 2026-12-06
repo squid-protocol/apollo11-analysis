@@ -11,18 +11,15 @@ Re-synced 2026-12-05 with the series-frame trial (blog/outlines/series-frame-202
 
 > **Draft.** Post 01, the short version. The full field guide, with the memory charts, the verb and noun tables, a DSKY to try and every phase of the flight, is [The Fourth Astronaut](06-the-fourth-astronaut.md). Code quotes come from Comanche 055 in the command module and Luminary 099 in the lunar module (Virtual AGC transcription, commit b2608ca).
 
-Each of Apollo 11's two guidance computers held its programs in 72 KB of memory, woven into wire before launch and impossible to change in flight. Would you go to space armed with less than one emoji's worth of data?[^emoji]
+Each of Apollo 11's two guidance computers held its programs in 72 KB of memory, woven into wire before launch and impossible to change in flight. Would you go to space armed with less than one emoji's worth of data? <img class="emoji-inline" src="img/06-rocket-emoji-noto-3d-512.png" alt="rocket emoji">[^emoji]
 
-<figure>
-<img src="img/06-rocket-emoji-noto-3d-512.png" width="160" alt="A cartoon rocket emoji, blue and silver with orange flames">
-<figcaption>This picture of a rocket: 210,440 bytes. The programs that flew each of Apollo 11's spacecraft: 73,728. Rocket emoji from Google's <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, Apache License 2.0.</figcaption>
-</figure>
+That little rocket, drawn as a picture, is 210,440 bytes. The programs that flew each of Apollo 11's spacecraft came to 73,728. (Rocket and smiley pictures: Google's [Noto Emoji](https://github.com/googlefonts/noto-emoji), Apache License 2.0.)
 
 [^emoji]: The crew of Apollo 11 did, if you count the emoji's picture. Typed as text, an emoji is tiny: 4 bytes. The picture a screen draws for it can be far bigger. Google's free Noto Emoji set has a 3D-style rocket; at 512 by 512 pixels, saved as a PNG file, it is 210,440 bytes. All the program memory in each guidance computer was 73,728 bytes. That one picture of a rocket is almost three times the size of the programs that flew Apollo 11's spacecraft to the Moon and back. How big the picture is depends on the emoji set and the size. The 73,728 counts every bit of the AGC's program memory, including a check bit in each word (see the next note). Measurement: we measured the file `3D/png/512/emoji_u1f680.png` (U+1F680, ROCKET) in Google's [noto-emoji repository](https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png) at commit 99701e0 (26 October 2026): 210,440 bytes, and 210,440 ÷ 73,728 = 2.85. Other versions of the same rocket are smaller. The flat (2D) picture at the same size is 36,067 bytes, about half the program memory. The small rocket built into the Noto Color Emoji font (version 2.047, as installed on Ubuntu 24.04) is 3,273 bytes.
 
 A BBC radio series later called this computer [the fourth astronaut](https://www.bbc.co.uk/programmes/w3csz4dn). Like any crewmate, it had limits. The first stretch of this series is about those limits, and about what the programmers built to get around each one.
 
-## 1. Smaller than an emoji
+## 1. A program 28% the size of this <img class="emoji-inline" src="img/06-smiley-emoji-noto-3d-512.png" alt="grinning smiley emoji">
 
 In July 1969 three people rode to the Moon with two copies of the same small computer, the Apollo Guidance Computer (AGC), one in each spacecraft. Memory is counted in bytes: one byte holds one typed letter, digit or punctuation mark (A to Z, 0 to 9, a comma), and a kilobyte (KB) is 1,024 bytes, about half a page of text. The AGC stored everything in *words* of 16 bits, which is two bytes. One bit in each was a check bit, so programmers speak of a 15-bit word.[^parity] Each copy had two kinds of memory:
 
@@ -33,14 +30,7 @@ In July 1969 three people rode to the Moon with two copies of the same small com
 
 The 72 KB held every program that flew the lunar module. That meant navigation, landing guidance, the autopilot, rendezvous, the self-tests, the alarm handling and the program that ran the crew's keyboard.
 
-Now take the smiley face, drawn as a picture on your screen:
-
-<figure>
-<img src="img/06-smiley-emoji-noto-3d-512.png" width="160" alt="A yellow grinning smiley face emoji">
-<figcaption>This picture of a smiley: 262,795 bytes. Smiley emoji from Google's <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, Apache License 2.0.</figcaption>
-</figure>
-
-All the programs that flew one of Apollo 11's spacecraft came to about a quarter of the size of this one emoji.[^smiley]
+The smiley in this section's title, drawn as a picture on your screen, is 262,795 bytes. All the programs that flew one of Apollo 11's spacecraft came to 28% of that.[^smiley]
 
 [^smiley]: The smiley is Noto Emoji's 3D grinning face (U+1F600), file `3D/png/512/emoji_u1f600.png` in Google's [noto-emoji repository](https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f600.png) at commit 99701e0, 512 by 512 pixels: 262,795 bytes, and 73,728 ÷ 262,795 = 0.28. The rocket picture at the top of this post is about three times the AGC's program memory. Typed as text, though, an emoji is 4 bytes, and the program memory had room for about 18,000 of them.
 
@@ -99,7 +89,7 @@ The crew talked to the AGC through the DSKY ("display and keyboard"), with 19 ke
 
 Every command was a two-word sentence: a **verb** (what to do) and a **noun** (what to do it to). Each is a two-digit number. To watch the slant range to the landing site, the crew keyed:
 
-> VERB 1 6 NOUN 6 8 ENTR
+<p class="keys"><kbd>VERB</kbd> <kbd>1</kbd> <kbd>6</kbd> <kbd>NOUN</kbd> <kbd>6</kbd> <kbd>8</kbd> <kbd>ENTR</kbd></p>
 
 Verb 16 is "monitor decimal", which updates the display about once a second. Noun 68 is "slant range to landing site". It shows time to go in the braking phase and the difference between the radar's altitude and the computer's. The landing code gets that display ready itself: `STOVL DELTAH # INITIALIZE DELTAH FOR V16N68 DISPLAY` ([THE_LUNAR_LANDING.agc:111](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L111)). [Program Alarm](04-program-alarm.md) tells what that display meant on the way down.
 
@@ -113,7 +103,7 @@ Every verb family, the pairs Pinball refuses and a DSKY you can try are in [the 
 
 ## 7. The flight in brief
 
-The cartoon below is the whole flight. It is not to scale. I challenged myself to make it smaller than the Apollo 11 memory footprint; I failed. This lame video is fourteen times the size of the Moon landing software.
+The cartoon below is the whole flight. It is not to scale. I challenged myself to make it smaller than the Apollo 11 memory footprint; I failed. This lame video is about fifteen times the size of the Moon landing software.
 
 ```{=html}
 <figure>

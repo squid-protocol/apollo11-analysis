@@ -53,3 +53,8 @@ p.track { font-size: .8em; letter-spacing: .07em; text-transform: uppercase; col
 pre { overflow-x: auto; tab-size: 8; -webkit-overflow-scrolling: touch; }
 pre code { white-space: pre; }
 @media print { pre code { white-space: pre-wrap; } }
+
+/* inline emoji pictures (post 01) and DSKY keys */
+img.emoji-inline { display: inline; height: 1.3em; width: auto; vertical-align: -0.28em; margin: 0 0.05em; }
+p.keys { margin: 1.2em 0; }
+kbd { font: 600 0.82em/1 Menlo, Consolas, monospace; padding: 4px 7px 3px; border: 1px solid #b9b9b9; border-bottom-width: 3px; border-radius: 5px; background: #f6f6f4; color: #222; white-space: nowrap; }

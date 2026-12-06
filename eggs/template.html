@@ -68,6 +68,8 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 <header>
   <h1>The people in the Apollo 11 code</h1>
   <p class="lede">The software that landed on the Moon was written by people, and they left themselves in it: childish jokes, grand quotes, thoughts typed half-finished, and snark, often in the most critical code there was. Pick a voice and click through; each egg opens the 1969 source with the line lit up.</p>
+  <details class="made" style="margin:10px 0 0;max-width:84ch;font-size:13.5px;line-height:1.5;opacity:.9"><summary style="cursor:pointer;font-weight:600">How these were found</summary>
+<p>An AI agent (Anthropic's Claude) searched the Apollo 11 source for comments and names with a human voice, sorted them into the four voices the author chose, and wrote the notes. A script checks that each quoted line really is on the cited line of Virtual AGC's transcription (commit b2608ca). The voice tags and the notes are the agent's reading and may be wrong; if one is, <a href="https://github.com/squid-protocol/apollo11-analysis/issues">open an issue</a>.</p></details>
   <div class="cats" id="cats" role="group" aria-label="Show category"></div>
 </header>
 <main>

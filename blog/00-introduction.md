@@ -10,11 +10,9 @@ theme after the series-framing review (blog/reviews/series-framing-2026-12-05/).
 source, in the post it links to; this page adds no new claim.
 -->
 
-> **Draft.** These posts are drafts and still changing. Every quotation of the Apollo code is copied from the Virtual AGC transcription (commit b2608ca) and linked to its lines.
+> **Draft.** These posts are drafts and still changing. Every quotation of the Apollo code is copied from the Virtual AGC transcription (commit b2608ca) and linked to its lines. [How this series was made](how-this-was-made.md), and how AI was used in it.
 
 [![The lunar module's computer during the powered descent, 4:10 PM EDT on 20 July 1969, as the first 1202 program alarm comes up. A still from the mission cartoon in The Fourth Astronaut.](img/stills/phase-06-alarm.png)](../emulator/landing.html)
-
-**Start here:** [The Fourth Astronaut](06-the-fourth-astronaut.md), what the computer was. **Or jump to the landing:** [Program Alarm](04-program-alarm.md), or [replay the landing alarms](../emulator/landing.html) on a model of the computer.
 
 Apollo 11 flew on two programs, one in each spacecraft's guidance computer: Comanche 055 in the command module and Luminary 099 in the lunar module. Their source code is public, transcribed line by line from printed listings by the Virtual AGC project. We took it apart the way an engineer reads someone else's product, routine by routine, with a code scanner and by eye. Read that closely, the code tells three stories.
 
@@ -30,7 +28,7 @@ Hardware got better, and most of those limits fell away. The last two posts ask 
 
 ## How to read the series
 
-The posts run in three tracks, each with its own question, and a closing pair holds the methods up against today's practice. Each post takes one piece of its track's question and follows it to an answer. If you came for the landing, you can start with [Program Alarm](04-program-alarm.md) and come back to the machine later.
+The posts run in three tracks, each with its own question, and a closing pair holds the methods up against today's practice. Each post takes one piece of its track's question and follows it to an answer.
 
 **The machine.** What did the hardware refuse the programmers, and what did they build instead?
 
@@ -64,7 +62,6 @@ The posts run in three tracks, each with its own question, and a closing pair ho
 Each of these opens in its own page; the post beside it explains what you are looking at.
 
 - [Landing replay](../emulator/landing.html): the descent on the mission clock through a model of the computer's scheduler: watch its job slots fill up and each restart clear them ([Program Alarm](04-program-alarm.md)).
-- [Scheduler emulator](../emulator/index.html): watch the computer take turns between jobs, then overload it until it raises the 1201 alarm ([Math Against the Clock](16-math-against-the-clock.md)).
 - [Interpreter](../interpreter/index.html): pick a line of interpretive code and take its word apart, down to the native routine that runs it ([A Computer Inside the Computer](09-computer-inside.md)).
 - [Memory map](../memory/index.html): every word of working memory and the routines that share it ([Travel tips!](08-many-tenants.md)).
 - [Bugs that flew](../bugs/index.html): faults MIT and its reviewers wrote down in 1969: the lines that flew, and the fix that came after ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md)).
@@ -84,6 +81,7 @@ The machine, the keyboard the crew spoke to it through, and what it did on each 
 - [ ] Owner: the series question and title of this page.
 - [ ] Owner: the friend aside (EDITOR note above).
 - [ ] Retitle links if any post titles change.
+- [x] 2026-12-05 owner review notes: start lines removed; Try it lists the landing replay only; Draft box links "How this series was made".
 - [x] 2026-12-05 site review: lead still linked to the landing replay, a start line, and a "Try it" list of the interactive pages.
 - [x] 2026-12-05 text-dump pass: the faults cut to one sentence (25 flew, fixed by Apollo 12, most known before launch, why they flew); the stills/code-link/methods notes moved after the track lists as one line; "36,864 words (about 72 KB)".
 - [x] 2026-12-05 three-track pass: subtitle is now a dek ("read three ways"), no longer the old single series question; the three middle paragraphs now open "The first is the wall", "The second story is about trust" and "The third story is the record", each posing its track's question in prose (the machine paragraph points to the closing pair for what survived); "Each post takes up one question" now names the tracks; map lists and EDITOR slot unchanged.

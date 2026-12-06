@@ -24,12 +24,9 @@ posts 7 to 9 to 05-when-to-give-up.md.
 
 > **Draft.** Program numbers, verb and noun meanings and code quotes come from the two programs that flew on Apollo 11: Comanche 055 in the command module and Luminary 099 in the lunar module (Virtual AGC transcription, commit b2608ca). Hardware figures and mission times name their sources.
 
-Each of Apollo 11's two guidance computers held its programs in 72 KB of memory, woven into wire before launch and impossible to change in flight. Would you go to space armed with less than one emoji's worth of data?[^emoji]
+Each of Apollo 11's two guidance computers held its programs in 72 KB of memory, woven into wire before launch and impossible to change in flight. Would you go to space armed with less than one emoji's worth of data? <img class="emoji-inline" src="img/06-rocket-emoji-noto-3d-512.png" alt="rocket emoji">[^emoji]
 
-<figure>
-<img src="img/06-rocket-emoji-noto-3d-512.png" width="160" alt="A cartoon rocket emoji, blue and silver with orange flames">
-<figcaption>This picture of a rocket: 210,440 bytes. The programs that flew each of Apollo 11's spacecraft: 73,728. Rocket emoji from Google's <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, Apache License 2.0.</figcaption>
-</figure>
+That little rocket, drawn as a picture, is 210,440 bytes. The programs that flew each of Apollo 11's spacecraft came to 73,728. (Rocket and smiley pictures: Google's [Noto Emoji](https://github.com/googlefonts/noto-emoji), Apache License 2.0.)
 
 [^emoji]: The crew of Apollo 11 did, if you count the emoji's picture. Typed as text, an emoji is tiny: 4 bytes. The picture a screen draws for it can be far bigger. Google's free Noto Emoji set has a 3D-style rocket; at 512 by 512 pixels, saved as a PNG file, it is 210,440 bytes. All the program memory in each guidance computer was 73,728 bytes. That one picture of a rocket is almost three times the size of the programs that flew Apollo 11's spacecraft to the Moon and back. How big the picture is depends on the emoji set and the size. The 73,728 counts every bit of the AGC's program memory, including a check bit in each word (see the next note). Measurement: we measured the file `3D/png/512/emoji_u1f680.png` (U+1F680, ROCKET) in Google's [noto-emoji repository](https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f680.png) at commit 99701e0 (26 October 2026): 210,440 bytes, and 210,440 ÷ 73,728 = 2.85. Other versions of the same rocket are smaller. The flat (2D) picture at the same size is 36,067 bytes, about half the program memory. The small rocket built into the Noto Color Emoji font (version 2.047, as installed on Ubuntu 24.04) is 3,273 bytes.
 
@@ -43,7 +40,7 @@ A BBC radio series later called this computer [the fourth astronaut](https://www
 <p class="listen"><a href="https://www.bbc.co.uk/programmes/w3csz4dn">Listen on BBC Sounds</a> · <a href="https://podcasts.files.bbci.co.uk/w13xttx2.rss">podcast feed</a></p>
 </div>
 
-## 1. Smaller than an emoji
+## 1. A program 28% the size of this <img class="emoji-inline" src="img/06-smiley-emoji-noto-3d-512.png" alt="grinning smiley emoji">
 
 In July 1969 three people rode to the Moon with two copies of the same small computer, the Apollo Guidance Computer (AGC), one in each spacecraft. Memory is counted in bytes: one byte holds one typed letter, digit or punctuation mark (A to Z, 0 to 9, a comma), and a kilobyte (KB) is 1,024 bytes, about half a page of text. The AGC stored everything in *words* of 16 bits, which is two bytes. One bit in each was a check bit, so programmers speak of a 15-bit word.[^parity] Each copy had two kinds of memory:
 
@@ -73,7 +70,7 @@ The chart below sets those numbers beside a few things you know. Its scale is lo
 <figure class="scroll-x">
 <svg viewBox="0 0 900 258" role="img" aria-labelledby="m-t m-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
 <title id="m-t">AGC memory compared with everyday data, log scale</title>
-<desc id="m-d">Bars on a log scale: one emoji as text 4 bytes; AGC working memory 4,096 bytes; AGC program memory 73,728 bytes; one rocket emoji picture 210,440 bytes; this page's mission video 1,063,771 bytes.</desc>
+<desc id="m-d">Bars on a log scale: one emoji as text 4 bytes; AGC working memory 4,096 bytes; AGC program memory 73,728 bytes; one rocket emoji picture 210,440 bytes; this page's mission video 1,147,193 bytes.</desc>
 <g font-size="13">
 <line x1="250.0" y1="20" x2="250.0" y2="218" stroke="#eee"/>
 <text x="250.0" y="236" text-anchor="middle" fill="#888" font-size="11">1 B</text>
@@ -94,21 +91,14 @@ The chart below sets those numbers beside a few things you know. Its scale is lo
 <g><title>AGC working memory: 4,096 bytes</title><rect x="0" y="60" width="900" height="34" fill="transparent"/><text x="240" y="81" text-anchor="end" fill="#222">AGC working memory</text><rect x="250" y="66" width="192.7" height="20" rx="4" fill="#2a6db0"/><text x="450.7" y="81" fill="#222">4 KB</text></g>
 <g><title>AGC program memory: 73,728 bytes</title><rect x="0" y="98" width="900" height="34" fill="transparent"/><text x="240" y="119" text-anchor="end" fill="#222">AGC program memory</text><rect x="250" y="104" width="259.6" height="20" rx="4" fill="#2a6db0"/><text x="517.6" y="119" fill="#222">72 KB</text></g>
 <g><title>One emoji, as a picture: 210,440 bytes</title><rect x="0" y="136" width="900" height="34" fill="transparent"/><text x="240" y="157" text-anchor="end" fill="#222">One emoji, as a picture*</text><rect x="250" y="142" width="283.9" height="20" rx="4" fill="#e08a3c"/><text x="541.9" y="157" fill="#222">206 KB</text></g>
-<g><title>The mission video on this page: 1,063,771 bytes</title><rect x="0" y="174" width="900" height="34" fill="transparent"/><text x="240" y="195" text-anchor="end" fill="#222">The mission video on this page</text><rect x="250" y="180" width="321.4" height="20" rx="4" fill="#a9b4c4"/><text x="579.4" y="195" fill="#222">1.0 MB</text></g>
+<g><title>The mission video on this page: 1,147,193 bytes</title><rect x="0" y="174" width="900" height="34" fill="transparent"/><text x="240" y="195" text-anchor="end" fill="#222">The mission video on this page</text><rect x="250" y="180" width="323.2" height="20" rx="4" fill="#a9b4c4"/><text x="581.2" y="195" fill="#222">1.1 MB</text></g>
 </g>
 </svg>
-<figcaption>Log scale. Exact byte counts, top to bottom: 4; 4,096; 73,728; 210,440; 1,063,771. The orange bar is the emoji picture, not the lunar module. The emoji as text is the 4 bytes it takes in UTF-8. *The emoji picture is the Noto Emoji 3D rocket, 512 by 512 pixels, PNG (see the note above).</figcaption>
+<figcaption>Log scale. Exact byte counts, top to bottom: 4; 4,096; 73,728; 210,440; 1,147,193. The orange bar is the emoji picture, not the lunar module. The emoji as text is the 4 bytes it takes in UTF-8. *The emoji picture is the Noto Emoji 3D rocket, 512 by 512 pixels, PNG (see the note above).</figcaption>
 </figure>
 ```
 
-Now take the smiley face, drawn as a picture on your screen:
-
-<figure>
-<img src="img/06-smiley-emoji-noto-3d-512.png" width="160" alt="A yellow grinning smiley face emoji">
-<figcaption>This picture of a smiley: 262,795 bytes. Smiley emoji from Google's <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, Apache License 2.0.</figcaption>
-</figure>
-
-All the programs that flew one of Apollo 11's spacecraft came to about a quarter of the size of this one emoji.[^smiley]
+The smiley in this section's title, drawn as a picture on your screen, is 262,795 bytes. All the programs that flew one of Apollo 11's spacecraft came to 28% of that.[^smiley]
 
 [^smiley]: The smiley is Noto Emoji's 3D grinning face (U+1F600), file `3D/png/512/emoji_u1f600.png` in Google's [noto-emoji repository](https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f600.png) at commit 99701e0, 512 by 512 pixels: 262,795 bytes, and 73,728 ÷ 262,795 = 0.28. The rocket picture at the top of this post is about three times the AGC's program memory. Typed as text, though, an emoji is 4 bytes, and the program memory had room for about 18,000 of them.
 
@@ -295,7 +285,7 @@ The crew talked to the AGC through the DSKY, and the program behind the DSKY was
 
 Every command was a two-word sentence: a **verb** (what to do) and a **noun** (what to do it to). Each is a two-digit number. To watch the slant range to the landing site, the crew keyed:
 
-> VERB 1 6 NOUN 6 8 ENTR
+<p class="keys"><kbd>VERB</kbd> <kbd>1</kbd> <kbd>6</kbd> <kbd>NOUN</kbd> <kbd>6</kbd> <kbd>8</kbd> <kbd>ENTR</kbd></p>
 
 Verb 16 is "monitor decimal", which updates the display about once a second. Noun 68 is "slant range to landing site", shown with time to go in the braking phase and the difference between the radar's altitude and the computer's. The landing code gets that display ready itself: `STOVL DELTAH # INITIALIZE DELTAH FOR V16N68 DISPLAY` ([THE_LUNAR_LANDING.agc:111](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L111)). [Program Alarm](04-program-alarm.md) tells what that display meant on the way down.
 
@@ -314,48 +304,11 @@ Take the landing display the crew keyed, VERB 1 6 NOUN 6 8 ENTR, and read it one
 
 **2. What does the 6 say?** The second digit often says how many of the noun's components (numbers) to show. A 1, 2 or 3 shows that one component, in octal; a 6 shows all of them, in decimal. So V16 means "monitor every component, in decimal".
 
-**3. Why can noun 68 show three different things?** Nouns 01 to 39 are "normal" nouns: one kind of number, repeated, such as machine addresses, alarm codes and clock times. Nouns 40 to 99 are "mixed" nouns: up to three different quantities shown together. Noun 68 is a mixed noun, so its three rows hold the slant range, the time to go in the braking phase and the difference between the radar's altitude and the computer's. Mixed nouns are also how one landing display could show speed, altitude rate and altitude at once.
+**3. Why does noun 68 show three different things?** Nouns 40 to 99 are "mixed" nouns: up to three different quantities shown together. Noun 68's three rows are the slant range, the time to go in the braking phase, and the difference between the radar's altitude and the computer's. Pinball finds each row's address, scale and display format in four small tables in its noun-table file, so adding a display meant adding table words, not code.
 
-**4. Where does Pinball find noun 68's three numbers?** In four tables, one row each, all in Pinball's noun-table file:
+**4. How does a stored number become digits?** For the slant range, the noun list says one count is 2<sup>-4</sup> m, a sixteenth of a metre ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:858-861](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L858-L861)). Ten nautical miles is 18,520 m, so the computer holds 18,520 × 16 = 296,320 counts across two 14-bit words. Pinball scales that back to nautical miles and lights R1 with +00100; the DSKY has no decimal point, and the format XXXX.X tells the crew to read it as 10.0.
 
-```
-                OCT     64124                   # 68    SLANT RANGE TO LANDING SIGHT
-...
-                OCT     60026                   # 68    3COMP   POS7, MIN/SEC, COMP ALT
-...
-                ECADR   RANGEDSP                # 68    POS7                    DP4
-                ECADR   TTFDISP                 # 68    MIN/SEC                 M/S
-                ECADR   DELTAH                  # 68    COMP ALT                DP1
-...
-                OCT     10452                   # 68    DP4, M/S, DP1
-```
-
-<small>[PINBALL_NOUN_TABLES.agc, lines 332](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_NOUN_TABLES.agc#L332), [487](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_NOUN_TABLES.agc#L487), [748-750](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_NOUN_TABLES.agc#L748-L750) and [879](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_NOUN_TABLES.agc#L879) (Luminary 099; the tables are NNADTAB, NNTYPTAB, IDADDTAB and RUTMXTAB)</small>
-
-Each octal word packs several small fields. Written out in binary, five bits at a time:
-
-| Table | Word | Bits, high to low | What the fields say |
-|---|---|---|---|
-| NNADTAB | 64124 | 11010 · 0001010100 | top five: no load (10000) + decimal only (01000) + three components (00010); low ten: 84, where the noun's addresses start in the next table |
-| NNTYPTAB | 60026 | 11000 · 00000 · 10110 | one scale code per component, R3 · R2 · R1: 24 computed altitude, 0 whole number (minutes and seconds), 22 POSITION7 |
-| IDADDTAB | entries 84-86 | | the three erasable addresses: RANGEDSP, TTFDISP, DELTAH |
-| RUTMXTAB | 10452 | 00100 · 01001 · 01010 | one display routine per component, R3 · R2 · R1: DP1, minutes and seconds, DP4 |
-
-The code reads the fields with masks. For a mixed noun, `GETCOMP` takes `HI5` of the NNADTAB word, the component count ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:1327-1332](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1327-L1332)), and `LODNNTAB` masks the low ten bits with `LOW10` to index the address table ([PINBALL_NOUN_TABLES.agc:183-187](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_NOUN_TABLES.agc#L183-L187)). Every noun is a row in these tables, so adding a display meant adding table words, not code.
-
-**5. How does a stored number become digits?** Each scale code fixes what one count is worth. For the slant range (POSITION7), the noun list says bit 1 of the low word is 2<sup>-4</sup> m, a sixteenth of a metre ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:858-861](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L858-L861)). Work one through:
-
-- The lander is 10 nautical miles from the site: 10 × 1,852 m = 18,520 m.
-- In sixteenths of a metre that is 18,520 × 16 = 296,320 counts.
-- Two 14-bit words hold it: 296,320 = 18 × 16,384 + 1,408, so the high word is 22 and the low word 2600 (octal).
-- Pinball scales it back to nautical miles and shows R1 as +00100. The DSKY has no decimal point; the format XXXX.X tells the crew where it goes: 0010.0.
-- Two words hold just under 2<sup>28</sup> counts, 2<sup>24</sup> m = 16,777,216 m, or 9,058.97 nautical miles. That is the "(MAX 9058.9)" written under POSITION7 in the noun list.
-
-The radar check in R3 is stored the same way: the service routine computes it as "DELTA H AT 2(24) M" ([SERVICER.agc:1151-1153](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1151-L1153)), so 300 feet (91.44 m) is 1,463 counts. The time in R2 is in hundredths of a second: 4 minutes 30 seconds is 27,000 counts, and `M/SOUT` shows it as 04 30 with the middle digit blank. Anything past 59 minutes 59 seconds, the routine's comment says, it will "DISPLAY 59B59, WITH PROPER SIGN." ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:1611-1612](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1611-L1612)).
-
-**6. What if you ask for V05 N68?** Verb 05 is an octal display, and noun 68 is decimal only. Pinball checks for this in a routine called DCOMPTST, which "ALARMS IF DECIMAL ONLY BIT … = 1" ([PINBALL:1267](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1267)). The DSKY lights **OPR ERR** (operator error) and waits for the crew to try again.
-
-**7. Try your own pair.** The lists below are the 78 verbs and 84 nouns in use, read straight from Luminary 099's verb and noun list. The reference tables after the DSKY list every verb family, the combinations the software put up itself, and the pairs Pinball refuses.
+**5. Try your own pair.** The lists below are the 78 verbs and 84 nouns in use, read straight from Luminary 099's verb and noun list; the table after the DSKY lists the verb families. Ask for a pair Pinball refuses, such as V05 N68 (an octal display of a decimal-only noun), and it lights OPR ERR.
 
 ```{=html}
 <div id="vn" style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin:1.5em 0">
@@ -377,7 +330,7 @@ The radar check in R3 is stored the same way: the service routine computes it as
 <label style="display:block;font-weight:bold">Verb <select id="vn-vsel" style="max-width:100%;font-size:14px"></select></label>
 <label style="display:block;font-weight:bold;margin-top:8px">Noun <select id="vn-nsel" style="max-width:100%;font-size:14px"></select></label>
 <div style="margin-top:10px;font-size:13px">Try: <button data-p="16,68">V16 N68</button> <button data-p="6,63">V06 N63</button> <button data-p="5,9">V05 N09</button> <button data-p="6,43">V06 N43</button> <button data-p="5,68">V05 N68</button> <button data-p="6,9">V06 N09</button> <button data-p="25,68">V25 N68</button> <button data-p="37,0">V37</button></div>
-<div id="vn-out" style="margin-top:12px;padding:10px 12px;border-left:4px solid #b07a10;background:#fff8e6;font-size:15px"></div>
+<div id="vn-out" style="margin-top:12px;padding:10px 12px;border-left:4px solid #b07a10;background:rgba(176,122,16,.12);color:inherit;font-size:15px"></div>
 <div style="margin-top:6px;font-size:12px;color:#666">The verdicts apply the rules written in the code's comments (noun restrictions and Pinball's checks) to the verb and noun tables. They are not a run of Pinball itself.</div>
 </div></div>
 <style>#vn .vk{background:#202124;border-radius:4px;padding:6px 0;color:#eee}#vn .lt{background:#6b6d70;color:#222;border-radius:2px;padding:3px 0}#vn .lt.on{background:#f5c542}#vn button{font-size:12px;margin:2px 0;cursor:pointer}</style>
@@ -454,35 +407,11 @@ Reference: the verb families.
 | 30 to 37 | control | no noun: test lights (35), fresh start (36), change program (37) |
 | 40 to 99 | extended | start a routine (align, radar, update, engine fail, "please perform"); the routine puts up its own display |
 
-Some combinations the flight software put up itself:
-
-| Combination | Meaning | Where in the code |
-|---|---|---|
-| V06 N63 | P63 braking display: speed, altitude rate, altitude | [LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1467](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1467) |
-| V06 N64 | P64 approach: time left to redesignate, landing-point angle; altitude rate, altitude | [LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1468](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1468) |
-| V06 N60 | P65 to P67: horizontal velocity, altitude rate, altitude | [LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:1469](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1469) |
-| V16 N68 | keyed by the crew in descent: slant range, time to go, radar check | [THE_LUNAR_LANDING.agc:111](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L111) ("INITIALIZE DELTAH FOR V16N68 DISPLAY") |
-| V05 N09 | the alarm codes, shown by the priority alarm routine | [ALARM_AND_ABORT.agc:106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L106) |
-| V06 N43 | after touchdown: latitude, longitude, altitude | [THE_LUNAR_LANDING.agc:323](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L323) ("ASTRONAUT: NOW LOOK WHERE YOU ENDED UP") |
-| V50 N25 | flashing "please perform" checklist item, e.g. R1 = 203 | [`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc:926`](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L926) |
-| V06 N33 | time of ignition | [P30,P37.agc:94](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P30,P37.agc#L94) |
-| V37 E 63 E | change program to P63 (start the landing) | verb list, [ASSEMBLY_AND_OPERATION_INFORMATION.agc:211](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L211) |
-
-Not every pair is legal, and Pinball checks. Ask for an octal display of a decimal-only noun, a decimal display of an octal-only noun, or a component the noun doesn't have, and it lights **OPR ERR** (operator error) and waits for the crew to try again:
-
-| Try | What happens | Rule in the code |
-|---|---|---|
-| V05 N68 | OPR ERR: noun 68 is decimal only | DCOMPTST "ALARMS IF DECIMAL ONLY BIT … = 1" ([PINBALL:1267](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1267)) |
-| V06 N09 | OPR ERR: alarm codes are octal only | "ALARM IF DEC DISP WITH OCTAL ONLY NOUN" ([PINBALL:1385](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1385)) |
-| V03 N04 | OPR ERR: noun 04 has only one component | "NOUN COMP L/ VERB COMP" ([PINBALL:1264](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1264)) |
-| V25 N68 | not allowed: noun 68 is "no load" (a minutes:seconds value can't be typed in) | noun list notes ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:281-289](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L281-L289)) |
-| V21 N36 | refused at ENTR: clock times must be loaded as all three of hours, minutes, seconds | load-verb alarm list, item 6 ([PINBALL:1747-1755](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1747-L1755)) |
-
 </details>
 
 ## 7. What the AGC did across different flight stages
 
-The cartoon below is the whole flight. It is not to scale. I challenged myself to make it smaller than the Apollo 11 memory footprint; I failed. This lame video is fourteen times the size of the Moon landing software.
+The cartoon below is the whole flight. It is not to scale. I challenged myself to make it smaller than the Apollo 11 memory footprint; I failed. This lame video is about fifteen times the size of the Moon landing software.
 
 ```{=html}
 <figure class="scroll-x">
@@ -684,7 +613,7 @@ And: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-
 - [x] Where things sat: CM computer in the lower equipment bay and two CM DSKYs (Tomayko pp. 34, 53); AGS by TRW (Tomayko ch. 2); LVDC in the Instrument Unit (Virtual AGC LVDC page).
 - [x] Pinball size re-counted on Virtual AGC b2608ca, definition A (not blank, not only a comment): 2,460 code lines (second of 89 files; P20-P25 is first with 3,377), noun table 589; together 3,049 of 40,039, about 1 in 13. The outline's 3,798 / 906 were raw line counts on the mirror.
 - [x] Emoji picture measured: Noto Emoji 3D rocket, 512 px PNG, 210,440 bytes at googlefonts/noto-emoji commit 99701e0 (size also given by the GitHub API); 2.85 times 73,728. 2D version 36,067 bytes; font bitmap 3,273 bytes (fonts-noto-color-emoji 2.047).
-- [x] Mission video: `img/06-mission.mp4`, 1,063,771 bytes, 1920 by 1200, 58 s (H.264), made by `tools/mission_gif.py`; 14.4 times 73,728. The GIF (about 2.1 MB) is still generated but no longer used on the page.
+- [x] Mission video: `img/06-mission.mp4`, 1,147,193 bytes, 1920 by 1200, 67 s (H.264, with dissolves between phases), made by `tools/mission_gif.py`; 15.6 times 73,728. The GIF (about 2.1 MB) is still generated but no longer used on the page.
 - [x] P37 on Apollo 11: standing abort program, data uplinked, called up once on day 2, no abort burn (AFJ). TEI was P40.
 - [x] Saturn takeover: in the code (Comanche 055 P11.agc:795-803); no use found in the Mission Report or AFJ, so the text says "could".
 - [x] Radiolab item dropped (wrong episode).

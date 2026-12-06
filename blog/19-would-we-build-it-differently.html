@@ -239,26 +239,20 @@ and 1202 alarm (<a href="04-program-alarm.html">Program Alarm</a>).</p>
 For the curious: the two kinds of restart
 </summary>
 <p><strong>1. What made the hardware restart?</strong> A 1971 MIT memo
-lists eight conditions: two faults in the clock’s divider chain (“scalar
-double frequency” and “scalar fail”), a counter failure, a power-supply
-voltage failure, the “Night Watchman” (“NEWJOB register not tested
-within a specified interval”), “RUPTLOCK” (interrupts locked out too
-long, or none for too long), “TC TRAP” (a program caught jumping to
-itself) and a parity failure in either memory (<a
+lists eight conditions, among them a parity failure in memory, “TC TRAP”
+(a program caught jumping to itself) and the “Night Watchman” (“NEWJOB
+register not tested within a specified interval”) (<a
 href="https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf">LUMINARY
-Memo #225</a>, 8 July 1971). The Night Watchman is the watchdog, and the
-“test” it watches for is the same <code>CCS NEWJOB</code> that lets jobs
+Memo #225</a>, 8 July 1971). The Night Watchman is a watchdog, and the
+test it watches for is the same <code>CCS NEWJOB</code> that lets jobs
 take turns (<a href="16-math-against-the-clock.html">Math Against the
-Clock</a>): a program that stops checking for a waiting job also stops
-petting the dog.</p>
+Clock</a>).</p>
 <p><strong>2. Where does a hardware restart land?</strong> At a fixed
-address. The code there is headed “COMES HERE FROM LOCATION 4000,
-GOJAM.” and its first instruction counts the restart:
+address, headed “COMES HERE FROM LOCATION 4000, GOJAM.” Its first
+instruction counts the restart:
 <code>GOPROG INCR REDOCTR # ADVANCE RESTART COUNTER.</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L212-L215">FRESH_START_AND_RESTART.agc,
-lines 212-215</a>). Soon after, it checks whether a memory test was cut
-off halfway and puts the word under test back, or does a fresh start if
-it cannot tell (lines 230-256).</p>
+lines 212-215</a>).</p>
 <p><strong>3. How does the software restart itself on purpose?</strong>
 Through WHIMPER:</p>
 <pre><code>WHIMPER         CA      TWO
@@ -270,21 +264,15 @@ Through WHIMPER:</p>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L149-L154">ALARM_AND_ABORT.agc,
 lines 149-154</a></small></p>
-<p>It counts on two facts about the machine. Z is the program counter,
-so <code>CA TWO</code> and <code>AD Z</code> give the address of the
-<code>TC POSTJUMP</code> line. And BRUPT holds the instruction that
-<code>RESUME</code>, the return from an interrupt, runs next. A plain
-address is also a jump instruction to that address, so
-<code>TS BRUPT</code> plants “jump to <code>TC POSTJUMP</code>” there.
-<code>RESUME</code> then acts as if it were returning from an interrupt
-and runs the planted jump, which lands on the line that leaves for
-ENEMA, the software restart: “RESUME SENDS CONTROL HERE”.</p>
-<p><strong>4. What did a software restart keep, and what did it
-drop?</strong> It kept every stored number and emptied the queue of
-work.</p>
-<p><strong>5. How did it know where to pick up?</strong> It started the
-protected jobs and tasks again from their last checkpoints. The flown
-program makes 131 checkpoint calls.</p>
+<p><code>CA TWO</code> and <code>AD Z</code> (Z is the program counter)
+give the address of the <code>TC POSTJUMP</code> line, and
+<code>TS BRUPT</code> plants it where <code>RESUME</code>, the return
+from an interrupt, looks for its next instruction. <code>RESUME</code>
+runs the planted jump, which leaves for ENEMA, the software restart.</p>
+<p><strong>4. What did a software restart keep?</strong> Every stored
+number. It emptied the queue of work and started the protected jobs
+again from their last checkpoints; the flown program makes 131
+checkpoint calls.</p>
 </details>
 <p>Modern flight software recovers the same way, from watchdog timers to
 software built to come back into a known state.<a href="#fn2"
@@ -632,6 +620,10 @@ detail in folds; scheduling leads with why timetables returned; the
 table moved to “Where the bottleneck went” as the scorecard;
 record-keeping paragraph rebuilt; Candea and Fox, IEEE 754 and the
 program-memory ratio moved to footnotes.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 owner review
+notes: folds thinned to one line each (restart fold: memo list cut to
+three examples, memory-test aside cut, WHIMPER explained in two
+sentences).</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-05 technical
 folds: lock fold adds priority inversion and inheritance (INTSTALL has
 none); timetable fold adds the Liu-Layland bound n(2^(1/n)-1) (100%,

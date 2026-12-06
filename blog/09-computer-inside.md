@@ -105,19 +105,15 @@ That comes to 9% to 31% of the lunar module's program memory, in a program that 
 <details class="method">
 <summary>How we counted: the memory saving</summary>
 
-Nobody wrote an all-native Apollo program, so the saving can only be estimated. Here is the lunar module, step by step.
+Nobody wrote an all-native Apollo program, so the saving can only be estimated. Here is the lunar module.
 
-**1. How many operations?** The lunar module's program has 8,263 interpretive operations.
+**1. How many operations?** 8,263 interpretive operations.
 
-**2. What would each cost natively?** It depends on the operation. Simple arithmetic costs about one native word: adding 29.9 seconds to the engine's ignition time is three native words ([`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc`, lines 227-229](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L227-L229)), about one word per interpretive operation it replaces. Vector work goes the other way. Loading one vector natively takes about nine words, and each cross product would need a call to a shared routine with its setup: ten words or more, where the interpretive version takes one or two. So we assume 2 to 3 native words per operation, on average.
+**2. What would each cost natively?** Simple arithmetic costs about one native word per operation; vector work costs far more, since loading one vector natively takes about nine words. We assume 2 to 3 native words per operation on average: 16,526 to 24,789 words.
 
-**3. What would the native version total?** At 2 words each, 8,263 × 2 = 16,526 words; at 3, 8,263 × 3 = 24,789.
+**3. What does the interpretive version cost?** 11,275 words of interpretive code plus the 2,076-word interpreter: 13,351.
 
-**4. What does the interpretive version total?** The interpretive code is 11,275 words and the interpreter 2,076, its own data included: 13,351 words.
-
-**5. What is the difference?** At 2 words each, 16,526 − 13,351 = 3,175, about 3,200 words, 9% of the 36,864-word program memory. At 3 words each, 24,789 − 13,351 = 11,438, about 11,400 words, 31%. The command module, with 9,863 operations and 15,696 interpretive words, comes out at 4,030 to 13,893 words (11% to 38%).
-
-Both rates are our assumption; the mix of operations decides where the truth falls. With 99% of both memories already used, even the low end is more room than either program had to spare.
+**4. The difference.** 16,526 − 13,351 = 3,175, about 3,200 words (9% of the 36,864-word program memory), up to 24,789 − 13,351 = 11,438 (31%). The command module comes out at 11% to 38%. Both rates are our assumption.
 
 </details>
 
@@ -186,17 +182,7 @@ It does the four multiplications from the smallest up. The minor × minor produc
 
 The comment's 49 is one more; the likeliest is the `TC DMPSUB` that called it. And 49 × 11.7 µs = 573 µs, the comment's ".573 MS". (Cycle counts from the instruction timing table in Virtual AGC's emulator, `yaAGC/agc_engine.c`.)
 
-**4. What does that make a cross product?** The cross product's own comment gives its formula:
-
-```
-#          THE VECTOR CROSS PRODUCT ROUTINE CALCULATES (X M -X M ,X M -X M ,X M -X M ) WHERE M IS THE VECTOR IN
-#                                                        3 2  2 3  1 3  3 1  2 1  1 2
-# MPAC AND X THE VECTOR AT THE GIVEN ADDRESS.
-```
-
-<small>[INTERPRETER.agc, lines 1265-1267](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L1265-L1267)</small>
-
-(The small numbers under the line are subscripts: X₃M₂ − X₂M₃ and so on.) Six products, so `VXV` calls `DMPSUB` six times: 6 × 49 = 294 cycles, about 3.44 ms. Muntz's guide lists the whole cross product at 4.90 ms. The other 1.46 ms or so goes to moving the six two-word numbers around, the overflow checks and the interpreter's own dispatch.
+A cross product needs six of these multiplies: 6 × 49 = 294 cycles, about 3.4 ms of the 4.90 ms Muntz's guide lists for the whole operation.
 
 </details>
 
@@ -215,22 +201,9 @@ Counting those address words, interpretive code averages about 1.4 words per ope
 
 The first line of the Kepler loop is `KEPLOOP DLOAD DSQ`, "load X, square it" ([CONIC_SUBROUTINES.agc, lines 711-712](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L711-L712)). The assembler turned it into the octal word 63545, with the address of X in the word after it. Here is what the interpreter does with them, in order.
 
-Here is the interpreter's dispatcher, the loop every interpretive word goes through:
+Here is the heart of the interpreter's loop, where every interpretive word arrives:
 
 ```
-DANZIG          CA      BANKSET                 # SET BBANK BEFORE TESTING NEWJOB SO THAT
-                TS      BBANK                   # IT MAY BE SAVED DIRECTLY BY CHANJOB.
-
-NOIBNKSW        CCS     EDOP                    # SEE IF AN ORDER CODE IS LEFT OVER FROM
-                TCF     OPJUMP                  # THE LAST PAIR RETRIEVED.  IF SO, EXECUTE.
-                                                # EDOP IS SET TO ZERO ON ITS RE-EDITING.
-
-                CCS     NEWJOB                  # SEE IF A JOB OF HIGHER PRIORITY IS
-                TCF     CHANG2                  # PRESENT, AND IF SO, CHANGE JOBS.
-
-                INCR    LOC                     # ADVANCE THE LOCATION COUNTER.
-
-# ITRACE (1) REFERS TO "NEWOPS".
 NEWOPS          INDEX   LOC                     # ENTRY TO BEGIN BY PICKING OP CODE PAIR.
                 CA      0                       # MAY BE AN OPCODE PAIR OR A STORE CODE.
                 CCS     A                       # TEST SIGN AND GET DABS(A).
@@ -248,28 +221,22 @@ OPJUMP          TS      CYR                     # LOWWD ENTERS HERE IF A RIGHT-H
                 TCF     EXIT                    # +0 OP CODE IS EXIT.
 ```
 
-<small>[INTERPRETER.agc, lines 85-112](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L85-L112)</small>
+<small>[INTERPRETER.agc, lines 98-112](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L98-L112)</small>
 
 **1. Is it a pair of operations or a store?** `NEWOPS` fetches the word and tests its sign with `CCS A`. A store instruction packs its code and its address into one word and is positive: `TCF DOSTORE`. A word holding two operations is stored with every bit flipped, which makes it negative. In bits, 63545 is 110 011 101 100 101: the first bit is 1, so it is negative and holds two operations.
 
 **2. Which two?** `CCS` does two jobs at once. For a negative word it leaves the size minus one: flip the bits, 001 100 010 011 010 = 14232, then subtract one, 14231. The codes are stored plus one, so that zero is free to mean `EXIT` (line 112, "+0 OP CODE IS EXIT"), and this subtraction undoes the plus one for the right-hand code. Then:
 
-- `TS EDOP` stores 14231 in `EDOP`, a register built for this job ("EDITS INTERPRETIVE OPERATION CODE PAIRS", [ERASABLE_ASSIGNMENTS.agc, line 121](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L121)). It shifts whatever is stored in it seven places right, so it now holds the left-hand code, 061.
+- `TS EDOP` stores 14231 in `EDOP`, a register that shifts whatever is stored in it seven places right, so it now holds the left-hand code, 061.
 - `MASK LOW7` keeps the low seven bits of 14231: 0 011 001 = 031, `DLOAD`. It runs first.
-- Back at `DANZIG`, `CCS EDOP` finds 061 waiting and subtracts one: 060, `DSQ`.
-
-`EDOP`'s shift is tested in the computer's self-check, which stores 25252 and expects "C(EDOP) = 00125" ([AGC_BLOCK_TWO_SELF-CHECK.agc, line 342](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/AGC_BLOCK_TWO_SELF-CHECK.agc#L342)).
-
-Between words, `CCS NEWJOB` checks whether a more urgent job is waiting and, if so, hands over the computer ([Math Against the Clock](16-math-against-the-clock.md) explains the jobs).
+- On the next trip round the loop, `CCS EDOP` finds 061 waiting and subtracts one: 060, `DSQ`.
 
 <figure class="scroll-x">
 <img src="img/09-word-63545.svg" width="100%" alt="The single word 63545 holds two instructions. Flipped bit by bit it reads 14232; after the sign bit, its two 7-bit fields read 061 and 032, and one less than each gives 060, DSQ (square it, run second), and 031, DLOAD (load X, run first).">
 <figcaption>The word 63545 from <code>KEPLOOP DLOAD DSQ</code> (Luminary 099, CONIC_SUBROUTINES.agc, line 711), taken apart in four steps: its bits, the bits flipped, the split into a sign and two 7-bit fields, and one subtracted from each field. The colours mark the two fields, not the two spacecraft. Drawn by <code>tools/word_figures.py</code>.</figcaption>
 </figure>
 
-**3. Where are their numbers?** `DLOAD` needs to know what to load, so it takes the next word, the address of X. `DSQ` squares whatever is already in the accumulator, so it needs no address word. That is why two operations here cost only two words. An operation that needs a number but finds no address word after it takes the number off the stack instead.
-
-**4. Run them, then go round again.** `OPJUMP` sends each code to its machine code, `DLOAD`'s first, then `DSQ`'s, then `DANZIG` reads the next word and starts again at step 1. Some operations are a few machine instructions; the cross product, `VXV`, is 42 words of machine code ([line 1269](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L1269)) plus a tail it shares with other operations, and calls the two-word multiply routine six times. The loop stops when it reads an `EXIT`, which hands control back to ordinary machine code. One operation, `RTB`, makes a single call out to a machine-code routine and comes straight back.
+**3. Run them.** `OPJUMP` sends each code to its machine code: `DLOAD`'s first, which takes the next word as the address of X, then `DSQ`'s, which squares what is already loaded and needs no address. Two operations, two words. Then the loop reads the next word, until an `EXIT` hands control back to ordinary machine code.
 
 </details>
 
@@ -342,6 +309,7 @@ In June 1969 a NASA engineer found two parts of Apollo 11's lunar module program
 - [x] 2026-12-05 series frame applied (blog/outlines/series-frame-2026-12-05.md): dek is now the post's question; opening moved from the rope recap (post 01 owns it; one clause and a link remain) to `DELTIME` switching language four times in 31 lines (checked, lines 876-906); owner's memory-first paragraph and survival image kept; thesis line added at the end of the opening; ending answers the question and echoes `DELTIME`; old hand-off replaced by the Next footer; glossary moved above "Then and now"; "Part 2 of 12" dropped; profiler and Java/Python glossed. The 36,864 and 2,048 figures now live in posts 01 and 03 (2,048 stays in the footer question).
 - [x] 2026-12-05 three-track pass: opening (`DELTIME`) unchanged; closing no longer echoes `DELTIME` or ends on the "paid for the convenient language" lesson, and now ends on Speedcoding and SWEET16 (same facts, reordered); Next teaser now the touchdown time stored over the "ESSENTIALLY UNSHARABLE" W matrix (post 03, line 1348/1359).
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: opening reordered to the owner's memory-first paragraph and survival image, then the second computer, then `DELTIME` (no longer opens on a code block); the recap of posts 03 and 04, the rope link, "woven into wire" and "sounds like a joke" cut; "EXIT is not... It belongs" rewritten; POLY pointer now says 04 shows a polynomial like it (04 shows POLLEY and the unnamed Hastings POLY); Kepler gloss matched to 04/05; MCT expanded; dispatcher and VLOAD sentences restructured; repeated 1.4-words explanation and "Navigation is mostly vectors" cut; Java/Python now "same mechanism, for different reasons"; ending now the profiler line (timings written into comments, slow language where the clock could spare it) after Speedcoding/SWEET16; glossary moved below the ending; Next teaser no longer previews 03's opening (now LNY-81, from 03's middle). Rejected: none. Not done: the 63545 word figure and phone still (figure work).
+- [x] 2026-12-05 owner review notes: folds thinned to one line each.
 - [x] 2026-12-05 technical folds: ".573 MS" fold shows DMPSUB (914-939) with the four partial products, the 48-cycle count (49 with the call) and VXV's formula comment, 6 x 49 = 294 MCT = 3.44 ms of Muntz's 4.90; word-63545 fold shows DANZIG/NEWOPS (85-112), the 15-bit binary, CCS's diminished magnitude 14231, EDOP's 7-place shift (self-check line 342) and MASK LOW7; saving fold relabelled "How we counted" with exact sums (3,175 / 11,438; CM 4,030 / 13,893; the reviewer's 3,126 used the rounded 13,400); split fold relabelled; BURN,_BABY,_BURN link text in backticks.
 - [x] 2026-12-05 text-dump pass: opening saving said in words; "What it saved" now range, question, answer, with a five-step estimate fold; cost section split into the add and the cross product with the MCT chain folded; imaginary-machine details, per-file shares and the 1963 memo/Laning detail moved to folds and a footnote.
 - [ ] Laning: "had written one of the first algebraic compilers, for MIT's Whirlwind computer in the early 1950s" (the Laning-Zierler system, 1954; Knuth and Trabb Pardo, "The Early Development of Programming Languages", 1976). Confirm and cite; the Mars-probe clause is cut (fact-check 2026-12-03).

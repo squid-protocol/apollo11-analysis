@@ -61,55 +61,7 @@ We count the code lines inside routines in Apollo 11's command module file for P
 
 **4. When does the command module get it?** In Colossus 2, the first command module release that has the code. Rankin dates it to April 1969.
 
-**5. What does a matching stretch look like?** The opening of `CDHMVR`, the constant-delta-height maneuver (P33), in Apollo 11's two programs. Fourteen lines, and one differs: the constant for a quarter is spelled `DP1/4` in the command module and `DP1/4TH` in the lunar module. That is the kind of difference our line matching scores as a miss.
-
-```
-CDHMVR          STQ     VLOAD
-                        SUBEXIT
-                        RACT2
-                PUSH    UNIT
-                STOVL   UNVEC           # UR SUB A
-                        RPASS2
-                UNIT    DOT
-                        UNVEC
-                PUSH    SL1
-                STODL   CSTH
-                DSQ     PDDL
-                        DP1/4
-                SR2     DSU
-                SQRT    SL1
-```
-
-<small>Command module: [Comanche 055, P32-P33,_P72-P73.agc:1306-1319](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P32-P33,_P72-P73.agc#L1306-L1319)</small>
-
-```
-CDHMVR          STQ     VLOAD
-                        SUBEXIT
-                        RACT2
-                PUSH    UNIT
-                STOVL   UNVEC           # UR SUB A
-                        RPASS2
-                UNIT    DOT
-                        UNVEC
-                PUSH    SL1
-                STODL   CSTH
-                DSQ     PDDL
-                        DP1/4TH
-                SR2     DSU
-                SQRT    SL1
-```
-
-<small>Lunar module: [Luminary 099, P32-P35,_P72-P75.agc:1277-1290](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P32-P35,_P72-P75.agc#L1277-L1290)</small>
-
-**6. What do those lines compute?** The angle θ between the two craft's position vectors, as its cosine and sine. `UNIT` returns "THE DESIRED HALF UNIT VECTOR" ([Comanche 055, INTERPRETER.agc:2256](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/INTERPRETER.agc#L2256)), so the `DOT` of two of them is cos θ / 4. Follow it with θ = 30°:
-
-- `DOT`: cos 30° / 4 = 0.8660 / 4 = 0.2165, pushed for later; `SL1` doubles it and `STODL CSTH` stores cos θ / 2 = 0.4330.
-- `DSQ`: the pushed 0.2165 squared is 0.046875, that is cos²θ / 16.
-- `DP1/4`, `SR2`: a quarter shifted right twice is 1/16 = 0.062500.
-- `DSU`: 1/16 − cos²θ / 16 = 0.015625, that is sin²θ / 16.
-- `SQRT`, `SL1`: √0.015625 = 0.1250, doubled to 0.2500, which is sin 30° / 2.
-
-Every value stays below 1, as the machine's fractions must: the shifts are there to keep it so.
+**5. What does a match look like?** The opening of `CDHMVR`, the P33 maneuver, is fourteen lines in both of Apollo 11's programs ([Comanche 055, lines 1306-1319](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P32-P33,_P72-P73.agc#L1306-L1319); [Luminary 099, lines 1277-1290](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P32-P35,_P72-P75.agc#L1277-L1290)), and only one differs: the constant for a quarter is spelled `DP1/4` in the command module and `DP1/4TH` in the lunar module. Our line matching scores that line as a miss, so the shares above are, if anything, low.
 
 </details>
 
@@ -203,63 +155,15 @@ CALCSMSC        EXIT
 
 <small>[POWERED_FLIGHT_SUBROUTINES.agc:318-322](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L318-L322) (Luminary 099)</small>
 
-**4. What does the matrix's first row hold?** Three products of the gimbal angles' sines and cosines (the platform's Y and Z gimbal angles, read from the CDUs). Apollo 10's interpreter code builds them with `DMP` (double-precision multiply) and packs them into a vector with `VDEF`:
-
-```
-CALCSMSC        AXC,1
-                                XNB
-
-XNBNDX          DLOAD           DMP
-                                SINCDUY
-                                COSCDUZ
-                DCOMP
-                PDDL            SR1
-                                SINCDUZ
-                PDDL            DMP
-                                COSCDUY
-                                COSCDUZ
-                VDEF            VSL1
-                STORE           0,1
-```
-
-<small>[Luminary 069, P51-P53.agc:946-959](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary069/P51-P53.agc#L946-L959)</small>
-
-`FLESHPOT` computes the same three numbers in the machine's own instructions, one double word at a time, and says what each one is:
-
-```
-                EXTEND
-                DCA     COSCDUY
-                DXCH    MPAC
-                TC      DMP
-                ADRES   COSCDUZ
-                DXCH    MPAC
-                DDOUBL
-                INDEX   TEM1
-                DXCH    0               # = COSY COSZ
-
-                EXTEND
-                DCA     SINCDUZ
-                INDEX   TEM1
-                DXCH    2               # = SINZ
-
-                EXTEND
-                DCS     SINCDUY
-                DXCH    MPAC
-                TC      DMPSUB          # ADDRWD SET TO COSCDUZ
-                DXCH    MPAC
-```
-
-<small>[POWERED_FLIGHT_SUBROUTINES.agc:335-355](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L335-L355) (Luminary 099; a transcriber's page mark is left out)</small>
-
-**5. Try one.** Take the Y gimbal at 30° and the Z gimbal at 10°:
+**4. What does the new code compute?** Three products of the gimbal angles' sines and cosines per row, in the machine's own instructions, one double word at a time; it labels each, for example `# = COSY COSZ` ([line 343](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L343)). Take the Y gimbal at 30° and the Z gimbal at 10°. The first row is:
 
 - cos 30° × cos 10° = 0.8660 × 0.9848 = 0.8529
 - sin 10° = 0.1736
-- −sin 30° × cos 10° = −0.5000 × 0.9848 = -0.4924
+- −sin 30° × cos 10° = −0.5000 × 0.9848 = −0.4924
 
-A row of a rotation matrix is a unit vector, and this one is: 0.8529² + 0.1736² + (-0.4924)² = 1.0000. The sines and cosines are stored as half values, "HALF SINES OF CDUSPOT COMPONENTS" in the routine that fills them ([P40-P47.agc:1469-1470](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P40-P47.agc#L1469-L1470)). A product of two halves is a quarter, so both versions double it (`DDOUBL` in machine code; `VSL1` in the interpreter, which first halves sin Z with `SR1` so that all three come out at the same half scale).
+A row of a rotation matrix is a unit vector, and this one is: 0.8529² + 0.1736² + (−0.4924)² = 1.0000.
 
-**6. Why rewrite it?** Our reading, not a stated reason: the same arithmetic run as native instructions skips the interpreter's decoding of every operation, and the platform-alignment and powered-flight code that call it run against the clock ([A Computer Inside the Computer](09-computer-inside.md) prices the interpreter's overhead).
+**5. Why rewrite it?** Our reading, not a stated reason: native instructions skip the interpreter's decoding of every operation, and the code that calls it runs against the clock ([A Computer Inside the Computer](09-computer-inside.md) prices the interpreter's overhead).
 
 </details>
 
@@ -366,9 +270,9 @@ So we checked against MIT's own records.
 
 **4. Where would a missed typing difference show?** In Luminary 069, whose transcription was started from Luminary 099's files. It is the only one of our counts that comes out below his, by 3%.
 
-**5. What can't this check?** Comanche 045 was rebuilt from Apollo 11's program, so it cannot test anything; we leave it out. We also leave out the Sundance reconstruction (0.58 times), which is why its 77% is a hollow dot. And the check stops at Apollo 14: it cannot vouch for the Apollo 15-17 or Skylab figures.
+**5. What can't this check?** Comanche 045 and Sundance are reconstructions, so we leave them out (Sundance's 77% is a hollow dot), and the check stops at Apollo 14.
 
-Six of the 15 sources were rebuilt rather than transcribed. Five match the flown memory's bank checksums. That is a strong sign their code is right, though not a perfect one; their comments were copied. Assembly code repeats short instructions everywhere, so some matches could be chance. To measure that, we paired each file with the wrong partner on purpose: only about 1.5% of lines matched. Counting only runs of four or more identical lines moves the results by 0.1 to 6 points.
+We also paired each file with the wrong partner on purpose: only about 1.5% of lines matched, so chance matches are small.
 
 We found no earlier routine-by-routine measure of Apollo's code reuse; [Two Spacecraft, One Program](11-two-spacecraft-one-program.md#has-anyone-measured-this-before) lists the nearest work.
 
@@ -416,6 +320,7 @@ Two counters in the landing code are named, probably, for two women in a Mozart 
 - [ ] Reader test: can someone who has not read the earlier posts follow it?
 - [x] Review pass 2026-12-03 (`reviews/post11-frequent-flyers-2026-12-03.md`) applied, each error checked: P32-P33 on one basis (inside routines 85/87/91 of 851; file adapted from Luminary131); FLESHPOT is a rewrite of Luminary 069's CALCSMSC (P51-P53:946); Rankin LM changes (10,560, 2,310) added; P31 and P38/P39 dropped together in Luminary 116; Colossus 237 already reserved P32-P35 (log section :22, erasable :3879); PCR 681 dates; trip rule stated; Rankin check reframed as a size limit, Comanche 045 excluded (range unchanged 0.97-1.37, now 215-2,310 words), Luminary 069 provenance, stops at Apollo 14; Sundance an upper bound; at-a-glance table, roadmap and CM-LM table moved out; device openers cut.
 - [ ] Owner calls kept: "below Rankin once, by 3% (Luminary 069)" (still true with Comanche 045 excluded); the CALCTFF line "never knew which body" (HN would cut it).
+- [x] 2026-12-05 owner review notes: folds thinned to one line each.
 - [x] 2026-12-05 technical folds: FLESHPOT fold shows CALCSMSC's 5-line handover, Luminary 069's interpretive XNB row and FLESHPOT's native version, with a worked row (Y 30°, Z 10°: 0.8529, 0.1736, -0.4924; unit length) and the half-scale doubling; P32/P33 fold shows CDHMVR's opening in both programs (one differing constant name, DP1/4 vs DP1/4TH) and works cos/sin of 30° through its scaling. Methodology folds relabelled "How we counted"/"How we checked" (class method).
 
 ## Sources

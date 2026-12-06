@@ -510,23 +510,44 @@ if vid_dir.exists():
 vid_dir.mkdir()
 FRAME_MS = 90
 gif_frames, durations, frame, vk = [], [], 0, 0
+FADE = 7                                             # cross-fade frames at every cut (phase change or scene change)
+
+
+def dissolve(a, b, t):
+    """Fade the sky between two frames; the caption panel swaps at the midpoint so its text never double-exposes."""
+    out = Image.blend(a, b, t)
+    y = SKY_H * OUT
+    out.paste((a if t < 0.5 else b).crop((0, y, a.width, a.height)), (0, y))
+    return out
+def emit(img, ms):
+    """One frame into the video (repeated to fill ms) and the GIF."""
+    global vk
+    first = vid_dir / f'{vk:05d}.png'
+    img.save(first, compress_level=1)
+    for r in range(1, max(1, round(ms / FRAME_MS))):
+        os.link(first, vid_dir / f'{vk + r:05d}.png')
+    vk += max(1, round(ms / FRAME_MS))
+    gif_frames.append(img.resize((W, H), Image.LANCZOS).convert('P', palette=Image.Palette.ADAPTIVE, colors=64))
+    durations.append(ms)
+
+
+prev_im, prev_scene, first_im = None, None, None
 for i, ph in enumerate(PH):
     n = ph['n']
     for f in range(n):
         u = f / (n - 1)
-        set_scene(ph['scene'](u) if callable(ph['scene']) else ph['scene'])
+        scene = ph['scene'](u) if callable(ph['scene']) else ph['scene']
+        set_scene(scene)
         big, d = background(frame)
         ph['draw'](d, u)
         panel(d, i, ph, u, frame)
         im = shrink(big, OUT)
-        ms = 1400 if f == 0 else FRAME_MS                # pause on each new title
-        first = vid_dir / f'{vk:05d}.png'
-        im.save(first, compress_level=1)
-        for r in range(1, max(1, round(ms / FRAME_MS))):
-            os.link(first, vid_dir / f'{vk + r:05d}.png')
-        vk += max(1, round(ms / FRAME_MS))
-        gif_frames.append(im.resize((W, H), Image.LANCZOS).convert('P', palette=Image.Palette.ADAPTIVE, colors=64))
-        durations.append(ms)
+        if prev_im is not None and (f == 0 or scene != prev_scene):
+            for k in range(1, FADE + 1):                 # dissolve instead of a jump cut
+                emit(dissolve(prev_im, im, k / (FADE + 1)), FRAME_MS)
+        emit(im, 1400 if f == 0 else FRAME_MS)          # pause on each new title
+        prev_im, prev_scene = im, scene
+        first_im = first_im or im
         if STILLS:
             mid = f == n // 2
             lit = ph['alarm'] and ph['alarm'][0] <= u <= ph['alarm'][1] and (frame // 3) % 2 == 0
@@ -540,6 +561,9 @@ for i, ph in enumerate(PH):
 durations[-1] = 3000
 for r in range(round(3000 / FRAME_MS) - 1):
     os.link(vid_dir / f'{vk - 1:05d}.png', vid_dir / f'{vk + r:05d}.png')
+vk += round(3000 / FRAME_MS) - 1
+for k in range(1, 2 * FADE + 1):                      # the video loops: dissolve back to the launch
+    emit(dissolve(prev_im, first_im, k / (2 * FADE + 1)), FRAME_MS)
 
 gif = out_dir / '06-mission.gif'
 gif_frames[0].save(gif, save_all=True, append_images=gif_frames[1:], duration=durations, loop=0, optimize=True, disposal=1)

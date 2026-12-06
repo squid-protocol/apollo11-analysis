@@ -116,57 +116,31 @@ It starts one failure job and no more, puts it ahead of the navigation job that 
 <details class="curious">
 <summary>For the curious: how the check starts COMFAIL, instruction by instruction</summary>
 
-**1. Why only one?** `CCS PHASE4` reads the restart phase of group 4, the group COMFAIL belongs to. `CCS` jumps by sign. A positive phase means group 4 already has work registered, the next instruction runs, and the check leaves: "YES WON'T NEED ANOTHER." A phase of zero means the group is idle, and `CCS` skips ahead to set it.
+**1. Why only one?** `CCS PHASE4` reads the restart phase of group 4, the group COMFAIL belongs to. `CCS` jumps by sign. A positive phase means group 4 already has work registered, so the check leaves: "YES WON'T NEED ANOTHER." A phase of zero means the group is idle, and `CCS` skips ahead to set it.
 
-**2. What does `OCT 00374` say?** The word after `TC PHASCHNG` is not an instruction but data for it, laid out as `TL0 00P PPP PPP GGG`, one letter per bit ([PHASE_TABLE_MAINTENANCE.agc, line 105](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PHASE_TABLE_MAINTENANCE.agc#L105)). Written in bits, 00374 is 000 000 011 111 100:
+**2. What does `OCT 00374` say?** The word after `TC PHASCHNG` is data for it, laid out as `TL0 00P PPP PPP GGG`, one letter per bit ([PHASE_TABLE_MAINTENANCE.agc, line 105](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PHASE_TABLE_MAINTENANCE.agc#L105)). In bits, 00374 is 000 000 011 111 100: no time-base reset, phase 0 011 111 = 37 octal, group 100 = 4. That is "4.37", and the restart table's entry for 4.37 names `COMFAIL` ([RESTART_TABLES.agc, lines 252-254](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RESTART_TABLES.agc#L252-L254)). The checkpoint goes in before the job is requested, so if the request itself fails, the restart finds 4.37 and starts COMFAIL anyway.
 
-| Bits | Field | Value |
-|---|---|---|
-| 0, 0 | T, L: reset a time base? | no |
-| 0 011 111 | P: the phase | 37 (octal) |
-| 100 | G: the group | 4 |
-
-That is "4.37", the name in the comment. An odd phase other than .1 is, in the header's words, "A SINGLE TABLE RESTART, CAN CAUSE EITHER A JOB, TASK, OR LONGCALL RESTART" ([PHASE_TABLE_MAINTENANCE.agc, line 102](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PHASE_TABLE_MAINTENANCE.agc#L102)). The restart table's entry for 4.37 names the job:
-
-```
-4.37SPOT        OCT     52777
-                EBANK=  WHICH
-                2CADR   COMFAIL
-```
-
-<small>[RESTART_TABLES.agc, lines 252-254](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RESTART_TABLES.agc#L252-L254)</small>
-
-**3. Why save the checkpoint first?** Because asking for a job can itself fail. If it does, the computer restarts, finds group 4 at phase 37, and starts COMFAIL from the table anyway. The checkpoint goes in before the request so that nothing between them can lose it.
-
-**4. Why `NOVAC`?** The Executive, which runs the jobs, takes requests two ways, and each ends in its own alarm:
+**3. Why `NOVAC`?** The Executive, which runs the jobs, takes requests two ways, and each ends in its own alarm:
 
 ```
 FINDVAC2        TS      EXECTEM1        # (SAVE CALLER'S BANK FIRST.)
                 CCS     VAC1USE
                 TCF     VACFOUND
 ...
-                CCS     VAC5USE
-                TCF     VACFOUND
-                LXCH    EXECTEM1
-                CA      Q
                 TC      BAILOUT1
                 OCT     1201            # NO VAC AREAS.
 ...
 NOVAC2          CAF     ZERO            # NOVAC ENTERS HERE.  FIND A CORE SET.
-                TS      LOCCTR
-                CAF     NO.CORES        # SEVEN SETS OF ELEVEN REGISTERS EACH.
 ...
-                LXCH    EXECTEM1
-                CA      Q
                 TC      BAILOUT1        # NO CORE SETS AVAILABLE.
                 OCT     1202
 ```
 
 <small>[EXECUTIVE.agc, lines 138-213](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L138-L213)</small>
 
-`FINDVAC` first looks for one of five VAC areas, the scratch space interpretive code needs, and gives up with alarm 1201. `NOVAC` enters below that search, "NOVAC ENTERS HERE", and only looks for a core set, the registers every job needs ("SEVEN SETS OF ELEVEN REGISTERS EACH"). COMFAIL is ordinary machine code, so it asks with `NOVAC`. A shortage of VAC areas, alarm 1201, cannot stop it; all seven core sets busy, alarm 1202, can, and then step 3's checkpoint brings it back. These are the two alarms of the landing ([Program Alarm](04-program-alarm.md)).
+`FINDVAC` first looks for one of five VAC areas, the scratch space interpretive code needs, and gives up with alarm 1201. `NOVAC` enters below that search and only looks for a core set, the registers every job needs. COMFAIL is ordinary machine code, so it asks with `NOVAC`: a shortage of VAC areas (1201) cannot stop it, and running out of core sets (1202) can, after which step 2's checkpoint brings it back. These are the two alarms of the landing ([Program Alarm](04-program-alarm.md)).
 
-**5. Why priority 25?** `CAF PRIO25` loads the priority before the request. COMFAIL starts at 25, above the navigation job's 20 ([SERVICER.agc, line 106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106)), so it runs next, ahead of the work that noticed the failure.
+**4. Why priority 25?** `CAF PRIO25` loads the priority before the request. 25 is above the navigation job's 20 ([SERVICER.agc, line 106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106)), so COMFAIL runs next, ahead of the work that noticed the failure.
 
 </details>
 
@@ -285,6 +259,7 @@ Christmas Day 1968, on the way home from the Moon, Jim Lovell types 01 one step 
 
 ## Before publishing
 
+- [x] 2026-12-05 owner review notes: folds thinned to one line each.
 - [x] 2026-12-05 technical folds: COMFAIL fold decodes CCS PHASE4, OCT 00374 bit by bit against PHASCHNG's TL0 00P PPP PPP GGG format (group 4, phase 37 = 4.37SPOT, RESTART_TABLES 252-254), the checkpoint-before-request order, and FINDVAC vs NOVAC (EXECUTIVE 138-213: NOVAC skips the VAC search ending in 1201, still needs a core set, 1202); code blocks re-expanded at 8-column tabs.
 - [x] 2026-12-05 text-dump pass: COMFAIL start explained in one sentence with a three-step fold (one job, checkpoint, priority 25 over 20); liftoff leads with Aldrin's count and ABORT STAGE, 435 s repeat dropped, citations to a footnote; align time and quote to a footnote; COMFAIL2 as a numbered list, Carry On detail to a footnote; flag defined before LETABORT.
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: "COMFAIL2 is the one place..." rescoped (Carry On's other two engine-off paths, the crew's fresh start and a hardware restart after a mid-burn fresh start, named); "abort stage, reset ... a sign" replaced by the checked liftoff record (ALSJ a11.launch: Armstrong 124:21:15 "I'm gonna get Abort Stage and Engine Arm"; Aldrin 124:21:54 "9, 8, 7, 6, 5, Abort Stage, Engine Arm, Ascent, Proceed."), AFJ day-6 source swapped for it; 31/13 counting rule moved inside the COMFAIL fold; T2/P12 sentence cut (ALSJ post-landing link kept on the AGS sentence); "Carry On found no automatic answer" duplicate of the engine-belongs-to-the-crew point cut (said once, "The decision belongs to the two men in the cabin"); "months before" -> "before launch". Rejected: none.

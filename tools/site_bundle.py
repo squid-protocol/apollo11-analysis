@@ -141,7 +141,8 @@ HEADER = ('<a class="skip" href="#main">Skip to content</a>\n<header class="site
           '<a href="https://squid-protocol.github.io/gitgalaxy/">Docs</a>\n'
           '<a href="https://github.com/squid-protocol/apollo11-analysis">Source</a>\n</nav>\n</header>\n<main id="main">\n')
 FOOTER = (f'</main>\n<footer class="site-footer"><a href="{BASE}">Apollo 11, read from its code</a> · a GitGalaxy series · draft<br>'
-          'Apollo source: <a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a> transcription, commit b2608ca</footer>\n')
+          'Apollo source: <a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a> transcription, commit b2608ca · '
+          f'<a href="{BASE}blog/how-this-was-made.html">How this series was made</a> · <a href="https://github.com/squid-protocol">github.com/squid-protocol</a></footer>\n')
 INTERACTIVE = {'emulator', 'viewer', 'bugs', 'eggs', 'interpreter', 'lineage', 'memory'}
 
 # reading order and tracks, from the landing page's series list

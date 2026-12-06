@@ -164,45 +164,27 @@ How we checked: can we trust the numbers?
 </summary>
 <ul>
 <li><strong>The checks are ours and simple.</strong> They read the
-source text; they do not run the program. A team with a model checker or
-timing analysis would aim at the logic and timing faults these missed,
-and we did not try those tools.</li>
-<li><strong>We knew four answers.</strong> Two checks were designed
-around the <code>ZOOM</code> bugs and one around the two memory clashes,
-so those catches show only that the checks work. The 21 other faults are
-the fair test.</li>
+source text; they do not run the program. Model checkers and timing
+analysis, which aim at the faults these missed, were not tried. Writes
+through index registers, subroutines or the crew’s keyboard are
+invisible to them, and number scaling was not checked.</li>
+<li><strong>We knew four answers.</strong> Three checks were designed
+around the <code>ZOOM</code> bugs and the two memory clashes, so only
+the 21 other faults are a fair test.</li>
 <li><strong>The rules were written down first.</strong> Before running
-anything we committed the checks and how each flag would be scored (a
-<em>registration</em>), so the rules could not be tuned to the answer
-afterwards. Any later change is published as a dated <em>amendment</em>
-beside the original, not written over it.</li>
-<li><strong>Two corrections came after the run</strong>, both dated, one
-per bullet below.</li>
-<li><strong>Amendment 1</strong> read each “catch” by hand. Every flag
-the registered rule had scored as catching one of the 21 sat near the
-fault without pointing at it, so the fair test scores zero. It also
-credited the restart check with LNY-64’s restart entry, which the
-registered rule scored as a miss because the entry sits outside the
-fault’s listed lines.</li>
-<li><strong>Amendment 2</strong> fixed a gap in our scheduler list,
-which removed 5 false flags. It grouped the memory flags: they are pairs
-of names, and they fall into 87 groups, so the 166 questions are 57
-aliases, 22 task references and 87 memory groups. It also recorded the
-memory clash the checks missed, LNY-81, reported by Jack Garman, the
-NASA engineer who checked the alarm list before the 1202 call in <a
-href="04-program-alarm.html">Program Alarm</a>. The registered numbers
-(1,416 flags) are kept alongside.</li>
+anything we committed the checks and their scoring (a
+<em>registration</em>), so they could not be tuned to the answer. Later
+changes are dated <em>amendments</em> beside the original. Amendment 1
+read each “catch” by hand: every flag scored as catching one of the 21
+sat near the fault without pointing at it, so the fair test scores zero.
+Amendment 2 fixed a gap in the scheduler list (5 fewer flags) and
+grouped the memory flags; the registered numbers (1,416 flags) are kept
+alongside.</li>
 <li><strong>One person read the sample</strong>, 65 flags, without
-blinding: the reader knew what the study was testing, which can tilt the
-close calls. Weighted by how many flags each check raised, about seven
-in ten were harmless. The sample cannot rule out that up to about 17% of
-the memory flags, roughly 210, are real. (Of the 20 memory flags read,
-14 were harmless by design and 6 could not be settled from the code; 210
-is about 17% of 1,269, the 1,332 memory flags less the 63 that fall on
-the lines of a known fault.)</li>
-<li><strong>Some writes are invisible to the checks</strong>, such as
-writes through index registers, subroutines or the crew’s keyboard.
-Number scaling and overflow were not checked.</li>
+blinding: the reader knew what the study was testing, which can tilt
+close calls. About seven in ten were harmless, and the sample cannot
+rule out that up to about 17% of the memory flags, roughly 210, are
+real.</li>
 </ul>
 </details>
 <p>The <a
@@ -248,6 +230,10 @@ scoped to our alias check; restart, TRW, Eyles and LNY labels
 introduced; 16 keystrokes as one of three steps; “by our count”; LNY-64
 reading credit, LNY-81 miss and “about 210 of 1,269”
 disclosed.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-05 owner review
+notes: trust fold thinned (LNY-64 credit, LNY-81/Garman, the 57/22/87
+split, the 210 derivation cut; the invisible-writes caveat kept as one
+sentence).</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-05 series frame
 (blog/outlines/series-frame-2026-12-05.md): subtitle is now the post’s
 question; new opening on an engineer facing the 1,411 flags (publisher’s

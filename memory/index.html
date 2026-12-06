@@ -9,10 +9,10 @@
 <style>
 /* VOICE everyday explainer: who lives in each of the computer's 2,048 read/write cells
    IDEA a building directory: eight floors (banks) of 256 rooms; darker room = more tenants taking turns
-   COLOUR one-hue blue ramp for tenant count (sequential), grey for named-but-unused, DSKY panel for the detail card
+   COLOUR rainbow steps for tenant count, 1 blue -> 5 red (owner 2026-12-05), grey for named-but-unused, DSKY panel for the detail card
    TYPE IBM Plex Sans + IBM Plex Mono, as the twin and lineage viewers */
 :root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#111412);--ink:light-dark(#141814,#e4ebe4);--mute:light-dark(#5b665c,#9aa79b);--panel:#2b2f2d;--panel2:#363b38;--el:#8dffa8;--elmute:#b7c9bb;--paper:light-dark(#fdfefb,#131a15);--line:light-dark(#cfd8cc,#2b352d);--amber:#ffb020;
---t0:light-dark(#e3e7e1,#2a302b);--t1:light-dark(#b6d5f8,#0f4a96);--t2:light-dark(#6aabf1,#1b64be);--t3:light-dark(#257de0,#338ced);--t4:light-dark(#1b64be,#84b9f3);--t5:light-dark(#0e3d7e,#cce3fd);--sel:light-dark(#b25d00,#ffb020)}
+--t0:light-dark(#e3e7e1,#2a302b);--t1:light-dark(#2f63c8,#3d7be6);--t2:light-dark(#0e8fae,#1fb3d6);--t3:light-dark(#2e9a43,#45c35c);--t4:light-dark(#c98a06,#f0b429);--t5:light-dark(#d03b32,#ff5a4f);--sel:light-dark(#b25d00,#ffb020)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -66,7 +66,7 @@ details summary{cursor:pointer;font-weight:600}
 <body>
 <header>
 <h1>Two thousand words, many tenants: the Apollo 11 memory map</h1>
-<p class="lede">The Apollo Guidance Computer had 2,048 words of read/write ("erasable") memory, in eight banks of 256. Every square below is one word. The darker the square, the more separate jobs took turns living in it. Pick a square to see its tenants, the line in the source that put each one there, and the code that uses it.</p>
+<p class="lede">The Apollo Guidance Computer had 2,048 words of read/write ("erasable") memory, in eight banks of 256. Every square below is one word. Its colour says how many separate jobs took turns living in it, from blue (one) through green to red (five). Pick a square to see its tenants, the line in the source that put each one there, and the code that uses it.</p>
 </header>
 <main>
 <div class="bar">

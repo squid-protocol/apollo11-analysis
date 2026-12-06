@@ -77,33 +77,11 @@ W               ERASE   +161D
 ENDW            EQUALS  W +162D
 ```
 
-`ERASE +161D` means "this word and 161 more", 162 in all. The matrix is 9 by 9, and each entry is a double-precision number of two words: 9 × 9 × 2 = 162. Bank E5 holds 256 words, addresses 1400 to 1777, so `W` alone fills 162 of them, 1400 to 1641. `ENDW`, the next free word, is 1642.
+`ERASE +161D` means "this word and 161 more", 162 in all. The matrix is 9 by 9, and each entry is a double-precision number of two words: 9 × 9 × 2 = 162. Bank E5 holds 256 words, addresses 1400 to 1777, so `W` alone fills 1400 to 1641.
 
-**2. Who else is at 1400?** The landing's targets, loaded on the launch pad ([lines 1353-1359](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1353-L1359)):
+**2. How do the others move in?** By name, not by space. `TLAND EQUALS W` (above) gives the landing time the same address as `W`, and the factory test programs do the same with `AZIMUTH`, under a heading that says they "CAN OVERLAY W MATRIX" ([line 1595](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1595)). Run through Virtual AGC's assembler, all three names come out at E5,1400.
 
-```
-# ******* OVERLAY NUMBER 1 IN EBANK 5 *******
-
-#               W-MATRIX PADLOADS               (128D)
-
-# PLEASE RETAIN THE ORDER OF TLAND THRU JAPFG
-
-TLAND           EQUALS  W               # I(2)  NOMINAL TIME OF LANDING
-```
-
-and the factory test programs ([lines 1595-1599](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1595-L1599)):
-
-```
-# SYSTEM TEST ERASABLES.  CAN OVERLAY W MATRIX. (127D)
-
-# ******* OVERLAY NUMBER 0 IN EBANK 5 *******
-
-AZIMUTH         EQUALS  W               # 2
-```
-
-`EQUALS W` gives each name the same address as `W`. Run through Virtual AGC's assembler, all three come out at E5,1400. The padload block runs 128 words, 1400 to 1577, inside the matrix.
-
-**3. When does each tenant own the word?** On our reading: the pad loads `TLAND` and the landing uses it until touchdown; the rendezvous builds `W` there only after that. For the test programs the heading itself gives the rule: they may overlay the matrix.
+**3. When does each tenant own the word?** On our reading: the pad loads `TLAND` and the landing uses it until touchdown; the rendezvous builds `W` there only after that.
 
 </details>
 
@@ -240,7 +218,7 @@ Four of the five belong to rendezvous, the same phase of the flight, so phase al
 <details class="curious">
 <summary>For the curious: how the file shows W changing size</summary>
 
-**1. What does the command module's file say about `W`?** It names two places inside the matrix and one region at its end ([Comanche 055, lines 2465-2472](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2465-L2472)):
+**1. What does the command module's file say about `W`?** It marks a region at the matrix's end ([Comanche 055, lines 2465-2472](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2465-L2472)):
 
 ```
 # W-MATRIX STORAGE.                     (162D)
@@ -253,24 +231,9 @@ EMATRIX         =       W       +120D   # B(42E USED TO CONVERT W TO 6X6
 END-W           EQUALS  W       +162D   # **NEXT AVAILABLE LOC AFTER W MATRIX**
 ```
 
-**2. Where are they?** Erasable address 2400 is the first word of bank E5, so `W` runs from E5,1400. `9X9LOC1` at 2444 is 36 words in (44 octal); `9X9LOC2` at 2532 is 90 words in (132 octal). `EMATRIX`, 42 words "USED TO CONVERT W TO 6X6", is the last 42: words 120 to 161, and 120 + 42 = 162.
+**2. What are the two sizes?** A 9-by-9 matrix of two-word numbers is 9 × 9 × 2 = 162 words; a 6-by-6 one is 6 × 6 × 2 = 72. `EMATRIX`, the 42 words "USED TO CONVERT W TO 6X6", is the matrix's last 42: words 120 to 161, and 120 + 42 = 162.
 
-**3. What is the arithmetic of the two sizes?** A 9-by-9 matrix of two-word numbers is 162 words; a 6-by-6 one is 6 × 6 × 2 = 72.
-
-**4. Who moves in?** The rendezvous burn programs P32 and P33 put 26 words on the two named places ([Comanche 055, lines 2782-2787](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2782-L2787)):
-
-```
-# P32,P33 STORAGE OVERLAYING 9X9 W-MATRIX LOCATIONS     (26D)
-DELVEET1        EQUALS  9X9LOC1         # I(6) DELV FOR CSI
-RACT2           EQUALS  DELVEET1 +6     # I(6) POS. ACTIVE VEH. AT CDH TIME
-VACT2           EQUALS  9X9LOC2         # I(6) VEL. ACTIVE VEH. AT CDH TIME
-RACT1           EQUALS  VACT2   +6      # I(6) POS. ACTIVE VEH. AT CSI TIME
-T1TOT2          EQUALS  RACT1   +6      # I(2) TCDH - TCSI
-```
-
-That is 6 + 6 words at `9X9LOC1` and 6 + 6 + 2 at `9X9LOC2`: the 26 of the heading.
-
-**5. And the five-tenant word?** E5,1610 is 210 octal, 136 words, past the start of `W`: the 137th word, inside `EMATRIX`. So the word whose tenant depends on how the matrix is being used sits in the region set aside for converting it.
+**3. Where is the five-tenant word?** Erasable address 2400 is the first word of bank E5, so `W` starts at E5,1400. E5,1610 is 210 octal = 136 words past it: the 137th word, inside `EMATRIX`. The word whose tenant depends on how the matrix is being used sits in the region set aside for converting it.
 
 </details>
 
@@ -322,6 +285,7 @@ One of the lunar module's clocks counted from midnight on the 1 July before laun
 - [x] 2026-12-05 three-track pass: the re-asked question ("How did everything that changed in flight fit in 2,048 words?") cut from the hotel opening; closing (the ledger in the one file everyone edited) kept; Next teaser now the position comment from post 04 (SERVICER.agc:1065) instead of a paraphrase of its subtitle.
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: E1 paragraph reordered (VAC areas before the alarms) and its pointer moved from Math Against the Clock to Program Alarm, which owns the landing alarms; tenant definition rewritten and its repeat cut; overlays sentence, "not another name" and "could answer that" reworded; TRW 48-word sentence split; closing rule list in parentheses; Next teaser no longer previews 04's opening position comment (now the three-word clock from 04's middle). Rejected: none. Not done: E1 chart label and phone still (figure work); the "W's" curly quote is a render issue, not in the .md.
 - [x] 2026-12-05 text-dump pass: the opening's pad-load reasoning, the tag counts and heading quotes, the crowded-bank counts, LNY-66 and the 9X9/6X6 quotes moved into step-by-step folds; GSAV kept as the one main-text example; LNY-44 told in plain words; bank selection and CHKPOOH moved to footnotes; the FORTRAN/Keil paragraph reworded in plain words.
+- [x] 2026-12-05 owner review notes: folds thinned to one line each.
 - [x] 2026-12-05 technical folds: 'three jobs, one word' shows W's ERASE (1348-1351), the padload and system-test headings, 9×9×2 = 162 and the assembler's E5,1400 for W, TLAND and AZIMUTH; 'W changing size' shows Comanche's 9X9LOC1/9X9LOC2/EMATRIX (2465-2472) and the 26 P32/P33 words (2782-2787), with E5,1610 = word 137, inside EMATRIX. Rule counts, tenant method and Rankin folds relabelled How we counted. Listings tab-expanded.
 - [ ] Owner call: the three lessons are kept (outline) but rewritten as plain paragraphs; the HN review would cut them.
 - [ ] Trace W's 6x6 / 9x9 use through P20, P32-P35 to say exactly when E5,1610's tenants may use the word (the text says we have not).

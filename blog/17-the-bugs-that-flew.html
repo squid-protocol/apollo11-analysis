@@ -234,17 +234,12 @@ For the curious: the cancel that missed
 </summary>
 <p>Follow a burn under P40, the program for engine burns other than the
 landing, in which the engine fails.</p>
-<p><strong>1. What got booked?</strong> At ignition, the code books the
+<p><strong>1. What got booked?</strong> At ignition the code books the
 throttle-up task on the waitlist, the computer’s list of timed tasks,
 under the name <code>P40ZOOM</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L485-L488">lines
-485-488</a>):</p>
-<pre><code>                CA      ZOOMTIME
-                TC      WAITLIST
-                EBANK=  DVCNTR
-                2CADR   P40ZOOM</code></pre>
-<p><strong>2. What does <code>P40ZOOM</code> do?</strong> Five words
-that throttle up, then the three that close the step (<a
+485-488</a>).</p>
+<p><strong>2. Where do the two names sit?</strong> Five words apart (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L581-L590">lines
 581-590</a>):</p>
 <pre><code>P40ZOOM         CAF     BIT13
@@ -257,103 +252,30 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BA
 P40ZOOMA        TC      PHASCHNG
                 OCT     3
                 TCF     TASKOVER</code></pre>
-<p><code>THRUST</code> is a counter at address 55 (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L149">ERASABLE_ASSIGNMENTS.agc,
-line 149</a>). In <a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L581-L586">lines
-581-586</a>, <code>CAF BIT13</code> / <code>TS THRUST</code> puts octal
-10000 in it. Bit 4 of output channel 14 is “THRUST DRIVE ACTIVITY FOR
-DESCENT ENGINE” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INPUT_OUTPUT_CHANNEL_BIT_DESCRIPTIONS.agc#L120">INPUT_OUTPUT_CHANNEL_BIT_DESCRIPTIONS.agc,
-line 120</a>), so <code>WOR CHAN14</code> sends the counter’s pulses to
-the throttle.</p>
-<p><strong>3. Where do the two names sit?</strong> The assembler places
-each word at an address in fixed-memory bank 17:</p>
-<table>
-<thead>
-<tr class="header">
-<th>Address</th>
-<th>Word (octal)</th>
-<th>Source</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>2015</td>
-<td>34737</td>
-<td>P40ZOOM CAF BIT13</td>
-</tr>
-<tr class="even">
-<td>2016</td>
-<td>54055</td>
-<td>TS THRUST</td>
-</tr>
-<tr class="odd">
-<td>2017</td>
-<td>34750</td>
-<td>CAF BIT4</td>
-</tr>
-<tr class="even">
-<td>2020</td>
-<td>00006</td>
-<td>EXTEND</td>
-</tr>
-<tr class="odd">
-<td>2021</td>
-<td>05014</td>
-<td>WOR CHAN14</td>
-</tr>
-<tr class="even">
-<td>2022</td>
-<td>05353</td>
-<td>P40ZOOMA TC PHASCHNG</td>
-</tr>
-</tbody>
-</table>
-<p><code>ZOOM = P40ZOOMA</code> makes <code>ZOOM</code> mean 2022, five
-words past the task that was booked at 2015.</p>
-<p><strong>4. What did the cancel ask for?</strong> When the engine
-failed, the recovery code was meant to cancel that task. It asks to
-cancel <code>ZOOM</code> instead, under a comment that states the intent
-(<a
+<p>The five words from <code>P40ZOOM</code> set the throttle counter and
+connect it to the descent engine; <code>P40ZOOMA</code> only closes the
+step. The assembler puts <code>P40ZOOM</code> at address 2015 of
+fixed-memory bank 17 and <code>P40ZOOMA</code> at 2022, and
+<code>ZOOM = P40ZOOMA</code> makes <code>ZOOM</code> mean 2022.</p>
+<p><strong>3. What did the cancel ask for?</strong> <code>ZOOM</code>,
+under a comment that states the intent: “KILL ZOOM, IN CASE IT’S STILL
+TO COME” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L639-L640">lines
-639-640</a>):</p>
-<pre><code>                TC      KILLTASK        # KILL ZOOM, IN CASE IT&#39;S STILL TO COME
-                CADR    ZOOM</code></pre>
-<p>The assembler turns <code>CADR ZOOM</code> into the word 36022: bank
-17 times octal 2000 is 36000, plus 22 for the place in the bank.</p>
-<p><strong>5. Why did it miss?</strong> <code>KILLTASK</code> rebuilds
-the address from that word and compares it with each booked task (<a
+639-640</a>). The assembler turns <code>CADR ZOOM</code> into the word
+36022: bank 17 times octal 2000 is 36000, plus 22 for the place in the
+bank.</p>
+<p><strong>4. Why did it miss?</strong> <code>KILLTASK</code> rebuilds
+an address from that word and compares it with each booked task (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L1026-L1040">lines
-1026-1040</a>):</p>
-<pre><code>                TS      ITEMP3          # CADR IS IN A
-                MASK    LOW10
-                AD      BIT11
-                TS      ITEMP4          # GENADR OF TASK
-
-                CS      LOW10
-                MASK    ITEMP3
-                TS      ITEMP3          # FBANK OF TASK
-
-                ZL
-ADRSCAN         INDEX   L
-                CS      LST2
-                AD      ITEMP4          # COMPARE GENADRS
-                EXTEND
-                BZF     TSTFBANK        # IF THEY MATCH, COMPARE FBANKS</code></pre>
-<p>Worked through, in octal: 36022 masked with <code>LOW10</code>
-(01777) is 00022; plus <code>BIT11</code> (02000) is 02022. The waitlist
-holds 02015. The difference is 5, not zero, so the <code>BZF</code> does
-not branch, and the search moves on, to a label called
-<code>LETITLIV</code>. The kill routine’s own header says what happens
-next: “IF THE TASK IS NOT SCHEDULED, KILLTASK TAKES NO ACTION AND
-RETURNS WITH NO ALARM” (<a
+1026-1040</a>). In octal: 36022 masked with <code>LOW10</code> (01777)
+is 00022; plus <code>BIT11</code> (02000) is 02022. The waitlist holds
+02015. The difference is 5, not zero, so no task matches, and in the
+header’s words “KILLTASK TAKES NO ACTION AND RETURNS WITH NO ALARM” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L982">line
 982</a>). If the crew relit the engine, the leftover task could throttle
-it up early.</p>
-<p><strong>6. What was the crew told?</strong> The report gives the risk
-as a “Possible loss of attitude control” and the avoidance as waiting at
-least 12 seconds before pressing PRO, the proceed key.</p>
+it up early. The report gave the risk as a “Possible loss of attitude
+control” and the avoidance as waiting at least 12 seconds before
+pressing PRO, the proceed key.</p>
 </details>
 <h2 id="the-one-that-struck">The one that struck</h2>
 <p>One fault on the list did strike, during the landing itself. The
@@ -541,6 +463,10 @@ out of the first paragraph; the three-checks paragraph cut (post 14 is
 its home; the Next footer links it); viewer list moved above “Who found
 them, and why they flew”, which ends on “Each fault was fenced in”. New
 opening not yet reviewed.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-05 owner
+review notes: folds thinned to one line each (cancel fold: one listing,
+address table and KILLTASK listing folded into the worked
+octal).</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-05 technical
 folds: ‘how we got 25’ relabelled How we counted; new fold decodes
 Eyles’s 16 keystrokes (AVEGEXIT = 1252, LUNLAND = bank 31 address 2462,

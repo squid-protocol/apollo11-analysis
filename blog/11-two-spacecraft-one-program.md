@@ -152,38 +152,11 @@ WCALC           LXC,1   DLOAD*
 
 In the lunar module, `LOCSKIRT` first sets a flag for "no final roll" and then falls into its own `WCALC`.
 
-**2. How are the turning speeds stored?** As fractions of 22.5 degrees a second, the scale written after each `$`. `RATEINDX` picks one: 0, 2, 4 or 6, stepping two words at a time because each rate is a double word (`2DEC`). The command module's menu:
+**2. How are the turning speeds stored?** As fractions of 22.5 degrees a second, the scale written after each `$` in both menus ([Comanche055, lines 72-78](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L72-L78); [Luminary099, lines 66-75](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/GIMBAL_LOCK_AVOIDANCE.agc#L66-L75)). Work two of them:
 
-```
-ARATE           2DEC    .0022222222     # = .05 DEG/SEC
-
-                2DEC    .0088888889     # = .2 DEG/SEC
-                
-                2DEC    .0222222222     # = .5 DEG/SEC
-                
-                2DEC    .0888888889     # = 2 DEG/SEC                $22.5 DEG/SEC
-```
-
-<small>[Comanche055 `GIMBAL_LOCK_AVOIDANCE.agc`, lines 72-78](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L72-L78)</small>
-
-The lunar module's:
-
-```
-# THE FOUR SELECTABLE FREE FALL MANEUVER RATES SELECTED BY
-# LOADING RATEINDX WITH 0, 2, 4, 6, RESPECTIVELY
-
-ARATE           2DEC    .0088888888     # = 0.2 DEG/SEC         $ 22.5 DEG/SEC
-
-                2DEC    .0222222222     # = 0.5 DEG/SEC         $ 22.5 DEG/SEC
-                
-                2DEC    .0888888888     # = 2.0 DEG/SEC         $ 22.5 DEG/SEC
-                
-                2DEC    .4444444444     # = 10.0 DEG/SEC        $ 22.5 DEG/SEC
-```
-
-<small>[Luminary099 `GIMBAL_LOCK_AVOIDANCE.agc`, lines 66-75](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/GIMBAL_LOCK_AVOIDANCE.agc#L66-L75)</small>
-
-Check two: 2 ÷ 22.5 = 0.0888…, and 10 ÷ 22.5 = 0.4444…. The fastest rate is still under half of full scale, so there is room for the products that follow. Both versions then work out how long the turn takes: the angle times `ANGLTIME` (100 × 2<sup>-19</sup> = 0.000190735, written `100B-19`, a "FUDGE FACTOR TO CONVERT … MANEUVER ANGLE TO MANEUVER TIME", [Luminary099, lines 77-78](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/GIMBAL_LOCK_AVOIDANCE.agc#L77-L78)), divided by the chosen rate (`DMP DDV*`). The physics is just time = angle ÷ rate: a 90° turn takes 45 s at 2°/s, and 9 s at the lunar module's 10°/s.
+- 2 degrees a second is stored as 2 ÷ 22.5 = `.0888888889`, the command module's fastest choice.
+- 10 degrees a second is stored as 10 ÷ 22.5 = `.4444444444`, the lunar module's fastest. It is still under half of full scale, so the products that follow have room.
+- The turn time is angle ÷ rate: a 90° turn takes 45 s at 2°/s and 9 s at 10°/s.
 
 **3. What extra steps does the command module's take?** It turns the rates into its own control axes, with a ["ROTATION MATRIX FROM S/C AXES TO CONTROL"](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L83-L83). It adds an ["ATTITUDE ERROR BIAS TO PREVENT OVERSHOOT"](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/GIMBAL_LOCK_AVOIDANCE.agc#L65-L65). The lunar module's has neither.
 
@@ -202,7 +175,7 @@ The two programs reach those helpers through different doors. The lunar module u
 
 **2. Which does the command module use?** It never uses those three. It reaches the same conversion through others, `*SMNB*` and `*NBSM*`, from its sextant and burn code ([Comanche055 `P20-P25.agc`, line 1642](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P20-P25.agc#L1642-L1642)) and its [antenna code](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/S-BAND_ANTENNA_FOR_CM.agc#L73-L73).
 
-**3. What is behind the doors?** Six entry points, two to three instructions each, all funnelling into one routine, `AX*SR*T`, that does the actual rotation. The doors differ only in where the angles come from and which way to turn:
+**3. What is behind the doors?** Six entry points, two to three instructions each, all funnelling into one routine, `AX*SR*T`, that does the rotation. Three of them:
 
 ```
 CDU*SMNB        EXIT
@@ -214,37 +187,14 @@ TRG*SMNB        EXIT
 C*MM*N1         TC      MPACVBUF        # AX*SR*T EXPECTS VECTOR IN VBUF
                 CS      THREE           # SIGNAL FOR SM TO NB TRANSFORMATION
 C*MM*N2         TC      AX*SR*T
-                TC      INTPRET
-                VLOAD   RVQ
-                        VBUF
-
-CDU*NBSM        EXIT
-                TC      CDUTRIGS
-                TCF     C*MM*N3
-
-TRG*NBSM        EXIT
-                TC      CD*TR*GS
-C*MM*N3         TC      MPACVBUF        # FOR AX*SR*T
-                CA      THREE           # SIGNAL FOR NB TO SM TRANSFORMATION
-                TCF     C*MM*N2
 ...
 *SMNB*          EXIT
                 TCF     C*MM*N1
-
-*NBSM*          EXIT
-                TCF     C*MM*N3
 ```
 
-<small>[Luminary099 `POWERED_FLIGHT_SUBROUTINES.agc`, lines 179-200 and 212-216](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L179-L216); the command module's file has the same six doors at lines 192-231</small>
+<small>[Luminary099 `POWERED_FLIGHT_SUBROUTINES.agc`, lines 179-200 and 212-216](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L179-L216); the command module's file has the same doors at lines 192-231</small>
 
-Read it door by door:
-
-- `CDU*` doors first call `CDUTRIGS`, which reads the platform's gimbal angles live from the CDU counters and takes their sines and cosines.
-- `TRG*` doors call `CD*TR*GS` instead, which uses angles saved earlier at `CDUSPOT`, for instance the angles at the moment of a star mark.
-- The `*SMNB*` and `*NBSM*` doors skip the trigonometry altogether and reuse the last sines and cosines. The header says why: "JUST AS CD*TR*GS NEED BE CALLED ONLY ONCE FOR EACH SERIES OF TRANSFORMATIONS USING THE SAME ANGLES" ([lines 206-207](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L206-L207)), so a run of conversions pays for the sines once.
-- The direction is one number in the accumulator: `CS THREE` leaves −3 for stable member to navigation base, `CA THREE` leaves +3 for the reverse, and `AX*SR*T` reads the sign.
-
-So the lunar module's choice of `CDU*SMNB` and the command module's of `*SMNB*` is a choice of when to recompute the sines, not a different rotation.
+`CDU*SMNB` reads the gimbal angles live and takes their sines and cosines (`CDUTRIGS`); `TRG*SMNB` uses angles saved earlier, such as at a star mark; `*SMNB*` skips the trigonometry and reuses the last sines. `CS THREE` leaves −3 in the accumulator, the signal for stable member to navigation base. So the two spacecraft differ in when they recompute the sines, not in the rotation.
 
 </details>
 
@@ -378,7 +328,7 @@ GitGalaxy read every routine, call and jump in both programs. The rules are belo
 <details class="method">
 <summary>How we counted: the rules, and how much they move the answers</summary>
 
-**Code lines.** A code line is a line of source that is not blank and not only a comment. Each file is paired with one partner file in the other program, usually the file of the same name; renamed, split and merged files are paired by their content. The two files' lines are lined up in order, and a line counts as shared if it is found in the partner too. Here is how much the answer moves with the rule:
+**Code lines.** A code line is a line of source that is not blank and not only a comment. Each file is paired with one partner file in the other program (renamed and split files are paired by content), the two files' lines are lined up in order, and a line counts as shared if the partner has it too. How much the answer moves with the rule:
 
 | Way of counting | Command module code lines also in the lunar module's program |
 | --- | ---: |
@@ -387,12 +337,9 @@ GitGalaxy read every routine, call and jump in both programs. The rules are belo
 | Any matching line anywhere, order ignored (an upper bound) | about 64% |
 | Each file against a deliberately wrong partner (chance) | 1.1-1.5% |
 
-The gap between 45% and 51% is almost all renamed and split files, such as the rendezvous programs P32-P33, which the lunar module's program files as P32-P35. The separate recount gets the same 45% for same-named files. Under every rule, the vehicle-specific half of each program (autopilots, re-entry, landing) shares almost nothing with the other craft. That is what holds the total near half.
+**Links.** The 81% counts only links between the 967 routines both programs have under the same name: 1,861 of 2,297 are in both. A separate recount, written without GitGalaxy, draws routine boundaries two other ways and gets 79-85%; its report and scripts are in [`recount/`](../recount/README.md). <!-- EDITOR: post 11 (Frequent Flyers) links here for this reconciliation. Methods page: the recount's per-side figures (87-93%) are identical / one side, not identical / all, so they are not comparable with 81%. Still owed: a baseline, the identical-link share between two releases of the same line. -->
 
-**Links.** The 81% counts only links between the 967 routines both programs have under the same name. Of those 2,297 links, 1,861 are in both, 209 only in the command module and 227 only in the lunar module. The count leaves out every routine only one program has, every renamed routine, and what the instructions say. Which labels count as routines matters too. The separate recount, written without GitGalaxy, draws routine boundaries two other ways and gets 79-85% on the same measure. Its report and scripts are in [`recount/`](../recount/README.md). <!-- EDITOR: post 11 (Frequent Flyers) links here for this reconciliation. Methods page: the recount's per-side figures (87-93%) are identical / one side, not identical / all, so they are not comparable with 81%. Still owed: a baseline, the identical-link share between two releases of the same line. -->
-
-**Twins.** A shared name does not mean shared code. So we compared each of the 967 name pairs layer by layer: the instructions, the shape of the code, the comments, the data it touches, its calls and its place in the file. 690 pairs (71%) are full twins, matching on the code or on its shape. That is 82% in the system files and 50% in the mission code. At the other end, 45 pairs share nothing but a name. Comments held up better than code: where both routines have them, they match in 90% of pairs, against 76% for the code text. One reading is that a comment was kept as the specification while the code under it changed, but the source does not say so. <!-- EDITOR: full layer table (all / system / mission; calls 95%, data 91%, place 85%; the comment figure counts ties) goes to the methods page; twins/FINDING.md has it. ENEMA (78 lines vs 3) is a routine-boundary effect of the LM's new GOPROG2 label: methods page, not evidence. -->
-
+**Twins.** Of the 967 name pairs, 690 (71%) match on the code or on its shape, layer by layer; 45 share nothing but a name. <!-- EDITOR: full layer table (all / system / mission; calls 95%, data 91%, place 85%; the comment figure counts ties) goes to the methods page; twins/FINDING.md has it. ENEMA (78 lines vs 3) is a routine-boundary effect of the LM's new GOPROG2 label: methods page, not evidence. Cut 12-05 owner notes: 82%/50% system/mission split, comments 90% vs code 76% and the specification reading. -->
 
 </details>
 
@@ -413,6 +360,7 @@ By Apollo 9, MIT had written more than three times as much code as either comput
 
 ## Before publishing
 
+- [x] 2026-12-05 owner review notes: folds thinned to one line each (LOCSKIRT rate menus to one worked pair; doors listing cut to three doors; counting-rules fold: 82/50 split, comment-vs-code and link breakdown cut).
 - [x] 2026-12-05 text-dump pass: opening split into comment / two errors / Sundance-and-ancestor paragraphs with links on the quoted words; detail (per-file shares, mission-code shares, MIT's full list and Retread, LOCSKIRT internals, helper entry names, STCALL counts, renamed-file list) moved into step-style folds; wiring fold rebuilt as five questions.
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: opening now says what the hardware had (12 words per set in both; the command module's seven sets from Comanche055 ERASABLE_ASSIGNMENTS line 1646, the lunar module's eight), bare link labels replaced by program and line; Figure 1 text no longer claims an operating-system-then-missions order (the 100% block includes P21, P38-P39, P76); the 81% gets a plain "no baseline yet" sentence (none on the methods page); "The wiring, drawn" statistics moved into a For-the-curious fold; ending no longer echoes the opening (ends on Columbia's copy coming home); undocking still moved to the closing section; footer now hooks 12's middle (143,000 words) instead of its last line; four murky sentences rewritten (LOCSKIRT, renamed files, renamed routines, "under every rule"), "turn out to" cut, "traces the family tree" fixed; rejected: none. Figure 2 link counts (3,826 / 3,926) disagree with the table: the table's 3,869 / 3,960 is right (live/sym-vagc/sym_files.txt, BEFORE_AFTER.md); the figure is the figures fixer's.
 - [x] 2026-12-05 three-track pass: opening ends on the shared-ancestor sentence (the "This post follows…" line cut; the undocking moved to the close); closing now ends on the undocking scene and the uncorrected comment, not on a restatement of half and 81% (both stay in the body); teaser to Frequent Flyers now CALCTFF's 16 trips, so it no longer previews that post's opening.
