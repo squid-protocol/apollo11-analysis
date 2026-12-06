@@ -156,7 +156,8 @@ model)</h2>
 <p>By our estimate, the interpreter saved the lunar module between 3,200
 and 11,400 words of program memory.</p>
 <p>Why does it save anything? Interpretive code packs an operation into
-well under two words: about 1.4 on average in the lunar module (<a
+well under two words: about 1.4 on average in the lunar module, counting
+address words, or 0.73 operations per word (<a
 href="#how-it-worked-two-instructions-in-every-word">“How it
 worked”</a>, below, shows how). Native code, the real machine’s own
 instructions, needs several words for the same vector work.</p>
@@ -193,13 +194,12 @@ href="https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf">R-700,
 Vol. III</a>, p. 157). For an add, that is about nineteen times
 slower.</p>
 <p>Vector work took longer still. A cross product took about 5
-milliseconds: Muntz’s guide lists it at 4.90 (<a
+milliseconds (<a
 href="https://www.ibiblio.org/apollo/hrst/archive/1687.pdf">R-489</a>,
-p. 55). The code’s own comments price even the small pieces; the
+p. 55), and the code’s own comments price even the small pieces; the
 two-word multiply is “49 MCT = .573 MS.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L939">INTERPRETER.agc,
-line 939</a>). <a href="16-math-against-the-clock.html">Math Against the
-Clock</a> shows the programmers pricing whole routines the same way.</p>
+line 939</a>).</p>
 <details class="curious">
 <summary>
 For the curious: reading “.573 MS”, the two-word multiply
@@ -350,9 +350,6 @@ instruction works on gets a word of its own.</p>
 two instructions, runs a piece of real machine code for each, and comes
 back for the next word, until an <code>EXIT</code> drops back into
 ordinary machine code.</p>
-<p>Counting those address words, interpretive code averages about 1.4
-words per operation across the lunar module program (0.73 operations per
-word).</p>
 <details class="curious">
 <summary>
 For the curious: following one word through the interpreter
@@ -461,10 +458,6 @@ href="https://github.com/squid-protocol/gitgalaxy">GitGalaxy</a> scan;
 sorting each line into native, interpretive or data is our own script’s
 work.</p>
 </details>
-<p>The two spacecraft carried nearly the same interpreter; 99.6% of its
-code lines are the same in both, as <a
-href="11-two-spacecraft-one-program.html">Two Spacecraft, One Program</a>
-shows.</p>
 <h2 id="try-it">Try it</h2>
 <figure class="narrow-only">
 <a href="../interpreter/index.html#Luminary099/CONIC_SUBROUTINES/711"><img src="img/09-viewer-still.png" alt="The interpreter viewer open on line 711 of the lunar module's CONIC_SUBROUTINES, the KEPLOOP line: the listing marks almost every line orange for interpretive code, and the side panel takes the word 63545 octal apart into its two 7-bit opcodes, DLOAD first and DSQ second, each with a link to the native routine that runs it."></a>
@@ -526,6 +519,13 @@ program sharing the same words of memory, and the fix waited for the
 next version.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-06 tightening
+pass (owner: “delete the repeats and add in more folds”): the
+cross-product and two-word-multiply timings merged into one sentence
+(the Math Against the Clock pointer cut), the repeated 1.4-words line
+cut (its 0.73 figure moved to “What it saved”), and the 99.6%
+shared-interpreter line cut (Two Spacecraft, One Program owns it);
+nothing folded.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
 (blog/reviews/proofread/post02-computer-inside-2026-12-04.md): 2
 corrections; “Kepler loop” named where first used, one comma added to

@@ -51,15 +51,17 @@ During the powered descent, the crew could give up on the landing at any moment 
 
 The computer had to be ready for that from the first second of the burn. It used a *flag*, one bit in memory that one part of the program sets and another reads. When the descent engine is lit, the ignition code raises a flag called LETABORT, which says "an abort is possible now", with the comment "SET FLAG FOR P70-P71" ([BURN, BABY, BURN, lines 458-460](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L458-L460)). We searched the whole program for it, and that is the only place it is ever raised.
 
-While the flag is up, a small routine checks the two abort controls about four times a second, asking "IS AN ABORT STAGE COMMANDED?" and then "IS AN ABORT COMMANDED?" ([P70-P71.agc, lines 78-106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L78-L106)). The computer never starts an abort itself; a crewman has to press the button. Once one starts, an early line in the shared abort code reads "INSURE THAT THE ENGINE IS ON, IF ARMED." ([P70-P71.agc, line 162](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L162)).
+While the flag is up, a small routine checks the two abort controls about four times a second, asking "IS AN ABORT STAGE COMMANDED?" and then "IS AN ABORT COMMANDED?" ([P70-P71.agc, lines 78-106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L78-L106)). The computer never starts an abort itself; a crewman has to press the button.[^insure]
+
+[^insure]: Once an abort starts, an early line in the shared abort code reads "INSURE THAT THE ENGINE IS ON, IF ARMED." ([P70-P71.agc, line 162](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L162)).
 
 Behind the main computer stood a second one. The lunar module carried a smaller, separate computer built by TRW, the Abort Guidance System. If the main computer failed, it could still steer the spacecraft to orbit ([NASA, *Computers in Spaceflight*, ch. 2](https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch2-8.html)).
 
 ## The crew switches the exit off
 
-*Eagle* touched down at 4:17 PM Eastern on Sunday 20 July 1969 (mission elapsed time 102:45:39.9; [Mission Report](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf), Table 3-I). For the next few minutes the abort controls were still live. Houston's first decision was whether to stay at all, and at 102:47:09 Charlie Duke called "Eagle, you are Stay for T1" ([Apollo Lunar Surface Journal, landing](https://apollojournals.org/alsj/a11/a11.landing.html)).
+*Eagle* touched down at 4:17 PM Eastern on Sunday 20 July 1969 (mission elapsed time 102:45:39.9; [Mission Report](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf), Table 3-I). For the next few minutes the abort controls were still live.
 
-Then the crew selected the landing confirmation program, P68. Choosing a new program stops the navigation job, and with it the routine that watched the abort buttons ([FRESH_START_AND_RESTART.agc, lines 798-804](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L798-L804); [P70-P71.agc, lines 41-44](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L41-L44)). After some housekeeping, P68 reaches these lines:
+Then the crew selected the landing confirmation program, P68. After some housekeeping, P68 reaches these lines:
 
 ```
                 TC      INTPRET         # TO INTERPRETIVE AS TIME IS NOT CRITICAL
@@ -72,13 +74,26 @@ Then the crew selected the landing confirmation program, P68. Choosing a new pro
 
 The program notes it has time to spare, marks the spacecraft as on the surface, and takes the abort option away. P70 and P71 were written for a descent in progress, and the descent was over. If a crewman now tries to start either from the keyboard, the entry check asks "ARE THE ABORTS ENABLED?", finds they are not, and lights the operator error lamp ([P70-P71.agc, lines 381-399](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L381-L399)).
 
-The crew got ready for the other direction at once. Aldrin loaded the ascent program, P12, with the time of an early liftoff, in case Houston told them to leave. The crew also lined up the backup computer against the main one on the surface ([ALSJ, post-landing](https://apollojournals.org/alsj/a11/a11.postland.html)).[^align] PGNS was the main guidance system and AGS the backup. Armstrong later explained why: "We wanted to be able to get off (the Moon) on either PGNS or AGS without comm, if we had to." (ALSJ, post-landing commentary).
+The crew got ready for the other direction at once. They loaded the ascent program, P12, and lined up the backup computer against the main one, in case Houston told them to leave early.
 
-[^align]: At 102:50:59 Aldrin asked Houston how they would like the "AGS to PGNS align".
+<details class="curious">
+<summary>For the curious: the minutes after touchdown</summary>
+
+**1. What did Houston decide first?** Whether to stay at all. At 102:47:09 Charlie Duke called "Eagle, you are Stay for T1" ([Apollo Lunar Surface Journal, landing](https://apollojournals.org/alsj/a11/a11.landing.html)).
+
+**2. When did the computer stop watching the abort buttons?** When the crew selected P68. Choosing a new program stops the navigation job, and with it the routine that watched the abort buttons ([FRESH_START_AND_RESTART.agc, lines 798-804](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L798-L804); [P70-P71.agc, lines 41-44](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P70-P71.agc#L41-L44)).
+
+**3. How did the crew get ready to leave?** Aldrin loaded the ascent program, P12, with the time of an early liftoff, in case Houston told them to leave. The crew also lined up the backup computer against the main one on the surface ([ALSJ, post-landing](https://apollojournals.org/alsj/a11/a11.postland.html)). At 102:50:59 Aldrin asked Houston how they would like the "AGS to PGNS align". PGNS was the main guidance system and AGS the backup.
+
+**4. Why line up the backup?** Armstrong later explained: "We wanted to be able to get off (the Moon) on either PGNS or AGS without comm, if we had to." (ALSJ, post-landing commentary).
+
+</details>
 
 ## One engine
 
-The guidance had a backup. The engine did not. The ascent stage had one engine, and the descent stage and its engine would stay on the Moon. NASA made the engine as simple as it could. A 1966 NASA description of the Apollo engines says "The engines are pressure-fed to eliminate complexities associated with pump fed engines." There are no pumps to fail. Helium pressure pushes the propellants into the chamber, and the two propellants ignite on contact with each other (NASA Manned Spacecraft Center, [*Apollo Spacecraft Liquid Primary Propulsion Systems*](https://ntrs.nasa.gov/api/citations/19700026405/downloads/19700026405.pdf), Working Paper No. 1195, 1966, pp. 2-3).
+The guidance had a backup. The engine did not. The ascent stage had one engine, and the descent stage and its engine would stay on the Moon. NASA made the engine as simple as it could. There are no pumps to fail. Helium pressure pushes the propellants into the chamber, and the two propellants ignite on contact with each other.[^engine]
+
+[^engine]: A 1966 NASA description of the Apollo engines says "The engines are pressure-fed to eliminate complexities associated with pump fed engines." (NASA Manned Spacecraft Center, [*Apollo Spacecraft Liquid Primary Propulsion Systems*](https://ntrs.nasa.gov/api/citations/19700026405/downloads/19700026405.pdf), Working Paper No. 1195, 1966, pp. 2-3).
 
 <!-- EDITOR: the working paper describes all three Apollo primary engines in 1966, before Apollo 11's hardware was final. Owner may want a flight-era LM document for "one ascent engine" (post 1 also says "its one ascent engine"). The doubled-moving-parts sentence was cut: the paper's exceptions are for the descent engine, and it says nothing specific to the ascent engine. -->
 
@@ -90,7 +105,14 @@ On Apollo 11 the ascent engine fired for 435 seconds, a little over seven minute
 
 The computer had no sensor on the engine. It knew the engine was working only from the push. Every two seconds during a burn, the navigation job (SERVICER; [Math Against the Clock](16-math-against-the-clock.md) explains its beat) reads the accelerometers and works out how much speed the spacecraft has gained since the last pass. A short check inside it, which the code calls DVMON, compares that gain with a threshold that P12 sets before liftoff ([P12.agc, line 62](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P12.agc#L62)).
 
-Once the engine has shown real thrust, the check allows two weak passes in a row and no more: "ALLOW TWO PASSES MAXIMUM NOW THAT ... THRUST HAS BEEN DETECTED." ([SERVICER.agc, lines 280-282](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L280-L282)). While thrust is low, the steering stops and the spacecraft is told to stop turning ([SERVICER.agc, lines 331-333](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L331-L333)). When the two passes are used up, the check starts the failure job:
+Once the engine has shown real thrust, the check allows two weak passes in a row and no more: "ALLOW TWO PASSES MAXIMUM NOW THAT ... THRUST HAS BEEN DETECTED." ([SERVICER.agc, lines 280-282](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L280-L282)). While thrust is low, the steering stops and the spacecraft is told to stop turning ([SERVICER.agc, lines 331-333](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L331-L333)). When the two passes are used up, the check starts the failure job.
+
+It starts one failure job and no more, puts it ahead of the navigation job that noticed the trouble, and saves a checkpoint so a restart won't lose it.
+
+<details class="curious">
+<summary>For the curious: how the check starts COMFAIL, instruction by instruction</summary>
+
+The check's own lines:
 
 ```
 LOTHRUST        TC      QUIKFAZ5
@@ -110,11 +132,6 @@ LOTHRUST        TC      QUIKFAZ5
 ```
 
 <small>[SERVICER.agc, lines 309-322](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L309-L322)</small>
-
-It starts one failure job and no more, puts it ahead of the navigation job that noticed the trouble, and saves a checkpoint so a restart won't lose it.
-
-<details class="curious">
-<summary>For the curious: how the check starts COMFAIL, instruction by instruction</summary>
 
 **1. Why only one?** `CCS PHASE4` reads the restart phase of group 4, the group COMFAIL belongs to. `CCS` jumps by sign. A positive phase means group 4 already has work registered, so the check leaves: "YES WON'T NEED ANOTHER." A phase of zero means the group is idle, and `CCS` skips ahead to set it.
 
@@ -227,14 +244,12 @@ Of COMFAIL's 44 lines, we counted 31 instructions by hand: lines that tell the c
 
 COMFAIL2, read with its own comments, does six things ([lines 635-654](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L635-L654)):
 
-1. It cancels a pending step that throttles the descent engine up: "KILL ZOOM, IN CASE IT'S STILL TO COME" ([line 639](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L639)).
+1. It cancels a pending step that throttles the descent engine up, which may still be waiting because COMFAIL serves the landing too ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) tells ZOOM's story): "KILL ZOOM, IN CASE IT'S STILL TO COME" ([line 639](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L639)).
 2. It commands the engine off.
 3. It sets "THE DRIFT BIT FOR THE DAP" ([line 643](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L643)), so the autopilot lets the spacecraft drift instead of fighting to hold it.
 4. It switches to the "OTHER RCS SYSTEM" ([line 646](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L646)) of small steering thrusters.
 5. It turns on ullage, a gentle push from those thrusters that settles the propellants at the bottom of their tanks.
 6. It starts the ignition countdown again, five seconds before ignition.
-
-The first step is there because COMFAIL serves the landing too, so the ZOOM step may still be waiting ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) tells ZOOM's story).
 
 COMFAIL2 commands the engine off only after the crew has said it failed.[^offpaths]
 
@@ -242,7 +257,7 @@ COMFAIL2 commands the engine off only after the crew has said it failed.[^offpat
 
 The new countdown hands the decision back to the crew a second time. For the ascent, its display is Verb 99, "PLEASE ENABLE ENGINE" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc, line 278](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L278); [BURN, BABY, BURN, lines 363-389](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L363-L389)). Five seconds later the ignition code checks "HAS ASTRONAUT RESPONDED ... TO OUR ENGINE ENABLE REQUEST?" before it does anything ([lines 417-418](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L417-L418)). The computer offers one more try at lighting the engine, and asks permission for it.
 
-Nothing in COMFAIL tries to work out what went wrong with the engine. If the relight failed too, the software had nothing more to offer. Getting off the Moon then depended on the engine and on the crew's own controls. Armstrong described a last-resort plan without either computer: "We did have an open-loop program for going up into orbit without (either) PGNS or AGS, but we didn't have a lot of confidence in our ability to get into a safe orbit with that." (ALSJ, post-landing commentary).
+Nothing in COMFAIL tries to work out what went wrong with the engine. If the relight failed too, the software had nothing more to offer. Getting off the Moon then depended on the engine and on the crew's own controls. Armstrong described a last-resort plan without either computer, the main one (PGNS) or the backup (AGS): "We did have an open-loop program for going up into orbit without (either) PGNS or AGS, but we didn't have a lot of confidence in our ability to get into a safe orbit with that." (ALSJ, post-landing commentary).
 
 ## Liftoff
 
@@ -259,6 +274,7 @@ Christmas Day 1968, on the way home from the Moon, Jim Lovell types 01 one step 
 
 ## Before publishing
 
+- [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the separate ZOOM sentence (now a clause in COMFAIL2 step 1); folded "Stay for T1", the P68 abort-monitor stop, the P12 load, the AGS align and Armstrong's reason into a new "minutes after touchdown" fold; moved the LOTHRUST listing into the COMFAIL-start fold; moved the "INSURE THAT THE ENGINE IS ON" line and the 1966 pressure-fed quote to footnotes.
 - [x] 2026-12-05 owner review notes: folds thinned to one line each.
 - [x] 2026-12-05 technical folds: COMFAIL fold decodes CCS PHASE4, OCT 00374 bit by bit against PHASCHNG's TL0 00P PPP PPP GGG format (group 4, phase 37 = 4.37SPOT, RESTART_TABLES 252-254), the checkpoint-before-request order, and FINDVAC vs NOVAC (EXECUTIVE 138-213: NOVAC skips the VAC search ending in 1201, still needs a core set, 1202); code blocks re-expanded at 8-column tabs.
 - [x] 2026-12-05 text-dump pass: COMFAIL start explained in one sentence with a three-step fold (one job, checkpoint, priority 25 over 20); liftoff leads with Aldrin's count and ABORT STAGE, 435 s repeat dropped, citations to a footnote; align time and quote to a footnote; COMFAIL2 as a numbered list, Carry On detail to a footnote; flag defined before LETABORT.

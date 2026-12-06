@@ -90,21 +90,15 @@ wrong.</li>
 <li><strong>Language and checking:</strong> what the program is written
 in, and how it is checked.</li>
 </ol>
-<p>For each, we compare the flown program with how flight software is
-built now, and say what stayed, what hardware retired, and what modern
-teams added. The scorecard comes near the end, in “Where the bottleneck
-went”.</p>
 <h2 id="scheduling-priority-with-the-timetable-coming-back">Scheduling:
 priority, with the timetable coming back</h2>
 <p>The lunar module’s computer ran two kinds of work (<a
 href="16-math-against-the-clock.html">Math Against the Clock</a> has the
-details). A <em>task</em> was a short piece of code booked for a set
-time; a hardware timer interrupted whatever was running to start it. A
-<em>job</em> was a longer calculation with a priority number, managed by
-a part of the program called the Executive. Jobs gave way to more urgent
-jobs only at points where their code checked for a waiting switch. Where
-two jobs could not safely share working memory, the program made the
-second one wait.</p>
+details). Short <em>tasks</em> started on a hardware timer. Longer
+<em>jobs</em> ran by priority under a part of the program called the
+Executive, and gave way only at points where their code checked for a
+waiting switch. Where two jobs could not safely share working memory,
+the program made the second one wait.</p>
 <details class="curious">
 <summary>
 For the curious: one lock in the flown program, and how it could stall
@@ -292,27 +286,37 @@ build differently</h2>
 <ul>
 <li><strong>Spare computers.</strong> The lunar module carried one main
 computer and a separate, simpler Abort Guidance System that could abort
-a landing and fly the ascent if the main one failed. The Space Shuttle
-went further, with four computers running the same software and
-comparing results, plus a fifth running separately written backup
-software. Crewed and critical spacecraft still fly redundant
-computers.</li>
+a landing and fly the ascent if the main one failed. Crewed and critical
+spacecraft still fly redundant computers.</li>
 <li><strong>Safe mode.</strong> For most faults, Apollo’s programmers
 chose to keep going (<a href="12-carry-on.html">Carry On</a>). A robotic
 spacecraft today usually does the opposite, except during events such as
 a landing or an orbit insertion. It stops what it is doing, turns to
-keep its power and its radio link to Earth, and waits for
-instructions.</li>
+keep its power and its radio link to Earth, and waits for instructions.
+A crewed vehicle today would be the fairer comparison, and we did not
+make it.</li>
 <li><strong>Walls between programs.</strong> Partitioned avionics gives
 each application its own memory and its own slice of time, so one cannot
-starve or overwrite another. That would not have stopped the rendezvous
-radar, which stole cycles in the hardware below any software. It does
-stop the software version of the same problem.</li>
+starve or overwrite another.</li>
 <li><strong>Checking tools.</strong> Model checkers explore every
 ordering of concurrent events in a model of the design, which is where
 timing bugs hide, and Holzmann’s SPIN is one. Static analyzers and code
 generated from verified models also catch faults before flight.</li>
 </ul>
+<details class="curious">
+<summary>
+For the curious: the Shuttle’s five computers, and what walls would not
+have stopped
+</summary>
+<p><strong>1. How far did spare computers go?</strong> The Space Shuttle
+went further than the lunar module, with four computers running the same
+software and comparing results, plus a fifth running separately written
+backup software.</p>
+<p><strong>2. Would walls between programs have stopped Apollo 11’s
+alarms?</strong> No. They would not have stopped the rendezvous radar,
+which stole cycles in the hardware below any software. They do stop the
+software version of the same problem.</p>
+</details>
 <p>All four are built around Apollo’s design. Memory owned before
 flight, the checkpoints and the restart, and the plan for what to drop
 are all still there, and a priority scheduler still runs beneath the
@@ -326,6 +330,45 @@ the cheapest modern technique that would have caught each one before
 flight, if the team did not already know about the fault. No person
 repeated the sort to check it.
 <!-- EDITOR: methods page and research/fault-sort/ record no human check of the sort; owner to confirm this sentence or name the person who checked it. --></p>
+<figure class="scroll-x">
+<img src="img/19-fault-sort.svg" width="100%" alt="By the majority of three AI readers, modern tools reach 13 of the 25 faults that flew: 4 by a modern language, 4 by an analyzer or contracts, 5 by model checking. 11 needed someone who knew the intended behavior, and 1 was a design choice. Of the 4 faults the previous post's checks caught, 2 fall to an analyzer, 1 to model checking and 1 needs the intended behavior.">
+<figcaption>
+The 25 flown faults in the same squares as the figure in
+<a href="18-would-modern-tooling-have-helped.html">the previous post</a>,
+coloured by the cheapest technique the majority of three AI readers (two
+Claude agents, one Gemini agent) named for each. An outline marks the 4
+the previous post’s three checks caught. Drawn by
+<code>tools/fault_waffle.py</code> from research/fault-sort/score.json.
+</figcaption>
+</figure>
+<p>Modern tools reach about half the faults, 11 to 13 of 25.</p>
+<p>What they reach depends on the tool. A modern language or an analyzer
+catches mostly faults born of 1960s tricks, such as two programs sharing
+cells to save memory. Model checking catches restart and timing faults,
+but someone must first write a model of the design. The other 11 needed
+someone who knew what the program was supposed to do, such as a radar
+check that raised a false alarm during a routine zeroing.</p>
+<p>The count favors the tools. The 25 are only the faults that got past
+MIT’s testing, and the readers knew each one had been found.</p>
+<details class="method">
+<summary>
+How we counted: how the sort was run
+</summary>
+<p><strong>1. Who were the readers?</strong> Three AI models, each
+working alone: two Claude agents and one Gemini agent.</p>
+<p><strong>2. What was fixed before they started?</strong> The
+categories and the scoring were written down before any reader started
+(<a
+href="methods/13-the-bugs-that-flew.html#the-fault-sort-post-15">methods</a>).</p>
+<p><strong>3. How often did they agree?</strong> On 22 of the 25 faults.
+The Gemini reader agreed with each Claude reader at least as often as
+the two Claude readers agreed with each other.</p>
+<p><strong>4. What else fell into each group?</strong> Among the
+language and analyzer catches was a jump that lands in the middle of the
+wrong kind of code. Among the faults that needed the intended behavior
+were a wrong alarm class and a deadband left over from an earlier
+phase.</p>
+<p><strong>5. What were the counts?</strong></p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -367,59 +410,31 @@ repeated the sort to check it.
 </tr>
 </tbody>
 </table>
-<figure class="scroll-x">
-<img src="img/19-fault-sort.svg" width="100%" alt="By the majority of three AI readers, modern tools reach 13 of the 25 faults that flew: 4 by a modern language, 4 by an analyzer or contracts, 5 by model checking. 11 needed someone who knew the intended behavior, and 1 was a design choice. Of the 4 faults the previous post's checks caught, 2 fall to an analyzer, 1 to model checking and 1 needs the intended behavior.">
-<figcaption>
-The 25 flown faults in the same squares as the figure in
-<a href="18-would-modern-tooling-have-helped.html">the previous post</a>,
-coloured by the cheapest technique the majority of three AI readers (two
-Claude agents, one Gemini agent) named for each. An outline marks the 4
-the previous post’s three checks caught. Drawn by
-<code>tools/fault_waffle.py</code> from research/fault-sort/score.json.
-</figcaption>
-</figure>
-<p>Modern tools reach about half the faults, 11 to 13 of 25.</p>
-<p>What they reach depends on the tool. A modern language or an analyzer
-catches mostly faults born of 1960s tricks, such as two programs sharing
-cells to save memory. Model checking catches restart and timing faults,
-but someone must first write a model of the design. The other 11 needed
-someone who knew what the program was supposed to do, such as a radar
-check that raised a false alarm during a routine zeroing.</p>
-<p>The count favors the tools. The 25 are only the faults that got past
-MIT’s testing, and the readers knew each one had been found.</p>
-<details class="method">
-<summary>
-How we counted: how the sort was run
-</summary>
-<p><strong>1. Who were the readers?</strong> Three AI models, each
-working alone: two Claude agents and one Gemini agent.</p>
-<p><strong>2. What was fixed before they started?</strong> The
-categories and the scoring were written down before any reader started
-(<a
-href="methods/13-the-bugs-that-flew.html#the-fault-sort-post-15">methods</a>).</p>
-<p><strong>3. How often did they agree?</strong> On 22 of the 25 faults.
-The Gemini reader agreed with each Claude reader at least as often as
-the two Claude readers agreed with each other.</p>
-<p><strong>4. What else fell into each group?</strong> Among the
-language and analyzer catches was a jump that lands in the middle of the
-wrong kind of code. Among the faults that needed the intended behavior
-were a wrong alarm class and a deadband left over from an earlier
-phase.</p>
 </details>
 <p>A better language buys fewer bugs of some kinds. It buys no memory
 and no machine time, and those were Apollo’s bottlenecks. The faults
-that hurt modern missions include the old kinds too. Ariane 5 broke up
-in 1996 when a number too large for its 16-bit slot overflowed in reused
-code, and both inertial units failed the same way because they ran the
-same software. Mars Climate Orbiter was lost in 1999 when one team’s
-software produced pound-seconds and another’s expected newton-seconds.
-Apollo’s programmers fought those same two kinds of mistake by hand, in
-the scale notes in the margins of their code (<a
-href="15-every-bit-had-a-price.html">Every Bit Had a Price</a>). Reuse was
-Apollo’s habit too: most of Apollo 11’s code was already in earlier
-missions’ programs (<a href="07-frequent-flyers.html">Frequent
-Flyers</a>), and reused code still flies, at the cost Ariane 5
-showed.</p>
+that hurt modern missions include the old kinds too. Ariane 5 (1996, an
+overflow in reused code) and Mars Climate Orbiter (1999, pound-seconds
+where newton-seconds were expected) were lost to the two kinds of
+mistake Apollo’s programmers fought by hand, in the scale notes in the
+margins of their code (<a href="15-every-bit-had-a-price.html">Every Bit
+Had a Price</a>).</p>
+<details class="curious">
+<summary>
+For the curious: two modern losses to the old kinds of mistake
+</summary>
+<p><strong>1. What happened to Ariane 5?</strong> It broke up in 1996
+when a number too large for its 16-bit slot overflowed in reused code,
+and both inertial units failed the same way because they ran the same
+software.</p>
+<p><strong>2. And to Mars Climate Orbiter?</strong> It was lost in 1999
+when one team’s software produced pound-seconds and another’s expected
+newton-seconds.</p>
+<p><strong>3. Did Apollo reuse code too?</strong> Reuse was Apollo’s
+habit too: most of Apollo 11’s code was already in earlier missions’
+programs (<a href="07-frequent-flyers.html">Frequent Flyers</a>), and
+reused code still flies, at the cost Ariane 5 showed.</p>
+</details>
 <h2 id="where-the-bottleneck-went">Where the bottleneck went</h2>
 <p>Here is the scorecard: each part of Apollo 11’s design beside how
 flight software is built today.</p>
@@ -494,31 +509,27 @@ flight software is built today.</p>
 </tr>
 </tbody>
 </table>
-<p>Hardware retired the practices built to save memory and time. The
-interpreter that let a third of the program fit in memory, at about a
-twentieth of the speed (<a href="09-computer-inside.html">A Computer
-Inside the Computer</a>), gave way to compiled code; spacecraft still
-fly interpreters, now for command scripts that operators write.
-Floating-point hardware took over most of the hand-placed binary
+<p>Hardware retired the practices built to save memory and time.
+Compiled code replaced the interpreter (<a
+href="09-computer-inside.html">A Computer Inside the Computer</a>),
+floating-point hardware took over most of the hand-placed binary
 points,<a href="#fn3" class="footnote-ref" id="fnref3"
-role="doc-noteref"><sup>3</sup></a> and placing them by hand survives
-mainly on small chips. Wider addresses ended memory banks and abundant
-memory ended overlays. Planning which programs share each word of memory
-is a lost art.</p>
-<p>On spacecraft with no crew, the line between the machine and its
-people has moved. Apollo 11’s computer kept flying through five alarms
-and left the go or abort call to a guidance officer in Houston. A
-robotic spacecraft more often goes into safe mode when something serious
-goes wrong, and waits for Earth to answer. A crewed vehicle today would
-be the fairer comparison, and we did not make it.</p>
-<p>MIT’s record-keeping and outside review now have formal homes. MIT
-tracked its faults on typed anomaly reports and change requests, and its
-programmers signed routines in the margins (<a
+role="doc-noteref"><sup>3</sup></a> wider addresses ended memory banks
+and abundant memory ended overlays. Planning which programs share each
+word of memory is a lost art.</p>
+<p>The outside reading TRW’s engineers gave MIT’s listings now has a
+NASA home of its own, the Independent Verification and Validation
+facility founded in 1993.</p>
+<details class="curious">
+<summary>
+For the curious: where MIT’s records live now
+</summary>
+<p>MIT’s record-keeping now has a formal home too. MIT tracked its
+faults on typed anomaly reports and change requests, and its programmers
+signed routines in the margins (<a
 href="10-the-people-in-the-code.html">The People in the Code</a>). A team
-today keeps both records in version control and an issue tracker. The
-outside reading TRW’s engineers gave MIT’s listings now has a NASA home
-of its own, the Independent Verification and Validation facility founded
-in 1993.</p>
+today keeps both records in version control and an issue tracker.</p>
+</details>
 <p>The two fixes traveled differently. Apollo 11’s lunar module could
 not take new code in flight, because its program was woven into rope.
 Pathfinder’s fix went up from JPL as a patch that changed one setting.
@@ -544,6 +555,15 @@ The map of all fifteen posts, and the 36,864 woven words where the
 teardown began.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><label><input type="checkbox" checked="" />2026-12-06 tightening
+pass (owner: “delete the repeats and add in more folds”): cut the
+roadmap paragraph, the repeated safe-mode paragraph (its
+crewed-comparison admission moved onto the Safe mode bullet) and the
+prose that restated the scorecard’s hardware rows; trimmed the
+tasks-and-jobs recap; folded the fault-sort table into “How we counted”,
+and the Shuttle’s computers, the radar caveat, the Ariane 5 and Mars
+Climate Orbiter details with the reuse callback, and MIT’s
+record-keeping into three new “For the curious” folds.</label></li>
 <li><label><input type="checkbox" checked="" />Owner 2026-12-04: title
 “Does the Apollo 11 Architecture Stand Up to Modern-Day
 Standards?”.</label></li>
@@ -793,8 +813,8 @@ role="doc-backlink">↩︎</a></p></li>
 software”, programs designed so that crashing and restarting is the
 normal way to recover.<a href="#fnref2" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>Its number format was standardized as IEEE 754 in
-1985.<a href="#fnref3" class="footnote-back"
+<li id="fn3"><p>The floating-point number format was standardized as
+IEEE 754 in 1985.<a href="#fnref3" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>

@@ -171,9 +171,6 @@ cycle, 11.72 microseconds:</p>
 <p>Grumman’s later tests found the most it actually lost was 13.36%
 (Eyles): the “about 13%” above.</p>
 </details>
-<p>Eyles, who had once called it a checklist error himself, wrote in
-2004 that the switch settings “should not have caused any problem”. The
-fault was in the interface document.</p>
 <h2 id="how-small-the-margin-was">How small the margin was</h2>
 <p>The descent ran on a two-second beat. Every two seconds the computer
 read its accelerometers, worked out where it was and steered: one
@@ -256,12 +253,8 @@ one. It becomes a stub, still holding its core set and its VAC area.</p>
 How much of every two seconds the landing needed: the computer’s own
 work plus the 13% the radar was taking. Above the 100% line there is
 more work than time, and that is where all five alarms fall. The levels
-are Eyles’s estimates and are bounds (under 98%, 103% or more), not
-measurements; the arrows show which way each bound points. Alarm and
-phase times are from the Mission Report; the moment Aldrin called up the
-display is approximate (Eyles). In P66 Eyles says the load eased but
-gives no figure. Drawn by <code>tools/fig_spare_time.py</code> from the
-numbers in this post.
+are Eyles’s estimates, drawn as bounds, and the moment Aldrin called up
+the display is approximate.
 </figcaption>
 </figure>
 <table>
@@ -569,7 +562,9 @@ drain came from the rendezvous radar’s counters.</li>
 planned restart, and guidance kept running.</li>
 <li><strong>“It was a checklist error.”</strong> The switch setting was
 intended; the fault was an interface document that required matching
-frequency but not phase (Eyles).</li>
+frequency but not phase (Eyles). Eyles, who had once called it a
+checklist error himself, wrote in 2004 that the switch settings “should
+not have caused any problem”.</li>
 <li><strong>“The computer had seven job slots.”</strong> The lunar
 module’s program for Apollo 11 had eight; a stale comment in the code
 still says seven (<a href="11-two-spacecraft-one-program.html">Two
@@ -589,8 +584,13 @@ p. 13-1).</p>
 computer setting, zero the radar’s counters. Eyles wrote the change
 request three days after the landing, and it flew four months later.<a
 href="#fn3" class="footnote-ref" id="fnref3"
-role="doc-noteref"><sup>3</sup></a> Apollo 12’s program checks the
-switch on every pass of its timer routine:</p>
+role="doc-noteref"><sup>3</sup></a></p>
+<details class="curious">
+<summary>
+For the curious: how six instructions zero the counters
+</summary>
+<p>Apollo 12’s program checks the switch on every pass of its timer
+routine:</p>
 <pre><code>NORRGMON        CA              RADMODES                        # IF SELECT SWITCH IS NOT IN LGC, SEND RR
                 MASK            AUTOMBIT                        #  CDU ZERO BIT TO PREVENT MEMORY CYCLE
                 CCS             A                               #  SNATCHING BY MANIC RR CDUS.  BIT2 OF
@@ -600,10 +600,10 @@ switch on every pass of its timer routine:</p>
 <p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/T4RUPT_PROGRAM.agc#L1278-L1283">Luminary
 116, T4RUPT_PROGRAM.agc, lines 1278-1283</a></small></p>
-<details class="curious">
-<summary>
-For the curious: how six instructions zero the counters
-</summary>
+<p>“Manic RR CDUs” is the radar’s angle counters, the same ones that
+stole the time on Apollo 11. The credit, “HUGH B-S”, is most likely Hugh
+Blair-Smith, who appears in <a href="06-the-fourth-astronaut.html">The
+Fourth Astronaut</a>.</p>
 <p>Follow <code>NORRGMON</code> once with the switch away from the
 computer setting, and once with it there.</p>
 <p><strong>1. What does it read?</strong> <code>RADMODES</code> is a
@@ -630,10 +630,6 @@ line 80</a>): the radar’s angle counters held at zero. The test and the
 fix share one instruction: that is the trick the comment above credits
 to Hugh B-S.</p>
 </details>
-<p>“Manic RR CDUs” is the radar’s angle counters, the same ones that
-stole the time on Apollo 11. The credit, “HUGH B-S”, is most likely Hugh
-Blair-Smith, who appears in <a href="06-the-fourth-astronaut.html">The
-Fourth Astronaut</a>.</p>
 <p>Today, a 10% margin on compute is considered bad. It is the kind of
 number that parks a project, in reports that say things like “the
 technology does not yet support the goals” or “the risk to human life
@@ -655,6 +651,13 @@ A programmer who found a hole in the jet monitor, judged it “QUITE
 REMOTE, BUT NOT IMPOSSIBLE”, and wrote the cure into his comment.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-06 tightening
+pass (owner: “delete the repeats and add in more folds”): spare-time
+caption cut to three sentences (the bounds’ figures, the arrows note,
+the Mission Report credit, the P66 note and the script credit dropped);
+the repeated interface-document sentence cut and Eyles’s “should not
+have caused any problem” moved into the myths fold; the NORRGMON listing
+and the Hugh B-S credit moved into the NORRGMON fold.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-06 owner’s
 notes on the print proof (edited copy of proof 06): banner and caption
 no longer say “GO” at the first 1202 (the Go came 31 s later); “How

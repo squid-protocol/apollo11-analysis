@@ -88,7 +88,7 @@ Before the code, try it yourself. For each of these failures, which the lunar mo
 <details>
 <summary>What the program that flew did</summary>
 
-1. **Carry on.** The navigation does without the radar this pass ([SERVICER.agc:786-787](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L786-L787)).
+1. **Carry on.** The navigation does without the radar this pass, in the comment's words "LR NOT IN PROPER POS-ALARM-BYPASS UPDATE" ([SERVICER.agc:786-787](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L786-L787)).
 2. **Give up** (1204). Asking for "now" is usually a mistake in the program that asked ([WAITLIST.agc:574-576](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/WAITLIST.agc#L574-L576)).
 3. **Restart** (1203).
 4. **Carry on.** The root comes back as zero.
@@ -103,7 +103,7 @@ Before the code, try it yourself. For each of these failures, which the lunar mo
 
 ## The ladder
 
-We found 116 places in the lunar module's program that call one of the alarm routines, leaving out three calls inside the alarm file itself. The routine called doesn't settle what happens, so we read what each place does next. Sorted by what happens:
+We found 116 places in the lunar module's program that raise an alarm, and read what each does next:
 
 | What the computer does next | Places in the code |
 |---|---|
@@ -119,9 +119,9 @@ We found 116 places in the lunar module's program that call one of the alarm rou
 
 About half the places simply carry on.[^lamp] The places were sorted by hand, one at a time; the methods page lists every one.
 
-[^whimper]: When POODOO gives up while SERVICER is running, it leaves SERVICER "IN A GROUND STATE WHERE ... ONLY STATE-VECTOR DEPENDENT FUNCTIONS ... ARE MAINTAINED" ([SERVICER.agc:398-439](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L398-L439)). The last step of that path is a jump to WHIMPER, which performs the software restart. That jump is the odd "1" in the table; it is not a separate failure.
+[^whimper]: When POODOO gives up while SERVICER is running, it leaves SERVICER "IN A GROUND STATE WHERE ... ONLY STATE-VECTOR DEPENDENT FUNCTIONS ... ARE MAINTAINED" ([SERVICER.agc:398-439](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L398-L439)). The last step of that path is a jump to WHIMPER, which performs the software restart. That jump is the 116th call; it is not a separate failure.
 
-[^lamp]: Counted by routine instead, 68 calls go to the routines that only light the lamp, and in 58 of them the next instructions simply continue. Some of the others go on to flash a question to the crew, and two end the program.
+[^lamp]: The 116 leave out three calls inside the alarm file itself. The routine called doesn't settle what happens, so we read what each place does next. Counted by routine instead, 68 calls go to the routines that only light the lamp, and in 58 of them the next instructions simply continue. Some of the others go on to flash a question to the crew, and two end the program.
 
 ## Carry on
 
@@ -129,11 +129,9 @@ The landing guidance checks for overflow on every pass. The computer does its ar
 
 The square root gives way where it can. Asked for the root of a negative number, it first checks whether the number is only a hair below zero, and if so it answers zero: `ZEROANS CAF ZERO # FORCE ANSWER TO ZERO HERE.` A clearly negative number goes to the give-up routine with alarm 1302 ([INTERPRETER.agc:2535-2546](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2535-L2546)).
 
-Most of the 58 are plainer. When the landing radar's antenna is not in position for a reading, the navigation does without it, in the comment's words "LR NOT IN PROPER POS-ALARM-BYPASS UPDATE" ([SERVICER.agc:786-787](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L786-L787)).
-
 ## Ask the crew
 
-When the computer asks, the crew sees the alarm code flashing on the display and has three keys' worth of choices: give up the program, proceed, or try again. The star that can't be found in the telescope, from the quiz, is one example: the crew can give up, go on without the star, or try another ([P51-P53.agc:1456-1463](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P51-P53.agc#L1456-L1463)). Fourteen places ask this way, half of them in the radar programs.
+When the computer asks, the crew sees the alarm code flashing on the display and has three keys' worth of choices: give up the program, proceed, or try again. The missing star from the quiz is one example ([P51-P53.agc:1456-1463](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P51-P53.agc#L1456-L1463)). Fourteen places ask this way, half of them in the radar programs.
 
 <details class="curious">
 <summary>For the curious: two ways to ask</summary>
@@ -166,7 +164,9 @@ The hardest question the computer put to the crew, Verb 97, "perform engine fail
 
 Eight places drop the work in progress and restart ([Math Against the Clock](16-math-against-the-clock.md) shows what a restart keeps). [Program Alarm](04-program-alarm.md) tells how two of these eight, alarms 1201 and 1202, went off during Apollo 11's landing.
 
-Another is the list of timed tasks running out of room. The programmer's comment on that call reads `NO ROOM IN THE INN` ([WAITLIST.agc:348-349](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/WAITLIST.agc#L348-L349)). A third is the jet autopilot still running when its next turn comes around ([P-AXIS_RCS_AUTOPILOT.agc:61-63](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P-AXIS_RCS_AUTOPILOT.agc#L61-L63)).
+Another is the list of timed tasks running out of room. The programmer's comment on that call reads `NO ROOM IN THE INN` ([WAITLIST.agc:348-349](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/WAITLIST.agc#L348-L349)).[^dap]
+
+[^dap]: Another is the jet autopilot still running when its next turn comes around ([P-AXIS_RCS_AUTOPILOT.agc:61-63](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P-AXIS_RCS_AUTOPILOT.agc#L61-L63)).
 
 A restart is not allowed to change what the engine is doing. Where a software restart resets the computer's output lines, the comment says "DURING SOFTWARE RESTART, DO NOT DISTURB ... ENGINE ON, OFF AND ISS WARNING." ([FRESH_START_AND_RESTART.agc:437-438](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L437-L439)). When the hardware forces a restart, the code looks up a flag that records whether the engine should be on, and commands the engine to match it ([FRESH_START_AND_RESTART.agc:274-288](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L274-L288)).
 
@@ -177,8 +177,6 @@ Some failures leave a program unable to go on without doing something wrong. In 
 SERVICER is the job that measures the spacecraft's motion and keeps its position and velocity up to date. POODOO unhooks it from the guidance but leaves it tracking position ([SERVICER.agc:398-439](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L398-L439)).
 
 Giving up does not touch the engine either. If POODOO struck mid-burn, the engine would keep firing with no guidance behind it.
-
-The same kind of failure can get different answers in different places: in the quiz, a full list of timed tasks makes the computer restart (1203), while a program asking for a task to run zero or fewer seconds from now, usually a sign of a mistake in that program, is given up (1204).
 
 <details class="curious">
 <summary>For the curious: one alarm number, two answers</summary>
@@ -250,9 +248,7 @@ A positive NEWJOB goes to SETLOC; −0 skips three words to `TS NEWJOB`. The +0 
 
 The deepest fall is a restart that cannot trust its own checkpoints. If one was damaged, by a memory fault or by a restart that struck while it was being written, resuming from it would mean acting on garbage. So every checkpoint is kept twice, once as itself and once with every bit flipped, and after each restart the two copies are compared. If any pair disagrees, the code raises alarm 1107 and goes to the fresh start ([FRESH_START_AND_RESTART.agc:299-308](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L299-L308), [:356-359](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L356-L359)). The alarm table's entry for 1107 reads "PHASE TABLE FAILURE.  ASSUME ... ERASABLE MEMORY IS SUSPECT." ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:973-974](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L973-L974)).
 
-A fresh start clears every checkpoint, so no job will resume. It resets the autopilot and the jets and puts the program flags back to their starting values, except a few it is told to keep. One of those is whether the lunar module is on the surface: `CA SURFFBIT # DO NOT ALTER SURFFLAG ON FRESH START.` ([FRESH_START_AND_RESTART.agc:158-184](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L158-L184)).
-
-A fresh start has two doors. The upper one switches the engine off, and only a crewman can open it. Every automatic route goes through the lower door, which leaves the engine alone. There is one odd catch: the fresh start also clears the flag that records whether the engine should be on, so a second hardware restart soon after would switch a burning engine off.
+A fresh start clears every checkpoint, so no job will resume. It has two doors. The upper one switches the engine off, and only a crewman can open it. Every automatic route goes through the lower door, which leaves the engine alone. There is one odd catch: the fresh start also clears the flag that records whether the engine should be on, so a second hardware restart soon after would switch a burning engine off.
 
 <details class="curious">
 <summary>For the curious: follow a fresh start mid-burn</summary>
@@ -276,9 +272,11 @@ NONAVKEY        TC      Q
 
 **3. Who can open the other door?** We looked for every way into it. There are two, and a crewman starts both. One is Verb 36, the crew's fresh-start command ([PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:1036](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L1036)). The other is a restart during which a crewman is holding the MARK REJECT key and pressing ERROR RESET ([FRESH_START_AND_RESTART.agc:376-385](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L376-L385)). So in our case the engine keeps burning.
 
-**4. What happens to the "engine should be on" flag?** It lives in one of the flag words a fresh start resets to zero ([FLAGWORD_ASSIGNMENTS.agc:657](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FLAGWORD_ASSIGNMENTS.agc#L657); [FRESH_START_AND_RESTART.agc:611-618](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L611-L618)). The engine is burning, but the flag now says it should be off.
+**4. What else does a fresh start reset?** It resets the autopilot and the jets and puts the program flags back to their starting values, except a few it is told to keep. One of those is whether the lunar module is on the surface: `CA SURFFBIT # DO NOT ALTER SURFFLAG ON FRESH START.` ([FRESH_START_AND_RESTART.agc:158-184](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L158-L184)).
 
-**5. What if the hardware forces another restart?** That restart reads the cleared flag and commands the engine to match it: off ([FRESH_START_AND_RESTART.agc:274-288](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L274-L288)). We found this only on a second reading, and found no comment on whether it was intended.
+**5. What happens to the "engine should be on" flag?** It lives in one of the flag words a fresh start resets to zero ([FLAGWORD_ASSIGNMENTS.agc:657](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FLAGWORD_ASSIGNMENTS.agc#L657); [FRESH_START_AND_RESTART.agc:611-618](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L611-L618)). The engine is burning, but the flag now says it should be off.
+
+**6. What if the hardware forces another restart?** That restart reads the cleared flag and commands the engine to match it: off ([FRESH_START_AND_RESTART.agc:274-288](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L274-L288)). We found this only on a second reading, and found no comment on whether it was intended.
 
 </details>
 
@@ -329,11 +327,9 @@ The lunar module steered with sixteen small thrusters. The jet monitor's own hea
 
 <small>[RCS_FAILURE_MONITOR.agc:48-56](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RCS_FAILURE_MONITOR.agc#L48-L56) (author: [line 35](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RCS_FAILURE_MONITOR.agc#L35); every 480 ms: [line 39](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RCS_FAILURE_MONITOR.agc#L39))</small>
 
-The hole needs a restart at exactly the wrong instant while a crewman flips a jet switch and flips it back within half a second. The autopilot would then hold the wrong list of usable jets. The author judged the combination "QUITE REMOTE, BUT NOT IMPOSSIBLE", and impossible if the crew left half a second or more between switch movements. Miller left it open and wrote down the cure: reverse the switch and put it back, slowly.
+The hole needs a restart at exactly the wrong instant while a crewman flips a jet switch and flips it back within half a second. Miller left it open and wrote down the cure: reverse the switch and put it back, slowly.[^rcs]
 
-The comment stayed in the lunar module program through Apollo 17.[^rcs] Whether the hole itself was ever closed in the code, we did not check.
-
-[^rcs]: We found the paragraph word for word in the later lunar module listings typed from printouts, Luminary 116, 131 and 210, so it flew on Apollo 12, 13 and 15 to 17. Apollo 14's program, Luminary 178, survives only as a reconstruction, which has it too but cannot vouch for a comment.
+[^rcs]: The comment stayed in the lunar module program through Apollo 17. We found the paragraph word for word in the later lunar module listings typed from printouts, Luminary 116, 131 and 210, so it flew on Apollo 12, 13 and 15 to 17. Apollo 14's program, Luminary 178, survives only as a reconstruction, which has it too but cannot vouch for a comment. Whether the hole itself was ever closed in the code, we did not check.
 
 ## The engine
 
@@ -348,6 +344,7 @@ Two weak pushes in a row from the only engine off the Moon, and the computer sto
 
 ## Before publishing
 
+- [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the body repeats of quiz answers 1, 2, 3 and 7 (the landing-radar comment quote moved into the quiz answer), the paraphrase of the jet-monitor comment and the odd "1" row of the ladder table; moved the counting notes, the jet-autopilot restart and the comment's later history into footnotes and the fresh start's flag resets into its fold.
 - [x] 2026-12-05 text-dump pass: "Start fresh" cut to the two doors and the catch with a five-step fold; the repeated 1406 lamp sentence and the phase-table sentence cut; 1210, ask-the-crew routes, CCS traps into stepped folds; WHIMPER, the 68/58 split and the RCS listings into footnotes; failure-share figure first, its files and caveats into the fold.
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: paragraph 2 gives the plain answer before the code (announcing sentence cut); quiz items 1-3 (answered by the opening and by Program Alarm) replaced with the landing-radar bypass (carry on), a task asked for zero seconds from now (1204, give up, WAITLIST 574-576) and a full task list (1203, restart); RCS-comment claim scoped to the typed listings 116, 131 and 210 (Apollo 12, 13, 15-17), 178 named as a reconstruction that cannot vouch for a comment; restart definitions cut to a link to Math Against the Clock; give-up breakdown given once; "crew's decision" said once (the closing image), cut from the give-up and engine paragraphs; failure-share section moved above "A hole they wrote down"; closer no longer echoes the "Eight tries" opening; footer replaced with a jargon-free hook from the middle of The Only Way Home (DVMON's two weak passes and the flashing question); Miller and half-second sentences clarified. Phase-7 caption: flag already removed by the figures fixer. Rejected: none.
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post07-carry-on-2026-12-04.md): 8 corrections; a tense slip, a dangling modifier, a citation order that contradicted its sentence, "the monitor" named before it was introduced, one British "round", a term used before its definition, a missing period.

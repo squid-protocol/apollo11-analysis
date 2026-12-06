@@ -71,7 +71,14 @@ The Shakespeare passage and the dare in the restart code are in every one of the
 
 ## Shared along with the code
 
-Many of these lines flew in both spacecraft. The Shakespeare passage, MR.KLEAN, "HUGH BLAIR-SMITH WARNS US", the apology "SORRY." and the dare in the restart code all appear in the command module's program as well as the lunar module's. The two spacecraft shared most of their system code (see [Two Spacecraft, One Program](11-two-spacecraft-one-program.md)), and the jokes came with it.
+Many of these lines flew in both spacecraft. The two shared most of their system code (see [Two Spacecraft, One Program](11-two-spacecraft-one-program.md)), and the jokes came with it.
+
+<details class="curious">
+<summary>For the curious: which lines flew in both spacecraft</summary>
+
+The Shakespeare passage, MR.KLEAN, "HUGH BLAIR-SMITH WARNS US", the apology "SORRY." and the dare in the restart code all appear in the command module's program as well as the lunar module's.
+
+</details>
 
 ## Signed and unsigned
 
@@ -86,6 +93,7 @@ One automatic check raises 1,332 warnings on the program that landed, because MI
 
 ## Before publishing
 
+- [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): "Shared along with the code" cut to two sentences, with its list of the lines found in both programs folded into a new "For the curious" fold; nothing deleted.
 - [x] 2026-12-05 text-dump pass: "Grand quotes" split (Shakespeare; then Eliot and Guildenstern), the Guildenstern rule described without program numbers (checked against LUNAR_LANDING_GUIDANCE_EQUATIONS 140-142); Eyles's memo clause moved into "Signed and unsigned"; STOPRATE described in plain words (checked against DAP_INTERFACE_SUBROUTINES 129-141).
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: "NOLI SE TANGERE" marked [sic] with a gloss (the source spells it so); one clause ties the file to Eyles's "stupid coding" memo in The Bugs That Flew; GUILDEN/STERN explained (the two labels and the P66/P67 rule checked in the landing guidance file); Shakespeare's mis-cited act and scene moved into the text; "the rest" sentence clarified; closing recap triplet and the replayed Adler-and-Eyles sentence cut, now ends on the life of the "TEMPORARY" call (comment and call present in Luminary 069, 099, 116 and 131; call absent from the checksum-matched Luminary 178 reconstruction); footer no longer quotes 14's opening or says "the series turns" (hooks 14's middle, the 1,332 memory warnings); rejected: none.
 - [x] 2026-12-05 three-track pass: opens on the people (Adler and Eyles signing the ignition code, header quotes rechecked against Luminary099 BURN, BABY, BURN lines 73-81; the table-of-contents title moved after them); closing keeps the no-budget margins, Adler and Eyles and the unsigned "HOPE HOPE HOPE" line, and now lands the record track's question once in its own words; teaser to Would Modern Tooling written (the alias check flagging ZOOM).

@@ -44,14 +44,17 @@ Apollo 11 carried two identical guidance computers (see [The Fourth Astronaut](0
 | Routines | 1,533 | 1,460 |
 | Links between routines (calls and jumps) | 3,869 | 3,960 |
 
-The routine and link counts are the scan's; the file and line counts come from a short script of ours. A *link* is one routine handing work to another, by calling it or jumping to it. Counted line by line and link by link, the two programs are one shared base with two different mission layers on top. Two numbers say how alike they are:
+A *link* is one routine handing work to another, by calling it or jumping to it. Counted line by line and link by link, the two programs are one shared base with two different mission layers on top. Two numbers say how alike they are:
 
 - **About half of the code is the same.** 51.4% of the command module's code lines are also in the lunar module's program, in the same order, and 52.3% the other way.
 - **Where both programs have the same routine, the wiring is almost the same.** 967 routine names appear in both programs (48% of all the distinct names). Of the links between those routines, 81% are identical: the same routine calls or jumps to the same other routine. For a baseline, we ran the same count on two releases of one program, the lunar module's programs for Apollo 11 and Apollo 12 (Luminary 099 and Luminary 116): 97% of their links are identical. Between two releases, about 3 links in 100 differ; between the two spacecraft, 19 in 100.
 
-## Has anyone measured this before?
+<details class="curious">
+<summary>For the curious: has anyone measured this before?</summary>
 
 Not that we found. Daniel Rankin's 1972 MIT thesis counted how many words changed in each release of the programs. Derek Jones re-plotted Rankin's counts on *The Shape of Code* in 2025 and, in the comments, wondered how much code the two spacecraft shared. AGC-Bench (Raj, 2026) checks whether its benchmark routines appear word for word in Comanche 055 and Luminary 099, but does not compare the two programs. Virtual AGC notes the overlap but publishes no comparison. The methods we use are not new: matching call graphs is how binary-diffing tools work, and comparing products copied from one code base is a known kind of study. We have not seen them applied to Apollo. <!-- EDITOR: AGC-Bench URL unverified (fact-check 2026-12-03); preprint not fully read. Mindell and Sunburst and Luminary not yet searched. Never say "first". -->
+
+</details>
 
 ## The shared skeleton
 
@@ -103,12 +106,12 @@ A common ancestor explains the sameness. We sorted the differences into four gro
 
 This group is the biggest. Pairing renamed files leaves 21 command module files and 26 lunar module files with no counterpart at all. On one side: re-entry, thrust-vector control and the command module's autopilots. On the other: landing, ascent, the throttle and the lunar module's autopilots. Their files have names like `BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc` and `THE_LUNAR_LANDING.agc` (the people behind those names are in [The People in the Code](10-the-people-in-the-code.md)).
 
-Even files with the same name can hold different code. The command module's autopilots share at most about a fifth of their code lines with the lunar module's, and its re-entry code almost none.
-
-The rendezvous file P20-P25 has 85 routines in one program and 146 in the other, and only 2% of their names are shared. The lunar module's landing programs are the mirror image.
+Even files with the same name can hold different code. The rendezvous file P20-P25 has 85 routines in one program and 146 in the other, and only 2% of their names are shared.
 
 <details class="method">
 <summary>How we counted: the shares, file by file</summary>
+
+The command module's autopilots share at most about a fifth of their code lines with the lunar module's, and its re-entry code almost none. The lunar module's landing programs are the mirror image.
 
 **How much of the command module's mission code is also in the lunar module's?**
 
@@ -116,6 +119,19 @@ The rendezvous file P20-P25 has 85 routines in one program and 146 in the other,
 - re-entry (`REENTRY_CONTROL`, the entry autopilot, P61-P67) shares 1-8%;
 - the engine-burn programs P40-P47 share 18%;
 - sextant marking and its own rendezvous navigation, P20-P25, share 10-18%.
+
+</details>
+
+<details class="method">
+<summary>How we counted: the renamed files and routines</summary>
+
+Nine files have different names in the two programs but still pair up, by their code or by their job. Some kept most of their code under the new name, such as the rendezvous programs. Four were largely rewritten to do the same job for the other vehicle, such as the command module's sextant marking and the lunar module's telescope marking, so they pair by role more than by code.
+
+**1. Which files kept their code?** The rendezvous programs (`P32-P33,_P72-P73` and `P32-P35,_P72-P75`) and the attitude files (`ANGLFIND` and `ATTITUDE_MANEUVER_ROUTINE`) were renamed with most of their code. The command module's star tables sit, almost whole, inside the lunar module's `CONTROLLED_CONSTANTS`, and one command module file was split into two.
+
+**2. Which were rewritten?** Sextant and telescope marking (`SXTMARK` and `AOTMARK`), the two geometry files, the two `SERVICER` files and the two S-band antenna files.
+
+**3. Were routines renamed too?** Yes. Matching by code and shape alone, without names, turns up 41 pairs of routines with different names. `R60CSM` and `R60LEM` are the same attitude-maneuver routine, renamed for each vehicle; they agree on five of the six layers we could measure (shape, comments, data, calls and place in the file). `P40BLNKR` and `P41BLANK` are another pair. <!-- EDITOR: the renamed-files table (code and name scores) goes to the methods page. Not R62DISP/R62FLASH: Luminary keeps R62DISP as an alias (`R62DISP EQUALS R62FLASH`, R60,R62.agc:576), so it is not a clean rename. -->
 
 </details>
 
@@ -226,16 +242,18 @@ NEGTOVFL        STORE   XMIN
 
 `STCALL` stores a result and then calls the next routine; here it does the same job as the lunar module's `STORE` then `GOTO`. In this file the command module uses `STCALL` 12 times and the lunar module once.
 
-We first read this as two teams' habits. The command module's own older programs say otherwise. Colossus 249, which flew Apollo 9, has [the lunar module's `STORE` and `GOTO` lines](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus249/CONIC_SUBROUTINES.agc#L844-L849). The `STCALL` version [first appears in Comanche 045](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche045/CONIC_SUBROUTINES.agc#L776-L779), the Apollo 10 command module program. So someone went through the command module's code between those two flights and folded pairs of instructions into one. We found no record of why. The scan has a quirk here, too: it counts each `STCALL` return point as a routine, so it reports 19 routines in the command module's orbit-math file and 13 in the lunar module's, for the same math.
+We first read this as two teams' habits. The command module's own older programs say otherwise. Someone went through the command module's code between Apollo 9 and Apollo 10 and folded pairs of instructions into one. We found no record of why.
 
 <details class="curious">
-<summary>For the curious: the STCALL counts, and a second example</summary>
+<summary>For the curious: when STCALL arrived, the counts, and a second example</summary>
 
-**1. How often does each program use `STCALL`?** Across the whole program, Colossus 249 uses `STCALL` 206 times and Comanche 045 244 times (Comanche 055: 245; Luminary 099: 200).
+**1. When did the command module's wording change?** Colossus 249, which flew Apollo 9, has [the lunar module's `STORE` and `GOTO` lines](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus249/CONIC_SUBROUTINES.agc#L844-L849). The `STCALL` version [first appears in Comanche 045](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche045/CONIC_SUBROUTINES.agc#L776-L779), the Apollo 10 command module program.
 
-**2. Does it change our counts?** Each `STCALL` also leaves a return point, which our scanner counts as a routine. That is why the command module's orbit-math file has 19 routines to the lunar module's 13.
+**2. How often does each program use `STCALL`?** Across the whole program, Colossus 249 uses `STCALL` 206 times and Comanche 045 244 times (Comanche 055: 245; Luminary 099: 200).
 
-**3. Is there another example?** Yes: `TRNSPSPD`, which transposes a 3-by-3 matrix (swaps its rows and columns). Both programs carry the same header comment, "TRANSPOS TRANSPOSES A 3X3 MATRIX" ([Comanche055 `ANGLFIND.agc`, line 291](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ANGLFIND.agc#L291-L291); [Luminary099 `ATTITUDE_MANEUVER_ROUTINE.agc`, line 675](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ATTITUDE_MANEUVER_ROUTINE.agc#L675-L675)). Then they part ways. The command module does it in the interpreter's language ([Comanche055 `ANGLFIND.agc`, lines 298-303](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ANGLFIND.agc#L298-L303)):
+**3. Does it change our counts?** Each `STCALL` also leaves a return point, which our scanner counts as a routine. That is why the command module's orbit-math file has 19 routines to the lunar module's 13.
+
+**4. Is there another example?** Yes: `TRNSPSPD`, which transposes a 3-by-3 matrix (swaps its rows and columns). Both programs carry the same header comment, "TRANSPOS TRANSPOSES A 3X3 MATRIX" ([Comanche055 `ANGLFIND.agc`, line 291](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ANGLFIND.agc#L291-L291); [Luminary099 `ATTITUDE_MANEUVER_ROUTINE.agc`, line 675](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ATTITUDE_MANEUVER_ROUTINE.agc#L675-L675)). Then they part ways. The command module does it in the interpreter's language ([Comanche055 `ANGLFIND.agc`, lines 298-303](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ANGLFIND.agc#L298-L303)):
 
 ```
 TRNSPSPD        DLOAD   PDDL            # ENTER WITH MATRIX IN PD LIST
@@ -258,23 +276,7 @@ TRNSPSPD        EXIT                    # ENTER WITH MATRIX AT 0 IN PD LIST
                 DXCH    12
 ```
 
-</details>
-
-The source does not say which version came first: each spacecraft's family of programs keeps its own from Apollo 8 and 9 on. ([A Computer Inside the Computer](09-computer-inside.md) explains the two languages.)
-
-## Renamed files and routines
-
-Nine files have different names in the two programs but still pair up, by their code or by their job. Some kept most of their code under the new name, such as the rendezvous programs. Four were largely rewritten to do the same job for the other vehicle, such as the command module's sextant marking and the lunar module's telescope marking, so they pair by role more than by code.
-
-<details class="method">
-<summary>How we counted: the renamed files and routines</summary>
-
-**1. Which files kept their code?** The rendezvous programs (`P32-P33,_P72-P73` and `P32-P35,_P72-P75`) and the attitude files (`ANGLFIND` and `ATTITUDE_MANEUVER_ROUTINE`) were renamed with most of their code. The command module's star tables sit, almost whole, inside the lunar module's `CONTROLLED_CONSTANTS`, and one command module file was split into two.
-
-**2. Which were rewritten?** Sextant and telescope marking (`SXTMARK` and `AOTMARK`), the two geometry files, the two `SERVICER` files and the two S-band antenna files.
-
-**3. Were routines renamed too?** Yes. Matching by code and shape alone, without names, turns up 41 pairs of routines with different names. `R60CSM` and `R60LEM` are the same attitude-maneuver routine, renamed for each vehicle; they agree on five of the six layers we could measure (shape, comments, data, calls and place in the file). `P40BLNKR` and `P41BLANK` are another pair. <!-- EDITOR: the renamed-files table (code and name scores) goes to the methods page. Not R62DISP/R62FLASH: Luminary keeps R62DISP as an alias (`R62DISP EQUALS R62FLASH`, R60,R62.agc:576), so it is not a clean rename. -->
-
+For `TRNSPSPD`, the source does not say which version came first: each spacecraft's family of programs keeps its own from Apollo 8 and 9 on. ([A Computer Inside the Computer](09-computer-inside.md) explains the two languages.)
 
 </details>
 
@@ -292,6 +294,11 @@ The twin viewer puts any routine from one program beside its twin in the other. 
 
 ## The wiring, drawn
 
+We also drew the wiring, as an illustration.
+
+<details class="curious">
+<summary>For the curious: the two call graphs, drawn</summary>
+
 <div class="scroll-x wide">
 
 ![Figure 2. Each program's call graph, laid out on its own. Every dot is a routine and every line a call or jump. Blue dots: routines both programs have; orange dots: routines only one has. Grey lines: links both programs have; orange lines: links only this program has. The panel subtitles count each caller-to-callee pair once (3,826 and 3,926 links); the table above counts every call or jump (3,869 and 3,960), because some routines call the same routine more than once.](../figures/1_raw.png)
@@ -307,6 +314,8 @@ Drawn on its own, each program's web of routines and links is a tangle, and the 
 </div>
 
 So we matched routines without reading their names, by the shape of each routine and its links alone, using GitGalaxy's structural-fingerprint matcher, and drew each lunar module routine where its partner sits in the command module's picture. Read the picture as an illustration of the shared wiring; the 81% of matching links above is the measurement.
+
+</details>
 
 <details class="method">
 <summary>How we checked: how well the name-blind matching works</summary>
@@ -327,10 +336,12 @@ So we matched routines without reading their names, by the shape of each routine
 
 ## How we counted
 
-GitGalaxy read every routine, call and jump in both programs. The rules are below, with how much the answers move when they change. A separate recount, written without GitGalaxy, checked the main figures. <!-- EDITOR: the old line "checked against hand readings of every file" is gone: those keys (8,860 of 8,861 calls, 5,826 of 5,838 jumps) were graded on the older mirror copy. Methods page, with that caveat, until re-graded on Virtual AGC. -->
+The rules are below, with how much the answers move when they change. <!-- EDITOR: the old line "checked against hand readings of every file" is gone: those keys (8,860 of 8,861 calls, 5,826 of 5,838 jumps) were graded on the older mirror copy. Methods page, with that caveat, until re-graded on Virtual AGC. -->
 
 <details class="method">
 <summary>How we counted: the rules, and how much they move the answers</summary>
+
+**The table of sizes.** The routine and link counts are the scan's; the file and line counts come from a short script of ours.
 
 **Code lines.** A code line is a line of source that is not blank and not only a comment. Each file is paired with one partner file in the other program (renamed and split files are paired by content), the two files' lines are lined up in order, and a line counts as shared if the partner has it too. How much the answer moves with the rule:
 
@@ -360,6 +371,7 @@ By Apollo 9, MIT had written more than three times as much code as either comput
 
 ## Before publishing
 
+- [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the body's repeat of the STCALL scan quirk and of the separate recount (both in folds); folded the prior-work survey, both call-graph figures with their text, the renamed-files paragraph (now under group 1), the Colossus 249 and Comanche 045 STCALL history, the TRNSPSPD which-came-first note, two of the three mission-code examples and the table's counting note.
 - [x] 2026-12-05 owner review notes: folds thinned to one line each (LOCSKIRT rate menus to one worked pair; doors listing cut to three doors; counting-rules fold: 82/50 split, comment-vs-code and link breakdown cut).
 - [x] 2026-12-05 text-dump pass: opening split into comment / two errors / Sundance-and-ancestor paragraphs with links on the quoted words; detail (per-file shares, mission-code shares, MIT's full list and Retread, LOCSKIRT internals, helper entry names, STCALL counts, renamed-file list) moved into step-style folds; wiring fold rebuilt as five questions.
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: opening now says what the hardware had (12 words per set in both; the command module's seven sets from Comanche055 ERASABLE_ASSIGNMENTS line 1646, the lunar module's eight), bare link labels replaced by program and line; Figure 1 text no longer claims an operating-system-then-missions order (the 100% block includes P21, P38-P39, P76); the 81% gets a plain "no baseline yet" sentence (none on the methods page); "The wiring, drawn" statistics moved into a For-the-curious fold; ending no longer echoes the opening (ends on Columbia's copy coming home); undocking still moved to the closing section; footer now hooks 12's middle (143,000 words) instead of its last line; four murky sentences rewritten (LOCSKIRT, renamed files, renamed routines, "under every rule"), "turn out to" cut, "traces the family tree" fixed; rejected: none. Figure 2 link counts (3,826 / 3,926) disagree with the table: the table's 3,869 / 3,960 is right (live/sym-vagc/sym_files.txt, BEFORE_AFTER.md); the figure is the figures fixer's.

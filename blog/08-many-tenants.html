@@ -151,9 +151,8 @@ is further down.</p>
 <p>Everything in the computer that changed during a flight lived in
 2,048 words of <em>erasable</em> memory: where the spacecraft was, how
 fast it was going, which program was running, what the crew had typed.
-That is about 4 KB counting each word’s parity bit. The memory was
-magnetic core, which keeps its contents with the power off. The
-computer’s restart design relied on it.</p>
+That is about 4 KB of magnetic core, which keeps its contents with the
+power off; the computer’s restart design relied on it.</p>
 <p>The erasable memory came in eight banks of 256 words, E0 to E7.<a
 href="#fn1" class="footnote-ref" id="fnref1"
 role="doc-noteref"><sup>1</sup></a></p>
@@ -161,19 +160,8 @@ role="doc-noteref"><sup>1</sup></a></p>
 word for the whole flight. The lunar module program names 1,520 things
 in erasable memory, many of them several words long.</p>
 <h2 id="the-house-rules">The house rules</h2>
-<p>The memory-assignment file opens with a page of conventions. One
-separates two kinds of second name:</p>
-<pre><code>#       EQUALS  OFTEN IMPLIES THE SHARING OF REGISTERS (DIFFERENT NAMES
-#               AND DIFFERENT DATA).  EXAMPLE.
-...
-#       =       MEANS THAT MULTIPLE NAMES HAVE BEEN GIVEN TO THE SAME DATA.
-#               (THIS IS LOGICAL EQUIVALENCE, NOT SHARING)  EXAMPLE.</code></pre>
-<p><small><a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L57-L63">ERASABLE_ASSIGNMENTS.agc,
-lines 57-63</a></small></p>
-<p>So <code>TLAND EQUALS W</code> puts different data on the matrix’s
-first word. A second convention lets a variable carry a tag saying
-whether it may be shared:</p>
+<p>The memory-assignment file opens with a page of conventions. One lets
+a variable carry a tag saying whether it may be shared:</p>
 <pre><code>#                       PRM     MEANS THAT THE REGISTER IS PERMANENT,  IE. IT
 #                               IS USED DURING THE ENTIRE MISSION FOR ONE
 #                               PURPOSE AND CANNOT BE SHARED.
@@ -196,17 +184,29 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE
 1157</a>).</p>
 <details class="method">
 <summary>
-How we counted: how often the rules are written down
+How we counted: how the rules are written down, and how often
 </summary>
-<p><strong>1. How many names carry a tag?</strong> The lunar module file
+<p><strong>1. What does <code>EQUALS</code> say?</strong> Another
+convention separates two kinds of second name:</p>
+<pre><code>#       EQUALS  OFTEN IMPLIES THE SHARING OF REGISTERS (DIFFERENT NAMES
+#               AND DIFFERENT DATA).  EXAMPLE.
+...
+#       =       MEANS THAT MULTIPLE NAMES HAVE BEEN GIVEN TO THE SAME DATA.
+#               (THIS IS LOGICAL EQUIVALENCE, NOT SHARING)  EXAMPLE.</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L57-L63">ERASABLE_ASSIGNMENTS.agc,
+lines 57-63</a></small></p>
+<p>So <code>TLAND EQUALS W</code> puts different data on the matrix’s
+first word.</p>
+<p><strong>2. How many names carry a tag?</strong> The lunar module file
 tags 77 PRM and 152 TMP of its 1,520 names, the command module file 99
 PRM and 356 TMP of its 1,550.</p>
-<p><strong>2. Does <code>GSAV</code> have other tenants?</strong> Yes.
+<p><strong>3. Does <code>GSAV</code> have other tenants?</strong> Yes.
 The heading just above the radar’s says “KALCMANU STORAGE. CAN OVERLAY
 GSAV.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1147">line
 1147</a>).</p>
-<p><strong>3. Can a heading forbid sharing?</strong> Yes. In the command
+<p><strong>4. Can a heading forbid sharing?</strong> Yes. In the command
 module’s file: “CONIC INTEGRATION STORAGE. -MAY NOT SHARE WITH
 SERVICER-” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2365">Comanche
@@ -215,7 +215,9 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE
 <h2 id="who-lives-where">Who lives where</h2>
 <p>By our count, two or more tenants shared 623 of the 1,737 words the
 lunar module’s code uses by name (36%), and 722 of the command module’s
-1,694 (43%). About one used word in five or six had three or more.</p>
+1,694 (43%). About one used word in five or six had three or more. The
+busiest word in the command module, E5,1610, had five tenants, four of
+them from rendezvous.</p>
 <details class="method">
 <summary>
 How we counted: who shared each word
@@ -250,6 +252,69 @@ many of the programs are specific to certain mission phases” (<a
 href="https://dspace.mit.edu/handle/1721.1/14107">Rankin</a>, p. 37;
 “eraseable” as printed). He gives no method. Ours counts only words the
 source names, which leaves out the memory every job borrows in turn.</p>
+</details>
+<details class="curious">
+<summary>
+For the curious: five tenants in one word, and how the file shows W
+changing size
+</summary>
+<p>In the command module, word E5,1610 had five tenants:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tenant</th>
+<th>Name on this word</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The rendezvous uncertainty matrix</td>
+<td><code>W</code> (word 137 of 162)</td>
+</tr>
+<tr class="even">
+<td>A display used when closing on the other spacecraft</td>
+<td><code>DVLOS</code></td>
+</tr>
+<tr class="odd">
+<td>The search for the moment to start closing in</td>
+<td><code>IT</code></td>
+</tr>
+<tr class="even">
+<td>A saved star sighting, kept in case of a restart</td>
+<td><code>STARSAV1</code></td>
+</tr>
+<tr class="odd">
+<td>Planning the burns that set up the rendezvous</td>
+<td><code>UP1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Four of the five belong to rendezvous, the same phase of the flight,
+so phase alone does not keep them apart. The file shows another dividing
+line: <code>W</code> is not always its full size, and which tenant may
+use the word depends on how the matrix is being used at the time. We
+have not traced that rule through every program.</p>
+<p><strong>1. What does the command module’s file say about
+<code>W</code>?</strong> It marks a region at the matrix’s end (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2465-L2472">Comanche
+055, lines 2465-2472</a>):</p>
+<pre><code># W-MATRIX STORAGE.                     (162D)
+
+W               EQUALS  2400            # B(162)
+9X9LOC1         EQUALS  2444
+9X9LOC2         EQUALS  2532
+
+EMATRIX         =       W       +120D   # B(42E USED TO CONVERT W TO 6X6
+END-W           EQUALS  W       +162D   # **NEXT AVAILABLE LOC AFTER W MATRIX**</code></pre>
+<p><strong>2. What are the two sizes?</strong> A 9-by-9 matrix of
+two-word numbers is 9 × 9 × 2 = 162 words; a 6-by-6 one is 6 × 6 × 2 =
+72. <code>EMATRIX</code>, the 42 words “USED TO CONVERT W TO 6X6”, is
+the matrix’s last 42: words 120 to 161, and 120 + 42 = 162.</p>
+<p><strong>3. Where is the five-tenant word?</strong> Erasable address
+2400 is the first word of bank E5, so <code>W</code> starts at E5,1400.
+E5,1610 is 210 octal = 136 words past it: the 137th word, inside
+<code>EMATRIX</code>. The word whose tenant depends on how the matrix is
+being used sits in the region set aside for converting it.</p>
 </details>
 <h2 id="two-kinds-of-sharing">Two kinds of sharing</h2>
 <p>Bank E1 looks almost empty on our map, with 78 of its 256 words used
@@ -297,19 +362,16 @@ lines 78-79</a>). People checked the rest of the plan, in review and in
 simulation.</p>
 <p>Review and simulation did not catch everything the first time.
 Software anomaly reports, filed on the lab’s forms (several of them by
-NASA engineers), record overlay clashes found in simulation. In March
-1969, in simulated rendezvous runs, the scratch memory of two routines,
-R65 and MIDTOAVE, clashed. The symptom was a 1201 alarm, and the fix was
-to stop them sharing (<a
-href="https://www.ibiblio.org/apollo/Documents/LNY-44.pdf">LNY-44</a>).</p>
+NASA engineers), record overlay clashes found in simulation.</p>
 <details class="curious">
 <summary>
 For the curious: two clashes found in simulation
 </summary>
-<p><strong>1. What did the March report say?</strong> “An erasable
-conflict between R65 and MIDTOAVE”, with the symptom “1201 Alarm,
-possibly followed by other anomalous behavior”; the fix was “Unshare R65
-and MIDTOAVE erasables” (<a
+<p><strong>1. What did the March report say?</strong> In March 1969, in
+simulated rendezvous runs, the scratch memory of two routines clashed:
+“An erasable conflict between R65 and MIDTOAVE”, with the symptom “1201
+Alarm, possibly followed by other anomalous behavior”; the fix was
+“Unshare R65 and MIDTOAVE erasables” (<a
 href="https://www.ibiblio.org/apollo/Documents/LNY-44.pdf">LNY-44</a>).</p>
 <p><strong>2. Was there another?</strong> In May: “Indeterminate Program
 behavior occurs when R04 or R77 is run simultaneously with P25”, cause
@@ -328,69 +390,6 @@ waited for the next version. Rankin put the cost of all this plainly:
 “It is a major task to assure that no unforeseen conflicts arise from
 such intensive usage. Even minor changes in coding dictate comprehensive
 retesting.” (p. 69).</p>
-<h2 id="five-tenants-in-one-word">Five tenants in one word</h2>
-<p>In the command module, word E5,1610 had five tenants:</p>
-<table>
-<thead>
-<tr class="header">
-<th>Tenant</th>
-<th>Name on this word</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>The rendezvous uncertainty matrix</td>
-<td><code>W</code> (word 137 of 162)</td>
-</tr>
-<tr class="even">
-<td>A display used when closing on the other spacecraft</td>
-<td><code>DVLOS</code></td>
-</tr>
-<tr class="odd">
-<td>The search for the moment to start closing in</td>
-<td><code>IT</code></td>
-</tr>
-<tr class="even">
-<td>A saved star sighting, kept in case of a restart</td>
-<td><code>STARSAV1</code></td>
-</tr>
-<tr class="odd">
-<td>Planning the burns that set up the rendezvous</td>
-<td><code>UP1</code></td>
-</tr>
-</tbody>
-</table>
-<p>Four of the five belong to rendezvous, the same phase of the flight,
-so phase alone does not keep them apart. The file shows another dividing
-line: <code>W</code> is not always its full size, and which tenant may
-use the word depends on how the matrix is being used at the time. We
-have not traced that rule through every program.</p>
-<details class="curious">
-<summary>
-For the curious: how the file shows W changing size
-</summary>
-<p><strong>1. What does the command module’s file say about
-<code>W</code>?</strong> It marks a region at the matrix’s end (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2465-L2472">Comanche
-055, lines 2465-2472</a>):</p>
-<pre><code># W-MATRIX STORAGE.                     (162D)
-
-W               EQUALS  2400            # B(162)
-9X9LOC1         EQUALS  2444
-9X9LOC2         EQUALS  2532
-
-EMATRIX         =       W       +120D   # B(42E USED TO CONVERT W TO 6X6
-END-W           EQUALS  W       +162D   # **NEXT AVAILABLE LOC AFTER W MATRIX**</code></pre>
-<p><strong>2. What are the two sizes?</strong> A 9-by-9 matrix of
-two-word numbers is 9 × 9 × 2 = 162 words; a 6-by-6 one is 6 × 6 × 2 =
-72. <code>EMATRIX</code>, the 42 words “USED TO CONVERT W TO 6X6”, is
-the matrix’s last 42: words 120 to 161, and 120 + 42 = 162.</p>
-<p><strong>3. Where is the five-tenant word?</strong> Erasable address
-2400 is the first word of bank E5, so <code>W</code> starts at E5,1400.
-E5,1610 is 210 octal = 136 words past it: the 137th word, inside
-<code>EMATRIX</code>. The word whose tenant depends on how the matrix is
-being used sits in the region set aside for converting it.</p>
-</details>
 <!-- EDITOR: deep link to the map at this word: ../memory/index.html#Comanche055/E5,1610 -->
 <h2 id="when-permanent-meant-for-this-phase">When “permanent” meant “for
 this phase”</h2>
@@ -405,28 +404,23 @@ starts on the permanent word:</p>
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L2189">ERASABLE_ASSIGNMENTS.agc,
 line 2189</a></small></p>
 <p>Rendezvous and powered descent never run together, so “permanent”
-here meant permanent for that phase of the flight. The same happens
-across a whole overlay. A flag for the landing displays,
-<code>TRAKLATV</code>, is tagged PRM, and four other tenants share its
-word. In the lunar module, 23 names tagged “cannot be shared” sit on
-shared words, every one by an overlay the file plans. The file keeps
-track of the clash by name: “CANNOT SHARE WITH L.A.D.” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L2405">line
-2405</a>), L.A.D. being the landing displays.</p>
+here meant permanent for that phase of the flight. In the lunar module,
+23 names tagged “cannot be shared” sit on shared words, every one by an
+overlay the file plans.<a href="#fn3" class="footnote-ref" id="fnref3"
+role="doc-noteref"><sup>3</sup></a></p>
 <p>The plan also reached into code far from the assignment file. In the
 orbit math: “DO NOT DISTURB THE ORDER OF THESE CDS, OVERLAYS HAVE BEEN
 MADE.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1078">CONIC_SUBROUTINES.agc,
 line 1078</a>). A “CD” was a punched card, one line of source.</p>
 <p>The arrangement stayed fragile. In May 1970 a TRW review of a later
-revision, Luminary 163, found that a pad-loaded constant,
-<code>TOOFEW</code>, had come to share the throttle’s word, which made
-one alarm unreliable. The review reported “several erasable memory
-conflicts which prejudice the operational capability of the program” (<a
+revision, Luminary 163, reported “several erasable memory conflicts
+which prejudice the operational capability of the program” (<a
 href="https://www.ibiblio.org/apollo/Documents/norton_700523_lum163_emem_conflicts.pdf">Norton,
-TRW</a>). The file’s margins hold more of these negotiations; <a
-href="10-the-people-in-the-code.html">The People in the Code</a> collects
-them.</p>
+TRW</a>).<a href="#fn4" class="footnote-ref" id="fnref4"
+role="doc-noteref"><sup>4</sup></a> The file’s margins hold more of
+these negotiations; <a href="10-the-people-in-the-code.html">The People in
+the Code</a> collects them.</p>
 <h2 id="try-it">Try it</h2>
 <p>The map below joins two sources: the memory assignments in the Apollo
 source, and <a
@@ -463,6 +457,13 @@ One of the lunar module’s clocks counted from midnight on the 1 July
 before launch, so it needed three words of memory instead of two.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-06 tightening
+pass (owner: “delete the repeats and add in more folds”): cut the parity
+and core recap, the LNY-44 retelling (the fold keeps it); the “Five
+tenants in one word” section moved into its W fold under “Who lives
+where” with one sentence left in the body, the EQUALS-versus-=
+convention moved into the rules fold, and TRAKLATV, “CANNOT SHARE WITH
+L.A.D.” and the TOOFEW detail moved to footnotes.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-04 proofread
 (blog/reviews/proofread/post03-many-tenants-2026-12-04.md): 5
 corrections; misplaced “along with the restart tables” moved, OPR ERR
@@ -615,6 +616,16 @@ computer is idling in program 00:
 <code>SYSTEST TC CHKPOOH # DEMAND POO</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXTENDED_VERBS.agc#L1232">line
 1232</a>).<a href="#fnref2" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>One is <code>TRAKLATV</code>, a flag for the landing
+displays. It is tagged PRM, and four other tenants share its word. The
+file keeps track of the clash by name: “CANNOT SHARE WITH L.A.D.” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L2405">line
+2405</a>), L.A.D. being the landing displays.<a href="#fnref3"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>One of them: a pad-loaded constant, <code>TOOFEW</code>,
+had come to share the throttle’s word, which made one alarm
+unreliable.<a href="#fnref4" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>

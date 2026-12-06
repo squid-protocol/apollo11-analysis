@@ -89,7 +89,7 @@ The bookings mostly held. One that did not was found in June 1969, in the progra
 
 ## A very small hotel
 
-Everything in the computer that changed during a flight lived in 2,048 words of *erasable* memory: where the spacecraft was, how fast it was going, which program was running, what the crew had typed. That is about 4 KB counting each word's parity bit. The memory was magnetic core, which keeps its contents with the power off. The computer's restart design relied on it.
+Everything in the computer that changed during a flight lived in 2,048 words of *erasable* memory: where the spacecraft was, how fast it was going, which program was running, what the crew had typed. That is about 4 KB of magnetic core, which keeps its contents with the power off; the computer's restart design relied on it.
 
 The erasable memory came in eight banks of 256 words, E0 to E7.[^banks]
 
@@ -99,19 +99,7 @@ There was nowhere near enough room to give every variable its own word for the w
 
 ## The house rules
 
-The memory-assignment file opens with a page of conventions. One separates two kinds of second name:
-
-```
-#       EQUALS  OFTEN IMPLIES THE SHARING OF REGISTERS (DIFFERENT NAMES
-#               AND DIFFERENT DATA).  EXAMPLE.
-...
-#       =       MEANS THAT MULTIPLE NAMES HAVE BEEN GIVEN TO THE SAME DATA.
-#               (THIS IS LOGICAL EQUIVALENCE, NOT SHARING)  EXAMPLE.
-```
-
-<small>[ERASABLE_ASSIGNMENTS.agc, lines 57-63](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L57-L63)</small>
-
-So `TLAND EQUALS W` puts different data on the matrix's first word. A second convention lets a variable carry a tag saying whether it may be shared:
+The memory-assignment file opens with a page of conventions. One lets a variable carry a tag saying whether it may be shared:
 
 ```
 #                       PRM     MEANS THAT THE REGISTER IS PERMANENT,  IE. IT
@@ -131,20 +119,34 @@ The last line is the safety rule: share only with code that never runs at the sa
 Here is one. The alignment programs keep their storage in a block named `GSAV`. The landing radar's velocity readings are laid on the same words, under a heading that says when that is safe: "CAN OVERLAY GSAV WITH CARE, USED DURING POWERED DESCENT ONLY." ([line 1157](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1157)).
 
 <details class="method">
-<summary>How we counted: how often the rules are written down</summary>
+<summary>How we counted: how the rules are written down, and how often</summary>
 
-**1. How many names carry a tag?** The lunar module file tags 77 PRM and 152 TMP of its 1,520 names, the command module file 99 PRM and 356 TMP of its 1,550.
+**1. What does `EQUALS` say?** Another convention separates two kinds of second name:
 
-**2. Does `GSAV` have other tenants?** Yes. The heading just above the radar's says "KALCMANU STORAGE. CAN OVERLAY GSAV." ([line 1147](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1147)).
+```
+#       EQUALS  OFTEN IMPLIES THE SHARING OF REGISTERS (DIFFERENT NAMES
+#               AND DIFFERENT DATA).  EXAMPLE.
+...
+#       =       MEANS THAT MULTIPLE NAMES HAVE BEEN GIVEN TO THE SAME DATA.
+#               (THIS IS LOGICAL EQUIVALENCE, NOT SHARING)  EXAMPLE.
+```
 
-**3. Can a heading forbid sharing?** Yes. In the command module's file: "CONIC INTEGRATION STORAGE. -MAY NOT SHARE WITH SERVICER-" ([Comanche 055, line 2365](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2365)).
+<small>[ERASABLE_ASSIGNMENTS.agc, lines 57-63](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L57-L63)</small>
+
+So `TLAND EQUALS W` puts different data on the matrix's first word.
+
+**2. How many names carry a tag?** The lunar module file tags 77 PRM and 152 TMP of its 1,520 names, the command module file 99 PRM and 356 TMP of its 1,550.
+
+**3. Does `GSAV` have other tenants?** Yes. The heading just above the radar's says "KALCMANU STORAGE. CAN OVERLAY GSAV." ([line 1147](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1147)).
+
+**4. Can a heading forbid sharing?** Yes. In the command module's file: "CONIC INTEGRATION STORAGE. -MAY NOT SHARE WITH SERVICER-" ([Comanche 055, line 2365](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2365)).
 
 </details>
 
 ## Who lives where
 
 
-By our count, two or more tenants shared 623 of the 1,737 words the lunar module's code uses by name (36%), and 722 of the command module's 1,694 (43%). About one used word in five or six had three or more.
+By our count, two or more tenants shared 623 of the 1,737 words the lunar module's code uses by name (36%), and 722 of the command module's 1,694 (43%). About one used word in five or six had three or more. The busiest word in the command module, E5,1610, had five tenants, four of them from rendezvous.
 
 <details class="method">
 <summary>How we counted: who shared each word</summary>
@@ -168,6 +170,41 @@ The lab's own estimate was higher. Daniel Rankin's 1972 MIT thesis on the cost o
 
 
 </details>
+
+<details class="curious">
+<summary>For the curious: five tenants in one word, and how the file shows W changing size</summary>
+
+In the command module, word E5,1610 had five tenants:
+
+| Tenant | Name on this word |
+|---|---|
+| The rendezvous uncertainty matrix | `W` (word 137 of 162) |
+| A display used when closing on the other spacecraft | `DVLOS` |
+| The search for the moment to start closing in | `IT` |
+| A saved star sighting, kept in case of a restart | `STARSAV1` |
+| Planning the burns that set up the rendezvous | `UP1` |
+
+Four of the five belong to rendezvous, the same phase of the flight, so phase alone does not keep them apart. The file shows another dividing line: `W` is not always its full size, and which tenant may use the word depends on how the matrix is being used at the time. We have not traced that rule through every program.
+
+**1. What does the command module's file say about `W`?** It marks a region at the matrix's end ([Comanche 055, lines 2465-2472](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2465-L2472)):
+
+```
+# W-MATRIX STORAGE.                     (162D)
+
+W               EQUALS  2400            # B(162)
+9X9LOC1         EQUALS  2444
+9X9LOC2         EQUALS  2532
+
+EMATRIX         =       W       +120D   # B(42E USED TO CONVERT W TO 6X6
+END-W           EQUALS  W       +162D   # **NEXT AVAILABLE LOC AFTER W MATRIX**
+```
+
+**2. What are the two sizes?** A 9-by-9 matrix of two-word numbers is 9 × 9 × 2 = 162 words; a 6-by-6 one is 6 × 6 × 2 = 72. `EMATRIX`, the 42 words "USED TO CONVERT W TO 6X6", is the matrix's last 42: words 120 to 161, and 120 + 42 = 162.
+
+**3. Where is the five-tenant word?** Erasable address 2400 is the first word of bank E5, so `W` starts at E5,1400. E5,1610 is 210 octal = 136 words past it: the 137th word, inside `EMATRIX`. The word whose tenant depends on how the matrix is being used sits in the region set aside for converting it.
+
+</details>
+
 ## Two kinds of sharing
 
 Bank E1 looks almost empty on our map, with 78 of its 256 words used by name, each by one tenant. Most of the bank holds the restart tables and the five *VAC areas*, scratch spaces that the computer's job scheduler lends to jobs while they run. Nobody names a VAC-area word; a job just gets one. Space lent this way ran out during the Apollo 11 landing, and [Program Alarm](04-program-alarm.md) tells how.
@@ -191,54 +228,18 @@ The flight code itself enforced some of the planned exclusions.[^systest] The ex
 
 [^systest]: Another: the system tests refuse to start unless the computer is idling in program 00: `SYSTEST TC CHKPOOH # DEMAND POO` ([line 1232](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXTENDED_VERBS.agc#L1232)).
 
-Review and simulation did not catch everything the first time. Software anomaly reports, filed on the lab's forms (several of them by NASA engineers), record overlay clashes found in simulation. In March 1969, in simulated rendezvous runs, the scratch memory of two routines, R65 and MIDTOAVE, clashed. The symptom was a 1201 alarm, and the fix was to stop them sharing ([LNY-44](https://www.ibiblio.org/apollo/Documents/LNY-44.pdf)).
+Review and simulation did not catch everything the first time. Software anomaly reports, filed on the lab's forms (several of them by NASA engineers), record overlay clashes found in simulation.
 
 <details class="curious">
 <summary>For the curious: two clashes found in simulation</summary>
 
-**1. What did the March report say?** "An erasable conflict between R65 and MIDTOAVE", with the symptom "1201 Alarm, possibly followed by other anomalous behavior"; the fix was "Unshare R65 and MIDTOAVE erasables" ([LNY-44](https://www.ibiblio.org/apollo/Documents/LNY-44.pdf)).
+**1. What did the March report say?** In March 1969, in simulated rendezvous runs, the scratch memory of two routines clashed: "An erasable conflict between R65 and MIDTOAVE", with the symptom "1201 Alarm, possibly followed by other anomalous behavior"; the fix was "Unshare R65 and MIDTOAVE erasables" ([LNY-44](https://www.ibiblio.org/apollo/Documents/LNY-44.pdf)).
 
 **2. Was there another?** In May: "Indeterminate Program behavior occurs when R04 or R77 is run simultaneously with P25", cause "Erasable overlay" ([LNY-66](https://www.ibiblio.org/apollo/Documents/LNY-66.pdf)).
 
 </details>
 
 In June 1969 Jack Garman of NASA, who appears in [Program Alarm](04-program-alarm.md), logged one against Luminary revision 99, the program Apollo 11 would fly: "Sharing of erasables between the radar reposition task ... and Noun 73" ([LNY-81](https://www.ibiblio.org/apollo/Documents/LNY-81.pdf)). The report gives the mission effect as "None", and the disposition as "Work around in LUMINARY 1A. Fix in LUMINARY 1B." Apollo 11 flew with a known overlay conflict and a way of working around it, and the fix waited for the next version. Rankin put the cost of all this plainly: "It is a major task to assure that no unforeseen conflicts arise from such intensive usage. Even minor changes in coding dictate comprehensive retesting." (p. 69).
-
-## Five tenants in one word
-
-In the command module, word E5,1610 had five tenants:
-
-| Tenant | Name on this word |
-|---|---|
-| The rendezvous uncertainty matrix | `W` (word 137 of 162) |
-| A display used when closing on the other spacecraft | `DVLOS` |
-| The search for the moment to start closing in | `IT` |
-| A saved star sighting, kept in case of a restart | `STARSAV1` |
-| Planning the burns that set up the rendezvous | `UP1` |
-
-Four of the five belong to rendezvous, the same phase of the flight, so phase alone does not keep them apart. The file shows another dividing line: `W` is not always its full size, and which tenant may use the word depends on how the matrix is being used at the time. We have not traced that rule through every program.
-
-<details class="curious">
-<summary>For the curious: how the file shows W changing size</summary>
-
-**1. What does the command module's file say about `W`?** It marks a region at the matrix's end ([Comanche 055, lines 2465-2472](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2465-L2472)):
-
-```
-# W-MATRIX STORAGE.                     (162D)
-
-W               EQUALS  2400            # B(162)
-9X9LOC1         EQUALS  2444
-9X9LOC2         EQUALS  2532
-
-EMATRIX         =       W       +120D   # B(42E USED TO CONVERT W TO 6X6
-END-W           EQUALS  W       +162D   # **NEXT AVAILABLE LOC AFTER W MATRIX**
-```
-
-**2. What are the two sizes?** A 9-by-9 matrix of two-word numbers is 9 × 9 × 2 = 162 words; a 6-by-6 one is 6 × 6 × 2 = 72. `EMATRIX`, the 42 words "USED TO CONVERT W TO 6X6", is the matrix's last 42: words 120 to 161, and 120 + 42 = 162.
-
-**3. Where is the five-tenant word?** Erasable address 2400 is the first word of bank E5, so `W` starts at E5,1400. E5,1610 is 210 octal = 136 words past it: the 137th word, inside `EMATRIX`. The word whose tenant depends on how the matrix is being used sits in the region set aside for converting it.
-
-</details>
 
 <!-- EDITOR: deep link to the map at this word: ../memory/index.html#Comanche055/E5,1610 -->
 
@@ -252,11 +253,15 @@ The lunar module section headed "P32-P35, P72-P75 STORAGE. -PERMANENT-" ([line 2
 
 <small>[ERASABLE_ASSIGNMENTS.agc, line 2189](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L2189)</small>
 
-Rendezvous and powered descent never run together, so "permanent" here meant permanent for that phase of the flight. The same happens across a whole overlay. A flag for the landing displays, `TRAKLATV`, is tagged PRM, and four other tenants share its word. In the lunar module, 23 names tagged "cannot be shared" sit on shared words, every one by an overlay the file plans. The file keeps track of the clash by name: "CANNOT SHARE WITH L.A.D." ([line 2405](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L2405)), L.A.D. being the landing displays.
+Rendezvous and powered descent never run together, so "permanent" here meant permanent for that phase of the flight. In the lunar module, 23 names tagged "cannot be shared" sit on shared words, every one by an overlay the file plans.[^traklatv]
+
+[^traklatv]: One is `TRAKLATV`, a flag for the landing displays. It is tagged PRM, and four other tenants share its word. The file keeps track of the clash by name: "CANNOT SHARE WITH L.A.D." ([line 2405](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L2405)), L.A.D. being the landing displays.
 
 The plan also reached into code far from the assignment file. In the orbit math: "DO NOT DISTURB THE ORDER OF THESE CDS, OVERLAYS HAVE BEEN MADE." ([CONIC_SUBROUTINES.agc, line 1078](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1078)). A "CD" was a punched card, one line of source.
 
-The arrangement stayed fragile. In May 1970 a TRW review of a later revision, Luminary 163, found that a pad-loaded constant, `TOOFEW`, had come to share the throttle's word, which made one alarm unreliable. The review reported "several erasable memory conflicts which prejudice the operational capability of the program" ([Norton, TRW](https://www.ibiblio.org/apollo/Documents/norton_700523_lum163_emem_conflicts.pdf)). The file's margins hold more of these negotiations; [The People in the Code](10-the-people-in-the-code.md) collects them.
+The arrangement stayed fragile. In May 1970 a TRW review of a later revision, Luminary 163, reported "several erasable memory conflicts which prejudice the operational capability of the program" ([Norton, TRW](https://www.ibiblio.org/apollo/Documents/norton_700523_lum163_emem_conflicts.pdf)).[^toofew] The file's margins hold more of these negotiations; [The People in the Code](10-the-people-in-the-code.md) collects them.
+
+[^toofew]: One of them: a pad-loaded constant, `TOOFEW`, had come to share the throttle's word, which made one alarm unreliable.
 
 ## Try it
 
@@ -283,6 +288,7 @@ One of the lunar module's clocks counted from midnight on the 1 July before laun
 
 ## Before publishing
 
+- [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the parity and core recap, the LNY-44 retelling (the fold keeps it); the "Five tenants in one word" section moved into its W fold under "Who lives where" with one sentence left in the body, the EQUALS-versus-= convention moved into the rules fold, and TRAKLATV, "CANNOT SHARE WITH L.A.D." and the TOOFEW detail moved to footnotes.
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post03-many-tenants-2026-12-04.md): 5 corrections; misplaced "along with the restart tables" moved, OPR ERR named as in post 1, "the first time", two punctuation fixes.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post03-many-tenants-2026-12-04.md): long sentences split, tenant definition and counts reworded, E1's link to the 1201/1202 alarms moved up, passives and colon setups cut; the E5,1610 rule sentence kept (W's size is not the whole rule in the source).
 - [x] 2026-12-04 review fixes, each checked in source: TLAND is a pad load (W-MATRIX PADLOADS, :1353-1357) over a W the file calls ESSENTIALLY UNSHARABLE (:1348); E5,1610 is four rendezvous tenants kept apart by W's size (Comanche :2471, :2782), not by phase; flight-code interlocks added (TESTXACT, CHKPOOH, P63 terminating P20/P25); "nothing would sound" corrected (LNY-44's symptom was a 1201); "label on each variable" corrected (most names carry no tag); 1201 vs 1202 left to post 5; landing-display overlay is number 4, not 3; E4 described from its own header; TRAKLATV PRM noted; /AFC/ two words; "MIT's own" corrected; LNY-81 against Luminary 99 added as the payoff ("ascent simulation" not confirmed, dropped); 4 KB "counting parity"; core keeps its contents; Rankin [sic] confirmed (fact-check line 25); union/ownership analogy replaced by COMMON/EQUIVALENCE and Keil 8051 overlaying; margin quotes moved to post 12; trust section and table to METHODS; links by title.

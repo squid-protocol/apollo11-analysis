@@ -91,8 +91,6 @@ Grumman's later tests found the most it actually lost was 13.36% (Eyles): the "a
 
 </details>
 
-Eyles, who had once called it a checklist error himself, wrote in 2004 that the switch settings "should not have caused any problem". The fault was in the interface document.
-
 ## How small the margin was
 
 The descent ran on a two-second beat. Every two seconds the computer read its accelerometers, worked out where it was and steered: one navigation pass. Whatever was left of the two seconds when that work was done was its spare time, the margin.
@@ -139,7 +137,7 @@ The pass is not finished when `READACCS` books the next one. It becomes a stub, 
 
 <figure class="scroll-x">
 <img src="img/04-spare-time.svg" width="100%" alt="Chart of the Apollo 11 landing from ignition at 4:05 PM Eastern to touchdown at 4:17:40 PM. One line shows the computer's work plus the rendezvous radar's drain as a share of every two seconds. It runs under 98% through most of braking, reaches about 100% when landing-radar data arrives, and steps up to 103% or more at about 4:10 PM, when Aldrin calls up his radar display. It stays above the 100% line through P64. The five alarms (1202, 1202, 1201, 1202, 1202) all fall in that stretch. In P66, with Armstrong flying, the load eased and no alarm followed.">
-<figcaption>How much of every two seconds the landing needed: the computer's own work plus the 13% the radar was taking. Above the 100% line there is more work than time, and that is where all five alarms fall. The levels are Eyles's estimates and are bounds (under 98%, 103% or more), not measurements; the arrows show which way each bound points. Alarm and phase times are from the Mission Report; the moment Aldrin called up the display is approximate (Eyles). In P66 Eyles says the load eased but gives no figure. Drawn by <code>tools/fig_spare_time.py</code> from the numbers in this post.</figcaption>
+<figcaption>How much of every two seconds the landing needed: the computer's own work plus the 13% the radar was taking. Above the 100% line there is more work than time, and that is where all five alarms fall. The levels are Eyles's estimates, drawn as bounds, and the moment Aldrin called up the display is approximate.</figcaption>
 </figure>
 
 | Mission time | Eastern | What happened |
@@ -237,7 +235,7 @@ Now the code. Take the model's first alarm, a 1201 at 38:18, against the flight'
 
 - **"A telemetry display was left running."** No. Noun 68 was a crew display, keyed in by Aldrin to check the landing radar. The drain came from the rendezvous radar's counters.
 - **"The computer crashed."** No. Each alarm led to a planned restart, and guidance kept running.
-- **"It was a checklist error."** The switch setting was intended; the fault was an interface document that required matching frequency but not phase (Eyles).
+- **"It was a checklist error."** The switch setting was intended; the fault was an interface document that required matching frequency but not phase (Eyles). Eyles, who had once called it a checklist error himself, wrote in 2004 that the switch settings "should not have caused any problem".
 - **"The computer had seven job slots."** The lunar module's program for Apollo 11 had eight; a stale comment in the code still says seven ([Two Spacecraft, One Program](11-two-spacecraft-one-program.md)).
 - **"Houston said Go five times."** The transcript has Duke's explicit Go after the first alarm and after the 1201 ("We're Go. Same type."); the others were acknowledged.
 
@@ -247,7 +245,12 @@ Now the code. Take the model's first alarm, a 1201 at 38:18, against the flight'
 
 Two checklist changes protected the ascent from the Moon. The rendezvous radar stayed off during the firing, and the computer stopped producing altitude data for telemetry, "to prevent computer overload during ascent, as had occurred during descent" (Mission Report §13.1, p. 13-1).
 
-The software gained a check: if the radar switch was not in its computer setting, zero the radar's counters. Eyles wrote the change request three days after the landing, and it flew four months later.[^pcr848] Apollo 12's program checks the switch on every pass of its timer routine:
+The software gained a check: if the radar switch was not in its computer setting, zero the radar's counters. Eyles wrote the change request three days after the landing, and it flew four months later.[^pcr848]
+
+<details class="curious">
+<summary>For the curious: how six instructions zero the counters</summary>
+
+Apollo 12's program checks the switch on every pass of its timer routine:
 
 ```
 NORRGMON        CA              RADMODES                        # IF SELECT SWITCH IS NOT IN LGC, SEND RR
@@ -260,8 +263,7 @@ NORRGMON        CA              RADMODES                        # IF SELECT SWIT
 
 <small>[Luminary 116, T4RUPT_PROGRAM.agc, lines 1278-1283](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/T4RUPT_PROGRAM.agc#L1278-L1283)</small>
 
-<details class="curious">
-<summary>For the curious: how six instructions zero the counters</summary>
+"Manic RR CDUs" is the radar's angle counters, the same ones that stole the time on Apollo 11. The credit, "HUGH B-S", is most likely Hugh Blair-Smith, who appears in [The Fourth Astronaut](06-the-fourth-astronaut.md).
 
 Follow `NORRGMON` once with the switch away from the computer setting, and once with it there.
 
@@ -279,8 +281,6 @@ Follow `NORRGMON` once with the switch away from the computer setting, and once 
 
 [^pcr848]: PCR 848, "Prevent RR ECDUs from Stealing LGC Memory Cycles", dated 23 July 1969. Apollo 12's program is Luminary 116. The same lines are in Luminary 131, the first release for Apollo 13 (December 1969).
 
-"Manic RR CDUs" is the radar's angle counters, the same ones that stole the time on Apollo 11. The credit, "HUGH B-S", is most likely Hugh Blair-Smith, who appears in [The Fourth Astronaut](06-the-fourth-astronaut.md).
-
 Today, a 10% margin on compute is considered bad. It is the kind of number that parks a project, in reports that say things like "the technology does not yet support the goals" or "the risk to human life and mission success is unacceptable". After reading this story and really taking it in, I am on the fence. I am not sure I would have signed off on Apollo 11. While the crew was descending to the Moon, their computer was in effect shouting, "I have more work than I have time for, and nowhere left to write down what you want me to do, so I am going to restart."
 
 But the MIT Instrumentation Laboratory had prepared for this. The radar's drain was in nobody's plan for the landing, but a computer out of room was a known case, and its answer was already written. Nobody in the cockpit had known what a 1202 was, but the program did. The programmers had settled it long before. So *Eagle* kept flying, and landed.
@@ -292,6 +292,7 @@ A programmer who found a hole in the jet monitor, judged it "QUITE REMOTE, BUT N
 
 ## Before publishing
 
+- [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): spare-time caption cut to three sentences (the bounds' figures, the arrows note, the Mission Report credit, the P66 note and the script credit dropped); the repeated interface-document sentence cut and Eyles's "should not have caused any problem" moved into the myths fold; the NORRGMON listing and the Hugh B-S credit moved into the NORRGMON fold.
 - [x] 2026-12-06 owner's notes on the print proof (edited copy of proof 06): banner and caption no longer say "GO" at the first 1202 (the Go came 31 s later); "How small the margin was" reopened with what spare time is (work per two-second pass, 87% then 90% or more, against a 13% drain); "the list under the glass" -> Garman's handwritten list; replay paragraph replaced by the owner's (light emulator, have fun exploring) with the alarm table and the tuned 14.7% moved into the fold; Klumpp's Memo #140 paragraph and fold deleted by the owner (now in no post); new first-person ending (would I have signed off on a 10% margin?), set up by one question at the end of the opening; spare-time figure redrawn larger.
 - [x] 2026-12-05 text-dump pass: margin, radar-drain, model and Klumpp paragraphs now lead with the point and move their numbers into step-by-step folds; P66/heart-rate source differences, PCR 848/Luminary 116/131 and the MONSAVE line moved to footnotes.
 

@@ -59,11 +59,9 @@ mark faults that really flew to the Moon. In a sample we read, about
 seven in ten were harmless, nearly all the rest could not be settled
 from the code, and one was a real hazard. Telling them apart is the
 engineer’s job.</p>
-<p>The last two posts set the code beside today’s practice, starting
-with the cheapest help a modern team would bring. A <em>linter</em> is a
-program that reads source code and flags patterns that are often
-mistakes, and the 1,411 flags come from three simple checks of that
-kind.</p>
+<p>A <em>linter</em> is a program that reads source code and flags
+patterns that are often mistakes, and the 1,411 flags come from three
+simple checks of that kind.</p>
 <p>The answer key is the 25 faults told in <a
 href="17-the-bugs-that-flew.html">The Bugs That Flew to the Moon</a>. By
 our count from MIT’s memos, anomaly reports and change requests, Apollo
@@ -90,8 +88,6 @@ and the cancel asked for a task that was never booked.</li>
 for the same memory, each written by a different part of the
 program.</li>
 </ul>
-<p>These are simple checks. Modern tools also include model checkers and
-timing analysis, which we did not try.</p>
 <h2 id="what-they-caught">What they caught</h2>
 <p>MIT numbered its anomaly reports for this program, LNY-58 to LNY-92,
 and most of the faults go by those numbers.</p>
@@ -142,12 +138,9 @@ those. Even one memory clash slipped through: a single name,
 <code>TANG</code>, written both by a radar routine and by the crew’s
 keyboard.</p>
 <h2 id="the-work-they-make">The work they make</h2>
-<p>The checks also create work. They raised 1,411 flags, and each needs
-a person to decide it. Grouped, they come down to about 166 separate
-questions for an engineer. We read a random sample of 65 flags, and only
-one was a real hazard, the known <code>ZOOM</code> restart entry. The
-rest were as the opening said: mostly harmless, and nearly all the
-others impossible to settle from the code.</p>
+<p>Grouped, the 1,411 flags come down to about 166 separate questions
+for an engineer. We read a random sample of 65 flags, and only one was a
+real hazard, the known <code>ZOOM</code> restart entry.</p>
 <p>Most of that work comes from the memory check. With 2,048 words of
 erasable memory, MIT laid whole sections of memory over one another on
 purpose, because their owners never ran together (<a
@@ -220,6 +213,11 @@ A JPL rule against handing out memory in flight, and the same 25 faults
 sorted again.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><label><input type="checkbox" checked="" />2026-12-06 tightening
+pass (owner: “delete the repeats and add in more folds”): cut the “last
+two posts” signpost, the “These are simple checks” paragraph (the fold
+and “The trade” say it) and the recap of the opening at the head of “The
+work they make”; nothing folded.</label></li>
 <li><label><input type="checkbox" />Owner: placement (drafted as post
 14, after “The Bugs That Flew to the Moon”).</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-04: light review

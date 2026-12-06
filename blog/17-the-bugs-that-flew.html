@@ -221,19 +221,21 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/BURN,_BA
 <pre><code>ZOOM            TC              CHECKMM                         # P40 OR P63?
                 DEC             63
                 TCF             P40ZOOM</code></pre>
-<p>On the day, the window passed quietly. Ignition came at 102:33:05
-mission time, about 4:05 PM Eastern on 20 July. The first restart came
-with the first 1202 alarm at 102:38:22, about 4:10 PM, five minutes
-after the window had closed.</p>
-<p>The same line hid a second bug, which TRW’s memo also caught and MIT
-logged the same day as LNY-63. When an engine failed, the code meant to
-cancel the pending throttle-up cancelled the wrong name, so a relit
-engine could throttle up “within a few seconds of ignition instead of at
-the nominal time”. Revision 100 fixed both bugs.</p>
+<p>On the day, the window passed quietly. The first restart came with
+the first 1202 alarm, five minutes after the window had closed.<a
+href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a></p>
+<p>The same line hid a second bug, LNY-63. Revision 100 fixed both
+bugs.</p>
 <details class="curious">
 <summary>
 For the curious: the cancel that missed
 </summary>
+<p>TRW’s memo also caught the second bug, and MIT logged it the same day
+as LNY-63. When an engine failed, the code meant to cancel the pending
+throttle-up cancelled the wrong name, so a relit engine could throttle
+up “within a few seconds of ignition instead of at the nominal
+time”.</p>
 <p>Follow a burn under P40, the program for engine burns other than the
 landing, in which the engine fails.</p>
 <p><strong>1. What got booked?</strong> At ignition the code books the
@@ -316,8 +318,8 @@ lines 762-766</a>:</p>
 aside. MIT’s support team at Mission Control in Houston recognized what
 was happening. Under mission effect, the report gives one word, “Time”,
 and the steps that cost it: stop the integration with Verb 96, select
-P00, and send the uplink again.<a href="#fn1" class="footnote-ref"
-id="fnref1" role="doc-noteref"><sup>1</sup></a> Apollo 12’s program
+P00, and send the uplink again.<a href="#fn2" class="footnote-ref"
+id="fnref2" role="doc-noteref"><sup>2</sup></a> Apollo 12’s program
 carries a flag set only in P00, with the comment
 <code># NO BACKWARDS INTEGRATION</code> / <code># WHEN IN POO</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/INTEGRATION_INITIALIZATION.agc#L749-L753">Luminary
@@ -333,9 +335,7 @@ from its aimed attitude before the autopilot fires a jet to push it
 back. MIT’s answer at the flight software readiness review was “No
 change in the deadband for the landing; and no change in the guidance
 equations was recommended for the program that would fly Apollo 11.”
-Apollo 12’s program narrowed that deadband for the phase. On Apollo 11,
-Armstrong took over in P66, where he steered and the computer held the
-descent rate he set with a switch.</p>
+Apollo 12’s program narrowed that deadband for the phase.</p>
 <details class="curious">
 <summary>
 For the curious: a fault Apollo 12 kept
@@ -358,7 +358,12 @@ code</h2>
 above. It shows the flown lines lit in amber, Apollo 12’s fix in green,
 and the 1969 document that recorded it. Each bug also says what could go
 wrong, when, how likely the documents thought it was, and what happened
-on the day.</p>
+on the day. Filter by “Known, left in” for the faults MIT chose to fly
+with.</p>
+<details class="curious">
+<summary>
+For the curious: this post’s bugs in the viewer
+</summary>
 <ul>
 <li><a href="../bugs/index.html#bug-1">The throttle that would not come
 up</a> (LNY-64)</li>
@@ -370,9 +375,8 @@ time</a> (LNY-89), the one that showed up</li>
 soon</a> (LNY-63)</li>
 <li><a href="../bugs/index.html#bug-5">The side-to-side rock MIT chose
 to leave</a> (LNY-79)</li>
-<li>Filter by “Known, left in” for the faults MIT chose to fly
-with.</li>
 </ul>
+</details>
 <p><a href="../bugs/index.html#bug-1"><img src="img/17-bug-viewer.png"
 alt="The bug viewer, open at bug 1, the throttle that would not come up: Eyles’s 11 June 1969 memo, then the flown Apollo 11 lines 565 to 596, with the lines a restart skipped, the lines where it landed, and the ZOOM line lit in amber" /></a></p>
 <h2 id="who-found-them-and-why-they-flew">Who found them, and why they
@@ -398,6 +402,12 @@ Pinball, the keyboard code Aldrin leaned on during the landing, also ran
 in <em>Columbia</em>, almost line for line.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-06 tightening
+pass (owner: “delete the repeats and add in more folds”): cut the
+Armstrong-in-P66 sentence (Program Alarm has it) and the repeated
+ignition and alarm times (now a footnote); folded the LNY-63 description
+into the “cancel that missed” fold and the viewer’s link list into a new
+fold.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-05
 series+article review (blog/reviews/series-tracks-2026-12-05/) applied:
 “known” dropped from the subtitle and the 25 defined from MIT’s records
@@ -538,9 +548,13 @@ href="04-program-alarm.html">Program Alarm</a>.</li>
 role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>The report’s avoidance procedure reads, “Do not select
+<li id="fn1"><p>Ignition came at 102:33:05 mission time, about 4:05 PM
+Eastern on 20 July. The first 1202 alarm came at 102:38:22, about 4:10
+PM.<a href="#fnref1" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The report’s avoidance procedure reads, “Do not select
 POO or V96 prior to uplink in power up sequence.” Its recommended
-disposition was “Fix for 1B”, the next release.<a href="#fnref1"
+disposition was “Fix for 1B”, the next release.<a href="#fnref2"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>

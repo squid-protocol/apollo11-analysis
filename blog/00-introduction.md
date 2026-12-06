@@ -28,47 +28,33 @@ The code also keeps a record of the people who made it. They signed their work a
 
 Hardware got better, and most of those limits fell away. The last two posts ask which of the programmers' answers came down with it, and which a flight programmer today would still recognize.
 
-## Try it
-
-Each of these opens in its own page; the post beside it explains what you are looking at.
-
-- [Landing replay](../emulator/landing.html): the descent on the mission clock through a model of the computer's scheduler: watch its job slots fill up and each restart clear them ([Program Alarm](04-program-alarm.md)).
-- [Interpreter](../interpreter/index.html): pick a line of interpretive code and take its word apart, down to the native routine that runs it ([A Computer Inside the Computer](09-computer-inside.md)).
-- [Memory map](../memory/index.html): every word of working memory and the routines that share it ([Travel tips!](08-many-tenants.md)).
-- [Bugs that flew](../bugs/index.html): faults MIT and its reviewers wrote down in 1969: the lines that flew, and the fix that came after ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md)).
-- [Twin routines](../viewer/index.html): a command module routine beside its lunar module twin ([Two Spacecraft, One Program](11-two-spacecraft-one-program.md)).
-- [Routine lineage](../lineage/index.html): any routine across the missions, side by side ([Frequent Flyers](07-frequent-flyers.md)).
-- [Easter eggs](../eggs/index.html): the jokes, names and worries in the margins ([The People in the Code](10-the-people-in-the-code.md)).
-
-Several posts carry a still from a cartoon of the mission; every code quote links to its line in the source; each post has a "How we measured" page. [Where the scanner was used, and where it was not](how-this-was-made.md#where-the-scanner-was-used), is on one page.
-
 ## How to read the series
 
-The posts run in three tracks, each with its own question, and a closing pair holds the methods up against today's practice. Each post takes one piece of its track's question and follows it to an answer.
+The posts run in three tracks, each with its own question, and a closing pair holds the methods up against today's practice. Each post takes one piece of its track's question and follows it to an answer. Seven posts have a page to try, linked beside them; each opens in its own page, and the post explains what you are looking at.
 
 Not a programmer? Start with the flight. [Program Alarm](04-program-alarm.md) needs nothing from the five posts before it, and you can come back for the machine.
 
 **The machine.** What did the hardware refuse the programmers, and what did they build instead?
 
 - [The Fourth Astronaut](06-the-fourth-astronaut.md): what the computer was, and how the crew talked to it.
-- [A Computer Inside the Computer](09-computer-inside.md): how they did vector math on a machine that couldn't.
-- [Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md): how everything that changed in flight fit in 2,048 words.
+- [A Computer Inside the Computer](09-computer-inside.md): how they did vector math on a machine that couldn't. Try the [interpreter](../interpreter/index.html): pick a line of interpretive code and take its word apart.
+- [Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md): how everything that changed in flight fit in 2,048 words. Try the [memory map](../memory/index.html): every word of working memory and the routines that share it.
 - [Every Bit Had a Price](15-every-bit-had-a-price.md): how they flew to the Moon without floating point.
 - [Math Against the Clock](16-math-against-the-clock.md): how a four-second calculation fit a two-second beat.
 
 **The flight.** What was the computer trusted to decide, and what did it hand back to people?
 
-- [Program Alarm](04-program-alarm.md): why the computer raised five alarms during the landing, and why it kept flying.
+- [Program Alarm](04-program-alarm.md): why the computer raised five alarms during the landing, and why it kept flying. Try the [landing replay](../emulator/landing.html): watch the scheduler's job slots fill up and each restart clear them.
 - [Carry On](12-carry-on.md): what the computer had been told to do when something failed.
 - [The Only Way Home](13-the-only-way-home.md): what it could do if the one engine off the Moon failed.
 - ["Never Would Happen"](14-never-would-happen.md): whether code should protect astronauts from their own mistakes.
 
 **The record.** What does the code itself say about how it was made, reused, fixed and signed?
 
-- [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md): which faults flew, and why the known ones were allowed to.
-- [Two Spacecraft, One Program](11-two-spacecraft-one-program.md): how much of the two programs was one.
-- [Frequent Flyers](07-frequent-flyers.md): how much of Apollo 11's software was written for Apollo 11.
-- [The People in the Code](10-the-people-in-the-code.md): what the programmers left of themselves in the margins.
+- [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md): which faults flew, and why the known ones were allowed to. Try [Bugs that flew](../bugs/index.html): the lines that flew, and the fix that came after.
+- [Two Spacecraft, One Program](11-two-spacecraft-one-program.md): how much of the two programs was one. Try [Twin routines](../viewer/index.html): a command module routine beside its lunar module twin.
+- [Frequent Flyers](07-frequent-flyers.md): how much of Apollo 11's software was written for Apollo 11. Try [Routine lineage](../lineage/index.html): any routine across the missions, side by side.
+- [The People in the Code](10-the-people-in-the-code.md): what the programmers left of themselves in the margins. Try [Easter eggs](../eggs/index.html): the jokes, names and worries in the margins.
 
 **Judged today.** Which of their methods are still ours?
 
@@ -83,6 +69,7 @@ The machine, the keyboard the crew spoke to it through, and what it did on each 
 
 ## Before publishing
 
+- [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): the separate "Try it" list merged into the track lists (each interactive page now linked beside its post) and the housekeeping line about stills, code links and methods pages cut; nothing folded.
 - [ ] Owner: the series question and title of this page.
 - [ ] Owner: the friend aside (EDITOR note above).
 - [ ] Retitle links if any post titles change.

@@ -80,7 +80,7 @@ MIT's design documents say plainly what this was for. Charles Muntz designed and
 
 By our estimate, the interpreter saved the lunar module between 3,200 and 11,400 words of program memory.
 
-Why does it save anything? Interpretive code packs an operation into well under two words: about 1.4 on average in the lunar module (["How it worked"](#how-it-worked-two-instructions-in-every-word), below, shows how). Native code, the real machine's own instructions, needs several words for the same vector work.
+Why does it save anything? Interpretive code packs an operation into well under two words: about 1.4 on average in the lunar module, counting address words, or 0.73 operations per word (["How it worked"](#how-it-worked-two-instructions-in-every-word), below, shows how). Native code, the real machine's own instructions, needs several words for the same vector work.
 
 That comes to 9% to 31% of the lunar module's program memory, in a program that already used 99% of it.
 
@@ -105,7 +105,7 @@ Nobody wrote an all-native Apollo program, so the saving can only be estimated. 
 
 Before any arithmetic happens, every interpretive operation is first read and looked up, and only then does the native code that carries it out run. That costs time. According to MIT's own figures, "A double-precision add order in basic machine language takes about 35 microseconds to be executed, while the analogous interpretive language order has been estimated to take about 660 microseconds" ([R-700, Vol. III](https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf), p. 157). For an add, that is about nineteen times slower.
 
-Vector work took longer still. A cross product took about 5 milliseconds: Muntz's guide lists it at 4.90 ([R-489](https://www.ibiblio.org/apollo/hrst/archive/1687.pdf), p. 55). The code's own comments price even the small pieces; the two-word multiply is "49 MCT = .573 MS." ([INTERPRETER.agc, line 939](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L939)). [Math Against the Clock](16-math-against-the-clock.md) shows the programmers pricing whole routines the same way.
+Vector work took longer still. A cross product took about 5 milliseconds ([R-489](https://www.ibiblio.org/apollo/hrst/archive/1687.pdf), p. 55), and the code's own comments price even the small pieces; the two-word multiply is "49 MCT = .573 MS." ([INTERPRETER.agc, line 939](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L939)).
 
 <details class="curious">
 <summary>For the curious: reading ".573 MS", the two-word multiply</summary>
@@ -195,8 +195,6 @@ Interpretive code is small because two instructions fit in one memory word. An i
 
 When the program reaches `TC INTPRET`, a routine named `DANZIG` takes over. It reads the next word, splits out the two instructions, runs a piece of real machine code for each, and comes back for the next word, until an `EXIT` drops back into ordinary machine code.
 
-Counting those address words, interpretive code averages about 1.4 words per operation across the lunar module program (0.73 operations per word).
-
 <details class="curious">
 <summary>For the curious: following one word through the interpreter</summary>
 
@@ -263,8 +261,6 @@ The landing is the telling case: all math, but against the clock. Its guidance e
 
 </details>
 
-The two spacecraft carried nearly the same interpreter; 99.6% of its code lines are the same in both, as [Two Spacecraft, One Program](11-two-spacecraft-one-program.md) shows.
-
 ## Try it
 
 <figure class="narrow-only">
@@ -303,6 +299,7 @@ In June 1969 a NASA engineer found two parts of Apollo 11's lunar module program
 
 ## Before publishing
 
+- [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): the cross-product and two-word-multiply timings merged into one sentence (the Math Against the Clock pointer cut), the repeated 1.4-words line cut (its 0.73 figure moved to "What it saved"), and the 99.6% shared-interpreter line cut (Two Spacecraft, One Program owns it); nothing folded.
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post02-computer-inside-2026-12-04.md): 2 corrections; "Kepler loop" named where first used, one comma added to stop a misreading.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post02-computer-inside-2026-12-04.md): long sentences in the interpreter and cost sections split, superbank caveat moved to a footnote, 0.73-per-word line reframed, colon setups and the profiler "lesson" frame cut.
 - [x] 2026-12-04 review fixes, checked in source and summary.json: "one 15-bit word at a time" corrected (DCA/DAS/DXCH); savings model no longer anchored on the add (1 word per op); cross product costed as a call, not 42 words; VXV "plus a shared tail"; sign rule for opcode vs store words (INTERPRETER.agc:98-101); +1 offset frees zero for EXIT (:110); superbank caveat; RTB named; "every word" claims dropped; table moved to METHODS with the 36,220-of-36,539 split; Kepler price quote replaced by a link (post 5 owns it); TRNSPSPD pair added with word counts; landing guidance and SERVICER shares qualify the math/control split; 99.6% shared line; JVM framing replaced by Speedcoding and SWEET16; third lesson cut; links by title.

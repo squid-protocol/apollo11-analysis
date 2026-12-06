@@ -174,10 +174,9 @@ P01’s working numbers are assigned to the same block (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ERASABLE_ASSIGNMENTS.agc#L2627-L2632">ERASABLE_ASSIGNMENTS.agc,
 lines 2627-2632</a> and <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ERASABLE_ASSIGNMENTS.agc#L2819-L2821">lines
-2819-2821</a>). We assembled the program with Virtual AGC’s assembler to
-be sure. Both start at the same address. The memory plan made the same
-bet as the missing check, that P01 would never run once the ship had
-left the pad.</p>
+2819-2821</a>). Both start at the same address. The memory plan made the
+same bet as the missing check, that P01 would never run once the ship
+had left the pad.</p>
 <details class="curious">
 <summary>
 For the curious: how much of the W-matrix P01 sat on
@@ -284,16 +283,9 @@ lines 512-513</a>). P11, the program that starts at liftoff, sets it (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P11.agc#L233-L234">P11.agc,
 lines 233-234</a>). From the moment the rocket leaves the pad, P01 is
 locked out, and nothing in the program unlocks it.</p>
-<p>In Apollo 8’s program, a fresh start, which the crew could order
-themselves (<a href="12-carry-on.html">Carry On</a> describes it), put
-every flag back to its starting value. In Apollo 11’s, the lock survives
-it: <code>MASK   NOP01BIT        # LEAVE NODOP01 FLAG UNTOUCHED</code>
-(<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_START_AND_RESTART.agc#L238-L241">FRESH_START_AND_RESTART.agc,
-lines 238-241</a>). The alarm list names the mistake outright: “P01
-ILLEGALLY SELECTED” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L982">ASSEMBLY_AND_OPERATION_INFORMATION.agc,
-line 982</a>).</p>
+<p>Even a fresh start, which the crew could order themselves (<a
+href="12-carry-on.html">Carry On</a> describes it), leaves the lock
+set.</p>
 <details class="curious">
 <summary>
 For the curious: Lovell’s keystroke in both programs
@@ -360,7 +352,8 @@ home:</p>
 <p>On the pad, before liftoff, the same <code>MASK</code> leaves 00000,
 <code>BZF</code> branches, and P01 runs as before.</p>
 <p><strong>5. Why doesn’t a restart clear it?</strong> Apollo 8’s fresh
-start copied starting values over all the flag words (<a
+start put every flag back to its starting value: it copied starting
+values over all the flag words (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L206-L208">Colossus
 237, lines 206-208</a>). Apollo 11’s handles flag word 1 on its own (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_START_AND_RESTART.agc#L238-L241">Comanche
@@ -372,10 +365,19 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_ST
 <p><code>MASK</code> keeps only bit 12 of the old word;
 <code>AD SWINIT +1</code> adds the starting values for every other flag.
 A lock that was set stays set.</p>
+<p><strong>6. What does the alarm list call it?</strong> It names the
+mistake outright: “P01 ILLEGALLY SELECTED” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L982">ASSEMBLY_AND_OPERATION_INFORMATION.agc,
+line 982</a>).</p>
+<p><strong>7. And in the lunar module?</strong> There the question never
+came up: Luminary 099, Apollo 11’s lunar module program, has no program
+01 in its Verb 37 table at all (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L1125-L1155">FRESH_START_AND_RESTART.agc,
+lines 1125-1155</a>), so the same keystrokes there would only have lit
+the operator error lamp.</p>
 </details>
 <p>When did the lock arrive? It was certainly there on Apollo 11, and
-probably on Apollo 10. Apollo 10’s program survives only as a modern
-rebuild, so we cannot be sure.</p>
+probably on Apollo 10.</p>
 <details class="method">
 <summary>
 How we checked: dating the lock
@@ -386,8 +388,9 @@ Comanche 45 Rev. 2 (April 1969, flown on Apollo 10) as the next command
 module releases after Colossus 249 (R-700, Table 4-II). That table lists
 releases to the manufacturer, not every internal revision.</p>
 <p><strong>2. Can we read them?</strong> Not in the original. Neither
-listing has survived. Virtual AGC rebuilt Comanche 44, and then 45,
-starting from Comanche 055.</p>
+listing has survived, and Apollo 10’s program survives only as a modern
+rebuild, so we cannot be sure. Virtual AGC rebuilt Comanche 44, and then
+45, starting from Comanche 055.</p>
 <p><strong>3. Does the rebuilt Apollo 10 program have the lock?</strong>
 Yes. Its P01 entry has the same instructions (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche045/IMU_CALIBRATION_AND_ALIGNMENT.agc#L847-L853">IMU_CALIBRATION_AND_ALIGNMENT.agc,
@@ -403,9 +406,8 @@ after Apollo 8 “her proposed changes were integrated into the program”
 href="https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007">MIT
 News, 2026</a>). The listings agree on timing: no lock in the two
 programs finished before the flight, a lock in the ones we can read from
-after it. But the same obituary repeats the vanished-navigation story
-the transcript contradicts. And we have not found the change request
-that ordered the lock, or Hamilton describing it in her own words.
+after it. But we have not found the change request that ordered the
+lock, or Hamilton describing it in her own words.
 <!-- UNVERIFIED: that the guard was added because of Apollo 8. MIT News asserts it; the code shows only before and after. --></p>
 <p>The objection Hamilton reported, more software to debug, had weight.
 Every check in a flight program cost words of a memory that could not be
@@ -413,12 +415,6 @@ changed once it was woven into <a
 href="06-the-fourth-astronaut.html">rope</a>, time on a busy processor,
 and the testing Hamilton names. Astronauts trained for months on these
 keyboards, so leaving P01 unguarded was not a foolish bet.</p>
-<p>In the lunar module the question never came up: Luminary 099, Apollo
-11’s lunar module program, has no program 01 in its Verb 37 table at all
-(<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L1125-L1155">FRESH_START_AND_RESTART.agc,
-lines 1125-1155</a>), so the same keystrokes there would only have lit
-the operator error lamp.</p>
 <h2 id="the-other-way-around-apollo-14">The other way around: Apollo
 14</h2>
 <p>On Apollo 14, two years after Apollo 8, the fault was in the hardware
@@ -467,24 +463,34 @@ survives only as a reconstruction, with the same check (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary178/P70-P71.agc#L68-L74">lines
 68-74</a>).</small></p>
 </details>
-<p>About four minutes before ignition, Shepard read out the first entry
-and Mitchell keyed it: “NOUN 62 is VERB 21, NOUN 01 ENTER, 10 10, ENTER;
-107, ENTER” (107:58:11). The 107 is P71’s number, written in the octal
-digits the keyboard used for raw memory. The descent engine lit at
-108:02:29.</p>
-<p>Mitchell keyed the rest of the entries with the engine burning,
-ending by putting the real landing program’s number back, and told
-Shepard “you can reduce your Throttle to Minimum” (108:03:32). At
-108:03:57: “Okay, Houston. The procedure is complete.”
+<p>Mitchell keyed the first entry about four minutes before ignition and
+the rest with the engine burning. At 108:03:57: “Okay, Houston. The
+procedure is complete.”</p>
+<details class="curious">
+<summary>
+For the curious: the entries as they were keyed, and what came of them
+</summary>
+<p><strong>1. What was the first entry?</strong> About four minutes
+before ignition, Shepard read out the first entry and Mitchell keyed it:
+“NOUN 62 is VERB 21, NOUN 01 ENTER, 10 10, ENTER; 107, ENTER”
+(107:58:11). The 107 is P71’s number, written in the octal digits the
+keyboard used for raw memory. The descent engine lit at 108:02:29.</p>
+<p><strong>2. And the rest?</strong> Mitchell keyed the rest of the
+entries with the engine burning, ending by putting the real landing
+program’s number back, and told Shepard “you can reduce your Throttle to
+Minimum” (108:03:32). At 108:03:57: “Okay, Houston. The procedure is
+complete.”
 <!-- EDITOR: the expert review (2026-12-04) reads the ALSJ commentary (Fjeld at 107:28:19; 108:02:54 citing Mission Report Table 8-V) as: the MODREG trick stopped the automatic throttle-up, and Shepard advanced the throttle by hand at about 27 s. Confirm in the ALSJ before stating the manual throttle-up outright. ALSJ times: first entry 107:58:11-107:58:26, ignition 108:02:29, remaining entries 108:02:58-108:03:57. --></p>
+<p><strong>3. What came of it?</strong> By Apollo 17 Eyles was testing
+“erasable memory programs”, snippets of code that could be loaded into
+spare working memory “to handle certain malfunctions — an idea that was
+a legacy of the Apollo 14 incident” (Eyles, “Tales”).
+<!-- EDITOR: the dash in this quote is the HTML entity &#151; in Eyles's page (an em dash). --></p>
+</details>
 <p>The rope could not change. The memory that could change, 2,048 words
 here as in Apollo 8’s command module, was the only way in. The
 protection came from people at a keyboard, typing into it with the
-engine running. By Apollo 17 Eyles was testing “erasable memory
-programs”, snippets of code that could be loaded into spare working
-memory “to handle certain malfunctions — an idea that was a legacy of
-the Apollo 14 incident” (Eyles, “Tales”).
-<!-- EDITOR: the dash in this quote is the HTML entity &#151; in Eyles's page (an em dash). --></p>
+engine running.</p>
 <h2 id="what-nobody-foresaw">What nobody foresaw</h2>
 <p>Shepard and Mitchell kept the lunar module’s program from acting on a
 switch it had no way to doubt. Hamilton had wanted her refusal before
@@ -501,6 +507,15 @@ flight of Apollo 11 itself, and sums up the cost to the mission in one
 word.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-06 tightening
+pass (owner: “delete the repeats and add in more folds”): cut the second
+mention of the obituary’s vanished-navigation story, the repeated “we
+assembled the program” sentence and the body’s fresh-start listing line
+(all still in folds or earlier text); folded the Apollo 14
+keystroke-by-keystroke account and the Apollo 17
+erasable-memory-programs coda into a new fold, and the “P01 ILLEGALLY
+SELECTED” line, the Luminary 099 no-P01 paragraph and the Apollo 10
+rebuild caveat into existing folds.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-05 owner
 review notes: folds thinned to one line each (keystroke fold: guards
 list, back door via Verb 92, Artemis renumbering cut).</label></p></li>

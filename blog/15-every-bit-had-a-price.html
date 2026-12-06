@@ -142,9 +142,7 @@ href="06-the-fourth-astronaut.html">The Fourth Astronaut</a> describes the
 rest of the machine). One bit gave the sign and the other 14 the size,
 so a word could tell apart 16,384 steps between zero and one, about four
 decimal digits. A negative number was stored with every bit of the
-positive one flipped, a scheme called ones’ complement, so the machine
-had two zeros, a plus zero and a minus zero. A laptop’s double keeps 53
-bits for its digits alone.</p>
+positive one flipped, a scheme called ones’ complement.</p>
 <p>The AGC read every word as a fraction, with the binary point (the
 base-two version of a decimal point) fixed just after the sign. To store
 anything that was not a fraction, the programmer picked a power of two
@@ -153,12 +151,17 @@ scale, and stored the value divided by that:</p>
 <blockquote>
 <p>real value = stored fraction × 2<sup>k</sup></p>
 </blockquote>
+<details class="curious">
+<summary>
+For the curious: a scale at its smallest
+</summary>
 <p>A firing-time limit in the lunar module’s thruster code shows the
 idea at its smallest, “17.5 MS, SCALED AT 4 SECONDS” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/AOSTASK_AND_AOSJOB.agc#L629">AOSTASK_AND_AOSJOB.agc,
 line 629</a>). The word holds 17.5 milliseconds divided by 4 seconds,
 about 0.0044. At that scale one step of the word is a quarter of a
 millisecond, and nothing longer than 4 seconds fits.</p>
+</details>
 <p>The landing position shows the cost. At a scale of 2<sup>24</sup>
 meters, one word would move in steps of 1,024 meters, far too coarse to
 land with. So positions, velocities and times took two words, read
@@ -258,59 +261,15 @@ Switching from the Earth’s scale to the Moon’s is a shift of the binary
 point by two places: the same position, stored at 2<sup>27</sup> instead
 of 2<sup>29</sup>, is the stored fraction times 4.</p>
 </details>
-<p>The table below gives them in plainer units, with the 28 bits of
-double precision (a centisecond is a hundredth of a second).</p>
-<table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Quantity</th>
-<th>Near the Earth</th>
-<th>Near the Moon</th>
-<th>Landing</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Position: largest value</td>
-<td>about 537,000 km</td>
-<td>about 134,000 km</td>
-<td>about 16,800 km</td>
-</tr>
-<tr class="even">
-<td>Position: smallest step</td>
-<td>2 m</td>
-<td>0.5 m</td>
-<td>about 6 cm</td>
-</tr>
-<tr class="odd">
-<td>Velocity: largest value</td>
-<td>12,800 m/s</td>
-<td>3,200 m/s</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>Time: largest value, smallest step</td>
-<td>about 31 days, 1 centisecond</td>
-<td>same</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>The Moon is about 384,000 km from the Earth, so the Earth scale has
-room for the whole trip. Near the Moon the same 28 bits buy four times
-the precision. The conic routines work out the simple curved path a
-spacecraft follows under one body’s pull. Their header says “ONLY ONE
-SET OF CODING IS USED” for the Earth and the Moon (<a
+<p>The Earth scale reaches about 537,000 km. The Moon is about 384,000
+km from the Earth, so the Earth scale has room for the whole trip. Near
+the Moon the same 28 bits buy four times the precision. The conic
+routines work out the simple curved path a spacecraft follows under one
+body’s pull. Their header says “ONLY ONE SET OF CODING IS USED” for the
+Earth and the Moon (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L48-L50">CONIC_SUBROUTINES.agc,
-lines 48-50</a>). The program stays the same; only the scales change.
-Outside those scales the result is meaningless, as the header quoted at
-the top of this post warns.</p>
+lines 48-50</a>). The program stays the same; only the scales
+change.</p>
 <figure class="scroll-x">
 <img src="img/15-step-ruler.svg" width="100%" alt="The same 28 bits step 2 m near the Earth, 0.5 m near the Moon and about 6 cm for the landing; the drift from the ellipse near the Moon steps about 1 mm, 512 times finer than the whole position; one word at the landing scale would step 1,024 m.">
 <figcaption>
@@ -322,6 +281,10 @@ INTEGRATION_INITIALIZATION.agc, lines 120-133, and SERVICER.agc, line
 1065. Drawn by <code>tools/word_figures.py</code>.
 </figcaption>
 </figure>
+<details class="curious">
+<summary>
+For the curious: the leftover overflow flag, in the code
+</summary>
 <p>An overflow could also hide. A warning flag left over from one
 calculation could be mistaken for a warning in the next. Six months
 before the landing, the Kepler routine, which predicts where a
@@ -330,10 +293,6 @@ it starts: “MOD. NO. - 4 (JAN 1969) BY ROBERTSON: CLEAR OVFIND AT KEPLER
 ENTRY” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L73">CONIC_SUBROUTINES.agc,
 line 73</a>).</p>
-<details class="curious">
-<summary>
-For the curious: the leftover overflow flag, in the code
-</summary>
 <p><strong>1. What sets the flag?</strong> The interpreter, the program
 inside the computer that ran most of the navigation math (<a
 href="09-computer-inside.html">A Computer Inside the Computer</a>), keeps
@@ -371,11 +330,12 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SU
 log gives no reason for the fix; that consequence is our reading of the
 code.</p>
 </details>
-<p>Even 28 bits ran out once. One centisecond per step covers about 31
-days, plenty for the time stamp on a position. But the Sun and Moon
-routine counts time from midnight on the 1 July before launch, and for a
-launch late in the year that midnight lay months back. So that one clock
-got three words, “CSEC B-42 (TRIPLE PRECISION)” (<a
+<p>Even 28 bits ran out once. One centisecond, a hundredth of a second,
+per step covers about 31 days, plenty for the time stamp on a position.
+But the Sun and Moon routine counts time from midnight on the 1 July
+before launch, and for a launch late in the year that midnight lay
+months back. So that one clock got three words, “CSEC B-42 (TRIPLE
+PRECISION)” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L981">ERASABLE_ASSIGNMENTS.agc,
 line 981</a>). Three words cover about 1,400 years.</p>
 <h2 id="too-coarse-the-sine-of-30-degrees">Too coarse: the sine of 30
@@ -441,13 +401,8 @@ the word holds 2,731 steps (octal 05253)</td>
 </tr>
 </tbody>
 </table>
-<p>The answer word is octal 20002. One half is 20000, so the machine’s
-sine of 30 degrees is one half plus two steps of its last bit.</p>
 <p>The true answer is 0.5, and the AGC’s comes out two steps of its last
-bit high. The largest share, almost half, comes from step 1, where 30
-degrees could not be stored exactly. The rest comes from the formula’s
-shape, its rounded constants and the cut after each product, in about
-equal parts.</p>
+bit high.</p>
 <details class="curious">
 <summary>
 For the curious: the code, the constants, and what it cost
@@ -540,6 +495,13 @@ microseconds each: <code>EXTEND</code> 1, <code>MP</code> 3,
 cycles, about 0.33 milliseconds. For an angle under 90 degrees, the
 range check before it adds 8 more, about 0.42 ms in all. (Cycle counts
 from Virtual AGC’s emulator, <code>yaAGC/agc_engine.c</code>.)</p>
+<p><strong>5. What is the answer word for 30 degrees?</strong> The
+answer word is octal 20002. One half is 20000, so the machine’s sine of
+30 degrees is one half plus two steps of its last bit.</p>
+<p><strong>6. Where do the two steps come from?</strong> The largest
+share, almost half, comes from step 1, where 30 degrees could not be
+stored exactly. The rest comes from the formula’s shape, its rounded
+constants and the cut after each product, in about equal parts.</p>
 </details>
 <details class="curious">
 <summary>
@@ -694,14 +656,22 @@ lines 478-479</a>).</p>
 finer (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L131-L133">lines
 131-133</a>).</p>
-<p>The catch is that a small scale only holds a small number. Before
-each step the integration checks the drift. It starts over from a fresh
-ellipse if the drift in position or velocity is three-quarters of the
-way to overflowing. It also starts over once the drift reaches one
-percent of the distance to the center of the Earth or Moon (<a
+<p>The catch is that a small scale holds only a small number, so when
+the drift grows too large the integration starts over from a fresh
+ellipse.</p>
+<details class="curious">
+<summary>
+For the curious: when the integration starts over
+</summary>
+<p>Before each step the integration checks the drift. It starts over
+from a fresh ellipse if the drift in position or velocity is
+three-quarters of the way to overflowing. It also starts over once the
+drift reaches one percent of the distance to the center of the Earth or
+Moon (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_INTEGRATION.agc#L531-L542">ORBITAL_INTEGRATION.agc,
 lines 531-542</a>). In a low lunar orbit, roughly 1,850 km from the
 Moon’s center, that happens once the drift reaches about 18 km.</p>
+</details>
 <h2 id="a-lost-art">A lost art</h2>
 <p>A good programmer had to be part mathematician. One sine took the
 series and how far to trust a shortened one, binary and ones’ complement
@@ -729,6 +699,14 @@ One routine promised its answer in twenty tries at a fifth of a second
 each, on a computer that had to steer every two seconds.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-06 tightening
+pass (owner: “delete the repeats and add in more folds”): cut the
+two-zeros clause and the repeated 53-bit sentence (ones’ complement kept
+in one sentence, since the closing names it), the plain-units scale
+table (the fold’s table and the ruler figure carry it) and the recap of
+the MEANINGLESS header; folded the 17.5 ms thruster example, the OVFIND
+paragraph, the octal answer word, the 30-degree error split and the
+rectification thresholds.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-05 owner
 review notes: folds thinned to one line each; framing line after the
 opening and a closing “A lost art” section from the owner’s note (his

@@ -82,13 +82,18 @@ R is the spacecraft's position, stored as three fractions. Nothing in the hardwa
 
 ## A fraction with a note beside it
 
-A bit is a single 0 or 1. The AGC kept everything in words of 15 bits, plus a check bit that arithmetic never sees ([The Fourth Astronaut](06-the-fourth-astronaut.md) describes the rest of the machine). One bit gave the sign and the other 14 the size, so a word could tell apart 16,384 steps between zero and one, about four decimal digits. A negative number was stored with every bit of the positive one flipped, a scheme called ones' complement, so the machine had two zeros, a plus zero and a minus zero. A laptop's double keeps 53 bits for its digits alone.
+A bit is a single 0 or 1. The AGC kept everything in words of 15 bits, plus a check bit that arithmetic never sees ([The Fourth Astronaut](06-the-fourth-astronaut.md) describes the rest of the machine). One bit gave the sign and the other 14 the size, so a word could tell apart 16,384 steps between zero and one, about four decimal digits. A negative number was stored with every bit of the positive one flipped, a scheme called ones' complement.
 
 The AGC read every word as a fraction, with the binary point (the base-two version of a decimal point) fixed just after the sign. To store anything that was not a fraction, the programmer picked a power of two larger than the biggest value the quantity could reach, called its scale, and stored the value divided by that:
 
 > real value = stored fraction × 2<sup>k</sup>
 
+<details class="curious">
+<summary>For the curious: a scale at its smallest</summary>
+
 A firing-time limit in the lunar module's thruster code shows the idea at its smallest, "17.5 MS, SCALED AT 4 SECONDS" ([AOSTASK_AND_AOSJOB.agc, line 629](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/AOSTASK_AND_AOSJOB.agc#L629)). The word holds 17.5 milliseconds divided by 4 seconds, about 0.0044. At that scale one step of the word is a quarter of a millisecond, and nothing longer than 4 seconds fits.
+
+</details>
 
 The landing position shows the cost. At a scale of 2<sup>24</sup> meters, one word would move in steps of 1,024 meters, far too coarse to land with. So positions, velocities and times took two words, read together as one number with 28 bits for the size. Programmers called this double precision. At 2<sup>24</sup> meters it gives a range of about 16,800 km and a step of about 6 cm.[^scaledat]
 
@@ -133,16 +138,7 @@ A scale has to fit the biggest value a quantity will ever reach. Near the Earth 
 
 </details>
 
-The table below gives them in plainer units, with the 28 bits of double precision (a centisecond is a hundredth of a second).
-
-| Quantity | Near the Earth | Near the Moon | Landing |
-|---|---|---|---|
-| Position: largest value | about 537,000 km | about 134,000 km | about 16,800 km |
-| Position: smallest step | 2 m | 0.5 m | about 6 cm |
-| Velocity: largest value | 12,800 m/s | 3,200 m/s | |
-| Time: largest value, smallest step | about 31 days, 1 centisecond | same | |
-
-The Moon is about 384,000 km from the Earth, so the Earth scale has room for the whole trip. Near the Moon the same 28 bits buy four times the precision. The conic routines work out the simple curved path a spacecraft follows under one body's pull. Their header says "ONLY ONE SET OF CODING IS USED" for the Earth and the Moon ([CONIC_SUBROUTINES.agc, lines 48-50](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L48-L50)). The program stays the same; only the scales change. Outside those scales the result is meaningless, as the header quoted at the top of this post warns.
+The Earth scale reaches about 537,000 km. The Moon is about 384,000 km from the Earth, so the Earth scale has room for the whole trip. Near the Moon the same 28 bits buy four times the precision. The conic routines work out the simple curved path a spacecraft follows under one body's pull. Their header says "ONLY ONE SET OF CODING IS USED" for the Earth and the Moon ([CONIC_SUBROUTINES.agc, lines 48-50](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L48-L50)). The program stays the same; only the scales change.
 
 <figure class="scroll-x">
 <img src="img/15-step-ruler.svg" width="100%" alt="The same 28 bits step 2 m near the Earth, 0.5 m near the Moon and about 6 cm for the landing; the drift from the ellipse near the Moon steps about 1 mm, 512 times finer than the whole position; one word at the landing scale would step 1,024 m.">
@@ -150,10 +146,10 @@ The Moon is about 384,000 km from the Earth, so the Earth scale has room for the
 </figure>
 
 
-An overflow could also hide. A warning flag left over from one calculation could be mistaken for a warning in the next. Six months before the landing, the Kepler routine, which predicts where a spacecraft will be after a given time, was changed to clear the flag as it starts: "MOD. NO. - 4 (JAN 1969) BY ROBERTSON:  CLEAR OVFIND AT KEPLER ENTRY" ([CONIC_SUBROUTINES.agc, line 73](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L73)).
-
 <details class="curious">
 <summary>For the curious: the leftover overflow flag, in the code</summary>
+
+An overflow could also hide. A warning flag left over from one calculation could be mistaken for a warning in the next. Six months before the landing, the Kepler routine, which predicts where a spacecraft will be after a given time, was changed to clear the flag as it starts: "MOD. NO. - 4 (JAN 1969) BY ROBERTSON:  CLEAR OVFIND AT KEPLER ENTRY" ([CONIC_SUBROUTINES.agc, line 73](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L73)).
 
 **1. What sets the flag?** The interpreter, the program inside the computer that ran most of the navigation math ([A Computer Inside the Computer](09-computer-inside.md)), keeps an overflow flag in a memory word called OVFIND. "THE INTERPRETIVE OVERFLOW INDICATOR OVFIND IS SET NON-ZERO IF OVERFLOW OCCURS" in any of its arithmetic ([INTERPRETER.agc, line 784](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L784)). Nothing clears it until someone tests it.
 
@@ -174,7 +170,7 @@ A flag of +1 or −1 leaves 0, and `TS OVFIND` writes that 0 back. So testing th
 
 </details>
 
-Even 28 bits ran out once. One centisecond per step covers about 31 days, plenty for the time stamp on a position. But the Sun and Moon routine counts time from midnight on the 1 July before launch, and for a launch late in the year that midnight lay months back. So that one clock got three words, "CSEC B-42 (TRIPLE PRECISION)" ([ERASABLE_ASSIGNMENTS.agc, line 981](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L981)). Three words cover about 1,400 years.
+Even 28 bits ran out once. One centisecond, a hundredth of a second, per step covers about 31 days, plenty for the time stamp on a position. But the Sun and Moon routine counts time from midnight on the 1 July before launch, and for a launch late in the year that midnight lay months back. So that one clock got three words, "CSEC B-42 (TRIPLE PRECISION)" ([ERASABLE_ASSIGNMENTS.agc, line 981](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L981)). Three words cover about 1,400 years.
 
 ## Too coarse: the sine of 30 degrees
 
@@ -191,9 +187,7 @@ The AGC's routine is fourteen words of code. It takes the angle as a fraction *x
 | 5 | Times the square again, plus C1 (0.78534) | 0.75012 |
 | 6 | Times the doubled angle, then double | **0.50012** |
 
-The answer word is octal 20002. One half is 20000, so the machine's sine of 30 degrees is one half plus two steps of its last bit.
-
-The true answer is 0.5, and the AGC's comes out two steps of its last bit high. The largest share, almost half, comes from step 1, where 30 degrees could not be stored exactly. The rest comes from the formula's shape, its rounded constants and the cut after each product, in about equal parts.
+The true answer is 0.5, and the AGC's comes out two steps of its last bit high.
 
 <details class="curious">
 <summary>For the curious: the code, the constants, and what it cost</summary>
@@ -234,6 +228,10 @@ POLLEY          EXTEND
 Fourteen words of code: ten instructions, four of them multiplications, each behind an `EXTEND`. With *x* the angle as a fraction of 90 degrees, the routine computes *x*(C1 + C3*x*² + C5*x*⁴): square the angle, times C5, plus C3, times the square, plus C1, times the angle, then double (`DDOUBL`).
 
 **4. What did it cost?** In memory cycles of 11.72 microseconds each: `EXTEND` 1, `MP` 3, `TS` 2, `AD` 2, `DDOUBL` 3, `TC` 1. The polynomial is 4×1 + 4×3 + 2×2 + 2×2 + 3 + 1 = 28 cycles, about 0.33 milliseconds. For an angle under 90 degrees, the range check before it adds 8 more, about 0.42 ms in all. (Cycle counts from Virtual AGC's emulator, `yaAGC/agc_engine.c`.)
+
+**5. What is the answer word for 30 degrees?** The answer word is octal 20002. One half is 20000, so the machine's sine of 30 degrees is one half plus two steps of its last bit.
+
+**6. Where do the two steps come from?** The largest share, almost half, comes from step 1, where 30 degrees could not be stored exactly. The rest comes from the formula's shape, its rounded constants and the cut after each product, in about equal parts.
 
 </details>
 
@@ -289,7 +287,14 @@ When a number is large but changes only a little, the programmers stored the lit
 
 The payoff is precision. Near the Moon the whole position, scaled at 2<sup>27</sup> meters, moves in steps of 0.5 m. The drift is scaled at 2<sup>18</sup> meters, so it moves in steps of about 1 mm, 512 times finer ([lines 131-133](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L131-L133)).
 
-The catch is that a small scale only holds a small number. Before each step the integration checks the drift. It starts over from a fresh ellipse if the drift in position or velocity is three-quarters of the way to overflowing. It also starts over once the drift reaches one percent of the distance to the center of the Earth or Moon ([ORBITAL_INTEGRATION.agc, lines 531-542](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_INTEGRATION.agc#L531-L542)). In a low lunar orbit, roughly 1,850 km from the Moon's center, that happens once the drift reaches about 18 km.
+The catch is that a small scale holds only a small number, so when the drift grows too large the integration starts over from a fresh ellipse.
+
+<details class="curious">
+<summary>For the curious: when the integration starts over</summary>
+
+Before each step the integration checks the drift. It starts over from a fresh ellipse if the drift in position or velocity is three-quarters of the way to overflowing. It also starts over once the drift reaches one percent of the distance to the center of the Earth or Moon ([ORBITAL_INTEGRATION.agc, lines 531-542](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ORBITAL_INTEGRATION.agc#L531-L542)). In a low lunar orbit, roughly 1,850 km from the Moon's center, that happens once the drift reaches about 18 km.
+
+</details>
 
 ## A lost art
 
@@ -308,6 +313,7 @@ One routine promised its answer in twenty tries at a fifth of a second each, on 
 
 ## Before publishing
 
+- [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the two-zeros clause and the repeated 53-bit sentence (ones' complement kept in one sentence, since the closing names it), the plain-units scale table (the fold's table and the ruler figure carry it) and the recap of the MEANINGLESS header; folded the 17.5 ms thruster example, the OVFIND paragraph, the octal answer word, the 30-degree error split and the rectification thresholds.
 - [x] 2026-12-05 owner review notes: folds thinned to one line each; framing line after the opening and a closing "A lost art" section from the owner's note (his view, not a measured finding).
 - [x] 2026-12-05 technical folds: scale-table listing re-expanded at 8-column tabs with the five scales worked out; OVFIND fold shows SETOVF2, BOV(B) (test clears the flag), the BOV +1 idiom at KEPLERN and the BOV/SQRT test it protects; sine fold adds the range-reduction prologue (checked in a ones'-complement model: 120° -> 0.86621, 150° -> 0.50012), the three constants decoded from octal (C3/2 via ones' complement), "fourteen words: ten instructions plus four EXTENDs", answer word 20002 octal, cost 28 MCT (+8 prologue) from yaAGC's timing table; textbook-vs-AGC coefficient table; main text says ones' complement and "the largest share, almost half" (error split at 30°: input 0.91, formula 0.30, constants 0.31, truncation 0.48 LSB of 2.0).
 - [x] 2026-12-05 text-dump pass: OVFIND paragraph now point first with a four-step fold; double-precision sine and QUICTRIG reduced to the two ideas with the Hastings quotes and the halving in a fold; "why only three terms" fold rebuilt as four steps; SCALED AT count to a footnote; the fourteen-instruction line moved into the code fold.

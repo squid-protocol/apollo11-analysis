@@ -112,6 +112,10 @@ keyboard.</p>
 </svg>
 <figcaption>One square = 1 KB (1,024 bytes, counting each 16-bit word as two bytes, parity included). Here orange and blue mark the two kinds of memory, not the two spacecraft.</figcaption>
 </figure>
+<details class="curious">
+<summary>
+For the curious: the same numbers beside a few things you know
+</summary>
 <p>The chart below sets those numbers beside a few things you know. Its
 scale is logarithmic, so each step to the right is ten times bigger.</p>
 <figure class="scroll-x">
@@ -143,27 +147,20 @@ scale is logarithmic, so each step to the right is ten times bigger.</p>
 </svg>
 <figcaption>Log scale. Exact byte counts, top to bottom: 4; 4,096; 73,728; 210,440; 1,147,193. The orange bar is the emoji picture, not the lunar module. The emoji as text is the 4 bytes it takes in UTF-8. *The emoji picture is the Noto Emoji 3D rocket, 512 by 512 pixels, PNG (see the note above).</figcaption>
 </figure>
+</details>
 <p>The smiley in this section’s title, drawn as a picture on your
 screen, is 262,795 bytes. All the programs that flew one of Apollo 11’s
 spacecraft came to 28% of that.<a href="#fn3" class="footnote-ref"
 id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
-<p>Four tricks made a Moon landing fit:</p>
-<ul>
-<li>No operating system of the kind you know: no files, no disk and no
-screen, just a small scheduler that ran jobs by priority (section
-4).</li>
-<li>About a third of the code (35% of the lunar module’s instructions,
-43% of the command module’s) was written in a compact made-up language
-for vector math (<a href="09-computer-inside.html">A Computer Inside the
-Computer</a>).</li>
-<li>Jobs took turns in the same words of the 4 KB of working memory (<a
+<p>Four tricks made a Moon landing fit, and the next four posts take one
+each: a compact made-up language for vector math (<a
+href="09-computer-inside.html">A Computer Inside the Computer</a>), jobs
+taking turns in the same words of working memory (<a
 href="08-many-tenants.html">Travel tips! How to visit the Moon when your
-memory budget says no!</a>).</li>
-<li>Numbers were fractions with the binary point placed by hand (<a
-href="15-every-bit-had-a-price.html">Every Bit Had a Price</a>), and every
-step was timed (<a href="16-math-against-the-clock.html">Math Against the
-Clock</a>).</li>
-</ul>
+memory budget says no!</a>), fractions with the binary point placed by
+hand (<a href="15-every-bit-had-a-price.html">Every Bit Had a Price</a>),
+and a clock on every step (<a href="16-math-against-the-clock.html">Math
+Against the Clock</a>).</p>
 <h3 id="at-a-glance">At a glance</h3>
 <table>
 <colgroup>
@@ -225,17 +222,10 @@ elsewhere by 1966 (Oettinger, president's letter, CACM vol. 9 no. 8, Aug 1966; A
 1968 conference; Hamilton herself wrote that the work "would become known years later as 'software engineering'"
 (IEEE Software, 2018: https://wehackthemoon.com/sites/default/files/2019-07/what-the-errors-tell-us-3%20%281%29.pdf p. 1).
 Restore it here as a footnote if the owner wants it in the post. -->
-<p>Her team planned for the failures they could imagine and tested
-against them. Later posts read that plan in the code (<a
-href="12-carry-on.html">Carry On</a>, <a
-href="13-the-only-way-home.html">The Only Way Home</a>, <a
-href="14-never-would-happen.html">“Never Would Happen”</a>).</p>
-<p>We can read their work because people typed it back in. The Virtual
-AGC project transcribed the MIT printouts by hand, page by page, so the
-full source of both programs can now be read, assembled and run.</p>
 <h2 id="four-computers-on-one-rocket">3. Four computers on one
 rocket</h2>
-<p>Apollo 11 actually flew four digital computers.</p>
+<p>Apollo 11 actually flew four digital computers.<a href="#fn6"
+class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
 <figure class="scroll-x">
 <svg viewBox="0 0 950 430" role="img" aria-labelledby="w-t w-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
 <title id="w-t">Where the computers sat on Apollo 11</title>
@@ -274,22 +264,14 @@ rocket</h2>
 </svg>
 <figcaption>Where the four computers sat.</figcaption>
 </figure>
-<p>The drawing leaves out how they worked together. In the lunar module,
-the crew could check the backup computer against the main one. From
-launch to the push toward the Moon, the Saturn V’s own computer flew the
-rocket while the AGC only watched.<a href="#fn6" class="footnote-ref"
-id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
 <p>The two AGCs were the same machine with different programs. How alike
 those two programs are is a story of its own (<a
 href="11-two-spacecraft-one-program.html">Two Spacecraft, One
 Program</a>).</p>
 <p>The AGC was the brain of a larger system, the primary guidance,
-navigation and control system. The rest of that system was the inertial
-platform that kept track of which way was which, the sextant and
-telescope or the radars, and the electronics that tied them to the
-computer. Houston also tracked the spacecraft by radio and sent fresh
-positions up to the AGC, so the computer was never the only judge of
-where the spacecraft was.</p>
+navigation and control system. Houston also tracked the spacecraft by
+radio and sent fresh positions up to the AGC, so the computer was never
+the only judge of where the spacecraft was.</p>
 <h2 id="what-it-did-all-day">4. What it did all day</h2>
 <p>The AGC sat in the middle of a loop. It read the sensors, did the
 math, commanded the engines and thrusters, showed the crew what it was
@@ -372,15 +354,14 @@ local textile industry and the Waltham Watch Company (Ken Shirriff’s
 history). A machine showed each weaver which ring to thread next.</p>
 <p>Software “had to be delivered months before a scheduled mission so
 that the rope could be properly manufactured and tested” (Tomayko,
-p. 38). A rope cannot be changed in flight. Nothing in flight, not even
-a power cut, could corrupt the programs. The printout of the lunar
-module program that we read today is stamped with the day it was
-assembled, 14 July 1969, two days before launch.<a href="#fn7"
-class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> The
-rope itself had been woven long before.</p>
-<p>Working memory was different. Its 4 KB were ordinary magnetic core,
-rings that could be flipped either way and that kept their state with
-the power off.</p>
+p. 38). Nothing in flight, not even a power cut, could corrupt the
+programs. The printout of the lunar module program that we read today is
+stamped with the day it was assembled, 14 July 1969, two days before
+launch.<a href="#fn7" class="footnote-ref" id="fnref7"
+role="doc-noteref"><sup>7</sup></a> The rope itself had been woven long
+before.</p>
+<p>Working memory was ordinary magnetic core, rings that could be
+flipped either way and that kept their state with the power off.</p>
 <h2 id="talking-to-it-pinball-verbs-and-nouns">6. Talking to it:
 Pinball, verbs and nouns</h2>
 <p>The crew talked to the AGC through the DSKY, and the program behind
@@ -402,11 +383,8 @@ keyed:</p>
 <p>Verb 16 is “monitor decimal”, which updates the display about once a
 second. Noun 68 is “slant range to landing site”, shown with time to go
 in the braking phase and the difference between the radar’s altitude and
-the computer’s. The landing code gets that display ready itself:
-<code>STOVL DELTAH # INITIALIZE DELTAH FOR V16N68 DISPLAY</code> (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L111">THE_LUNAR_LANDING.agc:111</a>).
-<a href="04-program-alarm.html">Program Alarm</a> tells what that display
-meant on the way down.</p>
+the computer’s. <a href="04-program-alarm.html">Program Alarm</a> tells
+what that display meant on the way down.</p>
 <p>The computer used the same grammar to talk back. When it needed the
 crew, it <strong>flashed</strong> a verb and noun: verb 50, “PLEASE
 PERFORM”, or verb 99, “PLEASE ENABLE ENGINE” (Luminary 099’s verb list,
@@ -435,7 +413,10 @@ prints it whole.</p>
 For the curious: reading V16 N68, and a DSKY to try
 </summary>
 <p>Take the landing display the crew keyed, VERB 1 6 NOUN 6 8 ENTR, and
-read it one digit at a time.</p>
+read it one digit at a time. The landing code gets that display ready
+itself: <code>STOVL DELTAH # INITIALIZE DELTAH FOR V16N68 DISPLAY</code>
+(<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L111">THE_LUNAR_LANDING.agc:111</a>).</p>
 <p><strong>1. What does the 1 in V16 say?</strong> The first digit picks
 the verb’s family. Verbs 01 to 06 display a value once. Verbs 11 to 16
 do the same thing but keep the display refreshed, about once a second,
@@ -710,14 +691,7 @@ anywhere on the trip; its header reads <code>P37, RETURN TO EARTH</code>
 (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P37,P70.agc#L50">P37,P70.agc:50</a>).<a
 href="#fn10" class="footnote-ref" id="fnref10"
-role="doc-noteref"><sup>10</sup></a></p>
-<p>Houston called P37 “a Return-to-Earth program in the computer for use
-in an abort situation” and kept sending it fresh numbers. On day 2
-Collins briefly called it up (<a
-href="https://apollojournals.org/afj/ap11fj/04nav-housekeep.html">Apollo
-Flight Journal, day 1</a>; <a
-href="https://apollojournals.org/afj/ap11fj/06day2-tv.html">day 2</a>).
-No abort was needed.</p>
+role="doc-noteref"><sup>10</sup></a> No abort was needed.</p>
 <p><strong>4. Into lunar orbit: MET 075:49:50, Saturday 19 July, 1:21
 PM.</strong> Behind the Moon, out of radio contact with Earth, the
 command module computer runs P40 for the service engine burn.</p>
@@ -738,20 +712,26 @@ searching for <em>Eagle</em> through the sextant (P22). In the lunar
 module, a whole program exists for this one event:
 <code>P68: LANDING CONFIRMATION</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L283">THE_LUNAR_LANDING.agc:283</a>).</p>
-<p>P68 sets a flag that says “we are on the surface” (SURFFLAG) and
-clears another, LETABORT, whose story is <a
-href="13-the-only-way-home.html">The Only Way Home</a> (<a
+<p>P68 flashes V06 N43, latitude, longitude and altitude, with the
+comment <code>ASTRONAUT: NOW LOOK WHERE YOU ENDED UP</code> (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L323">THE_LUNAR_LANDING.agc:323</a>).
+Comments like this were written for the colleague at the next desk.</p>
+<details class="curious">
+<summary>
+For the curious: what the computer did at touchdown
+</summary>
+<p><strong>1. What does P68 record?</strong> P68 sets a flag that says
+“we are on the surface” (SURFFLAG) and clears another, LETABORT, whose
+story is <a href="13-the-only-way-home.html">The Only Way Home</a> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L303-L305">THE_LUNAR_LANDING.agc:303-305</a>).</p>
-<p>It works out where they landed and stores that position for the trip
-home.<a href="#fn11" class="footnote-ref" id="fnref11"
-role="doc-noteref"><sup>11</sup></a> Then it flashes V06 N43, latitude,
-longitude and altitude, with the comment
-<code>ASTRONAUT: NOW LOOK WHERE YOU ENDED UP</code> (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L323">THE_LUNAR_LANDING.agc:323</a>).</p>
-<p>From then on, other parts of the program check SURFFLAG. The
-navigation routine, for one, checks it before working out how much fuel
-the engine has burned. Are we on the surface? If so, skip the fuel
-sums.</p>
+<p><strong>2. What does it keep for the trip home?</strong> It works out
+where they landed and stores that position for the trip home.<a
+href="#fn11" class="footnote-ref" id="fnref11"
+role="doc-noteref"><sup>11</sup></a></p>
+<p><strong>3. Who reads the flag afterwards?</strong> From then on,
+other parts of the program check SURFFLAG. The navigation routine, for
+one, checks it before working out how much fuel the engine has burned.
+Are we on the surface? If so, skip the fuel sums.</p>
 <pre><code>MASSMON         CS      FLAGWRD8        # ARE WE ON THE SURFACE?
                 MASK    SURFFBIT
                 EXTEND
@@ -760,8 +740,8 @@ sums.</p>
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L208-L211">SERVICER.agc:208-211</a>
 (Luminary 099)</small></p>
 <p>On the Moon no engine is burning and there is nothing to count, so
-the routine skips what its authors called the “MASS MESS”. Comments like
-this were written for the colleague at the next desk.</p>
+the routine skips what its authors called the “MASS MESS”.</p>
+</details>
 <!-- EDITOR: the "best part of reading the source" line was added in the 2026-12-03 review pass for a first-person voice; owner to keep, change or cut. -->
 <p><strong>8. Liftoff from the Moon: MET 124:22:00, Monday 21 July, 1:54
 PM,</strong> after 21 hours 36 minutes on the surface. The lunar module
@@ -784,15 +764,10 @@ with the thrusters (P41): 4.8 ft/s at MET 150:29:57, the only one needed
 on the way home.</p>
 <p><strong>12. Entry and splashdown: MET 195:03:06 to 195:18:35,
 Thursday 24 July, 12:35 to 12:50 PM.</strong> The command module runs
-entry guidance, P61 to P67. The last of them, P67, stops steering when
-the spacecraft has slowed to 1,000 feet per second, then hands back to
-the idle program. Until then it keeps track of the range left to the
-splash point (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L63">P61-P67.agc:63</a>)
-and picks how to fly the entry from the spacecraft’s speed (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L358-L362">lines
-358-362</a>).<a href="#fn13" class="footnote-ref" id="fnref13"
-role="doc-noteref"><sup>13</sup></a></p>
+entry guidance, P61 to P67.<a href="#fn13" class="footnote-ref"
+id="fnref13" role="doc-noteref"><sup>13</sup></a> The last of them, P67,
+stops steering when the spacecraft has slowed to 1,000 feet per second,
+then hands back to the idle program.</p>
 <pre><code># PROGRAM-      P67
 # MOD NO.-      0       MAR. 16, 1967
 # MOD BY-       R. HIRSCHKOP
@@ -839,12 +814,6 @@ feed</a>
 </p>
 </div>
 <ul>
-<li><strong>BBC World Service, <em>13 Minutes to the Moon</em>, season
-1, episode 5: “The fourth astronaut”</strong> (first broadcast 12 June
-2019). The story of the Apollo Guidance Computer; Margaret Hamilton is
-among the people interviewed. <a
-href="https://www.bbc.com/audio/play/w3csz4dn"
-class="uri">https://www.bbc.com/audio/play/w3csz4dn</a></li>
 <li><strong>Science Friday, “The Women Who Brought Us Apollo
 11”</strong> (22 July 2016, about 12 minutes). Ira Flatow talks with
 Nathalia Holt, author of <em>Rise of the Rocket Girls</em>, about the
@@ -887,6 +856,15 @@ Mission times are from the [Mission Report](https://www.nasa.gov/wp-content/uplo
 And: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-to-Eastern rule. -->
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><label><input type="checkbox" checked="" />2026-12-06 tightening
+pass (owner: “delete the repeats and add in more folds”): cut the
+Virtual AGC and “her team planned” lines in section 2, the “drawing
+leaves out” paragraph and the sensor list in section 3, the repeated
+rope and core lines in section 5, and the duplicate BBC bullet in
+Listen; the four-tricks list is now one sentence; the log-scale chart
+and P68’s flag, landing-site and MASSMON reading moved into new folds,
+the STOVL DELTAH quote into the V16 N68 fold, and the P37 and P67 detail
+into footnotes.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-04 proofread
 (blog/reviews/proofread/post01-the-fourth-astronaut-2026-12-04.md): 8
 corrections; unexpanded TLI/LOI/TEI labels cut, number style and stage
@@ -1143,8 +1121,10 @@ role="doc-backlink">↩︎</a></p></li>
 <li id="fn6"><p>In the command module, the AGC sat in the lower
 equipment bay, near the navigator’s station; one DSKY was on the main
 control panel and a second in the lower bay (Tomayko, pp. 34 and 53).
-The Saturn V’s computer sat in the ring on top of the rocket stages.<a
-href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+The Saturn V’s computer sat in the ring on top of the rocket stages. In
+the lunar module, the crew could check the backup computer against the
+main one.<a href="#fnref6" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
 <li id="fn7"><p>The date is written on the printed listing; Virtual AGC
 records it in a note at the top of each file.<a href="#fnref7"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
@@ -1159,8 +1139,15 @@ Table 7-III and section 7.4.9.<a href="#fnref9" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
 <li id="fn10"><p>The program numbers: star sightings are P23, platform
 alignment P52, and the service engine burn P40. P37 handed its answer to
-the big engine’s program, P40, or the thrusters’ program, P41.<a
-href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+the big engine’s program, P40, or the thrusters’ program, P41. Houston
+called P37 “a Return-to-Earth program in the computer for use in an
+abort situation” and kept sending it fresh numbers. On day 2 Collins
+briefly called it up (<a
+href="https://apollojournals.org/afj/ap11fj/04nav-housekeep.html">Apollo
+Flight Journal, day 1</a>; <a
+href="https://apollojournals.org/afj/ap11fj/06day2-tv.html">day
+2</a>).<a href="#fnref10" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
 <li id="fn11"><p>The line is
 <code>SETPD VLOAD # COMPUTE RLS AND STORE IT AWAY</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L314">THE_LUNAR_LANDING.agc:314</a>);
@@ -1175,7 +1162,12 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P34-P35,
 href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn13"><p>The command module’s P63 and P64 are entry programs; in
 the lunar module the same numbers are the landing’s braking and approach
-phases.<a href="#fnref13" class="footnote-back"
+phases. Until it stops steering, P67 keeps track of the range left to
+the splash point (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L63">P61-P67.agc:63</a>)
+and picks how to fly the entry from the spacecraft’s speed (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L358-L362">lines
+358-362</a>).<a href="#fnref13" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>

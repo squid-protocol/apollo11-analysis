@@ -98,12 +98,16 @@ ZOOM            TC              CHECKMM                         # P40 OR P63?
                 TCF             P40ZOOM
 ```
 
-On the day, the window passed quietly. Ignition came at 102:33:05 mission time, about 4:05 PM Eastern on 20 July. The first restart came with the first 1202 alarm at 102:38:22, about 4:10 PM, five minutes after the window had closed.
+On the day, the window passed quietly. The first restart came with the first 1202 alarm, five minutes after the window had closed.[^window]
 
-The same line hid a second bug, which TRW's memo also caught and MIT logged the same day as LNY-63. When an engine failed, the code meant to cancel the pending throttle-up cancelled the wrong name, so a relit engine could throttle up "within a few seconds of ignition instead of at the nominal time". Revision 100 fixed both bugs.
+[^window]: Ignition came at 102:33:05 mission time, about 4:05 PM Eastern on 20 July. The first 1202 alarm came at 102:38:22, about 4:10 PM.
+
+The same line hid a second bug, LNY-63. Revision 100 fixed both bugs.
 
 <details class="curious">
 <summary>For the curious: the cancel that missed</summary>
+
+TRW's memo also caught the second bug, and MIT logged it the same day as LNY-63. When an engine failed, the code meant to cancel the pending throttle-up cancelled the wrong name, so a relit engine could throttle up "within a few seconds of ignition instead of at the nominal time".
 
 Follow a burn under P40, the program for engine burns other than the landing, in which the engine fails.
 
@@ -158,7 +162,7 @@ During an uplink the program number reads 27, so the guard stood aside. MIT's su
 
 ## Known, and left in
 
-Some faults were judged and kept. TRW reported (LNY-79) that the lunar module could rock side to side in roll in the last minute of the approach phase. A late change of landing site could set it off, or a spike of noise in the landing radar. MIT ran its own tests on the flight program (Eyles wrote up the results in a memo dated 16 July 1969, the day Apollo 11 launched). The deadband is how far the craft may drift from its aimed attitude before the autopilot fires a jet to push it back. MIT's answer at the flight software readiness review was "No change in the deadband for the landing; and no change in the guidance equations was recommended for the program that would fly Apollo 11." Apollo 12's program narrowed that deadband for the phase. On Apollo 11, Armstrong took over in P66, where he steered and the computer held the descent rate he set with a switch.
+Some faults were judged and kept. TRW reported (LNY-79) that the lunar module could rock side to side in roll in the last minute of the approach phase. A late change of landing site could set it off, or a spike of noise in the landing radar. MIT ran its own tests on the flight program (Eyles wrote up the results in a memo dated 16 July 1969, the day Apollo 11 launched). The deadband is how far the craft may drift from its aimed attitude before the autopilot fires a jet to push it back. MIT's answer at the flight software readiness review was "No change in the deadband for the landing; and no change in the guidance equations was recommended for the program that would fly Apollo 11." Apollo 12's program narrowed that deadband for the phase.
 
 <details class="curious">
 <summary>For the curious: a fault Apollo 12 kept</summary>
@@ -175,14 +179,18 @@ Some faults were judged and kept. TRW reported (LNY-79) that the lunar module co
 
 ## Try it: the bugs in the flown code
 
-The [bug viewer](../bugs/index.html) lays out each bug as above. It shows the flown lines lit in amber, Apollo 12's fix in green, and the 1969 document that recorded it. Each bug also says what could go wrong, when, how likely the documents thought it was, and what happened on the day.
+The [bug viewer](../bugs/index.html) lays out each bug as above. It shows the flown lines lit in amber, Apollo 12's fix in green, and the 1969 document that recorded it. Each bug also says what could go wrong, when, how likely the documents thought it was, and what happened on the day. Filter by "Known, left in" for the faults MIT chose to fly with.
+
+<details class="curious">
+<summary>For the curious: this post's bugs in the viewer</summary>
 
 - [The throttle that would not come up](../bugs/index.html#bug-1) (LNY-64)
 - [The radar that stole the computer's time](../bugs/index.html#bug-14) (PCR 848), the one that struck
 - [Navigation run backwards in time](../bugs/index.html#bug-2) (LNY-89), the one that showed up
 - [A throttle-up that could come too soon](../bugs/index.html#bug-3) (LNY-63)
 - [The side-to-side rock MIT chose to leave](../bugs/index.html#bug-5) (LNY-79)
-- Filter by "Known, left in" for the faults MIT chose to fly with.
+
+</details>
 
 [![The bug viewer, open at bug 1, the throttle that would not come up: Eyles's 11 June 1969 memo, then the flown Apollo 11 lines 565 to 596, with the lines a restart skipped, the lines where it landed, and the ZOOM line lit in amber](img/17-bug-viewer.png)](../bugs/index.html#bug-1)
 
@@ -199,6 +207,7 @@ Pinball, the keyboard code Aldrin leaned on during the landing, also ran in *Col
 
 ## Before publishing
 
+- [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the Armstrong-in-P66 sentence (Program Alarm has it) and the repeated ignition and alarm times (now a footnote); folded the LNY-63 description into the "cancel that missed" fold and the viewer's link list into a new fold.
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: "known" dropped from the subtitle and the 25 defined from MIT's records (most reported before launch, LNY-89 during the flight, the radar fault fixed after it struck; EDITOR note gives the revision dates); the track sentence and "a good place to start" cut; repair rule stated in one clause with a methods link; restart cut to one clause + link to Math Against the Clock, placed before the listing; ZOOM fix dated nine days before launch, with Tomayko's rope lead time (via The Fourth Astronaut); radar section cut to one clause + Program Alarm link (13%, "never corrected" and the second pointer removed); the 22 August overflow moved to "The one that showed up" and marked as not among the 25 (Memo #108: it is in Luminary 1B too); LNY-79 readiness-review sentence split, P66 sentence no longer implies cause; line 596 named; footer de-jargoned; rejected: none; viewer caption left to the figures fixer (already updated).
 - [x] 2026-12-05 three-track pass: opening (Eyles's memo, a document) now introduces the record track in one sentence; closing ends on the 16 keystrokes no one had to type, not on a recap of the exceptions; teaser to Two Spacecraft written (Pinball, 96.5%); top comment renumbered to post 10.
 - [x] 2026-12-05: Eyles's "never corrected" added to the radar paragraph (revised Tales, doneyles.com). His 2004 conference copy (klabs.org) says the phasing problem was found in LM-1 launch-site testing; the revised text says LM-3. The post keeps "an earlier lunar module".

@@ -66,7 +66,7 @@ That is not the story usually told. Popular accounts, including the 2019 magazin
 
 One thing had been damaged. Collins at 107:38:44: "Your W-matrix shared some memory locations with P01; therefore, the W-matrix that you have right now is not a good one". The W-matrix is the computer's running estimate of how far to trust its own navigation, the weighting that decides how much each new star sighting moves the answer. Houston read up a short procedure to reset it to the values loaded earlier in the flight. At 108:09:56 Collins confirmed the W-matrix was "the only thing in the computer memory that is changed".
 
-"Shared some memory locations" is a claim about the code, and we checked it. The command module had 2,048 words of memory it could write to. Programs that never ran at the same time were laid on top of each other in it ([Travel tips!](08-many-tenants.md) tells that story). In Colossus 237, the program Apollo 8 flew, the W-matrix and P01's working numbers are assigned to the same block ([ERASABLE_ASSIGNMENTS.agc, lines 2627-2632](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ERASABLE_ASSIGNMENTS.agc#L2627-L2632) and [lines 2819-2821](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ERASABLE_ASSIGNMENTS.agc#L2819-L2821)). We assembled the program with Virtual AGC's assembler to be sure. Both start at the same address. The memory plan made the same bet as the missing check, that P01 would never run once the ship had left the pad.
+"Shared some memory locations" is a claim about the code, and we checked it. The command module had 2,048 words of memory it could write to. Programs that never ran at the same time were laid on top of each other in it ([Travel tips!](08-many-tenants.md) tells that story). In Colossus 237, the program Apollo 8 flew, the W-matrix and P01's working numbers are assigned to the same block ([ERASABLE_ASSIGNMENTS.agc, lines 2627-2632](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ERASABLE_ASSIGNMENTS.agc#L2627-L2632) and [lines 2819-2821](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/ERASABLE_ASSIGNMENTS.agc#L2819-L2821)). Both start at the same address. The memory plan made the same bet as the missing check, that P01 would never run once the ship had left the pad.
 
 <details class="curious">
 <summary>For the curious: how much of the W-matrix P01 sat on</summary>
@@ -138,7 +138,7 @@ GTSCPSS         CA      FLAGWRD1        # CALLED BY V37
 
 It looks at one bit in a word of flags. If the bit is clear, it carries on into the old gyrocompass code. If it is set, it raises alarm 1521 and gives up the request through POODOO, the computer's "abandon this program" routine ([Carry On](12-carry-on.md) describes it). The bit is called NODOP01, "P01 NOT ALLOWED" ([ERASABLE_ASSIGNMENTS.agc, lines 512-513](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L512-L513)). P11, the program that starts at liftoff, sets it ([P11.agc, lines 233-234](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P11.agc#L233-L234)). From the moment the rocket leaves the pad, P01 is locked out, and nothing in the program unlocks it.
 
-In Apollo 8's program, a fresh start, which the crew could order themselves ([Carry On](12-carry-on.md) describes it), put every flag back to its starting value. In Apollo 11's, the lock survives it: `MASK	NOP01BIT	# LEAVE NODOP01 FLAG UNTOUCHED` ([FRESH_START_AND_RESTART.agc, lines 238-241](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_START_AND_RESTART.agc#L238-L241)). The alarm list names the mistake outright: "P01 ILLEGALLY SELECTED" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc, line 982](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L982)).
+Even a fresh start, which the crew could order themselves ([Carry On](12-carry-on.md) describes it), leaves the lock set.
 
 <details class="curious">
 <summary>For the curious: Lovell's keystroke in both programs</summary>
@@ -162,7 +162,7 @@ Follow "Verb 37, 01, Enter" through Colossus 237 (Apollo 8) and Comanche 055 (Ap
 
 On the pad, before liftoff, the same `MASK` leaves 00000, `BZF` branches, and P01 runs as before.
 
-**5. Why doesn't a restart clear it?** Apollo 8's fresh start copied starting values over all the flag words ([Colossus 237, lines 206-208](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L206-L208)). Apollo 11's handles flag word 1 on its own ([Comanche 055, lines 238-241](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_START_AND_RESTART.agc#L238-L241)):
+**5. Why doesn't a restart clear it?** Apollo 8's fresh start put every flag back to its starting value: it copied starting values over all the flag words ([Colossus 237, lines 206-208](https://github.com/virtualagc/virtualagc/blob/b2608ca/Colossus237/FRESH_START_AND_RESTART.agc#L206-L208)). Apollo 11's handles flag word 1 on its own ([Comanche 055, lines 238-241](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/FRESH_START_AND_RESTART.agc#L238-L241)):
 
 ```
                 CA      FLAGWRD1
@@ -173,16 +173,20 @@ On the pad, before liftoff, the same `MASK` leaves 00000, `BZF` branches, and P0
 
 `MASK` keeps only bit 12 of the old word; `AD SWINIT +1` adds the starting values for every other flag. A lock that was set stays set.
 
+**6. What does the alarm list call it?** It names the mistake outright: "P01 ILLEGALLY SELECTED" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc, line 982](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L982)).
+
+**7. And in the lunar module?** There the question never came up: Luminary 099, Apollo 11's lunar module program, has no program 01 in its Verb 37 table at all ([FRESH_START_AND_RESTART.agc, lines 1125-1155](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L1125-L1155)), so the same keystrokes there would only have lit the operator error lamp.
+
 </details>
 
-When did the lock arrive? It was certainly there on Apollo 11, and probably on Apollo 10. Apollo 10's program survives only as a modern rebuild, so we cannot be sure.
+When did the lock arrive? It was certainly there on Apollo 11, and probably on Apollo 10.
 
 <details class="method">
 <summary>How we checked: dating the lock</summary>
 
 **1. What came between Apollo 8's program and Apollo 11's?** MIT's records list Comanche 44 (February 1969) and Comanche 45 Rev. 2 (April 1969, flown on Apollo 10) as the next command module releases after Colossus 249 (R-700, Table 4-II). That table lists releases to the manufacturer, not every internal revision.
 
-**2. Can we read them?** Not in the original. Neither listing has survived. Virtual AGC rebuilt Comanche 44, and then 45, starting from Comanche 055.
+**2. Can we read them?** Not in the original. Neither listing has survived, and Apollo 10's program survives only as a modern rebuild, so we cannot be sure. Virtual AGC rebuilt Comanche 44, and then 45, starting from Comanche 055.
 
 **3. Does the rebuilt Apollo 10 program have the lock?** Yes. Its P01 entry has the same instructions ([IMU_CALIBRATION_AND_ALIGNMENT.agc, lines 847-853](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche045/IMU_CALIBRATION_AND_ALIGNMENT.agc#L847-L853)).
 
@@ -190,11 +194,9 @@ When did the lock arrive? It was certainly there on Apollo 11, and probably on A
 
 </details>
 
-The code cannot tell us why. MIT's obituary of Hamilton says that after Apollo 8 "her proposed changes were integrated into the program" ([MIT News, 2026](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)). The listings agree on timing: no lock in the two programs finished before the flight, a lock in the ones we can read from after it. But the same obituary repeats the vanished-navigation story the transcript contradicts. And we have not found the change request that ordered the lock, or Hamilton describing it in her own words. <!-- UNVERIFIED: that the guard was added because of Apollo 8. MIT News asserts it; the code shows only before and after. -->
+The code cannot tell us why. MIT's obituary of Hamilton says that after Apollo 8 "her proposed changes were integrated into the program" ([MIT News, 2026](https://news.mit.edu/2026/margaret-hamilton-computing-pioneer-dies-1007)). The listings agree on timing: no lock in the two programs finished before the flight, a lock in the ones we can read from after it. But we have not found the change request that ordered the lock, or Hamilton describing it in her own words. <!-- UNVERIFIED: that the guard was added because of Apollo 8. MIT News asserts it; the code shows only before and after. -->
 
 The objection Hamilton reported, more software to debug, had weight. Every check in a flight program cost words of a memory that could not be changed once it was woven into [rope](06-the-fourth-astronaut.md), time on a busy processor, and the testing Hamilton names. Astronauts trained for months on these keyboards, so leaving P01 unguarded was not a foolish bet.
-
-In the lunar module the question never came up: Luminary 099, Apollo 11's lunar module program, has no program 01 in its Verb 37 table at all ([FRESH_START_AND_RESTART.agc, lines 1125-1155](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L1125-L1155)), so the same keystrokes there would only have lit the operator error lamp.
 
 ## The other way around: Apollo 14
 
@@ -221,11 +223,20 @@ P71NOW?         CS      MODREG          # YES.  ARE WE IN P71 NOW?
 
 </details>
 
-About four minutes before ignition, Shepard read out the first entry and Mitchell keyed it: "NOUN 62 is VERB 21, NOUN 01 ENTER, 10 10, ENTER; 107, ENTER" (107:58:11). The 107 is P71's number, written in the octal digits the keyboard used for raw memory. The descent engine lit at 108:02:29.
+Mitchell keyed the first entry about four minutes before ignition and the rest with the engine burning. At 108:03:57: "Okay, Houston. The procedure is complete."
 
-Mitchell keyed the rest of the entries with the engine burning, ending by putting the real landing program's number back, and told Shepard "you can reduce your Throttle to Minimum" (108:03:32). At 108:03:57: "Okay, Houston. The procedure is complete." <!-- EDITOR: the expert review (2026-12-04) reads the ALSJ commentary (Fjeld at 107:28:19; 108:02:54 citing Mission Report Table 8-V) as: the MODREG trick stopped the automatic throttle-up, and Shepard advanced the throttle by hand at about 27 s. Confirm in the ALSJ before stating the manual throttle-up outright. ALSJ times: first entry 107:58:11-107:58:26, ignition 108:02:29, remaining entries 108:02:58-108:03:57. -->
+<details class="curious">
+<summary>For the curious: the entries as they were keyed, and what came of them</summary>
 
-The rope could not change. The memory that could change, 2,048 words here as in Apollo 8's command module, was the only way in. The protection came from people at a keyboard, typing into it with the engine running. By Apollo 17 Eyles was testing "erasable memory programs", snippets of code that could be loaded into spare working memory "to handle certain malfunctions — an idea that was a legacy of the Apollo 14 incident" (Eyles, "Tales"). <!-- EDITOR: the dash in this quote is the HTML entity &#151; in Eyles's page (an em dash). -->
+**1. What was the first entry?** About four minutes before ignition, Shepard read out the first entry and Mitchell keyed it: "NOUN 62 is VERB 21, NOUN 01 ENTER, 10 10, ENTER; 107, ENTER" (107:58:11). The 107 is P71's number, written in the octal digits the keyboard used for raw memory. The descent engine lit at 108:02:29.
+
+**2. And the rest?** Mitchell keyed the rest of the entries with the engine burning, ending by putting the real landing program's number back, and told Shepard "you can reduce your Throttle to Minimum" (108:03:32). At 108:03:57: "Okay, Houston. The procedure is complete." <!-- EDITOR: the expert review (2026-12-04) reads the ALSJ commentary (Fjeld at 107:28:19; 108:02:54 citing Mission Report Table 8-V) as: the MODREG trick stopped the automatic throttle-up, and Shepard advanced the throttle by hand at about 27 s. Confirm in the ALSJ before stating the manual throttle-up outright. ALSJ times: first entry 107:58:11-107:58:26, ignition 108:02:29, remaining entries 108:02:58-108:03:57. -->
+
+**3. What came of it?** By Apollo 17 Eyles was testing "erasable memory programs", snippets of code that could be loaded into spare working memory "to handle certain malfunctions — an idea that was a legacy of the Apollo 14 incident" (Eyles, "Tales"). <!-- EDITOR: the dash in this quote is the HTML entity &#151; in Eyles's page (an em dash). -->
+
+</details>
+
+The rope could not change. The memory that could change, 2,048 words here as in Apollo 8's command module, was the only way in. The protection came from people at a keyboard, typing into it with the engine running.
 
 ## What nobody foresaw
 
@@ -242,6 +253,7 @@ One of MIT's fault reports from July 1969 describes its run as the flight of Apo
 
 ## Before publishing
 
+- [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the second mention of the obituary's vanished-navigation story, the repeated "we assembled the program" sentence and the body's fresh-start listing line (all still in folds or earlier text); folded the Apollo 14 keystroke-by-keystroke account and the Apollo 17 erasable-memory-programs coda into a new fold, and the "P01 ILLEGALLY SELECTED" line, the Luminary 099 no-P01 paragraph and the Apollo 10 rebuild caveat into existing folds.
 - [x] 2026-12-05 owner review notes: folds thinned to one line each (keystroke fold: guards list, back door via Verb 92, Artemis renumbering cut).
 - [x] 2026-12-05 text-dump pass: lock dating now conclusion first with the release-list/rebuild steps in a fold; before/after fold rebuilt to follow Lovell's keystroke (Comanche 055 V37 table line 1347 added); recovery timestamps to a footnote; P07 and Colossus 249's release date moved into the fold; Luminary 099 no-P01 line its own paragraph.
 - [x] 2026-12-05 series+article review (blog/reviews/series-tracks-2026-12-05/) applied: nested quote in Hamilton's block now single quotes ('You can't do that.'); "the night before the landing" -> "about three and a half hours before the descent began" (ALSJ: Houston asks to look at a bit 104:29:57, abort bit "looks set" 104:31:02, ignition 108:02:29; the earlier "[x] Date dropped" item below was not applied until now); "the same 2,048 words" -> "2,048 words here as in Apollo 8's command module" (different computers); "full reset" -> "fresh start" (the code's term, as in Carry On, linked); paragraph 5 ("programs this series reads show it") cut; "show why" -> "explain the timing"; last section cut to the Apollo 14 image, Hamilton and the question (recap removed); footer no longer uses "The series turns" or post 10's 16-keystroke closing image, now hooks on LNY-89 from post 10's middle. Rejected: none.
