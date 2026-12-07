@@ -143,6 +143,45 @@ Modern flight software recovers the same way, from watchdog timers to software b
 
 Two parts of Apollo's recovery did not age well. The tables of where to resume were written by hand, and a mistake in one could hide for months; the throttle bug in [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) was one. A modern team would generate those tables from the code or test every restart point in the build. Furthermore, a restart could only drop work that was marked as droppable. In the last phase of the approach, Eyles writes, the restart "could not shed load", and the alarms stopped only when Armstrong's choices eased the computer's work.
 
+A restart is only as good as the program's record of what it was doing. Beside the restart tables, that record was the number of the running program and about 170 one-bit flags, kept in a block of memory the listing names `STATE` ([ERASABLE_ASSIGNMENTS.agc, line 241](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L241)). Any routine could set or test any flag, and more than 600 lines of the program name one. Which combinations made sense was written nowhere in the code. A modern team would keep the program number and many of the flags. It would also write the legal states and the moves between them in one table, often generate the code from it, and have a checker walk every path.[^statecharts]
+
+[^statecharts]: The usual notation for such tables, the statechart, was published by David Harel in 1987. JPL was generating flight code from statecharts by 2006, and its F Prime framework builds a state machine from a declared table.
+
+<details class="curious">
+<summary>For the curious: one flag question that went wrong, and what a state table changes</summary>
+
+**1. What did the flown code ask?** Before stepping the stored position backwards in time, the orbit routine checked whether that was allowed. The check applied only when the program number was zero, which is P00, the idle program:
+
+```
+		SLOAD	BHIZ
+			MODREG
+			+3
+		GOTO
+			TIMESTEP
+```
+
+<small>[INTEGRATION_INITIALIZATION.agc, lines 762-766](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L762-L766)</small>
+
+`MODREG` holds the number of the running program. Any number but zero and `GOTO TIMESTEP` skips the check.
+
+**2. Why was that the wrong question?** The condition that mattered was "the idle integration is running", and on Apollo 11 it was running while the program number read 27, during an uplink ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md) tells what it cost). The program number stood in for a state that had no name of its own.
+
+**3. What did Apollo 12's program ask?** It gave the state a name, one more flag:
+
+```
+                BOFF            BON                            # NO BACKWARDS INTEGRATION
+                                POOHFLAG                       # WHEN IN POO
+                                TIMESTEP
+                                PRECIFLG
+                                TIMESTEP
+```
+
+<small>[Luminary 116, INTEGRATION_INITIALIZATION.agc, lines 749-753](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/INTEGRATION_INITIALIZATION.agc#L749-L753)</small>
+
+**4. Would a modern state machine have caught it?** Not by itself. All three readers in the fault sort later in this post put this fault among those that only someone who knew the intended behavior could catch, and a state table does not know the intent either. What the table changes is where the question gets asked. "Idle integration running" would be a named state from the start, and an uplink arriving in that state would be a row that someone had to fill in or leave visibly empty.
+
+</details>
+
 ## Where modern teams build differently
 
 Modern practice typically adds four things.
@@ -223,6 +262,7 @@ Here is the scorecard: each part of Apollo 11's design beside how flight softwar
 | Restart from checkpoints; hardware watchdog | Watchdogs, restart into a known state | Yes |
 | Planned list of work to drop when short | Graceful degradation; safe mode | Yes, and expanded |
 | Restart tables kept by hand | Generated or tested in the build | No |
+| Program state in a program number and one-bit flags | State machines written as tables, often generated and checked | Yes, and expanded |
 | One computer, plus a separate backup computer | Redundant, voting, or partitioned computers | Yes, and expanded |
 | Interpreter to save memory | Compiled code; interpreters kept for command scripts | Purpose changed |
 | Fixed-point numbers, the binary point placed by hand | Floating-point hardware | Retired by hardware, except on small chips |
@@ -240,6 +280,7 @@ The map of all fifteen posts, and the 36,864 woven words where the teardown bega
 ## Before publishing
 
 - [x] 2026-12-06 owner's proof notes: opening now says much of the architecture is recognizable and still in use (the "team handed MIT's brief" test sentence cut); "Spoiler: they walked the unpaved paths we now run on."; the timetable's reason, the Pathfinder-reboot contrast and the "All four are built around Apollo's design" paragraph cut; heading "Where modern teams build differently"; scorecard verdicts simplified by the owner (Yes / Yes, and expanded / No / Retired by hardware); everything after the scorecard (hardware-retired paragraph and its IEEE 754 footnote, IV&V sentence, the records fold, "The two fixes traveled differently", the part-by-part score) replaced by the owner's closing paragraph (the owner's view; "sixty years" written as "nearly sixty": 1969 to 2026). The fault-sort caption no longer points at the previous post's figure, which the owner cut. Sources for the cut passages are left in the list.
+- [x] 2026-12-06 owner asked for the flags-as-state passage ("add it"): one paragraph at the end of Recovery, a fold on LNY-89 as the worked example, one scorecard row. Worded as "program state in a program number and flags", not "the AGC was a state machine" (nobody designed it as one). Counts from `python3 -I tools/flag_census.py VIRTUALAGC_DIR`: Luminary 099 has 14 flag words, 169 named flag slots (209 slot headers found, 40 spare; 14 x 15 = 210), and 619 code lines naming a flag (flag names only, the BIT names used with MASK not counted, so a floor). The fold's verdict is the fault sort's: all three readers put row 20 (LNY-89) in "only someone who knows the intended behavior" (research/fault-sort/reader-A/B/C.json). Modern side: Harel 1987, Benowitz, Clark and Watney 2006, F Prime's state-machine pages (see Sources); checked by web search of titles and abstracts on 2026-12-06, the papers themselves not read in full.
 - [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the roadmap paragraph, the repeated safe-mode paragraph (its crewed-comparison admission moved onto the Safe mode bullet) and the prose that restated the scorecard's hardware rows; trimmed the tasks-and-jobs recap; folded the fault-sort table into "How we counted", and the Shuttle's computers, the radar caveat, the Ariane 5 and Mars Climate Orbiter details with the reuse callback, and MIT's record-keeping into three new "For the curious" folds.
 - [x] Owner 2026-12-04: title "Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?".
 - [ ] Owner: placement (drafted as post 15).
@@ -281,6 +322,9 @@ The map of all fifteen posts, and the 36,864 woven words where the teardown bega
 - NASA, *Basics of Space Flight*, Chapter 11, "Fault Protection and Safing": <https://science.nasa.gov/learn/basics-of-space-flight/chapter11-1/>.
 - NASA Software Engineering Handbook, topic 9.10, "Initialization - Safe Mode" (JPL requirement: "a safe, sustainable, ground commandable mode"): <https://swehb.nasa.gov/x/eQMfBg>.
 - JPL, "Juno Spacecraft in Safe Mode for Latest Jupiter Flyby", 19 October 2016: <https://www.jpl.nasa.gov/news/juno-spacecraft-in-safe-mode-for-latest-jupiter-flyby-scientists-intrigued-by-data-from-first-flyby/>.
+- D. Harel, "Statecharts: A Visual Formalism for Complex Systems", *Science of Computer Programming* 8(3):231-274, 1987, <https://doi.org/10.1016/0167-6423(87)90035-9>.
+- E. Benowitz, K. Clark and G. Watney, "Auto-coding UML Statecharts for Flight Software", 2nd IEEE International Conference on Space Mission Challenges for Information Technology (SMC-IT), July 2006: <https://resolver.caltech.edu/CaltechAUTHORS:20110120-111850915>.
+- F Prime (JPL), state machines: <https://fprime.jpl.nasa.gov/latest/docs/how-to/define-state-machines/>.
 - G. J. Holzmann, "The Model Checker SPIN", *IEEE Transactions on Software Engineering* 23(5):279-295, May 1997, <https://doi.org/10.1109/32.588521>.
 - J. L. Lions (chair), "Ariane 5 Flight 501 Failure: Report by the Inquiry Board", ESA and CNES, Paris, 19 July 1996: <https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf>; text copy: <https://www.di.unito.it/~damiani/ariane5rep.html>.
 - Mars Climate Orbiter Mishap Investigation Board, "Phase I Report", NASA, 10 November 1999, Section 4 (root cause): <https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf>.

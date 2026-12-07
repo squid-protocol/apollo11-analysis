@@ -280,6 +280,62 @@ Furthermore, a restart could only drop work that was marked as
 droppable. In the last phase of the approach, Eyles writes, the restart
 “could not shed load”, and the alarms stopped only when Armstrong’s
 choices eased the computer’s work.</p>
+<p>A restart is only as good as the program’s record of what it was
+doing. Beside the restart tables, that record was the number of the
+running program and about 170 one-bit flags, kept in a block of memory
+the listing names <code>STATE</code> (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L241">ERASABLE_ASSIGNMENTS.agc,
+line 241</a>). Any routine could set or test any flag, and more than 600
+lines of the program name one. Which combinations made sense was written
+nowhere in the code. A modern team would keep the program number and
+many of the flags. It would also write the legal states and the moves
+between them in one table, often generate the code from it, and have a
+checker walk every path.<a href="#fn3" class="footnote-ref" id="fnref3"
+role="doc-noteref"><sup>3</sup></a></p>
+<details class="curious">
+<summary>
+For the curious: one flag question that went wrong, and what a state
+table changes
+</summary>
+<p><strong>1. What did the flown code ask?</strong> Before stepping the
+stored position backwards in time, the orbit routine checked whether
+that was allowed. The check applied only when the program number was
+zero, which is P00, the idle program:</p>
+<pre><code>                SLOAD   BHIZ
+                        MODREG
+                        +3
+                GOTO
+                        TIMESTEP</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L762-L766">INTEGRATION_INITIALIZATION.agc,
+lines 762-766</a></small></p>
+<p><code>MODREG</code> holds the number of the running program. Any
+number but zero and <code>GOTO TIMESTEP</code> skips the check.</p>
+<p><strong>2. Why was that the wrong question?</strong> The condition
+that mattered was “the idle integration is running”, and on Apollo 11 it
+was running while the program number read 27, during an uplink (<a
+href="17-the-bugs-that-flew.html">The Bugs That Flew to the Moon</a> tells
+what it cost). The program number stood in for a state that had no name
+of its own.</p>
+<p><strong>3. What did Apollo 12’s program ask?</strong> It gave the
+state a name, one more flag:</p>
+<pre><code>                BOFF            BON                            # NO BACKWARDS INTEGRATION
+                                POOHFLAG                       # WHEN IN POO
+                                TIMESTEP
+                                PRECIFLG
+                                TIMESTEP</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/INTEGRATION_INITIALIZATION.agc#L749-L753">Luminary
+116, INTEGRATION_INITIALIZATION.agc, lines 749-753</a></small></p>
+<p><strong>4. Would a modern state machine have caught it?</strong> Not
+by itself. All three readers in the fault sort later in this post put
+this fault among those that only someone who knew the intended behavior
+could catch, and a state table does not know the intent either. What the
+table changes is where the question gets asked. “Idle integration
+running” would be a named state from the start, and an uplink arriving
+in that state would be a row that someone had to fill in or leave
+visibly empty.</p>
+</details>
 <h2 id="where-modern-teams-build-differently">Where modern teams build
 differently</h2>
 <p>Modern practice typically adds four things.</p>
@@ -474,31 +530,36 @@ flight software is built today.</p>
 <td>No</td>
 </tr>
 <tr class="even">
+<td>Program state in a program number and one-bit flags</td>
+<td>State machines written as tables, often generated and checked</td>
+<td>Yes, and expanded</td>
+</tr>
+<tr class="odd">
 <td>One computer, plus a separate backup computer</td>
 <td>Redundant, voting, or partitioned computers</td>
 <td>Yes, and expanded</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Interpreter to save memory</td>
 <td>Compiled code; interpreters kept for command scripts</td>
 <td>Purpose changed</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Fixed-point numbers, the binary point placed by hand</td>
 <td>Floating-point hardware</td>
 <td>Retired by hardware, except on small chips</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Memory banks and overlays</td>
 <td>Large flat memory</td>
 <td>Retired by hardware</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Assembly language, read by reviewers</td>
 <td>Higher-level languages, analyzers, reviewers</td>
 <td>No, flight code is written in other languages now</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Program woven into rope, fixed at launch</td>
 <td>Software that can be patched in flight</td>
 <td>Retired by hardware</td>
@@ -535,6 +596,21 @@ owner’s view; “sixty years” written as “nearly sixty”: 1969 to 2026).
 The fault-sort caption no longer points at the previous post’s figure,
 which the owner cut. Sources for the cut passages are left in the
 list.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-06 owner asked
+for the flags-as-state passage (“add it”): one paragraph at the end of
+Recovery, a fold on LNY-89 as the worked example, one scorecard row.
+Worded as “program state in a program number and flags”, not “the AGC
+was a state machine” (nobody designed it as one). Counts from
+<code>python3 -I tools/flag_census.py VIRTUALAGC_DIR</code>: Luminary
+099 has 14 flag words, 169 named flag slots (209 slot headers found, 40
+spare; 14 x 15 = 210), and 619 code lines naming a flag (flag names
+only, the BIT names used with MASK not counted, so a floor). The fold’s
+verdict is the fault sort’s: all three readers put row 20 (LNY-89) in
+“only someone who knows the intended behavior”
+(research/fault-sort/reader-A/B/C.json). Modern side: Harel 1987,
+Benowitz, Clark and Watney 2006, F Prime’s state-machine pages (see
+Sources); checked by web search of titles and abstracts on 2026-12-06,
+the papers themselves not read in full.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-06 tightening
 pass (owner: “delete the repeats and add in more folds”): cut the
 roadmap paragraph, the repeated safe-mode paragraph (its
@@ -750,6 +826,18 @@ class="uri">https://swehb.nasa.gov/x/eQMfBg</a>.</li>
 October 2016: <a
 href="https://www.jpl.nasa.gov/news/juno-spacecraft-in-safe-mode-for-latest-jupiter-flyby-scientists-intrigued-by-data-from-first-flyby/"
 class="uri">https://www.jpl.nasa.gov/news/juno-spacecraft-in-safe-mode-for-latest-jupiter-flyby-scientists-intrigued-by-data-from-first-flyby/</a>.</li>
+<li>D. Harel, “Statecharts: A Visual Formalism for Complex Systems”,
+<em>Science of Computer Programming</em> 8(3):231-274, 1987, <a
+href="https://doi.org/10.1016/0167-6423(87)90035-9"
+class="uri">https://doi.org/10.1016/0167-6423(87)90035-9</a>.</li>
+<li>E. Benowitz, K. Clark and G. Watney, “Auto-coding UML Statecharts
+for Flight Software”, 2nd IEEE International Conference on Space Mission
+Challenges for Information Technology (SMC-IT), July 2006: <a
+href="https://resolver.caltech.edu/CaltechAUTHORS:20110120-111850915"
+class="uri">https://resolver.caltech.edu/CaltechAUTHORS:20110120-111850915</a>.</li>
+<li>F Prime (JPL), state machines: <a
+href="https://fprime.jpl.nasa.gov/latest/docs/how-to/define-state-machines/"
+class="uri">https://fprime.jpl.nasa.gov/latest/docs/how-to/define-state-machines/</a>.</li>
 <li>G. J. Holzmann, “The Model Checker SPIN”, <em>IEEE Transactions on
 Software Engineering</em> 23(5):279-295, May 1997, <a
 href="https://doi.org/10.1109/32.588521"
@@ -792,6 +880,11 @@ role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>In 2003 Candea and Fox named the idea “crash-only
 software”, programs designed so that crashing and restarting is the
 normal way to recover.<a href="#fnref2" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>The usual notation for such tables, the statechart, was
+published by David Harel in 1987. JPL was generating flight code from
+statecharts by 2006, and its F Prime framework builds a state machine
+from a declared table.<a href="#fnref3" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>
