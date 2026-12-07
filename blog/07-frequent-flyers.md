@@ -36,7 +36,7 @@ When Apollo 8 left for the Moon in December 1968, its command module program kep
 
 The missing code would turn up in the other spacecraft first. Most of the rest was already in place. The same Apollo 8 program held **91%** of the code lines that would fly in Apollo 11's command module seven months later.
 
-Apollo 11's two computers ran Comanche 055 in the command module and Luminary 099 in the lunar module. We followed each of their *routines*, the named blocks of code that each do one job, through the 15 programs that survive, from Apollo 8 to Skylab.
+Apollo 11's two computers ran Comanche 055 in the command module and Luminary 099 in the lunar module. We followed each of their *routines*, the named blocks of code that each do one job, through 15 of the programs that survive, from Apollo 8 to Skylab.
 
 <div class="scroll-x">
 
@@ -138,7 +138,7 @@ Read the chart from the middle. Apollo 11 is 100% by definition. To the left is 
 - **Command module:** Colossus 237 (Apollo 8) already holds 91% of Apollo 11's code lines, and Colossus 249 (Apollo 9) holds 92%. Comanche 045 (Apollo 10) holds 99.3%, but it is a reconstruction built from the Apollo 11 program.
 - **Lunar module:** Luminary 069 (Apollo 10), two months before Apollo 11, holds 93%.[^lum69] Sundance (Apollo 9) holds at most 77%: its source is an unconfirmed reconstruction that borrowed from later versions (the hollow dot).
 
-[^lum69]: Strictly, Apollo 10 flew LUM69 revision 2, which added a new lunar gravity model and changed 2 of the 36 memory banks. Its source does not survive, so we compare revision 0, the listing that does ([Virtual AGC](https://www.ibiblio.org/apollo/Luminary.html); [Luminary Memo #75](https://www.ibiblio.org/apollo/Documents/LUM75_text.pdf)).
+[^lum69]: Strictly, Apollo 10 flew LUM69 revision 2, which added a new lunar gravity model and changed 2 of the 36 memory banks. Its original listing does not survive. Virtual AGC holds a reconstruction of it, built from Luminary 069 and the changes the memos describe. We compare revision 0, the listing that does survive ([Virtual AGC](https://www.ibiblio.org/apollo/Luminary.html); [Luminary Memo #75](https://www.ibiblio.org/apollo/Documents/LUM75_text.pdf)).
 
 The rest arrived at different times in the two spacecraft (counts of code lines inside routines):
 
@@ -255,7 +255,7 @@ This is the twin viewer from [Two Spacecraft, One Program](11-two-spacecraft-one
 - [`CALCTFF`, Apollo 11 lunar module vs Apollo 8 command module](../lineage/index.html#Luminary099/CALCTFF@Colossus237): the same code, in the other spacecraft, seven months earlier.
 - [`FLESHPOT` vs Apollo 10](../lineage/index.html#Luminary099/FLESHPOT@Luminary069): new in Apollo 11; Apollo 10 did the same job in `CALCSMSC`.
 - [`CONCAUL` vs Artemis](../lineage/index.html#Comanche055/CONCAUL@Artemis072): part of that rendezvous search; flew Apollo 8 to 13, gone by Apollo 15.
-- [`STARTP66`, Apollo 15-17 vs Apollo 11](../lineage/index.html#Luminary210/STARTP66@Luminary099): the start of P66, the hand-flown last phase of the landing, reworked for the J missions ([Program Alarm](04-program-alarm.md) tells the P66 story).
+- [`STARTP66`, Apollo 15-17 vs Apollo 11](../lineage/index.html#Luminary210/STARTP66@Luminary099): the start of P66, the hand-flown last phase of the landing, reworked after Apollo 13 ([Program Alarm](04-program-alarm.md) tells the P66 story).
 
 <!-- EDITOR: the viewer is lineage/index.html, styled after viewer/index.html (post 10). Links take the form
 #Program/ROUTINE@OtherProgram[/ROUTINE]; names with "/" are URL-encoded (S33%2F34.1). -->

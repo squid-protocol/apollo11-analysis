@@ -205,7 +205,8 @@ def tidy_embeds(t):
         tag = m.group(1)
         src = re.search(r'src="([^"]+)"', tag).group(1)
         title = re.search(r'title="([^"]+)"', tag)
-        name = title.group(1).split(':')[0] if title else 'viewer'
+        head, _, tail = (title.group(1) if title else 'viewer').partition(':')
+        name = tail.strip() if head.startswith('The ') and tail.strip() else head   # 'Open the The people...' reads wrong
         tag = tag.replace(f'src="{src}"', f'data-src="{src}"', 1).replace('<iframe', '<iframe loading="lazy"', 1)
         if 'class="wide-only"' not in tag:
             tag = tag.replace('<iframe', '<iframe class="wide-only"', 1)

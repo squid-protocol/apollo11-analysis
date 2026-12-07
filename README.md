@@ -13,7 +13,7 @@ The source of every program (Apollo 11's Comanche055 and Luminary099 and the 13 
 - `file_pairs.json` : same-name file pairs plus the 9 renamed counterparts, with name and code overlap.
 - `link_length_vs_random.json`, `sfs_*.json` : link-length test and sfs name-blind matches.
 - `lineage/` : the lineage viewer (the twin viewer opened up to 15 programs, Apollo 8 to Skylab: any routine on the left, its closest match in any program on the right, aligned listings, and a flight strip of where it flew) and `flights.csv`, Moon trips per Apollo 11 routine; built by `tools/lineage_data.py` for blog 07.
-- `memory/` : the Apollo 11 memory map: every read/write word of Luminary 099 and Comanche 055, the names on it (addresses checked against Virtual AGC's assembled listing), the code that uses each, and how many jobs took turns in it; built by `tools/erasable_map.py` for blog 08.
+- `memory/` : the Apollo 11 memory map: every read/write word of Luminary 099 and Comanche 055, the names on it (addresses checked against Virtual AGC's assembled listing), the code that uses each, and how many tenants took turns in it; built by `tools/erasable_map.py` for blog 08.
 - `interpreter/` : the interpreter viewer: every line of Luminary 099 and Comanche 055 marked native, interpretive or data with its assembled words, and a decoder that splits an interpretive word into its two opcodes and links to the native routine that runs each; built by `tools/interpreter_census.py` for blog 09.
 - `shared_code/` : how much code the command module and lunar module shared (about half, mission by mission), and the rendezvous code the CM took over from the LM.
 - `rankin_check/` : our counts checked against MIT's own 1972 per-release change counts (Rankin's thesis); they agree.
