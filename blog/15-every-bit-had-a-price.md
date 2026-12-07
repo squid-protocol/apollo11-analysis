@@ -80,6 +80,8 @@ Apollo 11 had none of this. The Apollo Guidance Computer (AGC) had no floating p
 
 R is the spacecraft's position, stored as three fractions. Nothing in the hardware recorded that they were distances, or that each had to be multiplied by 2 to the power 24 (16,777,216) to become meters. The comment after the `#` is the only place that says so. Choose that power of two badly and, in the words of another routine's header, "THE RESULTING SOLUTION WILL BE MEANINGLESS." ([CONIC_SUBROUTINES.agc, lines 91-92](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L91-L92)).
 
+This post is about a lost, arcane art, one that people abandoned as soon as they could. I wrote it in detail on purpose, to show the sheer audacity it took to store a number before floating point, and then to calculate with it. As you read, notice where your eyes glaze over and your mind drifts off. Storing numbers in fixed point, on a machine this short of memory, does not sit naturally with how most people think, and the mind-numbing detail is kind of the point. This is coding on hard mode. Make it through and we get to calculate the sine of an angle, which needs a small mathematical proof of its own. Somewhere along the way you may wonder, as I did, whether we should have gone to the Moon at all, as it becomes embarrassingly clear that the engineers were forcing a poor rock of silicon to do math it never seemed to want to do.
+
 ## A fraction with a note beside it
 
 A bit is a single 0 or 1. The AGC kept everything in words of 15 bits, plus a check bit that arithmetic never sees ([The Fourth Astronaut](06-the-fourth-astronaut.md) describes the rest of the machine). One bit gave the sign and the other 14 the size, so a word could tell apart 16,384 steps between zero and one, about four decimal digits. A negative number was stored with every bit of the positive one flipped, a scheme called ones' complement.
@@ -300,11 +302,9 @@ Before each step the integration checks the drift. It starts over from a fresh e
 
 A good programmer had to be part mathematician. One sine took the series and how far to trust a shortened one, binary and ones' complement to store the constants, and the analysis to know how large the worst error could get. The navigation around it ran on vectors and matrices ([A Computer Inside the Computer](09-computer-inside.md)), and orbits were stepped forward a small interval at a time, calculus done in finite steps and fixed point.
 
-Our view, after reading this code, is that software has spent the decades since moving that mathematics out of sight, into floating-point hardware, libraries and languages that keep the point for you. That is mostly a gift; this post's first paragraph is one. But the kind of programming that flew to the Moon, where the maths and the code were the same work, is now a lost art.
+Our view, after reading this code, is that we have spent the decades since moving the mathematics out of sight, into floating-point hardware, libraries and languages that do the work for us. Is that just how people are? Do we want to talk to computers the way we talk to each other?
 
-A laptop gives every number 64 bits and never asks. On the AGC the sine got one word and three terms, even during the landing, and the date got three words.
-
-Precision is not a property of the mathematics. It is a budget you spend, and the Apollo programmers wrote down where they spent every bit.
+A modern laptop gives every number 64 bits and never asks. On the AGC the sine got one word and three terms. This post has walked through why I think coding was once considered so difficult and so prestigious: you practically needed a math PhD to solve a coding problem.
 
 ---
 
@@ -313,6 +313,7 @@ One routine promised its answer in twenty tries at a fifth of a second each, on 
 
 ## Before publishing
 
+- [x] 2026-12-06 owner's proof notes: new paragraph before "A fraction with a note beside it" (a lost, arcane art; the detail is the point; coding on hard mode), and a new closing in the owner's words (do we want to talk to computers as we talk to each other; "you practically needed a math PhD"). The owner cut "That is mostly a gift...", "even during the landing, and the date got three words" and the old key sentence ("Precision is not a property..."), so that sentence no longer ends the post (their own cut). Both passages are the owner's view, not measured findings.
 - [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the two-zeros clause and the repeated 53-bit sentence (ones' complement kept in one sentence, since the closing names it), the plain-units scale table (the fold's table and the ruler figure carry it) and the recap of the MEANINGLESS header; folded the 17.5 ms thruster example, the OVFIND paragraph, the octal answer word, the 30-degree error split and the rectification thresholds.
 - [x] 2026-12-05 owner review notes: folds thinned to one line each; framing line after the opening and a closing "A lost art" section from the owner's note (his view, not a measured finding).
 - [x] 2026-12-05 technical folds: scale-table listing re-expanded at 8-column tabs with the five scales worked out; OVFIND fold shows SETOVF2, BOV(B) (test clears the flag), the BOV +1 idiom at KEPLERN and the BOV/SQRT test it protects; sine fold adds the range-reduction prologue (checked in a ones'-complement model: 120° -> 0.86621, 150° -> 0.50012), the three constants decoded from octal (C3/2 via ones' complement), "fourteen words: ten instructions plus four EXTENDs", answer word 20002 octal, cost 28 MCT (+8 prologue) from yaAGC's timing table; textbook-vs-AGC coefficient table; main text says ones' complement and "the largest share, almost half" (error split at 30°: input 0.91, formula 0.30, constants 0.31, truncation 0.48 LSB of 2.0).

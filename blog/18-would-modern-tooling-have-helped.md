@@ -18,9 +18,7 @@ Credit rule: the faults are MIT's and its reviewers' findings from 1969; the che
 
 ## 1,411 flags
 
-An engineer is handed 1,411 flags, raised by automatic checks run over the program that landed Apollo 11. Each one points at code that might be a mistake, and each needs a person to decide it. A few of them mark faults that really flew to the Moon. In a sample we read, about seven in ten were harmless, nearly all the rest could not be settled from the code, and one was a real hazard. Telling them apart is the engineer's job.
-
-A *linter* is a program that reads source code and flags patterns that are often mistakes, and the 1,411 flags come from three simple checks of that kind.
+An engineer is handed 1,411 flags to review, raised by automatic checks run over the program that landed Apollo 11. A *linter* is a program that reads source code and flags patterns that are often mistakes, and the 1,411 flags come from three simple checks of that kind. Each flag points at code that might be a mistake, and each needs a person to decide it. A few of them mark faults that really flew to the Moon; most are false positives. In a sample we read, about seven in ten were harmless, nearly all the rest could not be settled from the code, and only one was a real hazard. Telling them apart is the engineer's job.
 
 The answer key is the 25 faults told in [The Bugs That Flew to the Moon](17-the-bugs-that-flew.md). By our count from MIT's memos, anomaly reports and change requests, Apollo 11's lunar module flew with 25 faults that Apollo 12's program had fixed.[^when]
 
@@ -30,9 +28,9 @@ The answer key is the 25 faults told in [The Bugs That Flew to the Moon](17-the-
 
 Modern teams run automatic checks over their code every time they build it. The checks run on the developers' machines and add nothing to the flight computer's load, so Apollo 11's tiny hardware is no obstacle. We wrote down three such checks before running them on the program that flew:
 
-- **Two names for one routine**, an alias check. It flags `ZOOM = P40ZOOMA` on its first run, along with 56 others. That line is the throttle fault from The Bugs That Flew. After a badly timed restart, it could have left the engine at low thrust.
+- **Two names for one routine**, an alias check. It flags `ZOOM = P40ZOOMA`, a real fault, on its first run, along with 56 others; every one of those we read was harmless.
 - **A cancel or a restart aimed at no scheduled task**, the other half of the `ZOOM` faults. Aiming at nothing is how they went wrong: the restart booked a name that skipped the throttle-up, and the cancel asked for a task that was never booked.
-- **Shared memory with two writers**, meaning two names for the same memory, each written by a different part of the program.
+- **Shared memory with two writers**, meaning two names for the same memory, each written by a different part of the program. That is common in languages where memory is managed by hand.
 
 ## What they caught
 
@@ -45,13 +43,15 @@ MIT numbered its anomaly reports for this program, LNY-58 to LNY-92, and most of
 | Shared memory with two writers | LNY-66 and LNY-74, two memory clashes | 1,332 |
 | **All three** | **4 of 25** | **1,411** |
 
-Each check found the faults it was built for, and the flags that pinpoint them are gone in Apollo 12's program. That is the easy half, since we designed the checks knowing those four bugs. The fair test is the other 21 faults in the flown code, and the checks found none of them. Most were mistakes of logic and timing, such as a display that overwrote another, a step left out, or a guard that asked the wrong question. Two were design choices. A text pattern cannot show any of those. Even one memory clash slipped through: a single name, `TANG`, written both by a radar routine and by the crew's keyboard.
+Each check found the faults it was built for. That is the easy half, since we designed the checks knowing those four bugs. The fairer test is the other 21 faults in the flown code, and the checks found none of them. Most were mistakes of logic and timing, such as a display that overwrote another, a step left out, or a guard that asked the wrong question. Two were design choices. A text pattern cannot show any of those. Even one memory clash slipped through: a single name, `TANG`, written both by a radar routine and by the crew's keyboard.
 
 ## The work they make
 
 Grouped, the 1,411 flags come down to about 166 separate questions for an engineer. We read a random sample of 65 flags, and only one was a real hazard, the known `ZOOM` restart entry.
 
-Most of that work comes from the memory check. With 2,048 words of erasable memory, MIT laid whole sections of memory over one another on purpose, because their owners never ran together ([Travel tips!](08-many-tenants.md) maps them). Whether two programs can run at the same time is written in mission plans and crew procedures, and the code does not say. Every rule we tried for thinning the flags automatically also threw out a real fault. Requiring two fully separate writers, for instance, dropped the clash behind LNY-74, because one file writes both of its names. A modern team would settle each group by hand and then write the answer into the code, overlay by overlay.
+Most of that work comes from the memory check. With 2,048 words of erasable memory, MIT laid whole sections of memory over one another on purpose, because their owners never ran together ([Travel tips!](08-many-tenants.md) maps them). Whether two programs can run at the same time is written in mission plans and crew procedures, and the code does not say. Every rule we tried for thinning the flags automatically also threw out a real fault. Requiring two fully separate writers, for instance, dropped the clash behind LNY-74, because one file writes both of its names. A modern team would settle each group by hand and then write the answer into the code, exception by exception.
+
+This is the trouble with legacy languages: they have few of the built-in tools that modern languages come with. The engineers had a map of who used which memory, but it was recorded in memos and in minds, not in the code.
 
 <details class="method">
 <summary>How we checked: can we trust the numbers?</summary>
@@ -69,18 +69,13 @@ The [methods page](methods/13-the-bugs-that-flew.md#the-three-checks-study) give
 
 Of the 21 faults the checks were not built around, they caught none. The four they were built for would probably have been stopped before a listing was printed, at the price of about 166 questions for engineers who knew which programs could run together. In 1969 the 21 were found by tests, simulators, outside reviewers and the flight itself. So was the `ZOOM` line, in a memo TRW's engineers sent MIT in April 1969 after reading a printed listing. Broader tools reach further, and the next post sorts all 25 faults by the cheapest modern technique that could have caught each.
 
-<figure class="scroll-x">
-<img src="img/18-checks-trade.svg" width="100%" alt="The three checks raised 1,411 flags, which come down to 166 questions for an engineer; of 65 flags read by hand, one was a real hazard, the known ZOOM restart entry. Of the 25 faults that flew, the checks caught the 4 they were built around (LNY-63, LNY-64, LNY-66, LNY-74) and none of the other 21.">
-<figcaption>Left, the work: the flags the three checks raised in Apollo 11's lunar module program, the questions they reduce to once the memory pairs are grouped, and the random sample we read. Bar lengths are to scale. Right, the 25 flown faults, one square each, dark for the 4 the checks were built around and caught. Drawn by <code>tools/fault_waffle.py</code> from research/modern-checks/.</figcaption>
-</figure>
-
 ---
 
-**Next:** [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md)\
-A JPL rule against handing out memory in flight, and the same 25 faults sorted again.
+**Next:** [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md)
 
 ## Before publishing
 
+- [x] 2026-12-06 owner's proof notes: linter definition moved into the opening paragraph ("most are false positives", "only one"); the alias bullet cut to real against harmless (worded as "every one of those we read was harmless": 20 of the other 53 unconfirmed flags were read, sample-sort.md, not all 56); "common in languages where memory is managed by hand"; "gone in Apollo 12's program" cut; "fairer test"; "exception by exception"; new paragraph on legacy languages (the memory map lived in memos and minds), placed at the end of "The work they make" above the fold; the figure (img/18-checks-trade.svg, file kept) and the Next teaser line cut.
 - [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the "last two posts" signpost, the "These are simple checks" paragraph (the fold and "The trade" say it) and the recap of the opening at the head of "The work they make"; nothing folded.
 - [ ] Owner: placement (drafted as post 14, after "The Bugs That Flew to the Moon").
 - [x] 2026-12-04: light review of the new parts applied (blog/reviews/post14-would-modern-tooling-have-helped-2026-12-04/light-review.md): subtitle names the 4 as the designed-for faults; linter defined and scoped to our alias check; restart, TRW, Eyles and LNY labels introduced; 16 keystrokes as one of three steps; "by our count"; LNY-64 reading credit, LNY-81 miss and "about 210 of 1,269" disclosed.

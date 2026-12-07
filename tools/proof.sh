@@ -29,7 +29,8 @@ for e in "${posts[@]}"; do
   title=$(sed -n 's/^title: *"\?\(.*\)"\?$/\1/p' "$f" | head -1 | sed 's/"$//')
   sub=$(sed -n 's/^subtitle: *"\?\(.*\)"\?$/\1/p' "$f" | head -1 | sed 's/"$//')
   { echo "POST $n: ${title:-$name}"; [ -n "$sub" ] && echo "$sub" | fold -s -w 80; echo "(source: ${e#*|})"; printf '%.0s=' {1..80}; echo; echo
-    pandoc "$f" -f markdown -t plain --columns=80 --wrap=auto 2>/dev/null; } > "$dst"
+    # <sup>308</sup> -> ^308, so a power does not run into its base in plain text (10308)
+    sed 's/<sup>\([^<]*\)<\/sup>/\\^\1/g' "$f" | pandoc -f markdown -t plain --columns=80 --wrap=auto 2>/dev/null; } > "$dst"
   printf '%s  %5s words\n' "$dst" "$(wc -w < "$dst")"
 done
 # Methods pages ("How we measured"), one file: blog/proof/methods.txt

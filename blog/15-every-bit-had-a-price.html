@@ -134,6 +134,18 @@ that power of two badly and, in the words of another routine’s header,
 “THE RESULTING SOLUTION WILL BE MEANINGLESS.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L91-L92">CONIC_SUBROUTINES.agc,
 lines 91-92</a>).</p>
+<p>This post is about a lost, arcane art, one that people abandoned as
+soon as they could. I wrote it in detail on purpose, to show the sheer
+audacity it took to store a number before floating point, and then to
+calculate with it. As you read, notice where your eyes glaze over and
+your mind drifts off. Storing numbers in fixed point, on a machine this
+short of memory, does not sit naturally with how most people think, and
+the mind-numbing detail is kind of the point. This is coding on hard
+mode. Make it through and we get to calculate the sine of an angle,
+which needs a small mathematical proof of its own. Somewhere along the
+way you may wonder, as I did, whether we should have gone to the Moon at
+all, as it becomes embarrassingly clear that the engineers were forcing
+a poor rock of silicon to do math it never seemed to want to do.</p>
 <h2 id="a-fraction-with-a-note-beside-it">A fraction with a note beside
 it</h2>
 <p>A bit is a single 0 or 1. The AGC kept everything in words of 15
@@ -680,18 +692,14 @@ error could get. The navigation around it ran on vectors and matrices
 (<a href="09-computer-inside.html">A Computer Inside the Computer</a>),
 and orbits were stepped forward a small interval at a time, calculus
 done in finite steps and fixed point.</p>
-<p>Our view, after reading this code, is that software has spent the
-decades since moving that mathematics out of sight, into floating-point
-hardware, libraries and languages that keep the point for you. That is
-mostly a gift; this post’s first paragraph is one. But the kind of
-programming that flew to the Moon, where the maths and the code were the
-same work, is now a lost art.</p>
-<p>A laptop gives every number 64 bits and never asks. On the AGC the
-sine got one word and three terms, even during the landing, and the date
-got three words.</p>
-<p>Precision is not a property of the mathematics. It is a budget you
-spend, and the Apollo programmers wrote down where they spent every
-bit.</p>
+<p>Our view, after reading this code, is that we have spent the decades
+since moving the mathematics out of sight, into floating-point hardware,
+libraries and languages that do the work for us. Is that just how people
+are? Do we want to talk to computers the way we talk to each other?</p>
+<p>A modern laptop gives every number 64 bits and never asks. On the AGC
+the sine got one word and three terms. This post has walked through why
+I think coding was once considered so difficult and so prestigious: you
+practically needed a math PhD to solve a coding problem.</p>
 <hr />
 <p><strong>Next:</strong> <a href="16-math-against-the-clock.html">Math
 Against the Clock</a><br />
@@ -699,6 +707,15 @@ One routine promised its answer in twenty tries at a fifth of a second
 each, on a computer that had to steer every two seconds.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-06 owner’s
+proof notes: new paragraph before “A fraction with a note beside it” (a
+lost, arcane art; the detail is the point; coding on hard mode), and a
+new closing in the owner’s words (do we want to talk to computers as we
+talk to each other; “you practically needed a math PhD”). The owner cut
+“That is mostly a gift…”, “even during the landing, and the date got
+three words” and the old key sentence (“Precision is not a property…”),
+so that sentence no longer ends the post (their own cut). Both passages
+are the owner’s view, not measured findings.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-06 tightening
 pass (owner: “delete the repeats and add in more folds”): cut the
 two-zeros clause and the repeated 53-bit sentence (ones’ complement kept
