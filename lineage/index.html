@@ -20,9 +20,10 @@ h1{font-size:clamp(26px,3.4vw,38px);line-height:1.05;letter-spacing:-.02em;margi
 .guide h2{font-size:16px;margin:0 0 6px}
 .guide ol{margin:0;padding-left:1.3em;max-width:95ch}
 .guide li{margin:3px 0}
-.guide .x{position:absolute;top:6px;right:6px;min-height:36px;padding:0 12px;font-weight:400}
-.rb{display:inline-block;width:46px;height:11px;border-radius:2px;vertical-align:0;background:linear-gradient(90deg,#e8505b,#f0a030,#e8d040,#50c060,#40a0e0,#8060d0)}
-#showguide{margin-top:10px;display:none}
+.guide .x{position:absolute;top:6px;right:6px;min-height:40px;padding:0 12px;font-weight:400}
+.rb{display:inline-block;width:46px;height:11px;border-radius:2px;vertical-align:0;background:linear-gradient(90deg,#8fcf50,#50c060,#40b8a8,#40a0e0,#6078e0,#8060d0)}
+#guide{display:none}
+#showguide{margin-top:10px}
 .starts{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
 .starts b{font-weight:600;margin-right:4px}
 .starts a{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap}
@@ -43,6 +44,7 @@ button:hover{border-color:var(--ink)}
 .alt{grid-column:1/-1;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .alt a{font:13px "IBM Plex Mono",monospace;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1px 6px;text-decoration:none;cursor:pointer}
 .alt a.on{border-color:var(--ink);font-weight:600}
+.stepper button{white-space:nowrap}
 .stepper{display:flex;gap:8px;margin-top:10px;align-items:center;font-size:13px;color:var(--mute)}
 .dsky{background:var(--panel);color:var(--elmute);padding:18px max(4vw,16px) 20px}
 .pairname{font:600 clamp(22px,3vw,32px)/1.1 "IBM Plex Mono",monospace;color:var(--el);margin:0;overflow-wrap:anywhere}
@@ -58,21 +60,25 @@ button:hover{border-color:var(--ink)}
 .laycap{margin:16px 0 6px;font-size:14px;color:var(--elmute)}
 .laycap b{color:#fff;font-weight:600}
 .strip{display:grid;grid-template-columns:7.5em repeat(9,minmax(0,1fr));gap:4px;font-size:12px}
-.strip .gh{text-align:center;color:#97a39a;font-size:11.5px}
+.strip .gh{text-align:center;color:#97a39a;font-size:11.5px;align-self:end}
 .strip .gh.a11{color:#fff;font-weight:600}
 .strip .rl{align-self:center;color:var(--elmute);font-size:12px}
 .tile{background:#1d201f;border-radius:5px;padding:5px 6px 6px;border-top:3px solid #555;cursor:pointer;position:relative;min-height:58px}
 .tile:hover{outline:1px solid #8a948d}
+.tile:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
 .tile.na{cursor:default;background:repeating-linear-gradient(135deg,#232725 0 6px,#2b2f2d 6px 12px);color:#6e7772;border-top-color:#3a3f3c}
 .tile .pn{display:block;color:var(--elmute);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .pc{display:block;font:600 16px "IBM Plex Sans",sans-serif;color:#fff}
-.tile .as{display:block;font:11px "IBM Plex Mono",monospace;color:#97a39a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.na .pn{white-space:normal}
+.tile .as{display:block;font:11px "IBM Plex Mono",monospace;color:#97a39a;overflow-wrap:anywhere}
+.tile .rv{display:block;font-size:10.5px;line-height:1.25;color:#d8c27a;margin-top:2px}
 .tile .mo{position:absolute;top:3px;right:5px;color:#d8c27a;font-size:11px}
 .tile.full{border-top-color:var(--el)}.tile.full .pc{color:var(--el)}
 .tile.most{border-top-color:var(--blue)}.tile.most .pc{color:var(--blue)}
 .tile.part{border-top-color:var(--amber)}.tile.part .pc{color:var(--amber)}
 .tile.none .pc{color:#8c948f}
 .tile.isA{box-shadow:inset 0 0 0 2px #e4ebe4}.tile.isB{box-shadow:inset 0 0 0 2px var(--el)}
+.tile.isB:not(.isA){padding-bottom:17px}
 .tile .tag{position:absolute;bottom:3px;right:5px;font:600 10px "IBM Plex Sans";color:#fff}
 .flights{margin:10px 0 0;font-size:15px;color:#e4ebe4;max-width:95ch}
 .flights b{color:var(--el)}
@@ -80,39 +86,58 @@ button:hover{border-color:var(--ink)}
 .lsthead h2{font-size:17px;margin:0;overflow-wrap:anywhere}
 .lsthead p{font-size:13px;color:var(--mute);margin:2px 0 0;overflow-wrap:anywhere}
 .lsthead a{color:inherit}
-.diff{background:var(--paper);border:1px solid var(--line);border-radius:4px;font:13px/1.5 "IBM Plex Mono",monospace;max-height:80vh;overflow:auto}
-.row{display:grid;grid-template-columns:4.6em minmax(0,1fr) 4.6em minmax(0,1fr)}
-.row>*{padding:0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
-.row em{white-space:nowrap;padding:0 6px 0 2px;font-style:normal;color:var(--mute);text-align:right;user-select:none;border-left:5px solid transparent}
-.row>span:nth-child(2){border-right:1px solid var(--line)}
-.row .m{background:light-dark(hsl(var(--h) 80% 92%),hsl(var(--h) 35% 19%))}
-.row em.m{border-left-color:hsl(var(--h) 70% 50%)}
-.row em.x{color:var(--nm);font-weight:600}
-.row em.x::before{content:"≠\00a0"}
-.row .g{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--line) 5px 6px)}
-.row .c{color:var(--mute)}
-.row .lab{font-weight:600}
+/* Listing: two columns of lines (same as viewer/index.html). Wide: the columns dissolve (display:contents) and each line sits in its own grid row, so wrapped lines stay level.
+   Narrow: each column is its own sideways scroller and no line wraps, so every line is one fixed-height row and the two sides stay level. */
+.diff{background:var(--paper);border:1px solid var(--line);border-radius:4px;font:13px/1.5 "IBM Plex Mono",monospace;max-height:80vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.col{display:contents}
+.ln{display:grid;grid-template-columns:4.6em minmax(0,1fr)}
+.col.a .ln{grid-column:1}.col.b .ln{grid-column:2}
+.ln>*{padding:0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ln em{white-space:nowrap;padding:0 6px 0 2px;font-style:normal;color:var(--mute);text-align:right;user-select:none;border-left:5px solid transparent}
+.col.a .ln>span{border-right:1px solid var(--line)}
+.ln .m{background:light-dark(hsl(var(--h) 80% 92%),hsl(var(--h) 35% 19%))}
+.ln em.m{border-left-color:hsl(var(--h) 70% 50%)}
+.ln em.x{color:var(--nm);font-weight:600}
+.ln em.x::before{content:"≠\00a0"}
+.ln .g{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--line) 5px 6px)}
+.ln .c{color:var(--mute)}
+.ln .va,.va{font-style:italic;opacity:.6}
+.ln .lab{font-weight:600}
+.narrowonly,.swipe{display:none}
+.msg{margin:0 0 10px;padding:6px 10px;border-left:4px solid var(--amber);background:#1d201f;color:#fff;font-size:15px;max-width:85ch}
+.foot{font-size:13px;color:var(--mute);padding-top:0}
+.foot a,details.notes a{color:inherit}
 .legend{font-size:13px;color:var(--mute);margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px}
 .empty{font:15px "IBM Plex Mono",monospace;color:var(--elmute);margin:0}
 details.notes{font-size:14px;color:var(--mute);max-width:95ch}
 details.notes summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
 details.notes p{margin:6px 0}
-@media(max-width:900px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:5em repeat(9,minmax(62px,1fr));overflow-x:auto}}
-@media(max-width:760px){.sides,.lsthead{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:3.6em minmax(0,1fr) 3.6em minmax(0,1fr);font-size:12px}}
+@media(max-width:900px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:5em repeat(9,minmax(62px,1fr));overflow-x:auto}.swipe{display:inline}.tile .pn{white-space:normal;padding-right:14px}}
+@media(max-width:760px){.sides,.lsthead{grid-template-columns:minmax(0,1fr)}
+  .diff{font-size:12px}
+  .col{display:grid;grid-template-columns:minmax(100%,max-content);align-content:start;overflow-x:auto}
+  .col.a{border-right:1px solid var(--line)}
+  .col .ln{grid-column:auto!important;grid-row:auto!important;grid-template-columns:3.4em minmax(0,1fr);height:1.5em}
+  .col.a .ln>span{border-right:0}
+  .ln>*{white-space:pre;overflow-wrap:normal}
+  .narrowonly{display:inline}
+  .starts a,.alt a{display:inline-flex;align-items:center;min-height:40px}
+  .alt{gap:6px}.alt a{padding:1px 10px}
+  .stepper{flex-wrap:wrap}.stepper span{flex-basis:100%}}
 </style>
 </head>
 <body>
 <header class="band">
   <h1>Any routine, any mission: Apollo code side by side</h1>
-  <p class="lede">Fifteen Apollo Guidance Computer programs survive, from Apollo 8 (1968) to Skylab and Apollo-Soyuz (1973-75), for both spacecraft. Load a routine from any of them on the left; the right shows its closest match in any other program, line by line. The strip in the panel shows where else it flew.</p>
+  <p class="lede">This page loads fifteen Apollo Guidance Computer (AGC) programs, from Apollo 8 (1968) to Skylab and Apollo-Soyuz (1973-75), for the command module (CM) and the lunar module (LM). Pick a routine from one on the left. The right side shows its closest match in another program, line by line. A row of tiles shows which missions carried it.</p>
   <div class="guide" id="guide">
     <button class="x" id="hideguide" type="button" aria-label="Hide the reading guide">Hide</button>
     <h2>How to read this</h2>
     <ol>
       <li>Pick a program and a routine on the left (type to search), or start with an example below.</li>
       <li>Pick the program to compare with on the right. Its closest routine is chosen for you; the other candidates are listed under it, and you can search for any routine instead.</li>
-      <li>The panel gives the verdict and the <b>flight strip</b>: every program, laid out by mission, with the share of the left routine's code lines it contains. Click a tile to load that program on the right. ☾ marks programs that flew to the Moon.</li>
-      <li>Below, the two listings are lined up row by row. Each run of matching lines gets its own colour <span class="rb"></span> on both sides, so the same colour means the same code. Lines marked ≠ have no counterpart on the other side. Comments and spacing are ignored when matching.</li>
+      <li>The panel gives the verdict and the <b>flight strip</b>: every program, laid out by mission, with the share of the left routine's code lines it contains. Pick a tile to load that program on the right. ☾ marks programs that flew to the Moon.</li>
+      <li>Below, the two listings are lined up row by row. Each run of matching lines gets its own color <span class="rb"></span> on both sides, so the same color means the same code. Lines marked ≠ have no counterpart on the other side. Comments and spacing are ignored when matching.</li>
     </ol>
   </div>
   <button id="showguide" type="button">Show the reading guide</button>
@@ -130,48 +155,64 @@ details.notes p{margin:6px 0}
       <div class="alt" id="alt"></div>
     </div>
   </div>
-  <div class="stepper"><button id="prev" type="button">‹ Prev routine</button><button id="next" type="button">Next routine ›</button><span>steps through the left program's routines in source order (← → keys)</span></div>
+  <div class="stepper"><button id="prev" type="button">‹ Previous routine</button><button id="next" type="button">Next routine ›</button><span>steps through the left program's routines in source order (← → keys)</span></div>
 </header>
-<section class="dsky" id="dsky"><p class="empty" id="load">Loading 15 programs…</p></section>
+<section class="dsky" id="dsky"><p class="empty" id="load" role="status">Loading the fifteen programs…</p></section>
 <section class="band">
   <div class="lsthead">
     <div><h2 id="hA"></h2><p id="sA"></p></div>
     <div><h2 id="hB"></h2><p id="sB"></p></div>
   </div>
   <div class="diff" id="diff"></div>
-  <p class="legend"><span><span class="rb"></span> same colour on both sides = the same run of code (comments and spacing ignored)</span><span><b style="color:var(--nm)">≠</b>&nbsp;code line with no counterpart on the other side</span><span>hatched: nothing opposite</span></p>
+  <p class="legend"><span><span class="rb"></span> same color on both sides = the same run of code (comments and spacing ignored)</span><span><b style="color:var(--nm)">≠</b>&nbsp;code line with no counterpart on the other side</span><span>hatched gap: the other side has extra lines here</span><span><span class="va">## Page 123</span>&nbsp; lines starting ## were added by Virtual AGC's modern transcribers</span><span class="narrowonly">swipe a listing sideways to read long lines; the two sides move together</span></p>
 </section>
 <section class="band">
   <details class="notes">
     <summary>Method details</summary>
-    <p><b>Code lines.</b> A routine's code is its source lines with comments removed and spacing collapsed; blank lines are dropped. Routine boundaries are GitGalaxy's (engine d8f2a8175d): a routine runs from its label to the next label GitGalaxy recognises.</p>
+    <p><b>Code lines.</b> A routine's code is its source lines with comments removed and spacing collapsed; blank lines are dropped. Routine boundaries come from GitGalaxy, the author's code scanner (engine fbe02c1647). A routine runs from its label to the next label GitGalaxy recognizes.</p>
     <p><b>Closest match.</b> In the right-hand program the candidates are the routine with the same name plus the three routines sharing the most of the left routine's code lines (lines used by more than 30 routines there don't vote). Each is scored by the share of the left routine's code lines it contains in the same order (longest common subsequence). Best score wins; ties go to the same name.</p>
     <p><b>Verdicts.</b> all of it (100% of the left routine's code lines are present; the right one may have more), most of it (60-99%), part of it (30-59%), no real counterpart (under 30%: a chance match on common instructions such as TC BANKCALL).</p>
-    <p><b>Flights.</b> 22 flights carried these programs (13 command module, 9 lunar module; Apollo 15, 16 and 17 count three times, Skylark four). 16 Moon trips can be checked: Apollo 14's command module program, Comanche 108, is lost. "Flew whole" means a program on that flight contains every code line of the routine.</p>
-    <p><b>Sources.</b> Virtual AGC transcriptions at commit <span id="vagc"></span>. Six of the 15 are reconstructions; Sundance's is not confirmed against the flown memory. The numbers here are the ones in blog post 07 and the repo's <code>lineage/flights.csv</code>, built by <code>tools/lineage_data.py</code> with the same matching.</p>
+    <p><b>Flights.</b> A flight here is one spacecraft on one mission, so a mission with a command module and a lunar module counts twice. These programs made 22 such flights (13 command module, 9 lunar module). A program counts once per flight: three times each for the Apollo 15, 16 and 17 programs, and four times for Skylark, the Skylab and Apollo-Soyuz program. Sixteen of the 22 went to the Moon, eight in each spacecraft. Apollo 14's command module program, Comanche 108, is lost, so that flight is in neither count. A routine "flew" on a flight when the program for it contains every one of the routine's code lines. For Apollo 10 and Apollo 13 that program is the revision shown here, a close relative of the one that flew (see Sources).</p>
+    <p><b>Sources.</b> <a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a> transcriptions at commit <span id="vagc">b2608ca</span>. Six of the 15 are reconstructions; Sundance's is not confirmed against the flown memory. For Apollo 10 and Apollo 13 this page shows Comanche 045, Luminary 069, Comanche 072 and Luminary 131. The programs that flew were later revisions: Manche45 revision 2, LUM69 revision 2, Manche72 revision 3 and LM131 revision 1. Virtual AGC has reconstructed all four, and this page does not load them yet. By Virtual AGC's notes, LUM69 revision 2 changed one memory module of Luminary 069 and LM131 revision 1 changed one of Luminary 131. The numbers here are the ones in the post <a href="../blog/07-frequent-flyers.html">Frequent Flyers</a> and in <a href="https://github.com/squid-protocol/apollo11-analysis/blob/main/lineage/flights.csv"><code>lineage/flights.csv</code></a>, built by <code>tools/lineage_data.py</code> with the same matching.</p>
   </details>
 </section>
-<script src="data.js"></script>
+<footer class="band foot">From the Apollo 11 series: <a href="../blog/07-frequent-flyers.html">Frequent Flyers</a>. Apollo source: <a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a>, commit b2608ca, public domain. Page code and data: <a href="https://github.com/squid-protocol/apollo11-analysis">apollo11-analysis</a>, PolyForm Noncommercial 1.0.0.</footer>
 <script>
 {
-const L = window.LIN, $ = id => document.getElementById(id);
+const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-if (!L) { $('load').textContent = 'data.js did not load.'; throw new Error('no data'); }
+// The reading guide starts closed (see the CSS) and works before the data arrives.
+$('hideguide').onclick = () => { $('guide').style.display = 'none'; $('showguide').style.display = 'block'; };
+$('showguide').onclick = () => { $('guide').style.display = 'block'; $('showguide').style.display = 'none'; };
+// A link that names a routine lands on its panel once the data is in, unless the reader has moved by then.
+let moved = false; for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, () => { moved = true; }, {once: true, passive: true});
+// data.js is 8 MB. It is loaded after the page has painted; start() runs when it arrives.
+{ const sc = document.createElement('script'); sc.src = 'data.js';
+  const fail = () => { $('load').textContent = 'The program data (data.js) did not load. Reload the page to try again.'; };
+  sc.onload = () => { if (window.LIN) start(); else fail(); }; sc.onerror = fail; document.head.append(sc); }
+
+function start() {
+const L = window.LIN;
 $('vagc').textContent = L.vagc;
 const P = L.programs, S = L.lines, PIX = {};
 P.forEach((p, i) => PIX[p.id] = i);
-const COLS = ['Apollo 8', 'Apollo 9', 'Apollo 10', 'Apollo 11', 'Apollo 12', 'Apollo 13', 'Apollo 14', 'Apollo 15-17', 'Skylab, ASTP'];
+const COLS = ['Apollo 8', 'Apollo 9', 'Apollo 10', 'Apollo 11', 'Apollo 12', 'Apollo 13', 'Apollo 14', 'Apollo 15-17', 'Skylab, Apollo-Soyuz'];
 const LANDED = new Set(['Apollo 11', 'Apollo 12', 'Apollo 14', 'Apollo 15', 'Apollo 16', 'Apollo 17']);
 const colOf = p => { const m = p.flights[0][0]; return /Skylab/.test(m) ? 8 : /Apollo 1[567]/.test(m) ? 7 : COLS.indexOf(m); };
-const nice = id => id.replace('306ish', ' 306').replace(/(\D)(\d)/, '$1 $2');
+const nice = id => id.replace(/(\D)(\d)/, '$1 $2');   // Luminary099 -> Luminary 099; Sundance306ish keeps its "ish" (an unconfirmed reconstruction)
+const CRAFT = {CM: 'command module', LM: 'lunar module'};
+// Programs shown here whose mission flew a later revision that this page does not load (Virtual AGC: Colossus and Luminary pages,
+// Luminary069/MAIN.agc, LUM69R2, Manche72R3 and LM131R1 MAIN.agc).
+const FLOWN = {Comanche045: 'Manche45 revision 2', Luminary069: 'LUM69 revision 2', Comanche072: 'Manche72 revision 3', Luminary131: 'LM131 revision 1'};
+const flown = p => FLOWN[p.id] ? p.flights[0][0] + ' flew ' + FLOWN[p.id] : '';
 const missions = p => p.flights.map(f => f[0]).join(', ');
 const STARTS = [
-  ['16 Moon trips', 'Luminary099/CALCTFF', 'Colossus237'],
+  ['flew to the Moon 16 times', 'Luminary099/CALCTFF', 'Colossus237'],
   ['new for Apollo 11', 'Luminary099/FLESHPOT', 'Luminary069'],
-  ['borrowed from the LM', 'Comanche055/CSINEXT3', 'Sundance306ish'],
+  ['borrowed from the lunar module', 'Comanche055/CSINEXT3', 'Sundance306ish'],
   ['dropped by Apollo 15', 'Comanche055/CONCAUL', 'Artemis072'],
-  ['CM autopilot, never in the LM', 'Comanche055/PRECOMP', 'Luminary099'],
-  ['added for the J missions', 'Luminary210/STARTP66', 'Luminary099']];
+  ['command module autopilot, never in the lunar module', 'Comanche055/PRECOMP', 'Luminary099'],
+  ['changed after Apollo 13', 'Luminary210/STARTP66', 'Luminary099']];
 
 // ---- matching (identical to tools/lineage_data.py) ----
 const norm = t => t.split('#')[0].replace(/\s+/g, ' ').trim();
@@ -204,15 +245,25 @@ const pct = s => s >= 1 ? '100%' : (Math.floor(s * 1000) / 10).toFixed(1) + '%';
 const grade = s => s >= 1 ? 'full' : s >= .6 ? 'most' : s >= .3 ? 'part' : 'none';
 
 // ---- state ----
-let A = {p: PIX.Luminary099, i: 0}, B = {p: PIX.Colossus237, i: 0}, bAuto = true;
-function fillProgs(sel) { for (const p of P) { const o = document.createElement('option'); o.value = PIX[p.id]; o.textContent = nice(p.id) + ' · ' + p.craft + ' · ' + missions(p); sel.append(o); } }
+let A = {p: PIX.Luminary099, i: 0}, B = {p: PIX.Colossus237, i: 0}, bAuto = true, note = '';
+const FIRST = 'Luminary099/CALCTFF@Colossus237';   // shown when the link names nothing
+function fillProgs(sel) { for (const p of P) { const o = document.createElement('option'); o.value = PIX[p.id]; o.textContent = nice(p.id) + ' · ' + CRAFT[p.craft] + ' · ' + missions(p); sel.append(o); } }
 fillProgs($('pa')); fillProgs($('pb'));
 for (const [t, a, b] of STARTS) { const el = document.createElement('a'); el.href = '#' + a + '@' + b; el.textContent = t; $('starts').append(el); }
 
-function setHash() { history.replaceState(null, '', '#' + P[A.p].id + '/' + encodeURIComponent(P[A.p].routines[A.i][0]) + '@' + P[B.p].id + (bAuto ? '' : '/' + encodeURIComponent(P[B.p].routines[B.i][0]))); }
-function pickA(p, i) { A = {p, i}; if (bAuto) autoB(); render(); }
+const curHash = () => '#' + P[A.p].id + '/' + encodeURIComponent(P[A.p].routines[A.i][0]) + '@' + P[B.p].id + (bAuto ? '' : '/' + encodeURIComponent(P[B.p].routines[B.i][0]));
+// A pick adds a history entry, so the browser's Back button returns to the routine before it.
+function setHash() { const h = curHash(); if (location.hash !== h) history.pushState(null, '', h); }
+// Bring the panel to the top of the window. Uses the window's own scroll, so a page that embeds this one does not jump.
+function reveal(force) {
+  const r = $('dsky').getBoundingClientRect();
+  if (force || (matchMedia('(max-width:760px)').matches && r.top > innerHeight * .5)) scrollTo(0, Math.max(0, r.top + scrollY - 8));
+}
+function pickA(p, i) { A = {p, i}; if (bAuto) autoB(); render(); reveal(); }
 function autoB() { const m = best(A.p, A.i, B.p); B.i = m ? m.j : 0; }
-function setBprog(q) { B.p = q; bAuto = true; autoB(); render(); }
+function setBprog(q) { B.p = q; bAuto = true; autoB(); render(); reveal(); }
+// tiles and candidate links are not native buttons: Enter and Space work them
+const keyPick = (el, fn) => { el.onclick = fn; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }; };
 
 // ---- search boxes ----
 function searchBox(inp, box, progOf, onPick) {
@@ -224,7 +275,7 @@ function searchBox(inp, box, progOf, onPick) {
     for (let i = 0; i < R.length && hl.length < 60; i++) if (R[i][0].toUpperCase().indexOf(t) > 0) hl.push(i);
     hs = 0;
     box.innerHTML = hl.length ? hl.map((i, k) => '<div data-i="' + i + '"' + (k ? '' : ' class="sel"') + '>' + esc(R[i][0]) + ' <small>' + esc(P[p].files[R[i][1]]) + ' · ' + code(p, i).length + ' code lines</small></div>').join('')
-      : '<div><small>no routine by that name in ' + nice(P[p].id) + '</small></div>';
+      : '<div><small>No match for "' + esc(inp.value.trim()) + '" in ' + nice(P[p].id) + '</small></div>';
     box.style.display = 'block';
     for (const el of box.children) el.onmousedown = () => { if (el.dataset.i) { box.style.display = 'none'; onPick(+el.dataset.i); } };
   };
@@ -238,16 +289,14 @@ function searchBox(inp, box, progOf, onPick) {
   };
 }
 searchBox($('qa'), $('ha'), () => A.p, i => pickA(A.p, i));
-searchBox($('qb'), $('hb'), () => B.p, i => { B.i = i; bAuto = false; render(); });
+searchBox($('qb'), $('hb'), () => B.p, i => { B.i = i; bAuto = false; render(); reveal(); });
 $('pa').onchange = () => { const p = +$('pa').value, name = P[A.p].routines[A.i][0], j = index(p).byname[name]; const m = j === undefined ? best(A.p, A.i, p) : null; pickA(p, j !== undefined ? j : (m ? m.j : 0)); };
 $('pb').onchange = () => setBprog(+$('pb').value);
 const step = d => { const n = P[A.p].routines.length; let i = A.i; do { i = (i + d + n) % n; } while (!code(A.p, i).length && i !== A.i); pickA(A.p, i); };
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
-document.addEventListener('keydown', e => { if (e.target.closest('input,select')) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
-$('hideguide').onclick = () => { $('guide').style.display = 'none'; $('showguide').style.display = 'block'; };
-$('showguide').onclick = () => { $('guide').style.display = ''; $('showguide').style.display = 'none'; };
+document.addEventListener('keydown', e => { if (e.target.closest('input,select,textarea')) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
 
-// ---- listing (same alignment and colouring as viewer/index.html) ----
+// ---- listing (same alignment and coloring as viewer/index.html) ----
 function align(a, b) {
   const n = a.length, m = b.length, W = m + 1, T = new Uint16Array((n + 1) * W);
   for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
@@ -269,13 +318,16 @@ function runs(rows, ka, kb) {
     return run;
   });
 }
-function cell(first, lines, keys, k, hue, quiet) {
-  if (k === null) { if (!quiet) return '<em class="g"></em><span class="g"></span>';
-    const st = hue === null ? '' : ' class="m" style="--h:' + hue + '"'; return '<em' + st + '></em><span' + st + '></span>'; }
+// one line of one side; n is the aligned row, so the two sides share grid rows on wide screens
+function cell(first, lines, keys, k, hue, quiet, n) {
+  const open = '<div class="ln" style="grid-row:' + (n + 1) + '">';
+  if (k === null) { if (!quiet) return open + '<em class="g"></em><span class="g"></span></div>';
+    const st = hue === null ? '' : ' class="m" style="--h:' + hue + '"'; return open + '<em' + st + '></em><span' + st + '></span></div>'; }
   const t = lines[k], h = t.indexOf('#'), cd = h < 0 ? t : t.slice(0, h), com = h < 0 ? '' : t.slice(h);
+  const va = /^\s*##/.test(t) ? ' va' : '';   // a Virtual AGC annotation (page marker or transcriber's note), never 1969 code
   let cls = '', st = '';
   if (hue !== null) { cls = 'm'; st = ' style="--h:' + hue + '"'; } else if (keys[k]) cls = 'x';
-  return '<em class="' + cls + '"' + st + '>' + (first + k) + '</em><span class="' + (cls === 'm' ? 'm' : '') + (k === 0 ? ' lab' : '') + '"' + st + '>' + esc(cd) + '<span class="c">' + esc(com) + '</span></span>';
+  return open + '<em class="' + cls + '"' + st + '>' + (first + k) + '</em><span class="' + (cls === 'm' ? 'm' : '') + (k === 0 ? ' lab' : '') + '"' + st + '>' + esc(cd) + '<span class="c' + va + '">' + esc(com) + '</span></span></div>';
 }
 const srcUrl = (p, i) => { const r = P[p].routines[i]; return 'https://github.com/virtualagc/virtualagc/blob/' + L.vagc + '/' + P[p].id + '/' + encodeURIComponent(P[p].files[r[1]] + '.agc') + '#L' + r[2]; };
 
@@ -284,16 +336,18 @@ const KIND = {full: ['all of it', 'k1', 'Every code line of the left routine is 
   most: ['most of it', 'k2', 'Most of the left routine\'s code lines are in the right one, in order: the same routine, edited.'],
   part: ['part of it', 'k3', 'Some runs of code are shared, but much was rewritten, moved or dropped.'],
   none: ['no real counterpart', 'k4', 'Under 30%: about what any two unrelated routines share in common instructions. The routine is not in this program.']};
-function render(quiet) {
+// how: 'none' = the address already names this view (a link, Back or Forward); otherwise the reader picked it
+function render(quiet, how) {
   $('pa').value = A.p; $('pb').value = B.p;
   const ra = P[A.p].routines[A.i], rbb = P[B.p].routines[B.i];
   $('qa').value = ra[0]; $('qb').value = rbb[0];
   if (quiet) return;
-  setHash();
+  if (how !== 'none') setHash();
+  const msg = note ? '<p class="msg" role="status">' + esc(note) + '</p>' : ''; note = '';
   const ca = code(A.p, A.i), cb = code(B.p, B.i);
   const cands = A.p === B.p ? [] : candidates(A.p, A.i, B.p);
-  $('alt').innerHTML = cands.length ? 'Closest in ' + nice(P[B.p].id) + ': ' + cands.map(c => '<a data-j="' + c.j + '" class="' + (c.j === B.i ? 'on' : '') + '">' + esc(P[B.p].routines[c.j][0]) + ' ' + pct(c.s) + '</a>').join('') : '';
-  for (const el of $('alt').querySelectorAll('a')) el.onclick = () => { B.i = +el.dataset.j; bAuto = cands[0] && cands[0].j === B.i; render(); };
+  $('alt').innerHTML = cands.length ? 'Closest in ' + nice(P[B.p].id) + ': ' + cands.map(c => '<a data-j="' + c.j + '" role="button" tabindex="0" class="' + (c.j === B.i ? 'on' : '') + '">' + esc(P[B.p].routines[c.j][0]) + ' ' + pct(c.s) + '</a>').join('') : '';
+  for (const el of $('alt').querySelectorAll('a')) keyPick(el, () => { const j = el.dataset.j; B.i = +j; bAuto = cands[0] && cands[0].j === B.i; render(); reveal(); $('alt').querySelector('a[data-j="' + j + '"]')?.focus({preventScroll: true}); });
   const sAB = ca.length ? lcsLen(ca, cb) / ca.length : 0, sBA = cb.length ? lcsLen(cb, ca) / cb.length : 0;
   const g = A.p === B.p && A.i === B.i ? 'full' : grade(sAB), [kn, kc, kw] = KIND[g];
   let flights = 0, moon = 0, landed = 0, whole = 0;
@@ -303,35 +357,48 @@ function render(quiet) {
     strip += '<div class="rl">' + (cr === 'CM' ? 'Command module' : 'Lunar module') + '</div>';
     for (let k = 0; k < COLS.length; k++) {
       const q = P.findIndex(p => p.craft === cr && colOf(p) === k);
-      if (q < 0) { strip += '<div class="tile na"><span class="pn">' + (cr === 'CM' && k === 6 ? 'Comanche 108: lost' : 'no LM') + '</span></div>'; continue; }
+      if (q < 0) { strip += '<div class="tile na"><span class="pn">' + (cr === 'CM' && k === 6 ? 'Comanche 108: lost' : 'no lunar module flew') + '</span></div>'; continue; }
       const m = res[q], p = P[q], mo = p.flights.filter(f => f[1]).length, gr = m ? grade(m.s) : 'none';
       const nm = m ? p.routines[m.j][0] : '';
-      strip += '<div class="tile ' + gr + (q === A.p ? ' isA' : '') + (q === B.p ? ' isB' : '') + '" data-q="' + q + '" title="' + esc(nice(p.id) + ' · ' + missions(p) + ' · ' + p.source) + '">'
+      const fl = flown(p), share = q === A.p ? 'the left program' : m ? pct(m.s) + ' of the routine' : 'no code';
+      strip += '<div class="tile ' + gr + (q === A.p ? ' isA' : '') + (q === B.p ? ' isB' : '') + '" data-q="' + q + '"' + (q === A.p ? '' : ' role="button" tabindex="0"')
+        + ' aria-label="' + esc(nice(p.id) + ', ' + missions(p) + ': ' + share) + '" title="' + esc(nice(p.id) + ' · ' + missions(p) + ' · ' + p.source + (fl ? ' · ' + fl + '; this page shows ' + nice(p.id) : '')) + '">'
         + (mo ? '<span class="mo">☾' + (mo > 1 ? '×' + mo : '') + '</span>' : '') + '<span class="pn">' + nice(p.id) + '</span>'
-        + '<span class="pc">' + (q === A.p ? 'left' : m ? pct(m.s) : '–') + '</span><span class="as">' + (q === A.p ? '' : !m ? 'no code' : gr === 'none' ? 'not there' : nm === ra[0] ? 'same name' : esc(nm)) + '</span>'
+        + '<span class="pc">' + (q === A.p ? 'left' : m ? pct(m.s) : '–') + '</span><span class="as">' + (q === A.p ? '' : !m ? 'no code' : gr === 'none' ? 'not in this program' : nm === ra[0] ? 'same name' : esc(nm)) + '</span>'
+        + (fl ? '<span class="rv">flown: ' + esc(FLOWN[p.id].replace('revision', 'rev.')) + '</span>' : '')
         + (q === B.p && q !== A.p ? '<span class="tag">right</span>' : '') + '</div>';
     }
   }
-  $('dsky').innerHTML = '<p class="pairname">' + esc(ra[0]) + (rbb[0] === ra[0] ? '' : ' ↔ ' + esc(rbb[0])) + ' <small>' + nice(P[A.p].id) + ' ↔ ' + nice(P[B.p].id) + '</small></p>'
+  const src = p => esc(p.source) + (flown(p) ? ' · ' + esc(flown(p)) : '');
+  $('dsky').innerHTML = msg + '<p class="pairname">' + esc(ra[0]) + (rbb[0] === ra[0] ? '' : ' ↔ ' + esc(rbb[0])) + ' <small>' + nice(P[A.p].id) + ' ↔ ' + nice(P[B.p].id) + '</small></p>'
     + '<span class="kind ' + kc + '">' + kn + '</span>'
     + '<p class="why">' + kw + '</p>'
     + '<div class="nums">'
-    + '<div class="num"><span class="nm">Left lines present on the right</span><span class="v">' + pct(sAB) + '</span><span class="s">' + Math.round(sAB * ca.length) + ' of ' + ca.length + ' code lines</span></div>'
-    + '<div class="num"><span class="nm">Right lines present on the left</span><span class="v">' + pct(sBA) + '</span><span class="s">' + Math.round(sBA * cb.length) + ' of ' + cb.length + ' code lines</span></div>'
-    + '<div class="num"><span class="nm">' + nice(P[A.p].id) + '</span><span class="v" style="font-size:15px">' + esc(missions(P[A.p])) + '</span><span class="s">' + esc(P[A.p].source) + '</span></div>'
-    + '<div class="num"><span class="nm">' + nice(P[B.p].id) + '</span><span class="v" style="font-size:15px">' + esc(missions(P[B.p])) + '</span><span class="s">' + esc(P[B.p].source) + '</span></div>'
+    + '<div class="num"><span class="nm">Share of the left routine found on the right</span><span class="v">' + pct(sAB) + '</span><span class="s">' + Math.round(sAB * ca.length) + ' of ' + ca.length + ' code lines</span></div>'
+    + '<div class="num"><span class="nm">Share of the right routine found on the left</span><span class="v">' + pct(sBA) + '</span><span class="s">' + Math.round(sBA * cb.length) + ' of ' + cb.length + ' code lines</span></div>'
+    + '<div class="num"><span class="nm">' + nice(P[A.p].id) + '</span><span class="v" style="font-size:15px">' + esc(missions(P[A.p])) + '</span><span class="s">' + src(P[A.p]) + '</span></div>'
+    + '<div class="num"><span class="nm">' + nice(P[B.p].id) + '</span><span class="v" style="font-size:15px">' + esc(missions(P[B.p])) + '</span><span class="s">' + src(P[B.p]) + '</span></div>'
     + '</div>'
-    + '<p class="laycap"><b>Flight strip.</b> Share of ' + esc(ra[0]) + '\'s code lines found in each program (its closest routine there). Click a tile to compare with it.</p>'
+    + '<p class="laycap"><b>Flight strip.</b> Share of ' + esc(ra[0]) + '\'s code lines found in each program (its closest routine there). Pick a tile to compare with it.<span class="swipe"> The strip scrolls sideways, from Apollo 8 to Skylab.</span></p>'
     + '<div class="strip">' + strip + '</div>'
-    + (ca.length ? '<p class="flights" id="log">' + esc(ra[0]) + ' flew whole on <b>' + flights + '</b> of 22 flights, including <b>' + moon + '</b> of the 16 Moon trips we can check' + (landed ? ', and landed on the Moon <b>' + landed + '</b> time' + (landed > 1 ? 's' : '') + ' in the lunar module' : '') + '. Found whole in ' + whole + ' of 15 programs.</p>'
+    + (ca.length ? '<p class="flights" id="log">Every code line of ' + esc(ra[0]) + ' flew on <b>' + flights + '</b> of 22 spacecraft flights, including <b>' + moon + '</b> of the 16 to the Moon whose program can be read' + (landed ? ', and landed on the Moon <b>' + landed + '</b> time' + (landed > 1 ? 's' : '') + ' in the lunar module' : '') + '. A mission counts once for each spacecraft. The whole routine is in ' + whole + ' of the 15 programs.</p>'
       : '<p class="flights" id="log">This span has no code lines (comments or data labels only).</p>');
-  for (const el of $('dsky').querySelectorAll('.tile[data-q]')) el.onclick = () => { const q = +el.dataset.q; if (q !== A.p) setBprog(q); };
+  for (const el of $('dsky').querySelectorAll('.tile[data-q]')) keyPick(el, () => { const q = +el.dataset.q; if (q === A.p) return; setBprog(q); $('dsky').querySelector('.tile[data-q="' + q + '"]')?.focus({preventScroll: true}); });   // the panel was redrawn: put the focus back on the tile
   const la = ra[3].map(x => S[x]), lb = rbb[3].map(x => S[x]), ka = la.map(norm), kb = lb.map(norm);
   const rows = align(ka.map((t, j) => t || '\u0000a' + j), kb.map((t, j) => t || '\u0000b' + j)), rid = runs(rows, ka, kb), ma = new Set(), mb = new Set();
   rows.forEach(([x, y]) => { if (x !== null && y !== null) { ma.add(x); mb.add(y); } });
-  const hue = r => r === null ? null : Math.round((r * 137.508 + 10) % 360);
-  $('diff').innerHTML = rows.map(([x, y], n) => { const h = hue(rid[n]); const q = x === null ? !kb[y] : y === null ? !ka[x] : false;
-    return '<div class="row">' + cell(ra[2], la, ka, x, h, q) + cell(rbb[2], lb, kb, y, h, q) + '</div>'; }).join('');
+  // Hues run from yellow-green (90) round to purple (290) and skip red, which reads as an error. Golden-ratio steps keep runs next to each other far apart.
+  const hue = r => r === null ? null : Math.round(90 + ((r * 0.618034 + 0.25) % 1) * 200);
+  const ha = [], hb = [];
+  rows.forEach(([x, y], n) => { const h = hue(rid[n]); const q = x === null ? !kb[y] : y === null ? !ka[x] : false;
+    ha.push(cell(ra[2], la, ka, x, h, q, n)); hb.push(cell(rbb[2], lb, kb, y, h, q, n)); });
+  $('diff').innerHTML = '<div class="col a">' + ha.join('') + '</div><div class="col b">' + hb.join('') + '</div>';
+  // narrow screens: each side scrolls sideways; keep the two at the same offset so the same columns face each other
+  const cols = [...$('diff').children]; let drv = cols[0];   // drv: the side the reader last touched; only it moves the other
+  for (const c of cols) {
+    for (const ev of ['pointerdown', 'touchstart', 'wheel']) c.addEventListener(ev, () => { drv = c; }, {passive: true});
+    c.addEventListener('scroll', () => { if (drv === c) cols[c === cols[0] ? 1 : 0].scrollLeft = c.scrollLeft; }, {passive: true});
+  }
   const nd = (k, m) => { const c = k.filter(Boolean).length, d = k.filter((t, j) => t && !m.has(j)).length; return d + ' of ' + c + ' code lines have no counterpart'; };
   const nr = new Set(rid.filter(r => r !== null)).size;
   $('hA').textContent = nice(P[A.p].id) + ': ' + ra[0]; $('hB').textContent = nice(P[B.p].id) + ': ' + rbb[0];
@@ -341,17 +408,35 @@ function render(quiet) {
 }
 
 // ---- links: #ProgA/ROUTINE@ProgB[/ROUTINE] ----
+// Shows what the link names and never writes the address. A link that names no known routine returns a message instead.
 function go(h) {
   const dec = x => { try { return decodeURIComponent(x); } catch (e) { return x; } };
-  const [a, b] = h.split('@'), sa = a.split('/').map(dec), p = PIX[sa[0]]; if (p === undefined) return false;
-  const i = index(p).byname[sa.slice(1).join('/')]; if (i === undefined) return false;
-  A = {p, i}; bAuto = true;
-  if (b) { const sb = b.split('/').map(dec), q = PIX[sb[0]]; if (q !== undefined) { B.p = q; const nb = sb.length > 1 ? index(q).byname[sb.slice(1).join('/')] : undefined; if (nb !== undefined) { B.i = nb; bAuto = false; } } }
+  const [a, b] = h.split('@'), sa = a.split('/').map(dec), p = PIX[sa[0]]; if (p === undefined) return 'No program named ' + sa[0];
+  const rn = sa.slice(1).join('/'), i = index(p).byname[rn]; if (i === undefined) return 'No routine named ' + rn + ' in ' + nice(P[p].id);
+  A = {p, i}; bAuto = true; let miss = '';
+  if (b) { const sb = b.split('/').map(dec), q = PIX[sb[0]];
+    if (q === undefined) miss = 'No program named ' + sb[0] + '; comparing with ';
+    else { B.p = q; const rb = sb.slice(1).join('/'), nb = sb.length > 1 ? index(q).byname[rb] : undefined;
+      if (nb !== undefined) { B.i = nb; bAuto = false; } else if (sb.length > 1) miss = 'No routine named ' + rb + ' in ' + nice(P[q].id) + '; showing the closest match in '; } }
   if (B.p === A.p) B.p = PIX[P[A.p].craft === 'CM' ? 'Colossus237' : 'Luminary069'];
-  if (bAuto) autoB(); render(); return true;
+  if (bAuto) autoB();
+  if (miss) note = miss + nice(P[B.p].id) + '.';
+  render(false, 'none'); return '';
 }
-window.addEventListener('hashchange', () => go(location.hash.slice(1)));
-if (!(location.hash.length > 1 && go(location.hash.slice(1)))) go('Luminary099/CALCTFF@Colossus237');
+function fromHash() {
+  const h = location.hash.slice(1);
+  if (h && '#' + h === curHash() && $('diff').firstChild) return;   // Back fires popstate and hashchange; the second finds nothing to do
+  const bad = go(h || FIRST);
+  if (bad) { note = bad + '; showing ' + FIRST.split('@')[0].split('/')[1] + '.'; go(FIRST); }
+}
+const nav = () => { fromHash(); reveal(); };
+window.addEventListener('hashchange', nav); window.addEventListener('popstate', nav);
+fromHash();
+if (location.hash.length > 1 && !moved) {   // land on the panel, and again once the web fonts have settled the layout
+  requestAnimationFrame(() => reveal(true));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!moved) reveal(true); });
+}
+}
 }
 </script>
 </body>

@@ -9,8 +9,8 @@
 <style>
 /* VOICE work: a reading instrument for two flight programs
    IDEA MIT line-printer listings read under a DSKY readout
-   PICTURE the two routines' listings aligned line by line; each matching run gets its own rainbow colour on both sides
-   COLOUR DSKY panel grey; verdicts green = match, blue = inconclusive, amber = no match; listing runs in a rainbow
+   PICTURE the two routines' listings aligned line by line; each matching run gets its own color on both sides
+   COLOR DSKY panel gray; results green = match, blue = inconclusive, amber = no match; listing runs in green-to-purple hues (no red: red reads as an error)
    TYPE IBM Plex Sans + IBM Plex Mono
    LAYOUT guide strip, controls, facts panel, aligned listing; stacked under 760px */
 :root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#111412);--ink:light-dark(#141814,#e4ebe4);--mute:light-dark(#5b665c,#9aa79b);--panel:#2b2f2d;--panel2:#363b38;--el:#8dffa8;--elmute:#b7c9bb;--paper:light-dark(#fdfefb,#131a15);--line:light-dark(#cfd8cc,#2b352d);--amber:#ffb020;--blue:#7fb8ff;--guide:light-dark(#e6efe2,#1a231c);--nm:light-dark(#b25d00,#ffb020)}
@@ -25,9 +25,9 @@ h1{font-size:clamp(26px,3.4vw,38px);line-height:1.05;letter-spacing:-.02em;margi
 .guide h2{font-size:16px;margin:0 0 6px}
 .guide ol{margin:0;padding-left:1.3em;max-width:95ch}
 .guide li{margin:3px 0}
-.guide .x{position:absolute;top:6px;right:6px;min-height:36px;padding:0 12px;font-weight:400}
+.guide .x{position:absolute;top:6px;right:6px;min-height:40px;padding:0 12px;font-weight:400}
 .sw{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:0;margin:0 3px 0 1px}
-.rb{display:inline-block;width:46px;height:11px;border-radius:2px;vertical-align:0;background:linear-gradient(90deg,#e8505b,#f0a030,#e8d040,#50c060,#40a0e0,#8060d0)}
+.rb{display:inline-block;width:46px;height:11px;border-radius:2px;vertical-align:0;background:linear-gradient(90deg,#8fcf50,#50c060,#40b8a8,#40a0e0,#6078e0,#8060d0)}
 #showguide{margin-top:10px;display:none}
 .starts{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
 .starts b{font-weight:600;margin-right:4px}
@@ -74,46 +74,63 @@ button:hover{border-color:var(--ink)}
 .lsthead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:6px}
 .lsthead h2{font-size:17px;margin:0}
 .lsthead p{font-size:13px;color:var(--mute);margin:2px 0 0;overflow-wrap:anywhere}
-.diff{background:var(--paper);border:1px solid var(--line);border-radius:4px;font:13px/1.5 "IBM Plex Mono",monospace;max-height:80vh;overflow:auto}
-.row{display:grid;grid-template-columns:4.6em minmax(0,1fr) 4.6em minmax(0,1fr)}
-.row>*{padding:0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
-.row em{white-space:nowrap;padding:0 6px 0 2px}
-.row em{font-style:normal;color:var(--mute);text-align:right;user-select:none;border-left:5px solid transparent}
-.row>span:nth-child(2){border-right:1px solid var(--line)}
-.row .m{background:light-dark(hsl(var(--h) 80% 92%),hsl(var(--h) 35% 19%))}
-.row em.m{border-left-color:hsl(var(--h) 70% 50%)}
-.row em.x{color:var(--nm);font-weight:600}
-.row em.x::before{content:"≠\00a0"}
-.row .g{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--line) 5px 6px)}
-.row .c{color:var(--mute)}
-.row .lab{font-weight:600}
+/* Listing: two columns of lines. Wide: the columns dissolve (display:contents) and each line sits in its own grid row, so wrapped lines stay level.
+   Narrow: each column is its own sideways scroller and no line wraps, so every line is one fixed-height row and the two sides stay level. */
+.diff{background:var(--paper);border:1px solid var(--line);border-radius:4px;font:13px/1.5 "IBM Plex Mono",monospace;max-height:80vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.col{display:contents}
+.ln{display:grid;grid-template-columns:4.6em minmax(0,1fr)}
+.col.a .ln{grid-column:1}.col.b .ln{grid-column:2}
+.ln>*{padding:0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ln em{white-space:nowrap;padding:0 6px 0 2px;font-style:normal;color:var(--mute);text-align:right;user-select:none;border-left:5px solid transparent}
+.col.a .ln>span{border-right:1px solid var(--line)}
+.ln .m{background:light-dark(hsl(var(--h) 80% 92%),hsl(var(--h) 35% 19%))}
+.ln em.m{border-left-color:hsl(var(--h) 70% 50%)}
+.ln em.x{color:var(--nm);font-weight:600}
+.ln em.x::before{content:"≠\00a0"}
+.ln .g{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--line) 5px 6px)}
+.ln .c{color:var(--mute)}
+.ln .va,.va{font-style:italic;opacity:.6}
+.ln .lab{font-weight:600}
+.narrowonly{display:none}
+.msg{margin:0 0 10px;padding:6px 10px;border-left:4px solid var(--amber);background:#1d201f;color:#fff;font-size:15px;max-width:80ch}
+.foot{font-size:13px;color:var(--mute);padding-top:0}
+.foot a{color:inherit}
 .legend{font-size:13px;color:var(--mute);margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px}
 .empty{font:15px "IBM Plex Mono",monospace;color:var(--elmute);margin:0}
 details.notes{font-size:14px;color:var(--mute);max-width:95ch}
 details.notes summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
 details.notes p{margin:6px 0}
 @media(max-width:900px){.layers{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:760px){.ctl,.facts{grid-template-columns:minmax(0,1fr)}.ctl2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl2 .pick{grid-column:1/-1}.ctl2 button{width:100%}.layers{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:3.9em minmax(0,1fr) 3.9em minmax(0,1fr);font-size:12px}}
+@media(max-width:760px){.ctl,.facts{grid-template-columns:minmax(0,1fr)}.ctl2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl2 .pick{grid-column:1/-1}.ctl2 button{width:100%}.layers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .diff{font-size:12px}
+  .col{display:grid;grid-template-columns:minmax(100%,max-content);align-content:start;overflow-x:auto}
+  .col.a{border-right:1px solid var(--line)}
+  .col .ln{grid-column:auto!important;grid-row:auto!important;grid-template-columns:3.4em minmax(0,1fr);height:1.5em}
+  .col.a .ln>span{border-right:0}
+  .ln>*{white-space:pre;overflow-wrap:normal}
+  .narrowonly{display:inline}
+  .starts a{display:inline-flex;align-items:center;min-height:40px}
+  [data-tip]{position:relative}[data-tip]::after{content:"";position:absolute;left:0;right:0;top:50%;height:40px;transform:translateY(-50%)}}
 </style>
 </head>
 <body>
 <header class="band">
-  <h1>Comanche055 ↔ Luminary099: twin routines side by side</h1>
-  <p class="lede">Apollo 11 carried two programs: Comanche055 in the command module and Luminary099 in the lunar module. Pick a routine from one and its likely twin in the other. The measurements come first, then both listings lined up.</p>
-  <details class="made" style="margin:10px 0 0;max-width:84ch;font-size:13.5px;line-height:1.5;opacity:.9"><summary style="cursor:pointer;font-weight:600">How these pairs were made: by algorithm, not read one by one</summary>
-<p>Nobody read these 1,437 pairs individually. A script proposed them: the 967 routine names the two programs share, plus 470 renamed pairs found by a name-blind matcher that compares the shape of each routine's code. Seven tests then compare each pair (code, shape, comments, numbers, variables, connections, position). A test counts only if the pair beats 99% of 20,000 random pairs and every other routine in the partner's file; the kind follows from those verdicts. We checked the method rather than every answer: where the names can be compared, the name-blind matcher agrees 86% of the time (694 of 809), and the post's main figures were redone by a separate recount written without these tools. Many of the 470 renamed pairs agree on shape alone and are probably wrong; treat any single verdict as a lead to read, not a finding. The page was built by an AI model (Anthropic's Claude Opus) under the author's direction. Found a bad pair? <a href="https://github.com/squid-protocol/apollo11-analysis/issues">open an issue</a>.</p></details>
+  <h1>Comanche 055 ↔ Luminary 099: twin routines side by side</h1>
+  <p class="lede">Apollo 11 carried two Apollo Guidance Computer (AGC) programs. Comanche 055 ran in the command module (CM) and Luminary 099 in the lunar module (LM). Pick a pair of routines below, or start with one of the six examples. Each pair shows seven test results, then both listings lined up.</p>
+  <details class="made" style="margin:10px 0 0;max-width:84ch;font-size:13.5px;line-height:1.5;opacity:.9"><summary style="cursor:pointer;font-weight:600;padding:10px 0">How the pairs were made</summary>
+<p>Nobody read these 1,437 pairs individually. A script proposed them from the 967 routine names the two programs share, plus 470 renamed pairs found by a name-blind matcher that compares the shape of each routine's code. Seven tests then compare each pair (code, shape, comments, numbers, variables, connections, position). A test passes only if the pair scores higher than 99% of 20,000 random pairs and higher than every other routine in the partner's file. The seven results decide the pair's kind. We checked the method, since we could not check every answer. Where the names can be compared, the name-blind matcher agrees 86% of the time (694 of 809). A separate recount, written without these tools, redid the main figures in <a href="../blog/11-two-spacecraft-one-program.html">Two Spacecraft, One Program</a>. Many of the 470 renamed pairs agree on shape alone and are probably wrong, so treat any single result as a lead to read. The page was built by an AI model (Anthropic's Claude Opus) under the author's direction. Found a bad pair? <a href="https://github.com/squid-protocol/apollo11-analysis/issues">Open an issue</a>.</p></details>
   <div class="guide" id="guide">
     <button class="x" id="hideguide" type="button" aria-label="Hide the reading guide">Hide</button>
     <h2>How to read this</h2>
     <ol>
-      <li>Choose a pair below, or start with one of the examples. Every pair has a <b>kind</b>: the verdict on how the two routines are related.</li>
-      <li>Seven tests check seven ways two routines can be the same: the code, its shape, comments, numbers, variables, connections and position. Each gives a verdict:
+      <li>Pick a pair below, or start with one of the examples. Every pair has a <b>kind</b>, which says how the two routines are related.</li>
+      <li>Seven tests check seven ways two routines can be the same: code, shape, comments, numbers, variables, connections and position. Each gives a result:
         <span class="sw" style="background:var(--el)"></span><b>match</b> (evidence of a twin),
         <span class="sw" style="background:var(--blue)"></span><b>inconclusive</b> (similar, but so is another routine nearby),
         <span class="sw" style="background:var(--amber)"></span><b>no match</b> (no more alike than unrelated routines),
-        <span class="sw" style="background:#8c948f"></span><b>N/A</b> (nothing to compare). Read the verdict, not the number: each test has its own pass mark.</li>
-      <li>Hover over (or tap) any underlined word for a plain definition.</li>
-      <li>Below, the two listings are lined up row by row. Each run of matching lines gets its own colour <span class="rb"></span> on both sides, so the same colour means the same code. Uncoloured lines marked ≠ have no counterpart; hatched gaps show where the other side has extra lines.</li>
+        <span class="sw" style="background:#8c948f"></span><b>N/A</b> (nothing to compare). Each test has its own pass mark, so read the result before the score.</li>
+      <li>Tap or hover over any underlined word for a plain definition.</li>
+      <li>Below, the two listings are lined up row by row. Each run of matching lines gets its own color <span class="rb"></span> on both sides, so the same color means the same code. Lines with no color, marked ≠, have no counterpart. Hatched gaps show where the other side has extra lines.</li>
     </ol>
   </div>
   <button id="showguide" type="button">Show the reading guide</button>
@@ -124,34 +141,37 @@ details.notes p{margin:6px 0}
     <div><label for="fq">3. Search routine names</label><input id="fq" type="search" placeholder="e.g. R60, KEPLER, SERVICER" autocomplete="off"></div>
   </div>
   <div class="ctl2">
-    <div class="pick"><label for="pair">Routine pair (from the list the choices above leave)</label><select id="pair"></select></div>
-    <button id="prev" type="button" aria-label="Previous pair">‹ Prev</button>
+    <div class="pick"><label for="pair">4. Pick a pair</label><select id="pair"></select></div>
+    <button id="prev" type="button" aria-label="Previous pair">‹ Previous</button>
     <button id="next" type="button" aria-label="Next pair">Next ›</button>
   </div>
-  <p class="count" id="count"></p>
+  <p class="count" id="count" role="status"></p>
+  <p class="count" id="caveat"></p>
 </header>
 <section class="dsky" id="dsky"><p class="empty" id="load">Loading routine data…</p></section>
 <section class="band">
   <div class="lsthead">
-    <div><h2 id="hc">Comanche055</h2><p id="sc"></p></div>
-    <div><h2 id="hl">Luminary099</h2><p id="sl"></p></div>
+    <div><h2 id="hc">Comanche 055</h2><p id="sc"></p></div>
+    <div><h2 id="hl">Luminary 099</h2><p id="sl"></p></div>
   </div>
   <div class="diff" id="diff"></div>
-  <p class="legend"><span><span class="rb"></span> same colour on both sides = the same run of code (comments and spacing ignored)</span><span><b style="color:var(--nm)">≠</b>&nbsp;line with no counterpart on the other side</span><span><span class="sw" style="background:repeating-linear-gradient(135deg,transparent 0 3px,var(--mute) 3px 4px)"></span> gap: the other side has extra lines here</span></p>
+  <p class="legend"><span><span class="rb"></span> same color on both sides = the same run of code (comments and spacing ignored)</span><span><b style="color:var(--nm)">≠</b>&nbsp;line with no counterpart on the other side</span><span><span class="sw" style="background:repeating-linear-gradient(135deg,transparent 0 3px,var(--mute) 3px 4px)"></span> gap: the other side has extra lines here</span><span><span class="va">## Page 123</span>&nbsp; lines starting ## were added by Virtual AGC's modern transcribers</span><span class="narrowonly">swipe a listing sideways to read long lines; the two sides move together</span></p>
 </section>
 <section class="band">
   <details class="notes">
     <summary>Method details</summary>
-    <p><b>Tests</b> follow the doom-dna function-identity method (E22), adapted to AGC assembly. Code text: 4-instruction runs with the routine's own name masked, Jaccard, match at 0.60 or more. Body shape: sfs structure fingerprint, 1 − distance/√dim, needs 6 lines each. Comments: identifier-masked TF-IDF cosine. Literals: numbers in DEC/2DEC/OCT data words (address offsets like TC Q +2 do not count). Data touched: non-routine operand symbols, Jaccard. Wiring: neighbours kept through unique-name anchors, needs 3. Placement: same file 0.5, same previous and next routine 0.25 each.</p>
-    <p><b>Verdicts:</b> match = score above the 99th percentile of 20,000 random cross-program pairs and above every other routine in the partner's file; inconclusive = a routine in the same file scores the same; N/A = nothing to compare. Exploratory, not registered.</p>
-    <p><b>Listing alignment:</b> longest common subsequence over code lines (comments and spacing ignored); a colour run is a stretch of consecutive matched lines on both sides.</p>
-    <p><b>Source:</b> GitGalaxy per-program scans of chrislgarry/Apollo-11 (engine d8f2a8175d), sfs seed-and-extend matches, Virtual AGC transcriptions. Pairs: 967 shared routine names plus 475 renamed pairs proposed by sfs.</p>
+    <p><b>Tests</b> follow the doom-dna function-identity method (E22), adapted to AGC assembly. Code: 4-instruction runs with the routine's own name masked, Jaccard, match at 0.60 or more. Shape: sfs structure fingerprint, 1 − distance/√dim, needs 6 lines each. Comments: identifier-masked TF-IDF cosine. Numbers: literals in DEC/2DEC/OCT data words (address offsets like TC Q +2 do not count). Variables: non-routine operand symbols, Jaccard. Connections: neighbors kept through unique-name anchors, needs 3. Position: same file 0.5, same previous and next routine 0.25 each.</p>
+    <p><b>Results:</b> match = score above the 99th percentile of 20,000 random cross-program pairs and above every other routine in the partner's file; inconclusive = a routine in the same file scores the same; N/A = nothing to compare. Exploratory, not registered.</p>
+    <p><b>Listing alignment:</b> longest common subsequence over code lines (comments and spacing ignored); a color run is a stretch of consecutive matched lines on both sides.</p>
+    <p><b>Source:</b> the listings are the <a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a> transcriptions of Comanche 055 and Luminary 099 at commit b2608ca. GitGalaxy, the author's code scanner (engine fbe02c1647), split each program into routines, calls and jumps. sfs seed-and-extend matching proposed the renamed pairs. Pairs: 967 shared routine names plus 470 renamed pairs proposed by sfs.</p>
   </details>
 </section>
+<footer class="band foot">From the Apollo 11 series: <a href="../blog/11-two-spacecraft-one-program.html">Two Spacecraft, One Program</a>. Apollo source: <a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a>, commit b2608ca, public domain. Page code and data: <a href="https://github.com/squid-protocol/apollo11-analysis">apollo11-analysis</a>, PolyForm Noncommercial 1.0.0.</footer>
 <div id="tip" role="tooltip"></div>
 <script>
 {
-const LN = {T:'code text',B:'body shape',C:'comments',L:'literals',D:'data touched',W:'wiring',P:'placement'};
+// one reader-facing name per test (guide, panel and method details all use these)
+const LN = {T:'code',B:'shape',C:'comments',L:'numbers',D:'variables',W:'connections',P:'position'};
 const LDEF = {
   T:'Do the two routines contain the same instructions in the same order? We compare short runs of 4 instructions, ignoring comments and the routine\'s own name. Score = share of runs in common (1.00 = identical code).',
   B:'Do they have the same overall shape: the same mix of instruction kinds (jumps, arithmetic, interpreter calls...) in the same proportions, whatever the names? From the sfs structural fingerprint. 1.00 = identical shape. Measured only when both have at least 6 lines.',
@@ -173,35 +193,38 @@ const FDEF = {
   'Complexity':'How many decision points (branches and conditional skips) GitGalaxy counts. 0 = straight-line code; higher = more paths through it.',
   'Fan-in / fan-out':'Fan-in: how many different routines call or jump into this one. Fan-out: how many different routines it calls or jumps to.',
   'PageRank':'How central the routine is in the program\'s call network (the idea behind Google\'s page ranking): higher means more of the program\'s control flow passes through it.',
-  'Archetype':'GitGalaxy\'s automatic role label, learned by grouping routines with similar measurements across many codebases.',
+  'Archetype':'GitGalaxy\'s automatic role label, learned by grouping routines with similar measurements across many codebases. It is assigned from the measurements alone and does not read what the code does, so on 1969 assembly it can be far off.',
   'Usage':'reached = something in the program calls or jumps to it. orphan = nothing in the scanned code does; hardware, a restart table or an indexed jump may still start it.',
   'Callers':'Routines that call or jump to this one. Green = the twin on the other side has a caller of the same name.',
   'Calls / jumps to':'Routines this one calls or jumps to. Green = the twin also calls or jumps to that name.'};
 const RANKED = {'Lines':'loc','Complexity':'complexity','PageRank':'pagerank'};
 const WHY = {
-  'full twin':'Same name, and the code or its shape match, with neither contradicting: the same routine in both spacecraft.',
-  'edited twin':'Same name; one of code text and body shape matches, the other does not: the same routine, edited.',
+  'full twin':'Same name, and the code or its shape matches, with neither contradicting: the same routine in both spacecraft.',
+  'edited twin':'Same name; one of code and shape matches, the other does not: the same routine, edited.',
   'annotated namesake':'Same name and comments, but the code underneath was rewritten.',
   'rewired/re-coded namesake':'Same name; only connections, variables or numbers match.',
   'namesake (name only)':'Same name, nothing else matches: a different routine under the old name.',
-  'disguised copy (renamed)':'Different names, but the code or its shape match: a renamed twin.',
+  'disguised copy (renamed)':'Different names, but the code or its shape matches: a renamed twin.',
   'renamed, context only':'Different names; only comments, connections or variables match.',
   'structural guess (no layer agrees)':'sfs proposed this pair from structure alone, but none of the seven tests agrees: probably a wrong match.'};
 const SRC = {name:['paired by shared name','Both routines carry the same label, so they were compared.'],
   sfs:['paired by sfs (name-blind)','The names differ; sfs proposed this pair from structure alone.']};
 const SFSDEF = 'sfs (structural fingerprint scanner) matches routines between two programs by structure alone, never looking at names. Tier 0 = one of its strongest starting matches; tier N = found N steps out from routines it had already matched. Sufficient evidence = the match passes sfs\'s own test against decoys.';
-const STARTS = [['perfect twin','STRTGYRO','STRTGYRO'],['edited twin','BAILOUT','BAILOUT'],['same comments, new code','TRNSPSPD','TRNSPSPD'],
-  ['same name only','PROG20','PROG20'],['renamed twin','R60CSM','R60LEM'],['wrong guess','V97E40.6','TIG-5']];
+// the kind strings in data.json are the keys; KN is the one name shown for each (chips, menu, panel)
+const KN = k => k.replace('no layer agrees', 'no test agrees');
+const PROG = {Comanche055:'Comanche 055', Luminary099:'Luminary 099'};
+const FIRST = ['TRNSPSPD', 'TRNSPSPD'];   // the pair shown when the link names none
+const STARTS = [['STRTGYRO','STRTGYRO'],['BAILOUT','BAILOUT'],['TRNSPSPD','TRNSPSPD'],['PROG20','PROG20'],['R60CSM','R60LEM'],['V97E40.6','TIG-5']];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tipA = t => ' data-tip="' + esc(t) + '" tabindex="0"';
-let D = null, view = [], cur = -1, RK = {};
+let D = null, view = [], cur = -1, RK = {}, note = '';
 
 function opt(v, t) { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; }
 function rc(p) { return D.routines.Comanche055[p.c]; }
 function rl(p) { return D.routines.Luminary099[p.l]; }
 function stem(f) { return f.replace(/\.agc$/, '').toUpperCase().replace(/[-_,]+/g, '_').replace(/^_|_$/g, ''); }
-function label(p) { const a = rc(p).name, b = rl(p).name; return (a === b ? a : a + ' ↔ ' + b) + '  ·  ' + p.kind; }
+function label(p) { const a = rc(p).name, b = rl(p).name; return (a === b ? a : a + ' ↔ ' + b) + '  ·  ' + KN(p.kind); }
 function find(a, b) { return D.pairs.find(p => rc(p).name === a && rl(p).name === b); }
 // Stable links by routine name: #r=NAME when both craft use the same name, else #cm=CMNAME&lm=LMNAME (names URL-encoded; some contain '/').
 function nameHash(p) { const a = rc(p).name, b = rl(p).name, e = encodeURIComponent; return a === b ? '#r=' + e(a) : '#cm=' + e(a) + '&lm=' + e(b); }
@@ -218,9 +241,15 @@ document.addEventListener('pointerover', e => { const el = e.target.closest('[da
 document.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el) showTip(el); else tip.style.display = 'none'; });
 document.addEventListener('scroll', () => { tip.style.display = 'none'; }, true);
 
-function guide(open) {
+function guide(open, save) {
   $('guide').style.display = open ? '' : 'none'; $('showguide').style.display = open ? 'none' : 'inline-block';
-  try { localStorage.setItem('twinGuide', open ? '1' : '0'); } catch (e) {}
+  if (save) try { localStorage.setItem('twinGuide', open ? '1' : '0'); } catch (e) {}
+}
+// Bring the pair's panel to the top of the window. Uses the window's own scroll, so a page that embeds this one does not jump.
+const narrow = () => matchMedia('(max-width:760px)').matches;
+function reveal(force) {
+  const r = $('dsky').getBoundingClientRect();
+  if (force || (narrow() && r.top > innerHeight * .5)) scrollTo(0, Math.max(0, r.top + scrollY - 8));
 }
 
 function init(data) {
@@ -236,54 +265,73 @@ function init(data) {
   for (const r of fp) fs.append(opt(r.comanche + '|' + r.luminary, r.comanche === r.luminary ? r.comanche.replace(/_/g, ' ') : r.comanche.replace(/_/g, ' ') + ' ↔ ' + r.luminary.replace(/_/g, ' ') + ' (' + r.tier.split(' (')[0] + ')'));
   fs.append(opt('*cross', 'Pairs whose routines sit in different files'));
   const st = $('starts');
-  for (const [t, a, b] of STARTS) { const p = find(a, b); if (!p) continue;
-    const el = document.createElement('a'); el.href = nameHash(p); el.textContent = t + ': ' + (a === b ? a : a + ' ↔ ' + b); st.append(el); }
+  for (const [a, b] of STARTS) { const p = find(a, b); if (!p) continue;
+    const el = document.createElement('a'); el.href = nameHash(p); el.textContent = KN(p.kind) + ': ' + (a === b ? a : a + ' ↔ ' + b); st.append(el); }
+  const guesses = D.pairs.filter(p => p.kind.startsWith('structural guess')).length;
+  $('caveat').textContent = 'The list includes ' + guesses + ' structural guesses that none of the seven tests agrees with. Most of those are probably wrong matches.';
   for (const id of ['ffile', 'fkind']) $(id).addEventListener('change', () => filter(true));
   $('fq').addEventListener('input', () => filter(true));
-  $('pair').addEventListener('change', e => show(+e.target.value));
+  // A pick adds a history entry, so the browser's Back button returns to the pair before it.
+  $('pair').addEventListener('change', e => { show(+e.target.value, 'push'); reveal(); });
   $('prev').addEventListener('click', () => step(-1));
   $('next').addEventListener('click', () => step(1));
-  $('hideguide').addEventListener('click', () => guide(false));
-  $('showguide').addEventListener('click', () => guide(true));
-  let g = '1'; try { g = localStorage.getItem('twinGuide') ?? '1'; } catch (e) {}
-  guide(g !== '0');
-  document.addEventListener('keydown', e => { if (/INPUT|SELECT/.test(e.target.tagName)) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
-  window.addEventListener('hashchange', fromHash);
+  $('hideguide').addEventListener('click', () => guide(false, true));
+  $('showguide').addEventListener('click', () => guide(true, true));
+  const linked = location.hash.length > 1;
+  document.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  // Back and Forward (popstate) and example links (hashchange) both land here; the second of the two finds nothing left to do.
+  const nav = () => { fromHash(); reveal(); };
+  window.addEventListener('hashchange', nav); window.addEventListener('popstate', nav);
   filter(false);
-  if (!fromHash()) { const p = find('STRTGYRO', 'STRTGYRO'); show(p ? p.i : view[0]); }
+  fromHash();
+  if (linked && !moved) {   // land on the pair, and again once the web fonts have settled the layout
+    requestAnimationFrame(() => reveal(true));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!moved) reveal(true); });
+  }
 }
 
+// Show the pair the address names. Returns true if the view changed. Never writes the address:
+// a link that names no known pair gets a visible message and the first pair.
 function fromHash() {
-  let i = null; const m = /^#p(\d+)$/.exec(location.hash);
-  if (m && D.pairs[+m[1]]) i = +m[1];
-  const r = /^#r=([^&]+)$/.exec(location.hash), s = /^#cm=([^&]+)&lm=([^&]+)$/.exec(location.hash), d = decodeURIComponent;
-  const q = r ? find(d(r[1]), d(r[1])) : s ? find(d(s[1]), d(s[2])) : null; if (q) i = D.pairs.indexOf(q);
-  if (i === null) return false; if (!view.includes(i)) { $('ffile').value = ''; $('fkind').value = ''; $('fq').value = ''; filter(false); }
-  show(i, true); return true;
+  const h = location.hash, d = x => { try { return decodeURIComponent(x); } catch (e) { return x; } };
+  const first = find(...FIRST) || D.pairs[0];
+  let i = null;
+  if (h.length < 2) i = first.i;
+  else {
+    const m = /^#p(\d+)$/.exec(h), r = /^#r=([^&]+)$/.exec(h), s = /^#cm=([^&]+)&lm=([^&]+)$/.exec(h);
+    let miss = 'No pair for the link ' + d(h);
+    if (m && D.pairs[+m[1]]) i = +m[1];
+    else if (r) { const q = find(d(r[1]), d(r[1])); if (q) i = q.i; else miss = 'No routine named ' + d(r[1]) + ' in both programs'; }
+    else if (s) { const q = find(d(s[1]), d(s[2])); if (q) i = q.i; else miss = 'No pair ' + d(s[1]) + ' ↔ ' + d(s[2]); }
+    if (i === null) { i = first.i; note = miss + '; showing ' + rc(first).name + '.'; }
+  }
+  if (i === cur && !note) return false;
+  if (!view.includes(i)) { $('ffile').value = ''; $('fkind').value = ''; $('fq').value = ''; filter(false); }
+  show(i, 'none'); return true;
 }
 
 function filter(keep) {
   const f = $('ffile').value, q = $('fq').value.trim().toUpperCase();
   const base = D.pairs.filter(p => (!f || (f === '*cross' ? p.fc !== p.fl : f === p.fc + '|' + p.fl)) && (!q || rc(p).name.includes(q) || rl(p).name.includes(q)));
   const kc = {}; base.forEach(p => kc[p.kind] = (kc[p.kind] || 0) + 1);
-  const ks = $('fkind'), kv = ks.value; ks.replaceChildren(opt('', 'All kinds (' + base.length + ')'));
-  Object.keys(WHY).forEach(k => ks.append(opt(k, k + ' (' + (kc[k] || 0) + ')')));
+  const ks = $('fkind'), kv = ks.value; ks.replaceChildren(opt('', 'All kinds (' + base.length.toLocaleString() + ')'));
+  Object.keys(WHY).forEach(k => ks.append(opt(k, KN(k) + ' (' + (kc[k] || 0) + ')')));
   ks.value = kv; const k = ks.value;
   $('kindhint').textContent = k ? WHY[k] : '';
   view = base.filter(p => !k || p.kind === k).sort((a, b) => rc(a).name.localeCompare(rc(b).name)).map(p => p.i);
   const s = $('pair'); s.replaceChildren();
-  if (!view.length) { s.append(opt('', 'No pairs match these choices')); $('count').textContent = '0 pairs match. Loosen the file, kind or search above.'; blank(); return; }
+  if (!view.length) { s.append(opt('', 'No pairs match these choices')); $('count').textContent = ($('fq').value.trim() ? 'No match for "' + $('fq').value.trim() + '". ' : '0 pairs match. ') + 'Loosen the file, kind or search above.'; blank(); return; }
   for (const i of view) s.append(opt(i, label(D.pairs[i])));
-  $('count').textContent = view.length.toLocaleString() + ' of ' + D.pairs.length.toLocaleString() + ' pairs match · Prev/Next or the ← → keys step through them';
-  if (keep) show(view.includes(cur) ? cur : view[0]); else if (view.includes(cur)) s.value = cur;
+  $('count').textContent = view.length.toLocaleString() + ' of ' + D.pairs.length.toLocaleString() + ' pairs match · Previous/Next or the ← → keys step through them';
+  if (keep) show(view.includes(cur) ? cur : view[0], 'replace'); else if (view.includes(cur)) s.value = cur;
 }
 
 function blank() {
   cur = -1; $('dsky').innerHTML = '<p class="empty">No pair selected.</p>'; $('diff').replaceChildren();
-  for (const id of ['sc', 'sl']) $(id).textContent = ''; $('hc').textContent = 'Comanche055'; $('hl').textContent = 'Luminary099';
+  for (const id of ['sc', 'sl']) $(id).textContent = ''; $('hc').textContent = 'Comanche 055'; $('hl').textContent = 'Luminary 099';
 }
 
-function step(d) { if (!view.length) return; const k = view.indexOf(cur); show(view[(k + d + view.length) % view.length]); }
+function step(d) { if (!view.length) return; const k = view.indexOf(cur); show(view[(k + d + view.length) % view.length], 'push'); }
 
 function norm(t) { return t.split('#')[0].trim().replace(/\s+/g, ' ').toUpperCase(); }
 function align(a, b) {
@@ -298,7 +346,7 @@ function align(a, b) {
   }
   return rows;
 }
-// one hue per run of matched code lines; golden-angle steps keep neighbouring runs far apart on the wheel
+// one run id per stretch of matched code lines; show() turns each id into a hue
 function runs(rows, ka, kb) {
   let run = -1, open = false;
   return rows.map(([x, y]) => {
@@ -311,15 +359,18 @@ function runs(rows, ka, kb) {
     return run;
   });
 }
-function cell(r, lines, keys, k, hue, quiet) {
-  if (k === null) { if (!quiet) return '<em class="g"></em><span class="g"></span>';
-    const st = hue === null ? '' : ' class="m" style="--h:' + hue + '"'; return '<em' + st + '></em><span' + st + '></span>'; }
+// one line of one side; n is the aligned row, so the two sides share grid rows on wide screens
+function cell(r, lines, keys, k, hue, quiet, n) {
+  const open = '<div class="ln" style="grid-row:' + (n + 1) + '">';
+  if (k === null) { if (!quiet) return open + '<em class="g"></em><span class="g"></span></div>';
+    const st = hue === null ? '' : ' class="m" style="--h:' + hue + '"'; return open + '<em' + st + '></em><span' + st + '></span></div>'; }
   const t = lines[k], h = t.indexOf('#'), code = h < 0 ? t : t.slice(0, h), com = h < 0 ? '' : t.slice(h);
+  const va = /^\s*##/.test(t) ? ' va' : '';   // a Virtual AGC annotation (page marker or transcriber's note), never 1969 code
   const lab = r.first + k === r.label_line ? ' lab' : '';
   let cls = '', st = '';
   if (hue !== null) { cls = 'm'; st = ' style="--h:' + hue + '"'; }
   else if (hue === null && keys[k]) cls = 'x';
-  return '<em class="' + cls + '"' + st + '>' + (r.first + k) + '</em><span class="' + (cls === 'm' ? 'm' : '') + lab + '"' + st + '>' + esc(code) + '<span class="c">' + esc(com) + '</span></span>';
+  return open + '<em class="' + cls + '"' + st + '>' + (r.first + k) + '</em><span class="' + (cls === 'm' ? 'm' : '') + lab + '"' + st + '>' + esc(code) + '<span class="c' + va + '">' + esc(com) + '</span></span></div>';
 }
 function rank(prog, field, v) {
   const a = RK[prog][field]; let lo = 0, hi = a.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (a[mid] < v) lo = mid + 1; else hi = mid; }
@@ -332,43 +383,54 @@ function chips(list, other) {
 }
 function facts(r, o, prog) {
   const rows = [['File', esc(r.file)], ['Label line', r.label_line], ['Lines', r.loc], ['Complexity', r.complexity], ['Fan-in / fan-out', r.fan_in + ' / ' + r.fan_out],
-    ['PageRank', r.pagerank], ['Archetype', esc(r.archetype)], ['Usage', esc(r.usage)], ['Callers', chips(r.callers, o.callers)], ['Calls / jumps to', chips(r.callees, o.callees)]];
-  return '<div class="fcol"><h3>' + prog + ': ' + esc(r.name) + '</h3><table>' + rows.map(([k, v]) => {
-    const f = RANKED[k]; const pc = f ? rank(prog, f, +r[f] || 0) : 0; const rk = f ? ' <span class="rk">· ' + (pc === 0 ? 'tied for the lowest in ' + prog : 'higher than ' + pc + '% of ' + prog + ' routines') + '</span>' : '';
+    ['PageRank', r.pagerank], ['Archetype', esc(r.archetype) + ' <span class="rk">· automatic label, assigned from measurements alone</span>'], ['Usage', esc(r.usage)], ['Callers', chips(r.callers, o.callers)], ['Calls / jumps to', chips(r.callees, o.callees)]];
+  return '<div class="fcol"><h3>' + PROG[prog] + ': ' + esc(r.name) + '</h3><table>' + rows.map(([k, v]) => {
+    const f = RANKED[k]; const pc = f ? rank(prog, f, +r[f] || 0) : 0; const rk = f ? ' <span class="rk">· ' + (pc === 0 ? 'tied for the lowest in ' + PROG[prog] : 'higher than ' + pc + '% of ' + PROG[prog] + ' routines') + '</span>' : '';
     return '<tr><td><span' + tipA(FDEF[k]) + '>' + k + '</span></td><td>' + v + rk + '</td></tr>'; }).join('') + '</table></div>';
 }
 
-function show(i, fromhash) {
+// how: 'push' = the reader picked this pair (new history entry); 'replace' = the filters changed it; 'none' = the address already names it
+function show(i, how) {
   if (i === '' || i == null || !D.pairs[i]) return;
   cur = +i; const p = D.pairs[cur], a = rc(p), b = rl(p);
   if (view.includes(cur)) $('pair').value = cur;
-  if (!fromhash && location.hash !== nameHash(p)) history.replaceState(null, '', nameHash(p));
+  if (how !== 'none' && location.hash !== nameHash(p)) history[how === 'push' ? 'pushState' : 'replaceState'](null, '', nameHash(p));
+  const msg = note ? '<p class="msg" role="status">' + esc(note) + '</p>' : ''; note = '';
   const lay = Object.keys(LN).map(k => { const [v, s] = p.layers[k]; const cut = D.cutoffs[k];
-    const bar = k === 'T' ? 'pass mark 0.60' : 'pass mark above ' + (+cut).toFixed(2);
+    const bar = k === 'T' ? 'needs 0.60 or more' : 'needs over ' + (+cut).toFixed(2);
     const sc = s === 'unobs' || v === '' ? 'no score' : 'score ' + (+v).toFixed(2) + ' · ' + bar;
     return '<div class="lay ' + s + '"><span class="nm"' + tipA(LDEF[k]) + '>' + LN[k] + '</span><span class="st"' + tipA(SDEF[s]) + '>' + ST[s] + '</span><span class="sc">' + sc + '</span></div>'; }).join('');
   const sf = Object.entries(p.sfs);
   let sfs = sf.length ? 'picked this pair: ' + sf.map(([d, m]) => esc(d.replace('->', ' → ')) + ' at tier ' + esc(m.tier) + (m.sufficient === undefined ? '' : m.sufficient ? ' with sufficient evidence' : ' with weak evidence')).join('; ') + '.'
     : 'did not pair these two routines in either direction.';
   if (p.kind.startsWith('structural guess')) sfs += ' But none of the seven tests above agrees.';
-  $('dsky').innerHTML = '<p class="pairname">' + esc(a.name) + (a.name === b.name ? '' : ' ↔ ' + esc(b.name)) + '</p>'
-    + '<span class="kind"' + tipA('The verdict on how the two routines are related, built from the seven tests below.') + '>' + esc(p.kind) + '</span>'
+  $('dsky').innerHTML = msg + '<p class="pairname">' + esc(a.name) + (a.name === b.name ? '' : ' ↔ ' + esc(b.name)) + '</p>'
+    + '<span class="kind"' + tipA('How the two routines are related, decided by the seven test results below.') + '>' + esc(KN(p.kind)) + '</span>'
     + '<span class="src2"' + tipA(SRC[p.source][1]) + '>' + SRC[p.source][0] + '</span>'
     + '<p class="why">' + esc(WHY[p.kind] || '') + '</p>'
-    + '<p class="laycap"><b>Seven tests.</b> Read the verdict; the number is secondary, because each test has its own pass mark.</p>'
+    + '<p class="laycap"><b>Seven tests.</b> Each test has its own pass mark, so read the result before the score.</p>'
     + '<div class="layers">' + lay + '</div>'
     + '<div class="facts">' + facts(a, b, 'Comanche055') + facts(b, a, 'Luminary099') + '</div>'
     + '<p class="sfs"><b' + tipA(SFSDEF) + '>sfs</b>, the name-blind structural matcher, ' + sfs + '</p>';
   const la = a.text.split('\n'), lb = b.text.split('\n'), ka = la.map(norm), kb = lb.map(norm);
   const rows = align(ka.map((t, j) => t || '\u0000a' + j), kb.map((t, j) => t || '\u0000b' + j)), rid = runs(rows, ka, kb), ma = new Set(), mb = new Set();
   rows.forEach(([x, y]) => { if (x !== null && y !== null) { ma.add(x); mb.add(y); } });
-  const hue = r => r === null ? null : Math.round((r * 137.508 + 10) % 360);
-  $('diff').innerHTML = rows.map(([x, y], n) => { const h = hue(rid[n]);
+  // Hues run from yellow-green (90) round to purple (290) and skip red, which reads as an error. Golden-ratio steps keep runs next to each other far apart.
+  const hue = r => r === null ? null : Math.round(90 + ((r * 0.618034 + 0.25) % 1) * 200);
+  const ca = [], cb = [];
+  rows.forEach(([x, y], n) => { const h = hue(rid[n]);
     const q = x === null ? !kb[y] : y === null ? !ka[x] : false;
-    return '<div class="row">' + cell(a, la, ka, x, h, q) + cell(b, lb, kb, y, h, q) + '</div>'; }).join('');
+    ca.push(cell(a, la, ka, x, h, q, n)); cb.push(cell(b, lb, kb, y, h, q, n)); });
+  $('diff').innerHTML = '<div class="col a">' + ca.join('') + '</div><div class="col b">' + cb.join('') + '</div>';
+  // narrow screens: each side scrolls sideways; keep the two at the same offset so the same columns face each other
+  const cols = [...$('diff').children]; let drv = cols[0];   // drv: the side the reader last touched; only it moves the other
+  for (const c of cols) {
+    for (const ev of ['pointerdown', 'touchstart', 'wheel']) c.addEventListener(ev, () => { drv = c; }, {passive: true});
+    c.addEventListener('scroll', () => { if (drv === c) cols[c === cols[0] ? 1 : 0].scrollLeft = c.scrollLeft; }, {passive: true});
+  }
   const nd = (k, m) => { const code = k.filter(Boolean).length, diff = k.filter((t, j) => t && !m.has(j)).length; return diff + ' of ' + code + ' code lines have no counterpart'; };
   const nr = new Set(rid.filter(r => r !== null)).size;
-  $('hc').textContent = 'Comanche055: ' + a.name; $('hl').textContent = 'Luminary099: ' + b.name;
+  $('hc').textContent = 'Comanche 055: ' + a.name; $('hl').textContent = 'Luminary 099: ' + b.name;
   $('sc').textContent = a.file + ', lines ' + a.first + '–' + (a.first + la.length - 1) + ' · ' + nd(ka, ma) + ' · ' + nr + ' matching run' + (nr === 1 ? '' : 's');
   $('sl').textContent = b.file + ', lines ' + b.first + '–' + (b.first + lb.length - 1) + ' · ' + nd(kb, mb);
 }
@@ -382,6 +444,10 @@ async function boot() {
     init(JSON.parse(new TextDecoder().decode(all)));
   } catch (e) { $('load').textContent = 'Could not load data.json: ' + e.message; }
 }
+// The guide starts closed, before the data arrives. It opens only for a reader who opened it before, and never over a link that names a pair.
+{ let g = '0'; try { g = localStorage.getItem('twinGuide') ?? '0'; } catch (e) {} guide(g === '1' && location.hash.length < 2, false); }
+// A link that names a pair lands on its panel once the data is in, unless the reader has moved by then.
+let moved = false; for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, () => { moved = true; }, {once: true, passive: true});
 boot();
 }
 </script>
