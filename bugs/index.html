@@ -27,6 +27,7 @@ main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;p
 .rail ol{list-style:none;margin:0;padding:4px}
 .rail a{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:6px;align-items:baseline;padding:7px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px}
 .rail a:hover{background:color-mix(in srgb,var(--el) 18%,transparent)}
+.rail a:focus-visible{outline-offset:-3px}
 .rail a[aria-current=true]{background:var(--panel);color:#fff}
 .rail a[aria-current=true] b{color:var(--el)}
 .rail b{font:600 15px "IBM Plex Mono",monospace;color:var(--mute);text-align:right}
@@ -34,13 +35,17 @@ main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;p
 .rail a[aria-current=true] small{color:var(--elmute)}
 .pick{display:none}
 .pick select{font:inherit;font-size:16px;min-height:44px;width:100%;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:0 10px}
-.card{display:grid;gap:14px}
+.card{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.msg{margin:0;padding:8px 12px;border-left:5px solid var(--warn);background:var(--paper);border-radius:0 6px 6px 0;font-size:15px}
+.clock{margin:0;font-size:14px;color:var(--mute);max-width:95ch}
+.clock a,.facts a,.note a,footer a{color:inherit}
+.summary a{color:#fff}
 .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--panel);border-radius:10px;padding:16px 18px;color:var(--elmute)}
 .reg{background:#121513;border-radius:8px;padding:8px 14px 10px;text-align:center;box-shadow:inset 0 0 0 2px #3a403c}
 .reg span{display:block;font:600 12px "IBM Plex Sans",sans-serif;color:#10220f;background:var(--amber);border-radius:3px;padding:1px 6px;margin-bottom:4px}
 .reg b{display:block;font:600 clamp(44px,6vw,64px)/1 "IBM Plex Mono",monospace;color:var(--el);text-shadow:0 0 12px rgba(141,255,168,.55);letter-spacing:.04em}
 .status{display:inline-block;font:600 12px "IBM Plex Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:3px}
-.status.flew{background:var(--amber);color:#2a1a00}
+.status.flew,.status.ran{background:var(--amber);color:#2a1a00}
 .status.waived{background:#4a514d;color:#fff}
 .status.seen{background:var(--warn);color:#2a0d00}
 h2{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.01em;margin:6px 0 6px;color:#fff;text-wrap:balance}
@@ -79,29 +84,31 @@ h2{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.01em;margin:6
 .nav .key{font-size:13px;color:var(--mute)}
 footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:95ch}
 @media(prefers-reduced-motion:no-preference){.ln.hit{animation:glow 1.2s ease-out 1}@keyframes glow{from{filter:brightness(1.25)}}}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.rail{display:none}.pick{display:block}.top{grid-template-columns:minmax(0,1fr)}.reg{justify-self:start}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.rail{display:none}.pick{display:block}.top{grid-template-columns:minmax(0,1fr)}.reg{justify-self:start}.facts{grid-template-columns:minmax(0,1fr)}.where a,.doc figcaption a{display:block;width:max-content;max-width:100%;min-height:40px;line-height:40px}.clock a{display:inline-block;min-height:40px;line-height:40px}.tag{position:sticky;left:4.2em;max-width:calc(100vw - 4.2em - 2*max(4vw,16px) - 24px)}}
 </style>
 </head>
 <body>
 <header>
   <h1>The bugs that flew to the Moon</h1>
-  <p class="lede">Apollo 11's computer was not perfect, and its programmers knew it. Each bug here was written down by MIT or its reviewers in 1969; for each one you can read the lines that flew, see the fix that came after, and read who reported it and when. One of them caused the landing's 1201 and 1202 alarms, and one more showed up during the flight.</p>
+  <p class="lede">Apollo 11's computer, the Apollo Guidance Computer (AGC), was not perfect, and its programmers knew it. These 14 faults were in Luminary 099, the program in the lunar module (LM). MIT or its reviewers wrote down each one in 1969. Pick a bug from the list to read the lines that flew, the fix that came after, and who reported it and when. One of them caused the landing's 1201 and 1202 alarms, and one more showed up during the flight.</p>
   <div class="cats" id="cats" role="group" aria-label="Show"></div>
 </header>
 <main>
-  <nav class="rail" aria-label="All bugs"><ol id="list"></ol></nav>
-  <div class="card">
+  <nav class="rail" id="rail" aria-label="All bugs"><ol id="list"></ol></nav>
+  <div class="card" id="card">
+    <p class="msg" id="msg" role="status" hidden></p>
     <div class="pick"><label for="sel" class="where">Jump to a bug</label><select id="sel"></select></div>
     <div class="top">
       <div class="reg"><span>BUG</span><b id="num">00</b></div>
       <div><span class="status" id="status"></span><h2 id="title"></h2><p class="summary" id="summary"></p></div>
     </div>
     <div class="facts">
-      <div class="wide"><h3>What could go wrong</h3><p id="what"></p></div>
+      <div class="wide"><h3 id="whath">What could go wrong</h3><p id="what"></p></div>
       <div><h3>When</h3><p id="when"></p></div>
       <div><h3>How likely</h3><p id="odds"></p></div>
       <div class="wide"><h3>On Apollo 11</h3><p id="day"></p></div>
     </div>
+    <p class="clock">Times such as 102:45:40 are mission time, hours:minutes:seconds since launch at 9:32 AM US Eastern on 16 July 1969. Touchdown, 102:45:40, was 4:17:40 PM Eastern on 20 July. The times are from the <a href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf" target="_blank" rel="noopener">Apollo 11 Mission Report</a>, Table 5-I.</p>
     <figure class="doc"><q id="quote"></q><figcaption id="cite"></figcaption></figure>
     <div>
       <div class="tabs" role="tablist" aria-label="Code">
@@ -112,22 +119,22 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
       <p class="note" id="fixnote" hidden></p>
     </div>
     <div class="nav">
-      <button id="prev" type="button">‹ Prev</button>
+      <button id="prev" type="button">‹ Previous</button>
       <button id="next" type="button">Next ›</button>
       <span class="key">or use the ← → keys</span>
     </div>
   </div>
 </main>
-<footer>Code: Virtual AGC transcriptions (github.com/virtualagc/virtualagc, commit b2608ca). Apollo 11 flew Luminary 099 rev. 1 in the lunar module and Comanche 055 in the command module. Documents: MIT Instrumentation Laboratory LUMINARY memos and anomaly reports, as published by Virtual AGC. Every highlighted line was checked against the source when this page was built.</footer>
+<footer>Apollo 11 flew Luminary 099 rev. 1 (revision 99 in the notes) in the lunar module and Comanche 055 in the command module (CM). The documents are MIT Instrumentation Laboratory LUMINARY memos and anomaly reports, as published by Virtual AGC. Lines that start with ## are Virtual AGC's modern notes, mostly page marks; the excerpts leave them out and keep the real line numbers, so the numbers can skip. Every highlighted line was checked against the source when this page was built. From the Apollo 11 series: <a href="../blog/17-the-bugs-that-flew.html">The Bugs That Flew to the Moon</a>. Apollo source: <a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a>, commit b2608ca, public domain. Page code and data: <a href="https://github.com/squid-protocol/apollo11-analysis">apollo11-analysis</a>, PolyForm Noncommercial 1.0.0.</footer>
 <script>window.BUGS = [
 {
 "n": 1,
 "status": "flew",
 "title": "The throttle that would not come up",
 "summary": "A restart in the first 26 seconds of the landing burn would leave the engine at low thrust and the landing guidance switched off.",
-"what": "At ignition for the landing, the computer books a task for 26 seconds later: throttle the descent engine up to full and plug the landing guidance into the two-second navigation loop. If the computer restarted inside those 26 seconds, its restart table brought back a task called ZOOM. In this program ZOOM was only another name for P40ZOOMA, the last three instructions of the task, which note the phase and stop. The throttle-up and the guidance hookup were skipped.",
+"what": "At ignition for the landing, the computer books a task for 26 seconds later: throttle the descent engine up to full and plug the landing guidance into the two-second navigation loop. In a restart the computer drops what it is doing and resumes each job from its last saved restart point. If one came inside those 26 seconds, the restart table brought back a task called ZOOM. In this program ZOOM was only another name for P40ZOOMA, the last three instructions of the task, which note the phase and stop. The throttle-up and the guidance hookup were skipped.",
 "when": "Powered descent, from ignition (P63) to throttle-up 26 seconds later.",
-"odds": "Needed a hardware or software restart inside a 26-second window. Eyles's workaround: throttle up by hand on time, key 16 characters to connect the guidance, then hand the throttle back. Done late or wrong, 'about 40 seconds later the guidance equations will command the LM to thrust downwards.'",
+"odds": "It needed a hardware or software restart inside a 26-second window. Don Eyles of MIT, who wrote the landing's ignition code, gave a workaround. The crew would throttle up by hand on time, key 16 characters to connect the guidance, then hand the throttle back. Done late or wrong, 'about 40 seconds later the guidance equations will command the LM to thrust downwards.'",
 "day": "Not triggered. Ignition was at 102:33:05; the first restart came with the first 1202 alarm at 102:38:22, more than five minutes later.",
 "doc": {
 "id": "LUMINARY Memo #88 (anomaly LNY-64)",
@@ -137,7 +144,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "quote": "Due to some stupid coding in the \"master ignition routine\" if a hardware or software restart occurs between P63 commanded ignition and throttle-up (26 seconds, or ZOOMTIME, later) the LGC will fail to take two important actions",
 "url": "https://www.ibiblio.org/apollo/Documents/LUM88_text.pdf"
 },
-"fixnote": "TRW's listing review flagged it on 23 April 1969, and MIT's report (LNY-64, 28 April) recommended fixing the program or being ready with the recovery procedure. The fix went into LUMINARY revision 100 ('Anomalies LNY-63 and LNY-64 were repaired', Memo #91, 7 July 1969). Apollo 11 flew revision 99 with the recovery procedure; Apollo 12 flew revision 116. (Lines 551-553 of Apollo 12's code add a flag from a later, separate fix, LNY-90.)",
+"fixnote": "TRW, a NASA contractor that reviewed MIT's program, flagged it from the listing on 23 April 1969, and MIT's report (LNY-64, 28 April) recommended fixing the program or being ready with the recovery procedure. The fix went into LUMINARY revision 100 ('Anomalies LNY-63 and LNY-64 were repaired', Memo #91, 7 July 1969). Apollo 11 flew revision 99 with the recovery procedure; Apollo 12 flew revision 116. (Lines 552-553 of Apollo 12's code add a flag from a later, separate fix, LNY-90.)",
 "flown": [
 {
 "program": "Luminary099",
@@ -277,11 +284,11 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "n": 2,
 "status": "seen",
 "title": "Navigation run backwards in time",
-"summary": "During Apollo 11 the lunar module's computer integrated an old position-and-velocity record backwards in time while the ground uplinked a new one, and MIT's team in Mission Control recognized it.",
+"summary": "During Apollo 11, while the ground sent up a new position-and-velocity record, the lunar module's computer ran the old one backwards in time. MIT's team in Mission Control recognized it.",
 "what": "The computer keeps a state vector: its record of the spacecraft's position and velocity at a stated time. In P00, the idle program, an integration job brings that record up to the present. It was meant never to step backwards in time, but the guard (P00HCHK) refused a backward step only when MODREG, the register holding the current program number, read 0. During P27, the program that takes in data uplinked from the ground, MODREG reads 27, so the guard let backward integration through. In the report's words, P00's ten-minute loop 'checks only for MODREG = O to prevent backwards integration.'",
 "when": "While the ground uplinked a new state vector with P27. The report's case was the power-up sequence, with the old vector's time preset to the largest positive value.",
-"odds": "It happened once, on the flight itself. The report gives no likelihood. Its advice for later flights: 'Do not select POO or V96 prior to uplink in power up sequence.' (V96 is the keyboard verb that stops the integration.)",
-"day": "Seen. The report (B. McCoy, 23 July 1969) describes its run as the 'Flight of Apollo 11' and says the problem was recognized by 'MIT/AGC support at Mission Control Center in Houston during Apollo 11.' The cost it records was time: V96E to stop the integration, then select P00 and uplink again. The report does not say when in the mission it happened.",
+"odds": "It happened once, on the flight itself. The report gives no likelihood. Its advice for later flights was 'Do not select POO or V96 prior to uplink in power up sequence.' (V96 is the keyboard verb that stops the integration.)",
+"day": "Happened. The report (B. McCoy, 23 July 1969) describes its run as the 'Flight of Apollo 11' and says the problem was recognized by 'MIT/AGC support at Mission Control Center in Houston during Apollo 11.' The cost it records was time: V96E to stop the integration, then select P00 and uplink again. The report does not say when in the mission it happened.",
 "doc": {
 "id": "Software anomaly report LNY-89",
 "author": "B. McCoy (MIT/IL)",
@@ -413,10 +420,10 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "n": 3,
 "status": "flew",
 "title": "A throttle-up that could come too soon",
-"summary": "After a descent-engine failure in P40, a relight could throttle the engine up within seconds instead of at the planned time, because the cleanup code cancelled the wrong task.",
-"what": "P40 is the program for a burn of the descent engine (DPS) other than the landing. At ignition it books a task, P40ZOOM, to throttle up to full 26 seconds later (ZOOMTIME). If the engine fails, the crew sees a flashing V97N40, the engine-fail display; their ENTER runs code meant to cancel the waiting throttle-up with KILLTASK. But KILLTASK is told to kill ZOOM, and in this program ZOOM is only another name for P40ZOOMA, a different place. The P40ZOOM task survives. On a relight (ENTER to V97N40, then PROCEED to the flashing V99N40, the request to enable the engine), the old task can fire and throttle up early. The same line, ZOOM = P40ZOOMA, causes the throttle bug in entry 1.",
+"summary": "After a descent-engine failure in P40, a relight could throttle the engine up within seconds instead of at the planned time, because the cleanup code canceled the wrong task.",
+"what": "P40 is the program for a burn of the descent engine (DPS) other than the landing. At ignition it books a task, P40ZOOM, to throttle up to full 26 seconds later (ZOOMTIME). If the engine fails, the crew sees a flashing V97N40, the engine-fail display. (V97N40 is verb 97 with noun 40. The crew and the computer talked in two-digit codes, a verb for the action and a noun for the data.) The crew's ENTER runs code meant to cancel the waiting throttle-up with KILLTASK. But KILLTASK is told to kill ZOOM, and in this program ZOOM is only another name for P40ZOOMA, a different place. The P40ZOOM task survives. On a relight (ENTER to V97N40, then PROCEED to the flashing V99N40, the request to enable the engine), the old task can fire and throttle up early. The same line, ZOOM = P40ZOOMA, causes the throttle bug in entry 1.",
 "when": "A descent-engine burn in P40, only if the engine failed to light or failed before throttle-up, and the crew then relit it.",
-"odds": "The report gives no likelihood. The danger it names: 'Possible loss of attitude control, if trim gimbal is located too far from center-of-gravity.' Its workaround: wait at least 12 seconds between the first flashing V97N40 and keying PROCEED to V99N40. TRW found it reading the program listing (memo A-201, 23 April 1969).",
+"odds": "The report gives no likelihood. The danger it names is 'Possible loss of attitude control, if trim gimbal is located too far from center-of-gravity.' Its workaround is to wait at least 12 seconds between the first flashing V97N40 and keying PROCEED to V99N40. TRW found it reading the program listing (memo A-201, 23 April 1969).",
 "day": "No document used here reports a descent-engine failure on Apollo 11, the condition this fault needed.",
 "doc": {
 "id": "Software anomaly report LNY-63",
@@ -426,7 +433,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "quote": "If the DPS engine fails to ignite in P40 or if the DPS fails in P40 prior to the time throttle-up was to occur (normally 26 seconds after ignition), then an attempt to relight the DPS by keying in ENTER to the flashing V97N40 followed by a PROCEED to the flashing V99N40 may cause the DPS to throttle-up within a few seconds of ignition instead of at the nominal time.",
 "url": "https://www.ibiblio.org/apollo/Documents/LNY-63.pdf"
 },
-"fixnote": "Repaired in LUMINARY revision 100 ('Anomalies LNY-63 and LNY-64 were repaired', Memo #91, 7 July 1969), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"fixnote": "Repaired in LUMINARY revision 100, after the revision Apollo 11 flew, 99 (Memo #91, 7 July 1969: 'Anomalies LNY-63 and LNY-64 were repaired'). Apollo 12 flew revision 116.",
 "flown": [
 {
 "program": "Luminary099",
@@ -654,10 +661,10 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "n": 4,
 "status": "flew",
 "title": "An engine-fail warning that kept being wiped",
-"summary": "If the descent engine failed in the 26 seconds between landing ignition and throttle-up, the flashing engine-fail display was overwritten every two seconds, so the crew's answer to it could be lost.",
-"what": "Between ignition for the landing (TIG, in P63) and throttle-up 26 seconds later, the landing guidance is not yet connected, and Servicer, the two-second navigation loop, only posts the static V06N63 display. At ignition its exit was set to an entry two lines above P63DISPS, which goes straight to that display and skips the test of FLUNDISP, the flag that the engine-fail code sets 'TO SUPPRESS CONFLICTING DISPLAY'. If the engine failed in that window, the flashing V97N63 (engine fail) and the static V06N63 took turns on the screen.",
+"summary": "If the descent engine failed in the 26 seconds between landing ignition and throttle-up, the flashing engine-fail display was overwritten every two seconds. The crew's answer to it could be lost.",
+"what": "Between ignition for the landing (TIG, in P63) and throttle-up 26 seconds later, the landing guidance is not yet connected, and Servicer, the two-second navigation loop, only posts the static V06N63 display. At ignition its exit was set to an entry two lines above P63DISPS. That entry goes straight to the display. It skips the test of FLUNDISP, the flag that the engine-fail code sets 'TO SUPPRESS CONFLICTING DISPLAY'. If the engine failed in that window, the flashing V97N63 (engine fail) and the static V06N63 took turns on the screen.",
 "when": "Powered descent, between ignition (P63) and throttle-up 26 seconds later, only if the engine failed then.",
-"odds": "The report gives no likelihood. Its cost: 'Longer time required to respond to V97 in P63.' Recovery: 'Respond to V97 again, as often as necessary.' It was found by reading the code ('Inspect coding'), the day before launch.",
+"odds": "The report gives no likelihood. It gives the cost as 'Longer time required to respond to V97 in P63.' Its recovery is 'Respond to V97 again, as often as necessary.' It was found by reading the code ('Inspect coding'), the day before launch.",
 "day": "Ignition was at 102:33:05 (Mission Report). No document used here reports an engine failure in the 26 seconds after it.",
 "doc": {
 "id": "Software anomaly report LNY-90",
@@ -893,11 +900,11 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "n": 5,
 "status": "waived",
 "title": "The side-to-side rock MIT chose to leave",
-"summary": "A late change of landing site or a landing-radar noise spike near the end of P64 could start the lunar module rocking in roll; MIT recommended no change for Apollo 11.",
-"what": "In P64, the approach phase, the crew could move the landing site (a redesignation) with the landing point designator (LPD). The autopilot lets attitude drift within a deadband, an allowed error, before firing jets: 1 degree in the flown program, set when P63 began and left alone by P64. TRW found that late in P64 'a lateral redesignation of 6° or a landing radar, lateral velocity noise spike of 7.5 f/s will cause attitude oscillations in roll' (Memo #97), 'with an amplitude on the order of 10 deg' (the report). Memo #97 gives the mechanism: 'deadband overshoot coupled with guidance sensitivity (due to a small TGO)', TGO being the time to go.",
+"summary": "A late change of landing site or a landing-radar noise spike near the end of P64 could start the lunar module rocking in roll. MIT recommended no change for Apollo 11.",
+"what": "In P64, the approach phase, the crew could move the landing site (a redesignation) with the landing point designator (LPD). The autopilot lets attitude drift within a deadband, an allowed error, before firing jets. The deadband was 1 degree in the flown program, set when P63 began and left alone by P64. TRW found two ways to start a roll oscillation late in P64. In the words of Memo #97, 'a lateral redesignation of 6° or a landing radar, lateral velocity noise spike of 7.5 f/s will cause attitude oscillations in roll'. The report describes them as 'with an amplitude on the order of 10 deg'. Memo #97 blames 'deadband overshoot coupled with guidance sensitivity (due to a small TGO)'. TGO is the time to go.",
 "when": "The last minute of P64, the approach phase, and P65, the automatic vertical descent.",
-"odds": "MIT's own runs (Memo #97): 'Although in one run undamped behavior did result, this was late enough in P64 that P65 had to take over before rates exceeded one or two degrees per second - assuming that the landing is still at this point completely automatic, which itself is doubtful.' The report adds: 'Practically, no oscillations due to a site redesignation were observed at MIT.' Cost: 'Small increase in RCS propellant consumption and LPD use degradation.'",
-"day": "MIT's answer, delivered at the flight software readiness review: 'No change in the deadband for the landing; and no change in the guidance equations was recommended for the program that would fly Apollo 11.' The report's disposition: 'Inform crew for LUMINARY 1A'; its avoidance: select P66 at 500 feet or steer manually. On the day, P64 began at 102:41:32; Armstrong took manual attitude control at 102:43:13 and selected P66 at 102:43:22 (Mission Report). The documents do not say whether any oscillation was seen.",
+"odds": "In MIT's own runs the rocking grew unchecked once, so late that P65 took over first. Memo #97 says, 'Although in one run undamped behavior did result, this was late enough in P64 that P65 had to take over before rates exceeded one or two degrees per second - assuming that the landing is still at this point completely automatic, which itself is doubtful.' The report adds, 'Practically, no oscillations due to a site redesignation were observed at MIT.' It gives the cost as 'Small increase in RCS propellant consumption and LPD use degradation.'",
+"day": "MIT gave its answer at the flight software readiness review. It reads, 'No change in the deadband for the landing; and no change in the guidance equations was recommended for the program that would fly Apollo 11.' The report's disposition reads 'Inform crew for LUMINARY 1A'. To avoid the rocking, it says to select P66 at 500 feet or steer manually. On the day, P64 began at 102:41:32. Armstrong tried attitude hold at 102:41:53 and went back to automatic guidance at 102:42:03. He took attitude hold again at 102:43:13 and selected P66 at 102:43:22 (Mission Report). The documents do not say whether any oscillation was seen.",
 "doc": {
 "id": "Software anomaly report LNY-79, with LUMINARY Memo #97",
 "author": "K. W. Krause (TRW); memo by D. Eyles",
@@ -906,7 +913,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "quote": "The attitude oscillations are mainly caused by a DAP deadband overshoot (see AG letter No. 347-69).",
 "url": "https://www.ibiblio.org/apollo/Documents/LNY-79.pdf"
 },
-"fixnote": "Not a coding error: a known behaviour kept for Apollo 11 (Memo #97, D. Eyles, 16 July 1969, the day of launch). The 0.3-degree P64 deadband is item 8 of Memo #94 (14 July 1969, revision 107, LUMINARY 1B), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"fixnote": "MIT treated this as a known behavior and kept it for Apollo 11 (Memo #97, D. Eyles, 16 July 1969, the day of launch). The 0.3-degree P64 deadband is item 8 of Memo #94 (14 July 1969, revision 107, LUMINARY 1B), after the revision Apollo 11 flew, 99. Apollo 12 flew revision 116.",
 "flown": [
 {
 "program": "Luminary099",
@@ -1084,10 +1091,10 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "status": "flew",
 "title": "A surface alignment that could come out wrong",
 "summary": "In P57, the alignment on the lunar surface, some uses of the Sun, Earth or Moon as sighting targets gave a bad alignment, because two routines shared the same memory.",
-"what": "P57 aligns the guidance platform (the IMU, the computer's fixed sense of direction) while the lunar module sits on the Moon. P57 kept a direction vector in VEC1. VEC1 was declared on the same six words as VMOON, where LOCSAM, the routine that works out where the Sun, Earth and Moon are, stores its result. The report's cause: 'Erasable conflict when LOCSAM, i.e., LSPOS'. It lists the cases: technique 2 with the Sun, Earth or Moon for both sightings, or a star first and then the Sun, Earth or Moon; technique 3 with the Sun, Earth or Moon.",
+"what": "P57 aligns the guidance platform (the IMU, the computer's fixed sense of direction) while the lunar module sits on the Moon. P57 kept a direction vector in VEC1. VEC1 was declared on the same six words as VMOON, where LOCSAM, the routine that works out where the Sun, Earth and Moon are, stores its result. The report gives the cause as 'Erasable conflict when LOCSAM, i.e., LSPOS'. Its cases are technique 2 with the Sun, Earth or Moon for both sightings, or with a star first and then the Sun, Earth or Moon, and technique 3 with the Sun, Earth or Moon.",
 "when": "On the lunar surface, in P57 alignment technique 2 or 3 with the Sun, Earth or Moon as a target.",
-"odds": "The report gives no likelihood; its mission effect reads 'Unknown'. Workaround: key in the Sun or Earth direction under planet code 00, or in technique 2 sight the Sun or Earth first. Recovery: 'Redo alignment'. It was found by reading the code ('Eye ball').",
-"day": "Apollo 11's crew did align the platform on the surface. No document used here says which technique or targets they used, or that an alignment was affected.",
+"odds": "The report gives no likelihood, and its mission effect reads 'Unknown'. The workaround was to key in the Sun or Earth direction under planet code 00, or in technique 2 to sight the Sun or Earth first. The recovery was 'Redo alignment'. It was found by reading the code ('Eye ball').",
+"day": "Not triggered. The crew aligned the platform five times on the surface with P57. The Mission Report lists technique 1 once, technique 2 once and technique 3 three times, and every sighting it lists is on a numbered star (section 9.6 and Table 9.6-I). None is on the Sun, Earth or Moon, so this fault's cases did not come up.",
 "doc": {
 "id": "Software anomaly report LNY-74",
 "author": "D. Millard (MIT/IL)",
@@ -1096,7 +1103,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "quote": "In P57 a bad alignment will result in the following cases: ... For alignment technique 3: If the star code is for Sun, Earth or Moon.",
 "url": "https://www.ibiblio.org/apollo/Documents/LNY-74.pdf"
 },
-"fixnote": "Repaired in LUMINARY revision 100 (Memo #91, 7 July 1969: LNY-74 'repaired by moving the two erasables' VEC1 and VEC2 'to overlay KALCMANU storage'), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"fixnote": "Repaired in LUMINARY revision 100, after the revision Apollo 11 flew, 99 (Memo #91, 7 July 1969: LNY-74 'repaired by moving the two erasables' VEC1 and VEC2 'to overlay KALCMANU storage'). Apollo 12 flew revision 116.",
 "flown": [
 {
 "program": "Luminary099",
@@ -1243,13 +1250,13 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 },
 {
 "n": 7,
-"status": "flew",
+"status": "ran",
 "title": "An altitude readout that lagged in the last phase",
 "summary": "In P66, the final phase of the landing, the altitude on the Noun 60 display changed only every two seconds instead of every second.",
-"what": "In P66 the computer shows Noun 60, three numbers: horizontal velocity, altitude rate and altitude, meant to refresh once a second. The noun table pointed the third number at HCALC instead of HCALC1 ('the wrong erasable register', in the report). So 'R3 (altitude) will be updated only once every two seconds.'",
+"what": "In P66 the computer shows Noun 60, three numbers: horizontal velocity, altitude rate and altitude, meant to refresh once a second. The noun table pointed the third number at HCALC instead of HCALC1 ('the wrong erasable register', in the report). The report's result is 'R3 (altitude) will be updated only once every two seconds.'",
 "when": "P66, the last phase of the landing, flown with the rate of descent set by the commander.",
-"odds": "Whenever P66 ran. The report's mission effect: 'Negligible.' Workaround: key V16N63E on entering P66; Noun 63 shows the same altitude and altitude rate, refreshed once a second.",
-"day": "The flown program had this fault in P66. Apollo 11 was in P66 from 102:43:22 to touchdown at 102:45:40 (Mission Report). The documents do not say whether the crew watched Noun 60 or noticed the slow altitude.",
+"odds": "It ran whenever P66 ran. The report rates the mission effect 'Negligible.' The workaround was to key V16N63E on entering P66. Noun 63 shows the same altitude and altitude rate, refreshed once a second.",
+"day": "Ran. The flown program had this fault in P66, and Apollo 11 was in P66 from 102:43:22 to touchdown at 102:45:40 (Mission Report). The documents do not say whether the crew watched Noun 60 or noticed the slow altitude.",
 "doc": {
 "id": "Software anomaly report LNY-76",
 "author": "C. Schulenberg (MIT/IL)",
@@ -1258,7 +1265,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "quote": "During P66 only R1 (horizontal velocity) and R2 (altitude rate) of noun 60 will be updated at the advertised frequency of once per second. Due to a program error R3 (altitude) will be updated only once every two seconds.",
 "url": "https://www.ibiblio.org/apollo/Documents/LNY-76.pdf"
 },
-"fixnote": "Repaired in LUMINARY revision 102 ('Anomaly LNY-76 was repaired', Memo #91, 7 July 1969), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"fixnote": "Repaired in LUMINARY revision 102, after the revision Apollo 11 flew, 99 (Memo #91, 7 July 1969: 'Anomaly LNY-76 was repaired'). Apollo 12 flew revision 116.",
 "flown": [
 {
 "program": "Luminary099",
@@ -1289,7 +1296,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 [
 724,
 726,
-"noun 60: the altitude line reads HCALC"
+"Noun 60: the altitude line reads HCALC"
 ]
 ]
 }
@@ -1334,8 +1341,8 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "title": "A stray downward jet pulse in ascent",
 "summary": "In powered ascent from the Moon, a coding slip in the autopilot could fire one or two short pulses of a downward-pushing jet.",
 "what": "During the climb from the Moon the autopilot fires small RCS jets (the reaction control thrusters) to hold attitude. Its ERRTEST step asks whether the attitude error, E, is three degrees beyond the deadband, which calls for maximum jets. Its branch instruction (CCS) has four ways out; when E was exactly zero (+0 or -0) the code skipped subtracting the 3 degrees. If FIREDB was also negative, the autopilot could enter the 'MAXJETS' section 'and command an unwanted 2 jet firing about the axis' (the report). The report says FIREDB < 0 'can occur only if ABSAOS > 11.25°/sec²' (an acceleration term) and two other quantities share a sign.",
-"when": "Powered ascent from the lunar surface, with an off-nominal centre of gravity.",
-"odds": "'For nominal mission anomaly will not occur.' In the off-nominal case, '1 or 2 extra firings of a downward forcing jet may occur during 430-second powered ascent', costing about .09 ft/s or '.05 lbs of fuel'. It was found in a simulated ascent with the centre of gravity drifting off the ascent engine's thrust axis, to about 2.5 inches by cutoff.",
+"when": "Powered ascent from the lunar surface, with an off-nominal center of gravity.",
+"odds": "On a normal flight it could not happen. The report says, 'For nominal mission anomaly will not occur.' In the off-nominal case, '1 or 2 extra firings of a downward forcing jet may occur during 430-second powered ascent', costing about 0.09 ft/s or '.05 lbs of fuel'. It was found in a simulated ascent with the center of gravity drifting off the ascent engine's thrust axis, to about 2.5 inches by cutoff.",
 "day": "The report says it would not occur on a nominal mission. No document used here reports such a firing during Apollo 11's ascent.",
 "doc": {
 "id": "Software anomaly report LNY-69",
@@ -1345,7 +1352,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "quote": "A spurious commanded firing of a downward forcing RCS jet in powered ascent.",
 "url": "https://www.ibiblio.org/apollo/Documents/LNY-69.pdf"
 },
-"fixnote": "Repaired in LUMINARY revision 101 ('Anomaly LNY-69 was repaired', Memo #91, 7 July 1969), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"fixnote": "Repaired in LUMINARY revision 101, after the revision Apollo 11 flew, 99 (Memo #91, 7 July 1969: 'Anomaly LNY-69 was repaired'). Apollo 12 flew revision 116.",
 "flown": [
 {
 "program": "Luminary099",
@@ -1436,9 +1443,9 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "status": "flew",
 "title": "An alarm light that would not stay off",
 "summary": "If the landing radar's antenna failed to reach its second position and the crew dismissed the 523 alarm, another check kept lighting the program alarm every two seconds.",
-"what": "The landing radar antenna is moved to position 2 during the descent. If the computer gets no sign that it arrived, the repositioning routine shows priority alarm 523. Keying V32E to that display was meant to end R12, the landing-radar routine, and its alarms. In the flown code V32E just ended the job, while Servicer kept checking the antenna position on every pass and, finding it wrong, raised alarm 511. The report: '511 is not a prio alarm, but it does turn on the program alarm light every 2 seconds.' The crew then 'cannot tell what is causing the program alarm light.'",
+"what": "The landing radar antenna is moved to position 2 during the descent. If the computer gets no sign that it arrived, the repositioning routine shows priority alarm 523. Keying V32E to that display was meant to end R12, the landing-radar routine, and its alarms. In the flown code V32E just ended the job, while Servicer kept checking the antenna position on every pass and, finding it wrong, raised alarm 511. The report says, '511 is not a prio alarm, but it does turn on the program alarm light every 2 seconds.' The crew then 'cannot tell what is causing the program alarm light.'",
 "when": "Descent, only if the landing radar antenna failed to reach position 2.",
-"odds": "The report gives no likelihood; it needs a failed antenna move. Avoidance: 'Don't try to land without LR in position 2.' Recovery: a keyboard entry (V21N01) that sets the LRBYPASS flag 'and stops all use of LR'. It was found on a landing run in the Cape LMS, the lunar module simulator, reported by Bob Pearson.",
+"odds": "The report gives no likelihood, and the fault needs a failed antenna move. To avoid it, the report says, 'Don't try to land without LR in position 2.' To recover, the crew makes a keyboard entry (V21N01) that sets the LRBYPASS flag 'and stops all use of LR'. It was found on a landing run in the Cape LMS, the lunar module simulator. The report names Bob Pearson as the person who reported it and says nothing more about him.",
 "day": "No document used here reports a 523 alarm on Apollo 11. The alarms in the descent were 1201 and 1202 (Mission Report).",
 "doc": {
 "id": "Software anomaly report LNY-72",
@@ -1448,7 +1455,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "quote": "Unfortunately, there is another check of the antenna position discretes in coding which is not terminated by the V32E response to the priority display of 523. This check turns on the program alarm light and stores alarm code 511.",
 "url": "https://www.ibiblio.org/apollo/Documents/LNY-72.pdf"
 },
-"fixnote": "Repaired in LUMINARY revision 100 ('Anomaly LNY-72 was repaired', Memo #91, 7 July 1969). For Apollo 11, which flew revision 99, the report's disposition was a 'Program note in LUMINARY 1A'. The code was then rewritten under PCR 839 (revision 108, Memo #103), and a bug in that rewrite was corrected in revision 116 (Memo #107); the Apollo 12 code shown is that last version. Apollo 12 flew revision 116.",
+"fixnote": "Repaired in LUMINARY revision 100 ('Anomaly LNY-72 was repaired', Memo #91, 7 July 1969). For Apollo 11, which flew revision 99, the report's disposition was a 'Program note in LUMINARY 1A'. The code was then rewritten under program change request (PCR) 839 (revision 108, Memo #103). A bug in that rewrite was corrected in revision 116 (Memo #107), and the Apollo 12 code shown is that last version. Apollo 12 flew revision 116.",
 "flown": [
 {
 "program": "Luminary099",
@@ -1645,9 +1652,9 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "status": "flew",
 "title": "A restart in the middle of a radar mark",
 "summary": "A restart while the computer was folding a rendezvous-radar measurement into its navigation could give a wrong update to its position and velocity record.",
-"what": "In P20 (rendezvous navigation) and P22, the computer takes rendezvous-radar marks, a shaft and a trunnion angle, and uses each to correct the state vector, its position-and-velocity record. A restart, a reset by hardware or software, resumes work from the last restart point. In the flown code each angle's processing called RADARANG, which sets index register X1, and then set a restart point (GRP2PC). The report's cause: 'An Index Register is not properly Restart protected.' The crew might see Noun 49, the display that asks them to accept a state-vector update, 'when it shouldn't have (this may or may not happen)'.",
+"what": "In P20 (rendezvous navigation) and P22, the computer takes rendezvous-radar marks, a shaft and a trunnion angle, and uses each to correct the state vector, its position-and-velocity record. A restart, a reset by hardware or software, resumes work from the last restart point. In the flown code each angle's processing called RADARANG, which sets index register X1, and then set a restart point (GRP2PC). The report gives the cause as 'An Index Register is not properly Restart protected.' The crew might see Noun 49, the display that asks them to accept a state-vector update, 'when it shouldn't have (this may or may not happen)'.",
 "when": "Rendezvous navigation (P20, or P22), only if a restart came while a mark was being incorporated.",
-"odds": "The report gives no likelihood. It was found in a Luminary 69 level-6 test of a rendezvous, where selecting another program (V37) while P20 ran caused it. Avoidance: do not select another program while P20 is incorporating a mark. Recovery: 'If a Noun 49 Display occurs following a Restart, key in Recycle to reject the mark.'",
+"odds": "The report gives no likelihood. It was found in a Luminary 69 level-6 test of a rendezvous, where selecting another program (V37) while P20 ran caused it. To avoid it, the crew does not select another program while P20 is incorporating a mark. The recovery reads, 'If a Noun 49 Display occurs following a Restart, key in Recycle to reject the mark.'",
 "day": "No document used here reports a restart during rendezvous navigation on Apollo 11. The restarts that are documented came with the 1201 and 1202 alarms in the descent.",
 "doc": {
 "id": "Software anomaly report LNY-61",
@@ -1657,7 +1664,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "quote": "If a Restart (Hardware or Software) occurs during the Trunnion or Shaft incorporations of P20 Rendezvous Navigation (or P22), an incorrect State Vector Update can occur.",
 "url": "https://www.ibiblio.org/apollo/Documents/LNY-61.pdf"
 },
-"fixnote": "Memo #91 (7 July 1969) says only 'Anomalies LNY-61 and LNY-71 were repaired' in LUMINARY revision 100; the change shown is matched to this report by its cause, not named in the memo. Not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"fixnote": "Memo #91 (7 July 1969) says only 'Anomalies LNY-61 and LNY-71 were repaired' in LUMINARY revision 100; the change shown is matched to this report by its cause, not named in the memo. Revision 100 came after the revision Apollo 11 flew, 99. Apollo 12 flew revision 116.",
 "flown": [
 {
 "program": "Luminary099",
@@ -1848,9 +1855,9 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "status": "flew",
 "title": "Radar test and tracking in the same memory",
 "summary": "Running a radar test routine while P25 was tracking the command module could upset the program, because both used the same memory.",
-"what": "R04 and R77 are radar test routines (the report's run: 'enter R04 or R77 to read radar data'). P25 points the lunar module at the command module and holds that tracking attitude. The report's cause: 'Erasable overlay between R65 and R04, R77.' In the flown memory map, LPS20.1's storage for the LM's position and velocity (LMPOS, LMVEL; the Apollo 12 listing notes LPS20.1 is 'CALLED BY R65') sat on the same words as the radar-test storage: 'LMPOS EQUALS RTSTDEX'. The result: 'Indeterminate Program behavior'.",
+"what": "R04 and R77 are radar test routines (the report's run: 'enter R04 or R77 to read radar data'). P25 points the lunar module at the command module and holds that tracking attitude. The report gives the cause as 'Erasable overlay between R65 and R04, R77.' In the flown memory map, LPS20.1 stored the LM's position and velocity (LMPOS, LMVEL) on the same words as the radar-test storage, through the line 'LMPOS EQUALS RTSTDEX'. The Apollo 12 listing notes that LPS20.1 is 'CALLED BY R65'. The report calls the result 'Indeterminate Program behavior'.",
 "when": "Only if R04 or R77 was started while P25 was tracking.",
-"odds": "The report gives no likelihood. The crew would see 'Anomalous program behavior; perhaps a restart.' Avoidance: 'Do not enter R04 or R77 with P25 running.'",
+"odds": "The report gives no likelihood. The crew would see 'Anomalous program behavior; perhaps a restart.' To avoid it, the report says, 'Do not enter R04 or R77 with P25 running.'",
 "day": "No document used here says R04 or R77 was run during P25 on Apollo 11.",
 "doc": {
 "id": "Software anomaly report LNY-66",
@@ -1860,7 +1867,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "quote": "Indeterminate Program behavior occurs when R04 or R77 is run simultaneously with P25.",
 "url": "https://www.ibiblio.org/apollo/Documents/LNY-66.pdf"
 },
-"fixnote": "Repaired in LUMINARY revision 100 (Memo #91, 7 July 1969: LNY-66 'repaired by moving' RTSTDEX, RTSTMAX, RTSTBASE, RTSTLOC, RSAMPDT and RFAILCNT 'to unshared memory'), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"fixnote": "Repaired in LUMINARY revision 100, after the revision Apollo 11 flew, 99 (Memo #91, 7 July 1969: LNY-66 'repaired by moving' RTSTDEX, RTSTMAX, RTSTBASE, RTSTLOC, RSAMPDT and RFAILCNT 'to unshared memory'). Apollo 12 flew revision 116.",
 "flown": [
 {
 "program": "Luminary099",
@@ -1973,9 +1980,9 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "status": "flew",
 "title": "Abort programs that kept the wrong deadband",
 "summary": "After one display sequence late in a descent, the abort program P71 could fly with a 0.3- or 5-degree attitude deadband instead of the nominal 1 degree.",
-"what": "P70 and P71 abort a landing and climb back to orbit, P70 on the descent engine and P71 on the ascent engine. The deadband is how far attitude may drift before the autopilot fires jets. The abort programs never set it; they kept whatever was in force. The report's sequence: P70 selected so late that the descent fuel runs out, a flashing V97N63 (engine failure), ENTER, a flashing V99N63, then ENTER again, which restores the deadband last set by the crew through R03 (V48), '.3 degrees or 5 degrees'. 'If P71 is selected now, it will run with one of these deadbands rather than the nominal 1 degree.'",
+"what": "P70 and P71 abort a landing and climb back to orbit, P70 on the descent engine and P71 on the ascent engine. The deadband is how far attitude may drift before the autopilot fires jets. The abort programs never set it; they kept whatever was in force. In the report's sequence, P70 is selected so late that the descent fuel runs out. The crew answers a flashing V97N63 (engine failure) with ENTER, then a flashing V99N63 with ENTER again. The second ENTER restores the deadband the crew last set through R03 (V48), '.3 degrees or 5 degrees'. The report goes on, 'If P71 is selected now, it will run with one of these deadbands rather than the nominal 1 degree.'",
 "when": "A late abort: P70 with the descent fuel running out, then P71, after that display sequence.",
-"odds": "The report gives no likelihood; it arises only in that procedure. Effect: P71 'would ... probably either have a greater-than-nominal RCS fuel expenditure, if the .3 degree deadband is specified, or greater-than-nominal cutoff errors, if the 5 degree deadband is specified.' Avoidance: look at the residuals with V16N85E instead. Recovery: key the deadband in with V21N01.",
+"odds": "The report gives no likelihood, and the fault arises only in that procedure. The report says P71 'would ... probably either have a greater-than-nominal RCS fuel expenditure, if the .3 degree deadband is specified, or greater-than-nominal cutoff errors, if the 5 degree deadband is specified.' To avoid it, the crew looks at the residuals with V16N85E instead. To recover, they key the deadband in with V21N01.",
 "day": "Apollo 11 landed at 102:45:40 without an abort (Mission Report), so P70 and P71 were not used in the descent.",
 "doc": {
 "id": "Software anomaly report LNY-62",
@@ -1985,7 +1992,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "quote": "Thus the anomaly is that if the astronaut uses the above-mentioned procedure to obtain a display of his residuals (Noun 85), a subsequent selection of P71 will cause the abort program to execute with an off-nominal deadband.",
 "url": "https://www.ibiblio.org/apollo/Documents/LNY-62.pdf"
 },
-"fixnote": "Repaired in LUMINARY revision 100 ('Anomaly LNY-62 was repaired', Memo #91, 7 July 1969), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"fixnote": "Repaired in LUMINARY revision 100, after the revision Apollo 11 flew, 99 (Memo #91, 7 July 1969: 'Anomaly LNY-62 was repaired'). Apollo 12 flew revision 116.",
 "flown": [
 {
 "program": "Luminary099",
@@ -2065,19 +2072,19 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "status": "flew",
 "title": "A landing program that could die before it began",
 "summary": "Grossly bad starting data could make P63's ignition algorithm exit abnormally, leaving P63 dead behind a frozen display.",
-"what": "When P63 is selected, an ignition algorithm works out when to light the descent engine, calling the landing guidance as a subroutine. In the flown program that path also ran the guidance's phase-switching logic. Bad starting conditions could satisfy the switching test, advance the phase indices, and make the guidance exit 'using a path appropriate to the powered part of the phase: the strange display is posted, then TCF ENDOFJOB.' The crew sees a non-flashing V06N63 instead of the flashing V06N61, and 'in fact P63 is dead, although 63 remains in the mode lights.'",
+"what": "When P63 is selected, an ignition algorithm works out when to light the descent engine, calling the landing guidance as a subroutine. In the flown program that path also ran the guidance's phase-switching logic. Bad starting conditions could satisfy the switching test and advance the phase indices. The guidance would then exit 'using a path appropriate to the powered part of the phase: the strange display is posted, then TCF ENDOFJOB.' The crew sees a non-flashing V06N63 instead of the flashing V06N61. Eyles's memo adds, 'in fact P63 is dead, although 63 remains in the mode lights.'",
 "when": "At P63 selection, before ignition, only with grossly bad initial conditions.",
-"odds": "'This phenomenon has frequently been observed on NASA and Grumman simulators.' Eyles calls it 'innocuous'. Recovery: 'correct the initial conditions if you can and reselect the program.'",
+"odds": "It was common in simulators. Eyles's memo says, 'This phenomenon has frequently been observed on NASA and Grumman simulators.' He calls it 'innocuous'. His recovery is to 'correct the initial conditions if you can and reselect the program.'",
 "day": "P63 went on to ignition at 102:33:05 (Mission Report). No document used here reports the abnormal exit on Apollo 11.",
 "doc": {
 "id": "LUMINARY Memo #80 (ACB L2)",
 "author": "D. Eyles",
 "date": "24 April 1969",
 "title": "Abnormal Exit from Landing Ignition Algorithm",
-"quote": "Grossly bad initial conditions can cause the landing igntion algorithm to terminate abnormally. This phenomenon has frequently been observed on NASA and Grumman simulators.",
+"quote": "Grossly bad initial conditions can cause the landing igntion algorithm to terminate abnormally. ... This phenomenon has frequently been observed on NASA and Grumman simulators.",
 "url": "https://www.ibiblio.org/apollo/Documents/LUM80_text.pdf"
 },
-"fixnote": "Assembly Control Board request L2, implemented in LUMINARY revision 102 'to prevent the possibility of taking the abnormal exit from the P63 ignition algorithm that is described in LUMINARY Memo #80' (Memo #91, 7 July 1969), not in the program Apollo 11 flew. Apollo 11 flew revision 99; Apollo 12 flew revision 116.",
+"fixnote": "Assembly Control Board request L2 went into LUMINARY revision 102, after the revision Apollo 11 flew, 99. Memo #91 (7 July 1969) gives its purpose as 'to prevent the possibility of taking the abnormal exit from the P63 ignition algorithm that is described in LUMINARY Memo #80'. Apollo 12 flew revision 116.",
 "flown": [
 {
 "program": "Luminary099",
@@ -2287,11 +2294,11 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "n": 14,
 "status": "seen",
 "title": "The radar that stole the computer's time",
-"summary": "The rendezvous radar's angle counters stole about 13% of the computer's time during the landing, behind the 1201 and 1202 alarms; the flown program had no defense, and the defense came three days after the landing.",
-"what": "The rendezvous radar, switched on but not in use during the descent, reported its antenna angles to the computer through counters. With the radar's mode switch away from its computer setting, the counters' power ran out of step with the computer's, so they ticked constantly, and every tick took a memory cycle from whatever the computer was doing. In the flown program, the timer routine's NORRGMON step is only another name for the next autopilot step, so nothing stopped the counters.",
+"summary": "The rendezvous radar's angle counters stole about 13% of the computer's time during the landing, and that drain is behind the 1201 and 1202 alarms. The flown program had no defense. The change request for one was written three days after the landing, and the change was in the program by Memo #103 of 6 August 1969.",
+"what": "The rendezvous radar, switched on but not in use during the descent, reported its antenna angles to the computer through counters. With the radar's mode switch away from its computer setting, the counters' power ran out of step with the computer's. The counters then ticked constantly, and every tick took a memory cycle from whatever the computer was doing. In the flown program, the timer routine's NORRGMON step is only another name for the next autopilot step, so nothing stopped the counters.",
 "when": "Any time the rendezvous radar was powered with its mode switch out of the computer setting; on Apollo 11, the powered descent.",
-"odds": "It happened. The fault began in the interface document between the radar electronics and the computer; it had been seen in ground tests of an earlier lunar module and written up, but not corrected (Program Alarm has the sources).",
-"day": "Happened. The stolen time, about 13% of the machine, is behind the five 1201 and 1202 alarms between 102:38:22 and 102:42:58. Program Alarm tells that story.",
+"odds": "It happened. The fault began in the interface document between the guidance system and Grumman's attitude-control electronics (the ATCA), whose power fed the radar's angle sensors. It had been seen in ground tests of an earlier lunar module and written up, but not corrected (the post [Program Alarm](../blog/04-program-alarm.html) has the sources).",
+"day": "Happened. The stolen time, about 13% of the machine, is behind the five 1201 and 1202 alarms between 102:38:22 and 102:42:58. The post [Program Alarm](../blog/04-program-alarm.html) tells that story.",
 "doc": {
 "id": "LUMINARY Memo #103 (PCR 848)",
 "author": "C. Schulenberg",
@@ -2300,7 +2307,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 "quote": "PCR 848 was implemented. (Prevent RR ECDUs from Stealing LGC Memory Cycles).",
 "url": "https://www.ibiblio.org/apollo/Documents/LUM103_text.pdf"
 },
-"fixnote": "Eyles wrote the change request, PCR 848, dated 23 July 1969, three days after the landing. Memo #103 lists it as implemented in the revisions 108-113 batch; Apollo 12 flew revision 116.",
+"fixnote": "Don Eyles wrote the change request, PCR 848, dated 23 July 1969, three days after the landing. Memo #103 lists it as implemented in the revisions 108-113 batch; Apollo 12 flew revision 116.",
 "flown": [
 {
 "program": "Luminary099",
@@ -2371,24 +2378,39 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 <script>
 {
 const B = window.BUGS, $ = id => document.getElementById(id);
-const FILTERS = [['all', 'All'], ['seen', 'Happened on Apollo 11'], ['flew', 'Flew, never triggered'], ['waived', 'Known, left in']];
-const STATUS = {seen: 'Happened on Apollo 11', flew: 'Flew on Apollo 11, never triggered', waived: 'Known, left in for Apollo 11'};
+const FILTERS = [['all', 'All'], ['seen', 'Happened on Apollo 11'], ['ran', 'Ran, effect not recorded'], ['flew', 'Flew, never triggered'], ['waived', 'Known, left in']];
+const STATUS = {seen: 'Happened on Apollo 11', ran: 'Ran on Apollo 11, effect not recorded', flew: 'Flew on Apollo 11, never triggered', waived: 'Known, left in for Apollo 11'};
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Notes are plain text; the one piece of markup allowed in spec.json is a link written [text](url).
+const rich = s => esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 const two = n => String(n).padStart(2, '0');
 const GH = 'https://github.com/virtualagc/virtualagc/blob/b2608ca/';
 const PROG = {Luminary099: 'Luminary 099, Apollo 11 lunar module', Comanche055: 'Comanche 055, Apollo 11 command module',
   Luminary116: 'Luminary 116, Apollo 12 lunar module', Comanche067: 'Comanche 067, Apollo 12 command module',
   Luminary131: 'Luminary 131, first Apollo 13 release'};
-let filt = 'all', cur = 1, view = 'flown';
+const FIRST = 1;   // the bug shown when the address names none
+let filt = 'all', cur = 0, view = 'flown';
 
 const shown = () => B.filter(b => filt === 'all' || b.status === filt);
 function drawCats() {
   $('cats').innerHTML = FILTERS.map(([k, l]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (k === filt) + '">' + esc(l) + ' (' + (k === 'all' ? B.length : B.filter(b => b.status === k).length) + ')</button>').join('');
 }
 function drawList() {
-  const s = shown();
+  const s = shown(), had = $('list').contains(document.activeElement);
   $('list').innerHTML = s.map(b => '<li><a href="#bug-' + b.n + '" data-n="' + b.n + '"' + (b.n === cur ? ' aria-current="true"' : '') + '><b>' + two(b.n) + '</b><span>' + esc(b.title) + '<small>' + esc(STATUS[b.status]) + '</small></span></a></li>').join('');
   $('sel').innerHTML = s.map(b => '<option value="' + b.n + '"' + (b.n === cur ? ' selected' : '') + '>' + two(b.n) + '  ' + esc(b.title) + '</option>').join('');
+  const a = $('list').querySelector('[aria-current=true]');
+  if (had && a) a.focus({preventScroll: true});
+  railTo();
+}
+// Keep the rail no taller than the part of the window it is in, and scroll it so the current bug is near its top.
+function fitRail() { const r = $('rail'); if (r.offsetParent) r.style.maxHeight = Math.max(160, innerHeight - Math.max(12, r.getBoundingClientRect().top) - 12) + 'px'; }
+function railTo() {
+  const a = $('list').querySelector('[aria-current=true]'), r = $('rail');
+  if (!a || !r.clientHeight) return;
+  fitRail();
+  const d = a.getBoundingClientRect().top - r.getBoundingClientRect().top;
+  if (d < 0 || d > r.clientHeight - a.offsetHeight) r.scrollTop += d - a.offsetHeight;
 }
 function listing(p) {
   const tags = {}; p.hl.forEach(([a, , label]) => { tags[a] = label; });
@@ -2396,7 +2418,9 @@ function listing(p) {
   const a = Math.min(...p.hl.map(h => h[0])), z = Math.max(...p.hl.map(h => h[1]));
   const rows = p.code.map((t, k) => {
     const h = t.indexOf('#'), code = h < 0 ? t : t.slice(0, h), com = h < 0 ? '' : t.slice(h), no = p.first + k;
-    return (tags[no] ? '<span class="ln"><em></em><span class="tag">' + esc(tags[no]) + '</span></span>' : '') +
+    const tag = tags[no] ? '<span class="ln"><em></em><span class="tag">' + esc(tags[no]) + '</span></span>' : '';
+    if (/^\s*##/.test(t)) return tag;   // a modern Virtual AGC annotation, not 1969 code: leave it out, keep the line numbers
+    return tag +
       '<span class="ln' + (lit(no) ? ' hit' : '') + '"><em>' + no + '</em><span>' + esc(code) + '<span class="c">' + esc(com) + '</span></span></span>';
   }).join('');
   return '<p class="where"><b>' + esc(PROG[p.program] || p.program) + '</b>, ' + esc(p.file) + ' · <a href="' + GH + p.program + '/' + encodeURI(p.file) + '#L' + a + '-L' + z + '" target="_blank" rel="noopener">' + (z > a ? 'lines ' + a + '-' + z : 'line ' + a) + ' on GitHub</a></p><div class="listing"><pre>' + rows + '</pre></div>';
@@ -2407,34 +2431,60 @@ function drawCode(b) {
   $('code').innerHTML = parts.map(listing).join('');
   $('t-flown').setAttribute('aria-selected', view === 'flown'); $('t-fix').setAttribute('aria-selected', view === 'fix');
   $('t-fix').disabled = !b.fix.length;
-  $('fixnote').hidden = view !== 'fix' || !b.fixnote; $('fixnote').textContent = b.fixnote || '';
+  $('fixnote').hidden = view !== 'fix' || !b.fixnote; $('fixnote').innerHTML = rich(b.fixnote || '');
 }
-function show(n) {
-  const b = B.find(x => x.n === n) || shown()[0]; cur = b.n;
+function say(t) { $('msg').textContent = t; $('msg').hidden = !t; }
+// Scroll this window (never a page that embeds it) so the top of the card is on screen.
+function toCard() { const t = $('card').getBoundingClientRect().top; if (t < 0 || t > innerHeight * .5) scrollTo(0, scrollY + t - 8); }
+// how: 'push' = the reader picked this bug (new history entry, so Back returns to the one before);
+// 'replace' = fill in the address on first load; otherwise leave the address alone.
+function show(n, how) {
+  const b = B.find(x => x.n === n) || B.find(x => x.n === FIRST); cur = b.n;
+  if (filt !== 'all' && b.status !== filt) { filt = 'all'; drawCats(); }
   if (!b.fix.length) view = 'flown';
   $('num').textContent = two(b.n);
   $('status').textContent = STATUS[b.status]; $('status').className = 'status ' + b.status;
-  $('title').textContent = b.title; $('summary').textContent = b.summary;
-  ['what', 'when', 'odds', 'day'].forEach(k => { $(k).textContent = b[k]; });
+  $('title').textContent = b.title; $('summary').innerHTML = rich(b.summary);
+  $('whath').textContent = b.status === 'seen' ? 'What went wrong' : 'What could go wrong';
+  ['what', 'when', 'odds', 'day'].forEach(k => { $(k).innerHTML = rich(b[k]); });
   $('quote').textContent = b.doc.quote;
   $('cite').innerHTML = esc(b.doc.author) + ', ' + esc(b.doc.date) + ', <a href="' + esc(b.doc.url) + '" target="_blank" rel="noopener">' + esc(b.doc.id) + '</a>';
   drawCode(b); drawList();
-  if (location.hash !== '#bug-' + b.n) history.replaceState(null, '', '#bug-' + b.n);
+  const h = '#bug-' + b.n;
+  if (how === 'push') { if (location.hash !== h) history.pushState(null, '', h); say(''); toCard(); }
+  else if (how === 'replace' && location.hash !== h) history.replaceState(null, '', h);
 }
-function step(d) { const s = shown(); const k = s.findIndex(b => b.n === cur); view = 'flown'; show(s[(k + d + s.length) % s.length].n); }
-function fromHash() { const m = /^#bug-(\d+)$/.exec(location.hash); if (m && B.some(b => b.n === +m[1])) { show(+m[1]); return true; } return false; }
+function pick(n) { view = 'flown'; show(n, 'push'); }
+function step(d) { const s = shown(); const k = s.findIndex(b => b.n === cur); pick(s[(k + d + s.length) % s.length].n); }
+// Read the address: on load, on Back/Forward and when the hash is edited.
+function sync(first) {
+  const m = /^#bug-(.*)$/.exec(location.hash), n = m && /^\d+$/.test(m[1]) ? +m[1] : NaN;
+  if (B.some(b => b.n === n)) {
+    if (n !== cur) { view = 'flown'; show(n); }
+    say('');
+    if (first && matchMedia('(max-width:820px)').matches) toCard();
+    return;
+  }
+  if (first || !location.hash) show(first ? FIRST : cur || FIRST, location.hash ? '' : 'replace');
+  if (m) say('No bug ' + m[1] + '; showing bug ' + cur + '.');
+}
 
-$('cats').addEventListener('click', ev => { const t = ev.target.closest('button'); if (!t) return; filt = t.dataset.k; drawCats(); const s = shown(); if (s.length) show(s.some(b => b.n === cur) ? cur : s[0].n); });
-$('list').addEventListener('click', ev => { const a = ev.target.closest('a'); if (!a) return; ev.preventDefault(); view = 'flown'; show(+a.dataset.n); });
-$('sel').addEventListener('change', ev => { view = 'flown'; show(+ev.target.value); });
+$('cats').addEventListener('click', ev => { const t = ev.target.closest('button'); if (!t) return; filt = t.dataset.k; drawCats(); const s = shown(); if (!s.length) return;
+  if (s.some(b => b.n === cur)) drawList(); else pick(s[0].n); });
+$('list').addEventListener('click', ev => { const a = ev.target.closest('a'); if (!a) return; ev.preventDefault(); pick(+a.dataset.n); });
+$('list').addEventListener('keydown', ev => { const a = ev.target.closest('a'); if (a && ev.key === ' ') { ev.preventDefault(); pick(+a.dataset.n); } });
+$('sel').addEventListener('change', ev => pick(+ev.target.value));
 $('t-flown').addEventListener('click', () => { view = 'flown'; show(cur); });
 $('t-fix').addEventListener('click', () => { view = 'fix'; show(cur); });
 $('prev').addEventListener('click', () => step(-1));
 $('next').addEventListener('click', () => step(1));
 document.addEventListener('keydown', ev => { if (/INPUT|SELECT/.test(ev.target.tagName)) return; if (ev.key === 'ArrowLeft') step(-1); if (ev.key === 'ArrowRight') step(1); });
-window.addEventListener('hashchange', fromHash);
+window.addEventListener('hashchange', () => sync(false));
+window.addEventListener('popstate', () => sync(false));
+window.addEventListener('scroll', fitRail, {passive: true});
+window.addEventListener('resize', railTo);
 drawCats();
-if (!fromHash()) show(B[0].n);
+sync(true);
 }
 </script>
 </body>

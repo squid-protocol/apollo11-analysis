@@ -6,7 +6,7 @@
 "program": "Luminary099",
 "file": "PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
 "line": 46,
-"blurb": "The keyboard and display code the astronauts used (the DSKY) is officially called the pinball game. Its alarms send you to a routine called POODOO.",
+"blurb": "The code for the astronauts' keyboard and display (the DSKY) is officially called the pinball game. Its alarms send you to a routine called POODOO.",
 "also": {
 "program": "Comanche055",
 "file": "PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
@@ -48,7 +48,7 @@
 "program": "Luminary099",
 "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
 "line": 911,
-"blurb": "The automatic burn entry, P40AUTO, greets whoever enters it...",
+"blurb": "The automatic burn entry, P40AUTO, greets whoever enters it. It says goodbye 21 lines later.",
 "also": null,
 "first": 899,
 "code": [
@@ -86,7 +86,7 @@
 "program": "Luminary099",
 "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
 "line": 932,
-"blurb": "...and 21 lines later sees them out, like a shop door.",
+"blurb": "The automatic burn entry, P40AUTO, greets its caller on the way in. Twenty-one lines later it sees the caller out like a shopkeeper.",
 "also": null,
 "first": 920,
 "code": [
@@ -162,7 +162,7 @@
 "program": "Luminary099",
 "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
 "line": 168,
-"blurb": "The routine itself, not just the file title. Engine-burn restarts come back here.",
+"blurb": "BURNBABY is also the name of a routine in the ignition file, 'BURN, BABY, BURN'. Engine-burn restarts come back here.",
 "also": null,
 "first": 156,
 "code": [
@@ -200,7 +200,7 @@
 "program": "Luminary099",
 "file": "ALARM_AND_ABORT.agc",
 "line": 138,
-"blurb": "BAILOUT is where the 1201/1202 alarms go: it restarts the software rather than crashing. POODOO, 17 lines down, is the harder abort.",
+"blurb": "BAILOUT restarts the software instead of crashing. In Comanche the 1201 and 1202 alarms come here. In Luminary they go to its twin, BAILOUT1, lower in the same file. POODOO, 17 lines down, is the harder abort.",
 "also": {
 "program": "Comanche055",
 "file": "ALARM_AND_ABORT.agc",
@@ -242,7 +242,7 @@
 "program": "Luminary099",
 "file": "ALARM_AND_ABORT.agc",
 "line": 187,
-"blurb": "As in 'it's curtains': the end-of-the-line alarm routine.",
+"blurb": "As in 'it's curtains'. The routine is milder than its name. It raises alarm 217 and goes back to the code that called it ('RETURN TO USER').",
 "also": {
 "program": "Comanche055",
 "file": "ALARM_AND_ABORT.agc",
@@ -326,7 +326,7 @@
 "program": "Luminary099",
 "file": "FRESH_START_AND_RESTART.agc",
 "line": 651,
-"blurb": "Go to P00, the idle program. The family also has POOHCHK and VNPOOH.",
+"blurb": "Go to P00, the idle program. The family also has CHKPOOH and VNPOOH.",
 "also": {
 "program": "Comanche055",
 "file": "FRESH_START_AND_RESTART.agc",
@@ -410,7 +410,7 @@
 "program": "Luminary099",
 "file": "IMU_PERFORMANCE_TESTS_4.agc",
 "line": 317,
-"blurb": "A wait loop in the inertial platform tests. Comanche keeps it in one calibration file; Luminary split that file in two.",
+"blurb": "A wait loop in the inertial platform tests. Comanche keeps it in one calibration file; Luminary has that material in two.",
 "also": {
 "program": "Comanche055",
 "file": "IMU_CALIBRATION_AND_ALIGNMENT.agc",
@@ -536,7 +536,7 @@
 "program": "Luminary099",
 "file": "P51-P53.agc",
 "line": 577,
-"blurb": "Not magic: checks whether the Earth, Sun or Moon blocks (occults) a navigation star.",
+"blurb": "Checks whether the Earth, Sun or Moon blocks (occults) a navigation star. The name is the astronomer's word for that.",
 "also": {
 "program": "Comanche055",
 "file": "P51-P53.agc",
@@ -692,7 +692,7 @@
 "program": "Luminary099",
 "file": "INTEGRATION_INITIALIZATION.agc",
 "line": 882,
-"blurb": "Not a function but a flag: 'this vehicle is orbiting the Moon'. AVETOMID, the routine that hands over from a burn to coasting, branches on it (BON MOONTHIS). In Luminary MOONTHIS EQUALS LMOONFLG; in Comanche it is CMOONFLG.",
+"blurb": "MOONTHIS is a flag that means 'this vehicle is orbiting the Moon'. AVETOMID, the routine that hands over from a burn to coasting, branches on it (BON MOONTHIS). In Luminary MOONTHIS EQUALS LMOONFLG; in Comanche it is CMOONFLG.",
 "also": null,
 "first": 870,
 "code": [
@@ -772,7 +772,7 @@
 "program": "Luminary099",
 "file": "FRESH_START_AND_RESTART.agc",
 "line": 189,
-"blurb": "The restart code's clean-up routine, as in the cleaning product. Its relatives are P00KLEAN and V37KLEAN, and it shares the file with ENEMA.",
+"blurb": "The restart code's clean-up routine, as in the cleaning product. Its relatives are POOKLEAN and V37KLEAN, and it shares the file with ENEMA.",
 "also": {
 "program": "Comanche055",
 "file": "FRESH_START_AND_RESTART.agc",
@@ -814,7 +814,7 @@
 "program": "Luminary099",
 "file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
 "line": 1184,
-"blurb": "A label with an apostrophe in it, in the landing guidance. The comment that jumps to it reads 'COUNT 'EM, RESET RUPT, TERMINATE'.",
+"blurb": "A label with an apostrophe in it, in the landing guidance. The comment on the jump to it reads 'COUNT 'EM, RESET RUPT, TERMINATE'.",
 "also": null,
 "first": 1172,
 "code": [
@@ -852,7 +852,7 @@
 "program": "Luminary099",
 "file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
 "line": 1171,
-"blurb": "Two counters in P64, the part of the landing where the commander can click the hand controller to move the landing point, are named ELVIRA and ZERLINA: probably the two women Don Giovanni pursues in Mozart's opera. 'HAS ZERLINA REACHED ZERO YET?' Nobody wrote down why.",
+"blurb": "P64 is the part of the landing where the commander can click the hand controller to move the landing point. Two of its variables are named ELVIRA and ZERLINA, probably after two of the women in Mozart's opera Don Giovanni. 'HAS ZERLINA REACHED ZERO YET?' Nobody wrote down why.",
 "also": null,
 "first": 1159,
 "code": [
@@ -890,7 +890,7 @@
 "program": "Luminary099",
 "file": "ASSEMBLY_AND_OPERATION_INFORMATION.agc",
 "line": 103,
-"blurb": "The program's own table of contents lists the lunar module's master ignition routine, the code that lights the engines, as 'BURN, BABY, BURN': the slogan of the 1965 Watts riots, which began as Los Angeles DJ Magnificent Montague's on-air catchphrase.",
+"blurb": "The program's own table of contents lists the lunar module's master ignition routine, the code that lights the engines, as 'BURN, BABY, BURN'. The phrase began as Los Angeles DJ Magnificent Montague's on-air catchphrase and became the slogan of the 1965 Watts riots.",
 "also": null,
 "first": 91,
 "code": [
@@ -966,7 +966,7 @@
 "program": "Luminary099",
 "file": "THE_LUNAR_LANDING.agc",
 "line": 260,
-"blurb": "The jump into the landing program's guidance, annotated with The Wizard of Oz.",
+"blurb": "The landing program's jump to BURNBABY, the master ignition routine, annotated with The Wizard of Oz.",
 "also": null,
 "first": 248,
 "code": [
@@ -1084,7 +1084,7 @@
 "program": "Luminary099",
 "file": "PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
 "line": 226,
-"blurb": "The code that ran the crew's keyboard and display opens with Shakespeare: Jack Cade's charge that Lord Say keeps men about him who \"usually talk of a noun and a verb\" (Henry VI, Part 2). The crew talked to this computer in verbs and nouns. The programmers cited Act 2, Scene 4; the speech is in Act 4, Scene 7.",
+"blurb": "The code that ran the crew's keyboard and display opens with Shakespeare: Jack Cade's charge that Lord Say keeps men about him who 'usually talk of a noun and a verb' (Henry VI, Part 2). The crew talked to this computer in verbs and nouns. The programmers cited Act 2, Scene 4; the speech is in Act 4, Scene 7.",
 "also": {
 "program": "Comanche055",
 "file": "PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
@@ -1320,7 +1320,7 @@
 "program": "Luminary099",
 "file": "RESTARTS_ROUTINE.agc",
 "line": 209,
-"blurb": "A comment that changes its mind halfway through: the bits should be one, 'AND LAST BUT NOT LEAST (PERHAPS NOT IN IMPORTANCE ANYWAY. BIT 4'. The bracket is never closed.",
+"blurb": "A comment that changes its mind halfway through: the bits should be one, 'AND LAST BUT NOT LEAST (PERHAPS NOT IN IMPORTANCE ANYWAY. BIT 4'. The parenthesis is never closed.",
 "also": {
 "program": "Comanche055",
 "file": "RESTARTS_ROUTINE.agc",
@@ -1400,7 +1400,7 @@
 "program": "Luminary099",
 "file": "DAPIDLER_PROGRAM.agc",
 "line": 124,
-"blurb": "The autopilot stops the engine-gimbal drives, then admits in a bracket that a smaller step 'PROBABLY WOULD BE GOOD ENOUGH'.",
+"blurb": "The autopilot stops the engine-gimbal drives, then admits in a parenthesis that a smaller step 'PROBABLY WOULD BE GOOD ENOUGH'.",
 "also": null,
 "first": 112,
 "code": [
@@ -1476,7 +1476,7 @@
 "program": "Luminary099",
 "file": "P-AXIS_RCS_AUTOPILOT.agc",
 "line": 632,
-"blurb": "The jet autopilot has just checked whether the commander's hand controller is out of its detent, its centre rest. Next it asks whether it has only just come back. The question gets two question marks.",
+"blurb": "The jet autopilot has just checked whether the commander's hand controller is out of its detent, its center rest. Next it asks whether it has only just come back. The question gets two question marks.",
 "also": null,
 "first": 620,
 "code": [
@@ -1948,7 +1948,7 @@
 "program": "Comanche055",
 "file": "P61-P67.agc",
 "line": 1100,
-"blurb": "Clearing a value's sign before a square root, phrased as a matter of honesty.",
+"blurb": "Squaring and negating a value on its way into a square root, phrased as a matter of honesty.",
 "also": null,
 "first": 1088,
 "code": [
@@ -2028,7 +2028,7 @@
 "program": "Luminary099",
 "file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
 "line": 676,
-"blurb": "A gain in the landing guidance's braking phase, labelled in mock Spanish: the mysterious number.",
+"blurb": "A gain in the landing guidance's braking phase, labeled in mock Spanish or Italian as the mysterious number.",
 "also": null,
 "first": 664,
 "code": [
@@ -2066,7 +2066,7 @@
 "program": "Luminary099",
 "file": "PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
 "line": 2321,
-"blurb": "The display code documents a case that can only happen if the astronaut has 'SOMEHOW ALLOWED' it. The word 'somehow' does a lot of work.",
+"blurb": "The display code documents a case that can only happen if the astronaut has 'SOMEHOW ALLOWED' it.",
 "also": {
 "program": "Comanche055",
 "file": "PINBALL_GAME__BUTTONS_AND_LIGHTS.agc",
@@ -2108,7 +2108,7 @@
 "program": "Luminary099",
 "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
 "line": 73,
-"blurb": "Two programmers sign their work, and add a warning in Latin brackets: the routine 'WAS CONCEIVED AND EXECUTED, AND (NOTA BENE) IS MAINTAINED BY ADLER AND EYLES.' Peter Adler and Don Eyles wrote the landing's ignition code.",
+"blurb": "Two programmers sign their work, and add a warning in Latin, in parentheses. The routine 'WAS CONCEIVED AND EXECUTED, AND (NOTA BENE) IS MAINTAINED BY ADLER AND EYLES.' Peter Adler and Don Eyles wrote the landing's ignition code.",
 "also": null,
 "first": 61,
 "code": [
