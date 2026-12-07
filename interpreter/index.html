@@ -56,35 +56,41 @@ select,input,button{font:inherit;font-size:15px;padding:6px 8px;border:1px solid
 .dsky a{color:var(--el);cursor:pointer;text-decoration:underline}
 .dsky .m{color:#aebbb0;font-size:13px}
 .note{font-size:14px;color:var(--mute);max-width:92ch}
+.msg{font-size:14px;color:var(--amber,#ffb020);min-height:1.2em;margin:0}
+.lst:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+footer.credit{font-size:13px;color:var(--mute);padding:0 max(4vw,16px) 28px;max-width:1500px}
+@media (max-width:600px){.lst div{min-height:30px;align-items:center}.chip{min-height:40px;padding:8px 12px}select,input{min-height:40px}.dsky{position:static}.dsky a[data-run]{display:inline-block;padding:8px 0}}
 </style>
 </head>
 <body>
 <header>
 <h1>A computer inside the computer: the Apollo 11 interpreter</h1>
-<p class="lede">Apollo 11's programs are written in two languages. Native code (blue, <b>N</b>) is the computer's own instructions. Interpretive code (orange, <b>I</b>) is a compact language for vector and matrix maths that a program inside the computer, the interpreter, reads and carries out one operation at a time. Pick an orange line to take its word apart and see the native routine that runs it.</p>
+<p class="lede">The programs in the Apollo Guidance Computer (AGC) on Apollo 11 are written in two languages. Native code (blue, <b>N</b>) is the computer's own instructions. Interpretive code (orange, <b>I</b>) is a compact language for vector and matrix math that a program inside the computer, the interpreter, reads and carries out one operation at a time. Each operation has a number, its opcode. Pick an orange line. The panel splits the number stored for that line (a "word" of memory) into its opcodes and links to the native routine that runs each one.</p>
   <details class="made" style="margin:10px 0 0;max-width:84ch;font-size:13.5px;line-height:1.5;opacity:.9"><summary style="cursor:pointer;font-weight:600">How this page was made, and how far to trust its labels</summary>
 <p>An AI model (Anthropic's Claude Opus) built this viewer and wrote its labels and descriptions, working from Virtual AGC's transcription (commit b2608ca) and its assembled listings. A script labels every line as native, interpretive or data from the line's operator. As a check, it decodes every interpretive instruction word in the assembled listings and compares it with the opcode names written on the source line: all 4,167 such words in Luminary 099 and all 5,004 in Comanche 055 agree. The labels were spot-checked by hand, not read line by line, so some may be wrong. If you find one, <a href="https://github.com/squid-protocol/apollo11-analysis/issues">open an issue</a>.</p></details>
 </header>
 <main>
 <div class="bar">
-  <label>Computer<select id="prog"></select></label>
+  <label>Program<select id="prog"></select></label>
   <label>Source file<select id="file"></select></label>
-  <label>Jump to label<input id="q" list="labels" placeholder="e.g. DELTIME, VXV" size="16"><datalist id="labels"></datalist></label>
+  <label>Go to a label (the name on a line)<input id="q" list="labels" placeholder="e.g. DELTIME, VXV" size="16"><datalist id="labels"></datalist></label>
   <div class="chips" id="presets" aria-label="Examples"></div>
 </div>
-<div class="legend"><span><b style="background:var(--nat)"></b>N native instruction</span><span><b style="background:var(--int)"></b>I interpretive (opcodes and their operand words)</span><span><b style="background:var(--dat)"></b>D data and constants</span><span>Words: the assembled octal contents of each line</span></div>
+<div class="legend"><span><b style="background:var(--nat)"></b>N native instruction</span><span><b style="background:var(--int)"></b>I interpretive (opcodes and their operand words)</span><span><b style="background:var(--dat)"></b>D data and constants</span><span>Third column: the numbers, in octal, that each line became in memory</span></div>
+<p class="msg" id="msg" role="status"></p>
 <div class="box"><div id="fsum" class="sum"></div><div class="filebar" id="fbar" aria-hidden="true"></div></div>
 <div class="top">
-  <div class="lst" id="lst" role="list" aria-label="Source listing"></div>
+  <div class="lst" id="lst" tabindex="0" aria-label="Source listing. Up and down arrows move through the lines."></div>
   <aside class="dsky" id="card" aria-live="polite"></aside>
 </div>
-<p class="note"><b>How this is made.</b> Each line's words come from Virtual AGC's assembled listings of Luminary 099 and Comanche 055, matched to the source by text. A line is native or data by its operator; interpretive lines are interpreter opcodes and the operand words that follow them. Every interpretive opcode word was decoded and checked against the names on its line: 4,167 of 4,167 match in the lunar module program and 5,004 of 5,004 in the command module program. Opcode numbers: the Block II table in Virtual AGC's yaYUL assembler. "Runs it" links go to the label of the same name in <code>INTERPRETER.agc</code> where one exists.</p>
+<p class="note"><b>How each line is labeled.</b> Each line's words come from Virtual AGC's assembled listings of Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), matched to the source by text. A line is native or data by its operator. Interpretive lines are interpreter opcodes and the operand words that follow them. The check on those labels is described under "How this page was made" at the top. Opcode numbers come from the Block II table in Virtual AGC's yaYUL assembler. A "runs it" link goes to the label of the same name in <code>INTERPRETER.agc</code> where one exists.</p>
 </main>
+<footer class="credit">From the Apollo 11 series: <a href="../blog/09-computer-inside.html">A Computer Inside the Computer</a>. Apollo source: <a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a>, commit b2608ca, public domain. Page code and data: <a href="https://github.com/squid-protocol/apollo11-analysis">apollo11-analysis</a>, PolyForm Noncommercial 1.0.0.</footer>
 <script src="data.js"></script>
 <script>
 const D = window.INT, $ = s => document.querySelector(s);
 const LABEL = {Luminary099: 'Lunar module (Luminary 099)', Comanche055: 'Command module (Comanche 055)'};
-const PRESETS = [['CONIC_SUBROUTINES', 'DELTIME', 'two languages in one routine'], ['CONIC_SUBROUTINES', 'KEPLOOP', 'the Kepler loop'], ['INTERPRETER', 'VXV', 'how a cross product runs'], ['INTERPRETER', 'DANZIG', 'the dispatcher'], ['THE_LUNAR_LANDING', 'P63LM', 'landing']];
+const PRESETS = [['CONIC_SUBROUTINES', 'DELTIME', 'two languages in one routine'], ['CONIC_SUBROUTINES', 'KEPLOOP', 'the Kepler loop'], ['INTERPRETER', 'VXV', 'how a cross product runs'], ['INTERPRETER', 'DANZIG', 'the dispatcher'], ['THE_LUNAR_LANDING', 'P63LM', 'the landing program']];
 const NAME = Object.fromEntries(Object.entries(D.ops).map(([n, [c]]) => [n, c]));
 const BYCODE = {};
 for (const [n, [c, k]] of Object.entries(D.ops)) if (!(c in BYCODE) || n.length < BYCODE[c].length) BYCODE[c] = n;
@@ -101,6 +107,7 @@ function load(id, then) {   // each program's lines live in data-<id>.js, fetche
 function setProg(id) {
   P = window.INTP[id] || window.INTP[D.programs[0]];
   $('#prog').value = P.id;
+  chips();
   $('#file').innerHTML = P.files.map(f => { const c = P.per_file[f.name] || [0, 0, 0], t = c[0] + c[1]; return `<option value="${esc(f.name)}">${esc(f.name)} (${t ? Math.round(100 * c[1] / t) : 0}% interpretive)</option>`; }).join('');
 }
 function setFile(name) {
@@ -124,7 +131,8 @@ function opsOn(text) {
   if (!/^\s/.test(text)) t = t.slice(1);
   return t.slice(0, 2).filter(x => x in NAME || x in STORES);
 }
-function decode(i) {
+const say = s => { $('#msg').textContent = s; };
+function decode(i, how) {   // how: 'pick' = the reader chose it (new history entry); 'keep' = leave the address bar alone
   const r = F.rows[i];
   document.querySelectorAll('.lst .cur').forEach(e => e.classList.remove('cur'));
   document.getElementById('L' + (i + 1))?.classList.add('cur');
@@ -141,55 +149,86 @@ function decode(i) {
   } else {
     const c = w ^ 0o77777, lo = c & 0o177, hi = (c >> 7) & 0o177;
     const bin = oct(w, 5), cb = c.toString(2).padStart(15, '0');
-    h += `<p>One 15-bit word holds <b>two</b> interpretive opcodes. The assembler stored it complemented.</p>
+    h += `<p>One 15-bit word holds <b>two</b> interpretive opcodes. The assembler stored it with every bit flipped.</p>
 <div class="bits">word        ${bin} (octal)
-complement  ${oct(c, 5)}
+flipped     ${oct(c, 5)}
 bits        <span class="b">${cb.slice(1, 8)}</span> <span class="a">${cb.slice(8)}</span>
             <span class="b">second</span>  <span class="a">first</span></div>
 <table>${[[lo, 'first', 'a'], [hi, 'second', 'b']].map(([v, which, cl]) => {
       const op = v ? BYCODE[v - 1] : null, src = names[which === 'first' ? 0 : 1];
-      const runs = op && P.files.find(f => f.name === 'INTERPRETER')?.rows.findIndex(x => new RegExp('^' + op.replace(/[*]/g, '\\*') + '\\s').test(x[0]));
-      return `<tr><td class="${cl}" style="color:${cl === 'a' ? '#ffb38a' : '#9fd0ff'}">${which}</td><td>${oct(v, 3)} − 1 = ${v ? oct(v - 1, 3) : '—'}</td><td><b>${v ? esc(op || '?') : '(empty)'}</b>${src && op && src !== op ? ` <span class="m">(written ${esc(src)})</span>` : ''}${v ? ` <span class="m">${D.ops[op] ? D.ops[op][1] + ' operand' + (D.ops[op][1] === 1 ? '' : 's') : ''}</span>` : ''}</td><td>${runs >= 0 ? `<a data-run="${runs + 1}">runs it</a>` : ''}</td></tr>`;
+      const runs = !op ? -1 : (P.files.find(f => f.name === 'INTERPRETER')?.rows ?? []).findIndex(x => new RegExp('^' + op.replace(/[*]/g, '\\*') + '\\s').test(x[0]));
+      return `<tr><td class="${cl}" style="color:${cl === 'a' ? '#ffb38a' : '#9fd0ff'}">${which}</td><td>${oct(v, 3)} − 1 = ${v ? oct(v - 1, 3) : '—'}</td><td><b>${v ? esc(op || '?') : '(empty)'}</b>${src && op && src !== op ? ` <span class="m">(written ${esc(src)})</span>` : ''}${v ? ` <span class="m">${D.ops[op] ? D.ops[op][1] + ' operand' + (D.ops[op][1] === 1 ? '' : 's') : ''}</span>` : ''}</td><td>${runs >= 0 ? `<a href="#${P.id}/INTERPRETER/${runs + 1}" data-run="${runs + 1}">runs it</a>` : ''}</td></tr>`;
     }).join('')}</table>
 <p class="m">Each opcode is 7 bits, stored plus one so that zero can mean "no opcode". The interpreter's dispatcher (DANZIG) unpacks the word, then jumps to the native routine for each opcode in turn.</p>`;
   }
   $('#card').innerHTML = h;
   const tag = `${P.id}/${F.name}/${i + 1}`;
-  if (location.hash.slice(1) !== tag) history.replaceState(null, '', '#' + tag);
+  if (how !== 'keep' && location.hash.slice(1) !== tag) history[how === 'pick' ? 'pushState' : 'replaceState'](null, '', '#' + tag);
+  if (how === 'pick') {
+    say('');
+    if (matchMedia('(max-width:1100px)').matches) $('#card').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  }
 }
-function goLabel(label) {
+function goLabel(label, how) {
   const i = F.rows.findIndex(r => new RegExp('^' + label.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') + '\\s').test(r[0]));
   if (i < 0) return false;
   const el = document.getElementById('L' + (i + 1));
   $('#lst').scrollTop = el.offsetTop - $('#lst').offsetTop - 40;
   const j = F.rows.findIndex((r, k) => k >= i && r[1] === 2 && opsOn(r[0]).length);
-  decode(F.rows[i][1] === 2 || j < 0 || j > i + 3 ? i : j);
+  decode(F.rows[i][1] === 2 || j < 0 || j > i + 3 ? i : j, how);
   return true;
 }
-function goLine(n) {
-  const el = document.getElementById('L' + n); if (!el) return;
+function goLine(n, how) {
+  const el = document.getElementById('L' + n); if (!el) return false;
   $('#lst').scrollTop = el.offsetTop - $('#lst').offsetTop - 40;
-  decode(n - 1);
+  decode(n - 1, how); return true;
 }
 function go() {
   const [p0, f, n] = location.hash.slice(1).split('/').map(decodeURIComponent);
   const p = D.programs.includes(p0) ? p0 : 'Luminary099';
-  load(p, () => go2(p, f, n));
+  load(p, () => go2(p, f, n, p0 && p0 !== p ? `This page has no program called ${p0}.` : ''));
 }
-function go2(p, f, n) {
+const START = ['CONIC_SUBROUTINES', 'KEPLOOP'];   // the opening example: one word holding two opcodes
+function go2(p, f, n, bad) {
   setProg(p);
-  setFile(f || PRESETS[0][0]);
-  if (n && /^\d+$/.test(n)) goLine(+n); else goLabel(n || PRESETS[0][1]);
+  say('');
+  if (!bad && f && !P.files.some(x => x.name === f)) bad = `No source file ${f} in ${LABEL[p]}.`;
+  if (!bad) {
+    setFile(f || START[0]);
+    if (!f || !n) { goLabel(START[1]) || goLine(1); return; }
+    if (/^\d+$/.test(n) ? goLine(+n) : goLabel(n)) return;
+    bad = `No line or label ${n} in ${F.name}.`;
+  }
+  // a link that names something this page does not have: say so, show the opening example, leave the address as typed
+  setFile(START[0]); goLabel(START[1], 'keep') || goLine(1, 'keep');
+  say(`${bad} Showing ${START[1]} in ${F.name}.`);
 }
 $('#prog').innerHTML = D.programs.map(id => `<option value="${id}">${LABEL[id]}</option>`).join('');
-$('#presets').innerHTML = PRESETS.map(([f, l, t]) => `<button class="chip" data-f="${f}" data-l="${l}" title="${t}">${l}</button>`).join('');
-$('#prog').onchange = e => { const id = e.target.value, keep = F ? F.name : PRESETS[0][0]; load(id, () => { setProg(id); setFile(keep); goLabel(PRESETS[0][1]) || goLine(1); }); };
-$('#file').onchange = e => { setFile(e.target.value); goLine(1); };
-$('#q').onchange = e => goLabel(e.target.value.trim().toUpperCase());
-$('#presets').onclick = e => { const b = e.target.closest('button'); if (b) { setFile(b.dataset.f); goLabel(b.dataset.l); } };
-$('#lst').onclick = e => { const d = e.target.closest('div[data-i]'); if (d) decode(+d.dataset.i); };
-$('#card').onclick = e => { const a = e.target.closest('a[data-run]'); if (a) { setFile('INTERPRETER'); goLine(+a.dataset.run); } };
+// example chips say what they show; one whose file the chosen program lacks is left out
+const chips = () => { $('#presets').innerHTML = PRESETS.filter(([f]) => P.files.some(x => x.name === f)).map(([f, l, t]) => `<button class="chip" data-f="${f}" data-l="${l}">${l}: ${t}</button>`).join(''); };
+$('#prog').onchange = e => {
+  const id = e.target.value, keep = F ? F.name : START[0];
+  load(id, () => {
+    setProg(id);
+    const has = P.files.some(x => x.name === keep);
+    setFile(has ? keep : START[0]); goLabel(START[1], 'pick') || goLine(1, 'pick');
+    if (!has) say(`${LABEL[id]} has no file ${keep}. Showing ${F.name}.`);
+  });
+};
+$('#file').onchange = e => { setFile(e.target.value); goLine(1, 'pick'); };
+$('#q').onchange = e => { const v = e.target.value.trim().toUpperCase(); if (v && !goLabel(v, 'pick')) say(`No label ${v} in ${F.name}. Labels are searched in the file that is showing.`); };
+$('#presets').onclick = e => { const b = e.target.closest('button'); if (b) { setFile(b.dataset.f); goLabel(b.dataset.l, 'pick'); } };
+$('#lst').onclick = e => { const d = e.target.closest('div[data-i]'); if (d) decode(+d.dataset.i, 'pick'); };
+// keyboard: with the listing focused, the arrow keys move the selection line by line
+$('#lst').onkeydown = e => {
+  const step = {ArrowUp: -1, ArrowDown: 1, PageUp: -20, PageDown: 20}[e.key]; if (!step) return;
+  const n = Math.max(1, Math.min(F.rows.length, curLine + step));
+  decode(n - 1); document.getElementById('L' + n).scrollIntoView({block: 'nearest'});
+  e.preventDefault();
+};
+$('#card').onclick = e => { const a = e.target.closest('a[data-run]'); if (a) { e.preventDefault(); setFile('INTERPRETER'); goLine(+a.dataset.run, 'pick'); } };
 window.addEventListener('hashchange', go);
+window.addEventListener('popstate', go);
 go();
 </script>
 </body>

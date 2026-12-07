@@ -81,6 +81,11 @@ iframe { width: 100%; border: 1px solid var(--border); border-radius: 6px; backg
 .scroll-x.wide svg, .scroll-x.wide img { min-width: 900px; }
 .narrow-only { display: none; }
 @media (max-width: 700px) { .wide-only { display: none; } .narrow-only { display: block; } }
+/* an embedded viewer is wider than the text column, so it keeps its side-by-side layout */
+@media (min-width: 1000px) {
+  iframe.wide-only { display: block; width: min(1180px, calc(100vw - 48px)) !important; max-width: none; margin-left: 50%; transform: translateX(-50%); }
+}
+p.open-viewer { font-size: 14.5px; margin-top: 6px; }
 
 /* Tables, code, listings */
 table { border-collapse: collapse; width: 100%; font-size: 15px; display: block; overflow-x: auto; margin: 1.4em 0; }

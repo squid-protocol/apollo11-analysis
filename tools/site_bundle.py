@@ -198,21 +198,49 @@ def tidy_figures(t):
     return t
 
 def tidy_embeds(t):
-    # every embedded viewer: lazy, wide screens only; phones get a link to open it full-page
+    # every embedded viewer: lazy, wide screens only, with a link under it that opens the viewer full-page.
+    # On phones the frame is hidden and the link is the way in, so the link must sit AFTER </iframe>:
+    # anything between <iframe> and </iframe> is fallback content that browsers never show.
     def one(m):
-        tag = m.group(0)
+        tag = m.group(1)
         src = re.search(r'src="([^"]+)"', tag).group(1)
-        title = (re.search(r'title="([^"]+)"', tag) or re.search(r'(x)', 'x')).group(1)
+        title = re.search(r'title="([^"]+)"', tag)
+        name = title.group(1).split(':')[0] if title else 'viewer'
         tag = tag.replace(f'src="{src}"', f'data-src="{src}"', 1).replace('<iframe', '<iframe loading="lazy"', 1)
         if 'class="wide-only"' not in tag:
             tag = tag.replace('<iframe', '<iframe class="wide-only"', 1)
-        return tag + f'<p class="narrow-only open-viewer"><a href="{src}">Open the {html.escape(title, quote=False) if title != "x" else "viewer"} &rarr;</a></p>'
-    t = re.sub(r'<iframe\b[^>]*>', one, t)
+        return tag + f'</iframe>\n<p class="open-viewer"><a href="{src}">Open the {name} on its own page &rarr;</a></p>'
+    t = re.sub(r'(<iframe\b[^>]*>).*?</iframe>', one, t, flags=re.S)
     if 'data-src=' in t:
         t = t.replace('</body>', '<script>(function(){function go(){document.querySelectorAll("iframe[data-src]").forEach(function(f){'
                       'if(f.offsetParent!==null){f.src=f.getAttribute("data-src");f.removeAttribute("data-src");}});}'
                       'go();addEventListener("resize",go);})();</script>\n</body>', 1)
     return t
+
+ORIGIN = 'https://gitgalaxy.io'
+def share_meta(t, rel):
+    # link-preview tags: title, one-line description, canonical URL, and a picture when blog/img/share/ has one
+    if 'property="og:title"' in t: return t
+    text = lambda s: ' '.join(html.unescape(re.sub(r'<[^>]+>', '', s)).split())
+    title = re.search(r'<title>(.*?)</title>', t, re.S)
+    desc = re.search(r'<p class="(?:lede|subtitle)"[^>]*>(.*?)</p>', t, re.S)
+    if not title: return t
+    esc = lambda s: html.escape(s, quote=True)
+    d = text(desc.group(1)) if desc else ''
+    if len(d) > 200: d = d[:197].rsplit(' ', 1)[0] + '...'
+    url = ORIGIN + BASE + rel.as_posix()
+    tags = [f'<link rel="canonical" href="{url}">', '<meta property="og:type" content="article">',
+            '<meta property="og:site_name" content="Apollo 11, read from its code">',
+            f'<meta property="og:title" content="{esc(text(title.group(1)))}">', f'<meta property="og:url" content="{url}">']
+    if d:
+        tags.append(f'<meta property="og:description" content="{esc(d)}">')
+        if 'name="description"' not in t: tags.append(f'<meta name="description" content="{esc(d)}">')
+    pic = 'blog/img/share/' + (rel.parts[0] if rel.parts[0] in INTERACTIVE else rel.stem) + '.png'
+    if (out / pic).exists():
+        tags += [f'<meta property="og:image" content="{ORIGIN + BASE + pic}">', '<meta name="twitter:card" content="summary_large_image">']
+    else:
+        tags.append('<meta name="twitter:card" content="summary">')
+    return t.replace('</head>', '\n'.join(tags) + '\n</head>', 1)
 
 for page in out.rglob('*.html'):
     rel = page.relative_to(out)
@@ -223,7 +251,7 @@ for page in out.rglob('*.html'):
         t = re.sub(r'<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*', '', t)
         t = t.replace('</head>', '<style>:root{color-scheme:dark;--bg:#010103!important;--paper:#07080d!important;--panel:#0b0f16!important;--panel2:#121722!important}</style>\n</head>', 1)
         t = re.sub(r'<body([^>]*)>', lambda m: f'<body{m.group(1)}>\n' + BAR, t, count=1)
-        page.write_text(t); continue
+        page.write_text(share_meta(t, rel)); continue
     if 'http-equiv="refresh"' in t: continue
     t = re.sub(r'<html([^>]*?)\slang="[^"]*"', r'<html\1 lang="en"', t, count=1)
     t = re.sub(r'\sxml:lang=""', ' xml:lang="en"', t, count=1)
@@ -259,7 +287,7 @@ for page in out.rglob('*.html'):
             t = re.sub(r'(<(?:section|aside)[^>]*class="footnotes)', lambda m: pg + m.group(1), t, count=1) if 'class="footnotes' in t else t.replace('</body>', pg + '</body>', 1)
     t = re.sub(r'<body([^>]*)>', lambda m: f'<body{m.group(1)}>\n' + HEADER, t, count=1)
     t = t.replace('</body>', FOOTER + '</body>', 1)
-    page.write_text(t)
+    page.write_text(share_meta(t, rel))
 
 # call-graph PNGs (post 11): lightness flipped for the dark ground, hue kept; resized to 1600 px
 try:

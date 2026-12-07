@@ -61,27 +61,35 @@ th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right}
 th:first-child,td:first-child{text-align:left}
 details summary{cursor:pointer;font-weight:600}
 .note{font-size:14px;color:var(--mute);max-width:90ch}
+.msg{font-size:14px;color:var(--amber);min-height:1.2em;margin:0}
+.key{font-size:13px;color:var(--mute);margin:0;max-width:110ch}
+footer.credit{font-size:13px;color:var(--mute);padding:0 max(4vw,16px) 28px;max-width:1440px}
+.grid i:focus-visible{outline:3px solid var(--amber);outline-offset:0;position:relative;z-index:2}
+@media (max-width:600px){.grid{grid-template-columns:repeat(16,1fr)}.chip{min-height:40px;padding:8px 12px}select,input{min-height:40px}.dsky{position:static;max-height:none}}
 </style>
 </head>
 <body>
 <header>
 <h1>Two thousand words, many tenants: the Apollo 11 memory map</h1>
-<p class="lede">The Apollo Guidance Computer had 2,048 words of read/write ("erasable") memory, in eight banks of 256. Every square below is one word. Its colour says how many separate jobs took turns living in it, from blue (one) through green to red (five). Pick a square to see its tenants, the line in the source that put each one there, and the code that uses it.</p>
+<p class="lede">The Apollo Guidance Computer had 2,048 words of read/write ("erasable") memory, in eight banks of 256. Every square below is one word. Its color shows how many tenants, meaning separate uses, took turns living in it, from blue (one) through green to red (five). Pick a square to see its tenants, the line in the source that put each one there, and the code that uses it.</p>
 </header>
 <main>
 <div class="bar">
-  <label>Computer<select id="prog"></select></label>
-  <label>Find a variable<input id="q" list="names" placeholder="e.g. TLAND, MPAC, W" size="18"><datalist id="names"></datalist></label>
+  <label>Program<select id="prog"></select></label>
+  <label>Find a variable or an address<input id="q" list="names" placeholder="e.g. TLAND, MPAC, E5,1610" size="22"><datalist id="names"></datalist></label>
   <div class="chips" id="presets" aria-label="Examples"></div>
 </div>
+<p class="msg" id="msg" role="status"></p>
 <div class="legend" id="legend" aria-label="Legend"></div>
+<p class="key">Banks E3 to E7 are switched: the computer can reach one of them at a time. A shared word has two or more tenants. The small tags beside a name are the programmers' own, from the comments in the source: PL loaded on the launch pad, DSP used for a display, PRM kept for one purpose all mission, TMP scratch space for one routine, IN an input to a routine, OUT an output from one. With the keyboard, Tab to the map, move with the arrow keys and press Enter.</p>
 <div class="top">
   <div class="box"><div class="banks" id="banks"></div></div>
   <aside class="dsky" id="card" aria-live="polite"></aside>
 </div>
 <details class="box"><summary>Table view: tenants by bank</summary><div id="table"></div></details>
-<p class="note"><b>How this is counted.</b> Addresses come from our own reading of <code>ERASABLE_ASSIGNMENTS.agc</code>, checked against Virtual AGC's assembled listing (no mismatches). A <em>tenant</em> is a group of names on the word that code uses together: two names are one tenant if any source file uses both, or if the programmers declared them the same data with <code>=</code>. That is an estimate: two names for the same data used in different files count as two tenants, and two different variables used in one file count as one. Areas the computer hands out while it runs (core sets, VAC areas, the push-down list) are reached by index rather than by name, so they show a single tenant here; post 03 shows them at work. Source: Virtual AGC transcriptions of Luminary 099 and Comanche 055.</p>
+<p class="note"><b>How this is counted.</b> Addresses are worked out from <code>ERASABLE_ASSIGNMENTS.agc</code> and checked against Virtual AGC's assembled listing (no mismatches). A <em>tenant</em> is a group of names for one word that the code uses together. Two names count as one tenant if any source file uses both, or if the programmers declared them the same data with <code>=</code>. The count is an estimate. Two names for the same data count as two tenants when different files use them. Two different variables count as one when one file uses both. The count says how many uses share a word. It says nothing about how many were live at the same moment. Areas the computer hands out while it runs (core sets, VAC areas, the push-down list) are reached by index and have no names of their own, so each shows a single tenant here. <a href="../blog/16-math-against-the-clock.html">Math Against the Clock</a> shows them at work. Source: Virtual AGC transcriptions of Luminary 099 (the lunar module's program) and Comanche 055 (the command module's).</p>
 </main>
+<footer class="credit">From the Apollo 11 series: <a href="../blog/08-many-tenants.html">Travel tips! How to visit the Moon when your memory budget says no!</a> Apollo source: <a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a>, commit b2608ca, public domain. Page code and data: <a href="https://github.com/squid-protocol/apollo11-analysis">apollo11-analysis</a>, PolyForm Noncommercial 1.0.0.</footer>
 <script src="data.js"></script>
 <script>
 const M = window.MEM, $ = s => document.querySelector(s);
@@ -103,7 +111,7 @@ function setProg(id) {
   drawBanks(); drawTable(); legend();
 }
 function legend() {
-  $('#legend').innerHTML = [['t1', '1 tenant'], ['t2', '2'], ['t3', '3'], ['t4', '4'], ['t5', '5'], ['t0', 'named, no code uses it by name'], ['', 'unassigned']]
+  $('#legend').innerHTML = [['t1', '1 tenant'], ['t2', '2'], ['t3', '3'], ['t4', '4'], ['t5', '5'], ['t0', 'named but never used by name'], ['', 'unassigned']]
     .map(([v, t]) => `<span><b style="background:${v ? `var(--${v})` : 'var(--paper)'}"></b>${t}</span>`).join('');
 }
 function drawBanks() {
@@ -114,14 +122,14 @@ function drawBanks() {
     h += `<div class="bank"><h3>E${b}${b >= 3 ? ' (switched)' : ''}<small>${used.length} used · ${multi} shared</small></h3><div class="grid" role="grid" aria-label="Bank E${b}">`;
     for (let c = b * 256; c < b * 256 + 256; c++) {
       const t = P.tenants[c].length, n = P.cells[c].length;
-      h += `<i data-c="${c}" class="${t ? 'u' + Math.min(t, 5) : n ? 'n' : ''}" title="${addr(c)}: ${t} tenant${t === 1 ? '' : 's'}, ${n} name${n === 1 ? '' : 's'}"></i>`;
+      h += `<i data-c="${c}" role="gridcell" tabindex="-1" class="${t ? 'u' + Math.min(t, 5) : n ? 'n' : ''}" aria-label="${addr(c)}: ${t} tenant${t === 1 ? '' : 's'}" title="${addr(c)}: ${t} tenant${t === 1 ? '' : 's'}, ${n} name${n === 1 ? '' : 's'}"></i>`;
     }
     h += '</div></div>';
   }
   $('#banks').innerHTML = h;
 }
 function drawTable() {
-  let h = '<table><thead><tr><th>Bank</th><th>words named</th><th>used by code</th><th>shared (2+ tenants)</th><th>mean tenants per used word</th></tr></thead><tbody>';
+  let h = '<table><thead><tr><th>Bank</th><th>Words named</th><th>Used by code</th><th>Shared (2+ tenants)</th><th>Mean tenants per used word</th></tr></thead><tbody>';
   const row = (lab, a, z) => {
     const T = P.tenants.slice(a, z), named = P.cells.slice(a, z).filter(x => x.length).length, used = T.filter(t => t.length);
     const sum = used.reduce((s, t) => s + t.length, 0);
@@ -131,14 +139,16 @@ function drawTable() {
   h += row('<b>All</b>', 0, 2048) + '</tbody></table>';
   $('#table').innerHTML = h;
 }
-function show(c, name) {
+function show(c, name, how) {   // how: 'pick' = the reader chose it (new history entry, bring the card into view)
   cur = c;
   document.querySelectorAll('.grid i.cur,.grid i.hl').forEach(e => e.classList.remove('cur', 'hl'));
   if (name != null) {   // highlight every word the variable covers
     const n = P.names[idx.get(name)];
     for (let k = n[1]; k < Math.min(2048, n[1] + n[2]); k++) document.querySelector(`.grid i[data-c="${k}"]`)?.classList.add('hl');
   }
-  document.querySelector(`.grid i[data-c="${c}"]`)?.classList.add('cur');
+  document.querySelectorAll('.grid i[tabindex="0"]').forEach(e => e.tabIndex = -1);
+  const here = document.querySelector(`.grid i[data-c="${c}"]`);
+  if (here) { here.classList.add('cur'); here.tabIndex = 0; }
   const T = P.tenants[c], all = P.cells[c];
   let h = `<h2>${addr(c)}</h2><div class="reg">${LABEL[P.id]} · ${T.length} tenant${T.length === 1 ? '' : 's'} · ${all.length} name${all.length === 1 ? '' : 's'}</div>`;
   const nameRow = i => {
@@ -155,25 +165,54 @@ function show(c, name) {
   if (!all.length) h += `<p>No name in the assignments file covers this word.</p>`;
   $('#card').innerHTML = h;
   const tag = name != null ? `${P.id}/${name}` : `${P.id}/${addr(c)}`;
-  if (location.hash.slice(1) !== encodeURIComponent(tag).replace(/%2F/g, '/')) history.replaceState(null, '', '#' + tag.split('/').map(encodeURIComponent).join('/'));
+  const hash = '#' + tag.split('/').map(s => encodeURIComponent(s).replace(/%2C/g, ',')).join('/');
+  if (how !== 'keep' && decodeURIComponent(location.hash) !== decodeURIComponent(hash)) history[how === 'pick' ? 'pushState' : 'replaceState'](null, '', hash);
+  if (how === 'pick') {
+    say('');
+    if (matchMedia('(max-width:1100px)').matches) $('#card').scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
 }
-function find(name) {
+const say = s => { $('#msg').textContent = s; };
+function find(name, how) {
   if (!idx.has(name)) return false;
-  show(P.names[idx.get(name)][1], name); return true;
+  show(P.names[idx.get(name)][1], name, how); return true;
 }
 function go() {
   const [p, what] = location.hash.slice(1).split('/').map(decodeURIComponent);
-  setProg(M.programs.some(x => x.id === p) ? p : 'Luminary099');
-  const a = what ? parseAddr(what) : -1;
+  const known = M.programs.some(x => x.id === p);
+  setProg(known ? p : 'Luminary099');
+  const a = what ? parseAddr(what) : -1, first = PRESETS[P.id][0];
+  const bad = (p && !known) || (what && !idx.has(what) && a < 0);   // leave a bad link's address as typed
+  say('');
   if (what && idx.has(what)) find(what);
-  else show(a >= 0 ? a : P.names[idx.get(PRESETS[P.id][0])][1], a >= 0 ? null : PRESETS[P.id][0]);
+  else show(a >= 0 ? a : P.names[idx.get(first)][1], a >= 0 ? null : first, bad ? 'keep' : undefined);
+  // a link that names something this page does not have: say so, and say what is showing in its place
+  if (p && !known) say(`This page has no program called ${p}. Showing ${first} in ${LABEL[P.id]}.`);
+  else if (what && !idx.has(what) && a < 0) say(`No variable or address ${what} in ${LABEL[P.id]}. Showing ${first}.`);
 }
 $('#prog').innerHTML = M.programs.map(p => `<option value="${p.id}">${LABEL[p.id]}</option>`).join('');
-$('#prog').onchange = e => { setProg(e.target.value); show(P.names[idx.get(PRESETS[P.id][0])][1], PRESETS[P.id][0]); };
-$('#q').onchange = e => { const v = e.target.value.trim().toUpperCase(); if (!find(v)) { const a = parseAddr(v); if (a >= 0) show(a); } };
-$('#presets').onclick = e => { const n = e.target.dataset.n; if (n) { $('#q').value = n; find(n); } };
-$('#banks').onclick = e => { const c = e.target.dataset.c; if (c != null) show(+c); };
+$('#prog').onchange = e => { setProg(e.target.value); show(P.names[idx.get(PRESETS[P.id][0])][1], PRESETS[P.id][0], 'pick'); };
+$('#q').onchange = e => {
+  const v = e.target.value.trim().toUpperCase(); if (!v) return;
+  if (find(v, 'pick')) return;
+  const a = parseAddr(v);
+  if (a >= 0) show(a, null, 'pick'); else say(`No variable or address ${v} in ${LABEL[P.id]}.`);
+};
+$('#presets').onclick = e => { const n = e.target.dataset.n; if (n) { $('#q').value = n; find(n, 'pick'); } };
+$('#banks').onclick = e => { const c = e.target.dataset.c; if (c != null) show(+c, null, 'pick'); };
+// keyboard: one square is in the Tab order; arrows move along and across the rows, Enter or Space picks
+$('#banks').onkeydown = e => {
+  const c = e.target.dataset.c; if (c == null) return;
+  const cols = getComputedStyle(e.target.parentElement).gridTemplateColumns.split(' ').length;
+  const step = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols}[e.key];
+  if (step) {
+    const n = document.querySelector(`.grid i[data-c="${Math.max(0, Math.min(2047, +c + step))}"]`);
+    if (n) { e.target.tabIndex = -1; n.tabIndex = 0; n.focus(); }
+    e.preventDefault();
+  } else if (e.key === 'Enter' || e.key === ' ') { show(+c, null, 'pick'); e.preventDefault(); }
+};
 window.addEventListener('hashchange', go);
+window.addEventListener('popstate', go);
 go();
 </script>
 </body>

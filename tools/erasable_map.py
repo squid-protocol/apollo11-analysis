@@ -170,7 +170,7 @@ for prog in PROGS:
             cells[c]['names'].append(k)
             cells[c]['files'] |= set(uses[k])
     def tag(k):
-        m = re.search(r'\b[BI]\(\d+D?\)\s*(DSP|PRM|TMP|PL|IN|OUT)?', defs[k]['comment'])
+        m = re.search(r'\b[BI]\(\d+D?\)\s*(?:(DSP|PRM|TMP|PL|IN|OUT)\b)?', defs[k]['comment'])   # \b: INTERCEPT is not an IN tag
         return (m.group(1) or '') if m else ''
 
     def tenants(c):

@@ -114,13 +114,13 @@
    "E7": 2.7
   },
   "tags": {
-   "none": 1248,
+   "none": 1249,
    "PRM": 77,
    "TMP": 152,
    "DSP": 10,
    "PL": 18,
-   "IN": 4,
-   "OUT": 11
+   "OUT": 11,
+   "IN": 3
   },
   "shares_comments": 15,
   "by_bank": {
@@ -274,13 +274,13 @@
    "E7": 2.37
   },
   "tags": {
-   "none": 992,
+   "none": 993,
    "PL": 40,
    "TMP": 356,
    "PRM": 99,
    "DSP": 40,
-   "IN": 12,
-   "OUT": 11
+   "OUT": 11,
+   "IN": 11
   },
   "shares_comments": 10,
   "by_bank": {
