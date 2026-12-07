@@ -213,8 +213,8 @@ const SFSDEF = 'sfs (structural fingerprint scanner) matches routines between tw
 // the kind strings in data.json are the keys; KN is the one name shown for each (chips, menu, panel)
 const KN = k => k.replace('no layer agrees', 'no test agrees');
 const PROG = {Comanche055:'Comanche 055', Luminary099:'Luminary 099'};
-const FIRST = ['TRNSPSPD', 'TRNSPSPD'];   // the pair shown when the link names none
-const STARTS = [['STRTGYRO','STRTGYRO'],['BAILOUT','BAILOUT'],['TRNSPSPD','TRNSPSPD'],['PROG20','PROG20'],['R60CSM','R60LEM'],['V97E40.6','TIG-5']];
+const FIRST = ['1/PIPA', '1/PIPA'];   // the pair shown when the link names none (owner's pick, 2026-12-07)
+const STARTS = [['1/PIPA','1/PIPA'],['STRTGYRO','STRTGYRO'],['BAILOUT','BAILOUT'],['TRNSPSPD','TRNSPSPD'],['PROG20','PROG20'],['R60CSM','R60LEM'],['V97E40.6','TIG-5']];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tipA = t => ' data-tip="' + esc(t) + '" tabindex="0"';
