@@ -546,8 +546,6 @@ On the Moon no engine is burning and there is nothing to count, so the routine s
 
 POOH is the idle program. The rest of the way down belongs to the parachutes.
 
-For eight days the computer had timed and steered the spacecraft's own engine burns, flown most of the descent and steered the re-entry.
-
 ---
 
 **Next:** [A Computer Inside the Computer](09-computer-inside.md)\
@@ -603,6 +601,7 @@ And: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-
 
 ## Before publishing
 
+- [x] 2026-12-06 last line (owner: "Please do", after the openings-and-closings review): the recap sentence after the parachutes line cut, so the post ends on "The rest of the way down belongs to the parachutes."
 - [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the Virtual AGC and "her team planned" lines in section 2, the "drawing leaves out" paragraph and the sensor list in section 3, the repeated rope and core lines in section 5, and the duplicate BBC bullet in Listen; the four-tricks list is now one sentence; the log-scale chart and P68's flag, landing-site and MASSMON reading moved into new folds, the STOVL DELTAH quote into the V16 N68 fold, and the P37 and P67 detail into footnotes.
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post01-the-fourth-astronaut-2026-12-04.md): 8 corrections; unexpanded TLI/LOI/TEI labels cut, number style and stage name made consistent, one tense slip and a repeated phrase fixed, stray blank line removed.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post01-the-fourth-astronaut-2026-12-04.md): long sentences split, pronouns fixed, "In plain words" frames and colon setups cut, printout-date aside moved to a footnote.

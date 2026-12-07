@@ -156,8 +156,6 @@ On the Moon no engine is burning and there is nothing to count, so the routine s
 
 POOH is the idle program. The rest of the way down belongs to the parachutes.
 
-For eight days the computer had timed and steered the spacecraft's own engine burns, flown most of the descent and steered the re-entry.
-
 ---
 
 **Next:** [A Computer Inside the Computer](09-computer-inside.md)\
@@ -165,6 +163,7 @@ Just after touchdown, the landing program switches into a language twenty times 
 
 ## Before publishing
 
+- [x] 2026-12-06 last line (owner: "Please do", after the openings-and-closings review): the recap sentence after the parachutes line cut, so the post ends on "The rest of the way down belongs to the parachutes."
 - [x] 2026-12-05 series-frame trial: re-synced with the long version (question subtitle, trust-question paragraph after the opening, Part 3 pointer, one Part 3 line after "let go", standard **Next** footer; "Part 1 of 12" dropped).
 - [x] 2026-12-05 text-dump pass: re-synced with the long version (machine-only subtitle, BBC limits paragraph instead of the trust question, four tricks as bullets, smiley figure and footnotes, "Later posts", "no screen", no "lone box", printout date without the time, one-clause Shakespeare, long closing and Next footer); stray emoji line cut; section 4 trimmed to jobs, waitlist and restarts.
 - [ ] Re-sync with the long version after any fact change there.

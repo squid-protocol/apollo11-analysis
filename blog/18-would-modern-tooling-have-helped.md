@@ -67,7 +67,9 @@ The [methods page](methods/13-the-bugs-that-flew.md#the-three-checks-study) give
 
 ## The trade
 
-Of the 21 faults the checks were not built around, they caught none. The four they were built for would probably have been stopped before a listing was printed, at the price of about 166 questions for engineers who knew which programs could run together. In 1969 the 21 were found by tests, simulators, outside reviewers and the flight itself. So was the `ZOOM` line, in a memo TRW's engineers sent MIT in April 1969 after reading a printed listing. Broader tools reach further, and the next post sorts all 25 faults by the cheapest modern technique that could have caught each.
+Of the 21 faults the checks were not built around, they caught none. The four they were built for would probably have been stopped before a listing was printed, at the price of about 166 questions for engineers who knew which programs could run together. Broader tools reach further, and the next post sorts all 25 faults by the cheapest modern technique that could have caught each.
+
+In 1969 the 21 were found by tests, simulators, outside reviewers and the flight itself. So was the `ZOOM` line, in a memo TRW's engineers sent MIT in April 1969 after reading a printed listing.
 
 ---
 
@@ -75,6 +77,7 @@ Of the 21 faults the checks were not built around, they caught none. The four th
 
 ## Before publishing
 
+- [x] 2026-12-06 last line (owner: "Please do", after the openings-and-closings review): the pointer to the next post moved up, so the post ends on TRW's engineers reading a printed listing (same sentences, reordered).
 - [x] 2026-12-06 owner's proof notes: linter definition moved into the opening paragraph ("most are false positives", "only one"); the alias bullet cut to real against harmless (worded as "every one of those we read was harmless": 20 of the other 53 unconfirmed flags were read, sample-sort.md, not all 56); "common in languages where memory is managed by hand"; "gone in Apollo 12's program" cut; "fairer test"; "exception by exception"; new paragraph on legacy languages (the memory map lived in memos and minds), placed at the end of "The work they make" above the fold; the figure (img/18-checks-trade.svg, file kept) and the Next teaser line cut.
 - [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the "last two posts" signpost, the "These are simple checks" paragraph (the fold and "The trade" say it) and the recap of the opening at the head of "The work they make"; nothing folded.
 - [ ] Owner: placement (drafted as post 14, after "The Bugs That Flew to the Moon").

@@ -412,7 +412,7 @@ The program that flew mixed the two. Jobs took turns by rank, but navigation was
 
 Eyles and his colleagues later worked out "variable SERVICER, in which the guidance period was allowed to stretch if it needed to", so navigation could never pile up behind itself. It never flew.
 
-Designers of real-time software still weigh the same trade, and [the series' last post](19-would-we-build-it-differently.md) follows it into today's flight software.
+Designers of real-time software still weigh the same trade ([the series' last post](19-would-we-build-it-differently.md) follows it into today's flight software). Apollo 11 met it at 4:10 PM on 20 July 1969, a little over seven minutes from the surface of the Moon.
 
 ---
 
@@ -421,6 +421,7 @@ In a back room in Houston, two engineers kept a handwritten list of every alarm 
 
 ## Before publishing
 
+- [x] 2026-12-06 last line (owner: "Please do", after the openings-and-closings review): the post no longer ends on a pointer; new last sentence hands to Program Alarm (first 1202 at 102:38:22, 4:10 PM EDT, "a little over seven minutes from the surface", both as Program Alarm gives them).
 - [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the restart block quote (its line link now sits on the sentence before) and the interrupt transition paragraph; folded the three fixed-price rows of the price list, the Kepler lock paragraph, the two Lambert-caller paragraphs, the emulator's design switch and its overload run.
 - [x] 2026-12-04 proofread (blog/reviews/proofread/post05-math-against-the-clock-2026-12-04.md): 4 corrections; AGC spelled out, three comma fixes.
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post05-math-against-the-clock-2026-12-04.md): long sentences split (104, 106, 131, 140, 142, 200), vague "it"s named, two pseudo-clefts and the "Here is how" setup cut.
