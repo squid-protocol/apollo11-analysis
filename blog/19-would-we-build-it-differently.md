@@ -260,7 +260,7 @@ Here is the scorecard: each part of Apollo 11's design beside how flight softwar
 | Jobs by priority; timed tasks above them | Priority operating system underneath, fixed timetables on top | Yes |
 | All memory owned before flight | No memory handed out in flight | Yes |
 | Restart from checkpoints; hardware watchdog | Watchdogs, restart into a known state | Yes |
-| Planned list of work to drop when short | Graceful degradation; safe mode | Yes, and expanded |
+| Planned list of work to keep when short | Graceful degradation; safe mode | Yes, and expanded |
 | Restart tables kept by hand | Generated or tested in the build | No |
 | Program state in a program number and one-bit flags | State machines written as tables, often generated and checked | Yes, and expanded |
 | One computer, plus a separate backup computer | Redundant, voting, or partitioned computers | Yes, and expanded |
@@ -270,7 +270,7 @@ Here is the scorecard: each part of Apollo 11's design beside how flight softwar
 | Assembly language, read by reviewers | Higher-level languages, analyzers, reviewers | No, flight code is written in other languages now |
 | Program woven into rope, fixed at launch | Software that can be patched in flight | Retired by hardware |
 
-It is striking to see the same hurdles calling for the same design practices today as they did nearly sixty years ago. Scheduling and recovery are hard. No new language or algorithm has saved us, or is likely to. For all our technological advances and achievements, it appears that humanity will always be battling time and the forces of corruption. Everything else? Hopefully it can be retired by hardware, and maybe by some smart engineers.
+It is striking to see the same hurdles calling for the same design practices today as they did nearly sixty years ago. Scheduling and recovery are hard. No new language or algorithm has saved us, or is likely to. Everything else? Hopefully it can be retired by hardware, and maybe by some smart engineers.
 
 ---
 
@@ -279,6 +279,7 @@ Hurdle after hurdle, a race car at its red line, and one question about the next
 
 ## Before publishing
 
+- [x] 2026-12-06 owner ("Let's make those changes", after the closing post's review): the sentence "humanity will always be battling time and the forces of corruption" moved to My Closing Thoughts, in the Margins, so the series does not end twice. Scorecard row corrected to "Planned list of work to keep when short": the restart brings back the groups that left a checkpoint and drops the rest (FRESH_START_AND_RESTART.agc 332-343; Math Against the Clock: "a decision ... about what to keep"); found by the closing post's fact-checker.
 - [x] 2026-12-06 owner's proof notes: opening now says much of the architecture is recognizable and still in use (the "team handed MIT's brief" test sentence cut); "Spoiler: they walked the unpaved paths we now run on."; the timetable's reason, the Pathfinder-reboot contrast and the "All four are built around Apollo's design" paragraph cut; heading "Where modern teams build differently"; scorecard verdicts simplified by the owner (Yes / Yes, and expanded / No / Retired by hardware); everything after the scorecard (hardware-retired paragraph and its IEEE 754 footnote, IV&V sentence, the records fold, "The two fixes traveled differently", the part-by-part score) replaced by the owner's closing paragraph (the owner's view; "sixty years" written as "nearly sixty": 1969 to 2026). The fault-sort caption no longer points at the previous post's figure, which the owner cut. Sources for the cut passages are left in the list.
 - [x] 2026-12-06 owner asked for the flags-as-state passage ("add it"): one paragraph at the end of Recovery, a fold on LNY-89 as the worked example, one scorecard row. Worded as "program state in a program number and flags", not "the AGC was a state machine" (nobody designed it as one). Counts from `python3 -I tools/flag_census.py VIRTUALAGC_DIR`: Luminary 099 has 14 flag words, 169 named flag slots (209 slot headers found, 40 spare; 14 x 15 = 210), and 619 code lines naming a flag (flag names only, the BIT names used with MASK not counted, so a floor). The fold's verdict is the fault sort's: all three readers put row 20 (LNY-89) in "only someone who knows the intended behavior" (research/fault-sort/reader-A/B/C.json). Modern side: Harel 1987, Benowitz, Clark and Watney 2006, F Prime's state-machine pages (see Sources); checked by web search of titles and abstracts on 2026-12-06, the papers themselves not read in full.
 - [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the roadmap paragraph, the repeated safe-mode paragraph (its crewed-comparison admission moved onto the Safe mode bullet) and the prose that restated the scorecard's hardware rows; trimmed the tasks-and-jobs recap; folded the fault-sort table into "How we counted", and the Shuttle's computers, the radar caveat, the Ariane 5 and Mars Climate Orbiter details with the reuse callback, and MIT's record-keeping into three new "For the curious" folds.

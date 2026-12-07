@@ -36,7 +36,7 @@ Programming has changed a lot since then, and so has what we need from our engin
 
 But some things look the same. A computer that has to answer on time and get back up after a failure is still built much the way theirs was, and the same post goes through it part by part.
 
-Apollo 11 landed 57 years ago. Given another sixty years, what will we still share in architecture with Apollo 11?
+Apollo 11 landed 57 years ago. For all our technological advances and achievements, it appears that humanity will always be battling time and the forces of corruption. Given another sixty years, what will we still share in architecture with Apollo 11?
 
 ---
 
@@ -49,12 +49,8 @@ The map of the whole series, and the 36,864 woven words where the teardown began
 - [x] 2026-12-06 seven-reviewer pass applied (blog/reviews/post16-closing-thoughts-2026-12-06/; each factual claim checked against the source and the earlier posts before use). Rebuilt in the owner's order of ideas and cut from about 820 to about 480 words: three sections instead of seven; the hurdles are prose in the owner's rhythm; the opening no longer repeats The People in the Code; the drafter's antitheses, colon setups, the "not carelessness" sentence and the invented "watched people work without them" are gone; "come to expect" restored. Restatements brought back to what the earlier posts say: 99% is program memory; "more than a third ... booked to two or more jobs" (was "two and three times over"); the scale comment is the only record "in the code"; the interpreter was run "to save memory"; 13% is Eyles's estimate after the landing radar locked on; "by our count" and "reported before launch" for the 25 faults; no "his own code" (the comment is unsigned). Cut as replays or over-compressed: the eight-tries line, "never on the engine", "PLEASE ENABLE ENGINE" (Verb 99 comes before every ignition, not only a relight), the "What stayed" list, and the "What the code could not tell me" section. Two concessions the expert and the skeptic both asked for are in, in one sentence each: the machine was at its limit while the people wrote everything down, and the shield from the math has holes (Ariane 5, Mars Climate Orbiter, from Modern-Day Standards).
 - [x] 2026-12-06 not applied, with reasons: the publisher's dek (the race-car sentence) because it would repeat the body's key line; the fact-checker's line 187-188 for the HOPE comment (the source has it on 188-189, so The People in the Code was corrected instead); moving "battling time and the forces of corruption" here from Modern-Day Standards (owner's call).
 - [ ] Owner: read it as your own voice and change anything that is not how you would say it.
-- [ ] Owner: the sign-off sentence (see the OWNER note under "Red-lining a race car"). Three reviewers call it the one new thing the post could say.
-- [ ] Owner: the race-car thesis. The expert, the skeptic and the publisher all say the evidence shows a careful, documented process on a machine at its limit. The post now says both in "The machine was at its limit, and the people around it wrote everything down." Keep, sharpen or cut.
-- [ ] Owner: the ending. The publisher says end on the unanswered question; the skeptic and the general reader want your own guess after it.
-- [ ] Owner: "red-lining" (your spelling) or "redlining" (American dictionaries).
-- [ ] Owner: should "humanity will always be battling time and the forces of corruption" move here from Modern-Day Standards, so the series does not end twice?
-- [ ] Later check: Modern-Day Standards' scorecard row "Planned list of work to drop when short". The fact-checker reads the code and Math Against the Clock as a list of what to keep (FRESH_START_AND_RESTART.agc 332-343); not changed here.
+- [x] 2026-12-06 owner ("Let's make those changes"): the six calls settled as recommended. The concession sentence ("The machine was at its limit, and the people around it wrote everything down.") stays; "The shield has holes" with Ariane 5 and Mars Climate Orbiter stays; the post ends on the owner's unanswered question; "red-lining" keeps the owner's spelling; "humanity will always be battling time and the forces of corruption" moved here from Modern-Day Standards, just before the question. Modern-Day Standards' scorecard row was checked and corrected there ("work to keep").
+- [ ] Owner: the sign-off sentence (see the OWNER note under "Red-lining a race car"). Only the owner can write it; the post reads complete without it.
 
 ## Sources
 
