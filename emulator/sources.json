@@ -250,6 +250,68 @@
 ],
 "url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L464-L475"
 },
+"prioword": {
+"program": "Luminary099",
+"file": "EXECUTIVE.agc",
+"first": 154,
+"hits": [
+156,
+157,
+158
+],
+"code": [
+"VACFOUND        AD      TWO             # RESERVE THIS VAC AREA BY STORING A ZERO",
+"                ZL                      # IN ITS VAC USE REGISTER AND STORE THE",
+"                INDEX   A               # ADDRESS OF THE FIRST WORD OF IT IN THE",
+"                LXCH    0       -1      # LOW NINE BITS OF THE PRIORITY WORD.",
+"                ADS     NEWPRIO"
+],
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L154-L158"
+},
+"swap0": {
+"program": "Luminary099",
+"file": "EXECUTIVE.agc",
+"first": 215,
+"hits": [
+215,
+219
+],
+"code": [
+"# THE FOLLOWING ROUTINE SWAPS CORE SET 0 WITH THAT WHOSE RELATIVE ADDRESS IS IN NEWJOB.",
+"",
+" -2             LXCH    LOC",
+" -1             CAE     BANKSET         # BANKSET, NOT BBANK, HAS RIGHT CONTENTS.",
+"CHANJOB         INHINT",
+"                EXTEND",
+"                ROR     SUPERBNK        # PICK UP CURRENT SBANK FOR BBCON",
+"                XCH     L               # LOC IN A AND BBCON IN L.",
+" +4             INDEX   NEWJOB          # SWAP LOC AND BANKSET.",
+"                DXCH    LOC",
+"                DXCH    LOC"
+],
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L215-L225"
+},
+"ejtie": {
+"program": "Luminary099",
+"file": "EXECUTIVE.agc",
+"first": 448,
+"hits": [
+448,
+452,
+455
+],
+"code": [
+"EJ1             TS      BUF     +2",
+"                AD      BUF     +1      # - OLD HIGH PRIORITY.",
+"                CCS     A",
+"                CS      BUF     +2",
+"                TCF     EJ2             # NEW HIGH PRIORITY.",
+"                NOOP",
+"                INDEX   Q",
+"                TC      2               # PROCEED WITH SEARCH."
+],
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L448-L455"
+},
 "chang1": {
 "program": "Luminary099",
 "file": "EXECUTIVE.agc",
@@ -1017,7 +1079,8 @@
 "first": 749,
 "hits": [
 749,
-753
+753,
+754
 ],
 "code": [
 "MAKEPLAY        CA      PRIORITY        # SAVE USERS PRIORITY",
@@ -1028,6 +1091,52 @@
 "                TC      PRIOCHNG"
 ],
 "url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/DISPLAY_INTERFACE_ROUTINES.agc#L749-L754"
+},
+"nvdsp": {
+"program": "Luminary099",
+"file": "DISPLAY_INTERFACE_ROUTINES.agc",
+"first": 843,
+"hits": [
+843,
+847,
+850,
+851,
+852,
+854
+],
+"code": [
+"                CA      PRIORITY        # MAKE DISPLAY ONE HIGHER THAN USER",
+"                MASK    PRIO37",
+"                TS      NEWPRIO",
+"",
+"                CA      PLAYTEM4        # IS THIS A FLASHING R DISPLAY",
+"                MASK    BIT4",
+"                CCS     A",
+"                TCF     VACDSP          # YES, MAKE DSPLAY JOB A VAC",
+"                CA      NEWPRIO         # NO, MAKE DSPLAY JOB A NOVAC",
+"                TC      NOVAC",
+"                EBANK=  WHOCARES",
+"                2CADR   MAKEPLAY"
+],
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/DISPLAY_INTERFACE_ROUTINES.agc#L843-L854"
+},
+"p63disp": {
+"program": "Luminary099",
+"file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+"first": 860,
+"hits": [
+860,
+862,
+864
+],
+"code": [
+"P63DISPS        CAF     V06N63",
+"DISPCOMN        TC      BANKCALL",
+"                CADR    REGODSPR",
+"",
+"ENDLLJOB        TCF     ENDOFJOB"
+],
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L860-L864"
 },
 "gyro": {
 "program": "Luminary099",
@@ -1217,14 +1326,21 @@
 "first": 1632,
 "hits": [
 1632,
-1634
+1634,
+1638,
+1639
 ],
 "code": [
 "HIGATJOB        TC      BANKCALL        # START LRPOS2 JOB",
 "                CADR    LRPOS2",
-"                TC      BANKCALL        # PUT HIGATJOB TO SLEEP UNTIL JOB IS DONE"
+"                TC      BANKCALL        # PUT HIGATJOB TO SLEEP UNTIL JOB IS DONE",
+"                CADR    RADSTALL",
+"                TCF     POSALARM        # BAD END    ALARM",
+"",
+"POSGOOD         CA      PRIO23          # REDUCE PRIORITY FOR INTERPRETIVE COMPS.",
+"                TC      PRIOCHNG"
 ],
-"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1632-L1634"
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1632-L1639"
 },
 "servexit": {
 "program": "Luminary099",
@@ -1289,6 +1405,8 @@
 "first": 290,
 "hits": [
 290,
+292,
+294,
 299
 ],
 "code": [
@@ -1346,6 +1464,23 @@
 "                TC      SWCALL          # MUST RETURN TO SWRETURN."
 ],
 "url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L332-L344"
+},
+"killmon": {
+"program": "Luminary099",
+"file": "FRESH_START_AND_RESTART.agc",
+"first": 555,
+"hits": [
+559
+],
+"code": [
+"                TS      CADRSTOR",
+"                TS      REQRET",
+"                TS      CLPASS",
+"                TS      DSPLOCK",
+"                TS      MONSAVE         # KILL MONITOR",
+"                TS      MONSAVE1"
+],
+"url": "https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L555-L560"
 },
 "freeall": {
 "program": "Luminary099",
