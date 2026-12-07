@@ -26,6 +26,7 @@ SERIES = [  # reading order: (part, number, file)
     ('The code as a record', '13', '17-the-bugs-that-flew'),
     ('The code as a record', '14', '18-would-modern-tooling-have-helped'),
     ('The code as a record', '15', '19-would-we-build-it-differently'),
+    ('Closing', '16', '20-closing-thoughts'),
 ]
 
 

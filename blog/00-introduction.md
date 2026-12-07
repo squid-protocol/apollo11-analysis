@@ -61,6 +61,10 @@ Not a programmer? Start with the flight. [Program Alarm](04-program-alarm.md) ne
 - [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md), on what today's automatic checks would have caught, and at what cost.
 - [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md), on Mars Pathfinder's reset and how much of Apollo's design flight software still uses.
 
+**Closing.**
+
+- [My Closing Thoughts, in the Margins](20-closing-thoughts.md): what the teardown left me with.
+
 
 ---
 

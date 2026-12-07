@@ -274,8 +274,8 @@ It is striking to see the same hurdles calling for the same design practices tod
 
 ---
 
-**Back to the start:** [Taking Apart the Software That Landed on the Moon](00-introduction.md)\
-The map of all fifteen posts, and the 36,864 woven words where the teardown began.
+**Next:** [My Closing Thoughts, in the Margins](20-closing-thoughts.md)\
+What fifteen posts of reading old code left me with.
 
 ## Before publishing
 

@@ -22,6 +22,7 @@ posts=(
   "13|blog/10-the-people-in-the-code.md"
   "14|blog/18-would-modern-tooling-have-helped.md"
   "15|blog/19-would-we-build-it-differently.md"
+  "16|blog/20-closing-thoughts.md"
 )
 for e in "${posts[@]}"; do
   n=${e%%|*}; f=$root/${e#*|}; [ -f "$f" ] || { echo "missing: ${e#*|}"; continue; }
