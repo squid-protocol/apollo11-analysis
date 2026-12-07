@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="description" content="What fifteen posts of reading old
-code left me with." />
+  <meta name="description" content="What taking apart the software that
+flew Apollo 11 left me with." />
   <title>My Closing Thoughts, in the Margins | Apollo 11, read from its
 code</title>
   <style>
@@ -30,8 +30,8 @@ code</title>
 <body>
 <header id="title-block-header">
 <h1 class="title">My Closing Thoughts, in the Margins</h1>
-<p class="subtitle">What fifteen posts of reading old code left me
-with.</p>
+<p class="subtitle">What taking apart the software that flew Apollo 11
+left me with.</p>
 </header>
 <!--
 DRAFT for gitgalaxy.io: closing post of the series, after post 15. Owner's title and owner's notes of 2026-12-06
@@ -44,105 +44,72 @@ an earlier post already quotes, no post-by-post recap. Drafted by Claude from th
 Closing
 </p>
 <blockquote>
-<p><strong>Draft.</strong> This post is my own view. It adds no new
-facts. Every line of code quoted here is quoted in an earlier post,
-named beside it, and links to its line in the Virtual AGC transcription
-(commit b2608ca).</p>
+<p><strong>Draft.</strong> This post is my own view. Every fact in it
+comes from an earlier post in the series, linked where it is used, and
+every line of code quoted links to its line in the Virtual AGC
+transcription (commit b2608ca).</p>
 </blockquote>
-<h2 id="a-note-in-the-margin">A note in the margin</h2>
-<p>In the code that landed Apollo 11, a programmer marked one call
-<code>TEMPORARY, I HOPE HOPE HOPE</code> (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L188">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc,
-line 188</a>). It flew to the Moon. The comment did not. The assembler
-dropped every comment before the program was woven into wire, so the
-hope stayed behind on paper (<a href="10-the-people-in-the-code.html">The
-People in the Code</a>).</p>
-<p>Most of what I learned in this teardown came from those margins. This
-post is my own note in them.</p>
-<h2 id="hurdle-after-hurdle">Hurdle after hurdle</h2>
-<p>This teardown showed me how impressively difficult it was to get this
-spacecraft to do anything, let alone go to the Moon. It was hurdle after
-hurdle.</p>
-<ul>
-<li><strong>Not enough memory.</strong> The two programs filled 99% of
-the memory they had, and the working memory was booked two and three
-times over (<a href="09-computer-inside.html">A Computer Inside the
-Computer</a>, <a href="08-many-tenants.html">Travel tips!</a>).</li>
-<li><strong>Fixed-point numbers.</strong> Every number was a fraction,
-and the only record of its scale was a comment:
-<code>STORE R SCALED AT 2(+24) M.</code> (<a
+<p>This teardown of the software that flew Apollo 11 showed me how
+impressively difficult it was to get a spacecraft to do anything, let
+alone go to the Moon. Hurdle after hurdle.</p>
+<p>There was not enough memory. The two programs filled 99% of their
+program memory (<a href="09-computer-inside.html">A Computer Inside the
+Computer</a>). More than a third of the working memory the lunar
+module’s code names was booked to two or more jobs (<a
+href="08-many-tenants.html">Travel tips!</a>). Numbers were fixed-point
+fractions, and in the code the only record of a number’s scale was a
+comment such as <code>STORE R SCALED AT 2(+24) M.</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L1065">SERVICER.agc,
-line 1065</a>; <a href="15-every-bit-had-a-price.html">Every Bit Had a
-Price</a>).</li>
-<li><strong>No vector math.</strong> The hardware could not multiply two
-vectors, so the programmers built a second computer inside the first one
-to do it.</li>
-<li><strong>Known overflow risks.</strong> The warning sits in a
-routine’s header: “THE RESULTING SOLUTION WILL BE MEANINGLESS.” (<a
+line 1065</a>). The hardware had no native vector math, so the
+programmers designed a second computer that did, and ran it as a program
+inside the first to save memory. Overflow was a known risk. One
+routine’s header warns that past its limits “THE RESULTING SOLUTION WILL
+BE MEANINGLESS.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L91-L92">CONIC_SUBROUTINES.agc,
-lines 91-92</a>).</li>
-<li><strong>Thin safety margins.</strong> During the landing the
-computer had, by Don Eyles’s estimate, about 13% of its time to spare,
-and a radar with no part in the descent was taking about that much (<a
-href="04-program-alarm.html">Program Alarm</a>).</li>
-</ul>
+lines 91-92</a>; <a href="15-every-bit-had-a-price.html">Every Bit Had a
+Price</a>).</p>
+<p>The safety margins were thin. Don Eyles, one of the authors of the
+landing software, estimated that once the landing radar locked on, the
+computer had about 13% of its time to spare. A second radar, with no
+part in the descent, was taking about 13% (<a
+href="04-program-alarm.html">Program Alarm</a>).</p>
 <h2 id="red-lining-a-race-car">Red-lining a race car</h2>
-<p>I expected the cautious NASA we have come to know. What I found was
-more like red-lining a race car.</p>
-<p>Twenty-five faults flew in the lunar module’s program that Apollo
-12’s program had fixed, and most of them were known before launch (<a
-href="17-the-bugs-that-flew.html">The Bugs That Flew to the Moon</a>). One
-programmer found a hole in his own code, judged it “QUITE REMOTE, BUT
-NOT IMPOSSIBLE” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RCS_FAILURE_MONITOR.agc#L54">RCS_FAILURE_MONITOR.agc,
-line 54</a>), and left it open with the cure written beside it. When the
-alarms came during the descent, the program restarted and kept flying.
-In Program Alarm I wrote that I am not sure I would have signed off on
-Apollo 11.
+<p>The Apollo program was more like red-lining a race car than the
+cautious NASA we have come to expect.</p>
+<p>By our count, the lunar module’s program flew with 25 faults that
+Apollo 12’s program went on to fix. Most had been reported before launch
+(<a href="17-the-bugs-that-flew.html">The Bugs That Flew to the Moon</a>).
+When the alarms came during the descent, the program restarted and kept
+flying. In <a href="04-program-alarm.html">Program Alarm</a> I wrote, “I
+am not sure I would have signed off on Apollo 11.”
 <!-- OWNER: after the whole series, is that still how you feel? One sentence here in your words would be the one new thing this post says. --></p>
-<p>This was a show of sheer will and stubbornness. It was not
-carelessness, because the limits were written down too. One line caps
-the landing guidance at eight tries and names the man who chose the
-number: <code>KLUMPP SAYS GIVE UP AFTER EIGHT PASSES</code> (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L1362">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc,
-line 1362</a>). The computer was allowed to give up on its own work and
-never on the engine (<a href="12-carry-on.html">Carry On</a>). Before it
-tried again to light the one engine off the Moon, it asked: “PLEASE
-ENABLE ENGINE” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L278">ASSEMBLY_AND_OPERATION_INFORMATION.agc,
-line 278</a>; <a href="13-the-only-way-home.html">The Only Way
-Home</a>).</p>
-<h2 id="what-changed">What changed</h2>
+<p>This was a show of sheer will and stubbornness. The machine was at
+its limit, and the people around it wrote everything down. Each fault
+that flew was fenced in with a note, a procedure or a workaround. One
+comment judges a hole in the jet monitor “QUITE REMOTE, BUT NOT
+IMPOSSIBLE” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/RCS_FAILURE_MONITOR.agc#L54">RCS_FAILURE_MONITOR.agc,
+line 54</a>) and gives the cure beside it (<a
+href="12-carry-on.html">Carry On</a>). In the code that lands the
+spacecraft, a call is marked <code>TEMPORARY, I HOPE HOPE HOPE</code>
+(<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L188">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc,
+line 188</a>; <a href="10-the-people-in-the-code.html">The People in the
+Code</a>). They wrote their doubts in the margins and flew anyway.</p>
+<h2 id="what-changed-and-what-stayed">What changed, and what stayed</h2>
 <p>Programming has changed a lot since then, and so has what we need
-from our engineers. A good programmer in 1969 had to be part
-mathematician. We have shielded ourselves from the math. Floating-point
-hardware, libraries and languages do it for us, and I did not appreciate
-that until I watched people work without them.</p>
-<p>Hardware retired most of what made Apollo’s code so hard to write:
-the fixed-point numbers, the memory booked three times over, the program
-woven into wire that no one could change in flight.</p>
-<h2 id="what-stayed">What stayed</h2>
-<p>Some things look the same. We still deal with time the way they did,
-and we still recover the way they did, and both demand the same
-architecture. Work is ranked by priority. Memory is owned before flight.
-A watchdog forces a restart, the restart comes back to a known place,
-and a list written in advance says what to drop (<a
+from our engineers. We have shielded ourselves from the math.
+Floating-point hardware, libraries and languages now do the scaling that
+Apollo’s programmers did by hand. The shield has holes. Ariane 5 was
+lost to an overflow and Mars Climate Orbiter to a mix-up of units. Those
+are the two kinds of mistake Apollo’s programmers fought by hand (<a
 href="19-would-we-build-it-differently.html">Does the Apollo 11
-Architecture Stand Up to Modern-Day Standards?</a>). No new language has
-made any of that easy.</p>
-<h2 id="what-the-code-could-not-tell-me">What the code could not tell
-me</h2>
-<p>The code told me what was decided. It rarely told me why. For the why
-I needed the people: Eyles’s memos, Margaret Hamilton’s account, the
-crew’s own words on the transcript. The comments were as close as the
-code came, which is why I kept going back to the margins. How the series
-was made, and how much AI went into it, is on <a
-href="how-this-was-made.html">its own page</a>.</p>
-<h2 id="sixty-more-years">Sixty more years</h2>
-<p>Apollo 11 landed nearly sixty years ago. Hardware will retire more of
-what is hard today, as it retired fixed point and the rope.</p>
-<p>Given another sixty years, what will we still share in architecture
-with Apollo 11?</p>
+Architecture Stand Up to Modern-Day Standards?</a>).</p>
+<p>But some things look the same. A computer that has to answer on time
+and get back up after a failure is still built much the way theirs was,
+and the same post goes through it part by part.</p>
+<p>Apollo 11 landed 57 years ago. Given another sixty years, what will
+we still share in architecture with Apollo 11?</p>
 <hr />
 <p><strong>Back to the start:</strong> <a
 href="00-introduction.html">Taking Apart the Software That Landed on the
@@ -155,22 +122,60 @@ teardown began.</p>
 the owner’s notes and title, on the outline’s rules (first person, no
 new facts, each point pinned to an already-quoted line). The owner’s
 phrases kept: “impressively difficult”, “hurdle after hurdle”,
-“red-lining a race car”, “the cautious NASA”, “sheer will and
-stubbornness”, “shielded ourselves from the math”, and the closing
-question.</label></li>
+“red-lining a race car”, “the cautious NASA we have come to expect”,
+“sheer will and stubbornness”, “shielded ourselves from the math”, “some
+things look the same”, and the closing question.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-06 seven-reviewer
+pass applied (blog/reviews/post16-closing-thoughts-2026-12-06/; each
+factual claim checked against the source and the earlier posts before
+use). Rebuilt in the owner’s order of ideas and cut from about 820 to
+about 480 words: three sections instead of seven; the hurdles are prose
+in the owner’s rhythm; the opening no longer repeats The People in the
+Code; the drafter’s antitheses, colon setups, the “not carelessness”
+sentence and the invented “watched people work without them” are gone;
+“come to expect” restored. Restatements brought back to what the earlier
+posts say: 99% is program memory; “more than a third … booked to two or
+more jobs” (was “two and three times over”); the scale comment is the
+only record “in the code”; the interpreter was run “to save memory”; 13%
+is Eyles’s estimate after the landing radar locked on; “by our count”
+and “reported before launch” for the 25 faults; no “his own code” (the
+comment is unsigned). Cut as replays or over-compressed: the eight-tries
+line, “never on the engine”, “PLEASE ENABLE ENGINE” (Verb 99 comes
+before every ignition, not only a relight), the “What stayed” list, and
+the “What the code could not tell me” section. Two concessions the
+expert and the skeptic both asked for are in, in one sentence each: the
+machine was at its limit while the people wrote everything down, and the
+shield from the math has holes (Ariane 5, Mars Climate Orbiter, from
+Modern-Day Standards).</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-06 not applied,
+with reasons: the publisher’s dek (the race-car sentence) because it
+would repeat the body’s key line; the fact-checker’s line 187-188 for
+the HOPE comment (the source has it on 188-189, so The People in the
+Code was corrected instead); moving “battling time and the forces of
+corruption” here from Modern-Day Standards (owner’s call).</label></li>
 <li><label><input type="checkbox" />Owner: read it as your own voice and
 change anything that is not how you would say it.</label></li>
 <li><label><input type="checkbox" />Owner: the sign-off sentence (see
-the OWNER note under “Red-lining a race car”).</label></li>
-<li><label><input type="checkbox" />Owner: “It was not carelessness,
-because the limits were written down too” is the drafter’s sentence,
-added so the race-car image does not read as recklessness. Keep or
-cut.</label></li>
-<li><label><input type="checkbox" />Owner: the post ends on your
-question and does not answer it. Say if you want your own guess as the
-last line.</label></li>
-<li><label><input type="checkbox" />Review: not yet read by the review
-team.</label></li>
+the OWNER note under “Red-lining a race car”). Three reviewers call it
+the one new thing the post could say.</label></li>
+<li><label><input type="checkbox" />Owner: the race-car thesis. The
+expert, the skeptic and the publisher all say the evidence shows a
+careful, documented process on a machine at its limit. The post now says
+both in “The machine was at its limit, and the people around it wrote
+everything down.” Keep, sharpen or cut.</label></li>
+<li><label><input type="checkbox" />Owner: the ending. The publisher
+says end on the unanswered question; the skeptic and the general reader
+want your own guess after it.</label></li>
+<li><label><input type="checkbox" />Owner: “red-lining” (your spelling)
+or “redlining” (American dictionaries).</label></li>
+<li><label><input type="checkbox" />Owner: should “humanity will always
+be battling time and the forces of corruption” move here from Modern-Day
+Standards, so the series does not end twice?</label></li>
+<li><label><input type="checkbox" />Later check: Modern-Day Standards’
+scorecard row “Planned list of work to drop when short”. The
+fact-checker reads the code and Math Against the Clock as a list of what
+to keep (FRESH_START_AND_RESTART.agc 332-343); not changed
+here.</label></li>
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>
@@ -182,6 +187,8 @@ href="methods/glossary.html">glossary</a>.</li>
 class="uri">https://github.com/virtualagc/virtualagc</a>.</li>
 <li>Every fact here is from the linked posts, which list their own
 sources.</li>
+<li><a href="how-this-was-made.html">How this series was made</a>, and how
+AI was used in it.</li>
 </ul>
 </body>
 </html>

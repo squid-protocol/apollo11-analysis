@@ -275,7 +275,7 @@ It is striking to see the same hurdles calling for the same design practices tod
 ---
 
 **Next:** [My Closing Thoughts, in the Margins](20-closing-thoughts.md)\
-What fifteen posts of reading old code left me with.
+Hurdle after hurdle, a race car at its red line, and one question about the next sixty years.
 
 ## Before publishing
 

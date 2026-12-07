@@ -30,7 +30,7 @@ Hardware got better, and most of those limits fell away. The last two posts ask 
 
 ## How to read the series
 
-The posts run in three tracks, each with its own question, and a closing pair holds the methods up against today's practice. Each post takes one piece of its track's question and follows it to an answer. Seven posts have a page to try, linked beside them; each opens in its own page, and the post explains what you are looking at.
+The posts run in three tracks, each with its own question, and a last pair of posts holds the methods up against today's practice. Each post takes one piece of its track's question and follows it to an answer. Seven posts have a page to try, linked beside them; each opens in its own page, and the post explains what you are looking at.
 
 Not a programmer? Start with the flight. [Program Alarm](04-program-alarm.md) needs nothing from the five posts before it, and you can come back for the machine.
 
@@ -61,7 +61,7 @@ Not a programmer? Start with the flight. [Program Alarm](04-program-alarm.md) ne
 - [Would Modern Tooling Have Helped the Apollo 11 Project?](18-would-modern-tooling-have-helped.md), on what today's automatic checks would have caught, and at what cost.
 - [Does the Apollo 11 Architecture Stand Up to Modern-Day Standards?](19-would-we-build-it-differently.md), on Mars Pathfinder's reset and how much of Apollo's design flight software still uses.
 
-**Closing.**
+**Closing.** What did the teardown leave me with?
 
 - [My Closing Thoughts, in the Margins](20-closing-thoughts.md): what the teardown left me with.
 
