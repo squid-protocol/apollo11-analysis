@@ -32,6 +32,16 @@ That little rocket, drawn as a picture, is 210,440 bytes. The programs that flew
 
 A BBC radio series later called this computer [the fourth astronaut](https://www.bbc.co.uk/programmes/w3csz4dn). Like any crewmate, it had limits. The first stretch of this series is about those limits, and about what the programmers built to get around each one.
 
+```{=html}
+<div class="podcast">
+<p class="kicker">Listen</p>
+<p class="title">13 Minutes to the Moon, episode 5: "The fourth astronaut"</p>
+<p>BBC World Service, first broadcast 12 June 2019, about 48 minutes. The episode about this computer, with Margaret Hamilton among the people interviewed.</p>
+<audio controls preload="none" src="https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss/proto/https/vpid/p07ckchh.mp3">Your browser cannot play this audio. <a href="https://www.bbc.co.uk/programmes/w3csz4dn">Listen on the BBC</a>.</audio>
+<p class="listen"><a href="https://www.bbc.co.uk/programmes/w3csz4dn">Listen on BBC Sounds</a> · <a href="https://podcasts.files.bbci.co.uk/w13xttx2.rss">podcast feed</a></p>
+</div>
+```
+
 
 ## 1. A program 28% the size of this <img class="emoji-inline" src="img/06-smiley-emoji-noto-3d-512.png" alt="grinning smiley emoji">
 
@@ -66,33 +76,38 @@ The chart below sets those numbers beside a few things you know. Its scale is lo
 
 ```{=html}
 <figure class="scroll-x">
-<svg viewBox="0 0 900 258" role="img" aria-labelledby="m-t m-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
+<svg viewBox="0 0 900 366" role="img" aria-labelledby="m-t m-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
 <title id="m-t">AGC memory compared with everyday data, log scale</title>
-<desc id="m-d">Bars on a log scale: one emoji as text 4 bytes; AGC working memory 4,096 bytes; AGC program memory 73,728 bytes; one rocket emoji picture 210,440 bytes; this page's mission video 1,147,193 bytes.</desc>
+<desc id="m-d">Bars on a log scale: AGC working memory 4,096 bytes; a short email about 7,900 bytes; AGC program memory 73,728 bytes; one rocket emoji picture 210,440 bytes; this page's mission video 1,147,193 bytes; a typical web page 2,311 KB; a full-size NASA photo from Apollo 11 3,183,792 bytes; a 10-second phone video about 12 to 18 MB.</desc>
 <g font-size="13">
-<line x1="250.0" y1="20" x2="250.0" y2="218" stroke="#eee"/>
-<text x="250.0" y="236" text-anchor="middle" fill="#888" font-size="11">1 B</text>
-<line x1="303.3" y1="20" x2="303.3" y2="218" stroke="#eee"/>
-<line x1="356.7" y1="20" x2="356.7" y2="218" stroke="#eee"/>
-<line x1="410.0" y1="20" x2="410.0" y2="218" stroke="#eee"/>
-<text x="410.0" y="236" text-anchor="middle" fill="#888" font-size="11">1 KB</text>
-<line x1="463.3" y1="20" x2="463.3" y2="218" stroke="#eee"/>
-<line x1="516.7" y1="20" x2="516.7" y2="218" stroke="#eee"/>
-<line x1="570.0" y1="20" x2="570.0" y2="218" stroke="#eee"/>
-<text x="570.0" y="236" text-anchor="middle" fill="#888" font-size="11">1 MB</text>
-<line x1="623.3" y1="20" x2="623.3" y2="218" stroke="#eee"/>
-<line x1="676.7" y1="20" x2="676.7" y2="218" stroke="#eee"/>
-<line x1="730.0" y1="20" x2="730.0" y2="218" stroke="#eee"/>
-<text x="730.0" y="236" text-anchor="middle" fill="#888" font-size="11">1 GB</text>
-<line x1="783.3" y1="20" x2="783.3" y2="218" stroke="#eee"/>
-<g><title>One emoji, as text: 4 bytes</title><rect x="0" y="22" width="900" height="34" fill="transparent"/><text x="240" y="43" text-anchor="end" fill="#222">One emoji, as text</text><rect x="250" y="28" width="32.1" height="20" rx="4" fill="#a9b4c4"/><text x="290.1" y="43" fill="#222">4 bytes</text></g>
-<g><title>AGC working memory: 4,096 bytes</title><rect x="0" y="60" width="900" height="34" fill="transparent"/><text x="240" y="81" text-anchor="end" fill="#222">AGC working memory</text><rect x="250" y="66" width="192.7" height="20" rx="4" fill="#2a6db0"/><text x="450.7" y="81" fill="#222">4 KB</text></g>
+<line x1="250.0" y1="20" x2="250.0" y2="322" stroke="#eee"/>
+<text x="250.0" y="340" text-anchor="middle" fill="#888" font-size="11">1 B</text>
+<line x1="303.3" y1="20" x2="303.3" y2="322" stroke="#eee"/>
+<line x1="356.7" y1="20" x2="356.7" y2="322" stroke="#eee"/>
+<line x1="410.0" y1="20" x2="410.0" y2="322" stroke="#eee"/>
+<text x="410.0" y="340" text-anchor="middle" fill="#888" font-size="11">1 KB</text>
+<line x1="463.3" y1="20" x2="463.3" y2="322" stroke="#eee"/>
+<line x1="516.7" y1="20" x2="516.7" y2="322" stroke="#eee"/>
+<line x1="570.0" y1="20" x2="570.0" y2="322" stroke="#eee"/>
+<text x="570.0" y="340" text-anchor="middle" fill="#888" font-size="11">1 MB</text>
+<line x1="623.3" y1="20" x2="623.3" y2="322" stroke="#eee"/>
+<line x1="676.7" y1="20" x2="676.7" y2="322" stroke="#eee"/>
+<line x1="730.0" y1="20" x2="730.0" y2="322" stroke="#eee"/>
+<text x="730.0" y="340" text-anchor="middle" fill="#888" font-size="11">1 GB</text>
+<line x1="783.3" y1="20" x2="783.3" y2="322" stroke="#eee"/>
+<line x1="836.7" y1="20" x2="836.7" y2="322" stroke="#eee"/>
+<line x1="890.0" y1="20" x2="890.0" y2="322" stroke="#eee"/>
+<g><title>AGC working memory: 4,096 bytes</title><rect x="0" y="22" width="900" height="34" fill="transparent"/><text x="240" y="43" text-anchor="end" fill="#222">AGC working memory</text><rect x="250" y="28" width="192.7" height="20" rx="4" fill="#2a6db0"/><text x="450.7" y="43" fill="#222">4 KB</text></g>
+<g><title>A short email, headers and all: 7,914 bytes (median)</title><rect x="0" y="60" width="900" height="34" fill="transparent"/><text x="240" y="81" text-anchor="end" fill="#222">A short email*</text><rect x="250" y="66" width="207.9" height="20" rx="4" fill="#a9b4c4"/><text x="465.9" y="81" fill="#222">8 KB</text></g>
 <g><title>AGC program memory: 73,728 bytes</title><rect x="0" y="98" width="900" height="34" fill="transparent"/><text x="240" y="119" text-anchor="end" fill="#222">AGC program memory</text><rect x="250" y="104" width="259.6" height="20" rx="4" fill="#2a6db0"/><text x="517.6" y="119" fill="#222">72 KB</text></g>
 <g><title>One emoji, as a picture: 210,440 bytes</title><rect x="0" y="136" width="900" height="34" fill="transparent"/><text x="240" y="157" text-anchor="end" fill="#222">One emoji, as a picture*</text><rect x="250" y="142" width="283.9" height="20" rx="4" fill="#e08a3c"/><text x="541.9" y="157" fill="#222">206 KB</text></g>
 <g><title>The mission video on this page: 1,147,193 bytes</title><rect x="0" y="174" width="900" height="34" fill="transparent"/><text x="240" y="195" text-anchor="end" fill="#222">The mission video on this page</text><rect x="250" y="180" width="323.2" height="20" rx="4" fill="#a9b4c4"/><text x="581.2" y="195" fill="#222">1.1 MB</text></g>
+<g><title>A typical web page: 2,311 KB (median, mobile)</title><rect x="0" y="212" width="900" height="34" fill="transparent"/><text x="240" y="233" text-anchor="end" fill="#222">A typical web page*</text><rect x="250" y="218" width="340.0" height="20" rx="4" fill="#a9b4c4"/><text x="598.0" y="233" fill="#222">2.3 MB</text></g>
+<g><title>NASA photo AS11-40-5903, full size: 3,183,792 bytes</title><rect x="0" y="250" width="900" height="34" fill="transparent"/><text x="240" y="271" text-anchor="end" fill="#222">A NASA photo from the Moon*</text><rect x="250" y="256" width="346.8" height="20" rx="4" fill="#a9b4c4"/><text x="604.8" y="271" fill="#222">3.0 MB</text></g>
+<g><title>A 10-second iPhone video at 1080p: about 12 to 18 MB</title><rect x="0" y="288" width="900" height="34" fill="transparent"/><text x="240" y="309" text-anchor="end" fill="#222">A 10-second phone video*</text><rect x="250" y="294" width="382.1" height="20" rx="4" fill="#a9b4c4"/><text x="640.1" y="309" fill="#222">12–18 MB</text></g>
 </g>
 </svg>
-<figcaption>Log scale. Exact byte counts, top to bottom: 4; 4,096; 73,728; 210,440; 1,147,193. The orange bar is the emoji picture, not the lunar module. The emoji as text is the 4 bytes it takes in UTF-8. *The emoji picture is the Noto Emoji 3D rocket, 512 by 512 pixels, PNG (see the note above).</figcaption>
+<figcaption>Log scale: each gridline is ten times the one before. Blue bars are the AGC; the orange bar is the emoji picture, not the lunar module. *A short email: the median of 24 recent messages written by people on GCC's public mailing list, measured with every header included (<a href="https://inbox.sourceware.org/gcc/">inbox.sourceware.org/gcc</a>, 10 December 2026; range 4.6 to 12 KB). *The emoji picture is the Noto Emoji 3D rocket, 512 by 512 pixels, PNG (see the note above). *A typical web page: the median mobile page in the <a href="https://almanac.httparchive.org/en/2024/page-weight">HTTP Archive Web Almanac 2024</a>, 2,311 KB. *The NASA photo is Buzz Aldrin on the Moon, AS11-40-5903, the full-size JPEG at <a href="https://images.nasa.gov/details/as11-40-5903">images.nasa.gov</a> (5,189 by 5,067 pixels, 3,183,792 bytes). *A 10-second phone video: Apple gives 70 to 105 MB for one minute at an iPhone's default 1080p setting (<a href="https://support.apple.com/en-us/127765">Apple Support</a>), so 12 to 18 MB for ten seconds; the bar is drawn at the middle.</figcaption>
 </figure>
 ```
 
@@ -555,15 +570,6 @@ Just after touchdown, the landing program switches into a language twenty times 
 
 ## Listen
 
-The title comes from a BBC radio episode:
-
-<div class="podcast">
-<p class="kicker">Listen</p>
-<p class="title">13 Minutes to the Moon, episode 5: "The fourth astronaut"</p>
-<p>BBC World Service, first broadcast 12 June 2019, about 48 minutes. The episode about this computer, with Margaret Hamilton among the people interviewed.</p>
-<audio controls preload="none" src="https://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss/proto/https/vpid/p07ckchh.mp3">Your browser cannot play this audio. <a href="https://www.bbc.co.uk/programmes/w3csz4dn">Listen on the BBC</a>.</audio>
-<p class="listen"><a href="https://www.bbc.co.uk/programmes/w3csz4dn">Listen on BBC Sounds</a> · <a href="https://podcasts.files.bbci.co.uk/w13xttx2.rss">podcast feed</a></p>
-</div>
 
 - **Science Friday, "The Women Who Brought Us Apollo 11"** (22 July 2016, about 12 minutes). Ira Flatow talks with Nathalia Holt, author of *Rise of the Rocket Girls*, about the women behind Apollo, including Hamilton and the 1201/1202 alarms. <https://www.sciencefriday.com/segments/the-women-who-brought-us-apollo-11/>
 
