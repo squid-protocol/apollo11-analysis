@@ -82,7 +82,7 @@ The Shakespeare passage, MR.KLEAN, "HUGH BLAIR-SMITH WARNS US", the apology "SOR
 
 ## Signed and unsigned
 
-None of this was needed to fly, and none of it went into the rope; the assembler dropped every comment before the wires were woven. In a program where every word had an owner and every bit a price, the margins were the one place with no budget. The programmers spent that freedom on their names, their reading, their doubts and their tempers. Eyles, who signed the ignition code with Adler, also owned up to its "stupid coding" in a memo of June 1969 ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md)).
+None of this was needed to fly, and none of it went into the rope; the assembler dropped every comment before the wires were woven. In a program where every word had an owner and every bit a price, the margins were the one place with no budget. The programmers spent that freedom on their reading, their doubts and their tempers, and only a few on their names. Eyles, who signed the ignition code with Adler, also owned up to its "stupid coding" in a memo of June 1969 ([The Bugs That Flew to the Moon](17-the-bugs-that-flew.md)).
 
 The unsigned "TEMPORARY, I HOPE HOPE HOPE" sits on a call to `STOPRATE`, which tells the autopilot to stop turning the spacecraft as the landing enters its final, vertical phase ([Luminary 099, landing guidance equations, lines 187-188](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L187-L188)). The call and its comment are already in the surviving listing of Apollo 10's program, and still there in the one released for Apollo 13. Apollo 14's program, rebuilt by Virtual AGC to match its flown memory, no longer makes the call.
 
