@@ -67,7 +67,8 @@ Would you go to space armed with less than one emoji’s worth of data?<a
 href="#fn1" class="footnote-ref" id="fnref1"
 role="doc-noteref"><sup>1</sup></a></p>
 <p>Here is that memory beside a few things you know, drawn to scale. The
-computers’ bars are the two blue slivers at the top.</p>
+computers’ bars are the two blue slivers at the top.<a href="#fn2"
+class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
 <figure class="scroll-x">
 <svg viewBox="0 0 900 366" role="img" aria-labelledby="m-t m-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
 <title id="m-t">AGC memory compared with everyday data, drawn to scale</title>
@@ -91,14 +92,14 @@ computers’ bars are the two blue slivers at the top.</p>
 <g><title>A 10-second iPhone video at 1080p: about 12 to 18 MB</title><rect x="0" y="288" width="900" height="34" fill="transparent"/><text x="240" y="309" text-anchor="end" fill="#222">A 10-second phone video*</text><rect x="250" y="294" width="356.0" height="20" rx="4" fill="#a9b4c4"/><rect x="606.0" y="294" width="178.0" height="20" rx="4" fill="#a9b4c4" opacity="0.45"/><text x="792.1" y="309" fill="#222">12–18 MB</text></g>
 </g>
 </svg>
-<figcaption>Drawn to scale: each gridline is 5 MB. The two blue bars are the AGC; at this scale they are slivers. The orange bar is the emoji picture, not the lunar module. *A short email: the median of 24 recent messages written by people on GCC's public mailing list, measured with every header included (<a href="https://inbox.sourceware.org/gcc/">inbox.sourceware.org/gcc</a>, 10 December 2026; range 4.6 to 12 KB). *The emoji picture is the Noto Emoji 3D rocket, 512 by 512 pixels, PNG (see the note above). *A typical web page: the median mobile page in the <a href="https://almanac.httparchive.org/en/2024/page-weight">HTTP Archive Web Almanac 2024</a>, 2,311 KB. *The NASA photo is Buzz Aldrin on the Moon, AS11-40-5903, the full-size JPEG at <a href="https://images.nasa.gov/details/as11-40-5903">images.nasa.gov</a> (5,189 by 5,067 pixels, 3,183,792 bytes). *A 10-second phone video: Apple gives 70 to 105 MB for one minute at an iPhone's default 1080p setting (<a href="https://support.apple.com/en-us/127765">Apple Support</a>), so 12 to 18 MB for ten seconds; the pale end of the bar is that range.</figcaption>
+<figcaption>Drawn to scale: each gridline is 5 MB. The two blue bars are the AGC; at this scale they are slivers. The orange bar is the emoji picture, not the lunar module. Sources for the starred sizes are in the note below.</figcaption>
 </figure>
 <p>Despite its size, this computer was central to the flight, so much so
 that a BBC radio series later called the Apollo Guidance Computer (AGC)
 <a href="https://www.bbc.co.uk/programmes/w3csz4dn">the fourth
 astronaut</a>. Like any crewmate, it had limits. The first stretch of
-this series is about those limits, and the engineering it took to get
-past them.</p>
+this series is about the physical hardware: what it could and couldn’t
+do, and the engineering it took to work within those limits.</p>
 <div class="podcast">
 <p class="kicker">Listen</p>
 <p class="title">13 Minutes to the Moon, episode 5: "The fourth astronaut"</p>
@@ -127,8 +128,8 @@ in the lunar module <em>Eagle</em></td>
 <tr class="even">
 <td>Speed</td>
 <td>about 40,000 additions a second (one every 23.4 microseconds),
-roughly 0.00004 GFLOPS<a href="#fn2" class="footnote-ref" id="fnref2"
-role="doc-noteref"><sup>2</sup></a></td>
+roughly 0.00004 GFLOPS<a href="#fn3" class="footnote-ref" id="fnref3"
+role="doc-noteref"><sup>3</sup></a></td>
 </tr>
 <tr class="odd">
 <td>Made of</td>
@@ -136,8 +137,8 @@ role="doc-noteref"><sup>2</sup></a></td>
 </tr>
 <tr class="even">
 <td>Size and power</td>
-<td>about 32 kg (70 lb), about 55 W<a href="#fn3" class="footnote-ref"
-id="fnref3" role="doc-noteref"><sup>3</sup></a></td>
+<td>about 32 kg (70 lb), about 55 W<a href="#fn4" class="footnote-ref"
+id="fnref4" role="doc-noteref"><sup>4</sup></a></td>
 </tr>
 <tr class="odd">
 <td>Crew interface</td>
@@ -197,10 +198,9 @@ much work had to fit inside it.</p>
 </figure>
 <h2 id="what-the-agc-did-across-different-flight-stages">2. What the AGC
 did across different flight stages</h2>
-<p>The cartoon below is the whole flight. It is not to scale. I
-challenged myself to make it smaller than the Apollo 11 memory
-footprint; I failed. This lame video is about fifteen times the size of
-the Moon landing software.</p>
+<p>The cartoon below is the whole flight. I challenged myself to make it
+smaller than the Apollo 11 memory footprint; I failed. This lame video
+is about fifteen times the size of the Moon landing software.</p>
 <figure class="scroll-x">
 <video src="img/06-mission.mp4" controls muted loop playsinline preload="metadata" width="960" height="600" style="width:100%;height:auto" aria-label="Cartoon of the Apollo 11 mission: launch, Earth orbit, coast to the Moon, lunar orbit, undocking, powered descent with program alarms, landing, liftoff, rendezvous, the trip home and splashdown. A panel under each scene shows the mission time and what the command module and lunar module computers were running."></video>
 <figcaption>Apollo 11, launch to splashdown, with the program each computer was running (about one minute, no sound). The command module computer is blue, the lunar module computer orange. Not to scale.</figcaption>
@@ -208,129 +208,56 @@ the Moon landing software.</p>
 <p>Times are mission elapsed time (MET), counted from launch, and US
 Eastern time, all from NASA’s <a
 href="https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=18">Mission
-Report</a>.<a href="#fn4" class="footnote-ref" id="fnref4"
-role="doc-noteref"><sup>4</sup></a></p>
+Report</a>.<a href="#fn5" class="footnote-ref" id="fnref5"
+role="doc-noteref"><sup>5</sup></a></p>
 <p><strong>1. Launch: MET 000:00:00, Wednesday 16 July, 9:32
 AM.</strong> The command module computer runs P11, which watches the
 climb to Earth orbit. The Saturn V’s own computer flies the rocket. The
 lunar module is switched off, folded inside its adapter.</p>
 <p><strong>2. The push toward the Moon: MET 002:44:16, 12:16
-PM.</strong> The Saturn fires the burn; the AGC monitors. While the
-spacecraft coasted with the Saturn’s third stage still attached, the
-command module computer’s code let the crew steer the rocket by hand,
-half a degree a second; we found no record that the Apollo 11 crew used
-it.</p>
-<details class="curious">
-<summary>
-For the curious: steering a Saturn by hand
-</summary>
-<p><strong>1. How would the crew ask?</strong> With an extended verb. In
-the command module, verb 46 is “ESTABLISH G+C CONTROL” (Comanche 055’s
-verb list, <a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L202">ASSEMBLY_AND_OPERATION_INFORMATION.agc:202</a>).
-With the right settings it could hand the Saturn rocket’s steering to
-the crew.</p>
-<p><strong>2. What does the code say?</strong> This is the comment in
-Comanche 055’s P11 file.</p>
-<pre><code>#       DURING THE COASTING PHASE OF SIVB ATTACHED, THE
-#       ASTRONAUT MAY REQUEST SATURN TAKEOVER THROUGH
-#       EXTENDED VERB 46 (BITS 13,14 OF DAPDATR1 SET ).
-#       THE CMC REGARDS RHC COMMANDS AS BODY-AXES RATE
-#       COMMANDS AND IT TRANSMITS THESE TO SATURN AS DC
-#       VOLTAGES.  THE VALUE OF THE CONSTANT RATE COMMAND
-#       IS 0.5 DEG/SEC.  AN ABSENCE OF RHC ACTIVITY RE-
-#       SULTS IN A ZERO RATE COMMAND.</code></pre>
-<p><small><a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P11.agc#L795-L803">P11.agc:795-803</a>
-(Comanche 055; a transcriber’s page mark is left out)</small></p>
-<p><strong>3. What does the code do when the crew keys V46?</strong> It
-sets one output bit and starts a clock. It turns on bit 9 of output
-channel 12 (the comment, split over three lines, reads SIVB TAKEOVER
-ENABLE), and sets timer 5 to call <code>SATSTICK</code> in 100 ms:</p>
-<pre><code>                CAF     BIT9            # SIVB
-                EXTEND                  # TAKEOVER
-                WOR     CHAN12          # ENABLE
-                EXTEND                  # SET UP T5 CYCLE
-                DCA     2SATSTCK
-                DXCH    T5LOC
-                CAF     100MST5         # IN 100 MSECS
-                TS      TIME5
-                TCF     RESUME          # END OF SATURN STICK INITIALIZATION</code></pre>
-<p><small><a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P11.agc#L890-L898">P11.agc:890-898</a>
-(Comanche 055)</small></p>
-<p><strong>4. What runs every 100 ms?</strong> <code>SATSTICK</code>
-re-arms its own timer, reads the hand controller’s six direction bits
-from input channel 31 (<code>STIKBITS</code>, octal 77, masks them), and
-turns each axis into an index: 0 no rotation, 1 plus, 2 minus. Each
-index picks one word from <code>SATRATE</code>, a small table loaded
-before flight (the erasable list marks it “PL”, which “MEANS THAT THE
-CONTENTS ARE PAD LOADED”). <code>NEEDLER</code> then sends the three
-rates out to the Saturn and to the crew’s attitude needles.</p>
-<pre><code>                INDEX   RMANNDX         # SET SATURN RATES
-                CA      SATRATE
-                TS      AK              #       ROLL
-                INDEX   PMANNDX
-                CA      SATRATE
-                TS      AK1             #       PITCH
-                INDEX   YMANNDX
-                CA      SATRATE
-                TS      AK2             #       YAW
-                
-                TC      IBNKCALL        # FOR SATURN INTERFACE AND FDAI DISPLAY
-                CADR    NEEDLER 
-                TCF     RESUME          # END OF SATURN STICK CONTROL</code></pre>
-<p><small><a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P11.agc#L917-L929">P11.agc:917-929</a>;
-the index values are documented in the autopilot, <a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/RCS-CSM_DIGITAL_AUTOPILOT.agc#L764-L766">RCS-CSM_DIGITAL_AUTOPILOT.agc:764-766</a>;
-“PL” in <a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L95">ERASABLE_ASSIGNMENTS.agc:95</a></small></p>
-<p><strong>5. Why is 100 ms written as 16374?</strong> Timer 5 counts up
-and calls its routine when it overflows past 16,383. Loading
-<code>100MST5</code>, decimal 16374 (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P11.agc#L932">P11.agc:932</a>),
-leaves 16,384 − 16,374 = 10 counts. The autopilot loads the same value,
-octal 37766 = 16,374, with the comment “IN 100 MS VIA T5RUPT” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/RCS-CSM_DIGITAL_AUTOPILOT.agc#L88-L89">RCS-CSM_DIGITAL_AUTOPILOT.agc:88-89</a>),
-so one count is 10 ms: the stick was read ten times a second.</p>
-<p><strong>6. What does that mean in plain words?</strong> While the
-third stage coasts, the pilot’s hand controller steers it at half a
-degree a second, and letting go of the controller stops the turn.</p>
-</details>
+PM.</strong> The Saturn fires the burn; the AGC monitors.</p>
 <p><strong>3. Coasting out: days 1 to 3.</strong> The command module
 computer takes star sightings, realigns its platform and steers one
 course correction with the service engine, 20.9 ft/s at MET 026:44:58.
 The other planned corrections were not needed. The lunar module stays
-off. Standing by all along is P37, the command module’s way home from
+off. Standing by all along is P37, the command module’s abort from
 anywhere on the trip; its header reads <code>P37, RETURN TO EARTH</code>
 (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P37,P70.agc#L50">P37,P70.agc:50</a>).<a
-href="#fn5" class="footnote-ref" id="fnref5"
-role="doc-noteref"><sup>5</sup></a> No abort was needed.</p>
+href="#fn6" class="footnote-ref" id="fnref6"
+role="doc-noteref"><sup>6</sup></a></p>
 <p><strong>4. Into lunar orbit: MET 075:49:50, Saturday 19 July, 1:21
 PM.</strong> Behind the Moon, out of radio contact with Earth, the
 command module computer runs P40 for the service engine burn.</p>
 <p><strong>5. Undocking: MET 100:12:00, Sunday 20 July, 1:44
-PM.</strong> The command module tracks (P20, P22). The lunar module
-wakes up and P52 aligns its platform. At MET 101:36:14, about an hour
-and a half later, its P40 fires the descent engine for the burn that
-lowers its orbit toward the landing site.</p>
+PM.</strong> The command module’s P20 begins tracking the lunar module,
+<em>Eagle</em>, through the sextant; its job, in its own header, is to
+“ACQUIRE THE LEM IN THE S+T FIELD” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P20-P25.agc#L59-L60">P20-P25.agc:59-60</a>).
+The lunar module wakes up and P52 aligns its platform. At MET 101:36:14,
+about an hour and a half later, its P40 fires the descent engine for the
+burn that lowers Eagle’s orbit toward the landing site.</p>
 <p><strong>6. Powered descent: MET 102:33:05, 4:05 PM.</strong> The
 lunar module runs P63 (braking), P64 (approach) and P66 (rate of
 descent), with program alarms 1202 and 1201 on the way down. The story
 of those alarms is <a href="04-program-alarm.html">Program Alarm</a>. The
-landing radar measures the real height above the surface, and the
-computer blends the radar’s readings into its own estimate.</p>
-<p><strong>7. Landing: MET 102:45:40, 4:17 PM.</strong> Collins, alone
-in orbit, is on radio relay. On the next pass, his computer starts
-searching for <em>Eagle</em> through the sextant (P22). In the lunar
+landing radar measures the height above the surface, and the computer
+blends the radar’s readings into its own estimate and puts the result in
+front of the crew. While braking, the DSKY shows V06 N63: the
+spacecraft’s speed, how fast it is coming down, and the computer’s
+altitude. In the approach, V06 N64 swaps the speed for the landing point
+angle, which tells the commander where to look through the markings on
+his window to see the spot the computer is steering for (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L860-L895">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:860-895</a>;
+nouns 63 and 64 in the <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L418-L423">noun
+list</a>).</p>
+<p><strong>7. Landing: MET 102:45:40, 4:17 PM.</strong> In the lunar
 module, a whole program exists for this one event:
 <code>P68: LANDING CONFIRMATION</code> (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L283">THE_LUNAR_LANDING.agc:283</a>).</p>
-<p>P68 flashes V06 N43 (a verb and a noun: the code is explained under
-<em>Talking to it</em>, below), showing latitude, longitude and
-altitude, with the comment
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L283">THE_LUNAR_LANDING.agc:283</a>).
+P68 flashes the landing latitude, longitude and altitude, with a comment
+in the source code that reads
 <code>ASTRONAUT: NOW LOOK WHERE YOU ENDED UP</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L323">THE_LUNAR_LANDING.agc:323</a>).
 Comments like this were written for the colleague at the next desk.</p>
@@ -344,8 +271,8 @@ story is <a href="13-the-only-way-home.html">The Only Way Home</a> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L303-L305">THE_LUNAR_LANDING.agc:303-305</a>).</p>
 <p><strong>2. What does it keep for the trip home?</strong> It works out
 where they landed and stores that position for the trip home.<a
-href="#fn6" class="footnote-ref" id="fnref6"
-role="doc-noteref"><sup>6</sup></a></p>
+href="#fn7" class="footnote-ref" id="fnref7"
+role="doc-noteref"><sup>7</sup></a></p>
 <p><strong>3. Who reads the flag afterwards?</strong> From then on,
 other parts of the program check SURFFLAG. The navigation routine, for
 one, checks it before working out how much fuel the engine has burned.
@@ -360,14 +287,16 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER
 <p>On the Moon no engine is burning and there is nothing to count, so
 the routine skips what its authors called the “MASS MESS”.</p>
 </details>
-<!-- EDITOR: the "best part of reading the source" line was added in the 2026-12-03 review pass for a first-person voice; owner to keep, change or cut. -->
+<p>Collins, alone in orbit, is on radio relay. On the next pass, his
+computer starts searching for <em>Eagle</em> through the sextant
+(P22).</p>
 <p><strong>8. Liftoff from the Moon: MET 124:22:00, Monday 21 July, 1:54
 PM,</strong> after 21 hours 36 minutes on the surface. The lunar module
 runs P12, powered ascent, on its one ascent engine. The command module
 tracks it. <em>Columbia</em>’s computer worked out <em>Eagle</em>’s
 burns so Collins could check them, and it carried programs to go and
-fetch <em>Eagle</em> had it not reached a proper orbit.<a href="#fn7"
-class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+fetch <em>Eagle</em> had it not reached a proper orbit.<a href="#fn8"
+class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
 <p><strong>9. Rendezvous and docking: MET 128:03:00, 5:35 PM.</strong>
 The lunar module’s radar (P20) and its rendezvous burns (P32 to P35)
 bring it back to <em>Columbia</em>, which tracks it (P20).</p>
@@ -381,8 +310,8 @@ with the thrusters (P41): 4.8 ft/s at MET 150:29:57, the only one needed
 on the way home.</p>
 <p><strong>12. Entry and splashdown: MET 195:03:06 to 195:18:35,
 Thursday 24 July, 12:35 to 12:50 PM.</strong> The command module runs
-entry guidance, P61 to P67.<a href="#fn8" class="footnote-ref"
-id="fnref8" role="doc-noteref"><sup>8</sup></a> The last of them, P67,
+entry guidance, P61 to P67.<a href="#fn9" class="footnote-ref"
+id="fnref9" role="doc-noteref"><sup>9</sup></a> The last of them, P67,
 stops steering when the spacecraft has slowed to 1,000 feet per second,
 then hands back to the idle program.</p>
 <pre><code># PROGRAM-      P67
@@ -397,14 +326,12 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.
 <p>POOH is the idle program. The rest of the way down belongs to the
 parachutes.</p>
 <p>For eight days the computer had timed and steered the spacecraft’s
-own engine burns, flown most of the descent and steered the
-re-entry.</p>
+own engine burns, flown most of the descent and steered the re-entry.
+Then, with the parachutes still to open, it went idle.</p>
 <h2 id="a-program-28-the-size-of-this">3. A program 28% the size of this
 <img class="emoji-inline" src="img/06-smiley-emoji-noto-3d-512.png" alt="grinning smiley emoji"></h2>
-<p>In July 1969 three people rode to the Moon with two copies of the
-same small computer, one in each spacecraft.</p>
-<p>By today’s standards, its program is tiny.<a href="#fn9"
-class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a>
+<p>By today’s standards, the AGC software is tiny.<a href="#fn10"
+class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a>
 Memory is counted in bytes: one byte holds one typed letter, digit or
 punctuation mark (A to Z, 0 to 9, a comma). A kilobyte (KB) is 1,024
 bytes, about half a page of text. So the computer’s whole program memory
@@ -436,8 +363,8 @@ working memory, the 72 blue squares the program memory.</p>
 <p>Computers do not really store letters, though; they store
 <em>bits</em>, each a 0 or a 1. Eight bits make a byte. The AGC worked
 in <em>words</em> of 16 bits, two bytes each. One bit in every word was
-a check bit, so programmers speak of a 15-bit word.<a href="#fn10"
-class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a>
+a check bit, so programmers speak of a 15-bit word.<a href="#fn11"
+class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a>
 The drawing below shows the three side by side.</p>
 <figure class="scroll-x">
 <svg viewBox="0 0 900 300" role="img" aria-labelledby="b-t b-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
@@ -463,21 +390,24 @@ The drawing below shows the three side by side.</p>
 <path d="M328,196 v6 h96 v-6" fill="none" stroke="#888"/><text x="376" y="220" text-anchor="middle" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="15" fill="#444">6</text>
 <path d="M430,196 v6 h96 v-6" fill="none" stroke="#888"/><text x="478" y="220" text-anchor="middle" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="15" fill="#444">6</text>
 <text x="20" y="252" fill="#444">Read in threes, the 15 data bits are the octal number 37766, which is 16,374 in decimal: the value the</text>
-<text x="20" y="272" fill="#444">Saturn-steering code above loads into its 100 ms timer. The check bit is not part of the number.</text>
+<text x="20" y="272" fill="#444">command module's autopilot loads to set a 100 ms timer. The check bit is not part of the number.</text>
 </g>
 </svg>
-<figcaption>A bit, a byte and an AGC word. Programmers wrote AGC words in octal (base 8), because each octal digit stands for exactly three bits. The parity bit is shown as P: the hardware set it from the other fifteen, to catch a bit flipped by mistake.</figcaption>
+<figcaption>A bit, a byte and an AGC word. Programmers wrote AGC words in octal (base 8) instead of binary to make their 15-bit strings easier to work with: each octal digit stands for exactly three bits, so a word is five digits instead of fifteen. Octal saved writing, not memory; the computer held the same bits either way. The timer value is from the autopilot, <a href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/RCS-CSM_DIGITAL_AUTOPILOT.agc#L88-L89">RCS-CSM_DIGITAL_AUTOPILOT.agc:88-89</a>. The parity bit is shown as P: the hardware set it from the other fifteen, to catch a bit flipped by mistake.</figcaption>
 </figure>
-<p>Fitting a Moon landing into that little took real engineering. Four
-tricks did most of the work, and the next four posts take one each: a
-compact made-up language for vector math (<a
+<p>Fitting a Moon landing into so little space took real engineering.
+Four tricks did most of the work, and the next four posts take one each:
+a compact made-up language for vector math (<a
 href="09-computer-inside.html">A Computer Inside the Computer</a>), jobs
 taking turns in the same words of working memory (<a
 href="08-many-tenants.html">Travel tips! How to visit the Moon when your
 memory budget says no!</a>), fractions with the binary point placed by
 hand (<a href="15-every-bit-had-a-price.html">Every Bit Had a Price</a>),
 and a clock on every step (<a href="16-math-against-the-clock.html">Math
-Against the Clock</a>).</p>
+Against the Clock</a>). One more habit made those 15-bit words easier
+for people to handle: writing them in octal, a notation that hexadecimal
+later replaced. It saved the programmers effort rather than memory, and
+it gets a post of its own soon.</p>
 <h2 id="talking-to-it-pinball-verbs-and-nouns">4. Talking to it:
 Pinball, verbs and nouns</h2>
 <p>The crew talked to the AGC through the DSKY, and the program behind
@@ -486,8 +416,8 @@ LIGHTS” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L46">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:46</a>).
 The name was a programmers’ joke about a box of buttons and blinking
 lights. Pinball and its noun table make up about one line in every
-thirteen of the whole program.<a href="#fn11" class="footnote-ref"
-id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+thirteen of the whole program.<a href="#fn12" class="footnote-ref"
+id="fnref12" role="doc-noteref"><sup>12</sup></a></p>
 <p>Every command was a two-word sentence: a <strong>verb</strong> (what
 to do) and a <strong>noun</strong> (what to do it to). Each is a
 two-digit number. To watch the slant range to the landing site, the crew
@@ -697,9 +627,9 @@ perform”); the routine puts up its own display</td>
 </details>
 <h2 id="four-computers-on-one-rocket">5. Four computers on one
 rocket</h2>
-<p>Apollo 11 actually flew four digital computers.<a href="#fn12"
-class="footnote-ref" id="fnref12"
-role="doc-noteref"><sup>12</sup></a></p>
+<p>Apollo 11 actually flew four digital computers.<a href="#fn13"
+class="footnote-ref" id="fnref13"
+role="doc-noteref"><sup>13</sup></a></p>
 <figure class="scroll-x">
 <svg viewBox="0 0 950 430" role="img" aria-labelledby="w-t w-d" style="width:100%;height:auto;font-family:Georgia,serif;background:#fff">
 <title id="w-t">Where the computers sat on Apollo 11</title>
@@ -784,8 +714,8 @@ that the rope could be properly manufactured and tested” (Tomayko,
 p. 38). Nothing in flight, not even a power cut, could corrupt the
 programs. The printout of the lunar module program that we read today is
 stamped with the day it was assembled, 14 July 1969, two days before
-launch.<a href="#fn13" class="footnote-ref" id="fnref13"
-role="doc-noteref"><sup>13</sup></a> The rope itself had been woven long
+launch.<a href="#fn14" class="footnote-ref" id="fnref14"
+role="doc-noteref"><sup>14</sup></a> The rope itself had been woven long
 before.</p>
 <p>Working memory was ordinary magnetic core, rings that could be
 flipped either way and that kept their state with the power off.</p>
@@ -793,8 +723,8 @@ flipped either way and that kept their state with the power off.</p>
 <p>The computers were designed at the MIT Instrumentation Laboratory and
 built by Raytheon (Tomayko, p. 39). They were among the first computers
 built from integrated circuits, at a time when such chips were still
-new.<a href="#fn14" class="footnote-ref" id="fnref14"
-role="doc-noteref"><sup>14</sup></a></p>
+new.<a href="#fn15" class="footnote-ref" id="fnref15"
+role="doc-noteref"><sup>15</sup></a></p>
 <p>The programs were written at MIT. Margaret Hamilton led the lab’s
 onboard flight software, later as director of its Software Engineering
 Division. In her words, she “began to use the term ‘software
@@ -810,6 +740,16 @@ elsewhere by 1966 (Oettinger, president's letter, CACM vol. 9 no. 8, Aug 1966; A
 1968 conference; Hamilton herself wrote that the work "would become known years later as 'software engineering'"
 (IEEE Software, 2018: https://wehackthemoon.com/sites/default/files/2019-07/what-the-errors-tell-us-3%20%281%29.pdf p. 1).
 Restore it here as a footnote if the owner wants it in the post. -->
+<h2 id="conclusion">8. Conclusion</h2>
+<p>Seen through a modern lens, the hardware described here seems at odds
+with where we started: a computer so central to the mission that it was
+called the fourth astronaut. How could a machine this limited be so
+helpful? Yet look at what it did. It timed and steered the engine burns
+for eight days. It flew the descent to the Moon and the climb back off
+it. It had jobs, and it carried them out. It talked back and forth with
+the crew. It was trusted.</p>
+<p>And if the AGC was the fourth crew member on Apollo 11, what should I
+call the software in my car?</p>
 <hr />
 <p><strong>Next:</strong> <a href="09-computer-inside.html">A Computer
 Inside the Computer</a><br />
@@ -859,6 +799,19 @@ Mission times are from the [Mission Report](https://www.nasa.gov/wp-content/uplo
 And: the verb/noun picker method and disclaimer; the 55 W vs 70 W note; the MET-to-Eastern rule. -->
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><label><input type="checkbox" checked="" />2026-12-17 polish of the
+owner’s 12-17 edits: chart source notes moved to footnote <a
+href="#fn16" class="footnote-ref" id="fnref16"
+role="doc-noteref"><sup>16</sup></a>; undocking now names P20 tracking
+<em>Eagle</em> (P20-P25.agc:59-60; P22 left to the surface search, where
+it belongs); descent step says what the DSKY showed (V06 N63 braking,
+V06 N64 approach, LLGE 860-895, nouns 418-423); octal caption fixed
+(notation, saves no memory) and the bit figure’s dangling
+“Saturn-steering code above” (fold cut) repointed to the autopilot’s 100
+ms load (RCS-CSM DAP 88-89); “five tricks” back to four with octal as a
+separate habit, post to come (owner to confirm); idle sentence kept,
+reworded to “went idle” before the parachutes (P67 exits to POOH);
+conclusion polished, owner’s closing question kept.</label></li>
 <li><label><input type="checkbox" checked="" />2026-12-06 tightening
 pass (owner: “delete the repeats and add in more folds”): cut the
 Virtual AGC and “her team planned” lines in section 2, the “drawing
@@ -1103,7 +1056,23 @@ and smiley pictures: Google’s <a
 href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, Apache
 License 2.0.)<a href="#fnref1" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>FLOPS counts floating-point operations a second.
+<li id="fn2"><p>Where the starred sizes come from. A short email: the
+median of 24 recent messages written by people on GCC’s public mailing
+list, measured with every header included (<a
+href="https://inbox.sourceware.org/gcc/">inbox.sourceware.org/gcc</a>,
+10 December 2026; range 4.6 to 12 KB). The emoji picture: the Noto Emoji
+3D rocket, 512 by 512 pixels, PNG (see the note on the emoji above). A
+typical web page: the median mobile page in the <a
+href="https://almanac.httparchive.org/en/2024/page-weight">HTTP Archive
+Web Almanac 2024</a>, 2,311 KB. The NASA photo: Buzz Aldrin on the Moon,
+AS11-40-5903, the full-size JPEG at <a
+href="https://images.nasa.gov/details/as11-40-5903">images.nasa.gov</a>
+(5,189 by 5,067 pixels, 3,183,792 bytes). A 10-second phone video: Apple
+gives 70 to 105 MB for one minute at an iPhone’s default 1080p setting
+(<a href="https://support.apple.com/en-us/127765">Apple Support</a>), so
+12 to 18 MB for ten seconds; the pale end of the bar is that range.<a
+href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>FLOPS counts floating-point operations a second.
 Strictly, the AGC scores zero: it had no floating-point hardware, and
 its programmers placed the binary point in every number by hand (<a
 href="15-every-bit-had-a-price.html">Every Bit Had a Price</a>). Counting
@@ -1111,16 +1080,16 @@ each 23.4-microsecond addition as one operation gives about 43,000 a
 second, or 0.000043 billion (GFLOPS). Its vector and matrix maths, run
 through the interpreter, went far slower than that (<a
 href="09-computer-inside.html">A Computer Inside the Computer</a>).<a
-href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>R-700 gives 55 W. Tomayko (p. 34) gives 70 W at 28
-volts. We use R-700, MIT’s own figure.<a href="#fnref3"
+href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>R-700 gives 55 W. Tomayko (p. 34) gives 70 W at 28
+volts. We use R-700, MIT’s own figure.<a href="#fnref4"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>Mission times are from the Mission Report’s Table 3-I,
+<li id="fn5"><p>Mission times are from the Mission Report’s Table 3-I,
 counted from range zero, 13:32:00 GMT on 16 July 1969. Eastern time (EDT
 in July 1969) is that clock minus four hours. Burn sizes are from its
-Table 7-III and section 7.4.9.<a href="#fnref4" class="footnote-back"
+Table 7-III and section 7.4.9.<a href="#fnref5" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p>The program numbers: star sightings are P23, platform
+<li id="fn6"><p>The program numbers: star sightings are P23, platform
 alignment P52, and the service engine burn P40. P37 handed its answer to
 the big engine’s program, P40, or the thrusters’ program, P41. Houston
 called P37 “a Return-to-Earth program in the computer for use in an
@@ -1129,62 +1098,78 @@ briefly called it up (<a
 href="https://apollojournals.org/afj/ap11fj/04nav-housekeep.html">Apollo
 Flight Journal, day 1</a>; <a
 href="https://apollojournals.org/afj/ap11fj/06day2-tv.html">day
-2</a>).<a href="#fnref5" class="footnote-back"
+2</a>).<a href="#fnref6" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p>The line is
+<li id="fn7"><p>The line is
 <code>SETPD VLOAD # COMPUTE RLS AND STORE IT AWAY</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/THE_LUNAR_LANDING.agc#L314">THE_LUNAR_LANDING.agc:314</a>);
-RLS is the landing site’s position.<a href="#fnref6"
+RLS is the landing site’s position.<a href="#fnref7"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn7"><p>The command module tracks with P20. Its rendezvous
+<li id="fn8"><p>The command module tracks with P20. Its rendezvous
 programs came in two versions. P32 to P35 are for when it is the active
 vehicle, chasing the other craft; these were how <em>Columbia</em> could
 go and fetch <em>Eagle</em>. P72 to P75 are for when it is the passive
 one, working out <em>Eagle</em>’s burns (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P34-P35,_P74-P75.agc#L127-L131">P34-P35,_P74-P75.agc:127-131</a>).<a
-href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn8"><p>The command module’s P63 and P64 are entry programs; in
+href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>The command module’s P63 and P64 are entry programs; in
 the lunar module the same numbers are the landing’s braking and approach
 phases. Until it stops steering, P67 keeps track of the range left to
 the splash point (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L63">P61-P67.agc:63</a>)
 and picks how to fly the entry from the spacecraft’s speed (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P61-P67.agc#L358-L362">lines
-358-362</a>).<a href="#fnref8" class="footnote-back"
+358-362</a>).<a href="#fnref9" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn9"><p>The smiley is Noto Emoji’s 3D grinning face (U+1F600),
+<li id="fn10"><p>The smiley is Noto Emoji’s 3D grinning face (U+1F600),
 file <code>3D/png/512/emoji_u1f600.png</code> in Google’s <a
 href="https://github.com/googlefonts/noto-emoji/blob/99701e07d3d1fe1bdbcdb14964547f0fd592966f/3D/png/512/emoji_u1f600.png">noto-emoji
 repository</a> at commit 99701e0, 512 by 512 pixels: 262,795 bytes, and
 73,728 ÷ 262,795 = 0.28. The rocket picture at the top of this post is
 about three times the AGC’s program memory. Typed as text, though, an
 emoji is 4 bytes, and the program memory had room for about 18,000 of
-them.<a href="#fnref9" class="footnote-back"
+them.<a href="#fnref10" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn10"><p>The check bit is a parity bit, which catches a bit
+<li id="fn11"><p>The check bit is a parity bit, which catches a bit
 flipped by mistake. The 72 KB and the 4 KB here count all 16 bits. The
 data bits alone come to 69,120 bytes of program memory (36,864 × 15 ÷
-8).<a href="#fnref10" class="footnote-back"
+8).<a href="#fnref11" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn11"><p>The Pinball file is the second-largest of Luminary
+<li id="fn12"><p>The Pinball file is the second-largest of Luminary
 099’s 89 source files. It has 2,460 lines of code, not counting blank
-lines and comments, plus a noun table of 589 more.<a href="#fnref11"
+lines and comments, plus a noun table of 589 more.<a href="#fnref12"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn12"><p>In the command module, the AGC sat in the lower
+<li id="fn13"><p>In the command module, the AGC sat in the lower
 equipment bay, near the navigator’s station; one DSKY was on the main
 control panel and a second in the lower bay (Tomayko, pp. 34 and 53).
 The Saturn V’s computer sat in the ring on top of the rocket stages. In
 the lunar module, the crew could check the backup computer against the
-main one.<a href="#fnref12" class="footnote-back"
+main one.<a href="#fnref13" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn13"><p>The date is written on the printed listing; Virtual AGC
-records it in a note at the top of each file.<a href="#fnref13"
+<li id="fn14"><p>The date is written on the printed listing; Virtual AGC
+records it in a note at the top of each file.<a href="#fnref14"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn14"><p>The logic used one kind of chip over and over, about
+<li id="fn15"><p>The logic used one kind of chip over and over, about
 2,800 of them. Each was a sliver of silicon holding two three-input NOR
 gates, sealed in a flat package with ten leads (R-700 Vol. III,
-pp. 12-13 and Table 2-I).<a href="#fnref14" class="footnote-back"
+pp. 12-13 and Table 2-I).<a href="#fnref15" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>Where the starred sizes come from. A short email: the
+median of 24 recent messages written by people on GCC’s public mailing
+list, measured with every header included (<a
+href="https://inbox.sourceware.org/gcc/">inbox.sourceware.org/gcc</a>,
+10 December 2026; range 4.6 to 12 KB). The emoji picture: the Noto Emoji
+3D rocket, 512 by 512 pixels, PNG (see the note on the emoji above). A
+typical web page: the median mobile page in the <a
+href="https://almanac.httparchive.org/en/2024/page-weight">HTTP Archive
+Web Almanac 2024</a>, 2,311 KB. The NASA photo: Buzz Aldrin on the Moon,
+AS11-40-5903, the full-size JPEG at <a
+href="https://images.nasa.gov/details/as11-40-5903">images.nasa.gov</a>
+(5,189 by 5,067 pixels, 3,183,792 bytes). A 10-second phone video: Apple
+gives 70 to 105 MB for one minute at an iPhone’s default 1080p setting
+(<a href="https://support.apple.com/en-us/127765">Apple Support</a>), so
+12 to 18 MB for ten seconds; the pale end of the bar is that range.<a
+href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>
 </body>
