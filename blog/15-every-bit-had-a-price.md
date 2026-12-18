@@ -66,11 +66,11 @@ METHODS PAGE (move there):
 
 Type the distance to the Moon into a laptop, 384,400,000 meters, and add one millimeter. Python answers 384400000.001. Nobody told it where the decimal point should go, or how many digits the answer would need.
 
-The laptop works that out by itself, because it uses floating point. Each number is stored in two parts: its digits, and a separate count that says where the point goes. The standard 64-bit number, called a double, keeps 53 binary digits, about 15 to 16 decimal digits. It can hold values from about 10<sup>−308</sup> to 10<sup>308</sup>. The same kind of number holds the width of an atom and the distance to the farthest galaxy. A student can type an orbit equation as the textbook prints it and get the right answer, without once asking how large or small the numbers inside it will grow.
+The laptop works that out by itself, because it uses floating point. Each number is stored in two parts: its digits, and a separate count that says where the point goes. The standard 64-bit number, called a double, about 15 to 16 decimal digits. It can hold values from about 10<sup>−308</sup> to 10<sup>308</sup>. The standard 64-bit number can hold the width of an atom to the distance to the farthest galaxy and anything inbetween. 
 
-We have it that good and hardly notice. Honestly, I never appreciated floating-point computation until this article.
+Plainly stated, we have it good and barely notice. Honestly, I never appreciated floating-point computation until this article.
 
-Apollo 11 had none of this. The Apollo Guidance Computer (AGC) had no floating point. Every number it held was a fraction between minus one and one, with the point fixed in one place. The programmers at MIT's Instrumentation Laboratory decided, for each quantity, how many meters or seconds a full word stood for. Every choice balanced two dangers. Make the range too small and a large value overflows, growing too big to fit. Make it too large and the fine digits fall off the end. They made that choice by hand, again and again, and wrote it in a comment beside the code:
+Apollo 11 had none of this. The Apollo Guidance Computer (AGC) had no floating point. Every number it held was a fraction between minus one and one, with the point fixed in one place. The programmers at MIT's Instrumentation Laboratory decided, for each quantity, how many meters or seconds that fraction stood for. And every choice balanced two dangers. Make the range too small and large values overflow, growing too big to fit. Make the range too large and loose precision as their system had a predefined set of steps a range could maximally have. They made that choice by hand, again and again, and wrote it in a comment beside the code:
 
 ```
                 STCALL  R1S             # STORE R SCALED AT 2(+24) M.
@@ -80,11 +80,11 @@ Apollo 11 had none of this. The Apollo Guidance Computer (AGC) had no floating p
 
 R is the spacecraft's position, stored as three fractions. Nothing in the hardware recorded that they were distances, or that each had to be multiplied by 2 to the power 24 (16,777,216) to become meters. The comment after the `#` is the only place that says so. Choose that power of two badly and, in the words of another routine's header, "THE RESULTING SOLUTION WILL BE MEANINGLESS." ([CONIC_SUBROUTINES.agc, lines 91-92](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L91-L92)).
 
-This post is about a lost, arcane art, one that people abandoned as soon as they could. I wrote it in detail on purpose, to show the sheer audacity it took to store a number before floating point, and then to calculate with it. As you read, notice where your eyes glaze over and your mind drifts off. Storing numbers in fixed point, on a machine this short of memory, does not sit naturally with how most people think, and the mind-numbing detail is kind of the point. This is coding on hard mode. Make it through and we get to calculate the sine of an angle, which needs a small mathematical proof of its own. Somewhere along the way you may wonder, as I did, whether we should have gone to the Moon at all, as it becomes embarrassingly clear that the engineers were forcing a poor rock of silicon to do math it never seemed to want to do.
+This post is about a lost, arcane art, one that people abandoned as soon as they could. I wrote it in detail on purpose, to show the sheer audacity it took to store a number before floating point, and then to calculate with it. As you read, notice where your eyes glaze over and your mind drifts off. Storing numbers in fixed point does not sit naturally with how most people think of numbers, and the mind-numbing detail highlights how even more difficult going to the Moon was. This is coding on hard mode. Make it through that and we get to calculate the sine of an angle, which needs a small mathematical proof of its own. Somewhere along the way you may wonder, as I did, whether we should have gone to the Moon at all, as it becomes embarrassingly clear that the engineers were forcing a poor rock of silicon to do math it never seemed to want to do.
 
 ## A fraction with a note beside it
 
-A bit is a single 0 or 1. The AGC kept everything in words of 15 bits, plus a check bit that arithmetic never sees ([The Fourth Astronaut](06-the-fourth-astronaut.md) describes the rest of the machine). One bit gave the sign and the other 14 the size, so a word could tell apart 16,384 steps between zero and one, about four decimal digits. A negative number was stored with every bit of the positive one flipped, a scheme called ones' complement.
+A bit is a single 0 or 1. The AGC kept everything in words of 15 bits, plus a check bit that arithmetic never sees ([The Fourth Astronaut](06-the-fourth-astronaut.md) describes the rest of the machine). One bit gave the sign and the other 14 the size, so a word could tell apart 16,384 steps between zero and one, about four decimal digits. A negative number was stored with a clever binary trick, called a complement, that roughly inverts a specific set of bits.
 
 The AGC read every word as a fraction, with the binary point (the base-two version of a decimal point) fixed just after the sign. To store anything that was not a fraction, the programmer picked a power of two larger than the biggest value the quantity could reach, called its scale, and stored the value divided by that:
 
@@ -142,41 +142,18 @@ A scale has to fit the biggest value a quantity will ever reach. Near the Earth 
 
 The Earth scale reaches about 537,000 km. The Moon is about 384,000 km from the Earth, so the Earth scale has room for the whole trip. Near the Moon the same 28 bits buy four times the precision. The conic routines work out the simple curved path a spacecraft follows under one body's pull. Their header says "ONLY ONE SET OF CODING IS USED" for the Earth and the Moon ([CONIC_SUBROUTINES.agc, lines 48-50](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L48-L50)). The program stays the same; only the scales change.
 
+[[For figure, show competing arrows from the center to signify increasing precision or increasing scale and decreasing the other with examples. Also get rid of the 16 bit example underneath it]]
+
 <figure class="scroll-x">
 <img src="img/15-step-ruler.svg" width="100%" alt="The same 28 bits step 2 m near the Earth, 0.5 m near the Moon and about 6 cm for the landing; the drift from the ellipse near the Moon steps about 1 mm, 512 times finer than the whole position; one word at the landing scale would step 1,024 m.">
 <figcaption>The smallest step one stored number can take, on a scale where each tick is ten times the last: the scale divided by 2<sup>28</sup> for two words, or by 2<sup>14</sup> for one. Inset: one word, a sign and 14 bits with the binary point after the sign. Scales from INTEGRATION_INITIALIZATION.agc, lines 120-133, and SERVICER.agc, line 1065. Drawn by <code>tools/word_figures.py</code>.</figcaption>
 </figure>
 
+Keeping track of scale for every number, by hand, in the margins, which changes after every calculation, must have taken such a mental load. Not to mention the competing scales needed for distance from the moon and distance from the earth and then at some point to cross over and not crash the system. In the Apollo code base, every number was essentially stored in a different numeric system, with unique scale. But with our floating point number system of today, every number is part of 1 system. 
 
-<details class="curious">
-<summary>For the curious: the leftover overflow flag, in the code</summary>
+## Calculating the Sine in Fixed Point Number Systems
 
-An overflow could also hide. A warning flag left over from one calculation could be mistaken for a warning in the next. Six months before the landing, the Kepler routine, which predicts where a spacecraft will be after a given time, was changed to clear the flag as it starts: "MOD. NO. - 4 (JAN 1969) BY ROBERTSON:  CLEAR OVFIND AT KEPLER ENTRY" ([CONIC_SUBROUTINES.agc, line 73](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L73)).
-
-**1. What sets the flag?** The interpreter, the program inside the computer that ran most of the navigation math ([A Computer Inside the Computer](09-computer-inside.md)), keeps an overflow flag in a memory word called OVFIND. "THE INTERPRETIVE OVERFLOW INDICATOR OVFIND IS SET NON-ZERO IF OVERFLOW OCCURS" in any of its arithmetic ([INTERPRETER.agc, line 784](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L784)). Nothing clears it until someone tests it.
-
-**2. How does code test it?** With the interpretive instruction `BOV`, "branch on overflow". Its machine code reads the flag with `CCS`, which jumps by sign and leaves the value's size minus one in the accumulator:
-
-```
-BOV(B)          CCS     OVFIND          # BRANCH ON OVERFLOW TO BASIC OR INTERP.
-                TCF     +2
-                TCF     DANZIG
-                TS      OVFIND
-```
-
-<small>[INTERPRETER.agc, lines 2951-2954](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L2951-L2954)</small>
-
-A flag of +1 or −1 leaves 0, and `TS OVFIND` writes that 0 back. So testing the flag also clears it. A flag of zero means no overflow, and `TCF DANZIG` goes on to the next instruction.
-
-**3. How do you clear it on purpose?** Give `BOV` a branch address of `+1`, the very next word: the program goes to the same place either way, and the only effect is a clear flag. That is the January 1969 fix, the first instruction of the Kepler routine, `KEPLERN SETPD BOV` with `+1` as its address ([CONIC_SUBROUTINES.agc, lines 606-608](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L606-L608)). Without it, a flag left by the caller's arithmetic would answer Kepler's first `BOV` ([lines 640-647](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L640-L647)) and skip a square root after a division that was fine. The log gives no reason for the fix; that consequence is our reading of the code.
-
-</details>
-
-Even 28 bits ran out once. One centisecond, a hundredth of a second, per step covers about 31 days, plenty for the time stamp on a position. But the Sun and Moon routine counts time from midnight on the 1 July before launch, and for a launch late in the year that midnight lay months back. So that one clock got three words, "CSEC B-42 (TRIPLE PRECISION)" ([ERASABLE_ASSIGNMENTS.agc, line 981](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L981)). Three words cover about 1,400 years.
-
-## Too coarse: the sine of 30 degrees
-
-The other danger is losing the small digits, and the sine shows it. In the lunar module, the autopilot turned the angles of the gimbals, the rings that hold the guidance platform, into sines and cosines. Its routine's header says it runs "4 TIMES A SECOND" ([T4RUPT_PROGRAM.agc, line 1307](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/T4RUPT_PROGRAM.agc#L1307)). On a laptop the sine of 30 degrees is one call, and Python returns 0.49999999999999994, itself an approximation carried to about 16 digits.
+The other fun part of fixed point calculations, is losing the small digits, and the sine calculations shows it. In the lunar module, the autopilot turned the angles of the gimbals, the rings that hold the guidance platform, into sines and cosines. Its routine's header says it runs "4 TIMES A SECOND" ([T4RUPT_PROGRAM.agc, line 1307](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/T4RUPT_PROGRAM.agc#L1307)). On a laptop the sine of 30 degrees is one call, and Python returns 0.49999999999999994, itself an approximation carried to about 16 digits.
 
 The AGC's routine is fourteen words of code. It takes the angle as a fraction *x* of 90 degrees and computes *x*(C1 + C3*x*² + C5*x*⁴) from three constants stored in the rope. Here is the sine of 30 degrees the way the machine worked it, with every number cut to the 14 bits a word could hold. This is our own calculation of the machine's arithmetic, not a run on an emulator:
 
@@ -272,6 +249,8 @@ Where a calculation needed more, it paid for more. The interpreter had a double-
 
 Yet the navigation loop during engine burns, the landing included, used the short sine, in a routine meant for use "WHERE TIME IS CRITICAL". Its angles came from gimbal readings, each a single word, so a longer sine could not have recovered digits the input never had.
 
+I just love that they needed two methods to calculate the sine depending on time criticality. I mean, we take the sine for granted. It's instant. But back then, this stressed the system out. Would you go to the moon with a system that could barely calculate the sine? This is crazy. 
+
 <details class="curious">
 <summary>For the curious: the long sine and the short one</summary>
 
@@ -285,7 +264,7 @@ Yet the navigation loop during engine burns, the landing included, used the shor
 
 ## Storing only the change
 
-When a number is large but changes only a little, the programmers stored the little change at a fine scale instead of the whole number. Orbits are the example. A spacecraft coasting around the Moon follows almost exactly the ellipse that the Moon's pull alone would give it, and the Kepler routine can work that ellipse out directly. The small extra tug comes mostly from the Moon not being a perfect sphere. So the integration follows the ellipse with Kepler and adds up, step by step, only the drift away from it, a method named after the astronomer Johann Encke ([INTEGRATION_INITIALIZATION.agc, lines 478-479](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L478-L479)).
+To get around scale issues, when a number is large but changes only a little, the programmers stored the little change at a fine scale instead of the whole number. Orbits are the example. A spacecraft coasting around the Moon follows almost exactly the ellipse that the Moon's pull alone would give it, and the Kepler routine can work that ellipse out directly. The small extra tug comes mostly from the Moon not being a perfect sphere. So the integration follows the ellipse with Kepler and adds up, step by step, only the drift away from it, a method named after the astronomer Johann Encke ([INTEGRATION_INITIALIZATION.agc, lines 478-479](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L478-L479)).
 
 The payoff is precision. Near the Moon the whole position, scaled at 2<sup>27</sup> meters, moves in steps of 0.5 m. The drift is scaled at 2<sup>18</sup> meters, so it moves in steps of about 1 mm, 512 times finer ([lines 131-133](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L131-L133)).
 
@@ -300,11 +279,10 @@ Before each step the integration checks the drift. It starts over from a fresh e
 
 ## A lost art
 
-A good programmer had to be part mathematician. One sine took the series and how far to trust a shortened one, binary and ones' complement to store the constants, and the analysis to know how large the worst error could get. The navigation around it ran on vectors and matrices ([A Computer Inside the Computer](09-computer-inside.md)), and orbits were stepped forward a small interval at a time, calculus done in finite steps and fixed point.
+During the age of Apollo, a good programmer HAD to be part mathematician. Calculating the sine took mathematical proofs and error calculations, numbers routinely switch between floating point, binary and fractions, and orbits were stepped forward a small interval at a time, calculus done in finite steps and fixed point.
 
-Our view, after reading this code, is that we have spent the decades since moving the mathematics out of sight, into floating-point hardware, libraries and languages that do the work for us. Is that just how people are? Do we want to talk to computers the way we talk to each other?
+My view, after reading the Apollo 11 code, is that humanity has spent the decades since moving the mathematics out of sight. Abstracting it away into floating-point hardware, libraries and languages that do the work for us. This sixty year arc of hiding the math is notable. Perhaps it was indirect result of us always pushing to make technology more accessible. Recognizing tacitly, that to most people, this level of math is a barrier to coding. Since the Apollo program, some of the most notable technological advancements do not correspond computers getting new math capabilities that they were missing before, but instead just make the math, that the computer could already do, easier for a human to work with. 
 
-A modern laptop gives every number 64 bits and never asks. On the AGC the sine got one word and three terms. This post has walked through why I think coding was once considered so difficult and so prestigious: you practically needed a math PhD to solve a coding problem.
 
 ---
 
