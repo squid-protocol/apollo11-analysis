@@ -523,7 +523,7 @@ Restore it here as a footnote if the owner wants it in the post. -->
 
 Seen through a modern lens, the hardware described here seems at odds with where we started: a computer so central to the mission that it was called the fourth astronaut. How could a machine this limited be so helpful? Yet look at what it did. It timed and steered the engine burns for eight days. It flew the descent to the Moon and the climb back off it. It had jobs, and it carried them out. It talked back and forth with the crew. It was trusted.
 
-The AGC wasn't impressive because of its hardware. It was impressive because its engineers understood those limits and handled them so well that they no longer mattered. In the next posts, we'll see that the hardware couldn't do vector math, couldn't move a decimal point, didn't have enough memory and couldn't calculate fast enough. Didn't matter. Margaret Hamilton's team of engineers handled it and sent three people to the Moon and back on Apollo 11.
+The AGC wasn't impressive because of its hardware. It was impressive because its engineers understood those limits and handled them so well that they no longer mattered. In the next posts, we'll see that the hardware couldn't do vector math, couldn't move a decimal point, didn't have enough memory and couldn't calculate fast enough. Didn't matter. The team at MIT handled it anyway and sent three people to the Moon and back on Apollo 11.
 
 ---
 
