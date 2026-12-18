@@ -8,7 +8,7 @@ Deploy (first done 2026-12-05, owner-approved; served at https://gitgalaxy.io/ap
     rsync -az --delete --chmod=D755,F644 /tmp/apollo11-site/ gitgalaxy-io:/var/www/apollo11/
 The droplet's nginx has `location ^~ /apollo-11/ { alias /var/www/apollo11/; ... }` with X-Robots-Tag noindex
 and Cache-Control no-cache (config backup /etc/nginx/sites-available/gitgalaxy.bak-2026-12-05-apollo11).
-When the Draft label comes off: drop the noindex meta below and the X-Robots-Tag line on the server.
+When the Draft label comes off a post: add it to PUBLISHED below and to the server's $apollo_robots map (see the nginx note).
 Public copy only: strips HTML comments (EDITOR/OWNER notes) and "Before publishing" sections from the blog pages,
 adds a robots noindex meta to every page, serves post 00 (the introduction) as the landing page,
 then crawls every local link and reports anything missing.
@@ -143,6 +143,8 @@ HEADER = ('<a class="skip" href="#main">Skip to content</a>\n<header class="site
 FOOTER = (f'</main>\n<footer class="site-footer"><a href="{BASE}">Apollo 11, read from its code</a> · a GitGalaxy series · draft<br>'
           'Apollo source: <a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a> transcription, commit b2608ca · '
           f'<a href="{BASE}blog/how-this-was-made.html">How this series was made</a> · <a href="https://github.com/squid-protocol">github.com/squid-protocol</a></footer>\n')
+# posts out of draft (owner 2026-12-18): no draft stamp, indexable (the server's X-Robots-Tag map lists the same pages)
+PUBLISHED = {'06-the-fourth-astronaut.html', '09-computer-inside.html', '08-many-tenants.html', '15-every-bit-had-a-price.html'}
 INTERACTIVE = {'emulator', 'viewer', 'bugs', 'eggs', 'interpreter', 'lineage', 'memory'}
 
 # reading order and tracks, from the landing page's series list
@@ -269,6 +271,10 @@ for page in out.rglob('*.html'):
                    lambda m: ('<details class="draft"><summary><strong>Draft</strong> Wording and pictures may still change; '
                               'the facts are checked against the sources.<span class="more">sources</span></summary>\n<p>'
                               + m.group(1).strip() + '</details>'), t, count=1, flags=re.S)
+        # a published post's Sources box: the same notes, folded, without the draft styling
+        t = re.sub(r'<blockquote>\s*<p><strong>Sources\.</strong>\s*(.*?)</blockquote>',
+                   lambda m: ('<details class="source-note"><summary><strong>Sources</strong> Where the code quotes and numbers come from.'
+                              '<span class="more">sources</span></summary>\n<p>' + m.group(1).strip() + '</details>'), t, count=1, flags=re.S)
         # stills and photos open full size when tapped
         t = re.sub(r'(<figure>\s*)(<img [^>]*src="(img/[^"]+\.(?:png|jpg))"[^>]*>)', r'\1<a href="\3">\2</a>', t)
     t = re.sub(r'<video\b(?![^>]*poster)', '<video poster="img/stills/phase-07.png"', t) if rel.parts[0] == 'blog' else t
@@ -287,7 +293,7 @@ for page in out.rglob('*.html'):
             t = re.sub(r'<p class="track">([^<]*)</p>', lambda m: f'<p class="track"><a href="{BASE}#{slug(TRACK[name])}">{m.group(1)}</a></p>', t, count=1)
             t = re.sub(r'(<(?:section|aside)[^>]*class="footnotes)', lambda m: pg + m.group(1), t, count=1) if 'class="footnotes' in t else t.replace('</body>', pg + '</body>', 1)
     t = re.sub(r'<body([^>]*)>', lambda m: f'<body{m.group(1)}>\n' + HEADER, t, count=1)
-    t = t.replace('</body>', FOOTER + '</body>', 1)
+    t = t.replace('</body>', (FOOTER.replace(' · draft<br>', '<br>', 1) if rel.name in PUBLISHED else FOOTER) + '</body>', 1)
     page.write_text(share_meta(t, rel))
 
 # call-graph PNGs (post 11): lightness flipped for the dark ground, hue kept; resized to 1600 px
@@ -312,7 +318,7 @@ except ImportError:
 # noindex on every page
 for page in out.rglob('*.html'):
     t = page.read_text(errors='replace')
-    if 'name="robots"' not in t:
+    if 'name="robots"' not in t and not (page.parent == out / 'blog' and page.name in PUBLISHED):
         t = re.sub(r'<head([^>]*)>', r'<head\1>\n<meta name="robots" content="noindex">', t, count=1)
         page.write_text(t)
 

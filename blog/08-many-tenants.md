@@ -47,7 +47,7 @@ METHODS PAGE (moved out of the body):
 
 <p class="track">The machine · 3 of 5</p>
 
-> **Draft.** Post 3. Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca, and link to their lines. "Tenant" is our word, not the programmers'; the methods notes say how we counted.
+> **Sources.** Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca, and link to their lines. "Tenant" is our word, not the programmers'; the methods notes say how we counted.
 
 Insufficient working memory. Not enough RAM. That's what the AGC hardware had. For the Apollo mission series, the MIT programmers had to turn it into "sufficient memory" one way or another. This is what they did.
 
@@ -247,7 +247,10 @@ The arrangement stayed fragile. In May 1970 a TRW review of a later revision, Lu
 
 The map below joins two sources: the memory assignments in the Apollo source, and [GitGalaxy](https://github.com/squid-protocol/gitgalaxy)'s scan of which routine uses each name.
 
-<!-- EDITOR: on phones, a screenshot linking to the map instead of the iframe (publisher review). Needs ../memory/ deployed next to the article. -->
+<figure class="narrow-only">
+<a href="../memory/index.html#Comanche055/E5,1610"><img src="img/08-map-still.png" width="100%" alt="The memory map of the command module: eight banks of 256 squares, one per word of working memory, coloured by how many tenants shared each word, from blue for one to red for five. Bank E1 is mostly grey; banks E5 to E7 are dense with green, orange and red. Word E5,1610 is selected, and its panel lists five tenants and eight names."></a>
+<figcaption>The memory map, open on E5,1610, the five-tenant word. <a href="../memory/index.html#Comanche055/E5,1610">Open the map</a> to pick any word and see who lived there.</figcaption>
+</figure>
 
 <iframe src="../memory/index.html#Comanche055/E5,1610" title="Apollo 11 memory map" width="100%" height="1150" style="border:0"></iframe>
 
@@ -281,7 +284,7 @@ One of the lunar module's clocks counted from midnight on the 1 July before laun
 - [ ] Owner call: the three lessons ("The ledger") kept. Checked 2026-12-18: lessons 1 and 3 hold; lesson 2 CORRECTED (FORTRAN predates the Apollo code and COMMON/EQUIVALENCE do no checking, so "Later tools took over the checking" is now "FORTRAN ... already let programmers ... but left the checking to them"; FORTRAN dates not re-checked against a source).
 - [x] 2026-12-18 W traced (Comanche 055): 9x9 only in P22 (P20-P25.agc:2143-2144 DMENFLG "=1 FOR 9X9 W", :2384-2386; shrunk back by 9DWTO6DW :2312-2324, EMATRIX cleared :2564-2570); 6x6 in P20/R22 and P23 (:1017, :1208, :3095); E5,1610 = W+136 is written only at 9x9 (MEASUREMENT_INCORPORATION.agc:313-315, 352-356; caveat: :85-97 always reads that third, harmlessness not confirmed); R52 storage ends at W+135 (ERASABLE :2473-2482); other tenants: DVLOS P34-35/P38-39, IT P17 (TPI_SEARCH:169), STARSAV1 R51 (P51-P53:972), UP1 P32-33. CORRECTED: "four of them from rendezvous" -> three; "the busiest word" -> one of 17 five-tenant words (memory/summary.json tenants_hist); the fold now states the rule.
 - [x] 2026-12-18 tools/erasable_map.py (origin/main, cdd48c2) reproduces memory/data.js byte for byte from the fbe02c1647 scans in live/sym-later (the older live/sym scans give LM PRM 76, CM 1,551 names: the command must use the fbe02c1647 scans); command and link added under Try it.
-- [ ] Figure: img/08-tenants.svg has no banks (it is the tenants-per-word histogram), so E1 cannot be labelled there; the "nearly white E1" is the memory map. Two unapplied patches, with renders, in blog/reviews/fact-check-2026-12-18/post08/: memory_chart-E1-label.patch (optional per-bank strip, E1 dashed "lent") and memory_index-E1-label.patch (map's E1 title "mostly lent at run time (VAC areas)"). Owner picks one. Phone screenshot fallback still owed (candidate memory-map-fallback.png there; note: the iframe's #E5,1610 link does not scroll to the word).
+- [ ] Figure: img/08-tenants.svg has no banks (it is the tenants-per-word histogram), so E1 cannot be labelled there; the "nearly white E1" is the memory map. Two unapplied patches, with renders, in blog/reviews/fact-check-2026-12-18/post08/: memory_chart-E1-label.patch (optional per-bank strip, E1 dashed "lent") and memory_index-E1-label.patch (map's E1 title "mostly lent at run time (VAC areas)"). Owner picks one. Phone fallback DONE 2026-12-18: img/08-map-still.png (map open on E5,1610) as a narrow-only figure linking to the map.
 
 - [x] Memory sizes cited: MIT R-700 Vol. III, Table 2-I, p. 27.
 - [x] Overlay clashes: several caught in test (LNY-44, -66, -74, -81; Norton/TRW on Luminary 163), none found in flight; written into sections 4 and 6. Titles-only leads not read: LNY-20 "V85 Erasable Conflict", L-1D-08.

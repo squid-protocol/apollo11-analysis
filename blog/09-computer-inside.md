@@ -38,7 +38,7 @@ METHODS PAGE (moved out of the body):
 
 <p class="track">The machine · 2 of 5</p>
 
-> **Draft.** Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca. Word counts come from Virtual AGC's assembled listings and our own script; the memory saving is a model, and labeled as one.
+> **Sources.** Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca. Word counts come from Virtual AGC's assembled listings and our own script; the memory saving is a model, and labeled as one.
 
 The hardware the Apollo team used came without an operating system of the kind we know today, and without libraries. It didn't even have instructions for vector math, and navigating in space is mostly just that. So they built each tool they needed out of the few the machine had. It reads like a survival story. Drop a skilled programmer in the wilderness with a knife and some string, and watch them make every other tool on the long walk home.
 
