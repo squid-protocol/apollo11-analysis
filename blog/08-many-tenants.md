@@ -49,7 +49,7 @@ METHODS PAGE (moved out of the body):
 
 > **Draft.** Post 3. Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca, and link to their lines. "Tenant" is our word, not the programmers'; the methods notes say how we counted.
 
-Insufficient memory. That's what the AGC hardware had, of both kinds. [A Computer Inside the Computer](09-computer-inside.md) showed how the programmers saved program memory, the rope that held the code, by inventing a more compact language. This post is about working memory, the 2,048 words where every changing number lived, and no new language could shrink that. The programmers at MIT's Instrumentation Laboratory had to turn it into "sufficient memory" another way: by sharing it.
+Insufficient working memory. Not enough RAM. That's what the AGC hardware had. For the Apollo mission series, the MIT programmers had to turn it into "sufficient memory" one way or another. This is what they did.
 
 Let's start with an analogy, a travel hack for the truly thrifty. Find three strangers traveling to the same town on the same day. Make sure their hourly schedules never overlap and book them one hotel room. Each person has the room to themselves, nobody ever meets, and the bill covers one room instead of three. They ran Apollo 11's working memory just like that hotel room, booking the same words to different jobs at different times. They planned these bookings before launch and kept the ledger in the margins of the code.
 

@@ -104,7 +104,6 @@ Every count here comes from our script, [tools/interpreter_census.py](https://gi
 
 </details>
 
-<!-- EDITOR: calibrate the 2-3 words per operation by hand-writing native versions of a few real interpretive sequences (one scalar, one vector, one matrix formula). Expert review: the rate should be set per kind of operation (scalar about 1, data moves about 1.4, vector operations several), weighted by the opcode mix in interpreter/summary.json. -->
 
 ## What it cost: time
 
@@ -281,7 +280,7 @@ Pick any orange line in the [interpreter viewer](../interpreter/index.html#Lumin
 
 The interpreter has relatives. In 1953 IBM's [Speedcoding](https://www.softwarepreservation.org/projects/FORTRAN/paper/p4-backus.pdf) gave the 701 instructions it lacked, at the cost of speed, though to save programmers' time rather than memory. The closest relative was built for the same squeeze: in 1977 Steve Wozniak wrote [SWEET16](https://archive.org/details/BYTE_Vol_02-11_1977-11_Sweet_16/page/n151), an imaginary machine that ran inside the Apple II and made his code smaller at the cost of speed.
 
-Nowadays, memory isn't the bottleneck it used to be. We still use virtual machines, but to solve different problems. Java's virtual machine and Python's bytecode use the same mechanism today, for different reasons. Java compiles a program for an imaginary machine so that the same file runs unchanged on any hardware with a Java virtual machine, which can also check the code before it runs it. Modern ones translate the busiest parts into native code as they go, so the speed price mostly disappears. Python turns source code into bytecode so its interpreter does not have to re-parse the text each time a line runs, and saves that bytecode to skip the step next time. I think it's notable that over sixty years the use case switched, and it makes me wonder how often this happens with technology. Different problems, same solution.
+Nowadays, memory isn't the bottleneck it used to be. We still use virtual machines, but to solve different problems. Java's virtual machine and Python's bytecode use the same mechanism today, for different reasons. Java compiles a program for an imaginary machine so that the same file runs unchanged on any hardware with a Java virtual machine. I think it's notable that over sixty years the use case switched, and it makes me wonder how often this happens with technology. Different problems, same solution.
 
 <details>
 <summary>Glossary</summary>
