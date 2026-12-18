@@ -512,7 +512,7 @@ decimal-only noun), and it lights OPR ERR.</p>
 <label style="display:block;font-weight:bold;margin-top:8px">Noun <select id="vn-nsel" style="max-width:100%;font-size:14px"></select></label>
 <div style="margin-top:10px;font-size:13px">Try: <button data-p="16,68">V16 N68</button> <button data-p="6,63">V06 N63</button> <button data-p="5,9">V05 N09</button> <button data-p="6,43">V06 N43</button> <button data-p="5,68">V05 N68</button> <button data-p="6,9">V06 N09</button> <button data-p="25,68">V25 N68</button> <button data-p="37,0">V37</button></div>
 <div id="vn-out" style="margin-top:12px;padding:10px 12px;border-left:4px solid #b07a10;background:rgba(176,122,16,.12);color:inherit;font-size:15px"></div>
-<div style="margin-top:6px;font-size:12px;color:#666">The verdicts apply the rules written in the code's comments (noun restrictions and Pinball's checks) to the verb and noun tables. They are not a run of Pinball itself.</div>
+<div style="margin-top:6px;font-size:12px;color:#666">The verdicts apply the rules written in the code's comments (noun restrictions and Pinball's checks) to the verb and noun tables. They are not a run of Pinball itself, but fourteen of them were checked against Luminary 099 running in the Virtual AGC simulator, and all fourteen matched.</div>
 </div></div>
 <style>#vn .vk{background:#202124;border-radius:4px;padding:6px 0;color:#eee}#vn .lt{background:#6b6d70;color:#222;border-radius:2px;padding:3px 0}#vn .lt.on{background:#f5c542}#vn button{font-size:12px;margin:2px 0;cursor:pointer}</style>
 <script src="img/06-verbnoun.js"></script>
@@ -744,10 +744,11 @@ Restore it here as a footnote if the owner wants it in the post. -->
 <p>Seen through a modern lens, the hardware described here seems at odds
 with where we started: a computer so central to the mission that it was
 called the fourth astronaut. How could a machine this limited be so
-helpful? Yet look at what it did. It timed and steered the engine burns
-for eight days. It flew the descent to the Moon and the climb back off
-it. It had jobs, and it carried them out. It talked back and forth with
-the crew. It was trusted.</p>
+helpful? Yet look at what it did. It timed and steered the spacecraft’s
+own engine burns for eight days. It guided the descent to the Moon,
+sharing the last minutes with Armstrong, and flew the climb back off it.
+It had jobs, and it carried them out. It talked back and forth with the
+crew. It was trusted.</p>
 <p>The AGC wasn’t impressive because of its hardware. It was impressive
 because its engineers understood those limits and handled them so well
 that they no longer mattered. In the next posts, we’ll see that the
@@ -968,8 +969,22 @@ quotes moved to footnotes; verb/noun fold rebuilt as a five-step walk
 through V16 N68 with the tables after; section 3 trimmed to what the
 drawing cannot show; rope paragraph split; emoji note’s measurement
 moved to its end.</label></li>
-<li><label><input type="checkbox" />The verb/noun picker: spot-check ten
-verdicts against the Virtual AGC simulator (yaAGC + DSKY).</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-18 verb/noun
+picker spot-checked in the simulator: yaAGC + yaYUL built from Virtual
+AGC b2608ca (the assembled Luminary 099 rope matches the transcribed
+flown rope), keys typed over yaAGC’s socket; 14 of 14 verdicts matched
+(accepted: V16N68, V06N36, V05N09, V21N68, V25N36; OPR ERR: V05N68,
+V01N36, V06N06, V03N04, V15N04, V24N68, V22N61 at data ENTR, V21N36 and
+V24N36 at final ENTR). Verbs 07/17, 30s and 40+ not tested. Scripts:
+blog/reviews/fact-check-2026-12-18/post06/.</label></li>
+<li><label><input type="checkbox" checked="" />2026-12-18 fact check of
+the rewritten conclusion, Hamilton paragraph, Next teaser and Listen:
+Hamilton quote verbatim and death 30 Sep 2026 at 90 (MIT News 7 Oct;
+AP/KSAT 8 Oct); eight days (195 h 18 min); burns narrowed to the
+spacecraft’s own (the Saturn flew TLI); descent now “sharing the last
+minutes with Armstrong” (P66: he steered and set the descent rate, the
+computer throttled; no source fetched, well documented); “twenty times”
+= R-700 p. 157 (18.9); Science Friday segment confirmed.</label></li>
 <li><label><input type="checkbox" />The animation: owner check for
 cheesiness level. NEW idea from the outline, not built: a clickable
 phase strip that shows each phase’s line of code.</label></li>

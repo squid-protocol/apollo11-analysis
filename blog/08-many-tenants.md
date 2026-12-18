@@ -49,11 +49,11 @@ METHODS PAGE (moved out of the body):
 
 > **Draft.** Post 3. Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca, and link to their lines. "Tenant" is our word, not the programmers'; the methods notes say how we counted.
 
-Insufficient memory. That's what the AGC hardware had. The programmers at MIT's Instrumentation Laboratory had to turn that into "sufficient memory" by shrinking their code's memory footprint.
+Insufficient memory. That's what the AGC hardware had, of both kinds. [A Computer Inside the Computer](09-computer-inside.md) showed how the programmers saved program memory, the rope that held the code, by inventing a more compact language. This post is about working memory, the 2,048 words where every changing number lived, and no new language could shrink that. The programmers at MIT's Instrumentation Laboratory had to turn it into "sufficient memory" another way: by sharing it.
 
-Let's start with an analogy, a travel hack for the truly thrifty. Find three strangers traveling to the same town on the same day. Make sure their hourly schedules never overlap and book them one hotel room. Each person has the room to themselves, nobody ever meets, and the bill covers one room instead of three. They ran Apollo 11's working memory just like that hotel room, booking the same words to different jobs at different times. They planned every booking before launch and kept the ledger in the margins of the code.
+Let's start with an analogy, a travel hack for the truly thrifty. Find three strangers traveling to the same town on the same day. Make sure their hourly schedules never overlap and book them one hotel room. Each person has the room to themselves, nobody ever meets, and the bill covers one room instead of three. They ran Apollo 11's working memory just like that hotel room, booking the same words to different jobs at different times. They planned these bookings before launch and kept the ledger in the margins of the code.
 
-In the lunar module's computer, one word of working memory had three names. To the rendezvous navigation it was the first word of `W`, a block of 162 words recording how unsure the computer was about where the other spacecraft was. To the landing program it was `TLAND`, the planned time of touchdown. To the factory test programs it was `AZIMUTH`. Nobody minded, because the three never needed the word at the same time, and the programmers wrote that down beside it. More than a third of the working memory that Apollo 11's code names was shared this way. Some shared words had two guests, and the busiest had five. From here on we call them tenants.
+In the lunar module's computer, one word of working memory had three names. To the rendezvous navigation it was the first word of `W`, a block of 162 words recording how unsure the computer was about where the other spacecraft was. To the landing program it was `TLAND`, the planned time of touchdown. To the ground system-test programs it was `AZIMUTH`. Nobody minded, because the three never needed the word at the same time, and the programmers wrote that down beside it. More than a third of the working memory that Apollo 11's code names was shared this way. Some shared words had two guests, and the busiest had five. From here on we call them tenants.
 
 The landing time's line in the memory-assignment file:
 
@@ -137,7 +137,7 @@ So `TLAND EQUALS W` puts different data on the matrix's first word.
 ## Who lives where
 
 
-By our count, two or more tenants shared 623 of the 1,737 words the lunar module's code uses by name (36%), and 722 of the command module's 1,694 (43%). About one used word in five or six had three or more. The busiest word in the command module, E5,1610, had five tenants, four of them from rendezvous.
+By our count, two or more tenants shared 623 of the 1,737 words the lunar module's code uses by name (36%), and 722 of the command module's 1,694 (43%). About one used word in five or six had three or more. The busiest words in the command module had five tenants each; one of them, E5,1610, had three from rendezvous among its five.
 
 <details class="method">
 <summary>How we counted: who shared each word</summary>
@@ -169,13 +169,13 @@ In the command module, word E5,1610 had five tenants:
 
 | Tenant | Name on this word |
 |---|---|
-| The rendezvous uncertainty matrix | `W` (word 137 of 162) |
+| The navigation uncertainty matrix, at full size | `W` (word 137 of 162) |
 | A display used when closing on the other spacecraft | `DVLOS` |
 | The search for the moment to start closing in | `IT` |
 | A saved star sighting, kept in case of a restart | `STARSAV1` |
 | Planning the burns that set up the rendezvous | `UP1` |
 
-Four of the five belong to rendezvous, the same phase of the flight, so phase alone does not keep them apart. The file shows another dividing line: `W` is not always its full size, and which tenant may use the word depends on how the matrix is being used at the time. We have not traced that rule through every program.
+Three of the five belong to rendezvous, so phase alone does not keep them apart. Two rules do. During rendezvous `W` is a 6-by-6 matrix that leaves this end of its storage empty; only program 22, which navigates by sighting landmarks, grows it to 9 by 9 and fills this word, and program 22 shrinks it back before it ends. The other four each belong to a different program (closing in, P34-P35; the search for when to start closing in, P17; burn planning, P32-P33; star alignment, P51-P53), and the crew runs one of those at a time. Rendezvous navigation keeps running in the background, but its own storage stops one word short of E5,1610.
 
 **1. What does the command module's file say about `W`?** It marks a region at the matrix's end ([Comanche 055, lines 2465-2472](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2465-L2472)):
 
@@ -198,7 +198,7 @@ END-W           EQUALS  W       +162D   # **NEXT AVAILABLE LOC AFTER W MATRIX**
 
 ## Two kinds of sharing
 
-Bank E1 looks almost empty on our map, with 78 of its 256 words used by name, each by one tenant. Most of the bank holds the restart tables and the five *VAC areas*, scratch spaces that the computer's job scheduler lends to jobs while they run. Nobody names a VAC-area word; a job just gets one. Space lent this way ran out during the Apollo 11 landing, and [Program Alarm](04-program-alarm.md) tells how.
+Bank E1 looks almost empty on our map, with 78 of its 256 words used by name in the lunar module (74 in the command module), each by one tenant. Most of the bank holds the restart tables and the five *VAC areas*, scratch spaces that the computer's job scheduler lends to jobs while they run. Nobody names a VAC-area word; a job just gets one. Space lent this way ran out during the Apollo 11 landing, and [Program Alarm](04-program-alarm.md) tells how.
 
 In some banks, whole sections, called *overlays*, are laid on top of each other, because the programmers had worked out that their owners never run together. The file numbers them: "******* OVERLAY NUMBER 1 IN EBANK 5 *******" ([line 1353](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1353)).
 
@@ -251,13 +251,13 @@ The map below joins two sources: the memory assignments in the Apollo source, an
 
 <iframe src="../memory/index.html#Comanche055/E5,1610" title="Apollo 11 memory map" width="100%" height="1150" style="border:0"></iframe>
 
-In the [memory map](../memory/index.html#Comanche055/E5,1610), pick any word to see its tenants, the source line that put each one there, and the code that uses it. Switch between the two computers, or search for a name. [The three-name word from the opening](../memory/index.html#Luminary099/E5,1400) is a good place to start.
+In the [memory map](../memory/index.html#Comanche055/E5,1610), pick any word to see its tenants, the source line that put each one there, and the code that uses it. Switch between the two computers, or search for a name. Every count in this post, and the map itself, comes from one script, [`tools/erasable_map.py`](https://github.com/squid-protocol/apollo11-analysis/blob/main/tools/erasable_map.py): `python3 -I tools/erasable_map.py SCANS memory`, where `SCANS` holds the Virtual AGC source (commit b2608ca) and GitGalaxy's scan of each program (engine fbe02c1647). [The three-name word from the opening](../memory/index.html#Luminary099/E5,1400) is a good place to start.
 
 ## The ledger
 
 Sharing a word between two jobs requires knowing they never run together. The Apollo programmers could know it because a mission was a fixed sequence of phases, each with its own programs, and the memory plan is that sequence written in addresses.
 
-Later tools took over some of the checking. Programming languages gained ways to put two variables on the same storage on purpose (FORTRAN's `COMMON` and `EQUIVALENCE` statements). Tools that build programs for small chips can work out which functions can never run at the same time and lay their variables over each other automatically (Keil's linker for the 8051 chip does this from the call tree).
+Other tools took over parts of the job. FORTRAN, which is older than the Apollo code, already let programmers put two variables on the same storage on purpose (its `COMMON` and `EQUIVALENCE` statements), but left the checking to them. Later tools that build programs for small chips can work out which functions can never run at the same time and lay their variables over each other automatically (Keil's linker for the 8051 chip does this from the call tree).
 
 The Apollo programmers had no such tool. They wrote the rules beside the names (PRM, TMP, "MAY NOT SHARE WITH SERVICER", "DO NOT DISTURB THE ORDER"), in the one file everyone had to edit.
 
@@ -278,16 +278,16 @@ One of the lunar module's clocks counted from midnight on the 1 July before laun
 - [x] 2026-12-05 text-dump pass: the opening's pad-load reasoning, the tag counts and heading quotes, the crowded-bank counts, LNY-66 and the 9X9/6X6 quotes moved into step-by-step folds; GSAV kept as the one main-text example; LNY-44 told in plain words; bank selection and CHKPOOH moved to footnotes; the FORTRAN/Keil paragraph reworded in plain words.
 - [x] 2026-12-05 owner review notes: folds thinned to one line each.
 - [x] 2026-12-05 technical folds: 'three jobs, one word' shows W's ERASE (1348-1351), the padload and system-test headings, 9×9×2 = 162 and the assembler's E5,1400 for W, TLAND and AZIMUTH; 'W changing size' shows Comanche's 9X9LOC1/9X9LOC2/EMATRIX (2465-2472) and the 26 P32/P33 words (2782-2787), with E5,1610 = word 137, inside EMATRIX. Rule counts, tenant method and Rankin folds relabelled How we counted. Listings tab-expanded.
-- [ ] Owner call: the three lessons are kept (outline) but rewritten as plain paragraphs; the HN review would cut them.
-- [ ] Trace W's 6x6 / 9x9 use through P20, P32-P35 to say exactly when E5,1610's tenants may use the word (the text says we have not).
-- [ ] Publish tools/erasable_map.py with the post, with one command line (HN review).
-- [ ] Figure: label bank E1 on img/08-tenants.svg; optional per-bank strip; screenshot fallback for the map on phones.
+- [ ] Owner call: the three lessons ("The ledger") kept. Checked 2026-12-18: lessons 1 and 3 hold; lesson 2 CORRECTED (FORTRAN predates the Apollo code and COMMON/EQUIVALENCE do no checking, so "Later tools took over the checking" is now "FORTRAN ... already let programmers ... but left the checking to them"; FORTRAN dates not re-checked against a source).
+- [x] 2026-12-18 W traced (Comanche 055): 9x9 only in P22 (P20-P25.agc:2143-2144 DMENFLG "=1 FOR 9X9 W", :2384-2386; shrunk back by 9DWTO6DW :2312-2324, EMATRIX cleared :2564-2570); 6x6 in P20/R22 and P23 (:1017, :1208, :3095); E5,1610 = W+136 is written only at 9x9 (MEASUREMENT_INCORPORATION.agc:313-315, 352-356; caveat: :85-97 always reads that third, harmlessness not confirmed); R52 storage ends at W+135 (ERASABLE :2473-2482); other tenants: DVLOS P34-35/P38-39, IT P17 (TPI_SEARCH:169), STARSAV1 R51 (P51-P53:972), UP1 P32-33. CORRECTED: "four of them from rendezvous" -> three; "the busiest word" -> one of 17 five-tenant words (memory/summary.json tenants_hist); the fold now states the rule.
+- [x] 2026-12-18 tools/erasable_map.py (origin/main, cdd48c2) reproduces memory/data.js byte for byte from the fbe02c1647 scans in live/sym-later (the older live/sym scans give LM PRM 76, CM 1,551 names: the command must use the fbe02c1647 scans); command and link added under Try it.
+- [ ] Figure: img/08-tenants.svg has no banks (it is the tenants-per-word histogram), so E1 cannot be labelled there; the "nearly white E1" is the memory map. Two unapplied patches, with renders, in blog/reviews/fact-check-2026-12-18/post08/: memory_chart-E1-label.patch (optional per-bank strip, E1 dashed "lent") and memory_index-E1-label.patch (map's E1 title "mostly lent at run time (VAC areas)"). Owner picks one. Phone screenshot fallback still owed (candidate memory-map-fallback.png there; note: the iframe's #E5,1610 link does not scroll to the word).
 
 - [x] Memory sizes cited: MIT R-700 Vol. III, Table 2-I, p. 27.
 - [x] Overlay clashes: several caught in test (LNY-44, -66, -74, -81; Norton/TRW on Luminary 163), none found in flight; written into sections 4 and 6. Titles-only leads not read: LNY-20 "V85 Erasable Conflict", L-1D-08.
 - [x] Section 5 no longer claims the five E5,1610 tenants are in different phases (expert review).
 - [x] Rankin's "6 to 7 different variables" per erasable location confirmed (thesis pp. 37 and 69) and quoted in section 3, with the difference from our measure explained.
-- [ ] Reader test: can someone who has not read posts 1-2 follow the first four sections?
+- [ ] Reader test (cold machine read 2026-12-18, a person's read still owed): "AGC" not spelled out in this post; "word" never defined; working/erasable/read-write memory used for one thing; E5,1610 bank,address and octal notation unexplained; rendezvous, pad load, restart used without gloss.
 
 ## Sources
 

@@ -87,27 +87,32 @@ Virtual AGC transcription, commit b2608ca, and link to their lines.
 “Tenant” is our word, not the programmers’; the methods notes say how we
 counted.</p>
 </blockquote>
-<p>Insufficient memory. That’s what the AGC hardware had. The
-programmers at MIT’s Instrumentation Laboratory had to turn that into
-“sufficient memory” by shrinking their code’s memory footprint.</p>
+<p>Insufficient memory. That’s what the AGC hardware had, of both kinds.
+<a href="09-computer-inside.html">A Computer Inside the Computer</a>
+showed how the programmers saved program memory, the rope that held the
+code, by inventing a more compact language. This post is about working
+memory, the 2,048 words where every changing number lived, and no new
+language could shrink that. The programmers at MIT’s Instrumentation
+Laboratory had to turn it into “sufficient memory” another way: by
+sharing it.</p>
 <p>Let’s start with an analogy, a travel hack for the truly thrifty.
 Find three strangers traveling to the same town on the same day. Make
 sure their hourly schedules never overlap and book them one hotel room.
 Each person has the room to themselves, nobody ever meets, and the bill
 covers one room instead of three. They ran Apollo 11’s working memory
 just like that hotel room, booking the same words to different jobs at
-different times. They planned every booking before launch and kept the
+different times. They planned these bookings before launch and kept the
 ledger in the margins of the code.</p>
 <p>In the lunar module’s computer, one word of working memory had three
 names. To the rendezvous navigation it was the first word of
 <code>W</code>, a block of 162 words recording how unsure the computer
 was about where the other spacecraft was. To the landing program it was
-<code>TLAND</code>, the planned time of touchdown. To the factory test
-programs it was <code>AZIMUTH</code>. Nobody minded, because the three
-never needed the word at the same time, and the programmers wrote that
-down beside it. More than a third of the working memory that Apollo 11’s
-code names was shared this way. Some shared words had two guests, and
-the busiest had five. From here on we call them tenants.</p>
+<code>TLAND</code>, the planned time of touchdown. To the ground
+system-test programs it was <code>AZIMUTH</code>. Nobody minded, because
+the three never needed the word at the same time, and the programmers
+wrote that down beside it. More than a third of the working memory that
+Apollo 11’s code names was shared this way. Some shared words had two
+guests, and the busiest had five. From here on we call them tenants.</p>
 <p>The landing time’s line in the memory-assignment file:</p>
 <pre><code>TLAND           EQUALS  W               # I(2)  NOMINAL TIME OF LANDING</code></pre>
 <p><small><a
@@ -201,8 +206,8 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE
 <p>By our count, two or more tenants shared 623 of the 1,737 words the
 lunar module’s code uses by name (36%), and 722 of the command module’s
 1,694 (43%). About one used word in five or six had three or more. The
-busiest word in the command module, E5,1610, had five tenants, four of
-them from rendezvous.</p>
+busiest words in the command module had five tenants each; one of them,
+E5,1610, had three from rendezvous among its five.</p>
 <details class="method">
 <summary>
 How we counted: who shared each word
@@ -245,6 +250,10 @@ changing size
 </summary>
 <p>In the command module, word E5,1610 had five tenants:</p>
 <table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
 <thead>
 <tr class="header">
 <th>Tenant</th>
@@ -253,7 +262,7 @@ changing size
 </thead>
 <tbody>
 <tr class="odd">
-<td>The rendezvous uncertainty matrix</td>
+<td>The navigation uncertainty matrix, at full size</td>
 <td><code>W</code> (word 137 of 162)</td>
 </tr>
 <tr class="even">
@@ -274,11 +283,16 @@ changing size
 </tr>
 </tbody>
 </table>
-<p>Four of the five belong to rendezvous, the same phase of the flight,
-so phase alone does not keep them apart. The file shows another dividing
-line: <code>W</code> is not always its full size, and which tenant may
-use the word depends on how the matrix is being used at the time. We
-have not traced that rule through every program.</p>
+<p>Three of the five belong to rendezvous, so phase alone does not keep
+them apart. Two rules do. During rendezvous <code>W</code> is a 6-by-6
+matrix that leaves this end of its storage empty; only program 22, which
+navigates by sighting landmarks, grows it to 9 by 9 and fills this word,
+and program 22 shrinks it back before it ends. The other four each
+belong to a different program (closing in, P34-P35; the search for when
+to start closing in, P17; burn planning, P32-P33; star alignment,
+P51-P53), and the crew runs one of those at a time. Rendezvous
+navigation keeps running in the background, but its own storage stops
+one word short of E5,1610.</p>
 <p><strong>1. What does the command module’s file say about
 <code>W</code>?</strong> It marks a region at the matrix’s end (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ERASABLE_ASSIGNMENTS.agc#L2465-L2472">Comanche
@@ -303,12 +317,12 @@ being used sits in the region set aside for converting it.</p>
 </details>
 <h2 id="two-kinds-of-sharing">Two kinds of sharing</h2>
 <p>Bank E1 looks almost empty on our map, with 78 of its 256 words used
-by name, each by one tenant. Most of the bank holds the restart tables
-and the five <em>VAC areas</em>, scratch spaces that the computer’s job
-scheduler lends to jobs while they run. Nobody names a VAC-area word; a
-job just gets one. Space lent this way ran out during the Apollo 11
-landing, and <a href="04-program-alarm.html">Program Alarm</a> tells
-how.</p>
+by name in the lunar module (74 in the command module), each by one
+tenant. Most of the bank holds the restart tables and the five <em>VAC
+areas</em>, scratch spaces that the computer’s job scheduler lends to
+jobs while they run. Nobody names a VAC-area word; a job just gets one.
+Space lent this way ran out during the Apollo 11 landing, and <a
+href="04-program-alarm.html">Program Alarm</a> tells how.</p>
 <p>In some banks, whole sections, called <em>overlays</em>, are laid on
 top of each other, because the programmers had worked out that their
 owners never run together. The file numbers them: “******* OVERLAY
@@ -402,7 +416,12 @@ of which routine uses each name.</p>
 <p>In the <a href="../memory/index.html#Comanche055/E5,1610">memory
 map</a>, pick any word to see its tenants, the source line that put each
 one there, and the code that uses it. Switch between the two computers,
-or search for a name. <a
+or search for a name. Every count in this post, and the map itself,
+comes from one script, <a
+href="https://github.com/squid-protocol/apollo11-analysis/blob/main/tools/erasable_map.py"><code>tools/erasable_map.py</code></a>:
+<code>python3 -I tools/erasable_map.py SCANS memory</code>, where
+<code>SCANS</code> holds the Virtual AGC source (commit b2608ca) and
+GitGalaxy’s scan of each program (engine fbe02c1647). <a
 href="../memory/index.html#Luminary099/E5,1400">The three-name word from
 the opening</a> is a good place to start.</p>
 <h2 id="the-ledger">The ledger</h2>
@@ -410,13 +429,13 @@ the opening</a> is a good place to start.</p>
 together. The Apollo programmers could know it because a mission was a
 fixed sequence of phases, each with its own programs, and the memory
 plan is that sequence written in addresses.</p>
-<p>Later tools took over some of the checking. Programming languages
-gained ways to put two variables on the same storage on purpose
-(FORTRAN’s <code>COMMON</code> and <code>EQUIVALENCE</code> statements).
-Tools that build programs for small chips can work out which functions
-can never run at the same time and lay their variables over each other
-automatically (Keil’s linker for the 8051 chip does this from the call
-tree).</p>
+<p>Other tools took over parts of the job. FORTRAN, which is older than
+the Apollo code, already let programmers put two variables on the same
+storage on purpose (its <code>COMMON</code> and <code>EQUIVALENCE</code>
+statements), but left the checking to them. Later tools that build
+programs for small chips can work out which functions can never run at
+the same time and lay their variables over each other automatically
+(Keil’s linker for the 8051 chip does this from the call tree).</p>
 <p>The Apollo programmers had no such tool. They wrote the rules beside
 the names (PRM, TMP, “MAY NOT SHARE WITH SERVICER”, “DO NOT DISTURB THE
 ORDER”), in the one file everyone had to edit.</p>
@@ -503,17 +522,38 @@ TLAND and AZIMUTH; ‘W changing size’ shows Comanche’s
 (2782-2787), with E5,1610 = word 137, inside EMATRIX. Rule counts,
 tenant method and Rankin folds relabelled How we counted. Listings
 tab-expanded.</label></p></li>
-<li><p><label><input type="checkbox" />Owner call: the three lessons are
-kept (outline) but rewritten as plain paragraphs; the HN review would
-cut them.</label></p></li>
-<li><p><label><input type="checkbox" />Trace W’s 6x6 / 9x9 use through
-P20, P32-P35 to say exactly when E5,1610’s tenants may use the word (the
-text says we have not).</label></p></li>
-<li><p><label><input type="checkbox" />Publish tools/erasable_map.py
-with the post, with one command line (HN review).</label></p></li>
-<li><p><label><input type="checkbox" />Figure: label bank E1 on
-img/08-tenants.svg; optional per-bank strip; screenshot fallback for the
-map on phones.</label></p></li>
+<li><p><label><input type="checkbox" />Owner call: the three lessons
+(“The ledger”) kept. Checked 2026-12-18: lessons 1 and 3 hold; lesson 2
+CORRECTED (FORTRAN predates the Apollo code and COMMON/EQUIVALENCE do no
+checking, so “Later tools took over the checking” is now “FORTRAN …
+already let programmers … but left the checking to them”; FORTRAN dates
+not re-checked against a source).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-18 W traced
+(Comanche 055): 9x9 only in P22 (P20-P25.agc:2143-2144 DMENFLG “=1 FOR
+9X9 W”, :2384-2386; shrunk back by 9DWTO6DW :2312-2324, EMATRIX cleared
+:2564-2570); 6x6 in P20/R22 and P23 (:1017, :1208, :3095); E5,1610 =
+W+136 is written only at 9x9 (MEASUREMENT_INCORPORATION.agc:313-315,
+352-356; caveat: :85-97 always reads that third, harmlessness not
+confirmed); R52 storage ends at W+135 (ERASABLE :2473-2482); other
+tenants: DVLOS P34-35/P38-39, IT P17 (TPI_SEARCH:169), STARSAV1 R51
+(P51-P53:972), UP1 P32-33. CORRECTED: “four of them from rendezvous”
+-&gt; three; “the busiest word” -&gt; one of 17 five-tenant words
+(memory/summary.json tenants_hist); the fold now states the
+rule.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-18
+tools/erasable_map.py (origin/main, cdd48c2) reproduces memory/data.js
+byte for byte from the fbe02c1647 scans in live/sym-later (the older
+live/sym scans give LM PRM 76, CM 1,551 names: the command must use the
+fbe02c1647 scans); command and link added under Try it.</label></p></li>
+<li><p><label><input type="checkbox" />Figure: img/08-tenants.svg has no
+banks (it is the tenants-per-word histogram), so E1 cannot be labelled
+there; the “nearly white E1” is the memory map. Two unapplied patches,
+with renders, in blog/reviews/fact-check-2026-12-18/post08/:
+memory_chart-E1-label.patch (optional per-bank strip, E1 dashed “lent”)
+and memory_index-E1-label.patch (map’s E1 title “mostly lent at run time
+(VAC areas)”). Owner picks one. Phone screenshot fallback still owed
+(candidate memory-map-fallback.png there; note: the iframe’s #E5,1610
+link does not scroll to the word).</label></p></li>
 <li><p><label><input type="checkbox" checked="" />Memory sizes cited:
 MIT R-700 Vol. III, Table 2-I, p. 27.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />Overlay clashes:
@@ -528,8 +568,11 @@ review).</label></p></li>
 different variables” per erasable location confirmed (thesis pp. 37 and
 69) and quoted in section 3, with the difference from our measure
 explained.</label></p></li>
-<li><p><label><input type="checkbox" />Reader test: can someone who has
-not read posts 1-2 follow the first four sections?</label></p></li>
+<li><p><label><input type="checkbox" />Reader test (cold machine read
+2026-12-18, a person’s read still owed): “AGC” not spelled out in this
+post; “word” never defined; working/erasable/read-write memory used for
+one thing; E5,1610 bank,address and octal notation unexplained;
+rendezvous, pad load, restart used without gloss.</label></p></li>
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>

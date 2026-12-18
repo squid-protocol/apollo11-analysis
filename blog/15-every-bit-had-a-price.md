@@ -52,8 +52,8 @@ METHODS PAGE (move there):
   31103/65552/01124 = 12867/-5269/596 over 16384, products truncated: worst 0.00025 (4.2 steps) at 87.8 deg;
   DDOUBL overflows from 88.64 deg and ARG90 returns +-POSMAX.
 - The 30-degree walk-through models the AGC arithmetic as: angle rounded to 14 bits; every product truncated toward
-  zero to 14 bits; sums exact. It is our model, not a yaAGC run. EDITOR: re-run SPSIN on yaAGC with A = 2731
-  (octal 05253) before publishing and replace the table if the last digit differs.
+  zero to 14 bits; sums exact. Checked on yaAGC (agc_engine.c at b2608ca) 2026-12-18, A = 2731
+  (octal 05253): identical at every step, answer word 20002.
 - Double-precision sine: coefficients at INTERPRETER.agc:2689-2697; in ordinary arithmetic the five-term polynomial
   is within 5.4e-9 of sin over +-90 degrees (2^-28 = 3.7e-9).
 - Scale table derivation: range = 2^k; smallest double-precision step = 2^(k-28); k from
@@ -80,7 +80,7 @@ Apollo 11 had none of this. The Apollo Guidance Computer (AGC) had no floating p
 
 R is the spacecraft's position, stored as three fractions. Nothing in the hardware recorded that they were distances, or that each had to be multiplied by 2 to the power 24 (16,777,216) to become meters. The comment after the `#` is the only place that says so. Choose that power of two badly and, in the words of another routine's header, "THE RESULTING SOLUTION WILL BE MEANINGLESS." ([CONIC_SUBROUTINES.agc, lines 91-92](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L91-L92)).
 
-This post is about a lost, arcane art, one that people abandoned as soon as they could. I wrote it in detail on purpose, to show the sheer audacity it took to store a number before floating point, and then to calculate with it. As you read, notice where your eyes glaze over and your mind drifts off. Storing numbers in fixed point does not sit naturally with how most people think of numbers, and the mind-numbing detail shows how much harder that made going to the Moon. This is coding on hard mode. Make it through that and we get to calculate the sine of an angle, which needs a small mathematical proof of its own. Somewhere along the way you may wonder, as I did, whether we should have gone to the Moon at all, as it becomes embarrassingly clear that the engineers were forcing a poor rock of silicon to do math it never seemed to want to do.
+This post is about a lost, arcane art, one that people abandoned as soon as they could. I wrote it in detail on purpose, to show the sheer audacity it took to store a number before floating point, and then to calculate with it. As you read, notice where your eyes glaze over and your mind drifts off. Storing numbers in fixed point does not sit naturally with how most people think of numbers, and the mind-numbing detail shows how much harder that made going to the Moon. This is coding on hard mode. Make it through that and we get to calculate the sine of an angle, which needs a little mathematics of its own. Somewhere along the way you may wonder, as I did, whether we should have gone to the Moon at all, as it becomes embarrassingly clear that the engineers were forcing a poor rock of silicon to do math it never seemed to want to do.
 
 ## A fraction with a note beside it
 
@@ -105,7 +105,7 @@ The bookkeeping never stopped. Multiply a quantity scaled at 2<sup>3</sup> by an
 
 ## Too big: an Earth scale and a Moon scale
 
-A scale has to fit the biggest value a quantity will ever reach. Near the Earth a spacecraft's distance from the center can be hundreds of thousands of kilometers; in lunar orbit it is under 2,000. One scale for both would waste precision near the Moon. So the navigation code kept two sets of scales and switched between them, and the orbit integration's header lists both.
+A scale has to fit the biggest value a quantity will ever reach. Near the Earth a spacecraft's distance from the center can be hundreds of thousands of kilometers; in lunar orbit it is under 2,000. One scale for both would waste precision near the Moon. So the navigation code kept two sets of scales and switched between them, and the header of the orbit integration, the routine that steps an orbit forward a small interval at a time, lists both.
 
 <details class="curious">
 <summary>For the curious: the code's own table of scales</summary>
@@ -149,11 +149,11 @@ The Earth scale reaches about 537,000 km. The Moon is about 384,000 km from the 
 
 Keeping track of the scale of every number by hand, in the margins, as it changed after every calculation, must have been an enormous mental load. Add to that the competing scales for distance from the Earth and distance from the Moon, and the moment of crossing from one to the other without breaking anything. In the Apollo code, every number was in effect stored in its own number system, with its own scale. With today's floating point, every number belongs to one system.
 
-## Calculating a sine in fixed point
+## Too coarse: calculating a sine
 
-The other fun part of fixed point is losing the small digits, and the sine shows it. In the lunar module, the autopilot turned the angles of the gimbals, the rings that hold the guidance platform, into sines and cosines. Its routine's header says it runs "4 TIMES A SECOND" ([T4RUPT_PROGRAM.agc, line 1307](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/T4RUPT_PROGRAM.agc#L1307)). On a laptop the sine of 30 degrees is one call, and Python returns 0.49999999999999994, itself an approximation carried to about 16 digits.
+The other danger is losing the small digits, and the sine shows it. In the lunar module, the autopilot turned the angles of the gimbals, the rings that hold the guidance platform, into sines and cosines. Its routine's header says it runs "4 TIMES A SECOND" ([T4RUPT_PROGRAM.agc, line 1307](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/T4RUPT_PROGRAM.agc#L1307)). On a laptop the sine of 30 degrees is one call, and Python returns 0.49999999999999994, itself an approximation carried to about 16 digits.
 
-The AGC's routine is fourteen words of code. It takes the angle as a fraction *x* of 90 degrees and computes *x*(C1 + C3*x*² + C5*x*⁴) from three constants stored in the rope. Here is the sine of 30 degrees the way the machine worked it, with every number cut to the 14 bits a word could hold. This is our own calculation of the machine's arithmetic, not a run on an emulator:
+The AGC's routine is fourteen words of code. It takes the angle as a fraction *x* of 90 degrees and computes *x*(C1 + C3*x*² + C5*x*⁴) from three constants stored in the rope, the computer's read-only program memory. Here is the sine of 30 degrees the way the machine worked it, with every number cut to the 14 bits a word could hold. We checked every step on Virtual AGC's emulator, yaAGC:
 
 | Step | What the code does | Value |
 |---|---|---|
@@ -243,7 +243,7 @@ The last term is cut by almost a tenth, which makes up for the terms the routine
 
 </details>
 
-Where a calculation needed more, it paid for more. The interpreter had a double-precision sine, good to about five billionths.
+Where a calculation needed more, it paid for more. The interpreter, the program inside the computer that ran most of the navigation math ([A Computer Inside the Computer](09-computer-inside.md)), had a double-precision sine, good to about five billionths.
 
 Yet the navigation loop during engine burns, the landing included, used the short sine, in a routine meant for use "WHERE TIME IS CRITICAL". Its angles came from gimbal readings, each a single word, so a longer sine could not have recovered digits the input never had.
 
@@ -277,9 +277,11 @@ Before each step the integration checks the drift. It starts over from a fresh e
 
 ## A lost art
 
-In the age of Apollo, a good programmer *had* to be part mathematician. Calculating a sine took a mathematical proof and an error analysis, every number had to be carried by hand between decimal, binary and scaled fractions, and orbits were stepped forward a small interval at a time, calculus done in finite steps and fixed point.
+In the age of Apollo, a good programmer *had* to be part mathematician. Calculating a sine took a fitted polynomial and an error analysis, every number had to be scaled by hand and its scale tracked through every calculation, and orbits were stepped forward a small interval at a time, calculus done in finite steps and fixed point.
 
 My view, after reading the Apollo 11 code, is that humanity has spent the decades since moving the mathematics out of sight, abstracting it away into floating-point hardware, libraries and languages that do the work for us. This sixty-year arc of hiding the math is notable. Perhaps it is an indirect result of always pushing to make technology more accessible, a tacit recognition that for most people this level of math is a barrier to coding. Since the Apollo program, some of the most notable advances have not given computers math they were missing. They made the math the computer could already do easier for a human to work with.
+
+The Apollo programmers had no such help. For them, every bit had a price.
 
 ---
 
@@ -305,14 +307,14 @@ One routine promised its answer in twenty tries at a fifth of a second each, on 
 - [x] 2026-12-05 figure added: img/15-step-ruler.svg (log ruler of the smallest step: 1 mm drift near the Moon, 6 cm landing, 0.5 m Moon, 2 m Earth, 1,024 m one word at the landing scale; inset of a sign + 14-bit word with the binary point).
 - [x] 2026-12-18 figure redrawn on the owner's note: two arrows pulling apart from one centre (smaller scale = more precision, less range; bigger scale = more range, less precision) with an example under each (drift 1 mm / 262 km; Earth position 2 m / 537,000 km); the one-word inset removed.
 
-- [ ] Re-run the 30-degree walk-through on yaAGC (SPSIN with A = 2731, octal 05253) and correct the table if any last digit differs (our model truncates each product to 14 bits; the real MP and DDOUBL keep more of the low word).
-- [ ] Hastings: confirm the book (Cecil Hastings Jr., *Approximations for Digital Computers*, Princeton University Press, 1955) and, if possible, that the INTERPRETER.agc:2689-2697 constants are his sheet's (our arithmetic: scaled back to sin(πy/2) they read 1.5707963, −0.6459637, 0.0796897, −0.0046738, 0.0001515). The text says only that he published recipes of this kind.
-- [ ] The origin of the single-precision constants (C1/2, C3/2, C5/2) is not in the listing; the text says so.
-- [ ] "The landing program switched this routine on when the descent began": THE_LUNAR_LANDING.agc:75-76 sets MUNFLAG in P63's start-up; SERVICER.agc:242-245 calls RVBOTH/MUNRVG when it is set. P12 (ascent) also sets it (P12.agc:48-49). Check with someone who knows P63 whether MUNRVG ran from ignition or only after the first navigation pass.
+- [x] 2026-12-18 yaAGC run (agc_engine.c at b2608ca, SPSIN and constants from Luminary099, A = 05253): every intermediate (05253, 12526, 03434, 65654, 30002) and the answer word 20002 match the table; text now says it was checked on yaAGC. Harness and test program: blog/reviews/fact-check-2026-12-18/post15/ (build against yaAGC/agc_engine.c from the checkout).
+- [x] 2026-12-18 Hastings book confirmed (Princeton University Press 1955, DOI 10.1515/9781400875597; Bull. AMS 61, 1955 review). Sheet match NOT checked (no readable copy online; A&S 4.3.96, credited to Hastings, is close but not identical). "Kind of recipe" wording kept; the listing itself names Hastings (INTERPRETER.agc:2682).
+- [x] 2026-12-18 confirmed: SINGLE_PRECISION_SUBROUTINES.agc:35-70 and FIXED-FIXED :131/181/208 give values only, no source; the text says so.
+- [x] 2026-12-18 moot: the MUNFLAG sentence is no longer in the body.
 - [x] 2026-12-18: moot, the owner cut the OVFIND fold and the triple-precision paragraph. Was: the OVFIND sentence ("could be read as one of Kepler's") is our reading of KEPLERN's first instruction (`SETPD BOV`, line 606) and the BOV tests at 643, 652, 662, 720, 747, 767; the change log gives no reason. Keep it as stated or soften to "the change log does not say why".
 - [x] Phone sine now "Python on a laptop" (CPython x86-64 prints 0.49999999999999994).
-- [ ] "In a low lunar orbit, about 1,850 km from the Moon's center": 1,737 km radius + about 110 km altitude; the Apollo 11 CSM orbit was roughly 100 x 120 km. Round figure only.
-- [ ] Reader test: can someone who has not read the earlier posts follow "interpreter" and "Kepler" from the one-line definitions here?
+- [x] 2026-12-18 1,737.4 km + 101-122 km (SP-4029: 54.5 x 66.1 nmi after LOI-2) = 1,838-1,860 km; RECRATIO .01 (ORBITAL_INTEGRATION.agc:932) gives 18.4-18.6 km. "Roughly 1,850 ... about 18 km" holds.
+- [x] 2026-12-18 reader test (cold read): "interpreter" re-defined at its first body use (its definition left with the cut OVFIND fold); "rope" and "orbit integration" glossed; intro's "small mathematical proof" -> "a little mathematics" and the lost-art "proof" -> "fitted polynomial" (the post shows no proof); "carried by hand between decimal, binary" reworded (the assembler converted DEC constants).
 - [x] 2026-12-05 owner asked Claude to choose: the static ruler stays and the interactive is not built (its spec stays at the top for a later version). Owner call was: the "Pick your scale" interactive (spec at the top) is the outline's centrepiece and is not built. The post stands on the static table without it.
 - [ ] Owner call: a closing parallel (quantized AI models) was deleted by the owner; the SGP4 satellite-tracking parallel is not used either.
 - [ ] Retarget links to other posts when the series is published; [Math Against the Clock](16-math-against-the-clock.md) is being drafted in parallel.

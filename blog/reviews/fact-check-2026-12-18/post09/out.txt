@@ -1,0 +1,166 @@
+Apollo Guidance Computer (AGC) assembler, version x, built Dec 18 2026, target AGC4
+(c)2026 Ronald S. Burkey
+Refer to https://www.ibiblio.org/apollo/index.html for more information.
+Pass #1
+Pass #2
+Pass #3
+000001,000001:                                                                                          	# Hand-written native versions of three interpretive sequences (scratch, not flight code).
+000002,000002: ???????                        Q                  EQUALS   2                             	#
+000003,000003:    0100                                           SETLOC   100                           	#
+000004,000004:    0100                        MPAC               ERASE    +6                            	#
+000005,000005:    0107                        ADDRWD             ERASE                                  	#
+000006,000006:    0110                        TEMPD              ERASE    +1                            	#
+000007,000007:    0112                        X                  ERASE    +1                            	#
+000008,000008:    0114                        DELV               ERASE    +5                            	#
+000009,000009:    0122                        GACC               ERASE    +5                            	#
+000010,000010:    0130                        R                  ERASE    +5                            	#
+000011,000011:    0136                        WM                 ERASE    +5                            	#
+000012,000012:    0144                        V                  ERASE    +5                            	#
+000013,000013:    0152                        ANGTERM            ERASE    +5                            	#
+000014,000014:    0160                        X1                 ERASE                                  	#
+000015,000015:    0161                        X2                 ERASE                                  	#
+000016,000016:    4000                                           SETLOC   4000                          	#
+000017,000017:                                                                                          	# 1. KEPLOOP  DLOAD DSQ / X   (interpretive: 2 words)
+000018,000018:    4000           00006        SEQ1               EXTEND                                 	#
+000019,000019:    4001           30113                           DCA      X                             	#
+000020,000020:    4002           52101                           DXCH     MPAC                          	#
+000021,000021:    4003           34056                           CAF      ADRMPAC                       	#
+000022,000022:    4004           54107                           TS       ADDRWD                        	#
+000023,000023:    4005           04053                           TC       DMPSUB                        	# shared DP multiply (DMPSUB-style), squares MPAC
+000024,000024:    4006           14007        SEQ1END            NOOP                                   	#
+000025,000025:                                                                                          	# 2. VLOAD VAD / DELV / GACC / STORE GACC   (interpretive: 4 words)
+000026,000026:    4007           00006        SEQ2               EXTEND                                 	#
+000027,000027:    4010           30115                           DCA      DELV                          	#
+000028,000028:    4011           20123                           DAS      GACC                          	#
+000029,000029:    4012           00006                           EXTEND                                 	#
+000030,000030:    4013           30117                           DCA      DELV       +2                 	#
+000031,000031:    4014           20125                           DAS      GACC       +2                 	#
+000032,000032:    4015           00006                           EXTEND                                 	#
+000033,000033:    4016           30121                           DCA      DELV       +4                 	#
+000034,000034:    4017           20127                           DAS      GACC       +4                 	#
+000035,000035:    4020           14021        SEQ2END            NOOP                                   	#
+000036,000036:                                                                                          	# 3. VLOAD VXV / R / WM / VAD VSR2 / V / STORE ANGTERM  (interpretive: 6 words)
+000037,000037:                                                                                          	#    with a shared native cross-product routine taking two addresses
+000038,000038:    4021           34057        SEQ3               CAF      ADRR                          	#
+000039,000039:    4022           54160                           TS       X1                            	#
+000040,000040:    4023           34060                           CAF      ADRWM                         	#
+000041,000041:    4024           54161                           TS       X2                            	#
+000042,000042:    4025           04054                           TC       VXVSUB                        	# result vector in MPAC, MPAC+3, MPAC+5 style; here MPAC..MPAC+5
+000043,000043:    4026           00006                           EXTEND                                 	#
+000044,000044:    4027           30145                           DCA      V                             	#
+000045,000045:    4030           20101                           DAS      MPAC                          	#
+000046,000046:    4031           00006                           EXTEND                                 	#
+000047,000047:    4032           30147                           DCA      V          +2                 	#
+000048,000048:    4033           20103                           DAS      MPAC       +2                 	#
+000049,000049:    4034           00006                           EXTEND                                 	#
+000050,000050:    4035           30151                           DCA      V          +4                 	#
+000051,000051:    4036           20105                           DAS      MPAC       +4                 	#
+000052,000052:    4037           34061                           CAF      TWO                           	#
+000053,000053:    4040           04055                           TC       VSRSUB                        	# shared vector right-shift by C(A)
+000054,000054:    4041           00006                           EXTEND                                 	#
+000055,000055:    4042           30101                           DCA      MPAC                          	#
+000056,000056:    4043           52153                           DXCH     ANGTERM                       	#
+000057,000057:    4044           00006                           EXTEND                                 	#
+000058,000058:    4045           30103                           DCA      MPAC       +2                 	#
+000059,000059:    4046           52155                           DXCH     ANGTERM    +2                 	#
+000060,000060:    4047           00006                           EXTEND                                 	#
+000061,000061:    4050           30105                           DCA      MPAC       +4                 	#
+000062,000062:    4051           52157                           DXCH     ANGTERM    +4                 	#
+000063,000063:    4052           14053        SEQ3END            NOOP                                   	#
+000064,000064:    4053           00002        DMPSUB             TC       Q                             	#
+000065,000065:    4054           00002        VXVSUB             TC       Q                             	#
+000066,000066:    4055           00002        VSRSUB             TC       Q                             	#
+000067,000067:    4056           00100        ADRMPAC            ADRES    MPAC                          	#
+000068,000068:    4057           00130        ADRR               ADRES    R                             	#
+000069,000069:    4060           00136        ADRWM              ADRES    WM                            	#
+000070,000070:    4061           00002        TWO                DEC      2          B-14               	#
+Removing the duplicated lines... 
+
+Symbol-table file written.
+
+
+Usage Table for Fixed-Memory Banks
+----------------------------------
+Bank 00:  0000/2000 words used.
+Bank 01:  0000/2000 words used.
+Bank 02:  0062/2000 words used.
+Bank 03:  0000/2000 words used.
+Bank 04:  0000/2000 words used.
+Bank 05:  0000/2000 words used.
+Bank 06:  0000/2000 words used.
+Bank 07:  0000/2000 words used.
+Bank 10:  0000/2000 words used.
+Bank 11:  0000/2000 words used.
+Bank 12:  0000/2000 words used.
+Bank 13:  0000/2000 words used.
+Bank 14:  0000/2000 words used.
+Bank 15:  0000/2000 words used.
+Bank 16:  0000/2000 words used.
+Bank 17:  0000/2000 words used.
+Bank 20:  0000/2000 words used.
+Bank 21:  0000/2000 words used.
+Bank 22:  0000/2000 words used.
+Bank 23:  0000/2000 words used.
+Bank 24:  0000/2000 words used.
+Bank 25:  0000/2000 words used.
+Bank 26:  0000/2000 words used.
+Bank 27:  0000/2000 words used.
+Bank 30:  0000/2000 words used.
+Bank 31:  0000/2000 words used.
+Bank 32:  0000/2000 words used.
+Bank 33:  0000/2000 words used.
+Bank 34:  0000/2000 words used.
+Bank 35:  0000/2000 words used.
+Bank 36:  0000/2000 words used.
+Bank 37:  0000/2000 words used.
+Bank 40:  0000/2000 words used.
+Bank 41:  0000/2000 words used.
+Bank 42:  0000/2000 words used.
+Bank 43:  0000/2000 words used.
+
+
+Symbol Table
+------------
+     1,E:   ADDRWD          0107  		                                  		                                  
+     2,F:   ADRMPAC         4056  		                                  		                                  
+     3,F:   ADRR            4057  		                                  		                                  
+     4,F:   ADRWM           4060  		                                  		                                  
+     5,E:   ANGTERM         0152  		                                  		                                  
+  ==============================  		                                  		                                  
+     6,E:   DELV            0114  		                                  		                                  
+     7,F:   DMPSUB          4053  		                                  		                                  
+  ==============================  		                                  		                                  
+     8,E:   GACC            0122  		                                  		                                  
+  ==============================  		                                  		                                  
+     9,E:   MPAC            0100  		                                  		                                  
+  ==============================  		                                  		                                  
+    10,C:   Q            0000002  		                                  		                                  
+  ==============================  		                                  		                                  
+    11,E:   R               0130  		                                  		                                  
+  ==============================  		                                  		                                  
+    12,F:   SEQ1            4000  		                                  		                                  
+    13,F:   SEQ1END         4006  		                                  		                                  
+    14,F:   SEQ2            4007  		                                  		                                  
+    15,F:   SEQ2END         4020  		                                  		                                  
+    16,F:   SEQ3            4021  		                                  		                                  
+    17,F:   SEQ3END         4052  		                                  		                                  
+  ==============================  		                                  		                                  
+    18,E:   TEMPD           0110  		                                  		                                  
+    19,F:   TWO             4061  		                                  		                                  
+  ==============================  		                                  		                                  
+    20,E:   V               0144  		                                  		                                  
+    21,F:   VSRSUB          4055  		                                  		                                  
+    22,F:   VXVSUB          4054  		                                  		                                  
+  ==============================  		                                  		                                  
+    23,E:   WM              0136  		                                  		                                  
+  ==============================  		                                  		                                  
+    24,E:   X               0112  		                                  		                                  
+    25,E:   X1              0160  		                                  		                                  
+    26,E:   X2              0161  		
+
+Unresolved symbols:  0
+Fatal errors:  0
+Warnings:  0
+Multiply-defined symbols:  0
+
+Bugger word 66435 at 02,2064.

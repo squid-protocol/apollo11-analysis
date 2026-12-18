@@ -42,9 +42,11 @@ METHODS PAGE (moved out of the body):
 
 The hardware the Apollo team used came without an operating system of the kind we know today, and without libraries. It didn't even have instructions for vector math, and navigating in space is mostly just that. So they built each tool they needed out of the few the machine had. It reads like a survival story. Drop a skilled programmer in the wilderness with a knife and some string, and watch them make every other tool on the long walk home.
 
-The most ambitious tool was a whole second computer. The programmers at MIT's Instrumentation Laboratory designed a better computer, one that thought in vectors and matrices, and ran it as a program inside the real one. About a third of the instructions in the flight software were written for that imaginary machine. The real hardware never ran them directly. On a simple addition the imaginary machine ran about twenty times slower than the real one. It was there to save memory. By our estimate, in a model explained below, it saved the lunar module roughly a tenth to a third of its program memory. The price was time, and the programmers chose, a few lines at a time, where they could afford to pay it.
+The most ambitious tool was a whole second computer. The programmers at MIT's Instrumentation Laboratory designed a better computer, one that thought in vectors and matrices, and ran it as a program inside the real one. About a third of the instructions in the flight software were written for that imaginary machine. The real hardware never ran them directly. On a simple addition the imaginary machine ran about twenty times slower than the real one. It was there to save memory. They could have written the vector math directly in the machine's own instructions, and it would have run faster, but it would not have fit. How much over? By our estimate, in a model explained below, roughly 8% to 30% over the lunar module's memory budget. The price of the interpreter was time, and the programmers chose, a few lines at a time, where they could afford to pay it.
 
-So this virtual machine story is really about saving memory. They could have written the vector math directly in assembly, and it would have run faster, but it took too much memory. How much? By our estimate, roughly 10% to 30% over budget. These are the cold, hard decisions you make when handed too little memory to go to the Moon. You teach the computer to pretend to be a different computer with a more compact language, and then program in that instead. As you would imagine, this makes the system far more complex. Today, we would just upgrade the memory and call it good.
+These are the cold, hard decisions you make when handed too little memory to go to the Moon. You teach the computer to pretend to be a different computer with a more compact language, and then program in that instead. As you would imagine, this makes the system far more complex. Today, we would just upgrade the memory and call it good.
+
+The memory this post saves is program memory: the rope that held the code, fixed before launch. The next post, [Travel Tips](08-many-tenants.md), is about the other kind, the small working memory where every changing number lived, and the very different trick that stretched it.
 
 ## A control computer asked to do vector math
 
@@ -75,7 +77,7 @@ The interpreter is about 2,000 words of real machine code that pretends to be a 
 
 MIT's design documents say plainly what this was for. Charles Muntz designed and documented the interpreter, from an idea MIT sources credit to Hal Laning.[^origins] He opened his 1965 *Users Guide to the Block II AGC/LGC Interpreter* with the bargain: "The limitations of a space-borne guidance computer indicate the desirability of storage savings at the expense of some execution time ... Such a trade-off may be achieved with an interpreter." ([R-489](https://www.ibiblio.org/apollo/hrst/archive/1687.pdf), p. 1).
 
-[^origins]: Muntz's first memo on it, in January 1963, was titled "A List Processing Interpreter for AGC4", for an earlier version of the computer. Laning had written one of the first algebraic compilers, for MIT's Whirlwind computer in the early 1950s.
+[^origins]: Muntz's first memo on it, in January 1963, was titled "A List Processing Interpreter for AGC4", for an earlier version of the computer. Laning, with Neal Zierler, had written one of the first algebraic compilers, for MIT's Whirlwind computer, working by 1953 ([Knuth and Trabb Pardo, 1976](https://apps.dtic.mil/sti/citations/ADA032123)).
 
 ## What it saved: memory (a model)
 
@@ -96,7 +98,9 @@ Nobody wrote an all-native Apollo program, so the saving can only be estimated. 
 
 **3. What does the interpretive version cost?** 11,275 words of interpretive code plus the 2,076-word interpreter: 13,351.
 
-**4. The difference.** 16,526 − 13,351 = 3,175, about 3,200 words (9% of the 36,864-word program memory), up to 24,789 − 13,351 = 11,438 (31%). The command module comes out at 11% to 38%. Both rates are our assumption.
+**4. The difference.** 16,526 − 13,351 = 3,175, about 3,200 words (9% of the 36,864-word program memory), up to 24,789 − 13,351 = 11,438 (31%). The command module comes out at 11% to 38%. Both rates are our assumption, and probably low: hand-written native versions of three flight sequences (a load and square, a vector add, a cross product) came to 3 to 5.6 native words per operation.
+
+Every count here comes from our script, [tools/interpreter_census.py](https://github.com/squid-protocol/apollo11-analysis/blob/main/tools/interpreter_census.py), run on Virtual AGC's assembled listings; it writes [interpreter/summary.json](https://github.com/squid-protocol/apollo11-analysis/blob/main/interpreter/summary.json).
 
 </details>
 
@@ -275,9 +279,9 @@ Pick any orange line in the [interpreter viewer](../interpreter/index.html#Lumin
 
 ## Then and now
 
-The interpreter has relatives. The closest ones were built for the same squeeze, to give a weak machine instructions it lacked at the cost of speed. IBM's Speedcoding did it for the 701 in 1953, and in 1977 Steve Wozniak did it again with SWEET16, an imaginary machine that ran inside the Apple II.
+The interpreter has relatives. In 1953 IBM's [Speedcoding](https://www.softwarepreservation.org/projects/FORTRAN/paper/p4-backus.pdf) gave the 701 instructions it lacked, at the cost of speed, though to save programmers' time rather than memory. The closest relative was built for the same squeeze: in 1977 Steve Wozniak wrote [SWEET16](https://archive.org/details/BYTE_Vol_02-11_1977-11_Sweet_16/page/n151), an imaginary machine that ran inside the Apple II and made his code smaller at the cost of speed.
 
-Nowadays, memory isn't the bottleneck it used to be. We still use virtual machines, but to solve different problems. Java's virtual machine and Python's bytecode use the same mechanism today, for different reasons. Java compiles a program for an imaginary machine so that the same file runs unchanged on any hardware with a Java virtual machine, which can also check the code before it runs it. Modern ones translate the busiest parts into native code as they go, so the speed price mostly disappears. Python turns source code into bytecode so its interpreter does not have to re-read the text every time, and so the same program runs on any machine with Python installed. I think it's notable that over sixty years the use case switched, and it makes me wonder how often this happens with technology. Different problems, same solution.
+Nowadays, memory isn't the bottleneck it used to be. We still use virtual machines, but to solve different problems. Java's virtual machine and Python's bytecode use the same mechanism today, for different reasons. Java compiles a program for an imaginary machine so that the same file runs unchanged on any hardware with a Java virtual machine, which can also check the code before it runs it. Modern ones translate the busiest parts into native code as they go, so the speed price mostly disappears. Python turns source code into bytecode so its interpreter does not have to re-parse the text each time a line runs, and saves that bytecode to skip the step next time. I think it's notable that over sixty years the use case switched, and it makes me wonder how often this happens with technology. Different problems, same solution.
 
 <details>
 <summary>Glossary</summary>
@@ -311,20 +315,20 @@ In June 1969 a NASA engineer found two parts of Apollo 11's lunar module program
 - [x] 2026-12-05 owner review notes: folds thinned to one line each.
 - [x] 2026-12-05 technical folds: ".573 MS" fold shows DMPSUB (914-939) with the four partial products, the 48-cycle count (49 with the call) and VXV's formula comment, 6 x 49 = 294 MCT = 3.44 ms of Muntz's 4.90; word-63545 fold shows DANZIG/NEWOPS (85-112), the 15-bit binary, CCS's diminished magnitude 14231, EDOP's 7-place shift (self-check line 342) and MASK LOW7; saving fold relabelled "How we counted" with exact sums (3,175 / 11,438; CM 4,030 / 13,893; the reviewer's 3,126 used the rounded 13,400); split fold relabelled; BURN,_BABY,_BURN link text in backticks.
 - [x] 2026-12-05 text-dump pass: opening saving said in words; "What it saved" now range, question, answer, with a five-step estimate fold; cost section split into the add and the cross product with the MCT chain folded; imaginary-machine details, per-file shares and the 1963 memo/Laning detail moved to folds and a footnote.
-- [ ] Laning: "had written one of the first algebraic compilers, for MIT's Whirlwind computer in the early 1950s" (the Laning-Zierler system, 1954; Knuth and Trabb Pardo, "The Early Development of Programming Languages", 1976). Confirm and cite; the Mars-probe clause is cut (fact-check 2026-12-03).
-- [ ] Speedcoding (IBM 701, 1953, Backus) and SWEET16 (Wozniak, 1977): confirm dates and add sources.
-- [ ] Owner call: the outline's takeaway names Java and Python; the HN review says their motive is portability, not space. The text keeps them as "same mechanism, different motive".
-- [ ] Owner call: dek. The outline's "without it the software would not have fitted" now rests on R-489's stated purpose plus a labeled model, so the dek says "it was there to save memory".
-- [ ] Publish tools/interpreter_census.py with the post (HN review: link it, or the numbers read as "trust us").
+- [x] 2026-12-18 Laning confirmed (prototype 1952, usable on Whirlwind by May 1953; Knuth & Trabb Pardo, STAN-CS-76-562, 1976; Backus called it the first operating algebraic compiler, Knuth credits Glennie's AUTOCODE first, so "one of the first"). Zierler named; source linked (DTIC page blocks scripts, link not machine-tested; backup en.wikipedia.org/wiki/Laning_and_Zierler_system).
+- [x] 2026-12-18 Speedcoding (Backus, J. ACM 1(1) 1954, presented Sept 1953) and SWEET16 (Byte, Nov 1977) sourced and linked. CORRECTED: Speedcoding's motive was programmer time, not memory; SWEET16 is now the same-squeeze relative.
+- [x] 2026-12-18 closed by the owner's own text ("different problems, same solution"); motives checked: JVM portability, bytecode verifier, JIT; Python bytecode = no re-parsing (the portability clause was wrong, .pyc is version-bound, and is cut).
+- [ ] Owner call: dek. Checked 2026-12-18: "How do you navigate by vectors on a computer that cannot multiply them?" reads true (MP multiplies single words only); "it was there to save memory" now lives in the opening, not the dek.
+- [x] 2026-12-18 tools/interpreter_census.py (on origin/main, da710fb) linked from the saving fold; a rerun on fresh yaYUL listings reproduces every number in the post (data-word counts differ slightly: LM 4,081 vs 4,066, not used in the text).
 - [x] 2026-12-05 figure added: img/09-viewer-still.png (the interpreter viewer open on word 63545, DLOAD/DSQ; shown on phones and in print in place of the iframe).
 - [x] 2026-12-05 figure added: img/09-word-63545.svg (the word 63545 as 15 bits, flipped to 14232, split into sign + two 7-bit fields 061/032, minus one: 060 DSQ, 031 DLOAD).
 
 - [x] Designers: Muntz from primary sources (AGC Memo 2, 1963, cited in Lawton & Muntz E-1758; R-489, 1965); Laning from MIT secondary sources, worded as "the idea came from". Tomayko names no author.
 - [x] "About 5 ms" traced to R-489's timing table (VXV 4.90 ms, 1965); added with R-700's 35 µs vs 660 µs add. Tomayko has no such figure (and his "24 milliseconds" per instruction is a typo for microseconds).
-- [ ] Calibrate the native-cost range in section 5 with three hand-written native versions.
+- [x] 2026-12-18 calibrated: three hand-assembled native versions (DLOAD/DSQ at CONIC_SUBROUTINES:711, VLOAD/VAD/STORE at P51-P53:1764, VXV/VAD/VSR2/STORE at LUNAR_LANDING_GUIDANCE_EQUATIONS:453) cost 3.0-5.6 native words per op vs 1.0-1.33 interpretive; control ops (STORE, CALL, EXIT, GOTO) cost 0-2, so 2-3 kept as a low estimate and the fold says so (source: blog/reviews/fact-check-2026-12-18/post09/native.agc). Over-budget range from the model: LM 7.7-30.1%, now "roughly 8% to 30%".
 - [x] Fixed memory cited: R-700 Vol. III, Table 2-I (36,864 fixed, 2,048 erasable words).
 - [x] Interpreter data split per program and loaded on demand (about 0.57 MB compressed for the first view, was 1.1 MB).
-- [ ] Reader test: can someone who has not read post 1 follow the first three sections?
+- [ ] Reader test (cold machine read 2026-12-18, a person's read still owed): "word" never explained; "lunar module" used before the body says each spacecraft had its own computer; "about a third of the instructions" beside 35%/43% of code (the CM's 43% is not a third); opening says "about twenty times slower", body "nineteen" (both 660/35 = 18.9). Program vs working memory now stated at the end of the opening.
 
 ## Sources
 
