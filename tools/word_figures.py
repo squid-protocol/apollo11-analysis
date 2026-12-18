@@ -1,6 +1,6 @@
 """Two small explainer figures, our own drawing, numbers computed here and checked against the posts' text.
   blog/img/09-word-63545.svg  post 09 (A Computer Inside the Computer): the interpretive word 63545 taken apart.
-  blog/img/15-step-ruler.svg  post 15 (Every Bit Had a Price): the smallest step one number can take at each scale.
+  blog/img/15-step-ruler.svg  post 15 (Every Bit Had a Price): range against precision, and the smallest step at each scale.
 usage: python3 -I tools/word_figures.py <repo dir>
 Sources: word 63545 = KEPLOOP DLOAD DSQ, Luminary099/CONIC_SUBROUTINES.agc:711 (also 5 times in Luminary099.binsource,
 one per DLOAD DSQ line); opcodes DLOAD 031, DSQ 060 (yaYUL/Pass.c interpretive table); unpacking in INTERPRETER.agc
@@ -124,10 +124,12 @@ MARKS = [
 steps = [2 ** k / 2 ** n for k, n, *_ in MARKS]
 assert abs(steps[0] - 0.001) < 0.00005 and steps[1] == 0.0625 and steps[2] == 0.5 and steps[3] == 2 and steps[4] == 1024
 assert steps[2] / steps[0] == 512
+assert round(2 ** 18 / 1e3) == 262                              # the drift's range, in the left arrow's example
 assert round(2 ** 24 / 1e5) * 100 == 16800 and round(2 ** 27 / 1e6) * 1000 == 134000 and round(2 ** 29 / 1e6) * 1000 == 537000
 
-W, H = 900, 560
-L0, L1, AX = -3.5, 3.5, 236
+DY = 96                      # room above the ruler for the scale-versus-precision arrows
+W, H = 900, 412 + DY
+L0, L1, AX = -3.5, 3.5, 236 + DY
 px0, px1 = 70, 860
 
 
@@ -136,10 +138,23 @@ def X(v):
 
 
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" {FONT} font-size="13" role="img" '
-     'aria-label="Smallest step one number can take at each scale">', f'<rect width="{W}" height="{H}" fill="#fff"/>',
-     text(20, 26, 'The smallest step one number can take, at each scale', 15, bold=True),
-     text(20, 46, 'Each mark is one stored quantity; its step is the scale divided by 2 to the number of bits for its size '
+     'aria-label="Range against precision: the smallest step one number can take at each scale">', f'<rect width="{W}" height="{H}" fill="#fff"/>',
+     text(20, 26, 'Range or precision: the same bits cannot buy both', 15, bold=True),
+     text(20, 46, 'Each mark below is one stored quantity; its step is the scale divided by 2 to the number of bits for its size '
           '(14 in one word, 28 in two)', 13, SOFT)]
+# the tug of war: one centre, two arrows pulling apart, an example under each
+cx, ay = (px0 + px1) / 2, 92
+o.append('<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">'
+         f'<path d="M0 0 L10 5 L0 10 z" fill="{INK}"/></marker></defs>')
+o.append(f'<line x1="{cx - 14:.1f}" y1="{ay}" x2="{px0 + 4}" y2="{ay}" stroke="{INK}" stroke-width="2.5" marker-end="url(#ah)"/>')
+o.append(f'<line x1="{cx + 14:.1f}" y1="{ay}" x2="{px1 - 4}" y2="{ay}" stroke="{INK}" stroke-width="2.5" marker-end="url(#ah)"/>')
+o.append(f'<circle cx="{cx:.1f}" cy="{ay}" r="9" fill="#fff" stroke="{INK}" stroke-width="2.5"/>')
+o.append(text(cx, ay - 18, 'the same 28 bits', 13, SOFT, 'middle'))
+o.append(text(px0, ay - 14, 'Smaller scale: more precision, less range', 14, INK, 'start', True))
+o.append(text(px0, ay + 24, 'drift near the Moon: 1 mm steps, but nothing past 262 km', 13, SOFT))
+o.append(text(px1, ay - 14, 'Bigger scale: more range, less precision', 14, INK, 'end', True))
+o.append(text(px1, ay + 24, 'position near the Earth: 537,000 km of room, in 2 m steps', 13, SOFT, 'end'))
+o.append(f'<line x1="20" y1="{ay + 46}" x2="{W - 20}" y2="{ay + 46}" stroke="#ddd"/>')
 # axis
 o.append(f'<line x1="{px0}" y1="{AX}" x2="{px1}" y2="{AX}" stroke="{INK}" stroke-width="2"/>')
 for v, lab in ((1e-3, '1 mm'), (1e-2, '1 cm'), (1e-1, '10 cm'), (1, '1 m'), (10, '10 m'), (100, '100 m'), (1000, '1 km')):
@@ -149,7 +164,8 @@ o.append(text(px0, AX + 40, 'finer', 12, FAINT))
 o.append(text(px1, AX + 40, 'coarser; each tick is ten times the last', 12, FAINT, 'end'))
 
 # label placement: (tier y for first line, anchor, side) -- tiers chosen so no two labels overlap
-PLACE = [(150, 'start', -1), (290, 'middle', 1), (82, 'middle', -1), (352, 'start', 1), (150, 'end', -1)]
+PLACE = [(ty + DY, anc, side) for ty, anc, side in
+         [(150, 'start', -1), (290, 'middle', 1), (82, 'middle', -1), (352, 'start', 1), (150, 'end', -1)]]
 for (k, n, word, what, rng), s, (ty, anc, side) in zip(MARKS, steps, PLACE):
     x = X(s)
     one = n == 14
@@ -177,25 +193,6 @@ o.append(text(622, AX + 75, 'two words (double precision)', 12, SOFT))
 o.append(f'<rect x="604" y="{AX + 84}" width="12" height="12" fill="#fff" stroke="{INK}" stroke-width="2"/>')
 o.append(text(622, AX + 95, 'one word', 12, SOFT))
 
-# inset: one 15-bit word, sign + 14 bits, binary point after the sign
-iy = 438
-o.append(f'<line x1="20" y1="{iy - 22}" x2="{W - 20}" y2="{iy - 22}" stroke="#ddd"/>')
-o.append(text(20, iy, 'One word: a sign and 14 bits, read as a fraction', 14, INK, bold=True))
-bx, bw = 40, 30
-o.append(f'<rect x="{bx}" y="{iy + 18}" width="{bw}" height="{bw}" rx="3" fill="{SIGN}"/>')
-o.append(text(bx + bw / 2, iy + 39, '±', 16, '#fff', 'middle'))
-o.append(f'<circle cx="{bx + bw + 9}" cy="{iy + 18 + bw - 4}" r="4" fill="{INK}"/>')
-for i in range(14):
-    x = bx + bw + 18 + i * (bw + 3)
-    o.append(f'<rect x="{x}" y="{iy + 18}" width="{bw}" height="{bw}" rx="3" fill="#f4f4f4" stroke="#bbb"/>')
-last = bx + bw + 18 + 13 * (bw + 3) + bw
-o.append(text(bx + bw / 2, iy + 66, 'sign', 12, SOFT, 'middle'))
-o.append(text(bx + bw + 9, iy + 84, 'binary point', 12, SOFT, 'middle'))
-o.append(f'<path d="M{bx + bw + 18} {iy + 56} V{iy + 60} H{last} V{iy + 56}" fill="none" stroke="#999"/>')
-o.append(text((bx + bw + 18 + last) / 2, iy + 76, '14 bits: 16,384 steps between zero and one', 13, INK, 'middle'))
-o.append(text(last + 22, iy + 30, 'real value = fraction × scale', 13, INK))
-o.append(text(last + 22, iy + 50, 'Two words read together give', 13, SOFT))
-o.append(text(last + 22, iy + 67, '28 bits for the size.', 13, SOFT))
 o.append('</svg>')
 out2 = R / 'blog' / 'img' / '15-step-ruler.svg'
 out2.write_text('\n'.join(o) + '\n')

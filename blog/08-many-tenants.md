@@ -49,13 +49,11 @@ METHODS PAGE (moved out of the body):
 
 > **Draft.** Post 3. Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca, and link to their lines. "Tenant" is our word, not the programmers'; the methods notes say how we counted.
 
-Insufficient memory. That's what the AGC hardware had. Margaret Hamilton and her team were tasked with turning that into "sufficient memory" by shrinking their code's memory footprint. 
+Insufficient memory. That's what the AGC hardware had. Margaret Hamilton and her team were tasked with turning that into "sufficient memory" by shrinking their code's memory footprint.
 
-Let's start with an analogy, a travel hack for the truly thrifty. Find three strangers traveling to the same town on the same day. Make sure their hourly schedules never overlap and book them one hotel room. Then each person can use the room individually, nobody ever meets, and the bill covers one room instead of three. The programmers at MIT's Instrumentation Laboratory ran Apollo 11's working memory just like that hotel room, booking the same words to different jobs at different times. They planned every booking before launch and kept the ledger in the margins of the code.
+Let's start with an analogy, a travel hack for the truly thrifty. Find three strangers traveling to the same town on the same day. Make sure their hourly schedules never overlap and book them one hotel room. Each person has the room to themselves, nobody ever meets, and the bill covers one room instead of three. The programmers at MIT's Instrumentation Laboratory ran Apollo 11's working memory just like that hotel room, booking the same words to different jobs at different times. They planned every booking before launch and kept the ledger in the margins of the code.
 
 In the lunar module's computer, one word of working memory had three names. To the rendezvous navigation it was the first word of `W`, a block of 162 words recording how unsure the computer was about where the other spacecraft was. To the landing program it was `TLAND`, the planned time of touchdown. To the factory test programs it was `AZIMUTH`. Nobody minded, because the three never needed the word at the same time, and the programmers wrote that down beside it. More than a third of the working memory that Apollo 11's code names was shared this way. Some shared words had two guests, and the busiest had five. From here on we call them tenants.
-
-
 
 The landing time's line in the memory-assignment file:
 
@@ -65,10 +63,7 @@ TLAND           EQUALS  W               # I(2)  NOMINAL TIME OF LANDING
 
 <small>[ERASABLE_ASSIGNMENTS.agc, line 1359](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1359) (Luminary 099)</small>
 
-Eleven lines above it, the same file calls `W` "ESSENTIALLY UNSHARABLE" ([line 1348](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1348)). It is shared anyway. 
-
-
-The file reserves it like this 
+Eleven lines above it, the same file calls `W` "ESSENTIALLY UNSHARABLE" ([line 1348](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1348)). It is shared anyway. The file reserves it like this:
 
 ```
 # W-MATRIX.  ESSENTIALLY UNSHARABLE.            (162D)
@@ -76,11 +71,10 @@ The file reserves it like this
 W               ERASE   +161D
 ENDW            EQUALS  W +162D
 ```
-([lines 1348-1351](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1348-L1351)).
 
-`ERASE +161D` means "this word and 161 more", 162 in all. The matrix is 9 by 9, and each entry is a double-precision number of two words: 9 × 9 × 2 = 162. Bank E5 holds 256 words, addresses 1400 to 1777, so `W` alone fills 1400 to 1641.
+<small>[ERASABLE_ASSIGNMENTS.agc, lines 1348-1351](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1348-L1351) (Luminary 099)</small>
 
-</details>
+`ERASE +161D` means "this word and 161 more", 162 in all. The matrix is 9 by 9, and each entry is a double-precision number of two words: 9 × 9 × 2 = 162. `W` sits in a bank of working memory called E5, which holds 256 words, addresses 1400 to 1777 (octal), so `W` alone fills 1400 to 1641.
 
 The bookings mostly worked as intended. One that did not was found in June 1969, in the program Apollo 11 was about to fly, and it flew anyway. That story is further down.
 
@@ -207,9 +201,6 @@ END-W           EQUALS  W       +162D   # **NEXT AVAILABLE LOC AFTER W MATRIX**
 Bank E1 looks almost empty on our map, with 78 of its 256 words used by name, each by one tenant. Most of the bank holds the restart tables and the five *VAC areas*, scratch spaces that the computer's job scheduler lends to jobs while they run. Nobody names a VAC-area word; a job just gets one. Space lent this way ran out during the Apollo 11 landing, and [Program Alarm](04-program-alarm.md) tells how.
 
 In some banks, whole sections, called *overlays*, are laid on top of each other, because the programmers had worked out that their owners never run together. The file numbers them: "******* OVERLAY NUMBER 1 IN EBANK 5 *******" ([line 1353](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1353)).
-
-
-</details>
 
 The two kinds fail differently. When the scheduler runs out of areas to lend, it raises an alarm and restarts. When two overlaid tenants run at once, no alarm names the cause; one overwrites the other, and the trouble shows up later, somewhere else.
 

@@ -87,13 +87,18 @@ Virtual AGC transcription, commit b2608ca, and link to their lines.
 “Tenant” is our word, not the programmers’; the methods notes say how we
 counted.</p>
 </blockquote>
-<p>Here is a travel hack for the truly broke. Book one hotel room for
-three guests whose stays never overlap. Each guest has the room to
-themselves, nobody ever meets, and the bill covers one room instead of
-three. The programmers at MIT’s Instrumentation Laboratory ran Apollo
-11’s working memory like that hotel room, booking the same words to
-different jobs at different times. They planned every booking before
-launch and kept the ledger in the margins of the code.</p>
+<p>Insufficient memory. That’s what the AGC hardware had. Margaret
+Hamilton and her team were tasked with turning that into “sufficient
+memory” by shrinking their code’s memory footprint.</p>
+<p>Let’s start with an analogy, a travel hack for the truly thrifty.
+Find three strangers traveling to the same town on the same day. Make
+sure their hourly schedules never overlap and book them one hotel room.
+Each person has the room to themselves, nobody ever meets, and the bill
+covers one room instead of three. The programmers at MIT’s
+Instrumentation Laboratory ran Apollo 11’s working memory just like that
+hotel room, booking the same words to different jobs at different times.
+They planned every booking before launch and kept the ledger in the
+margins of the code.</p>
 <p>In the lunar module’s computer, one word of working memory had three
 names. To the rendezvous navigation it was the first word of
 <code>W</code>, a block of 162 words recording how unsure the computer
@@ -112,41 +117,22 @@ line 1359</a> (Luminary 099)</small></p>
 <p>Eleven lines above it, the same file calls <code>W</code>
 “ESSENTIALLY UNSHARABLE” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1348">line
-1348</a>). It is shared anyway.</p>
-<details class="curious">
-<summary>
-For the curious: how three jobs fit one word
-</summary>
-<p>Follow the word the assembler calls E5,1400: bank E5, address 1400
-(octal), the first word of the bank.</p>
-<p><strong>1. How big is <code>W</code>?</strong> The file reserves it
-like this (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1348-L1351">lines
-1348-1351</a>):</p>
+1348</a>). It is shared anyway. The file reserves it like this:</p>
 <pre><code># W-MATRIX.  ESSENTIALLY UNSHARABLE.            (162D)
 
 W               ERASE   +161D
 ENDW            EQUALS  W +162D</code></pre>
+<p><small><a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1348-L1351">ERASABLE_ASSIGNMENTS.agc,
+lines 1348-1351</a> (Luminary 099)</small></p>
 <p><code>ERASE +161D</code> means “this word and 161 more”, 162 in all.
 The matrix is 9 by 9, and each entry is a double-precision number of two
-words: 9 × 9 × 2 = 162. Bank E5 holds 256 words, addresses 1400 to 1777,
-so <code>W</code> alone fills 1400 to 1641.</p>
-<p><strong>2. How do the others move in?</strong> By name, not by space.
-<code>TLAND EQUALS W</code> (above) gives the landing time the same
-address as <code>W</code>, and the factory test programs do the same
-with <code>AZIMUTH</code>, under a heading that says they “CAN OVERLAY W
-MATRIX” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1595">line
-1595</a>). Run through Virtual AGC’s assembler, all three names come out
-at E5,1400.</p>
-<p><strong>3. When does each tenant own the word?</strong> On our
-reading: the pad loads <code>TLAND</code> and the landing uses it until
-touchdown; the rendezvous builds <code>W</code> there only after
-that.</p>
-</details>
-<p>The bookings mostly held. One that did not was found in June 1969, in
-the program Apollo 11 was about to fly, and it flew anyway. That story
-is further down.</p>
+words: 9 × 9 × 2 = 162. <code>W</code> sits in a bank of working memory
+called E5, which holds 256 words, addresses 1400 to 1777 (octal), so
+<code>W</code> alone fills 1400 to 1641.</p>
+<p>The bookings mostly worked as intended. One that did not was found in
+June 1969, in the program Apollo 11 was about to fly, and it flew
+anyway. That story is further down.</p>
 <h2 id="a-very-small-hotel">A very small hotel</h2>
 <p>Everything in the computer that changed during a flight lived in
 2,048 words of <em>erasable</em> memory: where the spacecraft was, how
@@ -176,10 +162,10 @@ lines 82-92</a> (“WITHANY” [sic])</small></p>
 <p>The last line is the safety rule: share only with code that never
 runs at the same time. Most names carry no tag at all; the section
 headings carry the rest of the rules.</p>
-<p>Here is one. The alignment programs keep their storage in a block
-named <code>GSAV</code>. The landing radar’s velocity readings are laid
-on the same words, under a heading that says when that is safe: “CAN
-OVERLAY GSAV WITH CARE, USED DURING POWERED DESCENT ONLY.” (<a
+<p>Here is one example. The alignment programs keep their storage in a
+block named <code>GSAV</code>. The landing radar’s velocity readings are
+laid on the same words, under a heading that says when that is safe:
+“CAN OVERLAY GSAV WITH CARE, USED DURING POWERED DESCENT ONLY.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1157">line
 1157</a>).</p>
 <details class="method">
@@ -330,21 +316,6 @@ owners never run together. The file numbers them: “******* OVERLAY
 NUMBER 1 IN EBANK 5 *******” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1353">line
 1353</a>).</p>
-<details class="curious">
-<summary>
-For the curious: the crowded banks
-</summary>
-<p><strong>1. Which banks are crowded?</strong> E4, E5 and E7, with 1.9
-to 2.7 tenants per used word in the lunar module.</p>
-<p><strong>2. How many overlays share one bank?</strong> Overlays 0 to 3
-sit on the same 256 words of E5, and overlays 0 to 5 in E7.</p>
-<p><strong>3. What about E4?</strong> It has no numbered overlays. Its
-header says it “IS, FOR THE MOST PART RESERVED FOR PAD LOADED AND
-UNSHARABLE ERASE.” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1010">line
-1010</a>), and its sharing comes from a few sections laid over others by
-name.</p>
-</details>
 <p>The two kinds fail differently. When the scheduler runs out of areas
 to lend, it raises an alarm and restarts. When two overlaid tenants run
 at once, no alarm names the cause; one overwrites the other, and the

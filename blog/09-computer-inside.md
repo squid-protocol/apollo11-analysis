@@ -40,18 +40,17 @@ METHODS PAGE (moved out of the body):
 
 > **Draft.** Code quotes come from Luminary 099 (the lunar module's program) and Comanche 055 (the command module's), Virtual AGC transcription, commit b2608ca. Word counts come from Virtual AGC's assembled listings and our own script; the memory saving is a model, and labeled as one.
 
-The hardware the Apollo team used came without an Operating System, or libraries. It didn't even have instructions for vector math, and navigating in space is mostly just that. So they built each tool they needed out of the few the machine had. It reads like a survival story. Drop a skilled programmer in the wilderness with a knife and some string, and watch them make every other tool on the long walk home.
+The hardware the Apollo team used came without an operating system of the kind we know today, and without libraries. It didn't even have instructions for vector math, and navigating in space is mostly just that. So they built each tool they needed out of the few the machine had. It reads like a survival story. Drop a skilled programmer in the wilderness with a knife and some string, and watch them make every other tool on the long walk home.
 
 The most ambitious tool was a whole second computer. The programmers at MIT's Instrumentation Laboratory designed a better computer, one that thought in vectors and matrices, and ran it as a program inside the real one. About a third of the instructions in the flight software were written for that imaginary machine. The real hardware never ran them directly. On a simple addition the imaginary machine ran about twenty times slower than the real one. It was there to save memory. By our estimate, in a model explained below, it saved the lunar module roughly a tenth to a third of its program memory. The price was time, and the programmers chose, a few lines at a time, where they could afford to pay it.
 
-So this virtual machine story is really about saving memory. They could have programmed vector math directly into assembly and it would have performed better (i.e. faster) but it just took too much memory. How much? Just 10% to 30% over budget. But this is the cold hard decisions you need to make when handed insufficient memory to go to the Moon. You teach the computer to pretend to be different computer with a more compact language and then program in that instead. As you would imagine, this makes the system incredibly more complex. This is a tale where today, we would just throw upgrade the memory and call it good. 
-
+So this virtual machine story is really about saving memory. They could have written the vector math directly in assembly, and it would have run faster, but it took too much memory. How much? By our estimate, roughly 10% to 30% over budget. These are the cold, hard decisions you make when handed too little memory to go to the Moon. You teach the computer to pretend to be a different computer with a more compact language, and then program in that instead. As you would imagine, this makes the system far more complex. Today, we would just upgrade the memory and call it good.
 
 ## A control computer asked to do vector math
 
 The Apollo Guidance Computer was designed to run a spacecraft's equipment: read sensors, fire thrusters, keep time. Most of its instructions work on one 15-bit word. A few can move or add a two-word number, but none multiplies two of them. Nothing in the hardware knows what a vector is.
 
-The spacecraft's position is three numbers (x,y and z), its velocity three more, and the guidance platform's orientation a three-by-three table of nine. Each number needed more digits than one word holds, so it took two words, sometimes three. "Take the cross product of position and velocity, then scale it to length one" is two lines on paper and dozens of machine instructions.
+The spacecraft's position is three numbers (x, y and z), its velocity three more, and the guidance platform's orientation a three-by-three table of nine. Each number needed more digits than one word holds, so it took two words, sometimes three. "Take the cross product of position and velocity, then scale it to length one" is two lines on paper and dozens of machine instructions.
 
 ## An imaginary machine
 
@@ -276,11 +275,9 @@ Pick any orange line in the [interpreter viewer](../interpreter/index.html#Lumin
 
 ## Then and now
 
-The interpreter has relatives. The closest use-case relatives were built for the same squeeze, to give a weak machine instructions it lacked at the cost of speed. IBM's Speedcoding did it for the 701 in 1953, and in 1977 Steve Wozniak did it again with SWEET16, an imaginary machine that ran inside the Apple II. 
+The interpreter has relatives. The closest ones were built for the same squeeze, to give a weak machine instructions it lacked at the cost of speed. IBM's Speedcoding did it for the 701 in 1953, and in 1977 Steve Wozniak did it again with SWEET16, an imaginary machine that ran inside the Apple II.
 
-Now days, memory isn't the bottleneck that it used to be. We still use virtual machines but to solve different problems. Java's virtual machine and Python's bytecode use the same mechanism today, but for different reasons. [[Which are]]. I think it's notable that over sixty years, the use case switched and it makes me wonder how often this happens with technology over time. Different problems, same solutions. 
-
-
+Nowadays, memory isn't the bottleneck it used to be. We still use virtual machines, but to solve different problems. Java's virtual machine and Python's bytecode use the same mechanism today, for different reasons. Java compiles a program for an imaginary machine so that the same file runs unchanged on any hardware with a Java virtual machine, which can also check the code before it runs it. Modern ones translate the busiest parts into native code as they go, so the speed price mostly disappears. Python turns source code into bytecode so its interpreter does not have to re-read the text every time, and so the same program runs on any machine with Python installed. I think it's notable that over sixty years the use case switched, and it makes me wonder how often this happens with technology. Different problems, same solution.
 
 <details>
 <summary>Glossary</summary>
