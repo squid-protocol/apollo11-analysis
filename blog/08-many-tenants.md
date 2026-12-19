@@ -80,7 +80,11 @@ The bookings mostly worked as intended. One that did not was found in June 1969,
 
 ## A very small hotel
 
-Everything in the computer that changed during a flight lived in 2,048 words of *erasable* memory: where the spacecraft was, how fast it was going, which program was running, what the crew had typed. That is about 4 KB of magnetic core, which keeps its contents with the power off; the computer's restart design relied on it.
+Everything in the computer that changed during a flight lived in 2,048 words of *erasable* memory: where the spacecraft was, how fast it was going, which program was running, what the crew had typed. A *word* is this computer's one unit of memory: 16 bits, 15 for a number (the first of those is its sign) and one more bit the hardware checks for errors on every read.[^parity] Sixteen bits is 2 bytes, so the 2,048 words come to 4,096 bytes, about 4 KB of magnetic core, which keeps its contents with the power off; the computer's restart design relied on it.
+
+[^parity]: The parity bit is not part of the number; [A Computer Inside the Computer](09-computer-inside.md) takes the 15 data bits of one word apart to show what they hold.
+
+<img src="img/08-word-size.svg" width="100%" alt="One word is 16 bits: 15 for a number, the first of those its sign, plus one parity bit the hardware checks and does not count as part of the number. 16 bits is 2 bytes. The computer had 2,048 of these words, in eight banks of 256, which is 4,096 bytes, 4 kilobytes, of magnetic core, the whole budget the rest of this post divides up.">
 
 The erasable memory came in eight banks of 256 words, E0 to E7.[^banks]
 
@@ -256,6 +260,16 @@ The map below joins two sources: the memory assignments in the Apollo source, an
 
 In the [memory map](../memory/index.html#Comanche055/E5,1610), pick any word to see its tenants, the source line that put each one there, and the code that uses it. Switch between the two computers, or search for a name. Every count in this post, and the map itself, comes from one script, [`tools/erasable_map.py`](https://github.com/squid-protocol/apollo11-analysis/blob/main/tools/erasable_map.py): `python3 -I tools/erasable_map.py SCANS memory`, where `SCANS` holds the Virtual AGC source (commit b2608ca) and GitGalaxy's scan of each program (engine fbe02c1647). [The three-name word from the opening](../memory/index.html#Luminary099/E5,1400) is a good place to start.
 
+## What sharing bought them
+
+Go back to the opening number: 2,048 words, the whole erasable memory either computer had. Add up every tenant on every shared word as if it needed a word of its own — one word per variable, no overlaying at all — and the lunar module's named variables alone call for 2,800 words; the command module's for 2,801. Both totals are higher than the entire budget, before counting the restart tables, the VAC areas, or anything else unnamed that also lives in those 2,048 words.
+
+What the programs actually used, with sharing, was 1,737 words (lunar module) and 1,694 (command module), the counts from "Who lives where." The gap is what the overlay convention bought back: 1,063 words for the lunar module, 1,107 for the command module, each more than half of the entire 2,048-word memory, recovered by nothing more than a shared ledger of who runs when.
+
+<img src="img/08-tenant-savings.svg" width="100%" alt="For each computer, two bars against a dashed line at the full 2,048-word budget. Lunar module: 2,800 words needed with one word per variable and no sharing, against 1,737 words actually used with sharing, a saving of 1,063 words, 38% of the demand and 52% of the whole budget. Command module: 2,801 words needed, against 1,694 used, a saving of 1,107 words, 39% of the demand and 54% of the whole budget. Both 'needed' bars cross the 2,048-word line; both 'used' bars sit well under it.">
+
+Put plainly: without the overlay trick, the variables these programs name would not have fit in the computer that flew them, not even leaving room for anything else. The three strangers from the opening hotel analogy did not just save money on one room. Between them they needed more rooms than the hotel had.
+
 ## The ledger
 
 Sharing a word between two jobs requires knowing they never run together. The Apollo programmers could know it because a mission was a fixed sequence of phases, each with its own programs, and the memory plan is that sequence written in addresses.
@@ -290,7 +304,8 @@ One of the lunar module's clocks counted from midnight on the 1 July before laun
 - [x] Overlay clashes: several caught in test (LNY-44, -66, -74, -81; Norton/TRW on Luminary 163), none found in flight; written into sections 4 and 6. Titles-only leads not read: LNY-20 "V85 Erasable Conflict", L-1D-08.
 - [x] Section 5 no longer claims the five E5,1610 tenants are in different phases (expert review).
 - [x] Rankin's "6 to 7 different variables" per erasable location confirmed (thesis pp. 37 and 69) and quoted in section 3, with the difference from our measure explained.
-- [ ] Reader test (cold machine read 2026-12-18, a person's read still owed): "AGC" not spelled out in this post; "word" never defined; working/erasable/read-write memory used for one thing; E5,1610 bank,address and octal notation unexplained; rendezvous, pad load, restart used without gloss.
+- [ ] Reader test (cold machine read 2026-12-18, a person's read still owed): "AGC" not spelled out in this post; working/erasable/read-write memory used for one thing; E5,1610 bank,address and octal notation unexplained; rendezvous, pad load, restart used without gloss. CORRECTED 2026-12-19: "word" now defined where erasable memory is first introduced ("A very small hotel"), with a figure (`tools/fig_word_size.py` -> `img/08-word-size.svg`, 15 data bits + 1 parity = 16 bits = 2 bytes; eight 256-word banks = 2,048 words = 4 KB).
+- [x] 2026-12-19 new closing section "What sharing bought them": the no-sharing demand (one word per variable) computed from memory/summary.json's tenants_hist, sum(k*v) = 2,800 (LM) / 2,801 (CM), both over the whole 2,048-word budget; against cells_used (1,737 / 1,694) that is 1,063 / 1,107 words saved (38% / 39% of the demand, 52% / 54% of the whole budget). Figure `tools/fig_tenant_savings.py` -> `img/08-tenant-savings.svg`, same two bars against a dashed 2,048 line. Placed before "The ledger" so the lesson follows the numbers.
 
 ## Sources
 
@@ -301,5 +316,5 @@ One of the lunar module's clocks counted from midnight on the 1 July before laun
 
 - Luminary 099 and Comanche 055 source, Virtual AGC transcriptions (commit b2608ca): `ERASABLE_ASSIGNMENTS.agc` and the rest of each program. Assembled listings: [Luminary 099](https://www.ibiblio.org/apollo/listings/Luminary099/ERASABLE_ASSIGNMENTS.agc.html), [Comanche 055](https://www.ibiblio.org/apollo/listings/Comanche055/ERASABLE_ASSIGNMENTS.agc.html).
 - [Virtual AGC project](https://www.ibiblio.org/apollo/).
-- This repo: `tools/erasable_map.py` (addresses, the listing check, tenants), `memory/summary.json`, `tools/memory_chart.py`.
+- This repo: `tools/erasable_map.py` (addresses, the listing check, tenants), `memory/summary.json`, `tools/memory_chart.py`, `tools/fig_word_size.py`, `tools/fig_tenant_savings.py`.
 - Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md), [A Computer Inside the Computer](09-computer-inside.md), [Every Bit Had a Price](15-every-bit-had-a-price.md), [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md), [Program Alarm](04-program-alarm.md), [The People in the Code](10-the-people-in-the-code.md).

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" font-family="Georgia,serif" font-size="13" role="img" aria-labelledby="t d">
+<title id="t">What one word of the AGC’s memory is, and how many there were</title>
+<desc id="d">A word is 16 bits: 15 for the value, drawn as light boxes with the sign bit in grey, plus one parity bit in red that the hardware checks and does not count as part of the number. 16 bits is 2 bytes. The computer had 2,048 of these words, in eight banks of 256, which is 4,096 bytes, 4 kilobytes, of magnetic core.</desc>
+<rect width="720" height="352" fill="#ffffff"/>
+<text x="16" y="30" fill="#1f1f1f" font-size="17" font-weight="bold">What one word is</text>
+<text x="16" y="52" fill="#5f5f5f">Every count in this post is a count of these. One word, 16 bits:</text>
+<rect x="16.0" y="68" width="34" height="34" rx="3" fill="#9a9a9a" stroke="#1f1f1f" stroke-width="0.75"/>
+<rect x="53.0" y="68" width="34" height="34" rx="3" fill="#b6d5f8" stroke="#1f1f1f" stroke-width="0.75"/>
+<rect x="90.0" y="68" width="34" height="34" rx="3" fill="#b6d5f8" stroke="#1f1f1f" stroke-width="0.75"/>
+<rect x="127.0" y="68" width="34" height="34" rx="3" fill="#b6d5f8" stroke="#1f1f1f" stroke-width="0.75"/>
+<rect x="164.0" y="68" width="34" height="34" rx="3" fill="#b6d5f8" stroke="#1f1f1f" stroke-width="0.75"/>
+<rect x="201.0" y="68" width="34" height="34" rx="3" fill="#b6d5f8" stroke="#1f1f1f" stroke-width="0.75"/>
+<rect x="238.0" y="68" width="34" height="34" rx="3" fill="#b6d5f8" stroke="#1f1f1f" stroke-width="0.75"/>
+<rect x="275.0" y="68" width="34" height="34" rx="3" fill="#b6d5f8" stroke="#1f1f1f" stroke-width="0.75"/>
+<rect x="312.0" y="68" width="34" height="34" rx="3" fill="#b6d5f8" stroke="#1f1f1f" stroke-width="0.75"/>
+<rect x="349.0" y="68" width="34" height="34" rx="3" fill="#b6d5f8" stroke="#1f1f1f" stroke-width="0.75"/>
+<rect x="386.0" y="68" width="34" height="34" rx="3" fill="#b6d5f8" stroke="#1f1f1f" stroke-width="0.75"/>
+<rect x="423.0" y="68" width="34" height="34" rx="3" fill="#b6d5f8" stroke="#1f1f1f" stroke-width="0.75"/>
+<rect x="460.0" y="68" width="34" height="34" rx="3" fill="#b6d5f8" stroke="#1f1f1f" stroke-width="0.75"/>
+<rect x="497.0" y="68" width="34" height="34" rx="3" fill="#b6d5f8" stroke="#1f1f1f" stroke-width="0.75"/>
+<rect x="534.0" y="68" width="34" height="34" rx="3" fill="#b6d5f8" stroke="#1f1f1f" stroke-width="0.75"/>
+<rect x="584.0" y="68" width="34" height="34" rx="3" fill="#b3261e" stroke="#1f1f1f" stroke-width="0.75"/>
+<text x="33.0" y="118" text-anchor="middle" fill="#5f5f5f" font-size="11">sign</text>
+<text x="292.0" y="118" text-anchor="middle" fill="#5f5f5f" font-size="11">14 more bits of value</text>
+<text x="601.0" y="118" text-anchor="middle" fill="#5f5f5f" font-size="11">parity</text>
+<text x="16" y="136" fill="#1f1f1f">15 bits of value (the first is the sign) + 1 parity bit the hardware checks = <tspan font-weight="bold">16 bits = 2 bytes</tspan>, one word.</text>
+<line x1="16" x2="704" y1="170" y2="170" stroke="#e4e4e4"/>
+<text x="16" y="206" fill="#1f1f1f" font-size="15" font-weight="bold">How many of them the computer had</text>
+<rect x="16.0" y="226" width="84.0" height="30" fill="#6aabf1"><title>Bank E0: 256 words</title></rect>
+<text x="58.0" y="246.0" text-anchor="middle" fill="#0b2545" font-size="12">E0</text>
+<rect x="102.0" y="226" width="84.0" height="30" fill="#6aabf1"><title>Bank E1: 256 words</title></rect>
+<text x="144.0" y="246.0" text-anchor="middle" fill="#0b2545" font-size="12">E1</text>
+<rect x="188.0" y="226" width="84.0" height="30" fill="#6aabf1"><title>Bank E2: 256 words</title></rect>
+<text x="230.0" y="246.0" text-anchor="middle" fill="#0b2545" font-size="12">E2</text>
+<rect x="274.0" y="226" width="84.0" height="30" fill="#6aabf1"><title>Bank E3: 256 words</title></rect>
+<text x="316.0" y="246.0" text-anchor="middle" fill="#0b2545" font-size="12">E3</text>
+<rect x="360.0" y="226" width="84.0" height="30" fill="#6aabf1"><title>Bank E4: 256 words</title></rect>
+<text x="402.0" y="246.0" text-anchor="middle" fill="#0b2545" font-size="12">E4</text>
+<rect x="446.0" y="226" width="84.0" height="30" fill="#6aabf1"><title>Bank E5: 256 words</title></rect>
+<text x="488.0" y="246.0" text-anchor="middle" fill="#0b2545" font-size="12">E5</text>
+<rect x="532.0" y="226" width="84.0" height="30" fill="#6aabf1"><title>Bank E6: 256 words</title></rect>
+<text x="574.0" y="246.0" text-anchor="middle" fill="#0b2545" font-size="12">E6</text>
+<rect x="618.0" y="226" width="84.0" height="30" fill="#6aabf1"><title>Bank E7: 256 words</title></rect>
+<text x="660.0" y="246.0" text-anchor="middle" fill="#0b2545" font-size="12">E7</text>
+<text x="16" y="276" fill="#5f5f5f" font-size="12">Eight banks of 256 words each, 8 × 256 = 2,048 words in all.</text>
+<text x="16" y="298" fill="#1f1f1f" font-size="14" font-weight="bold">2,048 words × 2 bytes = 4,096 bytes = 4 KB of magnetic core.</text>
+<text x="16" y="320" fill="#5f5f5f" font-size="12">That whole budget is what the rest of this post divides up.</text>
+</svg>

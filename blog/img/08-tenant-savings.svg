@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 366" font-family="Georgia,serif" font-size="13" role="img" aria-labelledby="t d">
+<title id="t">What sharing bought, in words of erasable memory</title>
+<desc id="d">For each computer, two bars against a dashed line at the full 2,048-word budget: the words actually used by name, with sharing, and the words that would be needed with one word per variable and no sharing at all, which exceeds the whole budget for both computers.</desc>
+<rect width="720" height="366" fill="#ffffff"/>
+<text x="16" y="30" fill="#1f1f1f" font-size="18" font-weight="bold">What sharing bought, in words</text>
+<text x="16" y="52" fill="#5f5f5f">Against the whole 2,048-word erasable memory each computer had — 4 KB, the budget from the top of this post.</text>
+<line x1="521.1" x2="521.1" y1="84" y2="276" stroke="#1f1f1f" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="521.1" y="76" text-anchor="middle" fill="#1f1f1f" font-size="13" font-weight="bold">all 2,048 words there were</text>
+<text x="218" y="149" text-anchor="end" fill="#1f1f1f" font-size="13" font-weight="bold">Lunar module (Luminary 099)</text>
+<text x="218" y="138" text-anchor="end" fill="#5f5f5f" font-size="11">one word per variable</text>
+<rect x="230" y="118" width="398.0" height="26" rx="3" fill="#b3261e"><title>Lunar module (Luminary 099): 2,800 words needed with no sharing at all</title></rect>
+<text x="636.0" y="137" fill="#1f1f1f" font-size="13" font-weight="bold">2,800 words needed</text>
+<text x="218" y="174" text-anchor="end" fill="#5f5f5f" font-size="11">actually used, shared</text>
+<rect x="230" y="154" width="246.9" height="26" rx="3" fill="#257de0"><title>Lunar module (Luminary 099): 1,737 words used by name, with sharing (1,063 saved)</title></rect>
+<text x="484.9" y="173" fill="#1f1f1f" font-size="13" font-weight="bold">1,737 words used</text>
+<text x="484.9" y="192" fill="#5f5f5f" font-size="11">1,063 words saved (38% of the demand, 52% of the whole budget)</text>
+<text x="218" y="241" text-anchor="end" fill="#1f1f1f" font-size="13" font-weight="bold">Command module (Comanche 055)</text>
+<text x="218" y="230" text-anchor="end" fill="#5f5f5f" font-size="11">one word per variable</text>
+<rect x="230" y="210" width="398.1" height="26" rx="3" fill="#b3261e"><title>Command module (Comanche 055): 2,801 words needed with no sharing at all</title></rect>
+<text x="636.1" y="229" fill="#1f1f1f" font-size="13" font-weight="bold">2,801 words needed</text>
+<text x="218" y="266" text-anchor="end" fill="#5f5f5f" font-size="11">actually used, shared</text>
+<rect x="230" y="246" width="240.8" height="26" rx="3" fill="#257de0"><title>Command module (Comanche 055): 1,694 words used by name, with sharing (1,107 saved)</title></rect>
+<text x="478.8" y="265" fill="#1f1f1f" font-size="13" font-weight="bold">1,694 words used</text>
+<text x="478.8" y="284" fill="#5f5f5f" font-size="11">1,107 words saved (40% of the demand, 54% of the whole budget)</text>
+<line x1="230" x2="660" y1="276" y2="276" stroke="#e4e4e4"/>
+<line x1="230.0" x2="230.0" y1="276" y2="282" stroke="#5f5f5f"/><text x="230.0" y="298" text-anchor="middle" fill="#5f5f5f" font-size="11">0</text>
+<line x1="372.1" x2="372.1" y1="276" y2="282" stroke="#5f5f5f"/><text x="372.1" y="298" text-anchor="middle" fill="#5f5f5f" font-size="11">1,000</text>
+<line x1="514.3" x2="514.3" y1="276" y2="282" stroke="#5f5f5f"/><text x="514.3" y="298" text-anchor="middle" fill="#5f5f5f" font-size="11">2,000</text>
+<line x1="628.0" x2="628.0" y1="276" y2="282" stroke="#5f5f5f"/><text x="628.0" y="298" text-anchor="middle" fill="#5f5f5f" font-size="11">2,800</text>
+<text x="16" y="322" fill="#5f5f5f" font-size="12">"One word per variable" counts every name that would need a cell of its own: a word shared by three tenants counts as three.</text>
+<text x="16" y="340" fill="#5f5f5f" font-size="12">Both bars pass 2,048 for both computers without sharing — the named variables alone would not have fit in the memory that flew.</text>
+</svg>

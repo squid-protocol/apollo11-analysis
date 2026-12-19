@@ -136,12 +136,18 @@ anyway. That story is further down.</p>
 <h2 id="a-very-small-hotel">A very small hotel</h2>
 <p>Everything in the computer that changed during a flight lived in
 2,048 words of <em>erasable</em> memory: where the spacecraft was, how
-fast it was going, which program was running, what the crew had typed.
-That is about 4 KB of magnetic core, which keeps its contents with the
-power off; the computer’s restart design relied on it.</p>
+fast it was going, which program was running, what the crew had typed. A
+<em>word</em> is this computer’s one unit of memory: 16 bits, 15 for a
+number (the first of those is its sign) and one more bit the hardware
+checks for errors on every read.<a href="#fn1" class="footnote-ref"
+id="fnref1" role="doc-noteref"><sup>1</sup></a> Sixteen bits is 2 bytes,
+so the 2,048 words come to 4,096 bytes, about 4 KB of magnetic core,
+which keeps its contents with the power off; the computer’s restart
+design relied on it.</p>
+<p><img src="img/08-word-size.svg" width="100%" alt="One word is 16 bits: 15 for a number, the first of those its sign, plus one parity bit the hardware checks and does not count as part of the number. 16 bits is 2 bytes. The computer had 2,048 of these words, in eight banks of 256, which is 4,096 bytes, 4 kilobytes, of magnetic core, the whole budget the rest of this post divides up."></p>
 <p>The erasable memory came in eight banks of 256 words, E0 to E7.<a
-href="#fn1" class="footnote-ref" id="fnref1"
-role="doc-noteref"><sup>1</sup></a></p>
+href="#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a></p>
 <p>There was nowhere near enough room to give every variable its own
 word for the whole flight. The lunar module program names 1,520 things
 in erasable memory, many of them several words long.</p>
@@ -330,8 +336,8 @@ to lend, it raises an alarm and restarts. When two overlaid tenants run
 at once, no alarm names the cause; one overwrites the other, and the
 trouble shows up later, somewhere else.</p>
 <p>The flight code itself enforced some of the planned exclusions.<a
-href="#fn2" class="footnote-ref" id="fnref2"
-role="doc-noteref"><sup>2</sup></a> The extended verbs, the crew’s
+href="#fn3" class="footnote-ref" id="fnref3"
+role="doc-noteref"><sup>3</sup></a> The extended verbs, the crew’s
 commands for occasional jobs, run one at a time; a second one lights the
 OPR ERR (operator error) lamp (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXTENDED_VERBS.agc#L129-L134">EXTENDED_VERBS.agc,
@@ -386,8 +392,8 @@ line 2189</a></small></p>
 <p>Rendezvous and powered descent never run together, so “permanent”
 here meant permanent for that phase of the flight. In the lunar module,
 23 names tagged “cannot be shared” sit on shared words, every one by an
-overlay the file plans.<a href="#fn3" class="footnote-ref" id="fnref3"
-role="doc-noteref"><sup>3</sup></a></p>
+overlay the file plans.<a href="#fn4" class="footnote-ref" id="fnref4"
+role="doc-noteref"><sup>4</sup></a></p>
 <p>The plan also reached into code far from the assignment file. In the
 orbit math: “DO NOT DISTURB THE ORDER OF THESE CDS, OVERLAYS HAVE BEEN
 MADE.” (<a
@@ -397,8 +403,8 @@ line 1078</a>). A “CD” was a punched card, one line of source.</p>
 revision, Luminary 163, reported “several erasable memory conflicts
 which prejudice the operational capability of the program” (<a
 href="https://www.ibiblio.org/apollo/Documents/norton_700523_lum163_emem_conflicts.pdf">Norton,
-TRW</a>).<a href="#fn4" class="footnote-ref" id="fnref4"
-role="doc-noteref"><sup>4</sup></a> The file’s margins hold more of
+TRW</a>).<a href="#fn5" class="footnote-ref" id="fnref5"
+role="doc-noteref"><sup>5</sup></a> The file’s margins hold more of
 these negotiations; <a href="10-the-people-in-the-code.html">The People in
 the Code</a> collects them.</p>
 <h2 id="try-it">Try it</h2>
@@ -427,6 +433,26 @@ href="https://github.com/squid-protocol/apollo11-analysis/blob/main/tools/erasab
 GitGalaxy’s scan of each program (engine fbe02c1647). <a
 href="../memory/index.html#Luminary099/E5,1400">The three-name word from
 the opening</a> is a good place to start.</p>
+<h2 id="what-sharing-bought-them">What sharing bought them</h2>
+<p>Go back to the opening number: 2,048 words, the whole erasable memory
+either computer had. Add up every tenant on every shared word as if it
+needed a word of its own — one word per variable, no overlaying at all —
+and the lunar module’s named variables alone call for 2,800 words; the
+command module’s for 2,801. Both totals are higher than the entire
+budget, before counting the restart tables, the VAC areas, or anything
+else unnamed that also lives in those 2,048 words.</p>
+<p>What the programs actually used, with sharing, was 1,737 words (lunar
+module) and 1,694 (command module), the counts from “Who lives where.”
+The gap is what the overlay convention bought back: 1,063 words for the
+lunar module, 1,107 for the command module, each more than half of the
+entire 2,048-word memory, recovered by nothing more than a shared ledger
+of who runs when.</p>
+<p><img src="img/08-tenant-savings.svg" width="100%" alt="For each computer, two bars against a dashed line at the full 2,048-word budget. Lunar module: 2,800 words needed with one word per variable and no sharing, against 1,737 words actually used with sharing, a saving of 1,063 words, 38% of the demand and 52% of the whole budget. Command module: 2,801 words needed, against 1,694 used, a saving of 1,107 words, 39% of the demand and 54% of the whole budget. Both 'needed' bars cross the 2,048-word line; both 'used' bars sit well under it."></p>
+<p>Put plainly: without the overlay trick, the variables these programs
+name would not have fit in the computer that flew them, not even leaving
+room for anything else. The three strangers from the opening hotel
+analogy did not just save money on one room. Between them they needed
+more rooms than the hotel had.</p>
 <h2 id="the-ledger">The ledger</h2>
 <p>Sharing a word between two jobs requires knowing they never run
 together. The Apollo programmers could know it because a mission was a
@@ -573,9 +599,23 @@ different variables” per erasable location confirmed (thesis pp. 37 and
 explained.</label></p></li>
 <li><p><label><input type="checkbox" />Reader test (cold machine read
 2026-12-18, a person’s read still owed): “AGC” not spelled out in this
-post; “word” never defined; working/erasable/read-write memory used for
-one thing; E5,1610 bank,address and octal notation unexplained;
-rendezvous, pad load, restart used without gloss.</label></p></li>
+post; working/erasable/read-write memory used for one thing; E5,1610
+bank,address and octal notation unexplained; rendezvous, pad load,
+restart used without gloss. CORRECTED 2026-12-19: “word” now defined
+where erasable memory is first introduced (“A very small hotel”), with a
+figure (<code>tools/fig_word_size.py</code> -&gt;
+<code>img/08-word-size.svg</code>, 15 data bits + 1 parity = 16 bits = 2
+bytes; eight 256-word banks = 2,048 words = 4 KB).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-19 new closing
+section “What sharing bought them”: the no-sharing demand (one word per
+variable) computed from memory/summary.json’s tenants_hist, sum(k*v) =
+2,800 (LM) / 2,801 (CM), both over the whole 2,048-word budget; against
+cells_used (1,737 / 1,694) that is 1,063 / 1,107 words saved (38% / 39%
+of the demand, 52% / 54% of the whole budget). Figure
+<code>tools/fig_tenant_savings.py</code> -&gt;
+<code>img/08-tenant-savings.svg</code>, same two bars against a dashed
+2,048 line. Placed before “The ledger” so the lesson follows the
+numbers.</label></p></li>
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>
@@ -610,7 +650,8 @@ href="https://www.ibiblio.org/apollo/listings/Comanche055/ERASABLE_ASSIGNMENTS.a
 project</a>.</p></li>
 <li><p>This repo: <code>tools/erasable_map.py</code> (addresses, the
 listing check, tenants), <code>memory/summary.json</code>,
-<code>tools/memory_chart.py</code>.</p></li>
+<code>tools/memory_chart.py</code>, <code>tools/fig_word_size.py</code>,
+<code>tools/fig_tenant_savings.py</code>.</p></li>
 <li><p>Companion posts: <a href="06-the-fourth-astronaut.html">The Fourth
 Astronaut</a>, <a href="09-computer-inside.html">A Computer Inside the
 Computer</a>, <a href="15-every-bit-had-a-price.html">Every Bit Had a
@@ -623,26 +664,30 @@ Code</a>.</p></li>
 role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>Banks E0 to E2 could always be reached; for E3 to E7 the
+<li id="fn1"><p>The parity bit is not part of the number; <a
+href="09-computer-inside.html">A Computer Inside the Computer</a> takes
+the 15 data bits of one word apart to show what they hold.<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Banks E0 to E2 could always be reached; for E3 to E7 the
 code had to select the bank first. The interpretive language of <a
 href="09-computer-inside.html">A Computer Inside the Computer</a> did that
 selecting for the programmer; native code did it by hand.<a
-href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>Another: the system tests refuse to start unless the
+href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Another: the system tests refuse to start unless the
 computer is idling in program 00:
 <code>SYSTEST TC CHKPOOH # DEMAND POO</code> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXTENDED_VERBS.agc#L1232">line
-1232</a>).<a href="#fnref2" class="footnote-back"
+1232</a>).<a href="#fnref3" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>One is <code>TRAKLATV</code>, a flag for the landing
+<li id="fn4"><p>One is <code>TRAKLATV</code>, a flag for the landing
 displays. It is tagged PRM, and four other tenants share its word. The
 file keeps track of the clash by name: “CANNOT SHARE WITH L.A.D.” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L2405">line
-2405</a>), L.A.D. being the landing displays.<a href="#fnref3"
+2405</a>), L.A.D. being the landing displays.<a href="#fnref4"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>One of them: a pad-loaded constant, <code>TOOFEW</code>,
+<li id="fn5"><p>One of them: a pad-loaded constant, <code>TOOFEW</code>,
 had come to share the throttle’s word, which made one alarm
-unreliable.<a href="#fnref4" class="footnote-back"
+unreliable.<a href="#fnref5" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>
