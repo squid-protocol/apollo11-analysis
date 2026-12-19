@@ -203,11 +203,12 @@ them), but the command module had no way down to the surface.</p>
 <h2 id="watching-for-a-weak-engine">Watching for a weak engine</h2>
 <p>The computer had no sensor on the engine. It knew the engine was
 working only from the push. Every two seconds during a burn, the
-navigation job (SERVICER; <a href="16-math-against-the-clock.html">Math
-Against the Clock</a> explains its beat) reads the accelerometers and
-works out how much speed the spacecraft has gained since the last pass.
-A short check inside it, which the code calls DVMON, compares that gain
-with a threshold that P12 sets before liftoff (<a
+navigation job (SERVICER; <a href="16-math-against-the-clock.html">How
+Apollo 11’s Computer Budgeted Its Time</a> explains its beat) reads the
+accelerometers and works out how much speed the spacecraft has gained
+since the last pass. A short check inside it, which the code calls
+DVMON, compares that gain with a threshold that P12 sets before liftoff
+(<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P12.agc#L62">P12.agc,
 line 62</a>).</p>
 <p>Once the engine has shown real thrust, the check allows two weak
@@ -654,9 +655,9 @@ href="https://apollojournals.org/alsj/a11/a11.launch.html">liftoff</a>
 (Armstrong at 124:21:15, “I’m gonna get Abort Stage and Engine Arm”;
 Aldrin’s count at 124:21:54).</li>
 <li>Companion posts: <a href="06-the-fourth-astronaut.html">The Fourth
-Astronaut</a>, <a href="16-math-against-the-clock.html">Math Against the
-Clock</a>, <a href="12-carry-on.html">Carry On</a>, <a
-href="14-never-would-happen.html">“Never Would Happen”</a>.</li>
+Astronaut</a>, <a href="16-math-against-the-clock.html">How Apollo 11’s
+Computer Budgeted Its Time</a>, <a href="12-carry-on.html">Carry On</a>,
+<a href="14-never-would-happen.html">“Never Would Happen”</a>.</li>
 </ul>
 <aside id="footnotes" class="footnotes footnotes-end-of-document"
 role="doc-endnotes">

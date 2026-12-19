@@ -4,9 +4,10 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <meta name="description" content="How Apollo 11 implemented priority
-scheduling, interrupts and overflows on a limited compute budget" />
-  <title>Math Against the Clock | Apollo 11, read from its code</title>
+  <meta name="description" content="Priority scheduling, interrupts and
+overflow on a machine with no time to spare" />
+  <title>How Apollo 11's Computer Budgeted Its Time | Apollo 11, read
+from its code</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -28,9 +29,9 @@ scheduling, interrupts and overflows on a limited compute budget" />
 </head>
 <body>
 <header id="title-block-header">
-<h1 class="title">Math Against the Clock</h1>
-<p class="subtitle">How Apollo 11 implemented priority scheduling,
-interrupts and overflows on a limited compute budget</p>
+<h1 class="title">How Apollo 11’s Computer Budgeted Its Time</h1>
+<p class="subtitle">Priority scheduling, interrupts and overflow on a
+machine with no time to spare</p>
 </header>
 <!--
 DRAFT for gitgalaxy.io: series post 5 ("The machine", 5 of 5), file 16. Planning copy, kept in the repo.
@@ -105,51 +106,123 @@ METHODS PAGE additions (2026-12-04 review):
 The machine · 5 of 5
 </p>
 <blockquote>
-<p><strong>Draft.</strong> Code quotes come from Luminary 099, the
+<p><strong>Sources.</strong> Code quotes come from Luminary 099, the
 program that flew in Apollo 11’s lunar module (Virtual AGC
 transcription, commit b2608ca), and link to their lines. Mission times
 are from the Apollo 11 Mission Report, in US Eastern time. Numbers from
 our emulator are model output and are labeled.</p>
 </blockquote>
-<figure>
-<img src="img/stills/phase-09.png"
-alt="Rendezvous and docking, Apollo 11, mission time 128:03:00, Monday 21 July, 5:35 PM EDT. The lunar module computer (Luminary 099) runs P20 radar tracking, then P32 CSI, P33 CDH, P34 TPI and P35; the command module computer (Comanche 055) runs P20 tracking and P72-P75 to check Eagle’s burns." />
-<figcaption aria-hidden="true">Rendezvous and docking, Apollo 11,
-mission time 128:03:00, Monday 21 July, 5:35 PM EDT. The lunar module
-computer (Luminary 099) runs P20 radar tracking, then P32 CSI, P33 CDH,
-P34 TPI and P35; the command module computer (Comanche 055) runs P20
-tracking and P72-P75 to check Eagle’s burns.</figcaption>
-</figure>
-<p>A busy website faces a squeeze. Visitors arrive faster than the
-servers can answer them, the line grows, and something has to give.
-Today the answers have familiar names: a time budget for each piece of
-work, interrupts for what cannot wait, a scheduler that ranks the rest,
-and a plan for what to drop under load. The programmers at MIT needed
-every one of them on a single small processor, and they wrote the
-software for each one themselves.</p>
-<p>Start with the budget. One routine in the lunar module’s program
-works out what velocity will carry a spacecraft from here to there in a
-given time, a question called Lambert’s problem; it aimed the lunar
-module’s rendezvous burns. It carries a stopwatch in its header, and a
-few lines down it makes a promise: “TWENTY ITERATIONS ARE SUFFICIENT TO
-SOLVE ALL PROBLEMS INCLUDING THOSE WITHOUT GUESS.” Twenty tries at its
-own prices come to about 4.3 seconds of computing, on an otherwise idle
-machine. The navigation it shared the machine with ran every two seconds
-of clock time, and the processor spent much of every beat on other work.
-While that beat was running, the routine was allowed five tries, not
-twenty.</p>
-<pre><code># ... THE AGC COMPUTATION TIME IS APPROXIMATE-
-# LY .105 SECONDS FOR INITIALIZATION, .069 SECONDS FOR FINAL COMPUTATIONS, PLUS .205 SECONDS FOR EACH ITERATION.</code></pre>
+<p>The Apollo 11 engineers had another problem. Time. Not enough of it
+for everything they needed to calculate. Their processor worked at
+approximately 43,000 calculations per second. One core of a 2026 laptop
+chip does a few billion, something like a hundred thousand times as
+many. This post marches through the architectural features chosen to
+manage the computer’s time. You’ll notice the familiarity of their
+choices.</p>
+<h2 id="interrupts-and-a-two-second-deadline">Interrupts and a
+two-second deadline</h2>
+<p>The lunar module’s computer split its work into two kinds. A
+<em>task</em> was a few instructions the computer had promised to run at
+a set time. The program kept the list of them in memory, a list called
+the <em>Waitlist</em>. When the next one fell due, a hardware counter
+raised an <em>interrupt</em>, and the task ran in place of whatever had
+been running. Modern computers still work this way, with timers and
+devices that interrupt the processor the way a doorbell interrupts
+whoever is home. Tasks were kept short, because nothing else runs while
+one does. The longer work went to <em>jobs</em>.</p>
+<p>The most important task in powered flight was READACCS. Every two
+seconds it read the accelerometers, handed the readings to a job called
+SERVICER, and booked itself again two seconds on (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L80-L109">SERVICER.agc,
+lines 82 and 106-109</a>). The task was over in a moment. The arithmetic
+was SERVICER’s, and it was the navigation and guidance of powered
+flight: each pass worked out where the spacecraft was and how fast it
+was going, then computed the next steering and throttle commands. A
+modern engineer would call this a hard real-time deadline. The reading
+has to happen on time, every time, or the steering goes wrong.</p>
+<p>Tasks ran on the clock’s terms. Jobs did not, and that was
+deliberate. Hal Laning, who designed the Apollo Guidance Computer’s
+Executive at MIT, avoided the usual way of sharing a computer’s time, a
+fixed timetable with a slot for every job. In his design, jobs took
+turns by rank, and a long calculation could take as many turns as it
+needed.</p>
+<h2 id="priority-scheduling-taking-turns-by-rank">Priority scheduling:
+taking turns by rank</h2>
+<p>A part of the program called the <em>Executive</em> gave each job a
+<em>priority</em>, a number, and the jobs took turns by rank. Don Eyles,
+who wrote much of the landing software, describes the effect: “This
+system gave the illusion that jobs ran simultaneously, although of
+course they merely took turns.”</p>
+<p>The turns were <em>cooperative</em>. A job kept the processor until
+it chose to pause, so even a higher-ranked newcomer waited until the
+running job went to sleep, ended, or stopped to check. A modern
+operating system usually works differently. When a timer interrupt
+fires, it can stop the running program at almost any instruction and
+hand the processor to a more urgent one, which is called
+<em>preemptive</em> scheduling.</p>
+<p>To get the running job’s attention, a more urgent newcomer raises a
+flag called NEWJOB, and the running job checks it from time to time; the
+next section shows where.</p>
+<details class="curious">
+<summary>
+For the curious: how a newcomer gets its turn
+</summary>
+<p><strong>1. Where is a job’s rank kept?</strong> In the PRIORITY
+register of its core set, high in the word: <code>PRIO20</code> is
+<code>BIT14</code>, 20000 in octal (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FIXED-FIXED_CONSTANT_POOL.agc#L257">FIXED-FIXED_CONSTANT_POOL.agc,
+line 257</a>), so rank <em>n</em> sits at <em>n</em> × 1000 octal. The
+low nine bits hold other bookkeeping.</p>
+<p><strong>2. What does the Executive do when a new job
+arrives?</strong> It compares ranks:</p>
+<pre><code>                INDEX   NEWJOB          # THIS INDEX INSTRUCTION INSURES THAT THE
+                CS      PRIORITY        # HIGHEST ACTIVE PRIORITY WILL BE COMPARED
+                AD      NEWPRIO         # WITH THE NEW PRIORITY TO SEE IF NEWJOB
+                EXTEND                  # SHOULD BE SET TO SIGNAL A SWITCH.
+                BZMF    ENDFIND
+                CA      LOCCTR          # LOCCTR IS LEFT SET AT THIS CORE SET IF
+                TS      NEWJOB          # THE CALLER WANTS TO LOAD ANY MPAC</code></pre>
 <p><small><a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L191-L193">CONIC_SUBROUTINES.agc,
-lines 192-193</a>; the promise is at <a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L223-L226">line
-226</a></small></p>
-<p>That a calculation could run for seconds at all was a design choice.
-Hal Laning, who designed the Apollo Guidance Computer’s Executive at
-MIT, avoided the usual way of sharing a computer’s time, a fixed
-timetable with a slot for every job. In his design, jobs took turns by
-rank, and a long calculation could take as many turns as it needed.</p>
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L197-L203">EXECUTIVE.agc,
+lines 197-203</a></small></p>
+<p><code>CS PRIORITY</code> loads minus the running job’s priority word,
+<code>AD NEWPRIO</code> adds the newcomer’s, and <code>BZMF</code>
+(“branch if zero or minus”) leaves when the newcomer does not rank
+higher. Otherwise the newcomer’s core set goes into NEWJOB: that is the
+flag.</p>
+<p><strong>3. A worked case.</strong> SERVICER runs at rank 20; the crew
+presses a key, which starts a job at “OCT 30000” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L3428">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc,
+line 3428</a>). 30000 − 20000 = 10000 octal = 4,096: positive, so the
+flag goes up. A newcomer at rank 7 gives 07000 − 20000 = −11000 octal =
+−4,608: <code>BZMF</code> branches and the flag stays down. Either way
+the running job keeps the processor until it next looks at NEWJOB.</p>
+</details>
+<p>A few of the ranks in the lunar module, highest first:</p>
+<figure class="scroll-x">
+<img src="img/16-priority-ladder.svg" width="100%" alt="The lunar module's priority ladder, highest first: 32 reading the landing radar, 30 handling the crew's keystrokes, 21 sending gyro corrections, 20 SERVICER for navigation and guidance, 10 re-aiming a rendezvous burn while it is under way, and 7 orbit figures for the crew's display. Above the ladder, drawn outside it, a band holds what interrupts any job whatever its rank: the autopilot in timer interrupts, and Waitlist tasks such as READACCS every two seconds.">
+<figcaption>
+The crew’s keys outranked navigation. The autopilot outranked everything
+by not being a job at all.
+</figcaption>
+</figure>
+<p><small>Sources: <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L690">SERVICER.agc:690</a>;
+<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L3428">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:3428</a>;
+<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_COMPENSATION_PACKAGE.agc#L111">IMU_COMPENSATION_PACKAGE.agc:111</a>;
+<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106-L109">SERVICER.agc:106</a>;
+<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P40-P47.agc#L524-L528">P40-P47.agc:524-528</a>;
+<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/R30.agc#L275">R30.agc:275</a></small></p>
+<p>The crew’s keystrokes ranked above navigation and guidance. The
+autopilot that held the spacecraft’s attitude, which way it pointed, did
+not appear on this ladder at all; it ran in timer interrupts, above
+every job. That ordering matters on landing day, and <a
+href="04-program-alarm.html">Program Alarm</a> tells how.</p>
 <h2 id="a-time-budget-for-every-calculation">A time budget for every
 calculation</h2>
 <p>A video game draws a new picture, a frame, about every 16
@@ -235,139 +308,30 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SU
 <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L537">apsides</a></small></p>
 </details>
-<!-- EDITOR: hero figure here, a "receipt" (static SVG, alt text): one bar per routine at its fixed price; Kepler at 1 and 20 tries; Lambert at 1, 5 and 20 tries; a vertical line at 2 s labelled "one navigation beat (clock time)". -->
+<figure class="scroll-x">
+<img src="img/16-price-receipt.svg" width="100%" alt="Each orbit routine's stated price, in seconds of computing: apsides 0.10, time-theta 0.29 and time-radius 0.36, each a single fixed price; Kepler 0.21 for one try and 1.79 at its cap of twenty; Lambert 0.38 for one try, 1.20 at the five tries it gets while the navigation beat is running, and 4.27 at the twenty it gets with the beat off. A dashed line marks the two seconds of clock time between navigation passes. Only Lambert at twenty tries crosses it.">
+<figcaption>
+The prices are computing time on an idle machine. The beat is clock
+time, and the processor spent much of every two seconds on other work.
+</figcaption>
+</figure>
 <p>Every price says “approximately”. These are estimates written for
 other programmers, who needed to know whether an answer would be ready
 before a burn, or before the crew wanted it on the display. <a
 href="15-every-bit-had-a-price.html">Every Bit Had a Price</a> covers how
 the numbers themselves were stored, with no decimal point in the
 hardware.</p>
-<h2 id="interrupts-and-a-two-second-deadline">Interrupts and a
-two-second deadline</h2>
-<p>The lunar module’s computer split its work into two kinds. A
-<em>task</em> was a few instructions the computer had promised to run at
-a set time. The program kept the list of them in memory, a list called
-the <em>Waitlist</em>. When the next one fell due, a hardware counter
-raised an <em>interrupt</em>, and the task ran in place of whatever had
-been running. Modern computers still work this way, with timers and
-devices that interrupt the processor the way a doorbell interrupts
-whoever is home. Tasks were kept short, because nothing else runs while
-one does. The longer work went to <em>jobs</em>.</p>
-<p>The most important task in powered flight was READACCS. Every two
-seconds it read the accelerometers, started a job called SERVICER to do
-the real work, and booked itself again two seconds on (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L80-L109">SERVICER.agc,
-lines 82 and 106-109</a>). SERVICER was the navigation and guidance of
-powered flight. Each pass took the reading, worked out where the
-spacecraft was and how fast it was going, and computed the next steering
-and throttle commands. A modern engineer would call this a hard
-real-time deadline. The reading has to happen on time, every time, or
-the steering goes wrong.</p>
-<h2 id="priority-scheduling-taking-turns-by-rank">Priority scheduling:
-taking turns by rank</h2>
-<p>A part of the program called the <em>Executive</em> gave each job a
-<em>priority</em>, a number, and the jobs took turns by rank. Don Eyles,
-who wrote much of the landing software, describes the effect: “This
-system gave the illusion that jobs ran simultaneously, although of
-course they merely took turns.”</p>
-<p>The turns were <em>cooperative</em>. A job kept the processor until
-it chose to pause, so even a higher-ranked newcomer waited until the
-running job went to sleep, ended, or stopped to check. A modern
-operating system usually works differently. When a timer interrupt
-fires, it can stop the running program at almost any instruction and
-hand the processor to a more urgent one, which is called
-<em>preemptive</em> scheduling.</p>
-<p>To get the running job’s attention, a more urgent newcomer raises a
-flag called NEWJOB, and the running job checks it from time to time; the
-next section shows where.</p>
-<details class="curious">
-<summary>
-For the curious: how a newcomer gets its turn
-</summary>
-<p><strong>1. Where is a job’s rank kept?</strong> In the PRIORITY
-register of its core set, high in the word: <code>PRIO20</code> is
-<code>BIT14</code>, 20000 in octal (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FIXED-FIXED_CONSTANT_POOL.agc#L257">FIXED-FIXED_CONSTANT_POOL.agc,
-line 257</a>), so rank <em>n</em> sits at <em>n</em> × 1000 octal. The
-low nine bits hold other bookkeeping.</p>
-<p><strong>2. What does the Executive do when a new job
-arrives?</strong> It compares ranks:</p>
-<pre><code>                INDEX   NEWJOB          # THIS INDEX INSTRUCTION INSURES THAT THE
-                CS      PRIORITY        # HIGHEST ACTIVE PRIORITY WILL BE COMPARED
-                AD      NEWPRIO         # WITH THE NEW PRIORITY TO SEE IF NEWJOB
-                EXTEND                  # SHOULD BE SET TO SIGNAL A SWITCH.
-                BZMF    ENDFIND
-                CA      LOCCTR          # LOCCTR IS LEFT SET AT THIS CORE SET IF
-                TS      NEWJOB          # THE CALLER WANTS TO LOAD ANY MPAC</code></pre>
-<p><small><a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L197-L203">EXECUTIVE.agc,
-lines 197-203</a></small></p>
-<p><code>CS PRIORITY</code> loads minus the running job’s priority word,
-<code>AD NEWPRIO</code> adds the newcomer’s, and <code>BZMF</code>
-(“branch if zero or minus”) leaves when the newcomer does not rank
-higher. Otherwise the newcomer’s core set goes into NEWJOB: that is the
-flag.</p>
-<p><strong>3. A worked case.</strong> SERVICER runs at rank 20; the crew
-presses a key, which starts a job at “OCT 30000” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L3428">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc,
-line 3428</a>). 30000 − 20000 = 10000 octal = 4,096: positive, so the
-flag goes up. A newcomer at rank 7 gives 07000 − 20000 = −11000 octal =
-−4,608: <code>BZMF</code> branches and the flag stays down. Either way
-the running job keeps the processor until it next looks at NEWJOB.</p>
-</details>
-<p>A few of the ranks in the lunar module, highest first:</p>
-<table>
-<thead>
-<tr class="header">
-<th>Priority</th>
-<th>Job</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>32</td>
-<td>Reading the landing radar</td>
-</tr>
-<tr class="even">
-<td>30</td>
-<td>Handling the crew’s keystrokes</td>
-</tr>
-<tr class="odd">
-<td>21</td>
-<td>Sending gyro corrections (“PRIO GREATER THAN SERVICER”)</td>
-</tr>
-<tr class="even">
-<td>20</td>
-<td>SERVICER, navigation and guidance</td>
-</tr>
-<tr class="odd">
-<td>10</td>
-<td>Re-aiming a rendezvous burn while it is under way</td>
-</tr>
-<tr class="even">
-<td>7</td>
-<td>Orbit figures for the crew’s display (“LESS THAN LAMBERT”)</td>
-</tr>
-</tbody>
-</table>
-<p><small>Sources: <a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L690">SERVICER.agc:690</a>;
-<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L3428">PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:3428</a>;
-<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_COMPENSATION_PACKAGE.agc#L111">IMU_COMPENSATION_PACKAGE.agc:111</a>;
-<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106-L109">SERVICER.agc:106</a>;
-<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P40-P47.agc#L524-L528">P40-P47.agc:524-528</a>;
-<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/R30.agc#L275">R30.agc:275</a></small></p>
-<!-- EDITOR: figure here, the priority ladder (static SVG, alt text): 32, 30, 21, 20, 10, 7, with Waitlist tasks and the autopilot's interrupts drawn above every job. Do not add the full descent job list; Program Alarm owns it. -->
-<p>The crew’s keystrokes ranked above navigation and guidance. The
-autopilot that held the spacecraft’s attitude, which way it pointed, did
-not appear on this ladder at all; it ran in timer interrupts, above
-every job. That ordering matters on landing day, and <a
-href="04-program-alarm.html">Program Alarm</a> tells how.</p>
+<p>The prices are what make the squeeze concrete. Lambert’s routine,
+which aimed the lunar module’s rendezvous burns, promises in the same
+header that “TWENTY ITERATIONS ARE SUFFICIENT TO SOLVE ALL PROBLEMS
+INCLUDING THOSE WITHOUT GUESS.” Twenty tries at its own prices come to
+about 4.3 seconds of computing on an otherwise idle machine. Navigation
+wanted the same processor every two seconds. The priciest calculation in
+the orbit routines was budgeted at more than twice the beat it had to
+share.</p>
+<p><small>The promise is at <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L223-L226">CONIC_SUBROUTINES.agc,
+line 226</a>.</small></p>
 <h2 id="long-math-in-slices">Long math in slices</h2>
 <p>A long solve never had to fit inside one beat. It ran at a low rank
 in whatever time the higher jobs left, a slice at a time. Under
@@ -429,6 +393,37 @@ instruction, such as compare-and-swap, because a preemptive switch can
 strike between the two. Cooperative turns made the plain sequence
 enough.</p>
 </details>
+<h3 id="watch-it">Watch it</h3>
+<p>We built an emulator of the Executive for this series. Its orbit job
+is a stand-in chosen to show the slicing, since no orbit job ran during
+the real descent (<a
+href="methods/05-math-against-the-clock.html">methods</a>). It is a model
+of the rules, not of the machine: take it for the shape of the thing,
+not for its numbers. If you want the machine, <a
+href="https://github.com/virtualagc/virtualagc">Virtual AGC</a> has it.
+Its simulator, yaAGC, runs the flown Luminary 099 program itself,
+instruction by instruction. It is the project this series takes its
+source code from, and the one we used to check the arithmetic in <a
+href="15-every-bit-had-a-price.html">Every Bit Had a Price</a>.</p>
+<iframe src="../emulator/index.html" title="AGC scheduler emulator" style="width:100%;height:1400px;border:1px solid #ccc;border-radius:8px" loading="lazy">
+</iframe>
+<p><a href="../emulator/index.html">Open it full screen</a> if the frame
+is tight. Press <strong>Coasting</strong>, then <strong>Powered
+descent</strong>, and watch the orbit job’s strip. In our runs the
+stand-in’s 0.28 seconds of computing per solve stretched to about a
+second of clock time, in about six pieces.</p>
+<details class="curious">
+<summary>
+For the curious: what else the emulator models
+</summary>
+<p>The emulator has the ranks above, a two-second READACCS and the job
+slots described below.</p>
+<p>The emulator’s <strong>Scheduler design</strong> switch runs the same
+load under three designs: the one that flew, a fixed timetable, and
+“variable SERVICER” (both come up at the end of this post). The two that
+never flew are our sketches, and the methods page lists what they
+assume.</p>
+</details>
 <h2 id="a-cap-on-every-search">A cap on every search</h2>
 <p>Kepler’s equation has no formula that gives the answer directly, so
 the computer searches. It keeps a range of guesses and narrows the range
@@ -486,9 +481,12 @@ passes cost 0.061 + 20 × 0.083 + 0.065 = 1.786 seconds, and no more.</p>
 </details>
 <h3 id="five-tries-when-the-clock-is-running">Five tries when the clock
 is running</h3>
-<p>Lambert’s cap is set by its caller, and it depends on whether the
-clock is running. In the lunar module’s program, every call of LAMBERT
-comes from a single routine, SETITCTR.</p>
+<p>Lambert’s cap depends on whether the navigation beat is running.
+Planning a rendezvous while coasting, the routine gets its full twenty
+tries. Re-aiming a burn while SERVICER is running, it gets five, about
+1.2 seconds of computing instead of 4.3, and starts from the last answer
+rather than from nothing. One flag, tested in one routine, decides
+which.</p>
 <details class="curious">
 <summary>
 For the curious: the code that sets the cap
@@ -514,11 +512,10 @@ line 813</a>). If the flag is off, it jumps straight to Lambert with
 twenty tries. If it is on, it falls through, stores five instead, and
 then goes to Lambert. Five tries cost about 1.2 seconds instead of
 4.3.</p>
-<p>The callers show why. Planning a rendezvous while coasting runs with
-the beat off and gets twenty tries. Only one caller runs with the beat
-on. During a burn aimed by Lambert, a job at priority 10 re-solves the
-problem to keep the aim current, and its header says it does so “EVERY
-TWO / COMPUTATION CYCLES (4 SECONDS)” (<a
+<p>The callers show why only one of them meets the five-try cap. During
+a burn aimed by Lambert, a job at priority 10 re-solves the problem to
+keep the aim current, and its header says it does so “EVERY TWO /
+COMPUTATION CYCLES (4 SECONDS)” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P40-P47.agc#L1124-L1126">P40-P47.agc,
 lines 1124-1126</a>). It starts each solve from the last answer, so a
 few tries are enough, and five tries take about 1.2 seconds of a
@@ -529,43 +526,22 @@ close enough, and if not, it sets a switch meaning “no solution” (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1536-L1546">CONIC_SUBROUTINES.agc,
 lines 1536-1546</a>). It still produces a velocity, and in the lunar
 module’s program nothing outside the conic routines reads that switch,
-so the last answer is used. We know of no record of a flight solve that
-used all twenty tries; the 4.3 seconds is the budgeted worst case, not a
-measured one.</p>
-</details>
-<p>Planning a rendezvous while coasting gets twenty tries. A burn being
-re-aimed while navigation runs gets five, about 1.2 seconds, starting
-from the last answer.</p>
-<h3 id="watch-it">Watch it</h3>
-<p>We built an emulator of the Executive for this series. Its orbit job
-is a stand-in chosen to show the slicing, since no orbit job ran during
-the real descent (<a
-href="methods/05-math-against-the-clock.html">methods</a>).</p>
-<!-- EDITOR: still image or short looping GIF here (alt text), linking to the emulator. Owner call: iframe or link (publisher: link plus still). -->
-<p><a href="../emulator/index.html">Open the emulator</a>, press
-<strong>Coasting</strong>, then <strong>Powered descent</strong>, and
-watch the orbit job’s strip. In our runs the stand-in’s 0.28 seconds of
-computing per solve stretched to about a second of clock time, in about
-six pieces.</p>
-<details class="curious">
-<summary>
-For the curious: what else the emulator models
-</summary>
-<p>The emulator has the ranks above, a two-second READACCS and the job
-slots described below.</p>
-<p>The emulator’s <strong>Scheduler design</strong> switch runs the same
-load under three designs: the one that flew, a fixed timetable, and
-“variable SERVICER” (both come up at the end of this post). The two that
-never flew are our sketches, and the methods page lists what they
-assume.</p>
+so the last answer is used. No flight record of a twenty-try solve could
+exist. The try counter is a scratch location
+(<code>ITERCTR EQUALS 22D</code>, <a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1862">CONIC_SUBROUTINES.agc,
+line 1862</a>), it appears in none of the downlink lists, and the “no
+solution” switch is read nowhere outside these routines. Nothing on
+board counted the tries for the ground. The 4.3 seconds is a budgeted
+worst case, not a measured one.</p>
 </details>
 <h2 id="overflow-when-the-queue-fills">Overflow: when the queue
 fills</h2>
 <p>A website’s servers can work on only so many requests at once. The
 rest wait in line. When the line is full, the site turns visitors away,
-often with a page that says “503 Service Unavailable”, like a restaurant
-that stops taking names. The limit is there on purpose, since a line
-with no limit grows until the machine runs out of memory.</p>
+often with a page that says “503 Service Unavailable”. The limit is
+there on purpose, since a line with no limit grows until the machine
+runs out of memory.</p>
 <p>The lunar module’s computer had the same kind of fixed pool. A job
 that is waiting still needs somewhere to keep its place: where it was in
 its program, its priority, a few working numbers. The Executive kept
@@ -692,18 +668,27 @@ free (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L516-L534">FRESH_START_AND_RESTART.agc,
 lines 516-534</a>).</p>
 <p>Then it brings some of the work back. Programs that mattered had been
-leaving <em>checkpoints</em> as they ran. Each checkpoint is a call that
-records, in a small table, which step a group of work has reached and
-where to start it again. The restart checks the table against its own
-backup copy and restarts every group that has a step recorded, from that
-step (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L332-L343">lines
-332-343</a>). SERVICER’s very first instruction is a checkpoint,
-<code>SERVICER TC PHASCHNG # RESTART REREADAC + SERVICER</code> (<a
+leaving <em>checkpoints</em> as they ran, and the restart starts each of
+them again from its last recorded step. SERVICER’s very first
+instruction is one. So after a restart the accelerometers are read
+again, one navigation job starts again, and the pile of unfinished
+copies is gone.</p>
+<details class="curious">
+<summary>
+For the curious: how a checkpoint is recorded and replayed
+</summary>
+<p>A checkpoint is a call that records, in a small table, which step a
+group of work has reached and where to start it again. The restart
+checks that table against its own backup copy and restarts every group
+that has a step recorded, from that step (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L332-L343">FRESH_START_AND_RESTART.agc,
+lines 332-343</a>).</p>
+<p>SERVICER’s is the first instruction in the routine:</p>
+<pre><code>SERVICER        TC      PHASCHNG        # RESTART REREADAC + SERVICER</code></pre>
+<p><small><a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L184">SERVICER.agc,
-line 184</a>). So after a restart the accelerometers are read again and
-one navigation job starts again, and the pile of unfinished copies is
-gone.</p>
+line 184</a></small></p>
+</details>
 <p>Work without a checkpoint was the load that got shed. The orbit
 display program has no checkpoint call at all, so a half-finished orbit
 solve was dropped with all its slices, and a display the crew had keyed
@@ -714,28 +699,43 @@ made years before the landing, about what to keep. <a
 href="12-carry-on.html">Carry On</a> covers what else can end in a
 restart, and what the deeper “fresh start” clears.</p>
 <h2 id="timetable-or-priority">Timetable or priority</h2>
-<p>In the fixed timetable Laning avoided, every piece of work gets a
-fixed slot in a fixed cycle and runs in order. Eyles calls that a
-“boxcar” executive and gives Laning’s reasons. “A boxcar executive is
-painful to implement because computations must be broken up arbitrarily.
-… Worst of all, a boxcar executive is a brittle system during operation.
-It breaks down completely as soon as any function takes longer than the
-time it is allocated.” In a timetable the price list would have been a
-contract. Under priority it was an estimate, and a routine finished in
-as many slices as it took. Eyles names the cost of that freedom too: the
-system “was not deterministic in the sense that what executed when could
-be determined a priori”.</p>
+<p>In the fixed timetable model that Laning avoided, every piece of work
+gets a fixed slot in a fixed cycle and runs in order. Eyles calls that a
+“boxcar” executive and gives Laning’s reasons:</p>
+<blockquote>
+<p>“A boxcar executive is painful to implement because computations must
+be broken up arbitrarily. During development the allocation may need to
+be revised whenever any of its parts is modified or new functions are
+added. Worst of all, a boxcar executive is a brittle system during
+operation. It breaks down completely as soon as any function takes
+longer than the time it is allocated.”<a href="#fn2"
+class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+</blockquote>
+<p>Under a priority model, work was allowed to expand as it needed, and
+a routine finished in as many slices as it took. Eyles names the cost of
+that freedom, and then weighs it: the system “was not deterministic in
+the sense that what executed when could be determined a priori, but its
+operation could be sufficiently understood and verified that in sum it
+enhanced reliability, safety, flexibility of use, and especially ease of
+development”.</p>
 <p>The program that flew mixed the two. Jobs took turns by rank, but
-navigation was tied to a timetable, READACCS every two seconds whether
-or not the last pass was done. That mix is how a shortage of time could
-become a shortage of room. The timed half kept handing over work, and
-the ranked half ran out of places to queue it.</p>
-<p>Eyles and his colleagues later worked out “variable SERVICER, in
-which the guidance period was allowed to stretch if it needed to”, so
-navigation could never pile up behind itself. It never flew.</p>
-<p>Designers of real-time software still weigh the same trade, and <a
-href="19-would-we-build-it-differently.html">the series’ last post</a>
-follows it into today’s flight software.</p>
+navigation was tied to a timetable, READACCS ran every two seconds
+whether or not the last pass was done. That mix is how a shortage of
+time could become a shortage of room. The timed half kept handing over
+work, and the ranked half ran out of places to queue it.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Sixty years later, the same paradigms to manage time are still
+commonly used. Even with our faster chips, it is still incredibly common
+to have more work to do in the time allotted and significant engineering
+focus goes towards managing time. Analyzing the Apollo 11 system
+suggests that humanity hasn’t invented new ways to manage time, and
+maybe we never will. We just invented faster chips and faster
+algorithms. That appears to be humanity’s only gambit. That we just work
+faster and more efficiently. But it doesn’t seem to be enough. For all
+our advancements, we could easily talk shop about time management
+architecture with someone in the field sixty years ago, that says
+something. Time it seems, is just one of the things humans will never
+have enough of.</p>
 <hr />
 <p><strong>Next:</strong> <a href="04-program-alarm.html">Program
 Alarm</a><br />
@@ -852,13 +852,77 @@ tried (the ‘SEVEN SETS OF ELEVEN’ comment is stale), the 316-word pool;
 READACCS fold shows the task’s lines; the 1202 citation slip (was
 151-152, the 1201 bailout) fixed; ‘MOVE MIN BOUND IN’ is line 764, not
 762; listings re-tabbed at 8.</label></p></li>
-<li><p><label><input type="checkbox" />Owner call: headline. Title kept
-as “Math Against the Clock”; the 2026-12-05 review set the subtitle
-only. The publisher’s alternative was “Twenty Tries, Two Seconds: How
-Apollo 11’s Computer Budgeted Its Math”.</label></p></li>
-<li><p><label><input type="checkbox" />Post 15 refers to this post’s
-section “Timetable or priority” by name; the heading is kept. Other
-section names changed on 2026-12-05.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-18 flow pass
+on the owner’s reorder (owner: “doesn’t flow well together … too long”):
+modern-chip figure filled in the opening; READACCS “the real work” named
+(task vs job split); Laning paragraph re-hinged (“Tasks ran on the
+clock’s terms”) now that no seconds-long calculation precedes it; the
+stale “Start with the budget” opener rewritten as the budget section’s
+closer, ending on 4.3 s against a 2 s beat and handing off to the slices
+section; the duplicate Lambert price code block dropped (the table above
+already carries it, as the Kepler one was dropped on 12-06); the 20-vs-5
+cap told once instead of three times (point above the fold, mechanism
+below, post-fold summary cut); “Watch it” moved from under the search
+cap to the end of “Long math in slices”, the concept it demonstrates;
+the checkpoint mechanism folded, giving load shedding its first fold.
+Main prose 2,207 -&gt; 2,129 words, folds 1,264 -&gt; 1,318; all 20 AGC
+quotes re-verified.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-19 figures
+placed (owner: “add the editor photo ideas into the article”): the three
+EDITOR figure notes are now real images. The priority ladder replaces
+the ranks table it duplicated (same six ranks, plus the interrupt band
+above the ladder and the “goes first” direction; the table’s source
+links are kept under the figure). The price receipt sits where the hero
+figure was specified, showing the five routines’ prices against the
+two-second beat, with only Lambert at twenty tries crossing it. The
+emulator still is linked to the emulator, as the publisher preferred.
+Palette is the series’ own (#2563c9 / #b3261e on white), checked against
+the colour-vision and contrast tests before use.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-19 owner’s two
+placeholders filled. The emulator caveat now points at Virtual AGC
+(github.com/virtualagc/virtualagc), whose yaAGC runs the flown Luminary
+099 program instruction by instruction: the same project this series
+takes its source from, and the one posts 06 and 15 already ran. The
+boxcar quote carries a footnote with the full AAS 04-064 citation, the
+sentence the ellipsis replaces, and the “but its operation could be
+sufficiently understood and verified…” clause that follows the “a
+priori” quotation, so Eyles is not left sounding more negative than he
+was.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-19 (owner:
+“run it in full”) the boxcar quotation is unabridged: the elided
+sentence (“During development the allocation may need to be revised …”)
+is restored and the ellipsis is gone. At four sentences it is now set as
+a blockquote, as post 14 sets the Hamilton quotation. Neither quotation
+in the section is abridged, and both were re-checked as contiguous
+verbatim strings against the paper’s text.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-19 the “a
+priori” quotation is now Eyles’s whole sentence in the body, not its
+first clause: the half-sentence read as a verdict against priority
+scheduling when the rest of it comes down in favour (“but its operation
+could be sufficiently understood and verified that in sum it enhanced
+reliability, safety, flexibility of use, and especially ease of
+development”). The boxcar quotation keeps its one marked ellipsis; the
+footnote still says what it stands for.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-19 all three
+Eyles quotations re-checked word for word against the paper’s text at
+klabs.org/history/apollo_11_alarms/eyles_2004/eyles_2004.htm (NASA
+Office of Logic Design copy): “illusion that jobs ran simultaneously”,
+the boxcar pair either side of the ellipsis, and “not deterministic …
+determined a priori”. All three are verbatim. (The 12-03 fact-check
+table quotes only a window of the boxcar passage, which can read as
+though “A boxcar executive is painful to implement…” were ours; it is
+Eyles’s own next sentence.)</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-19 owner call,
+headline: the title is now “How Apollo 11’s Computer Budgeted Its Time”
+and the subtitle, which used to open “How Apollo 11 implemented …” and
+repeat it, is now “Priority scheduling, interrupts and overflow on a
+machine with no time to spare”. 32 inbound link texts across 16 files
+were retitled with it; the file name 16-math-against-the-clock.md is
+unchanged.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-19 checked: no
+post names the section “Timetable or priority” any more (post 15 makes
+the point in its own words at 19-would-we-build-it-differently.md:65).
+The heading is kept anyway; nothing depends on it.</label></p></li>
 <li><p><label><input type="checkbox" />Owner call: post 6 (“Program
 Alarm”) should cut its own mechanism explanation to a link here
 (publisher’s split: post 5 = mechanism, post 6 = the
@@ -906,28 +970,52 @@ no checkpoint call (grep).</label></p></li>
 against Tales by the expert review (2026-12-04); “a priori” restored;
 boxcar quote now marks the dropped sentence with an
 ellipsis.</label></p></li>
-<li><p><label><input type="checkbox" />“We know of no record of a flight
-solve that used all twenty”: no search was made of mission documents.
-Keep as worded or search.</label></p></li>
-<li><p><label><input type="checkbox" />“Only a few places” for NEWJOB
-checks in basic code: count with a stated rule for the methods
-page.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-19 searched
+and then settled in the code (owner asked). The published mission
+literature turns up nothing on per-solve iteration counts, as expected,
+so the claim no longer rests on that absence: ITERCTR is a scratch
+location (CONIC_SUBROUTINES.agc:1862, “EQUALS 22D”), it appears in
+neither DOWNLINK_LISTS.agc nor DOWN-TELEMETRY_PROGRAM.agc, and SOLNSW is
+read only inside CONIC_SUBROUTINES (already checked above). So the
+ground had no way to know how many tries a solve took, and the body now
+says that instead of “we know of no record”.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-19 moot: the
+body no longer says “only a few places”. The count stands in the top
+comment for the methods page (3 basic-code NEWJOB checks outside
+EXECUTIVE/INTERPRETER: R30.agc:281, P20-P25.agc:2720,
+self-check).</label></p></li>
 <li><p><label><input type="checkbox" />Emulator numbers (0.28 s to about
 1 s, six pieces; overload first alarm about 8 s, then about every 13 s)
-are from draft 03’s runs; re-run if the emulator changed
-since.</label></p></li>
-<li><p><label><input type="checkbox" />Variable SERVICER “never flew” in
-the code: draft 03 checked for PGMIN in Luminary 099, 116, 131, 178 and
-210; we did not repeat it. LUMINARY Memo 139 quotes cut from the body;
-cite it on the methods page.</label></p></li>
+are from draft 03’s runs; re-run if the emulator changed since. Tried
+2026-12-19 in headless Chrome: the simulation advances only about 7 s of
+its own time per run there, too few solves to re-measure, so the numbers
+are unchanged and still owed a check in a real browser.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-19 repeated
+and widened: no “PGMIN” and no “variable servicer” in Luminary 069, 099,
+116, 131, 178, 210 or Comanche 055 in the Virtual AGC checkout at
+b2608ca. “Never flew” holds for every build we have.</label></p></li>
+<li><p><label><input type="checkbox" />LUMINARY Memo 139 quotes were cut
+from the body; still to cite on the methods page.</label></p></li>
 <li><p><label><input type="checkbox" />Emulator tooltip for “redoctr”
 implies software restarts count there; fix (see EDITOR
 note).</label></p></li>
-<li><p><label><input type="checkbox" />Build: price “receipt” figure;
-priority ladder figure; “Beat the clock” panel (spec in the top
-comment).</label></p></li>
-<li><p><label><input type="checkbox" />Owner call: iframe or link for
-the emulator on gitgalaxy.io.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />Built 2026-12-19:
+price “receipt” figure (<code>tools/fig_price_receipt.py</code> -&gt;
+<code>img/16-price-receipt.svg</code>) and priority ladder
+(<code>tools/fig_priority_ladder.py</code> -&gt;
+<code>img/16-priority-ladder.svg</code>), both 720-wide SVG in the
+series style with title/desc for screen readers; every number in each is
+a cited header comment or rank, listed in the generator’s
+docstring.</label></p></li>
+<li><p><label><input type="checkbox" />Build: the “Beat the clock” panel
+(spec in the top comment) is still unbuilt.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />2026-12-19 owner call,
+iframe: embedded as an iframe with a full-screen link, the pattern the
+other six interactive posts use and the one draft 03 used for this same
+emulator (1400 px, <code>loading="lazy"</code> added). The still
+<code>img/16-emulator-still.png</code> is no longer used in the body; it
+is kept for a social card or the methods page, and is there to fall back
+on if the frame is dropped.</label></p></li>
 <li><p><label><input type="checkbox" />Owner call: the timetable section
 is condensed to five paragraphs (outline §H, 9 beats). The three-design
 table moved to the methods page.</label></p></li>
@@ -963,7 +1051,7 @@ a Price</a> (fixed point), <a href="09-computer-inside.html">A Computer
 Inside the Computer</a> (the interpreter), <a
 href="04-program-alarm.html">Program Alarm</a> (the landing), <a
 href="12-carry-on.html">Carry On</a> (the alarm ladder and the fresh
-start).</li>
+start). le</li>
 </ul>
 <aside id="footnotes" class="footnotes footnotes-end-of-document"
 role="doc-endnotes">
@@ -971,6 +1059,15 @@ role="doc-endnotes">
 <ol>
 <li id="fn1"><p>We counted every call of the three checkpoint routines,
 comments excluded.<a href="#fnref1" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Don Eyles, <a
+href="https://www.doneyles.com/LM/Tales.html">“Tales from the Lunar
+Module Guidance Computer”</a>, AAS 04-064, presented to the 27th annual
+Guidance and Control Conference of the American Astronautical Society,
+Breckenridge, Colorado, 6 February 2004; the passage is the one on
+Laning’s design, and both quotations in this section come from it. Both
+quotations are unabridged; the second is Eyles’s sentence entire, which
+he opens “Such a system was”.<a href="#fnref2" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>

@@ -94,21 +94,21 @@ in, and how it is checked.</li>
 <h2 id="scheduling-priority-with-the-timetable-coming-back">Scheduling:
 priority, with the timetable coming back</h2>
 <p>The lunar module’s computer ran two kinds of work (<a
-href="16-math-against-the-clock.html">Math Against the Clock</a> has the
-details). Short <em>tasks</em> started on a hardware timer. Longer
-<em>jobs</em> ran by priority under a part of the program called the
-Executive, and gave way only at points where their code checked for a
-waiting switch. Where two jobs could not safely share working memory,
-the program made the second one wait.</p>
+href="16-math-against-the-clock.html">How Apollo 11’s Computer Budgeted
+Its Time</a> has the details). Short <em>tasks</em> started on a
+hardware timer. Longer <em>jobs</em> ran by priority under a part of the
+program called the Executive, and gave way only at points where their
+code checked for a waiting switch. Where two jobs could not safely share
+working memory, the program made the second one wait.</p>
 <details class="curious">
 <summary>
 For the curious: one lock in the flown program, and how it could stall
 </summary>
 <p><strong>1. Where is it?</strong> The orbit routine’s entrances use a
 lock called <code>INTSTALL</code>. <a
-href="16-math-against-the-clock.html">Math Against the Clock</a> shows its
-code: a test of two bits in a flag word, then a claim that sets
-them.</p>
+href="16-math-against-the-clock.html">How Apollo 11’s Computer Budgeted
+Its Time</a> shows its code: a test of two bits in a flag word, then a
+claim that sets them.</p>
 <p><strong>2. What does it do to a second caller?</strong> It puts the
 second caller to sleep. When the first is done, INTWAKE wakes every job
 waiting on the lock and releases it (<a
@@ -141,8 +141,8 @@ fixed slot in a fixed cycle.</p>
 <p>MIT’s Hal Laning, who designed the Executive, avoided a fixed
 timetable. Even so, the flown program mixed the two, with navigation
 tied to a two-second beat and everything else by rank (<a
-href="16-math-against-the-clock.html">Math Against the Clock</a>,
-“Timetable or priority”).</p>
+href="16-math-against-the-clock.html">How Apollo 11’s Computer Budgeted
+Its Time</a>, “Timetable or priority”).</p>
 <details class="curious">
 <summary>
 For the curious: timetables today, and the theory that came later
@@ -205,8 +205,8 @@ flight:</p>
 <p>That is 316 of the 2,048 words of writable memory, about 15%, set
 aside so that up to eight jobs could exist at once, running, waiting or
 asleep. A ninth job was alarm 1202; a sixth VAC area, alarm 1201. <a
-href="16-math-against-the-clock.html">Math Against the Clock</a> shows the
-two searches that hand them out.</p>
+href="16-math-against-the-clock.html">How Apollo 11’s Computer Budgeted
+Its Time</a> shows the two searches that hand them out.</p>
 </details>
 <p>Safety-critical code today makes the same choice by rule. Gerard
 Holzmann’s “Power of 10” rules, written at NASA’s Jet Propulsion
@@ -237,8 +237,8 @@ register not tested within a specified interval”) (<a
 href="https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf">LUMINARY
 Memo #225</a>, 8 July 1971). The Night Watchman is a watchdog, and the
 test it watches for is the same <code>CCS NEWJOB</code> that lets jobs
-take turns (<a href="16-math-against-the-clock.html">Math Against the
-Clock</a>).</p>
+take turns (<a href="16-math-against-the-clock.html">How Apollo 11’s
+Computer Budgeted Its Time</a>).</p>
 <p><strong>2. Where does a hardware restart land?</strong> At a fixed
 address, headed “COMES HERE FROM LOCATION 4000, GOJAM.” Its first
 instruction counts the restart:

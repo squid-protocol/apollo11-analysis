@@ -106,9 +106,9 @@ come up</h2>
 seconds after ignition, a scheduled task throttled it up to full and
 connected the landing guidance to the navigation loop that ran every two
 seconds. The computer protected that task against a software restart (<a
-href="16-math-against-the-clock.html">Math Against the Clock</a> explains
-restarts): if one came, a restart table would book the task again. In
-the flown program the task’s code is this, in <a
+href="16-math-against-the-clock.html">How Apollo 11’s Computer Budgeted
+Its Time</a> explains restarts): if one came, a restart table would book
+the task again. In the flown program the task’s code is this, in <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L573-L596"><code>BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc</code>,
 lines 573-596</a>:</p>
 <pre><code>P63ZOOM         EXTEND
