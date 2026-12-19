@@ -425,7 +425,7 @@ The program that flew mixed the two. Jobs took turns by rank, but navigation was
 
 ## Conclusion 
 
-Sixty years later, the same paradigms to manage time are still commonly used. Even with our faster chips, it is still incredibly common to have more work to do in the time allotted and significant engineering focus goes towards managing time. Analyzing the Apollo 11 system suggests that humanity hasn't invented new ways to manage time, and maybe we never will. We just invented faster chips and faster algorithms. That appears to be humanity's only gambit. That we just work faster and more efficiently. But it doesn't seem to be enough. For all our advancements, we could easily talk shop about time management architecture with someone in the field sixty years ago, that says something. Time it seems, is just one of the things humans will never have enough of. 
+Nearly sixty years later, the same paradigms to manage time are still used, just enhanced. We add more checkpoints, use more efficient algorithms, and even with chips a hundred thousand times faster, it is still incredibly common to have more work to do in the time allotted. Significant engineering focus goes towards managing time. Analyzing the Apollo 11 system suggests that humanity has not outgrown its answers, and maybe we never will. We take our decades-old architectural ideas and adapt them to the specific problem at hand. For all our advancements, we could easily talk shop about time management architecture with someone in the field sixty years ago. That says something. But all our advancements don't seem to be enough. Time, it seems, is just one of the things humans will never have enough of.
 
 ---
 
