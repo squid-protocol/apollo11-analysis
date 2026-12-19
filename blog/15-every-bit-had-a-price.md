@@ -285,7 +285,7 @@ The Apollo programmers had no such help. For them, every bit had a price.
 
 ---
 
-**Next:** [Math Against the Clock](16-math-against-the-clock.md)\
+**Next:** [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md)\
 One routine promised its answer in twenty tries at a fifth of a second each, on a computer that had to steer every two seconds.
 
 ## Before publishing
@@ -317,7 +317,7 @@ One routine promised its answer in twenty tries at a fifth of a second each, on 
 - [x] 2026-12-18 reader test (cold read): "interpreter" re-defined at its first body use (its definition left with the cut OVFIND fold); "rope" and "orbit integration" glossed; intro's "small mathematical proof" -> "a little mathematics" and the lost-art "proof" -> "fitted polynomial" (the post shows no proof); "carried by hand between decimal, binary" reworded (the assembler converted DEC constants).
 - [x] 2026-12-05 owner asked Claude to choose: the static ruler stays and the interactive is not built (its spec stays at the top for a later version). Owner call was: the "Pick your scale" interactive (spec at the top) is the outline's centrepiece and is not built. The post stands on the static table without it.
 - [ ] Owner call: a closing parallel (quantized AI models) was deleted by the owner; the SGP4 satellite-tracking parallel is not used either.
-- [ ] Retarget links to other posts when the series is published; [Math Against the Clock](16-math-against-the-clock.md) is being drafted in parallel.
+- [ ] Retarget links to other posts when the series is published; [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) is being drafted in parallel.
 
 - [x] Every AGC quote checked with `python3 -I tools/check_quotes.py ../apollo12/virtualagc blog/15-every-bit-had-a-price.md` (2026-12-04).
 - [x] "SCALED AT": 194 occurrences on 191 lines (Luminary 099), 68 (Comanche 055), recounted 2026-12-04 on b2608ca (see METHODS note at the top).
@@ -335,4 +335,4 @@ One routine promised its answer in twenty tries at a fifth of a second each, on 
 - Eldon C. Hall, [R-700, *MIT's Role in Project Apollo*, Vol. III: Computer Subsystem](https://ibiblio.org/apollo/Documents/R-700-Volume-3-2nd-copy.pdf), MIT Charles Stark Draper Laboratory, August 1972, Table 2-I, p. 27 (word length and machine figures).
 - Cecil Hastings Jr., *Approximations for Digital Computers*, Princeton University Press, 1955.
 - [*Apollo 11 Mission Report*](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf), MSC-00171, NASA, November 1969 (landing time and lunar orbit).
-- Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md), [A Computer Inside the Computer](09-computer-inside.md), [Math Against the Clock](16-math-against-the-clock.md).
+- Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md), [A Computer Inside the Computer](09-computer-inside.md), [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md).

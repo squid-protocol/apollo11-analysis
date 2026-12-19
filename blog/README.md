@@ -15,7 +15,7 @@ Status as of 2026-12-05: all 16 pieces drafted and reviewed (four reviewer perso
 | 2 | [A Computer Inside the Computer](09-computer-inside.md) | `09-computer-inside.md` | About a third of Apollo 11's code was written for an imaginary vector machine, to save memory. | [interpreter viewer](../interpreter/index.html) |
 | 3 | [Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md) | `08-many-tenants.md` | All the working data of a Moon landing fit in 2,048 words, because jobs took turns in the same words. | [memory map](../memory/index.html) |
 | 4 | [Every Bit Had a Price](15-every-bit-had-a-price.md) | `15-every-bit-had-a-price.md` | The computer couldn't move a decimal point; its programmers fixed every one by hand. | |
-| 5 | [Math Against the Clock](16-math-against-the-clock.md) | `16-math-against-the-clock.md` | Steering on a two-second beat: what each calculation cost, and what to throw away when time ran out. | [scheduler emulator](../emulator/index.html) |
+| 5 | [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) | `16-math-against-the-clock.md` | Steering on a two-second beat: what each calculation cost, and what to throw away when time ran out. | [scheduler emulator](../emulator/index.html) |
 | | **The flight** | | | |
 | 6 | [Program Alarm](04-program-alarm.md) | `04-program-alarm.md` | The landing, alarm by alarm: what overloaded the computer, why it kept flying, how small the margin was. | [landing replay](../emulator/landing.html) |
 | 7 | [Carry On](12-carry-on.md) | `12-carry-on.md` | For every failure they could foresee, the programmers decided in advance what the computer would do. | |

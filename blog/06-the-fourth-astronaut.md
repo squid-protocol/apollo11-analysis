@@ -90,7 +90,7 @@ The hardware figures are from MIT's own account, R-700 Vol. III, Table 2-I (p. 2
 
 ## 1. What it did all day
 
-The AGC sat in the middle of a loop. It read the sensors, did the math, commanded the engines and thrusters, showed the crew what it was doing, and did it all again, on a fixed beat. In powered flight that beat was two seconds long, and [Math Against the Clock](16-math-against-the-clock.md) shows how much work had to fit inside it.
+The AGC sat in the middle of a loop. It read the sensors, did the math, commanded the engines and thrusters, showed the crew what it was doing, and did it all again, on a fixed beat. In powered flight that beat was two seconds long, and [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) shows how much work had to fit inside it.
 
 ```{=html}
 <figure class="scroll-x">
@@ -131,7 +131,7 @@ The AGC sat in the middle of a loop. It read the sensors, did the math, commande
 <text x="450" y="388" text-anchor="middle" font-size="13" fill="#444">Interrupts break in when something can't wait: a timer, a key press, a radar reading, a downlink word.</text>
 <text x="450" y="410" text-anchor="middle" font-size="13" fill="#444">After a restart, protected jobs picked up again from their last saved restart point.</text>
 </svg>
-<figcaption>The AGC's loop. <a href="16-math-against-the-clock.md">Math Against the Clock</a> shows the Executive and Waitlist at work in a live emulator.</figcaption>
+<figcaption>The AGC's loop. <a href="16-math-against-the-clock.md">How Apollo 11's Computer Budgeted Its Time</a> shows the Executive and Waitlist at work in a live emulator.</figcaption>
 </figure>
 ```
 
@@ -284,7 +284,7 @@ Computers do not really store letters, though; they store *bits*, each a 0 or a 
 
 [^parity]: The check bit is a parity bit, which catches a bit flipped by mistake. The 72 KB and the 4 KB here count all 16 bits. The data bits alone come to 69,120 bytes of program memory (36,864 × 15 ÷ 8).
 
-Fitting a Moon landing into so little space took real engineering. Four tricks did most of the work, and the next four posts take one each: a compact made-up language for vector math ([A Computer Inside the Computer](09-computer-inside.md)), jobs taking turns in the same words of working memory ([Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md)), fractions with the binary point placed by hand ([Every Bit Had a Price](15-every-bit-had-a-price.md)), and a clock on every step ([Math Against the Clock](16-math-against-the-clock.md)). One more habit made those 15-bit words easier for people to handle: writing them in octal, a notation that hexadecimal later replaced. It saved the programmers effort rather than memory, and it gets a post of its own soon.
+Fitting a Moon landing into so little space took real engineering. Four tricks did most of the work, and the next four posts take one each: a compact made-up language for vector math ([A Computer Inside the Computer](09-computer-inside.md)), jobs taking turns in the same words of working memory ([Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md)), fractions with the binary point placed by hand ([Every Bit Had a Price](15-every-bit-had-a-price.md)), and a clock on every step ([How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md)). One more habit made those 15-bit words easier for people to handle: writing them in octal, a notation that hexadecimal later replaced. It saved the programmers effort rather than memory, and it gets a post of its own soon.
 
 ## 4. Talking to it: Pinball, verbs and nouns
 

@@ -34,7 +34,7 @@ Terms used across the series (rope, erasable, interpreter, core set, VAC area, r
 | 2. [A Computer Inside the Computer](../09-computer-inside.md) | [The interpreter census and the savings model](02-computer-inside.md) |
 | 3. [Travel tips! How to visit the Moon when your memory budget says no!](../08-many-tenants.md) | [The memory map and how tenants are counted](03-many-tenants.md) |
 | 4. [Every Bit Had a Price](../15-every-bit-had-a-price.md) | [The "SCALED AT" count, the sine tables, the scale table](04-every-bit-had-a-price.md) |
-| 5. [Math Against the Clock](../16-math-against-the-clock.md) | [Timing arithmetic, the checkpoint count, the emulator](05-math-against-the-clock.md) |
+| 5. [How Apollo 11's Computer Budgeted Its Time](../16-math-against-the-clock.md) | [Timing arithmetic, the checkpoint count, the emulator](05-math-against-the-clock.md) |
 | 6. [Program Alarm](../04-program-alarm.md) | [The drain, the descent jobs, the landing replay](06-program-alarm.md) |
 | 7. [Carry On](../12-carry-on.md) | [The alarm ladder and how much of the program is for failure](07-carry-on.md) |
 | 8. [The Only Way Home](../13-the-only-way-home.md) | [LETABORT, the liftoff mass, the ascent radar](08-the-only-way-home.md) |

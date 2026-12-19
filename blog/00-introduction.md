@@ -38,7 +38,7 @@ Not a programmer? Start with the flight. [Program Alarm](04-program-alarm.md) ne
 - [A Computer Inside the Computer](09-computer-inside.md): how they did vector math on a machine that couldn't. Try the [interpreter](../interpreter/index.html): pick a line of interpretive code and take its word apart.
 - [Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md): how everything that changed in flight fit into 4 KB. Try the [memory map](../memory/index.html): every word of working memory and the routines that share it.
 - [Every Bit Had a Price](15-every-bit-had-a-price.md): how they flew to the Moon without floating point.
-- [Math Against the Clock](16-math-against-the-clock.md): how a four-second calculation fit a two-second beat.
+- [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md): how a four-second calculation fit a two-second beat.
 
 **The flight.** What was the computer trusted to decide, and what did it hand back to people?
 

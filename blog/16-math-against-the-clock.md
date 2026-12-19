@@ -1,6 +1,6 @@
 ---
-title: "Math Against the Clock"
-subtitle: "How Apollo 11 implemented priority scheduling, interrupts and overflows on a limited compute budget"
+title: "How Apollo 11's Computer Budgeted Its Time"
+subtitle: "Priority scheduling, interrupts and overflow on a machine with no time to spare"
 ---
 
 <!--
@@ -305,7 +305,7 @@ SETITCTR        SSP     BOFF            # SET ITERCTR FOR LAMBERT CALLS.  THIS
 
 The callers show why only one of them meets the five-try cap. During a burn aimed by Lambert, a job at priority 10 re-solves the problem to keep the aim current, and its header says it does so "EVERY TWO / COMPUTATION CYCLES (4 SECONDS)" ([P40-P47.agc, lines 1124-1126](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P40-P47.agc#L1124-L1126)). It starts each solve from the last answer, so a few tries are enough, and five tries take about 1.2 seconds of a 4-second cycle. The comment on SETITCTR gives no reason for the five; this is our reading of the code around it.
 
-When the tries run out, Lambert checks whether its last answer is close enough, and if not, it sets a switch meaning "no solution" ([CONIC_SUBROUTINES.agc, lines 1536-1546](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1536-L1546)). It still produces a velocity, and in the lunar module's program nothing outside the conic routines reads that switch, so the last answer is used. We know of no record of a flight solve that used all twenty tries; the 4.3 seconds is the budgeted worst case, not a measured one.
+When the tries run out, Lambert checks whether its last answer is close enough, and if not, it sets a switch meaning "no solution" ([CONIC_SUBROUTINES.agc, lines 1536-1546](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1536-L1546)). It still produces a velocity, and in the lunar module's program nothing outside the conic routines reads that switch, so the last answer is used. No flight record of a twenty-try solve could exist. The try counter is a scratch location (`ITERCTR EQUALS 22D`, [CONIC_SUBROUTINES.agc, line 1862](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/CONIC_SUBROUTINES.agc#L1862)), it appears in none of the downlink lists, and the "no solution" switch is read nowhere outside these routines. Nothing on board counted the tries for the ground. The 4.3 seconds is a budgeted worst case, not a measured one.
 
 </details>
 
@@ -451,7 +451,7 @@ In a back room in Houston, two engineers kept a handwritten list of every alarm 
 - [x] 2026-12-19 (owner: "run it in full") the boxcar quotation is unabridged: the elided sentence ("During development the allocation may need to be revised ...") is restored and the ellipsis is gone. At four sentences it is now set as a blockquote, as post 14 sets the Hamilton quotation. Neither quotation in the section is abridged, and both were re-checked as contiguous verbatim strings against the paper's text.
 - [x] 2026-12-19 the "a priori" quotation is now Eyles's whole sentence in the body, not its first clause: the half-sentence read as a verdict against priority scheduling when the rest of it comes down in favour ("but its operation could be sufficiently understood and verified that in sum it enhanced reliability, safety, flexibility of use, and especially ease of development"). The boxcar quotation keeps its one marked ellipsis; the footnote still says what it stands for.
 - [x] 2026-12-19 all three Eyles quotations re-checked word for word against the paper's text at klabs.org/history/apollo_11_alarms/eyles_2004/eyles_2004.htm (NASA Office of Logic Design copy): "illusion that jobs ran simultaneously", the boxcar pair either side of the ellipsis, and "not deterministic ... determined a priori". All three are verbatim. (The 12-03 fact-check table quotes only a window of the boxcar passage, which can read as though "A boxcar executive is painful to implement..." were ours; it is Eyles's own next sentence.)
-- [ ] Owner call: headline. Title kept as "Math Against the Clock"; the 2026-12-05 review set the subtitle only. The publisher's alternative was "Twenty Tries, Two Seconds: How Apollo 11's Computer Budgeted Its Math".
+- [x] 2026-12-19 owner call, headline: the title is now "How Apollo 11's Computer Budgeted Its Time" and the subtitle, which used to open "How Apollo 11 implemented ..." and repeat it, is now "Priority scheduling, interrupts and overflow on a machine with no time to spare". 32 inbound link texts across 16 files were retitled with it; the file name 16-math-against-the-clock.md is unchanged.
 - [ ] Post 15 refers to this post's section "Timetable or priority" by name; the heading is kept. Other section names changed on 2026-12-05.
 - [ ] Owner call: post 6 ("Program Alarm") should cut its own mechanism explanation to a link here (publisher's split: post 5 = mechanism, post 6 = the day).
 
@@ -466,7 +466,7 @@ In a back room in Houston, two engineers kept a handwritten list of every alarm 
 - [x] READACCS has no check for an unfinished SERVICER (SERVICER.agc:78-147 read in full).
 - [x] Restart frees core sets and VAC areas (FRESH_START_AND_RESTART.agc:516-534), clears the Waitlist (:484-514), kills monitor displays (:559); ENEMA reaches it through STARTSB1 falling into STARTSB2 (:291, :408, :437). R30.agc has no checkpoint call (grep).
 - [x] Eyles quotes proofed against Tales by the expert review (2026-12-04); "a priori" restored; boxcar quote now marks the dropped sentence with an ellipsis.
-- [ ] "We know of no record of a flight solve that used all twenty": no search was made of mission documents. Keep as worded or search.
+- [x] 2026-12-19 searched and then settled in the code (owner asked). The published mission literature turns up nothing on per-solve iteration counts, as expected, so the claim no longer rests on that absence: ITERCTR is a scratch location (CONIC_SUBROUTINES.agc:1862, "EQUALS 22D"), it appears in neither DOWNLINK_LISTS.agc nor DOWN-TELEMETRY_PROGRAM.agc, and SOLNSW is read only inside CONIC_SUBROUTINES (already checked above). So the ground had no way to know how many tries a solve took, and the body now says that instead of "we know of no record".
 - [ ] "Only a few places" for NEWJOB checks in basic code: count with a stated rule for the methods page.
 - [ ] Emulator numbers (0.28 s to about 1 s, six pieces; overload first alarm about 8 s, then about every 13 s) are from draft 03's runs; re-run if the emulator changed since. Tried 2026-12-19 in headless Chrome: the simulation advances only about 7 s of its own time per run there, too few solves to re-measure, so the numbers are unchanged and still owed a check in a real browser.
 - [ ] Variable SERVICER "never flew" in the code: draft 03 checked for PGMIN in Luminary 099, 116, 131, 178 and 210; we did not repeat it. LUMINARY Memo 139 quotes cut from the body; cite it on the methods page.

@@ -42,7 +42,7 @@ The lunar module's program was called Luminary. Apollo 11 flew revision 99 of it
 
 ## The throttle that would not come up
 
-The landing burn began with the engine at low thrust. Twenty-six seconds after ignition, a scheduled task throttled it up to full and connected the landing guidance to the navigation loop that ran every two seconds. The computer protected that task against a software restart ([Math Against the Clock](16-math-against-the-clock.md) explains restarts): if one came, a restart table would book the task again. In the flown program the task's code is this, in [`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc`, lines 573-596](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L573-L596):
+The landing burn began with the engine at low thrust. Twenty-six seconds after ignition, a scheduled task throttled it up to full and connected the landing guidance to the navigation loop that ran every two seconds. The computer protected that task against a software restart ([How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) explains restarts): if one came, a restart table would book the task again. In the flown program the task's code is this, in [`BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc`, lines 573-596](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc#L573-L596):
 
 ```
 P63ZOOM         EXTEND

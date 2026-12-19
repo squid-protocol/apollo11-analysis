@@ -42,7 +42,7 @@ METHODS PAGE (moved out of the body):
 
 <small>[ASSEMBLY_AND_OPERATION_INFORMATION.agc, line 976](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L976)</small>
 
-The computer had more work waiting than it had places to keep it. [Math Against the Clock](16-math-against-the-clock.md) explains how that can happen to this computer in general. On the day, two things filled the places: the angle counters of a radar with no part in the descent, and a flaw in an interface document.
+The computer had more work waiting than it had places to keep it. [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) sets out why that can happen on this computer at all. On the day, two things filled the places: the angle counters of a radar with no part in the descent, and a flaw in an interface document.
 
 Over the next four and a half minutes the computer raised five alarms: 1202, 1202, 1201, 1202, 1202. Each time it cleared its queue of jobs, restarted the work that had been marked as essential, and went on steering. *Eagle* landed at 4:17:40 PM.
 
@@ -156,7 +156,7 @@ The 31 seconds between the first alarm and Duke's Go belonged to Mission Control
 
 Garman's handwritten list was the human copy of decisions written into the program before launch. Every alarm code already had its answer, from carrying on to giving up.
 
-Each alarm led into a software restart ([Math Against the Clock](16-math-against-the-clock.md) explains what one keeps and what it drops). Displays the crew had asked the computer to keep refreshing were not brought back. The restart switches them off on purpose ([FRESH_START_AND_RESTART.agc, line 559](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559)),[^monsave] which is why the crew saw Noun 68 vanish and the display fall back to Noun 63. With the stubs and the display gone, the load fell below the drain. Eyles: "the problem fixed itself." Then Aldrin called the display up again, and with it the overload returned: the second 1202 came at 102:39:02.
+Each alarm led into a software restart ([How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) explains what one keeps and what it drops). Displays the crew had asked the computer to keep refreshing were not brought back. The restart switches them off on purpose ([FRESH_START_AND_RESTART.agc, line 559](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559)),[^monsave] which is why the crew saw Noun 68 vanish and the display fall back to Noun 63. With the stubs and the display gone, the load fell below the drain. Eyles: "the problem fixed itself." Then Aldrin called the display up again, and with it the overload returned: the second 1202 came at 102:39:02.
 
 [^monsave]: The line reads `TS MONSAVE # KILL MONITOR` ([FRESH_START_AND_RESTART.agc, line 559](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559)).
 
@@ -220,7 +220,7 @@ All five model alarms fall within about 12 seconds of the record, and none comes
 
 Now the code. Take the model's first alarm, a 1201 at 38:18, against the flight's 1202 at 38:22.
 
-**1. Where do the two codes come from?** From two searches in the job scheduler: five VAC areas, then eight core sets. Run out of the first and the code gives up with 1201; run out of the second, 1202 ([Math Against the Clock](16-math-against-the-clock.md) shows the code).
+**1. Where do the two codes come from?** From two searches in the job scheduler: five VAC areas, then eight core sets. Run out of the first and the code gives up with 1201; run out of the second, 1202 ([How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) shows the code).
 
 **2. Who needs what?** A navigation pass holds one of each. A small job, such as a display, holds only a core set.
 
@@ -327,5 +327,5 @@ A programmer who found a hole in the jet monitor, judged it "QUITE REMOTE, BUT N
 - Jack Garman, [NASA Johnson Space Center oral history](https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf), 27 March 2001. <!-- UNVERIFIED (fact-check 2026-12-03): not re-read (archive.org refuses automated fetching); spot-check by hand. -->
 - Don Eyles, ["Tales from the Lunar Module Guidance Computer"](https://www.doneyles.com/LM/Tales.html), 2004.
 - Apollo Lunar Surface Journal, [Apollo 11 landing transcript and commentary](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html).
-- Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md), [Math Against the Clock](16-math-against-the-clock.md), [Carry On](12-carry-on.md), [The Only Way Home](13-the-only-way-home.md).
+- Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md), [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md), [Carry On](12-carry-on.md), [The Only Way Home](13-the-only-way-home.md).
 - Luminary099 source (Virtual AGC transcription), [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit b2608ca; file names and line links are that commit's.

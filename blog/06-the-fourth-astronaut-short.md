@@ -41,7 +41,7 @@ Four tricks made a Moon landing fit:
 - No operating system of the kind you know: no files, no disk and no screen, just a small scheduler that ran jobs by priority (section 4).
 - About a third of the code (35% of the lunar module's instructions, 43% of the command module's) was written in a compact made-up language for vector math ([A Computer Inside the Computer](09-computer-inside.md)).
 - Jobs took turns in the same words of the 4 KB of working memory ([Travel tips! How to visit the Moon when your memory budget says no!](08-many-tenants.md)).
-- Numbers were fractions with the binary point placed by hand ([Every Bit Had a Price](15-every-bit-had-a-price.md)), and every step was timed ([Math Against the Clock](16-math-against-the-clock.md)).
+- Numbers were fractions with the binary point placed by hand ([Every Bit Had a Price](15-every-bit-had-a-price.md)), and every step was timed ([How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md)).
 
 The machine did about 40,000 additions a second, one every 23.4 microseconds. It weighed about 32 kg (70 lb) and drew about 55 W. Those figures are from MIT's own account, R-700 Vol. III, Table 2-I (p. 27).
 
@@ -69,7 +69,7 @@ The AGC was the brain of a larger system, the primary guidance, navigation and c
 
 ## 4. What it did all day
 
-The AGC sat in the middle of a loop. It read the sensors, did the math, commanded the engines and thrusters, showed the crew what it was doing, and did it all again, on a fixed beat. In powered flight that beat was two seconds long, and [Math Against the Clock](16-math-against-the-clock.md) shows how much work had to fit inside it.
+The AGC sat in the middle of a loop. It read the sensors, did the math, commanded the engines and thrusters, showed the crew what it was doing, and did it all again, on a fixed beat. In powered flight that beat was two seconds long, and [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) shows how much work had to fit inside it.
 
 The programs ran as jobs, picked by priority. Short tasks due at a set time went on a waitlist, like an alarm clock. After a restart, protected jobs picked up again from their last saved restart point.
 

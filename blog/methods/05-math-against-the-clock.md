@@ -1,9 +1,9 @@
 ---
-title: "How we measured: Math Against the Clock"
+title: "How we measured: How Apollo 11's Computer Budgeted Its Time"
 subtitle: "Methods for post 5: timing arithmetic, the checkpoint count, and what the scheduler emulator assumes"
 ---
 
-> **Draft.** Methods for [Math Against the Clock](../16-math-against-the-clock.md). Series-wide rules are on [How we measured](index.md). Code is Luminary 099 unless marked.
+> **Draft.** Methods for [How Apollo 11's Computer Budgeted Its Time](../16-math-against-the-clock.md). Series-wide rules are on [How we measured](index.md). Code is Luminary 099 unless marked.
 
 ## Timing arithmetic
 

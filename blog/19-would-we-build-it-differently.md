@@ -43,12 +43,12 @@ Spoiler: they walked the unpaved paths we now run on.
 
 ## Scheduling: priority, with the timetable coming back
 
-The lunar module's computer ran two kinds of work ([Math Against the Clock](16-math-against-the-clock.md) has the details). Short *tasks* started on a hardware timer. Longer *jobs* ran by priority under a part of the program called the Executive, and gave way only at points where their code checked for a waiting switch. Where two jobs could not safely share working memory, the program made the second one wait.
+The lunar module's computer ran two kinds of work ([How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) has the details). Short *tasks* started on a hardware timer. Longer *jobs* ran by priority under a part of the program called the Executive, and gave way only at points where their code checked for a waiting switch. Where two jobs could not safely share working memory, the program made the second one wait.
 
 <details class="curious">
 <summary>For the curious: one lock in the flown program, and how it could stall</summary>
 
-**1. Where is it?** The orbit routine's entrances use a lock called `INTSTALL`. [Math Against the Clock](16-math-against-the-clock.md) shows its code: a test of two bits in a flag word, then a claim that sets them.
+**1. Where is it?** The orbit routine's entrances use a lock called `INTSTALL`. [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) shows its code: a test of two bits in a flag word, then a claim that sets them.
 
 **2. What does it do to a second caller?** It puts the second caller to sleep. When the first is done, INTWAKE wakes every job waiting on the lock and releases it ([INTEGRATION_INITIALIZATION.agc, lines 792-799 and 824-834](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTEGRATION_INITIALIZATION.agc#L792-L834)).
 
@@ -62,7 +62,7 @@ A modern flight computer runs a real-time operating system that does the same jo
 
 The bigger change runs the other way. Modern flight software leans further toward a fixed timetable, in which every piece of work gets a fixed slot in a fixed cycle.
 
-MIT's Hal Laning, who designed the Executive, avoided a fixed timetable. Even so, the flown program mixed the two, with navigation tied to a two-second beat and everything else by rank ([Math Against the Clock](16-math-against-the-clock.md), "Timetable or priority").
+MIT's Hal Laning, who designed the Executive, avoided a fixed timetable. Even so, the flown program mixed the two, with navigation tied to a two-second beat and everything else by rank ([How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md), "Timetable or priority").
 
 <details class="curious">
 <summary>For the curious: timetables today, and the theory that came later</summary>
@@ -99,7 +99,7 @@ Every one of the 2,048 words of writable memory had owners decided before flight
 8 core sets × 12 words = 96 words  
 5 VAC areas × (43 + 1) words = 220 words
 
-That is 316 of the 2,048 words of writable memory, about 15%, set aside so that up to eight jobs could exist at once, running, waiting or asleep. A ninth job was alarm 1202; a sixth VAC area, alarm 1201. [Math Against the Clock](16-math-against-the-clock.md) shows the two searches that hand them out.
+That is 316 of the 2,048 words of writable memory, about 15%, set aside so that up to eight jobs could exist at once, running, waiting or asleep. A ninth job was alarm 1202; a sixth VAC area, alarm 1201. [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) shows the two searches that hand them out.
 
 </details>
 
@@ -114,7 +114,7 @@ The lunar module could restart itself two ways. Its hardware could force a resta
 <details class="curious">
 <summary>For the curious: the two kinds of restart</summary>
 
-**1. What made the hardware restart?** A 1971 MIT memo lists eight conditions, among them a parity failure in memory, "TC TRAP" (a program caught jumping to itself) and the "Night Watchman" ("NEWJOB register not tested within a specified interval") ([LUMINARY Memo #225](https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf), 8 July 1971). The Night Watchman is a watchdog, and the test it watches for is the same `CCS NEWJOB` that lets jobs take turns ([Math Against the Clock](16-math-against-the-clock.md)).
+**1. What made the hardware restart?** A 1971 MIT memo lists eight conditions, among them a parity failure in memory, "TC TRAP" (a program caught jumping to itself) and the "Night Watchman" ("NEWJOB register not tested within a specified interval") ([LUMINARY Memo #225](https://www.ibiblio.org/apollo/Documents/LUM225-PV_text.pdf), 8 July 1971). The Night Watchman is a watchdog, and the test it watches for is the same `CCS NEWJOB` that lets jobs take turns ([How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md)).
 
 **2. Where does a hardware restart land?** At a fixed address, headed "COMES HERE FROM LOCATION 4000, GOJAM." Its first instruction counts the restart: `GOPROG INCR REDOCTR # ADVANCE RESTART COUNTER.` ([FRESH_START_AND_RESTART.agc, lines 212-215](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L212-L215)).
 
