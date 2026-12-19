@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 484" font-family="system-ui, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+<title id="t">What each orbit routine cost, in seconds of computing</title>
+<desc id="d">Horizontal bars of the prices the routines state in their own header comments. Apsides costs 0.10 seconds, time-theta 0.29 and time-radius 0.36, each a single fixed price. Kepler costs 0.21 seconds for one try and 1.79 seconds at its cap of twenty. Lambert costs 0.38 seconds for one try, 1.20 seconds at the five tries it gets while the navigation beat is running, and 4.27 seconds at the twenty it gets when the beat is off. A line marks the two seconds of clock time between navigation passes. Only Lambert at twenty tries crosses it, at more than twice the beat.</desc>
+<rect width="720" height="484" fill="#ffffff"/>
+<text x="16" y="34" fill="#1f1f1f" font-size="19" font-weight="700">The routines priced themselves, in seconds</text>
+<text x="16" y="58" fill="#5f5f5f" font-size="14">Each price is the routine’s own header comment. One costs more than twice the beat it shared.</text>
+<line x1="390.8" x2="390.8" y1="78" y2="398" stroke="#1f1f1f" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="396.8" y="72" fill="#1f1f1f" font-size="14" font-weight="700">one navigation beat</text>
+<text x="396.8" y="90" fill="#5f5f5f" font-size="14">2 s of clock time</text>
+<text x="16" y="100" fill="#5f5f5f" font-size="14">One price, every time</text>
+<text x="184" y="125" text-anchor="end" fill="#1f1f1f" font-size="14">Apsides</text>
+<rect x="196" y="108" width="10.0" height="24" rx="3" fill="#2563c9"><title>Apsides: 0.103 s — How high and how low does this orbit go?</title></rect>
+<text x="214.0" y="125" fill="#1f1f1f" font-size="14" font-weight="400" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">0.10 s</text>
+<text x="184" y="159" text-anchor="end" fill="#1f1f1f" font-size="14">Time-theta</text>
+<rect x="196" y="142" width="28.4" height="24" rx="3" fill="#2563c9"><title>Time-theta: 0.292 s — How long to travel this far around the orbit?</title></rect>
+<text x="232.4" y="159" fill="#1f1f1f" font-size="14" font-weight="400" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">0.29 s</text>
+<text x="184" y="193" text-anchor="end" fill="#1f1f1f" font-size="14">Time-radius</text>
+<rect x="196" y="176" width="35.4" height="24" rx="3" fill="#2563c9"><title>Time-radius: 0.363 s — How long to reach this distance from the center?</title></rect>
+<text x="239.4" y="193" fill="#1f1f1f" font-size="14" font-weight="400" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">0.36 s</text>
+<text x="16" y="218" fill="#5f5f5f" font-size="14">A price for each try</text>
+<text x="184" y="243" text-anchor="end" fill="#1f1f1f" font-size="14">Kepler, 1 try</text>
+<rect x="196" y="226" width="20.4" height="24" rx="3" fill="#2563c9"><title>Kepler, 1 try: 0.209 s — Where will the spacecraft be after this much time?</title></rect>
+<text x="224.4" y="243" fill="#1f1f1f" font-size="14" font-weight="400" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">0.21 s</text>
+<text x="184" y="277" text-anchor="end" fill="#1f1f1f" font-size="14">Kepler, 20 tries</text>
+<rect x="196" y="260" width="173.9" height="24" rx="3" fill="#2563c9"><title>Kepler, 20 tries: 1.786 s — Kepler’s own cap: it takes what it has and stops</title></rect>
+<text x="377.9" y="277" fill="#1f1f1f" font-size="14" font-weight="400" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">1.79 s</text>
+<text x="184" y="311" text-anchor="end" fill="#1f1f1f" font-size="14">Lambert, 1 try</text>
+<rect x="196" y="294" width="36.9" height="24" rx="3" fill="#2563c9"><title>Lambert, 1 try: 0.379 s — What velocity gets me there in this much time?</title></rect>
+<text x="240.9" y="311" fill="#1f1f1f" font-size="14" font-weight="400" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">0.38 s</text>
+<text x="184" y="345" text-anchor="end" fill="#1f1f1f" font-size="14">Lambert, 5 tries</text>
+<rect x="196" y="328" width="116.8" height="24" rx="3" fill="#2563c9"><title>Lambert, 5 tries: 1.199 s — The cap while SERVICER’s two-second beat is running</title></rect>
+<text x="320.8" y="345" fill="#1f1f1f" font-size="14" font-weight="400" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">1.20 s</text>
+<text x="184" y="379" text-anchor="end" fill="#1f1f1f" font-size="14">Lambert, 20 tries</text>
+<rect x="196" y="362" width="416.3" height="24" rx="3" fill="#b3261e"><title>Lambert, 20 tries: 4.274 s — The cap with the beat off, and the promise in the header</title></rect>
+<text x="620.3" y="379" fill="#1f1f1f" font-size="14" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">4.27 s</text>
+<line x1="196" x2="644" y1="398" y2="398" stroke="#e4e4e4"/>
+<line x1="196.0" x2="196.0" y1="398" y2="404" stroke="#5f5f5f"/><text x="196.0" y="422" text-anchor="middle" fill="#5f5f5f" font-size="14">0 s</text>
+<line x1="293.4" x2="293.4" y1="398" y2="404" stroke="#5f5f5f"/><text x="293.4" y="422" text-anchor="middle" fill="#5f5f5f" font-size="14">1 s</text>
+<line x1="390.8" x2="390.8" y1="398" y2="404" stroke="#5f5f5f"/><text x="390.8" y="422" text-anchor="middle" fill="#5f5f5f" font-size="14">2 s</text>
+<line x1="488.2" x2="488.2" y1="398" y2="404" stroke="#5f5f5f"/><text x="488.2" y="422" text-anchor="middle" fill="#5f5f5f" font-size="14">3 s</text>
+<line x1="585.6" x2="585.6" y1="398" y2="404" stroke="#5f5f5f"/><text x="585.6" y="422" text-anchor="middle" fill="#5f5f5f" font-size="14">4 s</text>
+<text x="16" y="452" fill="#5f5f5f" font-size="14">Computing time on an otherwise idle machine. Every price in the code says “approximately”.</text>
+<text x="16" y="472" fill="#5f5f5f" font-size="14">Source: the header comments of CONIC_SUBROUTINES.agc in Luminary 099 (Virtual AGC b2608ca).</text>
+</svg>
