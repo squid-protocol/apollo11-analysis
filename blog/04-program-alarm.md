@@ -1,6 +1,6 @@
 ---
-title: "Program Alarm"
-subtitle: "Why did the computer raise five alarms, and why did it keep flying?"
+title: "Landing on the Moon during a Memory Flush"
+subtitle: "Don't the let small things, like memory overflow, stop your lunar visit"
 ---
 
 <!--
@@ -42,20 +42,20 @@ METHODS PAGE (moved out of the body):
 
 <small>[ASSEMBLY_AND_OPERATION_INFORMATION.agc, line 976](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L976)</small>
 
-The computer had more work waiting than it had places to keep it. [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) sets out why that can happen on this computer at all. On the day, two things filled the places: the angle counters of a radar with no part in the descent, and a flaw in an interface document.
+The computer had more work waiting than it had slots to keep it. [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) sets out why that can happen on this computer at all. During lunar descent, two things filled all the slots: the angle counters of a radar with no part in the descent, and a flaw in an interface document.
 
 Over the next four and a half minutes the computer raised five alarms: 1202, 1202, 1201, 1202, 1202. Each time it cleared its queue of jobs, restarted the work that had been marked as essential, and went on steering. *Eagle* landed at 4:17:40 PM.
 
-The computer had been told long before the flight to keep going through an overload like this one. Whether to let it was a call for people, and it fell to a guidance officer in Houston.
+The computer had been programmed long before the flight to keep going through 1202 overloads. It was left to the people in Houston if this should warrant an abort. 
 
-Keep one question in mind as you read: would you have signed off on this flight?
+Keep one question in mind as you read: would you have signed off on this flight? [[vague, like the whole mission or just the 1202 okay?]]
 
 <figure>
 <img src="img/04-dsky-nasa.jpg" width="60%" alt="An Apollo display and keyboard unit: warning lamps at upper left, unlit number displays at upper right, a keypad of 19 keys below.">
 <figcaption>The display and keyboard (DSKY) where the alarm codes appeared; the PROG lamp is among the warning lamps at upper left. This unit flew in NASA's F-8 fly-by-wire test aircraft, not on Apollo 11. Photo: NASA/Dennis Taylor, public domain (<a href="https://commons.wikimedia.org/wiki/File:Apollo_display_and_keyboard_unit_(DSKY)_used_on_F-8_DFBW_DVIDS683588.jpg">source</a>).</figcaption>
 </figure>
 
-## A radar with nothing to do
+## What went wrong in the system
 
 The lunar module carried two radars. The landing radar measured height and speed over the ground. The rendezvous radar was for finding the command module again after the landing, and it had no part in the descent. It was switched on so that it would be warm if the crew had to abort back to orbit. Its mode switch sat away from the computer-controlled setting, in AUTO or SLEW, in Eyles's words "simply to keep the antenna from moving uselessly".
 
@@ -162,7 +162,7 @@ Each alarm led into a software restart ([How Apollo 11's Computer Budgeted Its T
 
 ## Act two: approach
 
-At high gate, 102:41:32, the landing program changed to P64, the approach phase, in which the crew could move the landing site. P64's new logic left less than 10% spare even with no display on the screen (Eyles).
+At high gate [[what does that mean]], 102:41:32, the landing program changed to P64, the approach phase, in which the crew could move the landing site. P64's new logic left less than 10% spare even with no display on the screen (Eyles).
 
 | Mission time | Eastern | What happened |
 |---|---|---|
@@ -243,7 +243,7 @@ Now the code. Take the model's first alarm, a 1201 at 38:18, against the flight'
 
 ## Afterward
 
-Two checklist changes protected the ascent from the Moon. The rendezvous radar stayed off during the firing, and the computer stopped producing altitude data for telemetry, "to prevent computer overload during ascent, as had occurred during descent" (Mission Report §13.1, p. 13-1).
+[[abrupt like for Apollo 11, they did this or Apollo 12]] Two checklist changes protected the ascent from the Moon. The rendezvous radar stayed off during the firing, and the computer stopped producing altitude data for telemetry, "to prevent computer overload during ascent, as had occurred during descent" (Mission Report §13.1, p. 13-1).
 
 The software gained a check: if the radar switch was not in its computer setting, zero the radar's counters. Eyles wrote the change request three days after the landing, and it flew four months later.[^pcr848]
 
@@ -281,9 +281,9 @@ Follow `NORRGMON` once with the switch away from the computer setting, and once 
 
 [^pcr848]: PCR 848, "Prevent RR ECDUs from Stealing LGC Memory Cycles", dated 23 July 1969. Apollo 12's program is Luminary 116. The same lines are in Luminary 131, the first release for Apollo 13 (December 1969).
 
-Today, a 10% margin on compute is considered bad. It is the kind of number that parks a project, in reports that say things like "the technology does not yet support the goals" or "the risk to human life and mission success is unacceptable". After reading this story and really taking it in, I am on the fence. I am not sure I would have signed off on Apollo 11. While the crew was descending to the Moon, their computer was in effect shouting, "I have more work than I have time for, and nowhere left to write down what you want me to do, so I am going to restart."
+Today, a 10% safety margin on compute is considered bad. It is the kind of number that parks a project, with statements like "the technology does not yet support the goals" or "the risk to human life is unacceptable". While the crew was descending to the Moon, their computer was half-breath away from shouting, "I have more work than I have time for, and nowhere left to write down what you want me to do, so I am going to restart." After reading this story and really taking it in, I am on the fence. A 10% safety margin during landing!? That is intense. I am not sure I would have signed off on Apollo 11. 
 
-But the MIT Instrumentation Laboratory had prepared for this. The radar's drain was in nobody's plan for the landing, but a computer out of room was a known case, and its answer was already written. Nobody in the cockpit had known what a 1202 was, but the program did. The programmers had settled it long before. So *Eagle* kept flying, and landed.
+But the MIT Instrumentation Laboratory had prepared for this. They understood the limits of the hardware and prepared for it. This is the type of engineering that requires you to use your hardware to its limits. This is what makes the Apollo mission series so impressive. Nobody in the cockpit had known what a 1202 was, but the program did. The programmers had settled it long before. So *Eagle* kept flying, and landed.
 
 ---
 
