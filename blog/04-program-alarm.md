@@ -139,7 +139,7 @@ The pass is not finished when `READACCS` books the next one. It becomes a stub, 
 
 <figure class="scroll-x">
 <img src="img/04-spare-time.svg" width="100%" alt="Chart of the Apollo 11 landing from ignition at 4:05 PM Eastern to touchdown at 4:17:40 PM. One line shows the computer's work plus the rendezvous radar's drain as a share of every two seconds. It runs under 98% through most of braking, reaches about 100% when landing-radar data arrives, and steps up to 103% or more at about 4:10 PM, when Aldrin calls up his radar display. It stays above the 100% line through P64. The five alarms (1202, 1202, 1201, 1202, 1202) all fall in that stretch. In P66, with Armstrong flying, the load eased and no alarm followed.">
-<figcaption>How much of every two seconds the landing needed: the computer's own work plus the 13% the radar was taking. Above the 100% line there is more work than time, and that is where all five alarms fall. The levels are Eyles's estimates, drawn as bounds, and the moment Aldrin called up the display is approximate.</figcaption>
+<figcaption>How much of every two seconds the landing needed: the computer's own work plus the 13% the radar was taking. Above the 100% line there is more work than time, and that is where all five alarms fall. The levels are Eyles's estimates, drawn as bounds, and the moment Aldrin called up the display is approximate. The line leaves out the lulls after the first two alarms, when the restart dropped his display and the load fell back to about 100%.</figcaption>
 </figure>
 
 | Mission time | Eastern | What happened |
