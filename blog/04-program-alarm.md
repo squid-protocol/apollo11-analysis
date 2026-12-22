@@ -1,6 +1,6 @@
 ---
 title: "Landing on the Moon during a Memory Flush"
-subtitle: "Don't the let small things, like memory overflow, stop your lunar visit"
+subtitle: "Don't let small things, like memory overflow, stop your lunar visit"
 ---
 
 <!--
@@ -46,9 +46,9 @@ The computer had more work waiting than it had slots to keep it. [How Apollo 11'
 
 Over the next four and a half minutes the computer raised five alarms: 1202, 1202, 1201, 1202, 1202. Each time it cleared its queue of jobs, restarted the work that had been marked as essential, and went on steering. *Eagle* landed at 4:17:40 PM.
 
-The computer had been programmed long before the flight to keep going through 1202 overloads. It was left to the people in Houston if this should warrant an abort. 
+The computer had been programmed long before the flight to keep going through 1202 overloads. Whether one should call off the landing was left to the people in Houston.
 
-Keep one question in mind as you read: would you have signed off on this flight? [[vague, like the whole mission or just the 1202 okay?]]
+Keep one question in mind as you read. Suppose it is the week before launch, and you know how little time this computer will have to spare on the way down. Would you have signed off on the landing?
 
 <figure>
 <img src="img/04-dsky-nasa.jpg" width="60%" alt="An Apollo display and keyboard unit: warning lamps at upper left, unlit number displays at upper right, a keypad of 19 keys below.">
@@ -162,7 +162,7 @@ Each alarm led into a software restart ([How Apollo 11's Computer Budgeted Its T
 
 ## Act two: approach
 
-At high gate [[what does that mean]], 102:41:32, the landing program changed to P64, the approach phase, in which the crew could move the landing site. P64's new logic left less than 10% spare even with no display on the screen (Eyles).
+*High gate* was the name for the point, about 7,400 feet up, where braking ended and the approach began. *Eagle* reached it at 102:41:32 and pitched forward, and the crew could see the ground ahead. The landing program changed to P64, the approach phase, in which they could move the landing site. P64's new logic left less than 10% spare even with no display on the screen (Eyles).
 
 | Mission time | Eastern | What happened |
 |---|---|---|
@@ -243,9 +243,9 @@ Now the code. Take the model's first alarm, a 1201 at 38:18, against the flight'
 
 ## Afterward
 
-[[abrupt like for Apollo 11, they did this or Apollo 12]] Two checklist changes protected the ascent from the Moon. The rendezvous radar stayed off during the firing, and the computer stopped producing altitude data for telemetry, "to prevent computer overload during ascent, as had occurred during descent" (Mission Report §13.1, p. 13-1).
+*Eagle* still had to get off the Moon with the same computer and the same radar. While Armstrong and Aldrin rested on the surface, Houston recommended two changes to their checklist for the ascent. The rendezvous radar would stay off during the firing, and the computer would not produce altitude data for telemetry, "to prevent computer overload during ascent, as had occurred during descent" (Mission Report §13.1, p. 13-1).
 
-The software gained a check: if the radar switch was not in its computer setting, zero the radar's counters. Eyles wrote the change request three days after the landing, and it flew four months later.[^pcr848]
+The lasting fix was in the software, and it was too late for Apollo 11. The next crew's program, Apollo 12's, gained a check: if the radar switch was not in its computer setting, zero the radar's counters. Eyles wrote the change request three days after the landing, and it flew four months later.[^pcr848]
 
 <details class="curious">
 <summary>For the curious: how six instructions zero the counters</summary>
@@ -281,9 +281,9 @@ Follow `NORRGMON` once with the switch away from the computer setting, and once 
 
 [^pcr848]: PCR 848, "Prevent RR ECDUs from Stealing LGC Memory Cycles", dated 23 July 1969. Apollo 12's program is Luminary 116. The same lines are in Luminary 131, the first release for Apollo 13 (December 1969).
 
-Today, a 10% safety margin on compute is considered bad. It is the kind of number that parks a project, with statements like "the technology does not yet support the goals" or "the risk to human life is unacceptable". While the crew was descending to the Moon, their computer was half-breath away from shouting, "I have more work than I have time for, and nowhere left to write down what you want me to do, so I am going to restart." After reading this story and really taking it in, I am on the fence. A 10% safety margin during landing!? That is intense. I am not sure I would have signed off on Apollo 11. 
+Today, a 10% safety margin on compute is considered bad. It is the kind of number that parks a project, with statements like "the technology does not yet support the goals" or "the risk to human life is unacceptable". While the crew was descending to the Moon, their computer was half a breath away from shouting, "I have more work than I have time for, and nowhere left to write down what you want me to do, so I am going to restart." After reading this story and really taking it in, I am on the fence. A 10% safety margin, during a landing!? That is intense. I am not sure I would have signed off on Apollo 11.
 
-But the MIT Instrumentation Laboratory had prepared for this. They understood the limits of the hardware and prepared for it. This is the type of engineering that requires you to use your hardware to its limits. This is what makes the Apollo mission series so impressive. Nobody in the cockpit had known what a 1202 was, but the program did. The programmers had settled it long before. So *Eagle* kept flying, and landed.
+But the MIT Instrumentation Laboratory had prepared for this. They knew the limits of their hardware, and they planned for the day it reached them. This is engineering that uses the hardware right up to its limits, and it is why the Apollo missions impress me so much. Nobody in the cockpit had known what a 1202 was, but the program did. The programmers had settled it long before. So *Eagle* kept flying, and landed.
 
 ---
 
