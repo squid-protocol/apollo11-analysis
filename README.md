@@ -77,7 +77,7 @@ spans, links and body shapes to the earlier scans at engine d8f2a8175d.
 Article shells with prose, facts, data and the interactives: see [`blog/`](blog/README.md). Numbering: 01 is the symmetry article (`article.md`), 02 is Mathematics Against the Clock, then: Rebuild with `python3 -I tools/build_blog.py .`
 
 - [Math in Slices](blog/03-math-in-slices.md): how the AGC shared one processor, what 1201 and 1202 mean, Kepler math in slices, and the priority-versus-timetable design choice. Interactive: the scheduler emulator.
-- [Program Alarm](blog/04-program-alarm.md): the Apollo 11 landing second by second, with the landing replay.
+- [Landing on the Moon during a Memory Flush](blog/04-program-alarm.md): the plan for a computer that runs out of room, and the Apollo 11 landing that needed it, with the landing replay.
 
 ## License
 

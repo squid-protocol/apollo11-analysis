@@ -240,14 +240,15 @@ burn that lowers Eagle’s orbit toward the landing site.</p>
 <p><strong>6. Powered descent: MET 102:33:05, 4:05 PM.</strong> The
 lunar module runs P63 (braking), P64 (approach) and P66 (rate of
 descent), with program alarms 1202 and 1201 on the way down. The story
-of those alarms is <a href="04-program-alarm.html">Program Alarm</a>. The
-landing radar measures the height above the surface, and the computer
-blends the radar’s readings into its own estimate and puts the result in
-front of the crew. While braking, the DSKY shows V06 N63: the
-spacecraft’s speed, how fast it is coming down, and the computer’s
-altitude. In the approach, V06 N64 swaps the speed for the landing point
-angle, which tells the commander where to look through the markings on
-his window to see the spot the computer is steering for (<a
+of those alarms is <a href="04-program-alarm.html">Landing on the Moon
+during a Memory Flush</a>. The landing radar measures the height above
+the surface, and the computer blends the radar’s readings into its own
+estimate and puts the result in front of the crew. While braking, the
+DSKY shows V06 N63: the spacecraft’s speed, how fast it is coming down,
+and the computer’s altitude. In the approach, V06 N64 swaps the speed
+for the landing point angle, which tells the commander where to look
+through the markings on his window to see the spot the computer is
+steering for (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L860-L895">LUNAR_LANDING_GUIDANCE_EQUATIONS.agc:860-895</a>;
 nouns 63 and 64 in the <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L418-L423">noun
@@ -429,8 +430,8 @@ keyed:</p>
 <p>Verb 16 is “monitor decimal”, which updates the display about once a
 second. Noun 68 is “slant range to landing site”, shown with time to go
 in the braking phase and the difference between the radar’s altitude and
-the computer’s. <a href="04-program-alarm.html">Program Alarm</a> tells
-what that display meant on the way down.</p>
+the computer’s. <a href="04-program-alarm.html">Landing on the Moon during
+a Memory Flush</a> tells what that display meant on the way down.</p>
 <p>The computer used the same grammar to talk back. When it needed the
 crew, it <strong>flashed</strong> a verb and noun: verb 50, “PLEASE
 PERFORM”, or verb 99, “PLEASE ENABLE ENGINE” (Luminary 099’s verb list,

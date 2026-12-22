@@ -95,7 +95,7 @@ Figure 3 shows the same thing file by file: how many routine names each file sha
 
 Most of the files near the top belong to the operating system. There, 19 files share 90% or more of their routine names: the Executive (which runs jobs), the Waitlist (which runs timed tasks), the interpreter, Pinball, restarts and the self-check. A few small mission programs, such as Stable Orbit (P38-P39), share as much. Most of the files at the bottom are mission programs: rendezvous (P20-P25), engine burns (P40-P47), star alignment (P51-P53).
 
-The code lines agree. Take Pinball, the program that ran the keyboard and little display through which Buzz Aldrin kept asking *Eagle*'s computer for numbers during the landing ([Program Alarm](04-program-alarm.md) tells that story). *Columbia*'s computer ran Pinball too, with the same keys, the same "verb and noun" grammar and almost the same code. Pinball's main file has 243 routines in the lunar module and 242 in the command module. Of its 2,460 lines of code, 96.5% are the same in both, in the same order.
+The code lines agree. Take Pinball, the program that ran the keyboard and little display through which Buzz Aldrin kept asking *Eagle*'s computer for numbers during the landing ([Landing on the Moon during a Memory Flush](04-program-alarm.md) tells that story). *Columbia*'s computer ran Pinball too, with the same keys, the same "verb and noun" grammar and almost the same code. Pinball's main file has 243 routines in the lunar module and 242 in the command module. Of its 2,460 lines of code, 96.5% are the same in both, in the same order.
 
 <!-- EDITOR: Collins was on relay at touchdown ("I was missing all the action", ALSJ 102:58:12); his P22 searches for Eagle began on the next pass (103:06:11). Do not put him at the keyboard at landing. Post 6 (Program Alarm) owns the Noun 68 scene. -->
 
@@ -393,7 +393,7 @@ The code cannot say why MIT built the two programs this way. The record says the
 
 **One thing to learn.** Both spacecraft had the same keyboard, the same display and the same grammar of verbs and nouns, run by a Pinball that is 96.5% the same code. A crewman who could work the computer in one spacecraft could work it in the other.
 
-**One thing to troubleshoot.** The Executive is 98% the same in both programs, the interpreter 99.6% and the self-check 99%. A fault understood in one computer's operating system was understood in the other's. The Executive that ran out of room during *Eagle*'s landing ([Program Alarm](04-program-alarm.md)) was, almost line for line, the Executive in *Columbia*.
+**One thing to troubleshoot.** The Executive is 98% the same in both programs, the interpreter 99.6% and the self-check 99%. A fault understood in one computer's operating system was understood in the other's. The Executive that ran out of room during *Eagle*'s landing ([Landing on the Moon during a Memory Flush](04-program-alarm.md)) was, almost line for line, the Executive in *Columbia*.
 
 **The differences sit where the spacecraft differ.** Each craft's own work is in whole files the other does not have: 21 in the command module's program and 26 in the lunar module's. Inside the shared core, the wiring changed most in the guidance platform and in the rendezvous and burns, the parts that touch each vehicle's own hardware and flight plan, and the joins between parts changed more than the parts.
 

@@ -1,6 +1,6 @@
 ---
 title: "Landing on the Moon during a Memory Flush"
-subtitle: "Don't let small things, like memory overflow, stop your lunar visit"
+subtitle: "Apollo 11's computer ran out of room five times on the way down. Why did it keep flying?"
 ---
 
 <!--
@@ -34,7 +34,7 @@ METHODS PAGE (moved out of the body):
 
 ![Powered descent, Apollo 11, mission time 102:38:22, Sunday 20 July, 4:10 PM EDT, the first 1202. The command module computer (Comanche 055) is alone in orbit, out of the loop; the lunar module computer (Luminary 099) runs P63 braking, then P64 approach, then P66 rate of descent. A red banner reads PROGRAM ALARM 1202.](img/stills/phase-06-alarm.png)
 
-"Program Alarm," Neil Armstrong said. Four seconds later: "It's a 1202." Then, to Houston: "Give us a reading on the 1202 Program Alarm." *Eagle* was a little over seven minutes from the surface of the Moon. Nobody in the cockpit knew what a 1202 was.[^cockpit] The computer's own table of alarms says it in one line:
+"Program Alarm," Neil Armstrong said. Four seconds later: "It's a 1202." Then, to Houston: "Give us a reading on the 1202 Program Alarm." *Eagle* was a little over seven minutes from the surface of the Moon. Nobody in the cockpit knew what a 1202 was. The computer's own table of alarms says it in one line:
 
 ```
 # 01202       * EXECUTIVE OVERFLOW - NO CORE SETS               EXEC
@@ -42,28 +42,51 @@ METHODS PAGE (moved out of the body):
 
 <small>[ASSEMBLY_AND_OPERATION_INFORMATION.agc, line 976](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L976)</small>
 
-[^cockpit]: The Apollo Lunar Surface Journal's commentary says the crew had not seen this alarm in simulations. Aldrin, on what the flight controllers had learned about which alarms were Go: "I was not made aware of that."
+The computer had run out of room. It kept each waiting job in a slot, twelve words of memory that held the job's place, and it had eight slots (the code calls them *core sets*). All eight were taken, and another job was asking for one. So the computer flushed its queue of jobs, restarted the work that had been marked as essential, and went on steering. Over four and a half minutes it ran out of room five times. *Eagle* landed at 4:17:40 PM.
 
-The computer had more work waiting than it had slots to keep it in (the code calls these slots *core sets*). [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) sets out why that can happen on this computer at all. During lunar descent, a radar that had no part in the landing was stealing the computer's time, because of a flaw in an interface document. Unfinished jobs piled up until every slot was full.
+Every computer can run out of room. Somebody has to decide beforehand what the machine will do then. For Apollo 11, the programmers at the MIT Instrumentation Laboratory had decided, and a team in Houston had studied their answer. Nobody had told the two men in the cockpit.
 
-Over the next four and a half minutes the computer raised five alarms: 1202, 1202, 1201, 1202, 1202. Each time it flushed its queue of jobs, restarted the work that had been marked as essential, and went on steering. *Eagle* landed at 4:17:40 PM.
+Keep one question in mind as you read. Suppose it is the week before launch. You are told that at the busiest moments of the descent this computer will have only about 10% of its time to spare, and that there is a plan for when it runs out. Would you have signed off on the landing?
 
-The computer had been programmed long before the flight to keep going through overloads like this one. Whether to call off the landing was left to the people in Houston.
+## The plan for running out of room
 
-Keep one question in mind as you read. Suppose it is the week before launch, and you are told that at the busiest moments of the descent this computer will have only about 10% of its time to spare. Nobody has told you about the radar. Would you have signed off on the landing?
+The program that flew had four steps for it:
+
+1. **Notice.** Every new job had to ask for a slot. If the search found none, the computer raised an alarm.
+2. **Flush.** It threw out every job in the queue, however far along it was.
+3. **Restart what matters.** The essential programs left checkpoints as they ran. They picked up again from the last one. Work with no checkpoint was gone.
+4. **Say so.** It lit a warning lamp and kept the alarm's code for the crew to read.
+
+[How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) shows the code behind them. The spacecraft's position, its velocity and every other stored number survived the flush.
+
+Today the slots might be a pool of threads, and the failure an out-of-memory error or a full request queue. The questions haven't changed. How will the machine know it is full, what can it drop, and what has to come back?
+
+### It was built for the unknown
+
+About a year before Apollo 11, writes Don Eyles, one of the landing software's authors, the programmers were asked to write the landing software so that "the computer could literally be turned off and back on without interrupting the landing". The worry was mainly hardware, such as a dip in the power. The software could also restart itself when it did not know how to continue, and a full set of slots was one of those times.
+
+The simulator in Cambridge had a button that forced the computer to restart, and "we sometimes pushed the button randomly, almost hoping for a failure that might lead us to one more bug" (Eyles). Four decades later Netflix became known for the same habit, with [Chaos Monkey](https://github.com/Netflix/chaosmonkey), a program that shuts down its own servers at random.
+
+Jack Garman was one of NASA's computer specialists in Houston. As far as he knew, nobody had ever tested an overload. The restart had been designed for "unknown problems", he said, and "an overload is a perfect example of an unknown problem, and it turns out it did recover" ([Garman oral history](https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf), 2001, p. 23).
+
+### The people had a plan too
+
+Houston's half of the plan came out of a rehearsal that went wrong. In a simulation a few months before the flight, a computer alarm came up, and Steve Bales, the guidance officer, called off the landing when he should not have. Gene Kranz, the flight director, told Garman's group to write down every alarm the computer could raise and what to do about each one (Garman, pp. 21-22).[^sim] They wrote the list by hand and kept it "under the glass on the console".
+
+[^sim]: Garman puts the simulation in May or June 1969. The Apollo Lunar Surface Journal, citing Kranz's book *Failure Is Not an Option*, makes it the final simulation before the mission, and the alarm a 1201.
+
+By Buzz Aldrin's account, the list never reached the crew. He said later that he "was not made aware of that", and called it "a flaw in communications". When the alarm came, "I was very much in the dark" ([Apollo Lunar Surface Journal](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html)).
 
 <figure>
 <img src="img/04-dsky-nasa.jpg" width="60%" alt="An Apollo display and keyboard unit: warning lamps at upper left, unlit number displays at upper right, a keypad of 19 keys below.">
 <figcaption>The display and keyboard (DSKY) where the alarm codes appeared; the PROG lamp is among the warning lamps at upper left. This unit flew in NASA's F-8 fly-by-wire test aircraft, not on Apollo 11. Photo: NASA/Dennis Taylor, public domain (<a href="https://commons.wikimedia.org/wiki/File:Apollo_display_and_keyboard_unit_(DSKY)_used_on_F-8_DFBW_DVIDS683588.jpg">source</a>).</figcaption>
 </figure>
 
-## What went wrong in the system
+## What filled the slots
 
-The lunar module carried two radars. The landing radar measured height and speed over the ground. The rendezvous radar was for finding the command module again after the landing, and it had no part in the descent. It was switched on so that it would be warm if the crew had to abort back to orbit. Its mode switch sat away from the computer-controlled setting, in AUTO or SLEW, in Eyles's words "simply to keep the antenna from moving uselessly".
+The cause was a radar with no part in the landing. The rendezvous radar was for finding the command module again afterward, and it was switched on so that it would be warm if the crew had to abort. Its mode switch sat away from the computer-controlled setting.
 
-Picture two clocks ticking at the same speed but not together. The radar's angle sensors and the computer were like that. With the switch away from its computer setting, the sensors ran on a second power supply, in another box, at the same rate as the computer's own supply but out of step. The document that defined how the two boxes connected required the two supplies to be "frequency locked", and did not say "phase synchronized" (Eyles).
-
-The sensors reported to the computer through counters, and the counters read that mismatch as a nonsense angle. They counted without end, and each count stole a sliver of the computer's time: about 13% in all. The software had no way to see the stolen time. The problem had been found in launch-site testing of an earlier lunar module, LM-3, and written up, "but it was never corrected" (Eyles).
+Picture two clocks ticking at the same speed but not together. With the switch in that position, the radar's angle sensors ran on a different power supply from the computer's, at the same rate but out of step. The document that defined how the two boxes connected required the supplies to be "frequency locked", and did not say "phase synchronized" (Eyles). The computer's counters read the mismatch as a nonsense angle and counted without end. Each count stole a sliver of the computer's time, about 13% in all, and the software had no way to see it. The problem had been found in launch-site testing of an earlier lunar module, LM-3, and written up, "but it was never corrected" (Eyles).
 
 <details class="curious">
 <summary>For the curious: how the counters stole the time</summary>
@@ -93,17 +116,11 @@ Later tests by Grumman, which built the lunar module, found the most it could lo
 
 </details>
 
-## How small the margin was
+The descent could not spare 13%. Every two seconds the computer read its accelerometers, worked out where it was and steered: one navigation pass. By Eyles's estimates, once the landing radar locked on, that work filled about 87% of every two seconds. The margin and the radar's drain were now about level.
 
-The descent ran on a two-second beat. Every two seconds the computer read its accelerometers, worked out where it was and steered: one navigation pass. Whatever was left of the two seconds when that work was done was its spare time, the margin.
+Then Aldrin keyed in Verb 16 Noun 68, his own check on the landing radar, a display that compared the radar's height with the computer's (the keyboard and display are described in [The Fourth Astronaut](06-the-fourth-astronaut.md)). Keeping it fresh was more work. In Eyles's words (LGC is the lunar module's computer), "With a 10% margin and a 13% drain, the LGC simply did not have enough CPU time to perform all the functions that were required."
 
-After the landing radar locked on, the work filled about 87% of every two seconds and left about 13% spare. The rendezvous radar's counters were taking about 13%. These are Eyles's estimates, not measurements, and on them the margin and the drain were about level. The work still fit, with nothing left over.
-
-Then Buzz Aldrin keyed in Verb 16 Noun 68. It was his own check on the landing radar, a display that compared the radar's height with the computer's (the crew's keyboard-and-display unit is described in [The Fourth Astronaut](06-the-fourth-astronaut.md)). Keeping that display fresh was more work. Now the computer's jobs filled 90% or more of every two seconds, and the radar was still taking 13%. Together that is more than 100%. In Eyles's words (LGC is the lunar module's computer), "With a 10% margin and a 13% drain, the LGC simply did not have enough CPU time to perform all the functions that were required."
-
-The display job ran ahead of navigation, so navigation could no longer finish each two-second pass before the next one began.
-
-Each unfinished pass kept its slot while the next one started, and Eyles calls those leftovers "stubs". Within a few beats every slot was taken.
+The display ran ahead of navigation, so navigation could no longer finish one pass before the next began. Each unfinished pass kept its slot. Within a few beats every slot was taken.
 
 <details class="curious">
 <summary>For the curious: one two-second pass, step by step</summary>
@@ -135,60 +152,61 @@ The pass is not finished when `READACCS` books the next one. It becomes a stub, 
 
 </details>
 
-## Act one: braking
+## The plan meets the landing
 
 <figure class="scroll-x">
 <img src="img/04-spare-time.svg" width="100%" alt="Chart of the Apollo 11 landing from ignition at 4:05 PM Eastern to touchdown at 4:17:40 PM. One line shows the computer's work plus the rendezvous radar's drain as a share of every two seconds. It runs under 98% through most of braking, reaches about 100% when landing-radar data arrives, and steps up to 103% or more at about 4:10 PM, when Aldrin calls up his radar display. It stays above the 100% line through P64. The five alarms (1202, 1202, 1201, 1202, 1202) all fall in that stretch. In P66, with Armstrong flying, the load eased and no alarm followed.">
 <figcaption>How much of every two seconds the landing needed: the computer's own work plus the 13% the radar was taking. Above the 100% line there is more work than time, and that is where all five alarms fall. The levels are Eyles's estimates, drawn as bounds, and the moment Aldrin called up the display is approximate. The line leaves out the lulls after the first two alarms, when the restart dropped his display and the load fell back to about 100%.</figcaption>
 </figure>
 
+<details>
+<summary>The landing, minute by minute</summary>
+
 | Mission time | Eastern | What happened |
 |---|---|---|
-| 102:33:05 | 4:05:05 PM | Descent engine ignition; braking program, P63. The rendezvous radar is already draining about 13%. |
+| 102:33:05 | 4:05:05 PM | Descent engine ignition; braking program, P63. The radar is already draining about 13%. |
 | 102:37:51 | 4:09:51 PM | Landing radar data good; spare time falls to about 13%. |
-| ~102:38:05 | ~4:10:05 PM | Aldrin keys Verb 16 Noun 68 (time approximate: "about five minutes into the burn", Eyles). |
-| 102:38:22 | 4:10:22 PM | **First 1202.** The display jumps back to Noun 63. |
-| ~102:38:47 | ~4:10:47 PM | Aldrin calls up Noun 68 again (time approximate, Eyles). |
+| ~102:38:05 | ~4:10:05 PM | Aldrin keys Verb 16 Noun 68 (time approximate, Eyles). |
+| 102:38:22 | 4:10:22 PM | **First 1202.** The restart drops his display. |
+| ~102:38:47 | ~4:10:47 PM | Aldrin calls the display up again (time approximate, Eyles). |
 | 102:38:53 | 4:10:53 PM | Charlie Duke, in Houston: "We're Go on that alarm." |
 | 102:39:02 | 4:11:02 PM | **Second 1202.** |
 | 102:39:14 | 4:11:14 PM | Aldrin: "Same alarm, and it appears to come up when we have a 16/68 up." |
-| 102:39:31 | 4:11:31 PM | The engine throttles down on schedule: guidance is working. |
-
-The 31 seconds between the first alarm and Duke's Go belonged to Mission Control. The call fell to Steve Bales, the 26-year-old guidance officer. He had taken part in a recent review that judged a 1202 acceptable unless it came too often or the trajectory went wrong (Eyles). Behind him, in a back room, sat Jack Garman of NASA and Russ Larson of MIT. In Garman's own account, they kept a handwritten list of every alarm "under the glass on the console". Bales asked, "What is it?" Garman checked the list and told him, "As long as it doesn't reoccur, it's fine". Bales, looking at the rest of the data, made the call ([Garman oral history](https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf), 2001, pp. 21-25). According to Eyles, Larson gave a thumbs-up and later said he had been too scared to form words.
-
-The list existed because of a rehearsal that went wrong. In a simulation a few months before the flight, a computer alarm came up and Bales called off the landing when he should not have. Gene Kranz, the flight director, told Garman's group to write down every alarm the computer could raise and what to do about each one (Garman, pp. 21-22).[^sim] The program had its own answers. Every alarm code already led somewhere, from carrying on to giving up.
-
-[^sim]: Garman puts the simulation in May or June 1969. The Apollo Lunar Surface Journal, citing Kranz's book *Failure Is Not an Option*, makes it the final simulation before the mission, and the alarm a 1201.
-
-Each alarm led into a software restart ([How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) explains what one keeps and what it drops). Displays the crew had asked the computer to keep refreshing were not brought back. The restart switches them off on purpose ([FRESH_START_AND_RESTART.agc, line 559](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559)),[^monsave] which is why the crew saw Noun 68 vanish and the display fall back to Noun 63. With the stubs and the display gone, the work just fit into its two seconds again. Eyles: "the problem fixed itself." Then Aldrin called the display up again, and with it the overload returned: the second 1202 came at 102:39:02.
-
-[^monsave]: The line reads `TS MONSAVE # KILL MONITOR` ([FRESH_START_AND_RESTART.agc, line 559](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559)).
-
-## Act two: approach
-
-*High gate* was the name for the point, a little over 7,000 feet up, where braking ended and the approach began. *Eagle* reached it at 102:41:32 and pitched forward, and the crew could see the ground ahead. The landing program changed to P64, the approach phase, in which they could shift the spot the computer was steering for. P64's new logic left less than 10% spare even with no display on the screen (Eyles).
-
-| Mission time | Eastern | What happened |
-|---|---|---|
-| 102:41:32 | 4:13:32 PM | High gate: approach program, P64. |
+| 102:41:32 | 4:13:32 PM | Approach program, P64. |
 | 102:42:18 | 4:14:18 PM | **1201** (Eyles gives 102:42:17). |
 | 102:42:25 | 4:14:25 PM | Duke: "Roger. 1201 alarm. We're Go. Same type. We're Go." |
 | 102:42:43 | 4:14:43 PM | **1202.** |
 | 102:42:58 | 4:14:58 PM | **1202**, the last, at about 770 feet, sinking 27 feet a second (Eyles). |
-
-The 1201 is the 1202's sibling: "EXECUTIVE OVERFLOW - NO VAC AREAS" ([line 975](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L975)), the same overload, but a different kind of space ran out first. This time removing the display could not help, because there was none. In Eyles's words, "Each time, the software restart flushed the Executive queue but could not shed load."
-
-## Act three: Armstrong flies
-
-| Mission time | Eastern | What happened |
-|---|---|---|
 | 102:43:13 | 4:15:13 PM | Attitude hold: Armstrong takes manual control of the lunar module's attitude to fly past a boulder field (Eyles: 102:43:08, at 650 feet). |
 | 102:43:22 | 4:15:22 PM | Rate-of-descent program, P66 (Eyles: 102:43:20, 430 feet). No more alarms. |
-| 102:44:28 | 4:16:28 PM | Low-fuel light. |
 | 102:45:40 | 4:17:40 PM | **Landing.** Aldrin: "Contact Light." |
-| 102:45:58 | 4:17:58 PM | Armstrong: "Houston, Tranquility Base here. The Eagle has landed." |
 
-The load came off because of how Armstrong chose to fly. Switching the autopilot to attitude hold, Eyles writes, was "easing the computational burden", and in P66 the computer only held the descent rate Armstrong set with a switch (the code's ROD, for rate of descent). The code that hands over to him is four lines:
+</details>
+
+### Braking: the plan works
+
+At 4:10:22 PM came the first 1202. The restart cleared the unfinished passes. It also dropped Aldrin's display, because displays the crew had asked the computer to keep refreshing were switched off on purpose.[^monsave] With both gone, the work just fit into its two seconds again. Eyles: "the problem fixed itself." When Aldrin called the display up again, the overload came back with it, and so did the alarm. He told Houston, "it appears to come up when we have a 16/68 up."
+
+[^monsave]: The line reads `TS MONSAVE # KILL MONITOR` ([FRESH_START_AND_RESTART.agc, line 559](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559)).
+
+Thirty-one seconds passed between the first alarm and the reply from Charlie Duke in Houston, "We're Go on that alarm." The call fell to Bales, who was 26. He had taken part in a recent review that judged a 1202 acceptable unless it came too often or the trajectory went wrong (Eyles). He asked the back room, "What is it?" Garman checked the list and told him, "As long as it doesn't reoccur, it's fine" (Garman, p. 24). Beside Garman, Russ Larson of MIT gave a thumbs-up. He later said he had been too scared to form words (Eyles). Bales looked over the rest of his data and said Go.
+
+### Approach: the plan buys time
+
+A little over 7,000 feet up, at the point called *high gate*, braking ended and the approach began. *Eagle* pitched forward so the crew could see the ground ahead, and the landing program changed to P64, which let them shift the spot the computer was steering for. That new work left less than 10% spare even with no display on the screen (Eyles).
+
+Three alarms came in 40 seconds. The first was a 1201, "EXECUTIVE OVERFLOW - NO VAC AREAS" ([line 975](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L975)), the same overload, except that a different kind of space ran out first. This time there was no display to drop. Everything still running was essential, so the slots filled up again. In Eyles's words, "Each time, the software restart flushed the Executive queue but could not shed load." Each flush bought a few more seconds of steering.
+
+### Armstrong takes the load off
+
+What ended the alarms was the way Armstrong chose to fly. Switching the autopilot to attitude hold, Eyles writes, was "easing the computational burden", and in P66 the computer only held the descent rate Armstrong set with a switch. The last alarm came 2 minutes 42 seconds before touchdown. He flew about the last 2 minutes 20 seconds in P66, with his heart rate as high as 150 beats a minute.[^p66]
+
+[^p66]: The Mission Report's times give 2 minutes 18 seconds in P66; Eyles has 2 minutes 20 seconds. The Mission Report gives Armstrong's heart rate as ranging "from 100 to 150 beats/min during descent" (§12.1); Eyles, reading the report's chart, puts it at 120 to 150 during this stretch.
+
+<details class="curious">
+<summary>For the curious: the four lines that hand over to Armstrong</summary>
+
+ROD is the rate-of-descent switch. Each click changed how fast *Eagle* came down. The landing program looks for a first click, and jumps to P66 if it finds one:
 
 ```
                 CA      RODCOUNT        # NO. HAS THE ROD SWITCH BEEN "CLICKED"?
@@ -199,18 +217,27 @@ The load came off because of how Armstrong chose to fly. Switching the autopilot
 
 <small>[LUNAR_LANDING_GUIDANCE_EQUATIONS.agc, lines 214-217](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L214-L217)</small>
 
-He flew about the last 2 minutes 20 seconds in P66. The last alarm had come 2 minutes 42 seconds before touchdown. His heart rate rose as high as 150 beats a minute.[^p66]
+</details>
 
-[^p66]: The Mission Report's times give 2 minutes 18 seconds in P66; Eyles has 2 minutes 20 seconds. The Mission Report gives Armstrong's heart rate as ranging "from 100 to 150 beats/min during descent" (§12.1); Eyles, reading the report's chart, puts it at 120 to 150 during this stretch.
+<details>
+<summary>Myths, checked</summary>
 
-## Model versus flight
+- **"A telemetry display was left running."** No. Noun 68 was a crew display, keyed in by Aldrin to check the landing radar. The drain came from the rendezvous radar's counters.
+- **"The computer crashed."** No. Each alarm led to a planned restart, and guidance kept running.
+- **"It was a checklist error."** The switch setting was intended; the fault was an interface document that required matching frequency but not phase (Eyles). Eyles, who had once called it a checklist error himself, wrote in 2004 that the switch settings "should not have caused any problem".
+- **"The computer had seven job slots."** The lunar module's program for Apollo 11 had eight; a stale comment in the code still says seven ([Two Spacecraft, One Program](11-two-spacecraft-one-program.md)).
+- **"Houston said Go five times."** The transcript has Duke's explicit Go after the first alarm and after the 1201 ("We're Go. Same type."); the others were acknowledged.
+
+</details>
+
+## Watch it happen
 
 <figure class="scroll-x">
 <a href="../emulator/landing.html"><img src="img/04-landing-replay-still.png" width="100%" alt="The landing replay at 102:38:26, four seconds after the flight's first 1202. The model's strip chart shows navigation (green) filling almost every moment, hardware stealing 13% of the time, and the model's own first alarm, a 1201, at 38:18. The panel shows alarm 1201, one restart, and 1 of 8 job slots in use."></a>
 <figcaption>The replay at 102:38:26. The model's first alarm was a 1201 at 38:18, four seconds before the flight's first alarm, a 1202; the fold below lists all five. Tap the picture to open the replay full screen.</figcaption>
 </figure>
 
-We built a light emulator, a [replay of the descent](../emulator/landing.html), that recreates the computer's limits so you can see them for yourself. Watch the navigation row of its chart fill up as the load builds, and see how close the computer ran to its limit under normal load and under strain. The emulator is not perfect. We set its workload by hand to Eyles's figures and tuned one number to the flight, so it matches the timing of the alarms well, but it calls them all 1201, where the flight had four 1202s. Have fun exploring.
+We built a light emulator, a [replay of the descent](../emulator/landing.html), so you can watch the slots fill and the restarts clear them. The emulator is not perfect. We set its workload by hand to Eyles's figures and tuned one number to the flight, so it matches the timing of the alarms well, but it calls them all 1201, where the flight had four 1202s. Have fun exploring.
 
 <details class="curious">
 <summary>For the curious: how close the replay comes, and why it gets the code wrong</summary>
@@ -231,17 +258,6 @@ Now the code. Take the model's first alarm, a 1201 at 38:18, against the flight'
 **3. What does a 1202 say about that moment?** All eight core sets were in use, and at most five of their jobs could hold a VAC area. So at least three were small jobs holding only a core set. A 1201 says the five VAC areas filled first.
 
 **4. Why can't the model get that right?** Which runs out first depends on how long the small jobs hold their core sets at that instant, and nothing in the code sets those durations. The model's small jobs let go sooner than the flight's did.
-
-</details>
-
-<details>
-<summary>Myths, checked</summary>
-
-- **"A telemetry display was left running."** No. Noun 68 was a crew display, keyed in by Aldrin to check the landing radar. The drain came from the rendezvous radar's counters.
-- **"The computer crashed."** No. Each alarm led to a planned restart, and guidance kept running.
-- **"It was a checklist error."** The switch setting was intended; the fault was an interface document that required matching frequency but not phase (Eyles). Eyles, who had once called it a checklist error himself, wrote in 2004 that the switch settings "should not have caused any problem".
-- **"The computer had seven job slots."** The lunar module's program for Apollo 11 had eight; a stale comment in the code still says seven ([Two Spacecraft, One Program](11-two-spacecraft-one-program.md)).
-- **"Houston said Go five times."** The transcript has Duke's explicit Go after the first alarm and after the 1201 ("We're Go. Same type."); the others were acknowledged.
 
 </details>
 
@@ -293,7 +309,7 @@ Today, a 10% safety margin on compute is considered bad.[^margin] It is the kind
 
 After reading this story and really taking it in, I am on the fence. A 10% safety margin, during a landing!? That is intense. I am not sure I would have signed off on Apollo 11.
 
-But the MIT Instrumentation Laboratory had prepared for a computer that ran out of room. Nobody there had planned for the radar. They did know the limits of their hardware, and they had already written down what the computer should do when it hit one. This is engineering that uses the hardware right up to its limits, and it is why the Apollo missions impress me so much. Nobody in the cockpit had known what a 1202 was, but the program did. So *Eagle* kept flying, and landed.
+But the MIT Instrumentation Laboratory had a plan for a computer that ran out of room. Nobody there had planned for the radar, and the plan never asked why the slots were full. It dropped what could be dropped and brought back what was steering the ship. This is engineering that uses the hardware right up to its limits, and it is why the Apollo missions impress me so much. Nobody in the cockpit had known what a 1202 was, but the program did. So *Eagle* kept flying, and landed.
 
 ---
 
@@ -302,7 +318,7 @@ A programmer who found a hole in the jet monitor, judged it "QUITE REMOTE, BUT N
 
 ## Before publishing
 
-- [ ] Owner call (2026-12-22): title and subtitle. Links in the other posts still say "Program Alarm" until this is settled.
+- [x] 2026-12-22 restructured on the owner's ask around one idea, the plan for running out of room: new section after a shorter opening (Eyles on restart protection and the random restart button; Garman p. 23 on overload never tested; the rehearsal and the list; Aldrin not told, ALSJ); radar and margin sections merged; the three acts merged into one timeline; P66 listing moved to a fold; new subtitle. The timeline is in a fold. Dropped: the throttle-down, low-fuel and Tranquility Base rows, the note that the crew had not seen the alarm in simulations.
 - [x] 2026-12-22 owner's edits polished, the three [notes] answered, seven-reviewer pass applied (blog/reviews/post06-program-alarm-2026-12-22/): slots sentence corrected (the radar stole time, unfinished jobs filled the slots); "flatly" cut (ALSJ: "slightest touch of urgency"); "load fell below the drain" corrected; high gate "a little over 7,000 feet" (Mission Report p. 5-4: 7,129; Eyles: 7,400); Garman's list now has its origin (Garman pp. 21-22) and is no longer called a copy of the program; second ascent change described as a switch setting (Mission Report p. 13-1); model's hand-set workloads disclosed; 10% claim cited to GSFC-STD-1000; "half a breath away" kept for a normal day, with the five alarms after it; the radar drain named as unplanned in the ending.
 - [x] 2026-12-06 owner: the NORRGMON listing was hard to read, so the gap before its comments is narrowed (words unchanged) and a note under it says so.
 - [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): spare-time caption cut to three sentences (the bounds' figures, the arrows note, the Mission Report credit, the P66 note and the script credit dropped); the repeated interface-document sentence cut and Eyles's "should not have caused any problem" moved into the myths fold; the NORRGMON listing and the Hugh B-S credit moved into the NORRGMON fold.
@@ -338,6 +354,7 @@ A programmer who found a hole in the jet monitor, judged it "QUITE REMOTE, BUT N
 - *Apollo 11 Mission Report*, MSC-00171, NASA, 1969: [Table 5-I, lunar descent event times, p. 5-13](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=62); [§16.2.5, computer alarms during descent, pp. 16-12 to 16-13](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=291); [§13.1, checklist changes, p. 13-1](https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf#page=269); §12.1, crew heart rates, pp. 12-1 to 12-2.
 - Jack Garman, [NASA Johnson Space Center oral history](https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf), interviewed by Kevin M. Rusnak, 27 March 2001, pp. 21-25.
 - NASA Goddard Space Flight Center, [*Rules for the Design, Development, and Operation of Flight Systems*, GSFC-STD-1000 Rev. I](https://standards.nasa.gov/system/files/tmp/GSFC-STD-1000RevI_Approved_0.pdf), 2025, Rule 3.07 and Table 3.07-1, pp. 54-55.
+- Netflix, [Chaos Monkey](https://github.com/Netflix/chaosmonkey), project page.
 - Don Eyles, ["Tales from the Lunar Module Guidance Computer"](https://www.doneyles.com/LM/Tales.html), 2004.
 - Apollo Lunar Surface Journal, [Apollo 11 landing transcript and commentary](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html).
 - Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md), [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md), [Carry On](12-carry-on.md), [The Only Way Home](13-the-only-way-home.md).

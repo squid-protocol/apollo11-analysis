@@ -25,7 +25,7 @@ The ascent guidance needs the vehicle's mass before it has any measurements. The
 
 ## The radar for the ascent
 
-"In accordance with ground instructions, the rendezvous radar was placed in the antenna SLEW position with the circuit breakers off for ascent to avoid recurrence of the alarms experienced during descent" (Mission Report, p. 4-17). [Program Alarm](../04-program-alarm.md) tells the descent story.
+"In accordance with ground instructions, the rendezvous radar was placed in the antenna SLEW position with the circuit breakers off for ascent to avoid recurrence of the alarms experienced during descent" (Mission Report, p. 4-17). [Landing on the Moon during a Memory Flush](../04-program-alarm.md) tells the descent story.
 
 ## A size comparison we dropped
 

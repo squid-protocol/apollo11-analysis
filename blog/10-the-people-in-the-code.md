@@ -67,7 +67,7 @@ No comment went into the rope, but the comments stayed in the listings, release 
 | "MANIC RR CDUS" | Apollo 12 ([Luminary 116](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/T4RUPT_PROGRAM.agc#L1280)) | Apollo 15-17 ([Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/T4RUPT_PROGRAM.agc#L1322)) |
 | "DOES ANYONE SEE ANY NEED FOR THIS?" | Apollo 15-17 ([Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L204)) | the same listing |
 
-The Shakespeare passage and the dare in the restart code are in every one of the nine, from Apollo 8 to the last flights. "NUMERO MYSTERIOSO" arrived with the first landing. "MANIC RR CDUS" arrived one flight later, in the fix for the radar counters behind Apollo 11's alarms ([Program Alarm](04-program-alarm.md)). Two of the doubts were removed along the way, and the last program added a new one.
+The Shakespeare passage and the dare in the restart code are in every one of the nine, from Apollo 8 to the last flights. "NUMERO MYSTERIOSO" arrived with the first landing. "MANIC RR CDUS" arrived one flight later, in the fix for the radar counters behind Apollo 11's alarms ([Landing on the Moon during a Memory Flush](04-program-alarm.md)). Two of the doubts were removed along the way, and the last program added a new one.
 
 ## Shared along with the code
 

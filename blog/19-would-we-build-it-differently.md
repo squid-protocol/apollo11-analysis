@@ -109,7 +109,7 @@ Safety-critical code today makes the same choice by rule. Gerard Holzmann's "Pow
 
 ## Recovery: restarts, spares and safe mode
 
-The lunar module could restart itself two ways. Its hardware could force a restart, for instance when a program stopped checking in with a watchdog. Its software could also restart on purpose, keeping every stored number and starting the protected work again from its last checkpoint. During the landing it did so five times, once for each 1201 and 1202 alarm ([Program Alarm](04-program-alarm.md)).
+The lunar module could restart itself two ways. Its hardware could force a restart, for instance when a program stopped checking in with a watchdog. Its software could also restart on purpose, keeping every stored number and starting the protected work again from its last checkpoint. During the landing it did so five times, once for each 1201 and 1202 alarm ([Landing on the Moon during a Memory Flush](04-program-alarm.md)).
 
 <details class="curious">
 <summary>For the curious: the two kinds of restart</summary>

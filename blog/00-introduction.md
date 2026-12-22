@@ -30,7 +30,7 @@ Hardware got better, and most of the bottlenecks that limited the Apollo mission
 
 The posts run in three tracks, each with its own question, and a closing pair holds the methods up against today's practice. Each post takes one piece of its track's question and follows it to an answer. Seven posts have an interactive component for further exploration and understanding.
 
-Not a programmer? Start with the flight. [Program Alarm](04-program-alarm.md) needs nothing from the five posts before it, and you can come back for the machine.
+Not a programmer? Start with the flight. [Landing on the Moon during a Memory Flush](04-program-alarm.md) needs nothing from the five posts before it, and you can come back for the machine.
 
 **The machine.** What was the hardware? What could it do? How did it do it? 
 
@@ -42,7 +42,7 @@ Not a programmer? Start with the flight. [Program Alarm](04-program-alarm.md) ne
 
 **The flight.** What was the computer trusted to decide, and what did it hand back to people?
 
-- [Program Alarm](04-program-alarm.md): why the computer raised five alarms during the landing, and why it kept flying. Try the [landing replay](../emulator/landing.html): watch the scheduler's job slots fill up and each restart clear them.
+- [Landing on the Moon during a Memory Flush](04-program-alarm.md): how the programmers planned for a computer that runs out of room, and how the plan held up when it happened five times during the landing. Try the [landing replay](../emulator/landing.html): watch the scheduler's job slots fill up and each restart clear them.
 - [Carry On](12-carry-on.md): what the computer had been told to do when something failed.
 - [The Only Way Home](13-the-only-way-home.md): what it could do if the one engine off the Moon failed.
 - ["Never Would Happen"](14-never-would-happen.md): whether code should protect astronauts from their own mistakes.

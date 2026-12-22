@@ -138,7 +138,7 @@ The five words from `P40ZOOM` set the throttle counter and connect it to the des
 
 ## The one that struck
 
-One fault on the list did strike, during the landing itself. The rendezvous radar, switched on but not in use, stole the computer's time through the counters that reported its antenna angles, and that lost time is behind the landing's 1201 and 1202 alarms ([Program Alarm](04-program-alarm.md) tells the story). The flown program had no defense. With the radar's mode switch away from its computer setting, revision 99 left the counters running. A change request after the flight, PCR 848, added one: Apollo 12's program zeroes the counters whenever the switch is out of the computer setting.
+One fault on the list did strike, during the landing itself. The rendezvous radar, switched on but not in use, stole the computer's time through the counters that reported its antenna angles, and that lost time is behind the landing's 1201 and 1202 alarms ([Landing on the Moon during a Memory Flush](04-program-alarm.md) tells the story). The flown program had no defense. With the radar's mode switch away from its computer setting, revision 99 left the counters running. A change request after the flight, PCR 848, added one: Apollo 12's program zeroes the counters whenever the switch is out of the computer setting.
 
 ## The one that showed up
 
@@ -236,4 +236,4 @@ Pinball, the keyboard code Aldrin leaned on during the landing, also ran in *Col
 - D. Eyles, LUMINARY Memo #97, "Anomaly 79 Test Data", 16 July 1969: <https://www.ibiblio.org/apollo/Documents/LUM97_text.pdf>.
 - B. McCoy, LUMINARY Memo #108, "LUMINARY 1B is Revision 116", 22 August 1969: <https://www.ibiblio.org/apollo/Documents/LUM108_text.pdf>.
 - MIT/IL Software Anomaly Reports LNY-63 and LNY-64 (C. Schulenberg, 28 April 1969, both citing TRW memo A-201 of 23 April 1969), LNY-79, LNY-81 and LNY-89 (B. McCoy, 23 July 1969): <https://www.ibiblio.org/apollo/Documents/LNY-63.pdf>, <https://www.ibiblio.org/apollo/Documents/LNY-64.pdf>, <https://www.ibiblio.org/apollo/Documents/LNY-79.pdf>, <https://www.ibiblio.org/apollo/Documents/LNY-81.pdf>, <https://www.ibiblio.org/apollo/Documents/LNY-89.pdf>.
-- Mission times: Apollo 11 Mission Report, Table 5-I, as used in [Program Alarm](04-program-alarm.md).
+- Mission times: Apollo 11 Mission Report, Table 5-I, as used in [Landing on the Moon during a Memory Flush](04-program-alarm.md).

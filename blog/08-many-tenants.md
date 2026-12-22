@@ -202,7 +202,7 @@ END-W           EQUALS  W       +162D   # **NEXT AVAILABLE LOC AFTER W MATRIX**
 
 ## Two kinds of sharing
 
-Bank E1 looks almost empty on our map, with 78 of its 256 words used by name in the lunar module (74 in the command module), each by one tenant. Most of the bank holds the restart tables and the five *VAC areas*, scratch spaces that the computer's job scheduler lends to jobs while they run. Nobody names a VAC-area word; a job just gets one. Space lent this way ran out during the Apollo 11 landing, and [Program Alarm](04-program-alarm.md) tells how.
+Bank E1 looks almost empty on our map, with 78 of its 256 words used by name in the lunar module (74 in the command module), each by one tenant. Most of the bank holds the restart tables and the five *VAC areas*, scratch spaces that the computer's job scheduler lends to jobs while they run. Nobody names a VAC-area word; a job just gets one. Space lent this way ran out during the Apollo 11 landing, and [Landing on the Moon during a Memory Flush](04-program-alarm.md) tells how.
 
 In some banks, whole sections, called *overlays*, are laid on top of each other, because the programmers had worked out that their owners never run together. The file numbers them: "******* OVERLAY NUMBER 1 IN EBANK 5 *******" ([line 1353](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L1353)).
 
@@ -223,7 +223,7 @@ Review and simulation did not catch everything the first time. Software anomaly 
 
 </details>
 
-In June 1969 Jack Garman of NASA, who appears in [Program Alarm](04-program-alarm.md), logged one against Luminary revision 99, the program Apollo 11 would fly: "Sharing of erasables between the radar reposition task ... and Noun 73" ([LNY-81](https://www.ibiblio.org/apollo/Documents/LNY-81.pdf)). The report gives the mission effect as "None", and the disposition as "Work around in LUMINARY 1A. Fix in LUMINARY 1B." Apollo 11 flew with a known overlay conflict and a way of working around it, and the fix waited for the next version. Rankin put the cost of all this plainly: "It is a major task to assure that no unforeseen conflicts arise from such intensive usage. Even minor changes in coding dictate comprehensive retesting." (p. 69).
+In June 1969 Jack Garman of NASA, who appears in [Landing on the Moon during a Memory Flush](04-program-alarm.md), logged one against Luminary revision 99, the program Apollo 11 would fly: "Sharing of erasables between the radar reposition task ... and Noun 73" ([LNY-81](https://www.ibiblio.org/apollo/Documents/LNY-81.pdf)). The report gives the mission effect as "None", and the disposition as "Work around in LUMINARY 1A. Fix in LUMINARY 1B." Apollo 11 flew with a known overlay conflict and a way of working around it, and the fix waited for the next version. Rankin put the cost of all this plainly: "It is a major task to assure that no unforeseen conflicts arise from such intensive usage. Even minor changes in coding dictate comprehensive retesting." (p. 69).
 
 <!-- EDITOR: deep link to the map at this word: ../memory/index.html#Comanche055/E5,1610 -->
 
@@ -317,4 +317,4 @@ One of the lunar module's clocks counted from midnight on the 1 July before laun
 - Luminary 099 and Comanche 055 source, Virtual AGC transcriptions (commit b2608ca): `ERASABLE_ASSIGNMENTS.agc` and the rest of each program. Assembled listings: [Luminary 099](https://www.ibiblio.org/apollo/listings/Luminary099/ERASABLE_ASSIGNMENTS.agc.html), [Comanche 055](https://www.ibiblio.org/apollo/listings/Comanche055/ERASABLE_ASSIGNMENTS.agc.html).
 - [Virtual AGC project](https://www.ibiblio.org/apollo/).
 - This repo: `tools/erasable_map.py` (addresses, the listing check, tenants), `memory/summary.json`, `tools/memory_chart.py`, `tools/fig_word_size.py`, `tools/fig_tenant_savings.py`.
-- Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md), [A Computer Inside the Computer](09-computer-inside.md), [Every Bit Had a Price](15-every-bit-had-a-price.md), [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md), [Program Alarm](04-program-alarm.md), [The People in the Code](10-the-people-in-the-code.md).
+- Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md), [A Computer Inside the Computer](09-computer-inside.md), [Every Bit Had a Price](15-every-bit-had-a-price.md), [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md), [Landing on the Moon during a Memory Flush](04-program-alarm.md), [The People in the Code](10-the-people-in-the-code.md).

@@ -162,7 +162,7 @@ The hardest question the computer put to the crew, Verb 97, "perform engine fail
 
 ## Restart
 
-Eight places drop the work in progress and restart ([How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) shows what a restart keeps). [Program Alarm](04-program-alarm.md) tells how two of these eight, alarms 1201 and 1202, went off during Apollo 11's landing.
+Eight places drop the work in progress and restart ([How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) shows what a restart keeps). [Landing on the Moon during a Memory Flush](04-program-alarm.md) tells how two of these eight, alarms 1201 and 1202, went off during Apollo 11's landing.
 
 Another is the list of timed tasks running out of room. The programmer's comment on that call reads `NO ROOM IN THE INN` ([WAITLIST.agc:348-349](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/WAITLIST.agc#L348-L349)).[^dap]
 
@@ -384,4 +384,4 @@ Two weak pushes in a row from the only engine off the Moon, and the computer sto
 - Luminary 099 source (Virtual AGC transcription), [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit b2608ca (file names and line links are that commit's), including its alarm table, "ALARM CODES FOR LUMINARY" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc:905-1030](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L905-L1030)); Luminary 116, 131, 178 and 210 (same collection) for the RCS comment's later history.
 - A. R. Klumpp, [*Apollo Lunar Descent Guidance*](https://www.ibiblio.org/apollo/Documents/R-695.pdf), MIT Charles Stark Draper Laboratory report R-695, 1971. <!-- EDITOR: URL not yet opened. -->
 - Our count: `tools/alarm_ladder.py` (add `--sites` to list every alarm call), run on the Luminary099 files at b2608ca.
-- Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md) (rope memory), [Every Bit Had a Price](15-every-bit-had-a-price.md) (fixed-point numbers), [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) (jobs, restarts, checkpoints, the two-second beat), [Program Alarm](04-program-alarm.md) (1201 and 1202 on the day), [The Only Way Home](13-the-only-way-home.md) (abort switches, Verb 97, the ascent engine).
+- Companion posts: [The Fourth Astronaut](06-the-fourth-astronaut.md) (rope memory), [Every Bit Had a Price](15-every-bit-had-a-price.md) (fixed-point numbers), [How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md) (jobs, restarts, checkpoints, the two-second beat), [Landing on the Moon during a Memory Flush](04-program-alarm.md) (1201 and 1202 on the day), [The Only Way Home](13-the-only-way-home.md) (abort switches, Verb 97, the ascent engine).

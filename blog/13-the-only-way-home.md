@@ -155,7 +155,7 @@ NOVAC2          CAF     ZERO            # NOVAC ENTERS HERE.  FIND A CORE SET.
 
 <small>[EXECUTIVE.agc, lines 138-213](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIVE.agc#L138-L213)</small>
 
-`FINDVAC` first looks for one of five VAC areas, the scratch space interpretive code needs, and gives up with alarm 1201. `NOVAC` enters below that search and only looks for a core set, the registers every job needs. COMFAIL is ordinary machine code, so it asks with `NOVAC`: a shortage of VAC areas (1201) cannot stop it, and running out of core sets (1202) can, after which step 2's checkpoint brings it back. These are the two alarms of the landing ([Program Alarm](04-program-alarm.md)).
+`FINDVAC` first looks for one of five VAC areas, the scratch space interpretive code needs, and gives up with alarm 1201. `NOVAC` enters below that search and only looks for a core set, the registers every job needs. COMFAIL is ordinary machine code, so it asks with `NOVAC`: a shortage of VAC areas (1201) cannot stop it, and running out of core sets (1202) can, after which step 2's checkpoint brings it back. These are the two alarms of the landing ([Landing on the Moon during a Memory Flush](04-program-alarm.md)).
 
 **4. Why priority 25?** `CAF PRIO25` loads the priority before the request. 25 is above the navigation job's 20 ([SERVICER.agc, line 106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106)), so COMFAIL runs next, ahead of the work that noticed the failure.
 

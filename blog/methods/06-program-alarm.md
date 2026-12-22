@@ -1,9 +1,9 @@
 ---
-title: "How we measured: Program Alarm"
+title: "How we measured: Landing on the Moon during a Memory Flush"
 subtitle: "Methods for post 6: the radar drain, the descent jobs, the restart, the Go calls and the landing replay"
 ---
 
-> **Draft.** Methods for [Program Alarm](../04-program-alarm.md). Series-wide rules are on [How we measured](index.md). Code is Luminary 099.
+> **Draft.** Methods for [Landing on the Moon during a Memory Flush](../04-program-alarm.md). Series-wide rules are on [How we measured](index.md). Code is Luminary 099.
 
 ## The drain
 

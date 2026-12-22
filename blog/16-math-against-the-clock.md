@@ -132,7 +132,7 @@ A few of the ranks in the lunar module, highest first:
 
 <small>Sources: [SERVICER.agc:690](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L690); [PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:3428](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L3428); [IMU_COMPENSATION_PACKAGE.agc:111](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/IMU_COMPENSATION_PACKAGE.agc#L111); [SERVICER.agc:106](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L106-L109); [P40-P47.agc:524-528](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P40-P47.agc#L524-L528); [R30.agc:275](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/R30.agc#L275)</small>
 
-The crew's keystrokes ranked above navigation and guidance. The autopilot that held the spacecraft's attitude, which way it pointed, did not appear on this ladder at all; it ran in timer interrupts, above every job. That ordering matters on landing day, and [Program Alarm](04-program-alarm.md) tells how.
+The crew's keystrokes ranked above navigation and guidance. The autopilot that held the spacecraft's attitude, which way it pointed, did not appear on this ladder at all; it ran in timer interrupts, above every job. That ordering matters on landing day, and [Landing on the Moon during a Memory Flush](04-program-alarm.md) tells how.
 
 ## A time budget for every calculation
 
@@ -315,7 +315,7 @@ A website's servers can work on only so many requests at once. The rest wait in 
 
 The lunar module's computer had the same kind of fixed pool. A job that is waiting still needs somewhere to keep its place: where it was in its program, its priority, a few working numbers. The Executive kept these in a *core set*, and the lunar module had eight, "EIGHT SETS OF 12 REGISTERS EACH" ([ERASABLE_ASSIGNMENTS.agc, line 395](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L386-L395)). A job written for the interpreter also needed a *VAC area*, a scratch pad for its vectors, and there were five ([lines 444-455](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ERASABLE_ASSIGNMENTS.agc#L444-L455)). SERVICER asks for both, VAC area first.
 
-A job that asks for a sixth VAC area, when all five are taken, sets off alarm 1201. A job that asks for a ninth core set sets off alarm 1202. The computer's own table of alarms names both "EXECUTIVE OVERFLOW" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc, lines 975-976](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L975-L976)). Either one means more work was waiting than the computer had room to hold. They are the computer's 503. [Program Alarm](04-program-alarm.md) tells the landing on which both went off.
+A job that asks for a sixth VAC area, when all five are taken, sets off alarm 1201. A job that asks for a ninth core set sets off alarm 1202. The computer's own table of alarms names both "EXECUTIVE OVERFLOW" ([ASSEMBLY_AND_OPERATION_INFORMATION.agc, lines 975-976](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L975-L976)). Either one means more work was waiting than the computer had room to hold. They are the computer's 503. [Landing on the Moon during a Memory Flush](04-program-alarm.md) tells the landing on which both went off.
 
 <details class="curious">
 <summary>For the curious: where the two alarms sit in the code</summary>
@@ -379,7 +379,7 @@ MAKEACCS        CA      FOUR
 
 **2. So what happens when a pass runs long?** Nothing here asks whether the last SERVICER finished. Each unfinished copy keeps a VAC area and a core set, and a new copy asks for more every 200 centiseconds, until FINDVAC finds none left: 1201 or 1202.
 
-**3. Does the emulator show it?** Our emulator shows the same pile-up. In its overload setting, which leaves navigation almost no spare time, the first alarm came about 8 seconds in and then one about every 13 seconds. That is model output; the real landing-day load is in [Program Alarm](04-program-alarm.md).
+**3. Does the emulator show it?** Our emulator shows the same pile-up. In its overload setting, which leaves navigation almost no spare time, the first alarm came about 8 seconds in and then one about every 13 seconds. That is model output; the real landing-day load is in [Landing on the Moon during a Memory Flush](04-program-alarm.md).
 
 </details>
 
@@ -429,7 +429,7 @@ Nearly sixty years later, the same paradigms to manage time are still used, just
 
 ---
 
-**Next:** [Program Alarm](04-program-alarm.md)\
+**Next:** [Landing on the Moon during a Memory Flush](04-program-alarm.md)\
 In a back room in Houston, two engineers kept a handwritten list of every alarm code under the glass of a console.
 
 ## Before publishing
@@ -486,5 +486,5 @@ In a back room in Houston, two engineers kept a handwritten list of every alarm 
 - NASA, *Apollo 11 Mission Report*, MSC-00171, November 1969, Table 5-I (first 1202 at 102:38:22 mission time; launch 13:32:00 GMT on 16 July 1969, so 4:10:22 PM EDT on 20 July).
 - Don Eyles, [LUMINARY Memo #139, "Description of Variable Servicer"](https://www.ibiblio.org/apollo/Documents/LUM139_text.pdf), MIT Draper Laboratory, 3 March 1970 (Virtual AGC document library).
 - Our emulator: [emulator/index.html](../emulator/index.html), a model, with its assumptions on [the methods page](methods/05-math-against-the-clock.md).
-- Companion posts: [Every Bit Had a Price](15-every-bit-had-a-price.md) (fixed point), [A Computer Inside the Computer](09-computer-inside.md) (the interpreter), [Program Alarm](04-program-alarm.md) (the landing), [Carry On](12-carry-on.md) (the alarm ladder and the fresh start).
+- Companion posts: [Every Bit Had a Price](15-every-bit-had-a-price.md) (fixed point), [A Computer Inside the Computer](09-computer-inside.md) (the interpreter), [Landing on the Moon during a Memory Flush](04-program-alarm.md) (the landing), [Carry On](12-carry-on.md) (the alarm ladder and the fresh start).
 le
