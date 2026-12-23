@@ -143,7 +143,7 @@ GOREADAX        TC      GNUTFAZ5
 | taken by the rendezvous radar, 13% | about 22,200 |
 | short at the end of the pass | about 5,100, which is 0.06 s |
 
-The pass is not finished when `READACCS` books the next one. It becomes a stub, still holding its core set and its VAC area.
+The pass is not finished when `READACCS` books the next one. It becomes a stub, still holding its core set and its VAC area, a larger scratch space for heavy math.
 
 </details>
 
@@ -157,7 +157,7 @@ The pass is not finished when `READACCS` books the next one. It becomes a stub, 
 <details>
 <summary>The landing, minute by minute</summary>
 
-| Mission time | Eastern | What happened |
+| Mission time (h:m:s since launch) | Eastern | What happened |
 |---|---|---|
 | 102:33:05 | 4:05:05 PM | Descent engine ignition; braking program, P63. The radar is already draining about 13%. |
 | 102:37:51 | 4:09:51 PM | Landing radar data good; spare time falls to about 13%. |
@@ -180,7 +180,7 @@ The pass is not finished when `READACCS` books the next one. It becomes a stub, 
 
 ### Braking: the plan works
 
-At 4:10:22 PM came the first 1202. The restart cleared the unfinished passes and dropped Aldrin's display, on purpose.[^monsave] The work just fit into its two seconds again. Eyles: "the problem fixed itself." Then Aldrin called the display up again, and the overload came back with it. He told Houston that the alarm "appears to come up when we have a 16/68 up." Half a minute later the engine throttled down on schedule. The guidance had come through two flushes.
+At 4:10:22 PM came the first 1202. The restart cleared the unfinished passes and dropped Aldrin's display, on purpose.[^monsave] The work just fit into its two seconds again. Eyles: "the problem fixed itself." Then Aldrin called the display up again, and the overload came back with it. The second 1202 came 40 seconds after the first, and he told Houston that the alarm "appears to come up when we have a 16/68 up." Half a minute after that second alarm, the engine throttled down on schedule. The guidance had come through two flushes.
 
 [^monsave]: The line that does it reads `TS MONSAVE # KILL MONITOR` ([FRESH_START_AND_RESTART.agc, line 559](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559)).
 
@@ -263,7 +263,7 @@ Follow `NORRGMON` once with the switch away from the computer setting, and once 
 - **"The computer crashed."** No. Each alarm led to a planned restart, and guidance kept running.
 - **"It was a checklist error."** The switch setting was intended; the fault was an interface document that required matching frequency but not phase (Eyles). Eyles, who had once called it a checklist error himself, wrote in 2004 that the switch settings "should not have caused any problem".
 - **"The computer had seven job slots."** The lunar module's program for Apollo 11 had eight; a stale comment in the code still says seven ([Two Spacecraft, One Program](11-two-spacecraft-one-program.md)).
-- **"Houston said Go five times."** Eyles says Houston "called a 'go' in each case". The transcript has Duke's Go on the alarm after the first 1202 and after the 1201 ("We're Go. Same type."). For the last two it has one reply, "You're Go", then a long pause and "Roger. 1202. We copy it."
+- **"Houston said Go five times."** Eyles has a "go" from Houston every time. The transcript has Duke's Go on the alarm after the first 1202 and after the 1201 ("We're Go. Same type."). To Aldrin's report of the second 1202 he answers "Roger. Copy." For the last two it has one reply, "You're Go", then a long pause and "Roger. 1202. We copy it."
 
 </details>
 
@@ -315,6 +315,7 @@ A programmer who found a hole in the jet monitor, judged it "QUITE REMOTE, BUT N
 
 ## Before publishing
 
+- [x] 2026-12-22 last light check of the lines written after round 2 (one timing error fixed: throttle-down is half a minute after the second alarm); out of draft on the owner's word.
 - [x] 2026-12-22 second seven-reviewer pass applied (blog/reviews/post06-memory-flush-2026-12-22-round2/): plan steps put in code order (alarm and lamp before the flush) and cut to three; "every other stored number survived" corrected (FRESH_START_AND_RESTART.agc resets many); Aldrin's words limited to himself; overload said not to be what the restart was designed for (Eyles, "primarily"); Mission Report p. 13-1 pre-flight decision added; "doesn't reoccur" answered; boulder field and throttle-down back in the text; P66 and the ROD fold corrected; Goddard's 10% deadline row disclosed; Chaos Monkey cut, then restored on the owner's ask with the simulator/live-server difference stated; emulator moved after Afterward.
 - [x] 2026-12-22 restructured on the owner's ask around one idea, the plan for running out of room: new section after a shorter opening (Eyles on restart protection and the random restart button; Garman p. 23 on overload never tested; the rehearsal and the list; Aldrin not told, ALSJ); radar and margin sections merged; the three acts merged into one timeline; P66 listing moved to a fold; new subtitle. The timeline is in a fold. Dropped: the throttle-down, low-fuel and Tranquility Base rows, the note that the crew had not seen the alarm in simulations.
 - [x] 2026-12-22 owner's edits polished, the three [notes] answered, seven-reviewer pass applied (blog/reviews/post06-program-alarm-2026-12-22/): slots sentence corrected (the radar stole time, unfinished jobs filled the slots); "flatly" cut (ALSJ: "slightest touch of urgency"); "load fell below the drain" corrected; high gate "a little over 7,000 feet" (Mission Report p. 5-4: 7,129; Eyles: 7,400); Garman's list now has its origin (Garman pp. 21-22) and is no longer called a copy of the program; second ascent change described as a switch setting (Mission Report p. 13-1); model's hand-set workloads disclosed; 10% claim cited to GSFC-STD-1000; "half a breath away" kept for a normal day, with the five alarms after it; the radar drain named as unplanned in the ending.
@@ -331,7 +332,7 @@ A programmer who found a hole in the jet monitor, judged it "QUITE REMOTE, BUT N
 - [x] 2026-12-05 three-track pass: opening gains two sentences that introduce the flight track (what the computer was trusted to decide, the call handed to Houston); closing summary sentence ("five alarms, five restarts and five decisions") cut, "It kept flying." kept; teaser now hooks on post 07's jet-monitor comment instead of paraphrasing its subtitle.
 - [x] 2026-12-05 owner review notes: folds thinned to one line each.
 - [x] 2026-12-05 technical folds: counters fold shows CDUT/CDUS (ERASABLE 132-133) and the 12,800 × 11.72 µs arithmetic; one-pass fold shows READACCS rebooking (SERVICER 81-83), the FINDVAC booking (106-109), PRIO20/PRIO30 as octal (FF pool 257-259) and the cycle budget (170,600 / 17,100 / 22,200 / 5,100); 1201-vs-1202 fold shows both Executive searches (138-213) and the 7-counts-down-to-8 core sets; new NORRGMON fold works CCS turning bit 2 into bit 1 (CHAN12 bit 1 = ZERO RR CDU); Klumpp fold gains Luminary 210's P66 omission code (LLGE 988-1012). Listings tab-expanded at 8. Addresses from yaYUL on b2608ca (0 fatal errors).
-- [ ] Owner call: subtitle changed from "second by second ... how close it came" to "alarm by alarm ... how small the margin was" (HN and publisher: the old one over-promised).
+- [x] (superseded by the 2026-12-22 title and subtitle) Owner call: subtitle changed from "second by second ... how close it came" to "alarm by alarm ... how small the margin was" (HN and publisher: the old one over-promised).
 - [x] 2026-12-04: ALSJ lines read from the landing page: 102:38:53 "We're Go on that alarm"; 102:39:17 "Roger. Copy."; 102:39:20 "We'll monitor your Delta-H"; 102:42:25 "We're Go. Same type. We're Go."; 102:42:41 "Eagle, looking great. You're Go. (Long Pause) Roger. 1202. We copy it." The myths line holds. ALSJ's commentary calls Noun 68's third line LM velocity; the 1969 noun table (ASSEMBLY_AND_OPERATION_INFORMATION.agc 432-434) says LR altitude minus computed altitude, as the post has it.
 - [x] 2026-12-04: Garman oral history checked against the PDF (archive copy): "under the glass on the console", "What is it?", "As long as it doesn't reoccur, it's fine" and "Bales is looking at the rest of the data" all match, transcript pp. 22-25. Garman does not name Larson; Larson's seat in the back room rests on Eyles and Draper's Hack the Moon profile.
 - [x] 2026-12-04: Verb 5 Noun 9 at the first two alarms removed from the landing replay too (emulator template, landing, index); the model's alarms are unchanged (5, at 38:18, 38:58, 42:10, 42:40, 43:10).
