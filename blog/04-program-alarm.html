@@ -130,11 +130,14 @@ the software could also ask for a restart when it did not know how to
 continue, and a full set of slots was one of those times.</p>
 <p>MIT’s simulator had a button that forced the computer to restart, and
 “we sometimes pushed the button randomly, almost hoping for a failure
-that might lead us to one more bug” (Eyles). Jack Garman, one of NASA’s
-computer specialists in Houston, said that as far as he knew nobody had
-ever tested an overload. The restart was there for “unknown problems”,
-and “an overload is a perfect example of an unknown problem, and it
-turns out it did recover” (<a
+that might lead us to one more bug” (Eyles). Four decades later Netflix
+built <a href="https://github.com/Netflix/chaosmonkey">Chaos Monkey</a>
+on the same idea and went a step further, shutting down its own live
+servers at random.</p>
+<p>Jack Garman, one of NASA’s computer specialists in Houston, said that
+as far as he knew nobody had ever tested an overload. The restart was
+there for “unknown problems”, and “an overload is a perfect example of
+an unknown problem, and it turns out it did recover” (<a
 href="https://web.archive.org/web/2020id_/https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/GarmanJR/GarmanJR_3-27-01.pdf">Garman
 oral history</a>, 2001, p. 23).</p>
 <h3 id="the-people-had-a-plan-too">The people had a plan too</h3>
@@ -396,50 +399,44 @@ alarms.</td>
 </details>
 <h3 id="braking-the-plan-works">Braking: the plan works</h3>
 <p>At 4:10:22 PM came the first 1202. The restart cleared the unfinished
-passes. It also dropped Aldrin’s display, on purpose.<a href="#fn2"
-class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>
-With both gone, the work just fit into its two seconds again. Eyles:
-“the problem fixed itself.” When Aldrin called the display up again, the
-overload came back with it, and so did the alarm. He told Houston, “it
-appears to come up when we have a 16/68 up.” At 4:11:31 PM the engine
-throttled down on schedule. The guidance had come through two
-flushes.</p>
-<p>Thirty-one seconds passed between the first alarm and the reply from
-Charlie Duke, the astronaut talking to the crew from Houston: “We’re Go
-on that alarm.” The call had fallen to Bales, who was 26. He asked his
-support team in the back room, “What is it?” Garman checked the list and
-told him, “As long as it doesn’t reoccur, it’s fine” (Garman, p. 24).
-Beside Garman, Russ Larson of MIT gave a thumbs-up, too scared, he said
-later, to form words (Eyles). Bales looked over the rest of his data and
-said Go. The alarm did reoccur, four times. Garman’s fuller version of
-the rule, on the same page, was “if it doesn’t reoccur too often, we’re
-fine”.</p>
+passes and dropped Aldrin’s display, on purpose.<a href="#fn2"
+class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> The
+work just fit into its two seconds again. Eyles: “the problem fixed
+itself.” Then Aldrin called the display up again, and the overload came
+back with it. He told Houston that the alarm “appears to come up when we
+have a 16/68 up.” Half a minute later the engine throttled down on
+schedule. The guidance had come through two flushes.</p>
+<p>In Houston, the call fell to Bales, who was 26. “What is it?” he
+asked his support team in the back room. Garman checked the list: “As
+long as it doesn’t reoccur, it’s fine” (Garman, p. 24). Beside him, Russ
+Larson of MIT gave a thumbs-up, too scared, he said later, to form words
+(Eyles). Thirty-one seconds after the alarm, Charlie Duke radioed the
+answer to the crew: “We’re Go on that alarm.” It did reoccur, four
+times. Garman’s fuller version of the rule was “if it doesn’t reoccur
+too often, we’re fine”.</p>
 <h3 id="approach-the-plan-buys-time">Approach: the plan buys time</h3>
 <p>A little over 7,000 feet up, at the point called <em>high gate</em>,
 braking ended and the approach began. <em>Eagle</em> pitched forward so
-the crew could see the ground ahead, and the landing program changed to
-P64, which let them shift the spot the computer was steering for. That
-new work left less than 10% spare even with no display on the screen
-(Eyles).</p>
-<p>Three alarms came in 40 seconds. The first was a 1201, “EXECUTIVE
-OVERFLOW - NO VAC AREAS” (<a
-href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L975">line
-975</a>), the same overload in a different kind of space. Navigation and
-other heavy math also needed a scratch area, there were five, and this
-time those ran out first. There was no display to drop now. “Each time,
-the software restart flushed the Executive queue but could not shed
-load”, Eyles writes. Each flush bought some more seconds of steering, 25
-the first time and 15 the next.</p>
+the crew could see the ground ahead, and a new program, P64, let them
+shift the spot the computer was steering for. That left less than 10%
+spare even with no display on the screen (Eyles).</p>
+<p>Three alarms came in 40 seconds. The first was a 1201, the same
+overload in a different kind of space, the five scratch areas that
+navigation and other heavy math needed.<a href="#fn3"
+class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>
+This time there was no display to drop. “Each time, the software restart
+flushed the Executive queue but could not shed load”, Eyles writes. Each
+flush bought some more seconds of steering, 25 the first time and 15 the
+next.</p>
 <h3 id="armstrong-takes-the-load-off">Armstrong takes the load off</h3>
 <p>Armstrong could see that <em>Eagle</em> was headed for a rocky
 crater. At 650 feet he switched the autopilot to attitude hold, so that
-he could tilt the lunar module himself and fly past it. That was “easing
-the computational burden”, Eyles writes, and the next step eased it
-more. In P66, the last landing program, the computer no longer steered
-for a landing spot. It held the descent rate Armstrong set with a
-switch, and he did the rest by hand for about 2 minutes 20 seconds, with
-his heart rate as high as 150 beats a minute.<a href="#fn3"
-class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> No
+he could tilt the lunar module himself and fly past it, “easing the
+computational burden” as he did (Eyles). In P66, the last landing
+program, the computer held the descent rate he set with a switch and
+left the rest to him. He flew that way for about 2 minutes 20 seconds,
+his heart rate as high as 150 beats a minute.<a href="#fn4"
+class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> No
 more alarms came.</p>
 <details class="curious">
 <summary>
@@ -467,8 +464,8 @@ descent” (Mission Report §13.1, p. 13-1).</p>
 program, Apollo 12’s, gained a check: if the radar switch was not in its
 computer setting, zero the radar’s counters. Eyles wrote the change
 request three days after the landing, and it flew four months later.<a
-href="#fn4" class="footnote-ref" id="fnref4"
-role="doc-noteref"><sup>4</sup></a></p>
+href="#fn5" class="footnote-ref" id="fnref5"
+role="doc-noteref"><sup>5</sup></a></p>
 <details class="curious">
 <summary>
 For the curious: how six instructions zero the counters
@@ -631,8 +628,8 @@ small jobs let go sooner than the flight’s did.</p>
 </details>
 <h2 id="would-i-have-signed-off">Would I have signed off?</h2>
 <p>Today, a 10% safety margin on compute is considered bad.<a
-href="#fn5" class="footnote-ref" id="fnref5"
-role="doc-noteref"><sup>5</sup></a> It is the kind of number that parks
+href="#fn6" class="footnote-ref" id="fnref6"
+role="doc-noteref"><sup>6</sup></a> It is the kind of number that parks
 a project, and I would expect to read that “the technology does not yet
 support the goals” or “the risk to human life is unacceptable”. Even on
 a good day, a computer that full was half a breath away from shouting,
@@ -665,8 +662,9 @@ resets many); Aldrin’s words limited to himself; overload said not to be
 what the restart was designed for (Eyles, “primarily”); Mission Report
 p. 13-1 pre-flight decision added; “doesn’t reoccur” answered; boulder
 field and throttle-down back in the text; P66 and the ROD fold
-corrected; Goddard’s 10% deadline row disclosed; Chaos Monkey cut;
-emulator moved after Afterward.</label></p></li>
+corrected; Goddard’s 10% deadline row disclosed; Chaos Monkey cut, then
+restored on the owner’s ask with the simulator/live-server difference
+stated; emulator moved after Afterward.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-22
 restructured on the owner’s ask around one idea, the plan for running
 out of room: new section after a shorter opening (Eyles on restart
@@ -864,6 +862,8 @@ href="https://standards.nasa.gov/system/files/tmp/GSFC-STD-1000RevI_Approved_0.p
 for the Design, Development, and Operation of Flight Systems</em>,
 GSFC-STD-1000 Rev. I</a>, 2025, Rule 3.07 and Table 3.07-1,
 pp. 54-55.</li>
+<li>Netflix, <a href="https://github.com/Netflix/chaosmonkey">Chaos
+Monkey</a>, project page.</li>
 <li>Don Eyles, <a href="https://www.doneyles.com/LM/Tales.html">“Tales
 from the Lunar Module Guidance Computer”</a>, 2004.</li>
 <li>Apollo Lunar Surface Journal, <a
@@ -893,22 +893,27 @@ role="doc-backlink">↩︎</a></p></li>
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L559">FRESH_START_AND_RESTART.agc,
 line 559</a>).<a href="#fnref2" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>The Mission Report’s times give 2 minutes 18 seconds in
+<li id="fn3"><p>The alarm table calls it “EXECUTIVE OVERFLOW - NO VAC
+AREAS” (<a
+href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ASSEMBLY_AND_OPERATION_INFORMATION.agc#L975">line
+975</a>).<a href="#fnref3" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>The Mission Report’s times give 2 minutes 18 seconds in
 P66; Eyles has 2 minutes 20 seconds. The Mission Report gives
 Armstrong’s heart rate as ranging “from 100 to 150 beats/min during
 descent” (§12.1); Eyles, reading the report’s chart, puts it at 120 to
-150 during this stretch.<a href="#fnref3" class="footnote-back"
+150 during this stretch.<a href="#fnref4" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>PCR 848, “Prevent RR ECDUs from Stealing LGC Memory
+<li id="fn5"><p>PCR 848, “Prevent RR ECDUs from Stealing LGC Memory
 Cycles”, dated 23 July 1969. Apollo 12’s program is Luminary 116. The
 same lines are in Luminary 131, the first release for Apollo 13
-(December 1969).<a href="#fnref4" class="footnote-back"
+(December 1969).<a href="#fnref5" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p>NASA Goddard’s rules for flight software recommend that,
+<li id="fn6"><p>NASA Goddard’s rules for flight software recommend that,
 on average, 30% of the processor’s time still be unused at launch, and
 50% early in the design (GSFC-STD-1000 Rev. I, Table 3.07-1). They are
 guidelines, not hard limits, and the same table accepts 10% at launch
-for meeting deadlines.<a href="#fnref5" class="footnote-back"
+for meeting deadlines.<a href="#fnref6" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>
