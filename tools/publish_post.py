@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish one Apollo 11 blog post to gitgalaxy.io/apollo-11/, or say what publishing it would do.
+"""Publish one Apollo 11 blog post to gitgalaxy.io/blog/apollo-11/, or say what publishing it would do.
 
 This is the runbook that used to live in site_bundle.py's header, as a script. Taking a post out of
 draft is five changes in three places, and missing any one of them leaves the post looking published
@@ -36,7 +36,7 @@ import tempfile
 HOST = "gitgalaxy-io"
 WEBROOT = "/var/www/apollo11/"
 NGINX = "/etc/nginx/sites-available/gitgalaxy"
-BASEURL = "https://gitgalaxy.io/apollo-11/blog/"
+BASEURL = "https://gitgalaxy.io/blog/apollo-11/blog/"
 MAP_ANCHOR = "map $uri $apollo_robots {"
 
 B, DIM, GRN, RED, YEL, R = "\033[1m", "\033[2m", "\033[32m", "\033[31m", "\033[33m", "\033[0m"
@@ -180,11 +180,11 @@ def main():
     print(f"{GRN}4{R} deployed to {HOST}:{WEBROOT}")
 
     # ---- 5. the robots map ---------------------------------------------------
-    entry = f'    /apollo-11/blog/{page} \\"\\";'   # \\" because this lands inside an awk string
+    entry = f'    /blog/apollo-11/blog/{page} \\"\\";'   # \\" because this lands inside an awk string
     stamp = dt.date.today().isoformat()
     script = f"""set -e
 T=$(mktemp)
-if grep -q '/apollo-11/blog/{page}' {NGINX}; then echo ALREADY; exit 0; fi
+if grep -q '/blog/apollo-11/blog/{page}' {NGINX}; then echo ALREADY; exit 0; fi
 cp -a {NGINX} {NGINX}.bak-{stamp}-{page}
 awk '/^map \\$uri \\$apollo_robots/{{print; print "{entry}"; next}} 1' {NGINX} > "$T" \
   && cat "$T" > {NGINX} && rm -f "$T"
@@ -205,6 +205,7 @@ else cp -a {NGINX}.bak-{stamp}-{page} {NGINX}; echo ROLLEDBACK; nginx -t 2>&1 | 
     print(f"\n{B}Live check{R}  {url}")
     print(f"  {GRN+'ok  '+R if ok_hdr else RED+'FAIL'+R} 200 and no X-Robots-Tag (indexable)")
     print(f"  {GRN+'ok  '+R if ok_body else RED+'FAIL'+R} page served, no draft footer")
+    print(f"\n{DIM}Not done for you: list the post in site/blog/catalog.yml in the gitgalaxy repo (landing page, feed, sitemap).{R}")
     print(f"\n{DIM}Not done for you: git add/commit/push. Review the diff, then commit:{R}\n"
           f'  git add -A blog tools && git commit -m "Publish: {title}"')
     return 0 if (ok_hdr and ok_body) else 1

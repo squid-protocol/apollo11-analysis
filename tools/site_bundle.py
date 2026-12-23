@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Build the public gitgalaxy.io/apollo-11/ bundle from an apollo11-analysis checkout.
+"""Build the public gitgalaxy.io/blog/apollo-11/ bundle from an apollo11-analysis checkout.
 
 Usage: python3 -I tools/site_bundle.py <repo checkout> <out dir>
 
-Deploy (first done 2026-12-05, owner-approved; served at https://gitgalaxy.io/apollo-11/):
+Deploy (first done 2026-12-05, owner-approved; served at https://gitgalaxy.io/blog/apollo-11/; /apollo-11/ redirects there):
     python3 -I tools/build_blog.py . && python3 -I tools/site_bundle.py . /tmp/apollo11-site
     rsync -az --delete --chmod=D755,F644 /tmp/apollo11-site/ gitgalaxy-io:/var/www/apollo11/
-The droplet's nginx has `location ^~ /apollo-11/ { alias /var/www/apollo11/; ... }` with X-Robots-Tag noindex
+The droplet's nginx has `location ^~ /blog/apollo-11/ { alias /var/www/apollo11/; ... }` with X-Robots-Tag noindex
 and Cache-Control no-cache (config backup /etc/nginx/sites-available/gitgalaxy.bak-2026-12-05-apollo11).
 When the Draft label comes off a post: add it to PUBLISHED below and to the server's $apollo_robots map (see the nginx note).
+The series landing page (/blog/apollo-11/ itself) is built in the gitgalaxy repo from site/blog/catalog.yml: list a newly
+published post there too. This bundle's index.html is post 00 and is not served at that address.
 Public copy only: strips HTML comments (EDITOR/OWNER notes) and "Before publishing" sections from the blog pages,
 adds a robots noindex meta to every page, serves post 00 (the introduction) as the landing page,
 then crawls every local link and reports anything missing.
@@ -101,7 +103,7 @@ if (out / 'blog/README.html').exists():
 
 # ---- dark site theme (gitgalaxy.io): stylesheet, site header/footer, charts recoloured for the dark ground ----
 shutil.copy2(src / 'tools/site/apollo.css', out / 'apollo.css')
-BASE = '/apollo-11/'
+BASE = '/blog/apollo-11/'
 # one pass over every hex colour: light-ground greys and series hues -> their dark-ground steps
 NEUTRAL = {
     '#fff': '#07080d', '#ffffff': '#07080d', 'white': '#07080d', '#fdfdfd': '#07080d', '#fafafa': '#07080d',
@@ -136,10 +138,10 @@ def recolour(svg, extra=None):
 for f in (out / 'blog/img').glob('*.svg'):
     f.write_text(recolour(f.read_text(), PER_FILE.get(f.name)))
 HEADER = ('<a class="skip" href="#main">Skip to content</a>\n<header class="site-header">\n<a class="brand" href="/">GitGalaxy</a>\n'
-          '<nav aria-label="Site">\n<a href="/">Viewer</a>\n<a href="/blog/">Blog</a>\n'
-          f'<a href="{BASE}" aria-current="page">Apollo 11</a>\n'
+          '<nav aria-label="Site">\n<a href="/">Viewer</a>\n<a href="/blog/" aria-current="page">Blog</a>\n<a href="/about/">About</a>\n'
           '<a href="https://squid-protocol.github.io/gitgalaxy/">Docs</a>\n'
-          '<a href="https://github.com/squid-protocol/apollo11-analysis">Source</a>\n</nav>\n</header>\n<main id="main">\n')
+          '<a href="https://github.com/squid-protocol/gitgalaxy">GitHub</a>\n</nav>\n</header>\n<main id="main">\n'
+          f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/blog/">Blog</a><a href="/blog/landmark-code/">Landmark software</a><a href="{BASE}">Apollo 11</a></nav>\n')
 FOOTER = (f'</main>\n<footer class="site-footer"><a href="{BASE}">Apollo 11, read from its code</a> · a GitGalaxy series · draft<br>'
           'Apollo source: <a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a> transcription, commit b2608ca · '
           f'<a href="{BASE}blog/how-this-was-made.html">How this series was made</a> · <a href="https://github.com/squid-protocol">github.com/squid-protocol</a></footer>\n')
