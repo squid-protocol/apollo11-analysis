@@ -78,6 +78,6 @@ The radar-data value sits above Eyles's figure because at 13.2% the model raises
 
 **Assumed, not from the code:** interrupt costs (autopilot 2 ms, T4RUPT 1 ms, READACCS 3 ms), restart 8 ms, the gyro job's wait (80 ms), the Noun 68 refresh (30 ms a second), MAKEPLAY (20 ms) and keystrokes (4 ms each). The radar jobs' waits (95 ms and 500 ms) are from the code's comments. Keying times marked ~ are estimates from Eyles's account.
 
-**Result.** All five alarms within about 12 seconds of the Mission Report times, none after P66. All five codes wrong: the replay gives 1201 (no VAC area) where the flight had four 1202s (no core set).
+**Result.** All five alarms within about 12 seconds of the Mission Report times, none after P66. Four of the five codes are wrong: the replay gives 1201 (no VAC area) every time, where the flight had four 1202s (no core set) and one 1201.
 
 <!-- EDITOR: the replay's script still has Aldrin keying Verb 5 Noun 9 at the first alarm, which the post dropped as unsourced; take it out of emulator/landing.html (tools/emulator_data.py template) or find the source. -->

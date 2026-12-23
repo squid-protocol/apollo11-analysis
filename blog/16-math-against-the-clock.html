@@ -609,10 +609,9 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/EXECUTIV
 <p>Nothing in READACCS asks whether the last SERVICER has finished;
 every two seconds it starts a new one. If a pass needs more time than
 the higher jobs leave it, the next copy starts before the last is done.
-Both copies have priority 20, so neither outranks the other, and the old
-copy still holds its core set and its VAC area. If that keeps happening,
-copies pile up, one more every beat, until a request finds no room:
-alarm 1201 or 1202.</p>
+Both copies run at priority 20, and the old copy still holds its core
+set and its VAC area. If that keeps happening, copies pile up, one more
+every beat, until a request finds no room: alarm 1201 or 1202.</p>
 <details class="curious">
 <summary>
 For the curious: how we know READACCS never checks
@@ -663,8 +662,8 @@ instead of the whole run.</p>
 code and ends in a jump to ENEMA, the <em>software restart</em> (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L149-L154">ALARM_AND_ABORT.agc,
 lines 149-154</a>). The restart leaves the program in memory, along with
-the spacecraft’s position and velocity, the flags and every other stored
-number. The autopilot’s interrupts keep running. So it is not a reboot.
+the spacecraft’s position and velocity and the results the programs had
+saved. The autopilot’s interrupts keep running. So it is not a reboot.
 The restart empties the Waitlist, then marks every core set and VAC area
 free (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L516-L534">FRESH_START_AND_RESTART.agc,
@@ -697,7 +696,7 @@ solve was dropped with all its slices, and a display the crew had keyed
 in had to be keyed again. The lunar module’s program has 131 checkpoint
 calls, in 21 of its files.<a href="#fn1" class="footnote-ref"
 id="fnref1" role="doc-noteref"><sup>1</sup></a> Each one is a decision,
-made years before the landing, about what to keep. <a
+made before the flight, about what to keep. <a
 href="12-carry-on.html">Carry On</a> covers what else can end in a
 restart, and what the deeper “fresh start” clears.</p>
 <h2 id="timetable-or-priority">Timetable or priority</h2>

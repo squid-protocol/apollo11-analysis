@@ -350,7 +350,7 @@ A free VAC area's use register holds a positive number, and a job that takes the
 
 </details>
 
-Nothing in READACCS asks whether the last SERVICER has finished; every two seconds it starts a new one. If a pass needs more time than the higher jobs leave it, the next copy starts before the last is done. Both copies have priority 20, so neither outranks the other, and the old copy still holds its core set and its VAC area. If that keeps happening, copies pile up, one more every beat, until a request finds no room: alarm 1201 or 1202.
+Nothing in READACCS asks whether the last SERVICER has finished; every two seconds it starts a new one. If a pass needs more time than the higher jobs leave it, the next copy starts before the last is done. Both copies run at priority 20, and the old copy still holds its core set and its VAC area. If that keeps happening, copies pile up, one more every beat, until a request finds no room: alarm 1201 or 1202.
 
 <details class="curious">
 <summary>For the curious: how we know READACCS never checks</summary>
@@ -387,7 +387,7 @@ MAKEACCS        CA      FOUR
 
 An overloaded modern service sheds load. It drops the least important work so that the most important keeps running. A worker that crashes is restarted. Long jobs save checkpoints so a restart costs minutes of work instead of the whole run.
 
-Apollo 11's computer did both at once. Its alarm routine records the code and ends in a jump to ENEMA, the *software restart* ([ALARM_AND_ABORT.agc, lines 149-154](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L149-L154)). The restart leaves the program in memory, along with the spacecraft's position and velocity, the flags and every other stored number. The autopilot's interrupts keep running. So it is not a reboot. The restart empties the Waitlist, then marks every core set and VAC area free ([FRESH_START_AND_RESTART.agc, lines 516-534](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L516-L534)).
+Apollo 11's computer did both at once. Its alarm routine records the code and ends in a jump to ENEMA, the *software restart* ([ALARM_AND_ABORT.agc, lines 149-154](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ALARM_AND_ABORT.agc#L149-L154)). The restart leaves the program in memory, along with the spacecraft's position and velocity and the results the programs had saved. The autopilot's interrupts keep running. So it is not a reboot. The restart empties the Waitlist, then marks every core set and VAC area free ([FRESH_START_AND_RESTART.agc, lines 516-534](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L516-L534)).
 
 Then it brings some of the work back. Programs that mattered had been leaving *checkpoints* as they ran, and the restart starts each of them again from its last recorded step. SERVICER's very first instruction is one. So after a restart the accelerometers are read again, one navigation job starts again, and the pile of unfinished copies is gone.
 
@@ -406,7 +406,7 @@ SERVICER        TC      PHASCHNG        # RESTART REREADAC + SERVICER
 
 </details>
 
-Work without a checkpoint was the load that got shed. The orbit display program has no checkpoint call at all, so a half-finished orbit solve was dropped with all its slices, and a display the crew had keyed in had to be keyed again. The lunar module's program has 131 checkpoint calls, in 21 of its files.[^checkpoints] Each one is a decision, made years before the landing, about what to keep. [Carry On](12-carry-on.md) covers what else can end in a restart, and what the deeper "fresh start" clears.
+Work without a checkpoint was the load that got shed. The orbit display program has no checkpoint call at all, so a half-finished orbit solve was dropped with all its slices, and a display the crew had keyed in had to be keyed again. The lunar module's program has 131 checkpoint calls, in 21 of its files.[^checkpoints] Each one is a decision, made before the flight, about what to keep. [Carry On](12-carry-on.md) covers what else can end in a restart, and what the deeper "fresh start" clears.
 
 [^checkpoints]: We counted every call of the three checkpoint routines, comments excluded.
 
