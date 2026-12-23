@@ -30,7 +30,7 @@ METHODS PAGE (moved out of the body):
 
 <p class="track">The flight · 1 of 4</p>
 
-> **Draft.** Event times come from the Apollo 11 Mission Report (Table 5-I) unless marked, crew words from the Apollo Lunar Surface Journal, and margins and causes from Don Eyles. Code links go to Luminary 099, the program that flew.
+> **Sources.** Event times come from the Apollo 11 Mission Report (Table 5-I) unless marked, crew words from the Apollo Lunar Surface Journal, and margins and causes from Don Eyles. Code links go to Luminary 099, the program that flew.
 
 ![Powered descent, Apollo 11, mission time 102:38:22, Sunday 20 July, 4:10 PM EDT, the first 1202. The command module computer (Comanche 055) is alone in orbit, out of the loop; the lunar module computer (Luminary 099) runs P63 braking, then P64 approach, then P66 rate of descent. A red banner reads PROGRAM ALARM 1202.](img/stills/phase-06-alarm.png)
 

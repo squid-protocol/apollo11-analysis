@@ -144,7 +144,7 @@ FOOTER = (f'</main>\n<footer class="site-footer"><a href="{BASE}">Apollo 11, rea
           'Apollo source: <a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a> transcription, commit b2608ca · '
           f'<a href="{BASE}blog/how-this-was-made.html">How this series was made</a> · <a href="https://github.com/squid-protocol">github.com/squid-protocol</a></footer>\n')
 # posts out of draft (owner 2026-12-18): no draft stamp, indexable (the server's X-Robots-Tag map lists the same pages)
-PUBLISHED = {'06-the-fourth-astronaut.html', '09-computer-inside.html', '08-many-tenants.html', '15-every-bit-had-a-price.html', '16-math-against-the-clock.html'}
+PUBLISHED = {'06-the-fourth-astronaut.html', '09-computer-inside.html', '08-many-tenants.html', '15-every-bit-had-a-price.html', '16-math-against-the-clock.html', '04-program-alarm.html'}
 INTERACTIVE = {'emulator', 'viewer', 'bugs', 'eggs', 'interpreter', 'lineage', 'memory'}
 
 # reading order and tracks, from the landing page's series list

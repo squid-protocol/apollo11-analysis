@@ -180,7 +180,7 @@ def main():
     print(f"{GRN}4{R} deployed to {HOST}:{WEBROOT}")
 
     # ---- 5. the robots map ---------------------------------------------------
-    entry = f'    /apollo-11/blog/{page} "";'
+    entry = f'    /apollo-11/blog/{page} \\"\\";'   # \\" because this lands inside an awk string
     stamp = dt.date.today().isoformat()
     script = f"""set -e
 T=$(mktemp)

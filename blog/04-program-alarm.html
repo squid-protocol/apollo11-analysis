@@ -61,7 +61,7 @@ METHODS PAGE (moved out of the body):
 The flight · 1 of 4
 </p>
 <blockquote>
-<p><strong>Draft.</strong> Event times come from the Apollo 11 Mission
+<p><strong>Sources.</strong> Event times come from the Apollo 11 Mission
 Report (Table 5-I) unless marked, crew words from the Apollo Lunar
 Surface Journal, and margins and causes from Don Eyles. Code links go to
 Luminary 099, the program that flew.</p>
@@ -278,7 +278,8 @@ the pass in memory cycles of 11.72 microseconds:</p>
 </tbody>
 </table>
 <p>The pass is not finished when <code>READACCS</code> books the next
-one. It becomes a stub, still holding its core set and its VAC area.</p>
+one. It becomes a stub, still holding its core set and its VAC area, a
+larger scratch space for heavy math.</p>
 </details>
 <h2 id="the-plan-meets-the-landing">The plan meets the landing</h2>
 <figure class="scroll-x">
@@ -302,7 +303,7 @@ The landing, minute by minute
 </colgroup>
 <thead>
 <tr class="header">
-<th>Mission time</th>
+<th>Mission time (h:m:s since launch)</th>
 <th>Eastern</th>
 <th>What happened</th>
 </tr>
@@ -403,8 +404,9 @@ passes and dropped Aldrin’s display, on purpose.<a href="#fn2"
 class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> The
 work just fit into its two seconds again. Eyles: “the problem fixed
 itself.” Then Aldrin called the display up again, and the overload came
-back with it. He told Houston that the alarm “appears to come up when we
-have a 16/68 up.” Half a minute later the engine throttled down on
+back with it. The second 1202 came 40 seconds after the first, and he
+told Houston that the alarm “appears to come up when we have a 16/68
+up.” Half a minute after that second alarm, the engine throttled down on
 schedule. The guidance had come through two flushes.</p>
 <p>In Houston, the call fell to Bales, who was 26. “What is it?” he
 asked his support team in the back room. Garman checked the list: “As
@@ -532,11 +534,12 @@ not have caused any problem”.</li>
 module’s program for Apollo 11 had eight; a stale comment in the code
 still says seven (<a href="11-two-spacecraft-one-program.html">Two
 Spacecraft, One Program</a>).</li>
-<li><strong>“Houston said Go five times.”</strong> Eyles says Houston
-“called a ‘go’ in each case”. The transcript has Duke’s Go on the alarm
-after the first 1202 and after the 1201 (“We’re Go. Same type.”). For
-the last two it has one reply, “You’re Go”, then a long pause and
-“Roger. 1202. We copy it.”</li>
+<li><strong>“Houston said Go five times.”</strong> Eyles has a “go” from
+Houston every time. The transcript has Duke’s Go on the alarm after the
+first 1202 and after the 1201 (“We’re Go. Same type.”). To Aldrin’s
+report of the second 1202 he answers “Roger. Copy.” For the last two it
+has one reply, “You’re Go”, then a long pause and “Roger. 1202. We copy
+it.”</li>
 </ul>
 </details>
 <h2 id="watch-it-happen">Watch it happen</h2>
@@ -653,6 +656,10 @@ A programmer who found a hole in the jet monitor, judged it “QUITE
 REMOTE, BUT NOT IMPOSSIBLE”, and wrote the cure into his comment.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2026-12-22 last light
+check of the lines written after round 2 (one timing error fixed:
+throttle-down is half a minute after the second alarm); out of draft on
+the owner’s word.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-22 second
 seven-reviewer pass applied
 (blog/reviews/post06-memory-flush-2026-12-22-round2/): plan steps put in
@@ -782,10 +789,10 @@ folds: counters fold shows CDUT/CDUS (ERASABLE 132-133) and the 12,800 ×
 into bit 1 (CHAN12 bit 1 = ZERO RR CDU); Klumpp fold gains Luminary
 210’s P66 omission code (LLGE 988-1012). Listings tab-expanded at 8.
 Addresses from yaYUL on b2608ca (0 fatal errors).</label></p></li>
-<li><p><label><input type="checkbox" />Owner call: subtitle changed from
-“second by second … how close it came” to “alarm by alarm … how small
-the margin was” (HN and publisher: the old one
-over-promised).</label></p></li>
+<li><p><label><input type="checkbox" checked="" />(superseded by the
+2026-12-22 title and subtitle) Owner call: subtitle changed from “second
+by second … how close it came” to “alarm by alarm … how small the margin
+was” (HN and publisher: the old one over-promised).</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2026-12-04: ALSJ lines
 read from the landing page: 102:38:53 “We’re Go on that alarm”;
 102:39:17 “Roger. Copy.”; 102:39:20 “We’ll monitor your Delta-H”;
