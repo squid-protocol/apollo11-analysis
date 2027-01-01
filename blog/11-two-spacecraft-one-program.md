@@ -229,7 +229,7 @@ The two programs reach those helpers through different doors. Both use one set o
 
 **1. Which doors does the lunar module use?** The short entries `CDU*SMNB`, `TRG*SMNB` and `CDU*NBSM`, in ten places in its landing, alignment, rendezvous and burn code. One is in rendezvous navigation: ["ROTATE LOS AT MARKTIME FROM SM TO NB."](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/P20-P25.agc#L3426-L3426)
 
-**2. Which does the command module use?** It never uses those three. It reaches the same conversion through doors the lunar module uses too, `*SMNB*` and `*NBSM*`, from its sextant and burn code ([Comanche055 `P20-P25.agc`, line 1642](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P20-P25.agc#L1642-L1642)) and its [antenna code](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/S-BAND_ANTENNA_FOR_CM.agc#L73-L73).
+**2. Which does the command module use?** It never uses those three. It reaches the same conversion through doors the lunar module uses too, `*SMNB*` and `*NBSM*`, from its tracking, sextant and burn code ([Comanche055 `P20-P25.agc`, line 1642](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P20-P25.agc#L1642-L1642)) and its [antenna code](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/S-BAND_ANTENNA_FOR_CM.agc#L73-L73).
 
 **3. What is behind the doors?** Six entry points, two to three instructions each, all funneling into one routine, `AX*SR*T`, that does the rotation. Three of them:
 
@@ -250,7 +250,7 @@ C*MM*N2         TC      AX*SR*T
 
 <small>[Luminary099 `POWERED_FLIGHT_SUBROUTINES.agc`, lines 179-200 and 212-216](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_FLIGHT_SUBROUTINES.agc#L179-L216); the command module's file has the same doors at lines 192-231</small>
 
-`CDU*SMNB` reads the gimbal angles live and takes their sines and cosines (`CDUTRIGS`); `TRG*SMNB` uses angles saved earlier, such as at a star mark; `*SMNB*` skips the trigonometry and reuses the last sines. `CS THREE` leaves −3 in the accumulator, the signal for stable member to navigation base. The rotation behind every door is the same.
+`CDU*SMNB` reads the gimbal angles live and takes their sines and cosines (`CDUTRIGS`); `TRG*SMNB` uses angles saved earlier, such as at a radar mark; `*SMNB*` skips the trigonometry and reuses the last sines. `CS THREE` leaves −3 in the accumulator, the signal for stable member to navigation base. The rotation behind every door is the same.
 
 </details>
 
@@ -287,7 +287,7 @@ We first read this as two teams' habits. The command module's own older programs
 
 **2. How often does each program use `STCALL`?** Across the whole program, Colossus 249 uses `STCALL` 207 times and Comanche 045 245 times (Comanche 055: 246; Luminary 099: 200). Most of the rise, 26 of 38, is the P32-P33 file, which was new to the command module; the orbit math file accounts for 11.
 
-**3. Does it change our counts?** Our scanner counts a label as a routine when something calls it. `STCALL` calls its destination, so six labels count as routines in the command module's file. The lunar module has the same six labels but reaches them with `GOTO` or a branch. That is why the command module's orbit-math file has 19 routines to the lunar module's 13.
+**3. Does it change our counts?** A call is enough to make our scanner count a label as a routine; the interpreter's `GOTO` is not. `STCALL` calls its destination, so six labels count as routines in the command module's file. The lunar module has the same six labels but reaches them with `GOTO` or a branch. That is why the command module's orbit-math file has 19 routines to the lunar module's 13.
 
 **4. Is there another example?** Yes: `TRNSPSPD`, which transposes a 3-by-3 matrix (swaps its rows and columns). Both programs carry the same header comment, "TRANSPOS TRANSPOSES A 3X3 MATRIX" ([Comanche055 `ANGLFIND.agc`, line 291](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ANGLFIND.agc#L291-L291); [Luminary099 `ATTITUDE_MANEUVER_ROUTINE.agc`, line 675](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/ATTITUDE_MANEUVER_ROUTINE.agc#L675-L675)). Then they part ways. The command module does it in the interpreter's language ([Comanche055 `ANGLFIND.agc`, lines 298-303](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/ANGLFIND.agc#L298-L303)):
 
@@ -377,7 +377,7 @@ The rules are below, with how much the answers move when they change. <!-- EDITO
 | Any matching line anywhere, order ignored (an upper bound) | about 64% |
 | Each file against a deliberately wrong partner (chance) | 1.1-1.5% |
 
-**"Only" in one program.** We mean that the scan counts the name as a routine in one program and not in the other. A label nothing calls is not counted, so up to 63 of *Columbia*'s 566 and 30 of *Eagle*'s 493 also exist as labels in the other program.
+**"Only" in one program.** We mean that the scan counts the name as a routine in one program and not in the other. A label the scan does not count as a routine is left out, so up to 63 of *Columbia*'s 566 and 30 of *Eagle*'s 493 also exist as labels in the other program.
 
 **Links.** The 81% counts only links between the 967 routines both programs have under the same name: 1,861 of 2,297 are in both. A separate recount, written without GitGalaxy, draws routine boundaries two other ways and gets 79-85%; its report and scripts are in [`recount/`](../recount/README.md). <!-- EDITOR: post 11 (Frequent Flyers) links here for this reconciliation. Methods page: the recount's per-side figures (87-93%) are identical / one side, not identical / all, so they are not comparable with 81%. -->
 
@@ -423,6 +423,7 @@ By Apollo 9, MIT had written more than three times as much code as either comput
 
 ## Before publishing
 
+- [x] 2027-01-01 second fact-check of the rewritten lines (fact-checker-round2.md): three fold wordings fixed.
 - [x] 2027-01-01 seven-reviewer pass (blog/reviews/post10-two-spacecraft-one-program-2027-01-01/), each claim re-checked before applying: "parts carried over whole" cut (1,000 random groupings of the files: 24% show as big a gap; replaced by same-file 91%, 1,021 of 1,119, against cross-file 71%, 840 of 1,178); common-ancestor and "grew apart" story corrected (P32-P33 crossed from the lunar module; share flat Apollo 9-13); "whole files" is a third (197 of 566, 180 of 493); rescue source is rule 15-5 (guidance), not 16-7 (main engine); doors, STCALL mechanism and counts, 85%, 0-24%, 87-91%, 382, "wrong twice" fixed.
 - [ ] Undocking still: no source found yet for *Columbia* running "P20/P22 tracking" at undocking (tools/mission_gif.py).
 
@@ -445,7 +446,7 @@ By Apollo 9, MIT had written more than three times as much code as either comput
 - [x] Figure 1 (per-file chart) redrawn from `figures/4_file_overlap_chart.json` with `tools/fig4_png.py` (48 files).
 - [x] Review pass 2026-12-03 (`reviews/post10-two-spacecraft-one-program-2026-12-03.md`) applied, each error checked against b2608ca: CM reaches the shared transform through `*SMNB*`/`*NBSM*`/`TRG*NBSM` (not idle); STCALL is a CM-line change between Colossus 249 and Comanche 045 (not two teams); "ELEVEN" stale in both programs (COREINC 12; LM 8 sets; same comment in Sundance); recount compared on the same measure (79-85%, analyse.out), "original assembler" dropped; hand-readings claim removed; shown maps' ratio 0.35, 382 of 470 different-name pairs flagged; restart routine and Pinball main file named; AGS-aware "guidance computers"; counting table with the controls; lineage paragraph; formula headings and recaps removed.
 - [ ] Owner call kept: the title "Two Spacecraft, One Program" (HN says it overclaims; the subtitle now says "about half their code").
-- [ ] Baseline for the 81%: identical-link share between two releases of the same line (e.g. Luminary 069 vs 099).
+- [x] Baseline for the 81%: identical-link share between two releases of the same line (e.g. Luminary 069 vs 099).
 - [x] Numbers moved to the Virtual AGC re-run (outlines/post10-virtual-agc-before-after.md, outlines/numbers-rerun-2026-12-03.md).
 - [x] 2026-12-05 technical folds: all listings re-copied verbatim with tabs expanded (columns now line up); LOCSKIRT fold adds both rate tables with the 22.5 deg/s scale worked (2/22.5, 10/22.5) and ANGLTIME (100 x 2^-19); SMNB doors fold shows the six entry points funneling into AX*SR*T and what each door does. Methodology folds relabelled "How we counted"/"How we checked".
 

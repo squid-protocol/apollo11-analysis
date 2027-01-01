@@ -521,7 +521,7 @@ LOS AT MARKTIME FROM SM TO NB.”</a></p>
 <p><strong>2. Which does the command module use?</strong> It never uses
 those three. It reaches the same conversion through doors the lunar
 module uses too, <code>*SMNB*</code> and <code>*NBSM*</code>, from its
-sextant and burn code (<a
+tracking, sextant and burn code (<a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/P20-P25.agc#L1642-L1642">Comanche055
 <code>P20-P25.agc</code>, line 1642</a>) and its <a
 href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/S-BAND_ANTENNA_FOR_CM.agc#L73-L73">antenna
@@ -548,7 +548,7 @@ href="https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/POWERED_
 192-231</small></p>
 <p><code>CDU*SMNB</code> reads the gimbal angles live and takes their
 sines and cosines (<code>CDUTRIGS</code>); <code>TRG*SMNB</code> uses
-angles saved earlier, such as at a star mark; <code>*SMNB*</code> skips
+angles saved earlier, such as at a radar mark; <code>*SMNB*</code> skips
 the trigonometry and reuses the last sines. <code>CS THREE</code> leaves
 −3 in the accumulator, the signal for stable member to navigation base.
 The rotation behind every door is the same.</p>
@@ -599,12 +599,13 @@ uses <code>STCALL</code> 207 times and Comanche 045 245 times (Comanche
 055: 246; Luminary 099: 200). Most of the rise, 26 of 38, is the P32-P33
 file, which was new to the command module; the orbit math file accounts
 for 11.</p>
-<p><strong>3. Does it change our counts?</strong> Our scanner counts a
-label as a routine when something calls it. <code>STCALL</code> calls
-its destination, so six labels count as routines in the command module’s
-file. The lunar module has the same six labels but reaches them with
-<code>GOTO</code> or a branch. That is why the command module’s
-orbit-math file has 19 routines to the lunar module’s 13.</p>
+<p><strong>3. Does it change our counts?</strong> A call is enough to
+make our scanner count a label as a routine; the interpreter’s
+<code>GOTO</code> is not. <code>STCALL</code> calls its destination, so
+six labels count as routines in the command module’s file. The lunar
+module has the same six labels but reaches them with <code>GOTO</code>
+or a branch. That is why the command module’s orbit-math file has 19
+routines to the lunar module’s 13.</p>
 <p><strong>4. Is there another example?</strong> Yes:
 <code>TRNSPSPD</code>, which transposes a 3-by-3 matrix (swaps its rows
 and columns). Both programs carry the same header comment, “TRANSPOS
@@ -754,10 +755,10 @@ lunar module’s program</th>
 </tbody>
 </table>
 <p><strong>“Only” in one program.</strong> We mean that the scan counts
-the name as a routine in one program and not in the other. A label
-nothing calls is not counted, so up to 63 of <em>Columbia</em>’s 566 and
-30 of <em>Eagle</em>’s 493 also exist as labels in the other
-program.</p>
+the name as a routine in one program and not in the other. A label the
+scan does not count as a routine is left out, so up to 63 of
+<em>Columbia</em>’s 566 and 30 of <em>Eagle</em>’s 493 also exist as
+labels in the other program.</p>
 <p><strong>Links.</strong> The 81% counts only links between the 967
 routines both programs have under the same name: 1,861 of 2,297 are in
 both. A separate recount, written without GitGalaxy, draws routine
@@ -854,6 +855,9 @@ By Apollo 9, MIT had written more than three times as much code as
 either computer could hold, and had replaced most of it.</p>
 <h2 id="before-publishing">Before publishing</h2>
 <ul class="task-list">
+<li><p><label><input type="checkbox" checked="" />2027-01-01 second
+fact-check of the rewritten lines (fact-checker-round2.md): three fold
+wordings fixed.</label></p></li>
 <li><p><label><input type="checkbox" checked="" />2027-01-01
 seven-reviewer pass
 (blog/reviews/post10-two-spacecraft-one-program-2027-01-01/), each claim
@@ -973,7 +977,7 @@ and recaps removed.</label></p></li>
 <li><p><label><input type="checkbox" />Owner call kept: the title “Two
 Spacecraft, One Program” (HN says it overclaims; the subtitle now says
 “about half their code”).</label></p></li>
-<li><p><label><input type="checkbox" />Baseline for the 81%:
+<li><p><label><input type="checkbox" checked="" />Baseline for the 81%:
 identical-link share between two releases of the same line
 (e.g. Luminary 069 vs 099).</label></p></li>
 <li><p><label><input type="checkbox" checked="" />Numbers moved to the
