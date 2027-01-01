@@ -23,9 +23,6 @@ Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos
 
 <iframe class="wide-only" src="../eggs/index.html" title="The people in the Apollo 11 code: easter-egg viewer" style="width:100%;height:1300px;border:1px solid #ccc;border-radius:8px"></iframe>
 
-Pick a voice, click through, or press "Surprise me". Each egg shows the lines around it, so you can see what the joke sits next to.
-
-The comments were found with [GitGalaxy](https://github.com/squid-protocol/gitgalaxy), my code scanner. It extracts a program's comments as a stream of their own, apart from the code. Claude then sorted them into the four voices and searched the code for unusual routine and variable names.
 
 ## How long a joke flew
 
