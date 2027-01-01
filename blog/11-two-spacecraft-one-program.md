@@ -412,8 +412,6 @@ The same comment is already in [Retread 44](https://github.com/virtualagc/virtua
 
 ## Twins with separate roles
 
-![Still 5 of the Apollo 11 mission cartoon, undocking: Eagle and Columbia split up in orbit around the Moon at mission time 100:12:00, Sunday 20 July, 1:44 PM EDT. The command module computer (Comanche 055) runs P20/P22 tracking as Collins flies on alone; the lunar module computer (Luminary 099) wakes up for a P52 alignment and the P40 descent-engine burn (DOI).](img/stills/phase-05.png)
-
 When *Eagle* undocked from *Columbia* in lunar orbit, the two computers parted as twins with separate roles. Each carried its own copy of the shared core: the Executive, the Waitlist, the interpreter, Pinball, the platform routines, the orbit math and the rendezvous. Around it, *Eagle*'s program carried landing and ascent, and *Columbia*'s carried re-entry. Only *Columbia*'s came home.
 
 ---
@@ -425,7 +423,7 @@ By Apollo 9, MIT had written more than three times as much code as either comput
 
 - [x] 2027-01-01 second fact-check of the rewritten lines (fact-checker-round2.md): three fold wordings fixed.
 - [x] 2027-01-01 seven-reviewer pass (blog/reviews/post10-two-spacecraft-one-program-2027-01-01/), each claim re-checked before applying: "parts carried over whole" cut (1,000 random groupings of the files: 24% show as big a gap; replaced by same-file 91%, 1,021 of 1,119, against cross-file 71%, 840 of 1,178); common-ancestor and "grew apart" story corrected (P32-P33 crossed from the lunar module; share flat Apollo 9-13); "whole files" is a third (197 of 566, 180 of 493); rescue source is rule 15-5 (guidance), not 16-7 (main engine); doors, STCALL mechanism and counts, 85%, 0-24%, 87-91%, 382, "wrong twice" fixed.
-- [ ] Undocking still: no source found yet for *Columbia* running "P20/P22 tracking" at undocking (tools/mission_gif.py).
+- [x] 2027-01-01 undocking still removed from the ending (owner).
 
 - [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): cut the body's repeat of the STCALL scan quirk and of the separate recount (both in folds); folded the prior-work survey, both call-graph figures with their text, the renamed-files paragraph (now under group 1), the Colossus 249 and Comanche 045 STCALL history, the TRNSPSPD which-came-first note, two of the three mission-code examples and the table's counting note.
 - [x] 2026-12-05 owner review notes: folds thinned to one line each (LOCSKIRT rate menus to one worked pair; doors listing cut to three doors; counting-rules fold: 82/50 split, comment-vs-code and link breakdown cut).
