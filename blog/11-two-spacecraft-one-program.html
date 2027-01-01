@@ -75,11 +75,11 @@ module, had to land two of them, lift them off again and find
 <em>Columbia</em>. Each computer ran its own program: Comanche 055 in
 <em>Columbia</em>, Luminary 099 in <em>Eagle</em>.</p>
 <p>One way to understand a program is to hold it against a close
-relative. What both programs have is what any Apollo spacecraft needed.
-What only one has is what made that spacecraft itself. So we laid the
-two programs side by side and asked three questions: how much is shared,
-what does the shared part do, and what did each craft keep for
-itself?</p>
+relative. What both programs have in common is what any Apollo
+spacecraft needed to function. And what is unique between them suggests
+unique functionality. So we laid the two programs side by side and asked
+three questions: how much is shared, what does the shared part do, and
+what is unique to each craft?</p>
 <p>A program is built from <em>routines</em>, named pieces that each do
 one job. A <em>link</em> is one routine handing work to another, by
 calling it or jumping to it. We ran both programs through <a
@@ -156,14 +156,12 @@ For the curious: has anyone measured this before?
 <p>Not that we found. Daniel Rankin’s 1972 MIT thesis counted how many
 words changed in each release of the programs. Derek Jones re-plotted
 Rankin’s counts on <em>The Shape of Code</em> in 2025 and, in the
-comments, wondered how much code the two spacecraft shared. AGC-Bench
-(Raj, 2026) checks whether its benchmark routines appear word for word
-in Comanche 055 and Luminary 099, but does not compare the two programs.
-Virtual AGC notes the overlap but publishes no comparison. The methods
-we use are not new: matching call graphs is how binary-diffing tools
-work, and comparing products copied from one code base is a known kind
-of study. We have not seen them applied to Apollo.
-<!-- EDITOR: AGC-Bench URL unverified (fact-check 2026-12-03); preprint not fully read. Mindell and Sunburst and Luminary not yet searched. Never say "first". --></p>
+comments, wondered how much code the two spacecraft shared. Virtual AGC
+notes the overlap but publishes no comparison. The methods we use are
+not new: matching call graphs is how binary-diffing tools work, and
+comparing products copied from one code base is a known kind of study.
+We have not seen them applied to Apollo.
+<!-- EDITOR: AGC-Bench (Raj, 2026) cut 2027-01-01: no trace of it found online. Mindell and Sunburst and Luminary not yet searched. Never say "first". --></p>
 </details>
 <h2 id="what-the-shared-core-does">What the shared core does</h2>
 <p>The shared core is a list of what any Apollo spacecraft had to be
@@ -249,8 +247,10 @@ spacecraft needed. Each had a gyroscope platform to keep aligned. Each
 had to know its own orbit. And each had to be able to do the rendezvous:
 <em>Eagle</em> was meant to fly up to <em>Columbia</em>, but
 <em>Columbia</em> carried the same rendezvous programs, so it could come
-for <em>Eagle</em> if it had to.
-<!-- EDITOR: CSM-active rendezvous as the reason for P32-P35 in Comanche is from the CM's own program list (P72-P75 are the other vehicle's versions); a mission-rules source for "in case it had to fetch Eagle" would be better. --></p>
+for <em>Eagle</em> if it had to. NASA’s rules for the flight counted on
+that: the stay on the Moon “WILL BE TERMINATED FOR LOSS OF LM RESCUE
+CAPABILITY” (rule 16-7). About two hours before the landing, Houston
+read Collins the burn times for a rescue.</p>
 <p>Figure 2 draws the shared core for each spacecraft. Every dot is a
 routine, and it sits in the same place in all four drawings. On the
 left, in green, is the wiring both programs have. On the right, in red,
@@ -898,8 +898,8 @@ renamed files), pronouns fixed, 96.5% moved up, pseudo-cleft and double
 <li><p><label><input type="checkbox" />Cold-reader test (owner decision
 9): can someone who has not read the other posts follow “How alike? Two
 numbers, two questions”?</label></p></li>
-<li><p><label><input type="checkbox" />AGC-Bench: find and verify the
-URL; read the preprint before citing it.</label></p></li>
+<li><p><label><input type="checkbox" checked="" />AGC-Bench: cut
+2027-01-01 (owner), no trace of it found online.</label></p></li>
 <li><p><label><input type="checkbox" />Check <em>Digital Apollo</em>
 (Mindell) and <em>Sunburst and Luminary</em> (Eyles) before any claim
 about how MIT kept the two programs in step. No source found yet
@@ -975,6 +975,13 @@ href="https://web.mit.edu/digitalapollo/Documents/Chapter5/mitroleapollovi.pdf">
 relay, the P22 update): <a
 href="https://apollojournals.org/alsj/a11/a11.postland.html"
 class="uri">https://apollojournals.org/alsj/a11/a11.postland.html</a>.</li>
+<li>NASA Manned Spacecraft Center, <em>Flight Mission Rules, Apollo 11
+(AS-506/107/LM-5)</em>, April 16, 1969 edition, rule 16-7, p. 16-2: <a
+href="https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11MissionRules.pdf">PDF</a>.</li>
+<li>Apollo Flight Journal, Apollo 11 day 5 (the “CSM rescue PAD”, read
+up at 100:49:29): <a
+href="https://apollojournals.org/afj/ap11fj/17day5-undock-doi.html"
+class="uri">https://apollojournals.org/afj/ap11fj/17day5-undock-doi.html</a>.</li>
 <li>Daniel A. Rankin, <em>A model of the cost of software development
 for the Apollo spacecraft computer</em>, MIT Sloan School M.S. thesis,
 1972: <a
@@ -983,7 +990,6 @@ href="https://dspace.mit.edu/handle/1721.1/14107">DSpace</a>.</li>
 process”, <em>The Shape of Code</em>, 9 February 2025: <a
 href="https://shape-of-code.com/2025/02/09/apollo-guidance-computer-software-development-process/"
 class="uri">https://shape-of-code.com/2025/02/09/apollo-guidance-computer-software-development-process/</a>.</li>
-<li>Akash Raj, “AGC-Bench”, preprint, 2026 (URL unverified).</li>
 <li>Our studies in this repo: <code>shared_code/</code> (code lines),
 <code>twins/</code> (twin layers), <code>file_pairs.json</code> (renamed
 files), <code>link_length_vs_random.json</code> and

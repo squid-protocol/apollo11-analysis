@@ -35,7 +35,7 @@ Figure 4 on the same octagon (tools/fig_sameness.py). The old pictures stay in a
 
 Apollo 11 carried two identical guidance computers (see [The Fourth Astronaut](06-the-fourth-astronaut.md) for the machine), and gave them very different jobs. *Columbia*, the command module, had to carry three men to the Moon, wait in orbit and bring them home through the atmosphere. *Eagle*, the lunar module, had to land two of them, lift them off again and find *Columbia*. Each computer ran its own program: Comanche 055 in *Columbia*, Luminary 099 in *Eagle*.
 
-One way to understand a program is to hold it against a close relative. What both programs have is what any Apollo spacecraft needed. What only one has is what made that spacecraft itself. So we laid the two programs side by side and asked three questions: how much is shared, what does the shared part do, and what did each craft keep for itself?
+One way to understand a program is to hold it against a close relative. What both programs have in common is what any Apollo spacecraft needed to function. And what is unique between them suggests unique functionality. So we laid the two programs side by side and asked three questions: how much is shared, what does the shared part do, and what is unique to each craft?
 
 A program is built from *routines*, named pieces that each do one job. A *link* is one routine handing work to another, by calling it or jumping to it. We ran both programs through [GitGalaxy](https://github.com/squid-protocol/gitgalaxy), which lists every routine and every link, then read the source wherever the scan pointed.
 
@@ -61,7 +61,7 @@ About two of every three routines in each program have a twin of the same name i
 <details class="curious">
 <summary>For the curious: has anyone measured this before?</summary>
 
-Not that we found. Daniel Rankin's 1972 MIT thesis counted how many words changed in each release of the programs. Derek Jones re-plotted Rankin's counts on *The Shape of Code* in 2025 and, in the comments, wondered how much code the two spacecraft shared. AGC-Bench (Raj, 2026) checks whether its benchmark routines appear word for word in Comanche 055 and Luminary 099, but does not compare the two programs. Virtual AGC notes the overlap but publishes no comparison. The methods we use are not new: matching call graphs is how binary-diffing tools work, and comparing products copied from one code base is a known kind of study. We have not seen them applied to Apollo. <!-- EDITOR: AGC-Bench URL unverified (fact-check 2026-12-03); preprint not fully read. Mindell and Sunburst and Luminary not yet searched. Never say "first". -->
+Not that we found. Daniel Rankin's 1972 MIT thesis counted how many words changed in each release of the programs. Derek Jones re-plotted Rankin's counts on *The Shape of Code* in 2025 and, in the comments, wondered how much code the two spacecraft shared. Virtual AGC notes the overlap but publishes no comparison. The methods we use are not new: matching call graphs is how binary-diffing tools work, and comparing products copied from one code base is a known kind of study. We have not seen them applied to Apollo. <!-- EDITOR: AGC-Bench (Raj, 2026) cut 2027-01-01: no trace of it found online. Mindell and Sunburst and Luminary not yet searched. Never say "first". -->
 
 </details>
 
@@ -80,7 +80,7 @@ The shared core is a list of what any Apollo spacecraft had to be able to do, wh
 | Rendezvous and burns | Plans the burns that bring two spacecraft together, and runs an engine burn | 126 | 71% |
 | Other shared routines | Telemetry, uplink, attitude maneuvers and smaller pieces | 51 | 85% |
 
-The first four rows are an operating system: something to schedule the work, something to recover when it goes wrong, a language for the math and a way to talk to the crew. The next three are skills both spacecraft needed. Each had a gyroscope platform to keep aligned. Each had to know its own orbit. And each had to be able to do the rendezvous: *Eagle* was meant to fly up to *Columbia*, but *Columbia* carried the same rendezvous programs, so it could come for *Eagle* if it had to. <!-- EDITOR: CSM-active rendezvous as the reason for P32-P35 in Comanche is from the CM's own program list (P72-P75 are the other vehicle's versions); a mission-rules source for "in case it had to fetch Eagle" would be better. -->
+The first four rows are an operating system: something to schedule the work, something to recover when it goes wrong, a language for the math and a way to talk to the crew. The next three are skills both spacecraft needed. Each had a gyroscope platform to keep aligned. Each had to know its own orbit. And each had to be able to do the rendezvous: *Eagle* was meant to fly up to *Columbia*, but *Columbia* carried the same rendezvous programs, so it could come for *Eagle* if it had to. NASA's rules for the flight counted on that: the stay on the Moon "WILL BE TERMINATED FOR LOSS OF LM RESCUE CAPABILITY" (rule 16-7). About two hours before the landing, Houston read Collins the burn times for a rescue.
 
 Figure 2 draws the shared core for each spacecraft. Every dot is a routine, and it sits in the same place in all four drawings. On the left, in green, is the wiring both programs have. On the right, in red, is the wiring only that program has.
 
@@ -429,7 +429,7 @@ By Apollo 9, MIT had written more than three times as much code as either comput
 - [x] 2026-12-04 sentence pass applied (blog/reviews/sentences/post10-two-spacecraft-one-program-2026-12-04.md): long sentences split (links count, recount, gimbal, coordinate entries, renamed files), pronouns fixed, 96.5% moved up, pseudo-cleft and double "not" removed.
 
 - [ ] Cold-reader test (owner decision 9): can someone who has not read the other posts follow "How alike? Two numbers, two questions"?
-- [ ] AGC-Bench: find and verify the URL; read the preprint before citing it.
+- [x] AGC-Bench: cut 2027-01-01 (owner), no trace of it found online.
 - [ ] Check *Digital Apollo* (Mindell) and *Sunburst and Luminary* (Eyles) before any claim about how MIT kept the two programs in step. No source found yet describes how a shared-code change was carried from one program to the other.
 - [x] The label-by-label link count (87-93% identical) now cites the independent recount in `recount/` (report, scripts, `analyse.out`), owner decision 2026-12-03.
 - [ ] Re-grade the hand readings (the 39 blind answer keys) against the Virtual AGC scans, or say on the methods page that they were graded on the older copy.
@@ -448,7 +448,8 @@ By Apollo 9, MIT had written more than three times as much code as either comput
 - Apollo 11 flight programs Comanche 055 (command module) and Luminary 099 (lunar module), Virtual AGC transcription: [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc), commit b2608ca; [Luminary page](https://www.ibiblio.org/apollo/Luminary.html) (Retread note).
 - J. A. Hand, ed., *MIT's Role in Project Apollo*, Final Report R-700, Vol. I, MIT Charles Stark Draper Laboratory, October 1971, §10.1, p. 148: [PDF](https://web.mit.edu/digitalapollo/Documents/Chapter5/mitroleapollovi.pdf).
 - Apollo Lunar Surface Journal, Apollo 11 post-landing (Collins on relay, the P22 update): <https://apollojournals.org/alsj/a11/a11.postland.html>.
+- NASA Manned Spacecraft Center, *Flight Mission Rules, Apollo 11 (AS-506/107/LM-5)*, April 16, 1969 edition, rule 16-7, p. 16-2: [PDF](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11MissionRules.pdf).
+- Apollo Flight Journal, Apollo 11 day 5 (the "CSM rescue PAD", read up at 100:49:29): <https://apollojournals.org/afj/ap11fj/17day5-undock-doi.html>.
 - Daniel A. Rankin, *A model of the cost of software development for the Apollo spacecraft computer*, MIT Sloan School M.S. thesis, 1972: [DSpace](https://dspace.mit.edu/handle/1721.1/14107).
 - Derek Jones, "Apollo guidance computer software development process", *The Shape of Code*, 9 February 2025: <https://shape-of-code.com/2025/02/09/apollo-guidance-computer-software-development-process/>.
-- Akash Raj, "AGC-Bench", preprint, 2026 (URL unverified).
 - Our studies in this repo: `shared_code/` (code lines), `twins/` (twin layers), `file_pairs.json` (renamed files), `link_length_vs_random.json` and `figures/` (call-graph pictures), `viewer/` (twin viewer).
