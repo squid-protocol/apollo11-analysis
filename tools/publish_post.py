@@ -85,7 +85,7 @@ def main():
     bundle_py = repo / "tools" / "site_bundle.py"
     if not bundle_py.is_file():
         sys.exit(f"not an apollo11-analysis checkout: {repo}")
-    published = set(re.search(r"PUBLISHED = \{(.*?)\}", bundle_py.read_text(), re.S).group(1).replace("'", "").split(", "))
+    published = set(re.findall(r"'([^']+)'", re.search(r"PUBLISHED = \{(.*?)\}", bundle_py.read_text(), re.S).group(1)))
 
     if a.list or not a.name:
         print(f"{B}Posts{R}  ({len(published)} published)")

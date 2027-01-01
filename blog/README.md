@@ -44,8 +44,8 @@ File numbers are the order the drafts were started in, not the reading order; th
 |---|---|
 | [`../article.md`](../article.md) (Two Spacecraft, One Program, first version) | post 10; "Leaving the Moon" to post 8 |
 | [`../math-against-the-clock.md`](../math-against-the-clock.md) (Mathematics Against the Clock) | fixed point and precision to post 4; timing to post 5 |
-| [`03-math-in-slices.md`](03-math-in-slices.md) (Math in Slices) | post 5; its emulator tables to the post 5 methods page |
-| [`05-when-to-give-up.md`](05-when-to-give-up.md) (When to Give Up) | posts 7, 8 and 9 (the Safire memo opens post 8) |
+| [`outdated/03-math-in-slices.md`](outdated/03-math-in-slices.md) (Math in Slices) | post 5; its emulator tables to the post 5 methods page |
+| [`outdated/05-when-to-give-up.md`](outdated/05-when-to-give-up.md) (When to Give Up) | posts 7, 8 and 9 (the Safire memo opens post 8) |
 
 ## Rules for these drafts
 

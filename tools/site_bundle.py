@@ -27,9 +27,9 @@ def copy(rel):
     d.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(s, d)
 
 # blog pages, images, methods, stylesheet
-SUPERSEDED = {'03-math-in-slices.html', '05-when-to-give-up.html'}   # older drafts, folded into later posts; published only if linked
+# older drafts, folded into later posts, live in blog/outdated/ and are not part of the bundle
 for p in src.glob('blog/[0-9]*.html'):
-    if p.name not in SUPERSEDED: copy(p.relative_to(src))
+    copy(p.relative_to(src))
 for p in (src / 'blog/methods').glob('*.html'): copy(p.relative_to(src))
 for p in (src / 'blog/img').rglob('*'):
     if p.is_file() and p.suffix.lower() in WEB | {'.txt'}: copy(p.relative_to(src))
@@ -146,7 +146,9 @@ FOOTER = (f'</main>\n<footer class="site-footer"><a href="{BASE}">Apollo 11, rea
           'Apollo source: <a href="https://github.com/virtualagc/virtualagc">Virtual AGC</a> transcription, commit b2608ca · '
           f'<a href="{BASE}blog/how-this-was-made.html">How this series was made</a> · <a href="https://github.com/squid-protocol">github.com/squid-protocol</a></footer>\n')
 # posts out of draft (owner 2026-12-18): no draft stamp, indexable (the server's X-Robots-Tag map lists the same pages)
-PUBLISHED = {'06-the-fourth-astronaut.html', '09-computer-inside.html', '08-many-tenants.html', '15-every-bit-had-a-price.html', '16-math-against-the-clock.html', '04-program-alarm.html'}
+PUBLISHED = {'06-the-fourth-astronaut.html', '09-computer-inside.html', '08-many-tenants.html', '15-every-bit-had-a-price.html', '16-math-against-the-clock.html', '04-program-alarm.html',
+             '10-the-people-in-the-code.html', '00-introduction.html'}
+FINAL_VIEWERS = {'eggs'}   # viewers whose own bar no longer says draft (owner 2027-01-01)
 INTERACTIVE = {'emulator', 'viewer', 'bugs', 'eggs', 'interpreter', 'lineage', 'memory'}
 
 # reading order and tracks, from the landing page's series list
@@ -255,7 +257,7 @@ for page in out.rglob('*.html'):
         t = re.sub(r'<html([^>]*)>', lambda m: m.group(0) if 'data-theme' in m.group(1) else f'<html{m.group(1)} data-theme="dark">', t, count=1)
         t = re.sub(r'<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*', '', t)
         t = t.replace('</head>', '<style>:root{color-scheme:dark;--bg:#010103!important;--paper:#07080d!important;--panel:#0b0f16!important;--panel2:#121722!important}</style>\n</head>', 1)
-        t = re.sub(r'<body([^>]*)>', lambda m: f'<body{m.group(1)}>\n' + BAR, t, count=1)
+        t = re.sub(r'<body([^>]*)>', lambda m: f'<body{m.group(1)}>\n' + (BAR.replace('>draft</span>', '></span>') if rel.parts[0] in FINAL_VIEWERS else BAR), t, count=1)
         page.write_text(share_meta(t, rel)); continue
     if 'http-equiv="refresh"' in t: continue
     t = re.sub(r'<html([^>]*?)\slang="[^"]*"', r'<html\1 lang="en"', t, count=1)

@@ -11,7 +11,7 @@ Conventions: every AGC quote is copied exactly from the Virtual AGC transcriptio
 anything not from the code says where it came from; "EDITOR" notes are for us and come out before publishing.
 -->
 
-> **Superseded draft, kept as source material.** This is not part of the published series; its material now lives in post 5 ([How Apollo 11's Computer Budgeted Its Time](16-math-against-the-clock.md)). The series and its reading order: [README.md](README.md).
+> **Superseded draft, kept as source material.** This is not part of the published series; its material now lives in post 5 ([How Apollo 11's Computer Budgeted Its Time](../16-math-against-the-clock.md)). The series and its reading order: [README.md](../README.md).
 
 > **Draft.** Prose is first-pass. Facts marked with a code link were checked against the 1969 source. Model numbers come from the emulator on this site. Items under "Before publishing" are still open.
 
@@ -41,13 +41,13 @@ This page lets you watch that happen.
 - The orbit job's priority comes with a comment that ranks it against other math, not against other jobs: `CAF PRIO7 # LESS THAN LAMBERT` ([R30.agc:275](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/R30.agc#L273-L283)).
 - The interpreter, the AGC's built-in language for vector math, checks for a more important job before **every** instruction: `CCS NEWJOB # SEE IF A JOB OF HIGHER PRIORITY IS` / `PRESENT, AND IF SO, CHANGE JOBS.` ([INTERPRETER.agc:92-93](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/INTERPRETER.agc#L85-L97)). That is what made long math sliceable.
 - The command module's code warns that two jobs must not run Kepler's routine at once: "KEPLER MUST NOT BE CALLED DIRECTLY SINCE AN INTERRUPTION OF IT WOULD DESTROY THE ERASABLES IT NEEDS TO COMPLETE THE INTERRUPTED JOB. THEREFORE THE USER MUST CALL CSMCONIC OR LEMCONIC WHICH GUARANTEES NO INTERRUPTS AND WHICH..." ([Comanche055 CONIC_SUBROUTINES.agc:136-137](https://github.com/virtualagc/virtualagc/blob/b2608ca/Comanche055/CONIC_SUBROUTINES.agc#L136-L137)). Slicing was allowed; sharing was not.
-- A display the crew asks to watch refreshes every second at priority 30 (`CHRPRIO OCT 30000 # EXEC PRIORITY OF CHARIN`, [PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:3428](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L3428)). Navigation runs at 20. So looking at a number on the display outranked flying the spacecraft. That matters in the [landing story](04-program-alarm.md).
+- A display the crew asks to watch refreshes every second at priority 30 (`CHRPRIO OCT 30000 # EXEC PRIORITY OF CHARIN`, [PINBALL_GAME__BUTTONS_AND_LIGHTS.agc:3428](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/PINBALL_GAME__BUTTONS_AND_LIGHTS.agc#L3428)). Navigation runs at 20. So looking at a number on the display outranked flying the spacecraft. That matters in the [landing story](../04-program-alarm.md).
 
 ## Try it
 
-<iframe src="../emulator/index.html" title="AGC scheduler emulator" style="width:100%;height:1400px;border:1px solid #ccc;border-radius:8px"></iframe>
+<iframe src="../../emulator/index.html" title="AGC scheduler emulator" style="width:100%;height:1400px;border:1px solid #ccc;border-radius:8px"></iframe>
 
-[Open the emulator full screen](../emulator/index.html). It has a two-minute guided tour. Hover over anything for a plain explanation; click it to see the 1969 code.
+[Open the emulator full screen](../../emulator/index.html). It has a two-minute guided tour. Hover over anything for a plain explanation; click it to see the 1969 code.
 
 Things to try:
 
@@ -101,7 +101,7 @@ The same 0.28 seconds of math stretches to a full second of clock time during po
 
 <!-- EDITOR: honest caveat to keep in the published version: the real descent (Eyles's Table 1) shows no orbit job running during the landing. The emulator pairs the descent beat with R30's orbit job to show slicing; the landing piece uses the real job list. -->
 
-> **What the emulator changes from the flight.** During the actual Apollo 11 descent, no orbit job was running: the job list Don Eyles gives for the landing has none. The emulator pairs the descent's navigation beat with the orbit display job (R30) the crew used at other times, to show how long math gets sliced. The [landing replay](04-program-alarm.md) uses the real descent job list.
+> **What the emulator changes from the flight.** During the actual Apollo 11 descent, no orbit job was running: the job list Don Eyles gives for the landing has none. The emulator pairs the descent's navigation beat with the orbit display job (R30) the crew used at other times, to show how long math gets sliced. The [landing replay](../04-program-alarm.md) uses the real descent job list.
 
 ## 5. How the alarms happen
 
@@ -181,4 +181,4 @@ The code gives the Kepler and Lambert timings, priorities, slot counts and the r
 - Luminary099 and Comanche055 source, Virtual AGC transcription, [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc) at commit b2608ca (public domain). File names and line links above are that commit's.
 - Don Eyles, ["Tales from the Lunar Module Guidance Computer"](https://www.doneyles.com/LM/Tales.html) (2004): Laning's Executive and the boxcar comparison, variable SERVICER, the descent job list.
 - Don Eyles, [LUMINARY Memo #139, "Description of Variable Servicer"](https://www.ibiblio.org/apollo/Documents/LUM139_text.pdf), MIT Draper Laboratory, 3 March 1970 (Virtual AGC document library).
-- This site's companion pieces: [Mathematics Against the Clock](../math-against-the-clock.md) and [Program Alarm](04-program-alarm.md).
+- This site's companion pieces: [Mathematics Against the Clock](../../math-against-the-clock.md) and [Program Alarm](../04-program-alarm.md).

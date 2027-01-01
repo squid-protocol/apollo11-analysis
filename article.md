@@ -47,7 +47,7 @@ Apollo 11 flew two computers running two programs: Comanche055 in the command mo
 
 - **BBC World Service, *13 Minutes to the Moon*, season 1, episode 5: "The fourth astronaut"** (2019; [bbc.com/audio/play/w3csz4dn](https://www.bbc.com/audio/play/w3csz4dn)). The story of the Apollo Guidance Computer, the "fourth astronaut". The BBC credits Ramon Alonso, Elaine Denniston, Charlie Duke, Don Eyles, Eldon Hall, Margaret Hamilton and Dan Lickly.
 - **Science Friday, "The Women Who Brought Us Apollo 11"** (22 July 2016, about 12 minutes; [sciencefriday.com](https://www.sciencefriday.com/segments/the-women-who-brought-us-apollo-11/)). Ira Flatow talks with Nathalia Holt, author of *Rise of the Rocket Girls*, about the women behind Apollo, including Hamilton and the 1201/1202 alarms. Hamilton is not interviewed, and the segment does not tell the P01 story.
-  - The P01 story: her daughter Lauren, then four, playing with the command module simulator, selected the pre-launch program P01 in mid-flight and crashed it. Sources: MIT News (7 Oct 2026), MIT Technology Review (2019), Hamilton's 2001 talk (see [When to Give Up](blog/05-when-to-give-up.md)).
+  - The P01 story: her daughter Lauren, then four, playing with the command module simulator, selected the pre-launch program P01 in mid-flight and crashed it. Sources: MIT News (7 Oct 2026), MIT Technology Review (2019), Hamilton's 2001 talk (see [When to Give Up](blog/outdated/05-when-to-give-up.md)).
 
 **Fact-check notes before publishing:**
 

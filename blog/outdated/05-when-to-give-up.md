@@ -13,7 +13,7 @@ code blocks are filled from the source by tools/fill_snippets.py from blog/src/0
 "EDITOR" notes are for us and come out before publishing.
 -->
 
-> **Superseded draft, kept as source material.** This is not part of the published series; its material now lives in posts 7 ([Carry On](12-carry-on.md)), 8 ([The Only Way Home](13-the-only-way-home.md)) and 9 (["Never Would Happen"](14-never-would-happen.md)). The series and its reading order: [README.md](README.md).
+> **Superseded draft, kept as source material.** This is not part of the published series; its material now lives in posts 7 ([Carry On](../12-carry-on.md)), 8 ([The Only Way Home](../13-the-only-way-home.md)) and 9 (["Never Would Happen"](../14-never-would-happen.md)). The series and its reading order: [README.md](../README.md).
 
 > Code blocks are copied line for line from Luminary 1A, build 099, the program that flew in Apollo 11's lunar module, and link to their lines. Everything else names its source; the sources are listed at the end.
 
@@ -92,7 +92,7 @@ The hardware could force a restart too: on a memory parity failure, a failing cl
 
 <small>[FRESH_START_AND_RESTART.agc:274-288](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/FRESH_START_AND_RESTART.agc#L274-L288)</small>
 
-This is the failure that happened. During the Apollo 11 descent the computer raised five of these alarms in four and a half minutes, restarted each time in a fraction of a second, and kept flying. The landing, alarm by alarm, is in [Program Alarm](04-program-alarm.md); how the restart works is in [Math in Slices](03-math-in-slices.md).
+This is the failure that happened. During the Apollo 11 descent the computer raised five of these alarms in four and a half minutes, restarted each time in a fraction of a second, and kept flying. The landing, alarm by alarm, is in [Program Alarm](../04-program-alarm.md); how the restart works is in [Math in Slices](03-math-in-slices.md).
 
 ## 2. The guidance cannot find an answer
 
@@ -287,7 +287,7 @@ COMFAIL2	TC	PHASCHNG	# KILL ZOOM RESTART PROTECTION
 
 **What it does.** It commands the engine off and lets the autopilot drift. It switches to the other set of thruster jets, fires the small ullage thrusters that push the fuel back to the bottom of the tanks, and starts the ignition countdown again from five seconds before ignition (`TIG-5`). It tries once more.
 
-That is all of it. The whole engine-failure routine is 44 lines of code (31 instructions, with five entry points); it is printed and walked through in [Leaving the Moon](../article.md#leaving-the-moon-how-long-is-the-unhappy-path). Software cannot fix an engine. The rest of the plan was the engine's own simplicity (pressure-fed, propellants that ignite on contact, no pumps), and the two men in the cabin.
+That is all of it. The whole engine-failure routine is 44 lines of code (31 instructions, with five entry points); it is printed and walked through in [Leaving the Moon](../../article.md#leaving-the-moon-how-long-is-the-unhappy-path). Software cannot fix an engine. The rest of the plan was the engine's own simplicity (pressure-fed, propellants that ignite on contact, no pumps), and the two men in the cabin.
 
 ## 6. A thruster fails, and the program misses it
 
@@ -642,4 +642,4 @@ The counts come from `tools/alarm_ladder.py` (add `--sites` to list every alarm 
 - Margaret Hamilton, [remarks at the AGC History Project conference](https://wayback.archive-it.org/9060/20230418124557/https://authors.library.caltech.edu/5456/1/hrst.mit.edu/hrs/apollo/public/conference1/hamilton-intro.htm), MIT, 27 July 2001; [MIT Technology Review](https://www.technologyreview.com/2019/08/16/579/margaret-hamilton/), 16 August 2019.
 - [Apollo 8 Flight Journal, day 5](https://apollojournals.org/afj/ap08fj/24day5_green.html): the P01 selection at 106:27:28 and the realignment.
 - Don Eyles, ["Tales from the Lunar Module Guidance Computer"](https://www.doneyles.com/LM/Tales.html), 2004; [Apollo Lunar Surface Journal, Apollo 14 landing](https://apollojournals.org/alsj/a14/a14.landing.html): the abort-switch workaround.
-- Companion articles: [Math in Slices](03-math-in-slices.md), [Program Alarm](04-program-alarm.md), and "Leaving the Moon" in [Two Spacecraft, One Program](../article.md#leaving-the-moon-how-long-is-the-unhappy-path).
+- Companion articles: [Math in Slices](03-math-in-slices.md), [Program Alarm](../04-program-alarm.md), and "Leaving the Moon" in [Two Spacecraft, One Program](../../article.md#leaving-the-moon-how-long-is-the-unhappy-path).

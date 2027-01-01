@@ -10,7 +10,7 @@ theme after the series-framing review (blog/reviews/series-framing-2026-12-05/).
 source, in the post it links to; this page adds no new claim.
 -->
 
-> **Draft.** These posts are drafts and still changing. Every quotation of the Apollo code is copied from the Virtual AGC transcription (commit b2608ca) and linked to its lines. [How this series was made](how-this-was-made.md), and how AI was used in it.
+> **Sources.** Every quotation of the Apollo code is copied from the Virtual AGC transcription (commit b2608ca) and linked to its lines. [How this series was made](how-this-was-made.md), and how AI was used in it.
 
 [![The lunar module's computer during the powered descent, 4:10 PM EDT on 20 July 1969, as the first 1202 program alarm comes up. A still from the mission cartoon in The Fourth Astronaut.](img/stills/phase-06-alarm.png)](../emulator/landing.html)
 
@@ -22,7 +22,7 @@ Each guidance computer held its programs in about 72 KB of memory, which was imp
 
 Inside those limits, the lunar module's computer flew most of the landing, and it was built to keep going through trouble. It also handed the hardest calls back to people. When the alarms went off during the descent, it fell to a 26-year-old guidance officer in Houston to say go or abort. If something failed while the engine was burning, no automatic answer in the code ever turned the engine off. That was left to the crew. Reflections on who owned which decisions, and why, run through the middle posts.
 
-The code also keeps a record of the people who made it, though rarely their names: most of it is unsigned. What they left instead were their arguments, their jokes and their worries in its margins, and a comment still greets anyone entering the engine-burn program with "HELLO THERE." By my count, 25 faults flew in the lunar module's program and were fixed by Apollo 12; most were known before launch, and MIT's paperwork says why those were allowed to fly. The code also shows which parts were written for this flight and which had flown before.
+The code also keeps a record of the people who made it, though rarely their names: most of it is unsigned. What they left instead were their arguments, their jokes and their worries in its margins, and a comment still greets anyone entering one of the engine-burn routines with "HELLO THERE." By my count, 25 faults flew in the lunar module's program and were fixed by Apollo 12; most were known before launch, and MIT's paperwork says why those were allowed to fly. The code also shows which parts were written for this flight and which had flown before.
 
 Hardware got better, and most of the bottlenecks that limited the Apollo mission fell away. The last two posts ask which parts of the Apollo architecture became archaic because of that, and which architectural patterns we still use nearly sixty years later. We briefly reflect on what this means for programming: which problems have we still not engineered our way out of?
 
@@ -68,7 +68,7 @@ The machine, the keyboard the crew spoke to it through, and what it did on each 
 ## Before publishing
 
 - [x] 2026-12-06 tightening pass (owner: "delete the repeats and add in more folds"): the separate "Try it" list merged into the track lists (each interactive page now linked beside its post) and the housekeeping line about stills, code links and methods pages cut; nothing folded.
-- [ ] Owner: the series question and title of this page.
+- [x] 2027-01-01 Owner: published under this title.
 - [ ] Owner: the friend aside (EDITOR note above).
 - [ ] Retitle links if any post titles change.
 - [x] 2026-12-05 owner review notes: start lines removed; Try it lists the landing replay only; Draft box links "How this series was made".
