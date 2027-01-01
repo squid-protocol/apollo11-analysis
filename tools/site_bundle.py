@@ -122,7 +122,7 @@ SERIES = {
     '#b5651d': '#e8913f', '#e08a3c': '#ef9a4c', '#b3261e': '#eb6263', '#8a5cc7': '#a98be8',
     '#5b3fc4': '#9887ef', '#6a4ce2': '#9887ef', '#008a17': '#0aac23', '#ee7fac': '#e24d8b',
     '#f47230': '#e76624', '#00b894': '#00a888', '#a9b4c4': '#56606e',
-    '#12924a': '#2fbf71', '#c8281e': '#ff5d52',   # post 10's links: same wiring, unique wiring
+    '#0e9f6e': '#4be3a4', '#b8231b': '#e8402f',   # post 10's links: same wiring, unique wiring
     # post 01's drawings: label inks and pale shape fills
     '#556': '#b7c1ca', '#6e5420': '#e0b860', '#7a5a10': '#e0b860', '#b07a10': '#e0a830', '#2f7d4a': '#5fd08a',
     '#7a4a9a': '#c39be8', '#c0392b': '#eb6263', '#c8ccd6': '#4a5466', '#d9dde6': '#2e3644', '#eceef3': '#1c2230',

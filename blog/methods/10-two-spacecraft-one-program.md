@@ -23,7 +23,7 @@ The 81% in the post counts links between the 967 shared-name routines: 1,861 lin
 | Luminary 069 and Luminary 099 (Apollo 10 and 11) | 1,418 | 3,694 | 77 | 113 | 95.1% (of 3,884) |
 | Colossus 249 and Comanche 055 (Apollo 9 and 11) | 1,457 | 3,519 | 93 | 89 | 95.1% (of 3,701) |
 
-The post quotes the Luminary 099 and 116 row. One difference to keep in mind: two releases share almost all their routine names (1,430 of Luminary 099's 1,460), so their count covers nearly the whole program, while the two spacecraft share 967 names, about half. Counting only the routines the command module also has (950 of the 967 names are still in Luminary 116), the two lunar module releases agree on 2,020 of 2,040 links, 99.0%. Programs that Virtual AGC reconstructed rather than transcribed from a printout were left out of the baseline.
+The post quotes the Luminary 099 and 116 row. One difference to keep in mind: two releases share almost all their routine names (1,430 of Luminary 099's 1,460), so their count covers nearly the whole program, while the two spacecraft share 967 names, about two-thirds of each program's. Counting only the routines the command module also has (950 of the 967 names are still in Luminary 116), the two lunar module releases agree on 2,020 of 2,040 links, 99.0%. Programs that Virtual AGC reconstructed rather than transcribed from a printout were left out of the baseline.
 
 ## Twins, layer by layer
 

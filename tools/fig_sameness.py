@@ -146,7 +146,7 @@ def sfdp(nodes, pairs):
     return {n: ((x - cx) / rmax, (y - cy) / rmax) for n, (x, y) in pos.items()}
 
 
-SAME, OWN = '#12924a', '#c8281e'         # link colours: in both programs / only in this one
+SAME, OWN = '#0e9f6e', '#b8231b'         # link colours: in both programs / only in this one
 RING = ['interp', 'platform', 'restart', 'orbit', 'rendezvous', 'sched', 'other', 'pinball']   # clockwise from top right
 PW, CX, CY, R, DOT = 600, 300, 306, 212, 4.6   # panel width, octagon centre and radius, px per sqrt(routine)
 
@@ -174,6 +174,19 @@ def strokes(links, pos, colour, width, opacity):
 def dots(names, pos, colour):
     return (f'<g fill="{colour}" stroke="{WHITE}" stroke-width="0.4">'
             + ''.join(f'<circle cx="{pos[n][0]:.1f}" cy="{pos[n][1]:.1f}" r="2.3"/>' for n in names) + '</g>')
+
+
+def woven(same, own, pos, turns=12):
+    """Both kinds of link in one drawing, laid down in alternating batches so neither colour sits on top."""
+    same, own = sorted(same), sorted(own)
+    return ''.join(strokes(same[i::turns], pos, SAME, 0.7, 0.4) + strokes(own[i::turns], pos, OWN, 0.7, 0.4) for i in range(turns))
+
+
+def middle_label(names, pos, craft):
+    x, y = CX, max(pos[n][1] for n in names) + 20
+    return ''.join(f'<text x="{x}" y="{y + dy:.1f}" text-anchor="middle" fill="{ink}" font-weight="{w}" font-size="15" '
+                   f'stroke="{WHITE}" stroke-width="5" paint-order="stroke">{t}</text>'
+                   for dy, t, ink, w in ((0, f'Only {craft}', INK, 600), (18, f'{len(names)} routines', MUTED, 400)))
 
 
 def parts_drawn(members, pos):
@@ -226,7 +239,7 @@ def core_map(shared, totals, members, pos, links_c, links_l):
         o.append(f'<text x="{W - 24}" y="{y + 28}" text-anchor="end" fill="{MUTED}">{len(shared):,} of its {total:,} routines '
                  f'drawn; {total - len(shared)} not drawn, because only {craft} has them</text>')
         for col, (links, colour, width, opacity, what) in enumerate((
-                (both, SAME, 0.8, 0.5, 'Same wiring'), (mine, OWN, 1.0, 0.7, 'Unique wiring'))):
+                (both, SAME, 0.9, 0.6, 'Same wiring'), (mine, OWN, 0.9, 0.6, 'Unique wiring'))):
             x = col * PW
             tail = f'{len(links):,} links, in both programs' if col == 0 else f'{len(links):,} links, only in {craft}'
             o.append(f'<text x="{x + 24}" y="{y + 60}" font-size="18" fill="{colour}"><tspan fill="{INK}" font-weight="700">'
@@ -246,7 +259,7 @@ def whole_map(shared, where, members, pos, links):
     total = [len(w) for w in where]
     frac = [(pct(len(both), len(l)), pct(len(l - both), len(l))) for l in links]
     o = head(W, H, 'w', 'The two whole Apollo 11 programs on one layout',
-             f'Two drawings. The {len(shared):,} shared routines sit at the corners of the same octagon in both. In the middle, '
+             f'Two drawings. The {len(shared):,} shared routines sit at the corners of the same octagon in both. In the middle '
              f'are the routines only that program has: {len(alone[0])} in Columbia\'s and {len(alone[1])} in Eagle\'s. '
              f'Green links are in both programs, {len(both):,}: {frac[0][0]} of Columbia\'s and {frac[1][0]} of Eagle\'s. '
              'Red links are only in that program.',
@@ -267,8 +280,8 @@ def whole_map(shared, where, members, pos, links):
         o.append(f'<text x="{x + 24}" y="{TOP + 74}" fill="{MUTED}">{len(l):,} links: '
                  f'<tspan fill="{SAME}" font-weight="700">{frac[col][0]} same ({len(both):,})</tspan>, '
                  f'<tspan fill="{OWN}" font-weight="700">{frac[col][1]} unique ({len(l - both):,})</tspan></text>')
-        o.append(f'<g transform="translate({x},{TOP + 84})">{strokes(both, at, SAME, 0.8, 0.4)}'
-                 f'{strokes(l - both, at, OWN, 0.7, 0.35)}{shapes}{dots(mine, at, INK)}</g>')
+        o.append(f'<g transform="translate({x},{TOP + 84})">{woven(both, l - both, at)}{shapes}{dots(mine, at, INK)}'
+                 f'{middle_label(mine, at, craft)}</g>')
     o.append(f'<text x="24" y="{H - 14}" fill="{MUTED}">A link is one routine calling or jumping to another. '
              'Positions are for reading only.</text></svg>')
     return '\n'.join(o)
@@ -291,7 +304,7 @@ def main(root, scan):
         fl = [by_key[f] for f in files if f in by_key]
         rows.append({'part': key, 'label': lab, 'does': what, 'shared_routines': len(names),
                      'links_inside_both': len(a & b), 'links_inside_either': len(a | b),
-                     'links_inside_same': round(len(a & b) / len(a | b), 3) if a | b else None,
+                     'links_inside_same': round(len(a & b) / len(a | b), 4) if a | b else None,
                      'cm_code_lines': sum(v['lines'] for v in fl), 'cm_code_lines_also_in_lm': sum(v['kept'] for v in fl),
                      'cm_files': files})
     cross = lambda links: {e for e in links if part[e[0]] != part[e[1]]}

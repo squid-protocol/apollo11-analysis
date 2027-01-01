@@ -23,7 +23,7 @@
    "shared_routines": 325,
    "links_inside_both": 501,
    "links_inside_either": 524,
-   "links_inside_same": 0.956,
+   "links_inside_same": 0.9561,
    "cm_code_lines": 4529,
    "cm_code_lines_also_in_lm": 3836,
    "cm_files": [
@@ -58,7 +58,7 @@
    "shared_routines": 101,
    "links_inside_both": 97,
    "links_inside_either": 120,
-   "links_inside_same": 0.808,
+   "links_inside_same": 0.8083,
    "cm_code_lines": 3699,
    "cm_code_lines_also_in_lm": 2053,
    "cm_files": [
@@ -76,7 +76,7 @@
    "shared_routines": 100,
    "links_inside_both": 123,
    "links_inside_either": 143,
-   "links_inside_same": 0.86,
+   "links_inside_same": 0.8601,
    "cm_code_lines": 4010,
    "cm_code_lines_also_in_lm": 3702,
    "cm_files": [
@@ -98,7 +98,7 @@
    "shared_routines": 126,
    "links_inside_both": 120,
    "links_inside_either": 168,
-   "links_inside_same": 0.714,
+   "links_inside_same": 0.7143,
    "cm_code_lines": 7943,
    "cm_code_lines_also_in_lm": 3178,
    "cm_files": [
@@ -121,7 +121,7 @@
    "shared_routines": 77,
    "links_inside_both": 66,
    "links_inside_either": 72,
-   "links_inside_same": 0.917,
+   "links_inside_same": 0.9167,
    "cm_code_lines": 1767,
    "cm_code_lines_also_in_lm": 1339,
    "cm_files": [
@@ -140,7 +140,7 @@
    "shared_routines": 69,
    "links_inside_both": 53,
    "links_inside_either": 62,
-   "links_inside_same": 0.855,
+   "links_inside_same": 0.8548,
    "cm_code_lines": 2145,
    "cm_code_lines_also_in_lm": 1368,
    "cm_files": [
@@ -159,7 +159,7 @@
    "shared_routines": 51,
    "links_inside_both": 44,
    "links_inside_either": 52,
-   "links_inside_same": 0.846,
+   "links_inside_same": 0.8462,
    "cm_code_lines": 0,
    "cm_code_lines_also_in_lm": 0,
    "cm_files": []
