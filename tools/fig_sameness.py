@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Two figures for "Two Spacecraft, One Program": what Apollo 11's two programs share, and the shared core drawn.
+"""Three figures for "Two Spacecraft, One Program": what Apollo 11's two programs share, and the shared core drawn.
 
   blog/img/11-venn.svg       routine names only in Comanche 055, in both, only in Luminary 099 (areas to scale)
-  blog/img/11-core-map.svg   the routines both programs have, grouped into parts and drawn twice at the same
-                             positions, once with each program's links: grey = a link both programs have,
-                             dark = a link only this program has
+  blog/img/11-core-map.svg   the routines both programs have, in eight parts at the corners of an octagon; a 2x2 with a row
+                             per spacecraft: links both programs have (green), links only this one has (red)
+  blog/img/11-whole-map.svg  the same octagon with the routines only one program has added in the middle
   shared_code/core_parts.json  the per-part numbers the post's table uses
 
 Counting follows tools/sym_files.py, so the totals match the post: a routine is a name the scan found in a program
@@ -13,7 +13,7 @@ names in both programs; the links compared are those between two shared routines
 A routine's part is decided by the file it sits in, in the command module's program (PARTS below). Code-line shares
 per part come from shared_code/lines_Comanche055_to_Luminary099.json (definition A, partner files, lines in order).
 Layout: each part is laid out on its own by Graphviz sfdp from the links either program has inside that part, then
-the parts are set side by side. The positions carry no measurement; only the colours of the lines do.
+the parts are set at the corners of an octagon. The positions carry no measurement; only the colours of the lines do.
 
 Usage: python3 -I tools/fig_sameness.py REPO_ROOT SCAN_DIR      (SCAN_DIR holds scan_Comanche055/ and scan_Luminary099/)
 Needs Graphviz (sfdp) on PATH.
@@ -146,72 +146,131 @@ def sfdp(nodes, pairs):
     return {n: ((x - cx) / rmax, (y - cy) / rmax) for n, (x, y) in pos.items()}
 
 
-def core_map(shared, part, links_c, links_l):
-    W, TOP = 720, 64
+SAME, OWN = '#12924a', '#c8281e'         # link colours: in both programs / only in this one
+RING = ['interp', 'platform', 'restart', 'orbit', 'rendezvous', 'sched', 'other', 'pinball']   # clockwise from top right
+PW, CX, CY, R, DOT = 600, 300, 306, 212, 4.6   # panel width, octagon centre and radius, px per sqrt(routine)
+
+
+def octagon(shared, part, links):
+    """Every shared routine's place: eight parts at the corners of an octagon, each laid out on its own."""
     members = collections.defaultdict(list)
     for n in sorted(shared): members[part[n]].append(n)
-    pair = lambda links: {(a, b) for a, b, _ in links}
-    both_links = links_c & links_l
-    only = {'c': pair(links_c - links_l), 'l': pair(links_l - links_c)}
-    every = pair(links_c | links_l)
-    radius = {p[0]: 5.3 * math.sqrt(len(members[p[0]])) for p in PARTS}
-    rows = [['pinball', 'interp', 'platform', 'orbit'], ['rendezvous', 'sched', 'restart', 'other']]
-    pos, centre = {}, {}
-    y = 44
-    for row in rows:
-        rmax = max(radius[k] for k in row)
-        gap = (W - 2 * sum(radius[k] for k in row)) / (len(row) + 1)
-        x = gap
-        for k in row:
-            cx, cy = x + radius[k], y + rmax
-            centre[k] = (cx, cy, y + 2 * rmax)
-            local = sfdp(members[k], {(a, b) for a, b in every if part[a] == k and part[b] == k and a != b})
-            for n, (u, v) in local.items(): pos[n] = (cx + u * radius[k], cy + v * radius[k])
-            x += 2 * radius[k] + gap
-        y += 2 * rmax + 64
-    PH = y + 4
-    colour = {p[0]: p[3] for p in PARTS}; label = {p[0]: p[1] for p in PARTS}
-    n_both, n_c, n_l = len(both_links), len(links_c - links_l), len(links_l - links_c)
-    H = round(TOP + 2 * PH + 34)
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="system-ui, sans-serif" '
-         'font-size="14" role="img" aria-labelledby="mt md">',
-         '<title id="mt">The shared core of the two Apollo 11 programs, drawn with each program\'s links</title>',
-         f'<desc id="md">The {len(shared):,} routines both programs have, as dots grouped into eight parts: keyboard and '
-         'display, interpreter, guidance platform, orbit math, rendezvous and burns, jobs and timers, restarts '
-         'and alarms, and other shared routines. The same dots are drawn twice at the same positions, first '
-         f'with Columbia\'s links and then with Eagle\'s. {n_both:,} links are in both programs and are grey in both '
-         f'drawings. {n_c:,} are only in Columbia\'s program and {n_l:,} only in Eagle\'s; those are drawn in red. '
-         'Most of the red lines run between parts, not inside them.</desc>',
-         f'<rect width="{W}" height="{H}" fill="{WHITE}"/>',
-         f'<text x="24" y="28" fill="{INK}" font-size="19" font-weight="700">The same parts in both programs, joined a little differently</text>',
-         f'<text x="24" y="50" fill="{MUTED}">The {len(shared):,} routines both programs have, at the same positions in both drawings.</text>']
-    for pi, (key, title, links, n_own) in enumerate((('c', 'Columbia (Comanche 055)', links_c, n_c),
-                                                     ('l', 'Eagle (Luminary 099)', links_l, n_l))):
-        oy = TOP + pi * PH
-        o.append(f'<g transform="translate(0,{oy})">')
-        o.append(f'<line x1="24" x2="{W - 24}" y1="0" y2="0" stroke="{FAINT}"/>')
-        o.append(f'<text x="24" y="20" fill="{INK}" font-size="16" font-weight="700">{title}</text>')
-        o.append(f'<text x="{W - 24}" y="20" text-anchor="end" fill="{INK}">'
-                 f'<tspan fill="{MUTED}">grey: {n_both:,} links in both programs</tspan>   '
-                 f'<tspan fill="{RED}" font-weight="700">red: {n_own:,} only in this one</tspan></text>')
-        mine = {(a, b) for a, b in pair(links) if a in pos and b in pos and a != b}
-        seg = lambda a, b: f'M{pos[a][0]:.1f},{pos[a][1]:.1f}L{pos[b][0]:.1f},{pos[b][1]:.1f}'
-        far = [e for e in mine if e not in only[key] and part[e[0]] != part[e[1]]]
-        near = [e for e in mine if e not in only[key] and part[e[0]] == part[e[1]]]
-        own = [e for e in mine if e in only[key]]
-        o.append(f'<path d="{"".join(seg(a, b) for a, b in sorted(far))}" fill="none" stroke="{GREY}" stroke-width="0.5" stroke-opacity="0.5"/>')
-        o.append(f'<path d="{"".join(seg(a, b) for a, b in sorted(near))}" fill="none" stroke="{GREY}" stroke-width="0.8"/>')
-        o.append(f'<path d="{"".join(seg(a, b) for a, b in sorted(own))}" fill="none" stroke="{RED}" stroke-width="0.6" stroke-opacity="0.75"/>')
-        for k in (p[0] for p in PARTS):
-            dots = ''.join(f'<circle cx="{pos[n][0]:.1f}" cy="{pos[n][1]:.1f}" r="2.3"/>' for n in members[k])
-            o.append(f'<g fill="{colour[k]}" stroke="{WHITE}" stroke-width="0.4">{dots}</g>')
-            cx, _, bottom = centre[k]
-            o.append(f'<text x="{cx:.1f}" y="{bottom + 22:.1f}" text-anchor="middle" fill="{INK}" font-weight="600" stroke="{WHITE}" stroke-width="4" paint-order="stroke">{label[k]}</text>')
-            o.append(f'<text x="{cx:.1f}" y="{bottom + 40:.1f}" text-anchor="middle" fill="{MUTED}" font-size="14" stroke="{WHITE}" stroke-width="4" paint-order="stroke">{len(members[k])} routines</text>')
-        o.append('</g>')
-    o.append(f'<text x="24" y="{H - 12}" fill="{MUTED}">'
-             'Positions are for reading only. A link is one routine calling or jumping to another.</text>')
-    o.append('</svg>')
+    pos = {}
+    for i, k in enumerate(RING):
+        t = math.radians(22.5 + 45 * i)
+        r = DOT * math.sqrt(len(members[k]))
+        x, y = CX + R * math.sin(t), CY - R * math.cos(t)
+        local = sfdp(members[k], {(a, b) for a, b, _ in links if part.get(a) == k and part.get(b) == k and a != b})
+        for n, (u, v) in local.items(): pos[n] = (x + u * r, y + v * r)
+    return members, pos
+
+
+def strokes(links, pos, colour, width, opacity):
+    pairs = sorted({(a, b) for a, b, _ in links if a != b})
+    d = ''.join(f'M{pos[a][0]:.1f},{pos[a][1]:.1f}L{pos[b][0]:.1f},{pos[b][1]:.1f}' for a, b in pairs)
+    return f'<path d="{d}" fill="none" stroke="{colour}" stroke-width="{width}" stroke-opacity="{opacity}"/>'
+
+
+def dots(names, pos, colour):
+    return (f'<g fill="{colour}" stroke="{WHITE}" stroke-width="0.4">'
+            + ''.join(f'<circle cx="{pos[n][0]:.1f}" cy="{pos[n][1]:.1f}" r="2.3"/>' for n in names) + '</g>')
+
+
+def parts_drawn(members, pos):
+    o = [dots(members[p[0]], pos, p[3]) for p in PARTS]
+    label = {p[0]: p[1] for p in PARTS}
+    for i, k in enumerate(RING):                    # label above the upper four parts, below the lower four
+        xs, ys = zip(*(pos[n] for n in members[k]))
+        x = (min(xs) + max(xs)) / 2
+        y = min(ys) - 30 if i in (0, 1, 6, 7) else max(ys) + 24
+        for dy, t, ink, weight in ((0, label[k], INK, 600), (18, f'{len(members[k])} routines', MUTED, 400)):
+            o.append(f'<text x="{x:.1f}" y="{y + dy:.1f}" text-anchor="middle" fill="{ink}" font-weight="{weight}" '
+                     f'font-size="15" stroke="{WHITE}" stroke-width="4" paint-order="stroke">{t}</text>')
+    return ''.join(o)
+
+
+def pct(n, of): return f'{100 * n / of:.0f}%'
+
+
+def head(W, H, ids, title, desc, big, small):
+    return [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="system-ui, sans-serif" '
+            f'font-size="16" role="img" aria-labelledby="{ids}t {ids}d">',
+            f'<title id="{ids}t">{title}</title>', f'<desc id="{ids}d">{desc}</desc>',
+            f'<rect width="{W}" height="{H}" fill="{WHITE}"/>',
+            f'<text x="24" y="36" fill="{INK}" font-size="25" font-weight="700">{big}</text>',
+            f'<text x="24" y="64" fill="{MUTED}" font-size="17">{small}</text>']
+
+
+CRAFT = (('Columbia', 'Comanche 055'), ('Eagle', 'Luminary 099'))
+
+
+def core_map(shared, totals, members, pos, links_c, links_l):
+    """Figure 2: rows = spacecraft, columns = links both programs have (green), links only this one has (red)."""
+    both, TOP, PH = links_c & links_l, 86, 668
+    W, H = 2 * PW, TOP + 2 * PH + 34
+    nb = len(both); own = (links_c - links_l, links_l - links_c)
+    share = [(pct(nb, nb + len(x)), pct(len(x), nb + len(x))) for x in own]
+    o = head(W, H, 'm', 'The shared core of the two Apollo 11 programs: same links and unique links',
+             f'Four drawings of the {len(shared):,} routines both programs have, as dots in eight parts at the corners of an '
+             f'octagon, in the same places each time. Top row Columbia, bottom row Eagle. Left, in green, the {nb:,} '
+             f'links both programs have: {share[0][0]} of Columbia\'s links in the shared core and {share[1][0]} of Eagle\'s. '
+             f'Right, in red, the links only that program has: {len(own[0])} in Columbia\'s ({share[0][1]}) and '
+             f'{len(own[1])} in Eagle\'s ({share[1][1]}).',
+             'The shared core: mostly the same wiring',
+             f'The {len(shared):,} routines both programs have, in the same places in all four drawings. Lines are calls and jumps.')
+    shapes = parts_drawn(members, pos)
+    for row, ((craft, prog), mine, total) in enumerate(zip(CRAFT, own, totals)):
+        y = TOP + row * PH
+        o.append(f'<line x1="24" x2="{W - 24}" y1="{y}" y2="{y}" stroke="{LINE}"/>')
+        o.append(f'<text x="24" y="{y + 28}" fill="{INK}" font-size="20" font-weight="700">{craft} ({prog})</text>')
+        o.append(f'<text x="{W - 24}" y="{y + 28}" text-anchor="end" fill="{MUTED}">{len(shared):,} of its {total:,} routines '
+                 f'drawn; {total - len(shared)} not drawn, because only {craft} has them</text>')
+        for col, (links, colour, width, opacity, what) in enumerate((
+                (both, SAME, 0.8, 0.5, 'Same wiring'), (mine, OWN, 1.0, 0.7, 'Unique wiring'))):
+            x = col * PW
+            tail = f'{len(links):,} links, in both programs' if col == 0 else f'{len(links):,} links, only in {craft}'
+            o.append(f'<text x="{x + 24}" y="{y + 60}" font-size="18" fill="{colour}"><tspan fill="{INK}" font-weight="700">'
+                     f'{"abcd"[2 * row + col]}</tspan><tspan dx="10" font-weight="700">{what}: {share[row][col]}</tspan>'
+                     f'<tspan dx="8" fill="{MUTED}" font-size="16">{tail}</tspan></text>')
+            o.append(f'<g transform="translate({x},{y + 68})">{strokes(links, pos, colour, width, opacity)}{shapes}</g>')
+    o.append(f'<text x="24" y="{H - 14}" fill="{MUTED}">Percentages are of that program\'s links between shared routines. '
+             'Positions are for reading only.</text></svg>')
+    return '\n'.join(o)
+
+
+def whole_map(shared, where, members, pos, links):
+    """Figure 4: the same octagon with the routines only one program has added in the middle."""
+    both, TOP, PH = links[0] & links[1], 86, 668
+    W, H = 2 * PW, TOP + PH + 52
+    alone = [sorted(set(w) - shared) for w in where]
+    total = [len(w) for w in where]
+    frac = [(pct(len(both), len(l)), pct(len(l - both), len(l))) for l in links]
+    o = head(W, H, 'w', 'The two whole Apollo 11 programs on one layout',
+             f'Two drawings. The {len(shared):,} shared routines sit at the corners of the same octagon in both. In the middle, '
+             f'in black, are the routines only that program has: {len(alone[0])} in Columbia\'s and {len(alone[1])} in Eagle\'s. '
+             f'Green links are in both programs, {len(both):,}: {frac[0][0]} of Columbia\'s and {frac[1][0]} of Eagle\'s. '
+             'Red links are only in that program.',
+             'The whole programs: the same core around a different middle',
+             'Figure 2\'s octagon, now with every routine. Black dots are the routines only that spacecraft has.')
+    shapes = parts_drawn(members, pos)
+    for col, (craft, prog) in enumerate(CRAFT):
+        x, mine, l = col * PW, alone[col], links[col]
+        r = DOT * math.sqrt(len(mine)); inside = set(mine)
+        at = dict(pos)
+        for n, (u, v) in sfdp(mine, {(a, b) for a, b, _ in l if a in inside and b in inside and a != b}).items():
+            at[n] = (CX + u * r, CY + v * r)
+        o.append(f'<line x1="{x + 24}" x2="{x + PW - 24}" y1="{TOP}" y2="{TOP}" stroke="{LINE}"/>')
+        o.append(f'<text x="{x + 24}" y="{TOP + 28}" font-size="20" fill="{INK}" font-weight="700">'
+                 f'{"ab"[col]}<tspan dx="10">{craft} ({prog})</tspan></text>')
+        o.append(f'<text x="{x + 24}" y="{TOP + 52}" fill="{MUTED}">{total[col]:,} routines: {len(shared):,} shared, '
+                 f'<tspan fill="{INK}" font-weight="700">{len(mine)} only here</tspan></text>')
+        o.append(f'<text x="{x + 24}" y="{TOP + 74}" fill="{MUTED}">{len(l):,} links: '
+                 f'<tspan fill="{SAME}" font-weight="700">{frac[col][0]} same ({len(both):,})</tspan>, '
+                 f'<tspan fill="{OWN}" font-weight="700">{frac[col][1]} unique ({len(l - both):,})</tspan></text>')
+        o.append(f'<g transform="translate({x},{TOP + 84})">{strokes(both, at, SAME, 0.8, 0.4)}'
+                 f'{strokes(l - both, at, OWN, 0.7, 0.35)}{shapes}{dots(mine, at, INK)}</g>')
+    o.append(f'<text x="24" y="{H - 14}" fill="{MUTED}">A link is one routine calling or jumping to another. '
+             'Positions are for reading only.</text></svg>')
     return '\n'.join(o)
 
 
@@ -242,9 +301,13 @@ def main(root, scan):
                'links_between_parts': {'both': len(xb), 'either': len(xe)},
                'links_inside_parts': {'both': len(lc & ll) - len(xb), 'either': len(lc | ll) - len(xe)},
                'parts': rows}
+    placed = octagon(shared, part, lc | ll)
     (root / 'shared_code/core_parts.json').write_text(json.dumps(summary, indent=1) + '\n')
     (root / 'blog/img/11-venn.svg').write_text(venn(len(where_c), len(where_l), len(shared)) + '\n', encoding='utf-8')
-    (root / 'blog/img/11-core-map.svg').write_text(core_map(shared, part, lc, ll) + '\n', encoding='utf-8')
+    (root / 'blog/img/11-core-map.svg').write_text(
+        core_map(shared, (len(where_c), len(where_l)), *placed, lc, ll) + '\n', encoding='utf-8')
+    (root / 'blog/img/11-whole-map.svg').write_text(
+        whole_map(shared, (where_c, where_l), *placed, (links_c, links_l)) + '\n', encoding='utf-8')
     print(f"routines {len(where_c)} / {len(where_l)}, shared {len(shared)}; links between shared: both {len(lc & ll)}, "
           f"Comanche only {len(lc - ll)}, Luminary only {len(ll - lc)}")
     print(f'  links between parts: {len(xb)} of {len(xe)} the same; inside parts: {len(lc & ll) - len(xb)} of {len(lc | ll) - len(xe)}')

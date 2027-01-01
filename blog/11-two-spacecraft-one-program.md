@@ -18,10 +18,13 @@ Every number is from the Virtual AGC re-run (b2608ca, GitGalaxy fbe02c1647):
 Series frame 2026-12-05 (blog/outlines/series-frame-2026-12-05.md): reframed as an investigation, opening on the shared
 out-of-date comment (publisher, reviews/series-framing-2026-12-05/publisher.md).
 Owner's notes 2026-12-06: reshaped from a list of evidence into a lesson on sameness: Venn (Figure 1), the shared core by
-part with what each part does and the core drawn twice (Figure 2, tools/fig_sameness.py, shared_code/core_parts.json),
+part with what each part does and the core drawn per craft (Figure 2, tools/fig_sameness.py, shared_code/core_parts.json),
 then what each craft kept, then project design; the shared-comment opening moved into a fold in the design section.
 Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos kept, [sic]) with their lines;
 "EDITOR" notes come out before publishing.
+Owner's notes 2027-01-01: Figure 2 as an octagon, 2x2, same wiring (green) and unique wiring (red) apart, with percentages;
+the two force-layout tangles (old Figures 4 and 5, figures/1_raw.png and 2_luminary_on_comanche_sfs.png) replaced by one
+Figure 4 on the same octagon (tools/fig_sameness.py). The old pictures stay in article.md.
 -->
 
 <p class="track">The record · 2 of 4</p>
@@ -79,11 +82,15 @@ The shared core is a list of what any Apollo spacecraft had to be able to do, wh
 
 The first four rows are an operating system: something to schedule the work, something to recover when it goes wrong, a language for the math and a way to talk to the crew. The next three are skills both spacecraft needed. Each had a gyroscope platform to keep aligned. Each had to know its own orbit. And each had to be able to do the rendezvous: *Eagle* was meant to fly up to *Columbia*, but *Columbia* carried the same rendezvous programs, so it could come for *Eagle* if it had to. <!-- EDITOR: CSM-active rendezvous as the reason for P32-P35 in Comanche is from the CM's own program list (P72-P75 are the other vehicle's versions); a mission-rules source for "in case it had to fetch Eagle" would be better. -->
 
-Figure 2 draws the shared core twice, once with each program's links. Every dot is a routine, and it sits in the same place in both drawings.
+Figure 2 draws the shared core for each spacecraft. Every dot is a routine, and it sits in the same place in all four drawings. On the left, in green, is the wiring both programs have. On the right, in red, is the wiring only that program has.
 
-![Figure 2. The 967 routines both programs have, grouped into the eight parts of the table and drawn twice at the same positions: with Comanche 055's links (top) and Luminary 099's (bottom). Grey lines are the 1,861 links both programs have. Red lines are links only that program has: 209 in Comanche 055, 227 in Luminary 099. The positions are for reading only.](img/11-core-map.svg)
+<div class="scroll-x wide">
 
-The grey web is the same in both drawings, and it is most of the picture. The red lines are where the two programs part, and most of them run between the parts, not inside them. Inside a part, 89% of the links are identical (1,194 of 1,344). Between parts, 70% are (667 of 953). The parts were carried over nearly whole. What changed more was how each spacecraft plugged them together.
+![Figure 2. The 967 routines both programs have, grouped into the eight parts of the table and set at the corners of an octagon. Top row: Columbia (Comanche 055). Bottom row: Eagle (Luminary 099). Green lines (a, c) are the 1,861 links both programs have: 90% of Columbia's links in the shared core and 89% of Eagle's. Red lines (b, d) are links only that program has: 209 in Columbia's (10%) and 227 in Eagle's (11%). Not drawn: the 566 routines only Columbia has and the 493 only Eagle has. The positions are for reading only.](img/11-core-map.svg)
+
+</div>
+
+The green web is the same for both spacecraft, and it is most of the picture: about nine in ten of each program's links in the shared core. (The 81% above is lower because it counts both programs' unique links together: 1,861 of 2,297.) The red lines are where the two programs part, and most of them run between the parts, not inside them. Inside a part, 89% of the links are identical (1,194 of 1,344). Between parts, 70% are (667 of 953). The parts were carried over nearly whole. What changed more was how each spacecraft plugged them together.
 
 Figure 3 shows the same thing file by file: how many routine names each file shares.
 
@@ -321,31 +328,20 @@ The twin viewer puts any routine from one program beside its twin in the other. 
 
 ## The whole programs, drawn
 
-Figure 2 draws only the shared core. We also drew each whole program, as an illustration.
-
-<details class="curious">
-<summary>For the curious: the two whole call graphs, drawn</summary>
+Figure 2 left out the routines only one spacecraft has: 566 of Columbia's 1,533 and 493 of Eagle's 1,460. Figure 4 puts them back, as black dots in the middle of the same octagon.
 
 <div class="scroll-x wide">
 
-![Figure 4. Each program's call graph, laid out on its own. Every dot is a routine and every line a call or jump. Blue dots: routines both programs have; orange dots: routines only one has. Grey lines: links both programs have; orange lines: links only this program has. The panel subtitles count each caller-to-callee pair once (3,826 and 3,926 links); the table above counts every call or jump (3,869 and 3,960), because some routines call the same routine more than once.](../figures/1_raw.png)
+![Figure 4. The two whole programs on Figure 2's octagon. The colored dots are the 967 shared routines, in the same places in both drawings. The black dots are the routines only that program has: 566 in Columbia's (Comanche 055) and 493 in Eagle's (Luminary 099). Green lines are the 1,861 links both programs have: 48% of Columbia's 3,869 links and 47% of Eagle's 3,960. Red lines are links only that program has. The positions are for reading only.](img/11-whole-map.svg)
 
 </div>
 
-Drawn on its own, each program's web of routines and links is a tangle, and the two tangles look nothing alike. That says little, because the layout software puts the same structure somewhere different every time it runs.
-
-<div class="scroll-x wide">
-
-![Figure 5. Left: Comanche 055's own layout, the same picture as Figure 4's left panel. Right: Luminary 099 on that layout, matched by structure only (name-blind): its 1,164 matched routines sit where their partners sit, and the rest settle around their neighbors.](../figures/2_luminary_on_comanche_sfs.png)
-
-</div>
-
-So we matched routines without reading their names, by the shape of each routine and its links alone, using GitGalaxy's structural-fingerprint matcher, and drew each lunar module routine where its partner sits in the command module's picture. Read the picture as an illustration of the shared wiring; the 81% of matching links above is the measurement.
-
-</details>
+The outside is the same in both drawings. The middle is what made each spacecraft itself, and it brings most of the unique wiring with it: of the links only one program has, about nine in ten start or end at a black dot (1,799 of 2,008 in *Columbia*'s program, 1,872 of 2,099 in *Eagle*'s).
 
 <details class="method">
-<summary>How we checked: how well the name-blind matching works</summary>
+<summary>How we checked: would the programs still match without the names?</summary>
+
+Figures 2 and 4 pair routines by name. We also paired them without reading the names, by the shape of each routine and its links alone, using GitGalaxy's structural-fingerprint matcher.
 
 **1. How many routines got a partner?** The matcher pairs 1,164 of the lunar module's 1,460 routines (and, the other way, 1,162 of the command module's 1,533).
 
@@ -353,9 +349,9 @@ So we matched routines without reading their names, by the shape of each routine
 
 **3. Where are the doubtful ones?** Among the 470 pairs whose names differ, 382 agree on nothing but shape, so many of those are probably wrong.
 
-**4. Do the links really line up?** On the borrowed map the lunar module's links are about a third as long (0.35) as when the same routines are placed at random, and none of 1,000 random placements came close.
+**4. Do the links really line up?** We drew the command module's whole program, then put each lunar module routine where its partner sits. There the lunar module's links are about a third as long (0.35) as when the same routines are placed at random, and none of 1,000 random placements came close.
 
-**5. Why is the picture still only an illustration?** Matching by link shape helps produce that short-link result, so it cannot also prove the wiring is shared.
+**5. Why is this only a cross-check?** Matching by link shape helps produce that short-link result, so it cannot also prove the wiring is shared. The matching links counted by name are the measurement.
 
 </details>
 
