@@ -48,7 +48,7 @@
 "program": "Luminary099",
 "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
 "line": 911,
-"blurb": "The automatic burn entry, P40AUTO, greets whoever enters it. It says goodbye 21 lines later.",
+"blurb": "P40AUTO, which checks before a burn that the computer is in automatic control, greets whoever calls it. It says goodbye 21 lines later.",
 "also": null,
 "first": 899,
 "code": [
@@ -86,7 +86,7 @@
 "program": "Luminary099",
 "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
 "line": 932,
-"blurb": "The automatic burn entry, P40AUTO, greets its caller on the way in. Twenty-one lines later it sees the caller out like a shopkeeper.",
+"blurb": "Twenty-one lines after 'HELLO THERE', the same routine sees its caller out like a shopkeeper.",
 "also": null,
 "first": 920,
 "code": [
@@ -125,7 +125,11 @@
 "file": "FRESH_START_AND_RESTART.agc",
 "line": 362,
 "blurb": "P00 is the idle program, read aloud as 'pooh'. Restart code that drops back to it comes with a warning to check with its keepers first.",
-"also": null,
+"also": {
+"program": "Comanche055",
+"file": "FRESH_START_AND_RESTART.agc",
+"line": 483
+},
 "first": 350,
 "code": [
 "\t\tTCF\tENDRSTRT\t# PHASE ACTIVE",
@@ -162,7 +166,7 @@
 "program": "Luminary099",
 "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
 "line": 168,
-"blurb": "BURNBABY is also the name of a routine in the ignition file, 'BURN, BABY, BURN'. Engine-burn restarts come back here.",
+"blurb": "BURNBABY is a routine in the ignition file, 'BURN, BABY, BURN'. Engine-burn restarts come back here.",
 "also": null,
 "first": 156,
 "code": [
@@ -200,7 +204,7 @@
 "program": "Luminary099",
 "file": "ALARM_AND_ABORT.agc",
 "line": 138,
-"blurb": "BAILOUT restarts the software instead of crashing. In Comanche the 1201 and 1202 alarms come here. In Luminary they go to its twin, BAILOUT1, lower in the same file. POODOO, 17 lines down, is the harder abort.",
+"blurb": "BAILOUT restarts the software instead of crashing. In the command module's program the 1201 and 1202 alarms come here. In the lunar module's they go to its twin, BAILOUT1, lower in the same file. POODOO, 17 lines down, is the harder abort.",
 "also": {
 "program": "Comanche055",
 "file": "ALARM_AND_ABORT.agc",
@@ -284,7 +288,7 @@
 "program": "Luminary099",
 "file": "FRESH_START_AND_RESTART.agc",
 "line": 290,
-"blurb": "Flushes everything out and restarts the program. Its sibling GOPROG2 shares the POOH-people warning.",
+"blurb": "Forces a software restart. Its sibling GOPROG2 shares the POOH-people warning.",
 "also": {
 "program": "Comanche055",
 "file": "FRESH_START_AND_RESTART.agc",
@@ -410,7 +414,7 @@
 "program": "Luminary099",
 "file": "IMU_PERFORMANCE_TESTS_4.agc",
 "line": 317,
-"blurb": "A wait loop in the inertial platform tests. Comanche keeps it in one calibration file; Luminary has that material in two.",
+"blurb": "A label in the inertial platform tests, in both spacecraft.",
 "also": {
 "program": "Comanche055",
 "file": "IMU_CALIBRATION_AND_ALIGNMENT.agc",
@@ -452,7 +456,7 @@
 "program": "Luminary099",
 "file": "WAITLIST.agc",
 "line": 133,
-"blurb": "An entry into WAITLIST, the timed-task scheduler: a quick 'do this in a moment'.",
+"blurb": "A second way into WAITLIST, the timed-task scheduler. It saves one word of memory per call.",
 "also": {
 "program": "Comanche055",
 "file": "WAITLIST.agc",
@@ -494,7 +498,7 @@
 "program": "Luminary099",
 "file": "DISPLAY_INTERFACE_ROUTINES.agc",
 "line": 903,
-"blurb": "Stores the desired option code for a display. Why it purrs is lost to history.",
+"blurb": "Stores the desired option code for a display. The routines that call it are GOPERF4 and GOPERF4R, which may explain the purr.",
 "also": {
 "program": "Comanche055",
 "file": "DISPLAY_INTERFACE_ROUTINES.agc",
@@ -578,7 +582,7 @@
 "program": "Luminary099",
 "file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
 "line": 1140,
-"blurb": "A routine in the landing guidance, which you would rather not fall into on the way down.",
+"blurb": "The landing routine that catches the commander's clicks when he moves the landing point. Its section header reads 'REDESIGNATOR TRAP', and a pitfall is a trap.",
 "also": null,
 "first": 1128,
 "code": [
@@ -616,7 +620,7 @@
 "program": "Luminary099",
 "file": "Q,R-AXES_RCS_AUTOPILOT.agc",
 "line": 395,
-"blurb": "In the lunar module's jet autopilot, which fires thrusters back and forth like a tennis rally.",
+"blurb": "A return address in the lunar module's jet autopilot, kept under the name HANDADR.",
 "also": null,
 "first": 383,
 "code": [
@@ -654,7 +658,7 @@
 "program": "Comanche055",
 "file": "TVCSTROKETEST.agc",
 "line": 207,
-"blurb": "The command module's engine-gimbal stroke test is entered at HACK, with HACKWLST next door.",
+"blurb": "The command module's engine-gimbal stroke test reads like a golf joke. Its names include STROKER, CADDY, CARD and BUNKER, and it is entered at HACK.",
 "also": null,
 "first": 195,
 "code": [
@@ -692,7 +696,7 @@
 "program": "Luminary099",
 "file": "INTEGRATION_INITIALIZATION.agc",
 "line": 882,
-"blurb": "MOONTHIS is a flag that means 'this vehicle is orbiting the Moon'. AVETOMID, the routine that hands over from a burn to coasting, branches on it (BON MOONTHIS). In Luminary MOONTHIS EQUALS LMOONFLG; in Comanche it is CMOONFLG.",
+"blurb": "MOONTHIS is a flag that means the spacecraft is in the Moon's sphere of influence. AVETOMID, the routine that hands over from a burn to coasting, branches on it (BON MOONTHIS).",
 "also": null,
 "first": 870,
 "code": [
@@ -730,7 +734,7 @@
 "program": "Luminary099",
 "file": "R30.agc",
 "line": 305,
-"blurb": "A label in the orbit-parameter display, R30. Moon gone? Moon go? Readers disagree.",
+"blurb": "In the orbit display, R30, the code branches here for the Moon. Its twin for the Earth is EARTHGON.",
 "also": {
 "program": "Comanche055",
 "file": "R30.agc",
@@ -852,7 +856,7 @@
 "program": "Luminary099",
 "file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
 "line": 1171,
-"blurb": "P64 is the part of the landing where the commander can click the hand controller to move the landing point. Two of its variables are named ELVIRA and ZERLINA, probably after two of the women in Mozart's opera Don Giovanni. 'HAS ZERLINA REACHED ZERO YET?' Nobody wrote down why.",
+"blurb": "P64 is the part of the landing where the commander can click the hand controller to move the landing point. Two of its variables are named ELVIRA and ZERLINA, probably after two of the women in Mozart's opera Don Giovanni. One comment asks, 'HAS ZERLINA REACHED ZERO YET?'",
 "also": null,
 "first": 1159,
 "code": [
@@ -1046,7 +1050,7 @@
 "program": "Luminary099",
 "file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
 "line": 140,
-"blurb": "A routine (named after a Hamlet character) that watches the commander's hands: each time he takes or gives back the throttle or attitude control during the descent, it switches the landing program to match.",
+"blurb": "A routine (named after a Hamlet character) that watches the commander's throttle and attitude switches during the descent and changes the landing program to match.",
 "also": null,
 "first": 128,
 "code": [
@@ -1556,7 +1560,7 @@
 "program": "Luminary099",
 "file": "ERASABLE_ASSIGNMENTS.agc",
 "line": 1071,
-"blurb": "Working memory was 2,048 words, so variables took turns in the same words. This plan for who could share is written as a hunch. Comanche has its own: 'THESE PROBABLY CAN SHARE INTEGRATION VARIABLES'.",
+"blurb": "Working memory was 2,048 words, so variables took turns in the same words. This plan for who could share is written as a hunch. The command module's program has its own: 'THESE PROBABLY CAN SHARE INTEGRATION VARIABLES'.",
 "also": {
 "program": "Comanche055",
 "file": "ERASABLE_ASSIGNMENTS.agc",
@@ -1674,7 +1678,7 @@
 "program": "Luminary099",
 "file": "RCS_FAILURE_MONITOR.agc",
 "line": 56,
-"blurb": "The thruster-failure monitor's authors describe the one case their code can get wrong, judge it 'QUITE REMOTE, BUT NOT IMPOSSIBLE', and tell the crew how to fix it: flip the switch back and forth. Slowly.",
+"blurb": "The thruster-failure monitor's authors describe the one case their code can get wrong, judge it 'QUITE REMOTE, BUT NOT IMPOSSIBLE', and say what would fix it: flip the switch back and forth. Slowly.",
 "also": null,
 "first": 44,
 "code": [
@@ -1750,7 +1754,7 @@
 "program": "Luminary099",
 "file": "THE_LUNAR_LANDING.agc",
 "line": 251,
-"blurb": "The landing code asks the crew to swing the landing radar antenna into position. The comment runs over two lines: 'PLEASE CRANK THE / SILLY THING AROUND'.",
+"blurb": "The landing code asks the crew to swing the landing radar antenna into position. If the astronaut presses PROCEED to say it is done, the code checks: 'SEE IF HE'S LYING'.",
 "also": null,
 "first": 239,
 "code": [
@@ -1822,11 +1826,11 @@
 {
 "n": 14,
 "cat": "Snark",
-"title": "Called using BANKCALL. Sorry.",
+"title": "Cannot be called using BANKCALL. Sorry.",
 "program": "Luminary099",
 "file": "POWERED_FLIGHT_SUBROUTINES.agc",
 "line": 70,
-"blurb": "An apology for an awkward calling convention, in both spacecraft.",
+"blurb": "An apology to other programmers, in both spacecraft: this routine cannot be called the usual way, because it overwrites memory the call needs.",
 "also": {
 "program": "Comanche055",
 "file": "POWERED_FLIGHT_SUBROUTINES.agc",
@@ -1868,7 +1872,7 @@
 "program": "Comanche055",
 "file": "IMU_CALIBRATION_AND_ALIGNMENT.agc",
 "line": 845,
-"blurb": "Inertial platform calibration constants, apparently famous enough around the lab to need no further explanation.",
+"blurb": "Inertial platform calibration constants. Schmidt is probably the George Schmidt who signed the same file, phone extension included: 'GEORGE SCHMIDT IL 7-146 EXT. 126'.",
 "also": null,
 "first": 833,
 "code": [
@@ -2028,7 +2032,7 @@
 "program": "Luminary099",
 "file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
 "line": 676,
-"blurb": "A gain in the landing guidance's braking phase, labeled in mock Spanish or Italian as the mysterious number.",
+"blurb": "A gain in the landing guidance, labeled in mock Spanish or Italian as the mysterious number.",
 "also": null,
 "first": 664,
 "code": [
@@ -2108,7 +2112,7 @@
 "program": "Luminary099",
 "file": "BURN,_BABY,_BURN_--_MASTER_IGNITION_ROUTINE.agc",
 "line": 73,
-"blurb": "Two programmers sign their work, and add a warning in Latin, in parentheses. The routine 'WAS CONCEIVED AND EXECUTED, AND (NOTA BENE) IS MAINTAINED BY ADLER AND EYLES.' Peter Adler and Don Eyles wrote the landing's ignition code.",
+"blurb": "Two programmers sign their work, and add a warning in Latin, in parentheses. The routine 'WAS CONCEIVED AND EXECUTED, AND (NOTA BENE) IS MAINTAINED BY ADLER AND EYLES.' Peter Adler and Don Eyles wrote the lunar module's ignition code.",
 "also": null,
 "first": 61,
 "code": [

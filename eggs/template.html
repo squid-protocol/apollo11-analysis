@@ -76,7 +76,7 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 <header>
   <h1>The people in the Apollo 11 code</h1>
   <p class="lede">The software that landed on the Moon was written by people, and they left themselves in it.</p>
-  <details class="made" open><summary>How these were found</summary>
+  <details class="made" open><summary>How these Easter eggs were found</summary>
 <p><a href="https://github.com/squid-protocol/gitgalaxy">GitGalaxy</a> extracted the comment stream from both Apollo 11 programs. Claude organized the comments into the four groups, then searched the code for unique name assignments. A script then validated the placement of each extraction against the source.</p></details>
   <div class="cats" id="cats" role="group" aria-label="Show category"></div>
 </header>
@@ -109,7 +109,6 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const two = n => String(n).padStart(2, '0');
 const GH = 'https://github.com/virtualagc/virtualagc/blob/b2608ca/';
-const NAME = {Luminary099: 'Luminary 099', Comanche055: 'Comanche 055'};
 const prog = p => p === 'Luminary099' ? 'Luminary 099 (lunar module)' : 'Comanche 055 (command module)';
 const gh = (p, f, n) => '<a href="' + GH + p + '/' + encodeURI(f) + '#L' + n + '" target="_blank" rel="noopener">line ' + n + ' on GitHub</a>';
 const FIRST = 52;   // the entry shown when the address names none: the Shakespeare quotation
@@ -161,7 +160,7 @@ function show(n, how) {
   if (cat !== 'All' && e.cat !== cat) { cat = 'All'; drawCats(); }
   $('num').textContent = two(e.n); $('cat').textContent = e.cat; $('title').textContent = e.title; $('blurb').textContent = e.blurb;
   let w = '<b>' + esc(prog(e.program)) + '</b>, ' + esc(e.file) + ', ' + gh(e.program, e.file, e.line);
-  if (e.also) w += ' · also in ' + esc(NAME[e.also.program] || e.also.program) + ', ' + esc(e.also.file) + ', ' + gh(e.also.program, e.also.file, e.also.line);
+  if (e.also) w += ' · also in ' + esc(prog(e.also.program)) + ', ' + esc(e.also.file) + ', ' + gh(e.also.program, e.also.file, e.also.line);
   $('where').innerHTML = w;
   // Lines that start ## are Virtual AGC's modern annotations, not 1969 code: leave them out, keep the real line numbers.
   let notes = 0;
