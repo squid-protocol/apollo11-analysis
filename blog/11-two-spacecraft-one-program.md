@@ -328,15 +328,15 @@ The twin viewer puts any routine from one program beside its twin in the other. 
 
 ## The whole programs, drawn
 
-Figure 2 left out the routines only one spacecraft has: 566 of Columbia's 1,533 and 493 of Eagle's 1,460. Figure 4 puts them back, as black dots in the middle of the same octagon.
+Figure 2 left out the routines only one spacecraft has: 566 of Columbia's 1,533 and 493 of Eagle's 1,460. Figure 4 puts them back, in the middle of the same octagon.
 
 <div class="scroll-x wide">
 
-![Figure 4. The two whole programs on Figure 2's octagon. The colored dots are the 967 shared routines, in the same places in both drawings. The black dots are the routines only that program has: 566 in Columbia's (Comanche 055) and 493 in Eagle's (Luminary 099). Green lines are the 1,861 links both programs have: 48% of Columbia's 3,869 links and 47% of Eagle's 3,960. Red lines are links only that program has. The positions are for reading only.](img/11-whole-map.svg)
+![Figure 4. The two whole programs on Figure 2's octagon. The eight groups around the outside are the 967 shared routines, in the same places in both drawings. The dots in the middle are the routines only that program has: 566 in Columbia's (Comanche 055) and 493 in Eagle's (Luminary 099). Green lines are the 1,861 links both programs have: 48% of Columbia's 3,869 links and 47% of Eagle's 3,960. Red lines are links only that program has. The positions are for reading only.](img/11-whole-map.svg)
 
 </div>
 
-The outside is the same in both drawings. The middle is what made each spacecraft itself, and it brings most of the unique wiring with it: of the links only one program has, about nine in ten start or end at a black dot (1,799 of 2,008 in *Columbia*'s program, 1,872 of 2,099 in *Eagle*'s).
+The outside is the same in both drawings. The middle is what made each spacecraft itself, and it brings most of the unique wiring with it: of the links only one program has, about nine in ten start or end at a routine in the middle (1,799 of 2,008 in *Columbia*'s program, 1,872 of 2,099 in *Eagle*'s).
 
 <details class="method">
 <summary>How we checked: would the programs still match without the names?</summary>

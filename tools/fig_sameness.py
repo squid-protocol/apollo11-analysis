@@ -247,11 +247,11 @@ def whole_map(shared, where, members, pos, links):
     frac = [(pct(len(both), len(l)), pct(len(l - both), len(l))) for l in links]
     o = head(W, H, 'w', 'The two whole Apollo 11 programs on one layout',
              f'Two drawings. The {len(shared):,} shared routines sit at the corners of the same octagon in both. In the middle, '
-             f'in black, are the routines only that program has: {len(alone[0])} in Columbia\'s and {len(alone[1])} in Eagle\'s. '
+             f'are the routines only that program has: {len(alone[0])} in Columbia\'s and {len(alone[1])} in Eagle\'s. '
              f'Green links are in both programs, {len(both):,}: {frac[0][0]} of Columbia\'s and {frac[1][0]} of Eagle\'s. '
              'Red links are only in that program.',
              'The whole programs: the same core around a different middle',
-             'Figure 2\'s octagon, now with every routine. Black dots are the routines only that spacecraft has.')
+             'Figure 2\'s octagon, now with every routine. The dots in the middle are the routines only that spacecraft has.')
     shapes = parts_drawn(members, pos)
     for col, (craft, prog) in enumerate(CRAFT):
         x, mine, l = col * PW, alone[col], links[col]

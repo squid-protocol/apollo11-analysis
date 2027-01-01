@@ -85,6 +85,10 @@ iframe { width: 100%; border: 1px solid var(--border); border-radius: 6px; backg
 @media (min-width: 1000px) {
   iframe.wide-only { display: block; width: min(1180px, calc(100vw - 48px)) !important; max-width: none; margin-left: 50%; transform: translateX(-50%); }
 }
+/* so are the wide call-graph figures, whose labels are too small at column width */
+@media (min-width: 1000px) {
+  .scroll-x.wide { width: min(1100px, calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); }
+}
 p.open-viewer { font-size: 14.5px; margin-top: 6px; }
 
 /* Tables, code, listings */
