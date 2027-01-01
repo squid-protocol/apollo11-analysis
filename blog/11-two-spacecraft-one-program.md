@@ -31,6 +31,10 @@ Figure 4 on the same octagon (tools/fig_sameness.py). The old pictures stay in a
 
 > **Draft.** Every number here comes from comparing the two Apollo 11 flight programs routine by routine with GitGalaxy, our own code scanner, on the Virtual AGC project's transcription of the Apollo Guidance Computer code (commit b2608ca). Quotes are copied from that source and linked to their lines.
 
+*Eagle* was supposed to fly itself back up to *Columbia*. If it reached orbit and couldn't finish the trip, *Columbia* could go and meet it. About two hours before the landing, Houston read Michael Collins, alone in *Columbia*, the burn times for a rescue in case *Eagle* had to abandon its descent.
+
+*Columbia*'s computer could plan those burns because it carried nearly the same programs for the job as *Eagle*'s. That computer had to be working for the two craft to fly apart. NASA's rules put *Columbia*'s guidance platform and computer, the "IMU AND CMC", on the list of "MINIMUM CAPABILITIES FOR LM RESCUE" (rule 15-5; LM is the lunar module).
+
 ## Two spacecraft, two jobs
 
 Apollo 11 carried two identical guidance computers (see [The Fourth Astronaut](06-the-fourth-astronaut.md) for the machine) and gave them very different jobs. *Columbia*, the command module, had to carry three men to the Moon, wait in orbit and bring them home through the atmosphere. *Eagle*, the lunar module, had to land two of them, lift them off again and find *Columbia*. Each computer ran its own program: Comanche 055 in *Columbia*, Luminary 099 in *Eagle*.
@@ -80,9 +84,7 @@ The shared core is a list of what any Apollo spacecraft had to be able to do, wh
 | Rendezvous and burns | Plans the burns that bring two spacecraft together, and runs an engine burn | 126 | 71% |
 | Other shared routines | Telemetry, uplink, attitude maneuvers and smaller pieces | 51 | 85% |
 
-The first four rows are an operating system: something to schedule the work, something to recover when it goes wrong, a language for the math and a way to talk to the crew. The next three are skills both spacecraft needed. Each had a gyroscope platform to keep aligned. Each had to know its own orbit. And each had to be able to plan a rendezvous.
-
-*Eagle* was meant to fly up to *Columbia*. If it couldn't, *Columbia* could go and get it, because it carried nearly the same programs for planning the burns (P32 to P35). NASA's rules for the flight made that a condition of flying apart. *Columbia*'s guidance platform and computer, the "IMU AND CMC", were on the list of "MINIMUM CAPABILITIES FOR LM RESCUE", and without them the two craft were not to separate (rule 15-5; LM is the lunar module). About two hours before the landing, Houston read Michael Collins, alone in *Columbia*, the burn times for a rescue if *Eagle* had to abandon its descent.
+The first four rows are an operating system: something to schedule the work, something to recover when it goes wrong, a language for the math and a way to talk to the crew. The next three are skills both spacecraft needed. Each had a gyroscope platform to keep aligned. Each had to know its own orbit. And each had to be able to plan a rendezvous, with nearly the same programs for working out the burns (P32 to P35).
 
 Figure 2 draws the shared core for each spacecraft. Every dot is a routine, and it sits in the same place in all four drawings. On the left, in green, is the wiring both programs have. On the right, in red, is the wiring only that program has.
 
