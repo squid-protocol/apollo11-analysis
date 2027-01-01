@@ -166,6 +166,7 @@ VOICE = {
  'See that no one has caged the IMU': SNARK, 'Keep honest for SQRT': SNARK,
 }
 MOVED = {  # title -> where it went (owner, 2026-12-03: "move the weight eggs")
+ 'OCCULT': 'dropped 2027-01-01 (owner): the ordinary astronomy word, not a joke',
  '1202: the alarm heard on the way down': 'post 6 Program Alarm', '1201: its sibling': 'post 6 Program Alarm',
  'Computer or human lands it': 'post 6 Program Alarm',
  'Flying the Saturn by hand': 'post 1', 'Below 25,000 feet': 'post 1', 'P68: landing confirmation': 'post 1',

@@ -534,48 +534,6 @@
 ]
 },
 {
-"n": 29,
-"cat": "Childish jokes",
-"title": "OCCULT",
-"program": "Luminary099",
-"file": "P51-P53.agc",
-"line": 577,
-"blurb": "Checks whether the Earth, Sun or Moon blocks (occults) a navigation star. The name is the astronomer's word for that.",
-"also": {
-"program": "Comanche055",
-"file": "P51-P53.agc",
-"line": 881
-},
-"first": 565,
-"code": [
-"\t\t\tCATLOG,2",
-"\t\tPUSH\tBOFINV",
-"\t\t\tVFLAG",
-"\t\t\tSTRAT -3",
-"\t\tDLOAD\tDSU",
-"\t\tBPL",
-"\t\t\tPIC3",
-"NEWPAR\t\tSXA,1\tSXA,2",
-"\t\t\tBESTI",
-"\t\t\tBESTJ",
-"\t\tGOTO",
-"\t\t\tPIC3",
-"OCCULT\t\tMXV\tBVSU",
-"\t\t\tCULTRIX",
-"\t\t\tCSS",
-"\t\tBZE",
-"\t\t\tCULTED",
-"\t\tBMN\tSIGN",
-"\t\t\tCULTED",
-"\t\t\tMPAC +3",
-"\t\tBMN\tSIGN",
-"\t\t\tCULTED",
-"\t\t\tMPAC +5",
-"\t\tBMN\tCLRGO",
-"\t\t\tCULTED"
-]
-},
-{
 "n": 30,
 "cat": "Childish jokes",
 "title": "PITFALL",

@@ -18,15 +18,15 @@ Conventions: AGC quotes copied exactly from the Virtual AGC transcription (typos
 
 <figure class="narrow-only">
 <a href="../eggs/index.html#egg-52"><img src="img/10-eggs-still.png" alt="The easter-egg viewer on a phone: how the eggs were found, buttons for the four groups, and egg 52, Shakespeare on nouns and verbs, from the lunar module's keyboard-and-display code."></a>
-<figcaption>The easter-egg viewer, open on the Shakespeare egg. It holds 54.</figcaption>
+<figcaption>The easter-egg viewer, open on the Shakespeare egg. It holds 53.</figcaption>
 </figure>
 
 <iframe class="wide-only" src="../eggs/index.html" title="The people in the Apollo 11 code: easter-egg viewer" style="width:100%;height:1300px;border:1px solid #ccc;border-radius:8px"></iframe>
 
 
-## How long a joke lasted
+## Comments found across Missions
 
-No comment flew in the computer itself, but the comments stayed in the printed listings, release after release, so each one can be traced. This table follows a few of them through the programs, Apollo 4 to 17, whose original printouts survive.
+No comment went into the rope (the computer's woven, read-only memory), but the comments stayed in the printed listings, release after release, so each one can be traced. This table follows a few of them through the programs, Apollo 4 to 17, whose original printouts survive.
 
 | Comment | Earliest listing that has it | Latest listing that has it |
 |---|---|---|
@@ -39,7 +39,6 @@ No comment flew in the computer itself, but the comments stayed in the printed l
 | "NUMERO MYSTERIOSO" | Apollo 11 ([Luminary 099](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L676)) | Apollo 15-17 ([Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L721)) |
 | "TEMPORARY, I HOPE HOPE HOPE" | Apollo 10 ([Luminary 069](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary069/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L173-L174)) | Apollo 13 ([Luminary 131](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary131/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L187-L188)) |
 | "BETTER THAN A NOOP, PERHAPS" | Apollo 10 ([Luminary 069](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary069/SERVICER.agc#L923)) | Apollo 11 ([Luminary 099](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary099/SERVICER.agc#L906)) |
-| "MANIC RR CDUS" | Apollo 12 ([Luminary 116](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary116/T4RUPT_PROGRAM.agc#L1280)) | Apollo 15-17 ([Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/T4RUPT_PROGRAM.agc#L1322)) |
 | "DOES ANYONE SEE ANY NEED FOR THIS?" | Apollo 15-17 ([Luminary 210](https://github.com/virtualagc/virtualagc/blob/b2608ca/Luminary210/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc#L204)) | the same listing |
 
 ---
