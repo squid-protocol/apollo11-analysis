@@ -1,6 +1,6 @@
 ---
 title: "Two Spacecraft, One Program"
-subtitle: "Apollo 11 flew two programs. What they share is what an Apollo spacecraft could do."
+subtitle: "Apollo 11 flew two programs. About half of the code was the same."
 ---
 
 <!--
@@ -94,6 +94,9 @@ Figure 2 draws the shared core for each spacecraft. Every dot is a routine, and 
 
 The green web is the same for both spacecraft, and it is most of the picture: about nine in ten of each program's links in the shared core. (The 81% above is lower because it counts both programs' unique links at once.) The red lines are where the two programs differ. About two-thirds of them run between parts, and the links that cross from one file to another are the ones that changed most: 71% of those are identical, against 91% of the links that stay inside one file.
 
+<details class="curious">
+<summary>For the curious: the same comparison, file by file</summary>
+
 Figure 3 shows the same thing file by file: how many routine names each file shares.
 
 <div class="scroll-x">
@@ -103,6 +106,8 @@ Figure 3 shows the same thing file by file: how many routine names each file sha
 </div>
 
 Of the 48 files, 19 share 90% or more of their routine names. About half of those belong to the operating system, among them the Executive (which runs jobs), the Waitlist (which runs timed tasks), the interpreter, Pinball, restarts and the self-check. The rest are mostly small orbit, alignment and mission files, such as Stable Orbit (P38-P39). Most of the files at the bottom are mission programs: rendezvous (P20-P25), engine burns (P40-P47), star alignment (P51-P53).
+
+</details>
 
 The code lines agree. Take Pinball, the program that ran the keyboard and little display through which Buzz Aldrin kept asking *Eagle*'s computer for numbers during the landing ([Landing on the Moon during a Memory Flush](04-program-alarm.md) tells that story). *Columbia*'s computer ran Pinball too, with the same keys, the same "verb and noun" grammar and almost the same code. Pinball's main file has 243 routines in the lunar module and 242 in the command module. Of its 2,460 lines of code, 96.5% are the same in both, in the same order.
 
@@ -135,6 +140,16 @@ Two lines of programs came from that common base: Colossus and then Comanche for
 </details>
 
 ## What each spacecraft kept for itself
+
+Figure 2 left out the routines only one spacecraft has: 566 of *Columbia*'s 1,533 and 493 of *Eagle*'s 1,460. Figure 4 puts them back, in the middle of the same octagon.
+
+<div class="scroll-x wide">
+
+![Figure 4. The two whole programs on Figure 2's octagon. The eight groups around the outside are the 967 shared routines, in the same places in both drawings. The dots in the middle are the routines only that program has: 566 in Columbia's (Comanche 055) and 493 in Eagle's (Luminary 099). Green lines are the 1,861 links both programs have: 48% of Columbia's 3,869 links and 47% of Eagle's 3,960. Red lines are links only that program has. The positions are for reading only.](img/11-whole-map.svg)
+
+</div>
+
+The middle leans on the shared core. Of the links that touch it, about six in ten run outward, from a routine only that spacecraft has to one that both have (1,110 of 1,799 in *Columbia*'s program, 1,115 of 1,872 in *Eagle*'s).
 
 A common ancestor explains much of the sameness, and some code crossed over later: the rendezvous programs P32 and P33 were in the lunar module's line first. The differences say what made each spacecraft itself. We sorted them into four groups, from different jobs down to different wording, and followed each back as far as the source goes.
 
@@ -328,37 +343,6 @@ The twin viewer puts any routine from one program beside its twin in the other. 
 - [`TRNSPSPD`](../viewer/index.html#r=TRNSPSPD): same comment, different handwriting.
 - [`R60CSM` and `R60LEM`](../viewer/index.html#cm=R60CSM&lm=R60LEM): a twin with two names.
 
-## The whole programs, drawn
-
-Figure 2 left out the routines only one spacecraft has: 566 of *Columbia*'s 1,533 and 493 of *Eagle*'s 1,460. Figure 4 puts them back, in the middle of the same octagon.
-
-<div class="scroll-x wide">
-
-![Figure 4. The two whole programs on Figure 2's octagon. The eight groups around the outside are the 967 shared routines, in the same places in both drawings. The dots in the middle are the routines only that program has: 566 in Columbia's (Comanche 055) and 493 in Eagle's (Luminary 099). Green lines are the 1,861 links both programs have: 48% of Columbia's 3,869 links and 47% of Eagle's 3,960. Red lines are links only that program has. The positions are for reading only.](img/11-whole-map.svg)
-
-</div>
-
-The middle leans on the shared core. Of the links that touch it, about six in ten run outward, from a routine only that spacecraft has to one that both have (1,110 of 1,799 in *Columbia*'s program, 1,115 of 1,872 in *Eagle*'s).
-
-<details class="method">
-<summary>How we checked: would the programs still match without the names?</summary>
-
-Figures 2 and 4 pair routines by name. We also paired them without reading the names, by the shape of each routine and its links alone, using GitGalaxy's structural-fingerprint matcher.
-
-**1. How many routines got a partner?** The matcher pairs 1,164 of the lunar module's 1,460 routines (and, the other way, 1,162 of the command module's 1,533).
-
-**2. When we can check by name, how often is it right?** 86% of the time (694 of 809 pairs).
-
-**3. Where are the doubtful ones?** Among the 470 pairs whose names differ, 382 agree on none of the layers we checked, so many of those are probably wrong.
-
-**4. Do the links really line up?** We drew the command module's whole program, then put each lunar module routine where its partner sits. There the lunar module's links are about a third as long (0.35) as when the same routines are placed at random, and none of 1,000 random placements came close.
-
-**5. Why is this only a cross-check?** Matching by link shape helps produce that short-link result, so it cannot also prove the wiring is shared. The matching links counted by name are the measurement.
-
-</details>
-
-<!-- EDITOR: methods page: the mirror figure (Comanche on Luminary, ../figures/3_comanche_on_luminary_sfs.png, ratio 0.347), the name-matched maps (ratio 0.245 / 0.28), z = 24 to 40, Figures 2b/3b; data link_length_vs_random.json. A stronger null (degree-preserving shuffle, or an unrelated program) is owed before any claim beyond illustration. -->
-
 ## How we counted
 
 The rules are below, with how much the answers move when they change. <!-- EDITOR: the old line "checked against hand readings of every file" is gone: those keys (8,860 of 8,861 calls, 5,826 of 5,838 jumps) were graded on the older mirror copy. Methods page, with that caveat, until re-graded on Virtual AGC. -->
@@ -386,6 +370,25 @@ The rules are below, with how much the answers move when they change. <!-- EDITO
 **Twins.** Of the 967 name pairs, 690 (71%) match on the code or on its shape, layer by layer; 45 share nothing but a name. <!-- EDITOR: full layer table (all / system / mission; calls 95%, data 91%, place 85%; the comment figure counts ties) goes to the methods page; twins/FINDING.md has it. ENEMA (78 lines vs 3) is a routine-boundary effect of the LM's new GOPROG2 label: methods page, not evidence. Cut 12-05 owner notes: 82%/50% system/mission split, comments 90% vs code 76% and the specification reading. -->
 
 </details>
+
+<details class="method">
+<summary>How we checked: would the programs still match without the names?</summary>
+
+Figures 2 and 4 pair routines by name. We also paired them without reading the names, by the shape of each routine and its links alone, using GitGalaxy's structural-fingerprint matcher.
+
+**1. How many routines got a partner?** The matcher pairs 1,164 of the lunar module's 1,460 routines (and, the other way, 1,162 of the command module's 1,533).
+
+**2. When we can check by name, how often is it right?** 86% of the time (694 of 809 pairs).
+
+**3. Where are the doubtful ones?** Among the 470 pairs whose names differ, 382 agree on none of the layers we checked, so many of those are probably wrong.
+
+**4. Do the links really line up?** We drew the command module's whole program, then put each lunar module routine where its partner sits. There the lunar module's links are about a third as long (0.35) as when the same routines are placed at random, and none of 1,000 random placements came close.
+
+**5. Why is this only a cross-check?** Matching by link shape helps produce that short-link result, so it cannot also prove the wiring is shared. The matching links counted by name are the measurement.
+
+</details>
+
+<!-- EDITOR: methods page: the mirror figure (Comanche on Luminary, ../figures/3_comanche_on_luminary_sfs.png, ratio 0.347), the name-matched maps (ratio 0.245 / 0.28), z = 24 to 40, Figures 2b/3b; data link_length_vs_random.json. A stronger null (degree-preserving shuffle, or an unrelated program) is owed before any claim beyond illustration. -->
 
 ## What a shared base buys
 
@@ -421,6 +424,7 @@ By Apollo 9, MIT had written more than three times as much code as either comput
 
 ## Before publishing
 
+- [x] 2027-01-01 owner's layout: opens on the rescue; whole-program figure starts "What each spacecraft kept for itself"; per-file chart folded; subtitle says about half.
 - [x] 2027-01-01 second fact-check of the rewritten lines (fact-checker-round2.md): three fold wordings fixed.
 - [x] 2027-01-01 seven-reviewer pass (blog/reviews/post10-two-spacecraft-one-program-2027-01-01/), each claim re-checked before applying: "parts carried over whole" cut (1,000 random groupings of the files: 24% show as big a gap; replaced by same-file 91%, 1,021 of 1,119, against cross-file 71%, 840 of 1,178); common-ancestor and "grew apart" story corrected (P32-P33 crossed from the lunar module; share flat Apollo 9-13); "whole files" is a third (197 of 566, 180 of 493); rescue source is rule 15-5 (guidance), not 16-7 (main engine); doors, STCALL mechanism and counts, 85%, 0-24%, 87-91%, 382, "wrong twice" fixed.
 - [x] 2027-01-01 undocking still removed from the ending (owner).
