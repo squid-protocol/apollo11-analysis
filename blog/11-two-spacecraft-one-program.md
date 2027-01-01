@@ -29,7 +29,7 @@ Figure 4 on the same octagon (tools/fig_sameness.py). The old pictures stay in a
 
 <p class="track">The record · 2 of 4</p>
 
-> **Draft.** Every number here comes from comparing the two Apollo 11 flight programs routine by routine with GitGalaxy, our own code scanner, on the Virtual AGC project's transcription of the Apollo Guidance Computer code (commit b2608ca). Quotes are copied from that source and linked to their lines.
+> **Sources.** Every number here comes from comparing the two Apollo 11 flight programs routine by routine with GitGalaxy, our own code scanner, on the Virtual AGC project's transcription of the Apollo Guidance Computer code (commit b2608ca). Quotes are copied from that source and linked to their lines.
 
 *Eagle* was supposed to fly itself back up to *Columbia*. If it reached orbit and couldn't finish the trip, *Columbia* could go and meet it. About two hours before the landing, Houston read Michael Collins, alone in *Columbia*, the burn times for a rescue in case *Eagle* had to abandon its descent. *Columbia*'s computer could plan those burns because it carried nearly the same programs for the job as *Eagle*'s.
 

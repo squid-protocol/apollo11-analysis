@@ -148,7 +148,7 @@ FOOTER = (f'</main>\n<footer class="site-footer"><a href="{BASE}">Apollo 11, rea
           f'<a href="{BASE}blog/how-this-was-made.html">How this series was made</a> · <a href="https://github.com/squid-protocol">github.com/squid-protocol</a></footer>\n')
 # posts out of draft (owner 2026-12-18): no draft stamp, indexable (the server's X-Robots-Tag map lists the same pages)
 PUBLISHED = {'06-the-fourth-astronaut.html', '09-computer-inside.html', '08-many-tenants.html', '15-every-bit-had-a-price.html', '16-math-against-the-clock.html', '04-program-alarm.html',
-             '10-the-people-in-the-code.html', '00-introduction.html'}
+             '10-the-people-in-the-code.html', '00-introduction.html', '11-two-spacecraft-one-program.html'}
 FINAL_VIEWERS = {'eggs'}   # viewers whose own bar no longer says draft (owner 2027-01-01)
 INTERACTIVE = {'emulator', 'viewer', 'bugs', 'eggs', 'interpreter', 'lineage', 'memory'}
 
