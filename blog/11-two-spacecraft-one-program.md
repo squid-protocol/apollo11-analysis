@@ -31,9 +31,7 @@ Figure 4 on the same octagon (tools/fig_sameness.py). The old pictures stay in a
 
 > **Draft.** Every number here comes from comparing the two Apollo 11 flight programs routine by routine with GitGalaxy, our own code scanner, on the Virtual AGC project's transcription of the Apollo Guidance Computer code (commit b2608ca). Quotes are copied from that source and linked to their lines.
 
-*Eagle* was supposed to fly itself back up to *Columbia*. If it reached orbit and couldn't finish the trip, *Columbia* could go and meet it. About two hours before the landing, Houston read Michael Collins, alone in *Columbia*, the burn times for a rescue in case *Eagle* had to abandon its descent.
-
-*Columbia*'s computer could plan those burns because it carried nearly the same programs for the job as *Eagle*'s. That computer had to be working for the two craft to fly apart. NASA's rules put *Columbia*'s guidance platform and computer, the "IMU AND CMC", on the list of "MINIMUM CAPABILITIES FOR LM RESCUE" (rule 15-5; LM is the lunar module).
+*Eagle* was supposed to fly itself back up to *Columbia*. If it reached orbit and couldn't finish the trip, *Columbia* could go and meet it. About two hours before the landing, Houston read Michael Collins, alone in *Columbia*, the burn times for a rescue in case *Eagle* had to abandon its descent. *Columbia*'s computer could plan those burns because it carried nearly the same programs for the job as *Eagle*'s.
 
 ## Two spacecraft, two jobs
 
@@ -456,7 +454,6 @@ By Apollo 9, MIT had written more than three times as much code as either comput
 - Apollo 11 flight programs Comanche 055 (command module) and Luminary 099 (lunar module), Virtual AGC transcription: [virtualagc/virtualagc](https://github.com/virtualagc/virtualagc), commit b2608ca; [Luminary page](https://www.ibiblio.org/apollo/Luminary.html) (Retread note).
 - J. A. Hand, ed., *MIT's Role in Project Apollo*, Final Report R-700, Vol. I, MIT Charles Stark Draper Laboratory, October 1971, §10.1, p. 148: [PDF](https://web.mit.edu/digitalapollo/Documents/Chapter5/mitroleapollovi.pdf).
 - Apollo Lunar Surface Journal, Apollo 11 post-landing (Collins on relay, the P22 update): <https://apollojournals.org/alsj/a11/a11.postland.html>.
-- NASA Manned Spacecraft Center, *Flight Mission Rules, Apollo 11 (AS-506/107/LM-5)*, April 16, 1969 edition, rule 15-5, p. 15-2: [PDF](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11MissionRules.pdf).
 - Apollo Flight Journal, Apollo 11 day 5 (the "CSM rescue PAD", read up at 100:49:29): <https://apollojournals.org/afj/ap11fj/17day5-undock-doi.html>.
 - Daniel A. Rankin, *A model of the cost of software development for the Apollo spacecraft computer*, MIT Sloan School M.S. thesis, 1972: [DSpace](https://dspace.mit.edu/handle/1721.1/14107).
 - Derek Jones, "Apollo guidance computer software development process", *The Shape of Code*, 9 February 2025: <https://shape-of-code.com/2025/02/09/apollo-guidance-computer-software-development-process/>.
