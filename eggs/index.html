@@ -23,9 +23,6 @@ h1{font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;margi
 .lede{margin:8px 0 0;max-width:72ch}
 .made{margin:12px 0 0;max-width:80ch;font-size:15px;line-height:1.5}
 .made summary{cursor:pointer;font-weight:600}
-.made ol{margin:8px 0 0;padding-left:1.5em}
-.made li{margin:0 0 6px}
-.made li b{color:#fff}
 .made p{margin:8px 0 0}
 .made a{color:var(--el)}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -79,14 +76,8 @@ footer{padding:0 max(4vw,16px) 28px;font-size:14px;color:var(--mute);max-width:9
 <header>
   <h1>The people in the Apollo 11 code</h1>
   <p class="lede">The software that landed on the Moon was written by people, and they left themselves in it. Apollo 11's two Apollo Guidance Computer (AGC) programs, Comanche 055 in the command module (CM) and Luminary 099 in the lunar module (LM), hold childish jokes, grand quotes, thoughts typed half-finished, and snark, often in the most critical code there was. Pick one of the four kinds, then step through the list. Each entry, an "Easter egg" in programmers' slang, shows the 1969 source with its line highlighted.</p>
-  <details class="made"><summary>How these were found: GitGalaxy extracted the comment streams, Claude grouped them</summary>
-<ol>
-<li><b>GitGalaxy extracted the comment streams.</b> <a href="https://github.com/squid-protocol/gitgalaxy">GitGalaxy</a>, the author's code scanner, separates a program's comments from its code and keeps them as a stream of their own. It did that for both Apollo 11 programs.</li>
-<li><b>Claude organized them into groups.</b> Claude, Anthropic's AI model, picked out the comments with a human voice and sorted them into the four kinds the author chose. They make up 34 of the 54 entries.</li>
-<li><b>Claude also searched for unusual names.</b> The other 20 entries are names the programmers gave to routines and variables, such as ENEMA and ZERLINA. They went into the same four groups.</li>
-<li><b>A script checked the quotes.</b> It confirms that each quoted line is on the cited line of Virtual AGC's transcription (commit b2608ca).</li>
-</ol>
-<p>Claude also wrote the notes. The grouping and the notes are its reading and may be wrong. If one is, <a href="https://github.com/squid-protocol/apollo11-analysis/issues">open an issue</a>.</p></details>
+  <details class="made" open><summary>How these were found</summary>
+<p><a href="https://github.com/squid-protocol/gitgalaxy">GitGalaxy</a> extracted the comment stream from both programs. Claude organized the comments into the four groups, then searched the code for unique name assignments. A script then validated the placement of each extraction against the source.</p></details>
   <div class="cats" id="cats" role="group" aria-label="Show category"></div>
 </header>
 <main>
